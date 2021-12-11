@@ -1,0 +1,74 @@
+﻿@page
+@using BIRL.Authorization
+@model BIRL.Areas.Identity.Pages.Admin.AddUserModel
+@{
+    ViewData["Title"] = "Add User";
+}
+@section styles {
+    <style type="text/css">
+    </style>
+}
+<div>
+    <form id="formadduser" method="post" class="" style="width:50%; margin-left:auto; margin-right:auto;">
+        <h2>Add User</h2>
+        <hr />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="UserName"></label>
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Phone"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" asp-for="chkInAdministrators" /></td>
+                            <td>@Constants.AdministratorsRole</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" asp-for="chkInManagers" /></td>
+                            <td>@Constants.ManagersRole</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+        <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+<script type="text/javascript">
+    function Cancel() {
+        window.location = './Index';
+    };
+</script>
+}

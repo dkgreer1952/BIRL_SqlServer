@@ -1,0 +1,44 @@
+﻿<script type="text/javascript">
+    var WikiWindow;
+
+    function Cancel() {
+        window.close();
+    };
+
+    function WikiName(id) {
+        var url = 'https:////en.wikipedia.org/wiki/';
+        var lastName;
+        var firstName;
+        var fullName;
+
+        var AuthorName = $('#' + id).val(); // or: document.getElementById(id).value;
+
+        //Do the work of converting the name to Wiki-speak (first_last)
+
+        if (AuthorName.length > 0) {
+
+            var comma = AuthorName.indexOf(`,`);
+
+            if (comma != -1) {
+                lastName = AuthorName.substring(0, comma);
+                firstName = AuthorName.substring(comma + 2);
+                fullName = firstName + `_` + lastName;
+            }
+            else {
+                fullName = AuthorName;
+            }
+
+            //Reuse an existing window on Wiki if open
+            if (WikiWindow == null || WikiWindow.closed) {
+                WikiWindow = window.open(url + fullName);
+            }
+            else {
+                WikiWindow.location = url + fullName;
+                WikiWindow.focus();
+            }
+        }
+
+        return false;
+    };
+
+</script>

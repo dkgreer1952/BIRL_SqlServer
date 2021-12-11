@@ -1,0 +1,90 @@
+﻿@page
+@model BIRL.Pages.Genres.IndexModel
+@{
+    ViewData["Title"] = "Genres";
+}
+@section styles {
+    <style type="text/css">
+        th a, td a {
+            color: inherit;
+        }
+
+        .list-row tr {
+            border-style: solid;
+            border-width: 2px;
+            vertical-align: top;
+        }
+
+        .footer {
+            margin-top: 65px;
+        }
+    </style>
+}
+<div class="fixed-headers birl_background border-primary" style="width: 300px; left: 50%; margin-left: -150px;">
+    <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+        <i class="fab fa-readme"></i> Add Genre
+    </a>
+    <span class="badge badge-info rounded-pill" style="float: right; margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
+    <table style="width: 100%;" class="text-primary center">
+        <tr class="birl_background">
+            <th style="width: 100px;">
+                <a>Name</a>
+            </th>
+            <th></th>
+        </tr>
+    </table>
+</div>
+<partial name="_BasePagePartial" />
+<div class="scroll-area-sm">
+    <table style="width: 300px;" class="text-dark center table table-sm list-row">
+        @{ bool IsOdd = true;
+            if (Model.genres != null)
+            {
+                var dGenre = new Dictionary<string, string> {
+                    {"Genre", ""},
+                    {"OwnerId", "" }
+                };
+
+                var dBook = new Dictionary<string, string>
+                {
+                    {"OwnerId", "" },
+                    {"AuthorID", "" },
+                    {"Genre", "" }
+                };
+
+                foreach (var genre in Model.genres)
+                {
+                    dGenre["Genre"] = genre.Genre;
+                    dGenre["OwnerId"] = genre.OwnerId;
+
+                    dBook["Genre"] = genre.Genre;
+                    dBook["OwnerId"] = genre.OwnerId;
+
+                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                    <tr class="@rowStyle">
+                        <td>
+                            <a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View books with this genre">@genre.Genre</a>
+                        </td>
+                        <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank"></a></td>
+                    </tr>
+                    IsOdd = !IsOdd;
+                }
+            }
+        }
+    </table>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+
+        bcGenreRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+    </script>
+}

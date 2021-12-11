@@ -1,0 +1,68 @@
+﻿@page "{OwnerId}/{AuthorId:int}"
+@model BIRL.Pages.Authors.DeleteModel
+@{
+    ViewData["Title"] = "Delete Author";
+}
+<partial name="_BasePagePartial" />
+<div>
+    <h2 style="text-align:center;">Confirm delete author</h2>
+    <input id="txtDirty" type="hidden" Text="false" />
+    <form method="post">
+        <table align="center" style="width:450px" class="text-primary">
+            <tr>
+                <td class="left-style" style="width:30%;">AuthorID:</td>
+                <td>
+                    <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:100px; display:inline;" />
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="Author.OwnerId" />
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Name:</td>
+                <td>
+                    <input tabindex="1" oninput="setDirty();" readonly="readonly" asp-for="Author.Author" style="width:300px;" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Born:</td>
+                <td>
+                    <input tabindex="2" oninput="setDirty();" readonly="readonly" asp-for="Author.Born" style="width:200px;" maxlength="21" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Died:</td>
+                <td>
+                    <input tabindex="3" oninput="setDirty();" readonly="readonly" asp-for="Author.Died" style="width:200px;" maxlength="21" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Description:</td>
+                <td>
+                    <textarea tabindex="4" oninput="setDirty();" readonly="readonly" asp-for="Author.Description" rows="10" cols="20" style="width:500px;" class="form-control rounded"></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button tabindex="5" onclick="setNoClick();" class="btn btn-danger btn-sm rounded mr-2">
+                        <span class="btn-delete">Delete</span>
+                    </button>
+                    <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

@@ -1,0 +1,279 @@
+﻿@page
+@{
+    ViewData["Title"] = "Filter Help";
+}
+@section styles {
+    <style type="text/css">
+        .border-shadow {
+            box-shadow: 10px 10px 5px #888;
+        }
+
+        .rounded-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid;
+            border-radius: 10px;
+            -moz-border-radius: 10px;
+            padding: 5px;
+        }
+
+        code {
+            white-space: pre-line;
+        }
+
+        .FilterCol {
+            overflow: hidden;
+        }
+    </style>
+}
+<div class="center text-primary" id="filterhelp" style="width:95%;">
+    <h4>Query Syntax Guide</h4>
+    <p>Queries must follow Oracle syntax rules, except the 4 "special cases" called out below.</p>
+    <p>Simple queries involving only columns from the following table may be used directly.</p>
+    <p>More complex queries that involve the "linking tables" must follow the pattern: "bookid in (&lt;<i>your sql</i>&gt;)"</p>
+    <h5>Special Cases</h5>
+    <p>For convenience, 6 special case queries may be employed.  These must begin with one of (case insensitive):</p>
+    <ul>
+        <li>BOOKLIST IN</li>
+        <li>BOOKLIST NOT IN</li>
+        <li>BOOKLIST INTERSECT</li>
+        <li>GENRE IN</li>
+        <li>GENRE NOT IN</li>
+        <li>GENRE INTERSECT</li>
+    </ul>
+    <p>
+        The sql neccessary to execute these cases is computed by code,
+        so they must be used alone; not in combination with each other, or other sql.  Note that these do not follow normal Oracle syntax rules.
+        Examples are in the table below.
+    </p>
+    <h5>Complex Queries</h5>
+    <p>In these examples, note that Oracle syntax must be used, and that the "--" comment indicator may be included.</p>
+    <h6 class="mb-0">Example 1: Intersection of two book list sets</h6>
+    <code>
+        bookid in
+        (
+        --Select all the books on any one of the modern library lists
+        select distinct(a.bookid) from bookslistslink a
+        where a.listid in ('MLNB', 'MLNR', 'MLB', 'MLR')
+        intersect
+        --and intersect them with the books on BOTC
+        select b.bookid from bookslistslink b
+        where b.listid = 'BOTC'
+        )
+
+    </code>
+    <h6 class="mb-0">Example 2: Nonfiction</h6>
+    <code>
+        bookid in (select distinct(g.bookid) from booksgenrelink g --All books having at least one genre
+        minus
+        --Take away any books in any of these genres
+        select distinct(g2.bookid) from booksgenrelink g2 where g2.genreid in (
+        'Fiction',
+        'Historical Fiction',
+        'Science Fiction',
+        'Literary Fiction',
+        'Gothic Fiction',
+        'Children''s Fiction',
+        'Mythology',
+        'Fantasy'
+        ))
+    </code>
+    <h5 class="mt-3">Available filter and sort columns</h5>
+    <div class="center border-shadow rounded-table border-secondary FilterCol">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        BookID
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Title
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Author
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Genre
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Have
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Read
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Hardcover
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Paperback
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Kindle
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Nook
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        FirstPublished
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Published
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Comments
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Description
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Thumbnail_URL
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Preview_URL
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        ISBN
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Acquired
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        NumLists
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Age
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Edition
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Moddate
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+
+                    </div>
+                    <div class="col-6 FilterCol">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <table class="border-shadow rounded-table border-secondary" style="width: 100%;">
+        <caption>Sample Filters</caption>
+        <tr>
+            <th class="bottom-border" style="width: 50%;">Description</th>
+            <th class="bottom-border">Example Query</th>
+        </tr>
+        <tr>
+            <td>All books by this author</td>
+            <td>lower(author) = 'atwood, margaret'</td>
+        </tr>
+        <tr>
+            <td>Books with authors having last names from a-c</td>
+            <td>lower(author) >= 'a' and lower(author) <= 'd'</td>
+        </tr>
+        <tr>
+            <td>Books with authors named 'Robert'</td>
+            <td>lower(author) like '%robert%'</td>
+        </tr>
+        <tr>
+            <td>Books with titles from a-c</td>
+            <td>lower(title) >= 'a' and lower(title) < 'd'</td>
+        </tr>
+        <tr>
+            <td>Books that have been read</td>
+            <td>read is not null</td>
+        </tr>
+        <tr>
+            <td>Books owned but not read</td>
+            <td>(acquired is not null) and (read is null)</td>
+        </tr>
+        <tr>
+            <td>Books acquired in 2018 or later</td>
+            <td>acquired >= '01/01/2018'</td>
+        </tr>
+        <tr>
+            <td>Books having a comment</td>
+            <td>comments is not null</td>
+        </tr>
+        <tr>
+            <td>Books on more than 3 lists</td>
+            <td>numlists > 3</td>
+        </tr>
+        <tr>
+            <td>Books on any of the lists in parentheses</td>
+            <td>booklist in (MLNB, MLNR, MLP, MLR)</td>
+        </tr>
+        <tr>
+            <td>Books NOT on any of the lists in parentheses</td>
+            <td>booklist not in (MLNB, MLNR, MLP, MLR)</td>
+        </tr>
+        <tr>
+            <td>Pulitzer and Nobel Prizes</td>
+            <td>BOOKLIST INTERSECT (PP, NP)</td>
+        </tr>
+        <tr>
+            <td>Books in any of the genres in parentheses</td>
+            <td>genre in (Fiction, Nonfiction)</td>
+        </tr>
+        <tr>
+            <td>Books NOT in any of the genres in parentheses</td>
+            <td>genre not in (Fiction, Nonfiction)</td>
+        </tr>
+        <tr>
+            <td>Children's Fiction and Classic</td>
+            <td>GENRE INTERSECT (Children's Fiction, Classic)</td>
+        </tr>
+    </table>
+</div>

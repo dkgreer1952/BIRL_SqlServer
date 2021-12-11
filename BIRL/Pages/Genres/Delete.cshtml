@@ -1,0 +1,54 @@
+﻿@page "{OwnerId}/{Genre}"
+@model BIRL.Pages.Genres.DeleteModel
+@{
+    ViewData["Title"] = "Delete Genre";
+}
+@section styles {
+    <style type="text/css">
+        .leftstyle {
+            text-align: right;
+            padding-right: .5em;
+            width: 50%;
+        }
+    </style>
+}
+
+@{ string ErrDisplay = string.IsNullOrEmpty(Model.ErrorMsg) ? "none" : "block"; }
+<partial name="_BasePagePartial" />
+<div>
+    <h2 class="text-center">Confirm Delete Genre</h2>
+    <form method="post">
+        <table align="center" style="width:70%;" class="text-primary">
+            <tr>
+                <td class="leftstyle">Genre Name:</td>
+                <td>
+                    <input tabindex="1" readonly="readonly" asp-for="@Model.genre.Genre" style="width:220px; display:inline;" class="form-control rounded" />
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="genre.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="genre.OwnerId" />
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button tabindex="2" onclick="setNoClick();" class="btn btn-danger btn-sm rounded mr-2">
+                        <span class="btn-delete">Delete</span>
+                    </button>
+                    <a href="#!" tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

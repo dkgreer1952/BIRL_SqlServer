@@ -1,0 +1,118 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup Label="Globals">
+		<SccProjectName></SccProjectName>
+		<SccProvider></SccProvider>
+		<SccAuxPath></SccAuxPath>
+		<SccLocalPath></SccLocalPath>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
+		<ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
+		<Authors>Keith Greer</Authors>
+		<Company>KG Consulting</Company>
+		<Product>Book Inventory and Reading List</Product>
+		<Description>A management system for tracking book inventory, and reading history and priority.</Description>
+		<Copyright>© 2020 by Keith Greer</Copyright>
+		<PackageIcon>BIRL.png</PackageIcon>
+		<PackageId>BIRL (SQL Server Version)</PackageId>
+		<Version>1.6.1</Version>
+		<UserSecretsId>3ef0b14e-e8fa-4eb2-85cd-73507e34b273</UserSecretsId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<RuntimeHostConfigurationOption Include="System.Globalization.UseNls" Value="true" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Pages\Errors\**" />
+		<Compile Remove="wwwroot\lib\bootstrap\**" />
+		<Compile Remove="wwwroot\lib\fonts\**" />
+		<Content Remove="Pages\Errors\**" />
+		<Content Remove="wwwroot\lib\bootstrap\**" />
+		<Content Remove="wwwroot\lib\fonts\**" />
+		<EmbeddedResource Remove="Pages\Errors\**" />
+		<EmbeddedResource Remove="wwwroot\lib\bootstrap\**" />
+		<EmbeddedResource Remove="wwwroot\lib\fonts\**" />
+		<None Remove="Pages\Errors\**" />
+		<None Remove="wwwroot\lib\bootstrap\**" />
+		<None Remove="wwwroot\lib\fonts\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Remove="wwwroot\css\vssver.scc" />
+		<Content Remove="wwwroot\images\vssver.scc" />
+		<Content Remove="wwwroot\js\vssver.scc" />
+		<Content Remove="wwwroot\lib\jquery-validation-unobtrusive\vssver.scc" />
+		<Content Remove="wwwroot\lib\jquery-validation\dist\vssver.scc" />
+		<Content Remove="wwwroot\lib\jquery-validation\vssver.scc" />
+		<Content Remove="wwwroot\lib\jquery\dist\vssver.scc" />
+		<Content Remove="wwwroot\lib\jquery\vssver.scc" />
+		<Content Remove="wwwroot\vssver.scc" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Areas\Identity\Data\Migrations\vssver.scc" />
+		<None Remove="Areas\Identity\Data\vssver.scc" />
+		<None Remove="Areas\Identity\Pages\Account\Manage\vssver.scc" />
+		<None Remove="Areas\Identity\Pages\Account\vssver.scc" />
+		<None Remove="Areas\Identity\Pages\Admin\vssver.scc" />
+		<None Remove="Areas\Identity\Pages\vssver.scc" />
+		<None Remove="Areas\Identity\vssver.scc" />
+		<None Remove="Authorization\vssver.scc" />
+		<None Remove="Database\vssver.scc" />
+		<None Remove="Models\vssver.scc" />
+		<None Remove="mssccprj.scc" />
+		<None Remove="Pages\Authors\vssver.scc" />
+		<None Remove="Pages\Booklists\vssver.scc" />
+		<None Remove="Pages\Books\vssver.scc" />
+		<None Remove="Pages\Configuration\vssver.scc" />
+		<None Remove="Pages\Genres\vssver.scc" />
+		<None Remove="Pages\Reports\vssver.scc" />
+		<None Remove="Pages\Shared\vssver.scc" />
+		<None Remove="Pages\vssver.scc" />
+		<None Remove="Properties\PublishProfiles\vssver.scc" />
+		<None Remove="Properties\vssver.scc" />
+		<None Remove="vssver.scc" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />
+		<PackageReference Include="DotNetCore.NPOI" Version="1.2.3" />
+		<PackageReference Include="Google.Apis" Version="1.55.0" />
+		<PackageReference Include="Google.Apis.Auth" Version="1.55.0" />
+		<PackageReference Include="Google.Apis.Books.v1" Version="1.55.0.2231" />
+		<PackageReference Include="Google.Apis.Core" Version="1.55.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="6.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="6.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Areas\Identity\Data\Migrations\" />
+		<Folder Include="Database\" />
+		<Folder Include="Pages\Authors\" />
+		<Folder Include="Pages\Books\" />
+		<Folder Include="Pages\Configuration\" />
+		<Folder Include="Pages\Genres\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="BIRL_Lib">
+	    <HintPath>..\..\BIRL_Lib\BIRL_Lib\bin\Release\net6.0\BIRL_Lib.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,328 @@
+﻿@page
+@model BIRL.Pages.Configuration.IndexModel
+@{
+    ViewData["Title"] = "Configuration";
+}
+@section styles {
+    <style type="text/css">
+        .plus::after {
+            content: "\f067";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            height: 16px;
+        }
+
+        .minus:after {
+            content: "\f068";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            height: 16px;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        .border-shadow {
+            /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
+            /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
+            /*box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;*/
+            box-shadow: 10px 10px 5px #888;
+        }
+
+        .rounded-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid;
+            border-radius: 10px;
+            -moz-border-radius: 10px;
+            padding: 5px;
+        }
+
+        .the-table {
+            --table-height: 500px;
+            width: 95%;
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fixed_headers {
+            margin-top: 20px;
+            table-layout: fixed;
+            overflow: scroll;
+            margin-left: auto;
+            margin-right: auto;
+            vertical-align: central;
+        }
+
+            .fixed_headers thead tr {
+                display: block;
+                border-bottom: solid;
+                border-bottom-width: 1px;
+            }
+
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                vertical-align: text-top;
+            }
+
+                .fixed_headers tbody td {
+                    vertical-align: middle;
+                    padding-left: 5px;
+                    padding-right: 5px;
+                }
+
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                display: none;
+            }
+
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 30%;
+            }
+
+            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+                width: 70%;
+            }
+
+            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+            }
+
+            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+            }
+
+            .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
+                font-size: small;
+                padding-left: 5px;
+            }
+
+        .btn-link:hover {
+            text-decoration: none;
+        }
+    </style>
+}
+<div class="text-primary">
+    <form method="post" id="formConfig">
+        <input id="action" name="action" type="hidden" />
+        <div class="fixed-headers birl_background" style="width: 100%;">
+            <button id="btnConfigSave" onclick="setAction('Save');" class="btn btn-primary btn-sm rounded btn-cancel">
+                <span class="btn-save">Save</span>
+            </button>
+            <a href="#!" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            <input asp-for="txtDirty" type="hidden" />
+            <input asp-for="RowNum" type="hidden" />
+            <input asp-for="ScrollPos" type="hidden" />
+            <input asp-for="FormOwner" type="hidden" />
+        </div>
+        <div class="form-group" style="margin-top: 45px;">
+            <partial name="_BasePagePartial" />
+            <div id="editfilters" style="margin-left: 5px;">
+                <table id="tblFilter" class="the-table rounded-table fixed_headers border-shadow">
+                    @{
+                        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <caption>Edit Filters for @Model.FormOwner</caption>
+                        }
+                        else
+                        {
+                            <caption>Edit Filters</caption>
+                        }
+                    }
+
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Description</th>
+                            <th>Filter</th>
+                            <th></th>
+                            <th></th>
+                            <th><a asp-page="./FilterHelp" target="_blank" style="cursor:help;" title="Filter examples" class="btn-link border-0  bg-transparent"><i class="fas fa-question-circle fa-2x"></i></a></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int id = 0;
+                            string upclass;
+                            string downclass;
+                            string upstate;
+                            string downstate;
+
+                            <tr>
+                                <td></td>
+                                <td>None</td>
+                                <td></td>
+                                <td><button onclick="AddRow(-1);" class="plus btn-link bg-transparent  p-0 m-0 border-0" title="Add row below"></button></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            foreach (var filter in Model.FilterList)
+                            {
+                                upclass = downclass = upstate = downstate = string.Empty;
+                                <tr>
+                                    @{ string filteridname = $"filter.filterid.{@id}";
+                                        string filterdescriptionname = $"filter.description.{@id}";
+                                        string filterqueryname = $"filter.query.{@id}";
+                                    }
+                                    <td>
+                                        <input type="hidden" id="@filteridname" name="@filteridname" value="@id" />
+                                    </td>
+                                    <td>
+                                        <input id="@filterdescriptionname" name="@filterdescriptionname" value="@filter.Description" spellcheck="false" maxlength="50" oninput="setDirty();" class="form-control form-control-sm rounded" />
+                                    </td>
+                                    <td>
+                                        <textarea id="@filterqueryname" name="@filterqueryname" spellcheck="false" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded">@filter.Query</textarea>
+                                    </td>
+                                    <td><button onclick="AddRow(@id);" class="plus btn-link bg-transparent  p-0 m-0 border-0" title="Add row below"></button></td>
+                                    <td><button onclick="DelRow(@id);" class="minus btn-link bg-transparent p-0 m-0 border-0" title="Delete this row"></button></td>
+                                    @{ //Disable the top and bottom move buttons
+                                        if (id == 0)
+                                        {
+                                            upclass = "text-muted";
+                                            upstate = "disabled";
+                                        }
+
+                                        if (id == Model.FilterList.Count - 1)
+                                        {
+                                            downclass = "text-muted";
+                                            downstate = "disabled";
+                                        }
+                                    }
+                                    <td>
+                                        <button @upstate onclick="MoveRowUp(@id);" class="colasc btn-link bg-transparent p-0 m-0 border-0 @upclass" style="display:block;" title="Move Up"></button>
+                                        <button @downstate onclick="MoveRowDown(@id);" class="coldesc btn-link bg-transparent p-0 m-0 border-0 @downclass" style="display:block;" title="Move Down"></button>
+                                    </td>
+                                </tr>
+                                id++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="ToggleOptions();" class="btn btn-primary btn-sm rounded  ml-2 mt-3">More Options</button>
+            <input type="hidden" asp-for="showOptions" value="@Model.showOptions" />
+
+            @{ string optionsdisplay = Model.showOptions.Equals("true") ? "display:table;" : "display:none;"; }
+            <div id="editoptions" style="width:95%; margin-left: 5px; @optionsdisplay">
+                <table style="width: 100%;">
+                    <tr>
+                        <td></td>
+                        <td style="width: 40%;"><h5>Column Sort Options</h5></td>
+                        <td Style="width: 40%;"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>Ascending</td>
+                        <td>Descending</td>
+                    </tr>
+                    @{
+                        foreach (var sort in Model.SortList)
+                        {
+                            string sortname = $"sort.name.{@sort.ColumnName}";
+                            string ascname = $"sort.{sort.ColumnName}.asc";
+                            string descname = $"sort.{sort.ColumnName}.desc";
+
+                            <tr>
+                                <td class="left-style" style="width: 20%;">
+                                    @sort.ColumnName:
+                                    <input type="hidden" id="@sortname" name="@sortname" value="@sort.ColumnName" />
+                                </td>
+                                <td>
+                                    <textarea id="@ascname" name="@ascname" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
+                                </td>
+                                <td>
+                                    <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    <tr>
+                        <td></td>
+                        <td><h5>Other Options</h5></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="left-style"></td>
+                        <td>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" asp-for="chkDescriptions" onclick="setDirty();" />
+                                <span>Include popup descriptions on titles</span>
+                            </label>
+                        </td>
+                        <td></td>
+                    </tr>
+                    @{ if (User.IsInRole(Constants.AdministratorsRole))
+                        {
+                            <tr>
+                                <td class="left-style">Banner:</td>
+                                <td colspan="2">
+                                    <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" />
+                                </td>
+                            </tr>
+                        }
+                    }
+                </table>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function setAction(theAction) {
+            setNoClick();
+            $('#action').val(theAction)
+
+            var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
+            $('#ScrollPos').val(tbody.scrollTop);
+
+        };
+
+        function ToggleOptions() {
+            setNoClick();
+            if ($('#showOptions').val() == 'true') {
+                $('#showOptions').val('false');
+            }
+            else {
+                $('#showOptions').val('true');
+            }
+        };
+
+        $(document).ready(function () {
+            var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
+            tbody.scrollTop = parseInt($('#ScrollPos').val());
+        });
+
+        function AddRow(row) {
+            setDirty();
+            setAction('AddRow');
+            $('#RowNum').val(row);
+        };
+
+        function DelRow(row) {
+            setDirty();
+            setAction('DelRow');
+            $('#RowNum').val(row);
+        };
+
+        function MoveRowUp(row) {
+            setDirty();
+            setAction('MoveRowUp');
+            $('#RowNum').val(row);
+        };
+
+        function MoveRowDown(row) {
+            setDirty();
+            setAction('MoveRowDown');
+            $('#RowNum').val(row);
+        };
+
+        function Cancel() {
+            window.close();
+        };
+
+    </script>
+}

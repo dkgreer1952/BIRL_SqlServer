@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <environment include="Development">
+        <link href="~/lib/fonts/css/all.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/css/site.css" />
+        <script defer src="~/lib/fonts/js/all.js" type="text/javascript"></script>
+    </environment>
+    <environment exclude="Development">
+        <link href="~/lib/fonts/css/all.min.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.min.css" />
+        <script defer src="~/lib/fonts/js/all.min.js" type="text/javascript"></script>
+    </environment>
+
+    @RenderSection("styles", false)
+</head>
+<body class="birl_background" onload="hideBusyIndicator();">
+    <header>
+        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" style="padding-right: 1em; text-shadow: 2px 2px 2px black;" asp-area="" asp-page="/Index">BIRL</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-md-inline-flex flex-md-row-reverse">
+                    <partial name="_LoginPartial" />
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="setNoClick(false);" href="/Books" target="_blank"><i class="fas fa-book mr-1"></i>Books</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="setNoClick(false);" href="/Authors" target="_blank"><i class="fas fa-user-edit mr-1"></i>Authors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="setNoClick(false);" href="/Booklists" target="_blank"><i class="fas fa-clipboard-list mr-1"></i>Book Lists</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="setNoClick(false);" href="/Genres" target="_blank"><i class="fab fa-readme mr-1"></i>Genres</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-file-alt mr-1"></i>Reports</a>
+                            <div class="dropdown-menu bg-primary" aria-labelledby="navbarDropdown">
+                                @{
+                                    if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                                    {
+                                        <a class="dropdown-item text-light" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw"></i>Book List Excel Export</a>
+                                        <a class="dropdown-item text-light" asp-page="/Reports/Export" asp-route-ExportType="Media"><i class="far fa-file-excel fa-fw"></i>Media Info Excel Export</a>
+                                        <a class="dropdown-item text-light" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw"></i>XML Export</a>
+                                        <div class="dropdown-divider"></div>
+                                    }
+                                }
+                                <a class="dropdown-item text-light" href="/Reports/BooksByLists" target="_blank"><i class="fas fa-file-alt fa-fw"></i>Books by Lists Report</a>
+                                <a class="dropdown-item text-light" href="/Reports/BooksByAuthor" target="_blank"><i class="fas fa-file-alt fa-fw"></i>Books by Author Report</a>
+                                <a class="dropdown-item text-light" href="/Reports/DuplicateTitles" target="_blank"><i class="fas fa-file-alt fa-fw"></i>Duplicate Titles Report</a>
+                                <a class="dropdown-item text-light" href="/Reports/AuthorsWithoutBooks" target="_blank"><i class="fas fa-file-alt fa-fw"></i>Authors Without Books Report</a>
+                                <a class="dropdown-item text-light" href="/Reports/DuplicateISBNs" target="_blank"><i class="fas fa-file-alt fa-fw"></i>Duplicate ISBN Report</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-light" href="/Reports/TitleSearch" target="_blank"><i class="fas fa-search fa-fw"></i>Title Search</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Configuration" target="_blank"><i class="fas fa-user-cog mr-1"></i>Configuration</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid">
+        @*https://ml-software.ch/posts/creating-a-busy-indicator-for-an-asp-net-core-mvc-application*@
+        <partial name="_Busy" />
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted pl-1">
+        <div class="container-fluid">
+            &copy; @DateTime.Now.Year - by Keith Greer<br />Built on .NET Core v6.0
+        </div>
+    </footer>
+
+    <environment include="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/js/site.min.js" asp-append-version="true"></script>
+    </environment>
+
+    <script type="text/javascript">
+
+        var noClick = false;
+
+        function setDirty() {
+            $("#txtDirty").val('true');
+        };
+
+        function setNoClick(Click = true) {
+            noClick = Click;
+        };
+
+        $(document).ready(function () {
+
+            $(window).bind('beforeunload', function () {
+                if ($("#txtDirty").val() == 'true' && noClick == false) {
+                    return 'You have unsaved changes, are you sure you want to discard them?';
+                }
+            });
+        });
+
+        function displayBusyIndicator() {
+            $('.loading').show();
+        }
+
+        function hideBusyIndicator() {
+            $('.loading').hide();
+        }
+
+        function ColSort() {
+            displayBusyIndicator();
+        };
+
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

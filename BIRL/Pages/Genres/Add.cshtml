@@ -1,0 +1,50 @@
+﻿@page
+@model BIRL.Pages.Genres.AddModel
+@{
+    ViewData["Title"] = "Add Genre";
+}
+@section styles {
+    <style type="text/css">
+        .leftstyle {
+            text-align: right;
+            padding-right: .5em;
+            width: 50%;
+        }
+    </style>
+}
+<partial name="_BasePagePartial" />
+<div>
+    <input id="txtDirty" type="hidden" Text="false" />
+    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+    {
+        <h3 class="text-center text-primary">Adding Genre for @Model.ConfigOwner</h3>
+    }
+    <form method="post">
+        <table align="center" style="width:50%;" class="text-primary">
+            <tr>
+                <td class="leftstyle">Genre Name:</td>
+                <td>
+                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="@Model.genre.Genre" maxlength="25" style="width:220px;" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center; padding-top:5px;">
+                    <button tabindex="2" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                        <span class="btn-save">Save</span>
+                    </button>
+                    <a href="#!" tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                </td>
+
+            </tr>
+        </table>
+
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

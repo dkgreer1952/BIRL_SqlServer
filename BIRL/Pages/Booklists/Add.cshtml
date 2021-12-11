@@ -1,0 +1,66 @@
+﻿@page
+@model BIRL.Pages.Booklists.AddModel
+@{
+    ViewData["Title"] = "Add Booklist";
+}
+@section styles {
+    <style type="text/css">
+        .leftstyle {
+            text-align: right;
+            padding-right: .5em;
+            width: 50%;
+        }
+
+        .urlwidth {
+            min-width: 90%;
+            width: 40em;
+        }
+    </style>
+}
+<partial name="_BasePagePartial" />
+<div>
+    <input id="txtDirty" type="hidden" Text="false" />
+    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+    {
+        <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>
+    }
+    <form method="post">
+        <table align="center" style="width:100%;" class="text-primary">
+            <tr>
+                <td class="leftstyle">List Name:</td>
+                <td>
+                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="booklist.Name" maxlength="10" style="width:100px;" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="leftstyle">Description:</td>
+                <td>
+                    <input tabindex="2" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:300px;" maxlength="255" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="leftstyle">URL:</td>
+                <td>
+                    <input tabindex="3" type="url" spellcheck="false" asp-for="booklist.ListUrl" maxlength="255" oninput="setDirty();" maxlength="255" class="form-control urlwidth rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center; padding-top:5px;">
+                    <button tabindex="4" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                        <span class="btn-save">Save</span>
+                    </button>
+                    <a href="#!" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                </td>
+            </tr>
+        </table>
+
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

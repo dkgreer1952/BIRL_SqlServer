@@ -1,0 +1,117 @@
+﻿<script type="text/javascript">
+    var GoodReadsWindow;
+
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+    var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+
+    bcAuthorsRefresh.onmessage = function RefreshAuthors() {
+        setNoClick();
+        $('#formBook').submit();
+    };
+
+    bcBookListRefresh.onmessage = function RefreshBooklists() {
+        setNoClick();
+        $('#formBook').submit();
+    };
+
+    bcGenreRefresh.onmessage = function RefreshGenres() {
+        setNoClick();
+        $('#formBook').submit();;
+    };
+
+    $(document).ready(function () {
+
+        $('.toast').toast('show');
+
+        $('#SelectedAuthorID')[0].selectedIndex = 0;
+        $('#SelectedList')[0].selectedIndex = 0;
+        $('#SelectedGenre')[0].selectedIndex = 0;
+    });
+
+    $(function () {
+        $('[data-toggle="popover"]').popover()
+    });
+
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+
+    function Cancel() {
+        window.close();
+    };
+
+    function setAction(theAction) {
+        setNoClick();
+        $('#action').val(theAction)
+    };
+
+    function ListSelected() {
+        setDirty();
+        setAction('SelList');
+        $('#formBook').submit();
+    };
+
+    function DeleteAuthor(authorid) {
+        setDirty();
+        setAction('DelAuthor');
+        $('#DeleteAuthor').val(authorid);
+        $('#formBook').submit();
+    };
+
+    function DeleteBooklist(list) {
+        setDirty();
+        setAction('DelBooklist');
+        $('#DeleteBooklist').val(list);
+        $('#formBook').submit();
+    };
+
+    function DeleteGenre(genre) {
+        setDirty();
+        setAction('DelGenre');
+        $('#DeleteGenre').val(genre);
+        $('#formBook').submit();
+    };
+
+    function AddAuthor(newAuthor) {
+        setNoClick();
+        setDirty();
+        setAction('AddAuthor');
+        $('#newauthor').val(newAuthor);
+        $('#formBook').submit();
+    };
+
+    function setCheckBorder(chkName) {
+        document.getElementById(chkName).parentElement.style = 'border:1px dotted';
+    };
+
+    function setCheckNoBorder(chkName) {
+        document.getElementById(chkName).parentElement.style = '';
+    };
+
+    function GoodReads(id, lastName) {
+        var url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
+        var Title = encodeURIComponent($('#' + id).val());
+
+        var query;
+
+        if (lastName != null && lastName.length > 0) {
+            query = Title + ` ` + lastName;
+        }
+        else {
+            query = Title;
+        }
+
+        //Reuse an existing window on GoodReads if open
+        if (GoodReadsWindow == null || GoodReadsWindow.closed) {
+            GoodReadsWindow = window.open(url + query);
+        }
+        else {
+            GoodReadsWindow.location = url + query;
+            GoodReadsWindow.focus();
+        }
+        return false;
+
+    };
+
+</script>

@@ -1,0 +1,66 @@
+﻿@page "{UserId}"
+@using BIRL.Authorization
+@model BIRL.Areas.Identity.Pages.Admin.EditUserModel
+@{
+    ViewData["Title"] = "Edit User";
+}
+@section styles {
+    <style type="text/css">
+    </style>
+}
+<div>
+
+    <form id="formedituser" method="post" class="" style="width:50%; margin-left:auto; margin-right:auto;">
+        <h2>Edit User</h2>
+        <hr />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Input.UserName"></label>
+                    <input asp-for="Input.UserName" class="form-control" />
+                    <span asp-validation-for="Input.UserName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Input.Email"></label>
+                    <input asp-for="Input.Email" class="form-control" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Input.Phone"></label>
+                    <input asp-for="Input.Phone" class="form-control" />
+                    <span asp-validation-for="Input.Phone" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Input.Password"></label>
+                    <input asp-for="Input.Password" class="form-control" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Input.ConfirmPassword"></label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+                <label class="custom-checkbox" asp-for="Input.chkIsLocked">
+                    <input asp-for="Input.chkIsLocked" class="form-control form-control-sm" />
+                    <span>Lock account</span>
+                </label>
+            </div>
+            <div class="col-md-6">
+                <h5>Role Membership</h5>
+                <label class='custom-checkbox' style="display:block;">
+                    <input type="checkbox" asp-for="Input.chkInAdministrators" />
+                    <span>@Constants.AdministratorsRole</span>
+                </label>
+                <label class='custom-checkbox'>
+                    <input type="checkbox" asp-for="Input.chkInManagers" />
+                    <span>@Constants.ManagersRole</span>
+                </label>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+        <button asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

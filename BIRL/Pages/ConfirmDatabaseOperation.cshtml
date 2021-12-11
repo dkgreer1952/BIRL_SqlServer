@@ -1,0 +1,28 @@
+﻿@page "{Action?}"
+@{
+    ViewData["Title"] = "Confirmed";
+    var Action = RouteData.Values["Action"];
+}
+<div>
+    <h2 class="text-center">@Action</h2>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+        var bcRefresh = new BroadcastChannel('Books_Refresh');
+        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+
+        $(document).ready(function () {
+            bcRefresh.postMessage('Refresh_Books');
+            bcAuthorsRefresh.postMessage('Refresh_Authors');
+            bcBookListRefresh.postMessage('Refresh_BookLists');
+            bcGenreRefresh.postMessage('Refresh_GenreList');
+
+            setTimeout(function () { window.close(); }, 1000);
+        });
+
+
+
+    </script>
+}

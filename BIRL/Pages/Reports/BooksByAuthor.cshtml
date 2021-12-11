@@ -1,0 +1,144 @@
+﻿@page "{sortOrder?}"
+@model BIRL.Pages.Reports.BooksByAuthorModel
+@{
+    ViewData["Title"] = "Books By Author";
+}
+@section styles {
+    <style type="text/css">
+
+        .the-table {
+            --table-width: 36em; /* Sum of column widths*/
+            --table-height: 500px;
+            width: var(--table-width);
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fixed_headers {
+            margin-top: 20px;
+            width: 100%;
+            max-width: var(--table-width);
+            table-layout: fixed;
+            overflow: scroll;
+            border-collapse: collapse;
+            margin-left: auto;
+            margin-right: auto;
+            border-width: 1px;
+            border-style: solid;
+        }
+
+            .fixed_headers thead tr {
+                display: block;
+                max-width: calc(var(--table-width) - 20px); /*Adjust header width to allow for scroll bar width*/
+            }
+
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                width: 100%;
+                vertical-align: text-top;
+            }
+
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                width: 20em;
+            }
+
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 6em;
+                text-align: center;
+            }
+
+            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+                width: 5em;
+                text-align: center;
+            }
+
+            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+                width: 5em;
+                text-align: center;
+            }
+
+        thead th a, tbody td a {
+            color: inherit;
+        }
+    </style>
+
+}
+<div style="margin-top:15px;">
+    <h3 class="text-center text-primary">Books by Author Report</h3>
+    <form method="post" id="theForm">
+        <div style="float: right; margin-right: 5px;" class="text-primary">
+            <input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
+        </div>
+    </form>
+    <span id="lblNumAuthors" class="badge badge-info rounded-pill" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumAuthors authors found</span>
+</div>
+<div>
+    <table class="the-table table-sm text-primary fixed_headers birl_background">
+        <thead>
+            <tr>
+                @{ string css;}
+                @if (@Model.sortOrder == BooksByAuthorModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByAuthorModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.AuthorSort">Author</a>
+                </th>
+                @if (@Model.sortOrder == BooksByAuthorModel.ColSort.Books_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByAuthorModel.ColSort.Books_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.BooksSort">Books</a>
+                </th>
+                @if (@Model.sortOrder == BooksByAuthorModel.ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByAuthorModel.ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.HaveSort">Have</a>
+                </th>
+                @if (@Model.sortOrder == BooksByAuthorModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByAuthorModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ bool IsOdd = true;
+                if (Model.Items != null)
+                {
+                    var dAuthor = new Dictionary<string, string>
+                        {
+                        {"AuthorID", "" },
+                        {"OwnerId", "" }
+                    };
+
+                    foreach (var item in Model.Items)
+                    {
+                        dAuthor["AuthorID"] = item.AuthorId.ToString();
+                        dAuthor["OwnerId"] = item.OwnerId;
+
+                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+
+                        <tr class="@rowStyle">
+                            <td>@item.Author</td>
+                            <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
+                            <td>@item.Have</td>
+                            <td>@item.Read</td>
+                        </tr>
+                        IsOdd = !IsOdd;
+                    }
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
+@section Scripts {
+
+    <script type="text/javascript">
+
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+    </script>
+}

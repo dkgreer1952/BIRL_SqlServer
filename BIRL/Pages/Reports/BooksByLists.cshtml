@@ -1,0 +1,250 @@
+﻿@page "{chkDontHave?}/{chkNotRead?}/{chkOnList?}/{sortOrder?}"
+@model BIRL.Pages.Reports.BooksByListsModel
+@{
+    ViewData["Title"] = "Books by Lists";
+}
+
+@section styles {
+    <style type="text/css">
+
+        /* Hide specified table columns when display is less than 959px wide
+        ================================================== */
+        @@media all and (max-width: 959px) {
+            th.hidecol, td.hidecol {
+                display: none;
+                width: 0;
+                height: 0;
+                opacity: 0;
+                visibility: collapse;
+            }
+        }
+
+        .the-table {
+            --table-width: 1170px; /* Sum of column widths*/
+            --table-height: 500px;
+            width: var(--table-width);
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fixed_headers {
+            margin-top: 20px;
+            width: 100%;
+            max-width: var(--table-width);
+            table-layout: fixed;
+            overflow: scroll;
+            border-collapse: collapse;
+            margin-left: auto;
+            margin-right: auto;
+            border-width: 1px;
+            border-style: solid;
+        }
+
+            .fixed_headers thead tr {
+                display: block;
+                max-width: calc(var(--table-width) - 20px); /*Adjust header width to allow for scroll bar width*/
+            }
+
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                width: 100%;
+                vertical-align: text-top;
+            }
+
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                width: 100px;
+            }
+
+            .fixed_headers td:nth-child(1) {
+                text-decoration: underline;
+            }
+
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 400px;
+            }
+
+            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+                width: 240px;
+            }
+
+            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+                width: 130px;
+                text-align: center;
+            }
+
+            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+                width: 110px;
+                text-align: right;
+            }
+
+            .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
+                width: 95px;
+                text-align: center;
+            }
+
+            .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
+                width: 95px;
+                text-align: center;
+            }
+
+        thead th a, tbody td a {
+            color: inherit;
+        }
+
+        #theform {
+            width: 380px;
+        }
+
+        @@media (min-width: 768px) {
+            #theform {
+                width: 400px;
+            }
+        }
+    </style>
+
+}
+<div style="margin-top: 15px;">
+    <div style="max-width:1143px; margin-left:auto; margin-right:auto;">
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="text-center text-primary">Books By Lists Report</h3>
+                <span id="lblNumBooks" class="badge badge-info rounded-pill" style="margin: 0 auto; font-size: medium; display: table;">@Model.numBooks books found</span>
+            </div>
+            <div class="col-sm-6 text-center">
+                <form method="post" id="theForm">
+                    <div class="text-primary">
+                        <label class='custom-checkbox'>
+                            <input type="checkbox" asp-for="chkDontHave" onclick="CheckBoxClicked();" />
+                            <span>Don't Have</span>
+                        </label>
+                        <label class='custom-checkbox'>
+                            <input type="checkbox" asp-for="chkNotRead" onclick="CheckBoxClicked();" />
+                            <span>Not Read</span>
+                        </label>
+                        <label class='custom-checkbox'>
+                            <input type="checkbox" asp-for="chkOnList" onclick="CheckBoxClicked();" />
+                            <span>On 1+ Lists</span>
+                        </label>
+                        <input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div>
+        <table class="the-table table-sm text-primary fixed_headers birl_background">
+            <thead>
+                @{ var d1 = new Dictionary<string, string> {
+                       {"chkDontHave", Model.chkDontHave.ToString() },
+                       {"chkNotRead", Model.chkNotRead.ToString() },
+                       {"chkOnList", Model.chkOnList.ToString() },
+                       {"sortOrder", "" }
+                   };
+                }
+                <tr>
+                    @{ string css;}
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.BookIDSort;}
+                    <th class="@css">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">ID</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.TitleSort;}
+                    <th class="@css">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Title</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.AuthorSort;}
+                    <th class="@css">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Author</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.PublishedSort;}
+                    <th class="@css">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Published</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.NumLists_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.NumLists_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.NumListsSort;}
+                    <th class="@css">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Lists</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.HaveSort;}
+                    <th class="@css hidecol">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Have</a>
+                    </th>
+                    @if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
+                    @{ d1["sortOrder"] = Model.ReadSort;}
+                    <th class="@css hidecol">
+                        <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Read</a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ bool IsOdd = true;
+                    if (Model.Items != null)
+                    {
+                        var dBook = new Dictionary<string, string>
+                                            {
+                            {"BookID", ""},
+                            {"OwnerId", "" }
+                        };
+
+                        foreach (var item in Model.Items)
+                        {
+                            dBook["BookID"] = item.BookId.ToString();
+                            dBook["OwnerId"] = item.OwnerId;
+
+                            string lastName = string.Empty;
+
+                            if (!string.IsNullOrEmpty(item.Author))
+                            {
+                                int comma = item.Author.IndexOf(',');
+                                lastName = comma != -1 ? item.Author.Substring(0, comma) : item.Author;
+
+                            }
+                            string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                            <tr class="@rowStyle">
+                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                                <td><a href="#!" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</a></td>
+                                <td><a href="#!" onclick="WikiName(`@item.Author`);" title="Look up author on Wikipedia">@item.Author</a></td>
+                                <td>@item.FirstPublished</td>
+                                <td>@item.NumLists</td>
+                                <td class="hidecol">@item.Have</td>
+                                <td class="hidecol">@item.Read</td>
+                            </tr>
+
+                            IsOdd = !IsOdd;
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_LookUpsPartial" />
+
+    <script type="text/javascript">
+
+        var bcRefresh = new BroadcastChannel('Books_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+
+        bcRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+        function CheckBoxClicked() {
+            $('#theForm').submit();
+        };
+
+    </script>
+}

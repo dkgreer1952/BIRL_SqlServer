@@ -1,0 +1,67 @@
+﻿@page "{OwnerId}/{AuthorId:int}"
+@model BIRL.Pages.Authors.EditModel
+@{
+    ViewData["Title"] = "Edit Author";
+}
+<partial name="_BasePagePartial" />
+<div>
+    <div class="text-right text-primary mr-2">
+        Last modified: @Model.Author.Moddate
+    </div>
+    <input id="txtDirty" name="txtDirty" type="hidden" value="false" />
+    <form method="post">
+        <table align="center" style="width:450px" class="text-primary">
+            <tr>
+                <td class="left-style" style="width:30%;">AuthorID:</td>
+                <td>
+                    <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:100px; display:inline;" />
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="Author.OwnerId" />
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Name:</td>
+                <td>
+                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="Author.Author" maxlength="255" style="width:300px; display:inline;" class="form-control rounded" />
+                    <a href="#" onclick="WikiName('Author_Author');" rel="noreferrer nofollow noopener external" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></a>
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Born:</td>
+                <td>
+                    <input tabindex="2" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:200px;" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Died:</td>
+                <td>
+                    <input tabindex="3" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:200px;" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="left-style">Description:</td>
+                <td>
+                    <textarea tabindex="4" oninput="setDirty();" asp-for="Author.Description" rows="10" cols="20" style="width:500px;" class="form-control rounded"></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center; padding-top:5px;">
+                    <button tabindex="5" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                        <span class="btn-save">Save</span>
+                    </button>
+                    <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_AddEditAuthorPartial" />
+}

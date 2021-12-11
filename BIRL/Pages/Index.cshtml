@@ -1,0 +1,74 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "BIRL";
+}
+
+<div class="text-center">
+    <h1 class="text-primary">Book Inventory and Reading List</h1>
+    <h4 class="text-info">Environment: @Model.Environment</h4>
+    <h4 class="text-info">Version: @Model.Version</h4>
+    @*<p>Learn about <a href="https://docs.microsoft.com/aspnet/core" target="_blank">building Web apps with ASP.NET Core</a>.</p>*@
+</div>
+<div>
+    <h3 class="text-center text-primary">Database Statistics</h3>
+    <table class="center" style="width:25%; border:2px solid;">
+        <thead>
+            <tr style="border-bottom:2px solid;">
+                <th>Table</th>
+                <th>Rows</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>BOOKS</td>
+                <td>@Model.NumBooks</td>
+            </tr>
+            <tr>
+                <td>AUTHORS</td>
+                <td>@Model.NumAuthors</td>
+            </tr>
+            <tr>
+                <td>LISTS</td>
+                <td>@Model.NumLists</td>
+            </tr>
+            <tr>
+                <td>GENRES</td>
+                <td>@Model.NumGenres</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="text-center mt-3">
+    @{
+        if (User.IsInRole(Constants.AdministratorsRole))
+        {
+            <a asp-area="Identity" asp-page="/Admin/Index">User Administration</a>
+        }
+        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+        {
+            <div style="width:30%; margin-left:auto; margin-right:auto;">
+                <form method="get" id="formDataOwner" class="form-inline px-1 py-1">
+                    <label asp-for="DataOwner" class="control-label mr-1"></label>
+                    <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="DataOwnerChanged();" class="form-control form-control-sm rounded" style="width:12em;">
+                        <option value="All">All</option>
+                    </select>
+                </form>
+            </div>
+        }
+    }
+</div>
+@section Scripts {
+    <script type="text/javascript">
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+
+        function DataOwnerChanged() {
+            $('#formDataOwner').submit();
+        }
+
+        $(document).ready(function () {
+            bcDataOwnerChanged.postMessage('Refresh');
+        });
+
+    </script>
+}

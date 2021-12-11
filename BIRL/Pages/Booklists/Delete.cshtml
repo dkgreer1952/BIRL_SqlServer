@@ -1,0 +1,70 @@
+﻿@page "{OwnerId}/{Name}"
+@model BIRL.Pages.Booklists.DeleteModel
+@{
+    ViewData["Title"] = "Delete Booklist";
+}
+@section styles {
+    <style type="text/css">
+        .leftstyle {
+            text-align: right;
+            padding-right: .5em;
+            width: 50%;
+        }
+
+        .urlwidth {
+            min-width: 90%;
+            width: 40em;
+        }
+    </style>
+}
+<partial name="_BasePagePartial" />
+<div>
+    <h2 class="text-center">Confirm Delete Booklist</h2>
+    <form method="post">
+        <table align="center" style="width:100%;" class="text-primary">
+            <tr>
+                <td class="leftstyle">List Name:</td>
+                <td>
+                    <input tabindex="1" readonly="readonly" asp-for="booklist.Name" style="width:100px; display:inline;" class="form-control rounded" />
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="booklist.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="booklist.OwnerId" />
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td class="leftstyle">Description:</td>
+                <td>
+                    <input tabindex="2" disabled="disabled" asp-for="booklist.Description" style="width:300px;" maxlength="255" class="form-control rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td class="leftstyle">URL:</td>
+                <td>
+                    <input tabindex="3" type="url" spellcheck="false" disabled="disabled" asp-for="booklist.ListUrl" oninput="setDirty();" maxlength="255" class="form-control urlwidth rounded" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button tabindex="4" onclick="setNoClick();" class="btn btn-danger btn-sm rounded mr-2">
+                        <span class="btn-delete">Delete</span>
+                    </button>
+                    <a href="#!" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</a>
+                </td>
+            </tr>
+        </table>
+
+    </form>
+</div>
+@section Scripts {
+    <script type="text/javascript">
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

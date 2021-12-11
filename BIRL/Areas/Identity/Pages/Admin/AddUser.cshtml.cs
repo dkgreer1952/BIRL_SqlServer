@@ -1,0 +1,168 @@
+using System.ComponentModel.DataAnnotations;
+using System.Data.Common;
+using System.Linq;
+using System.Threading.Tasks;
+using BIRL.Authorization;
+using BIRL.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace BIRL.Areas.Identity.Pages.Admin
+{
+
+    [Authorize(Roles = Constants.AdministratorsRole)]
+    public class AddUserModel : PageModel
+    {
+        [BindProperty(SupportsGet = true)]
+        [Required]
+        [Display(Name = "UserName")]
+        public string UserName { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        [EmailAddress]
+        [Display(Name = "Email")]
+        public string Email { get; set; }
+
+        [Phone]
+        [BindProperty(SupportsGet = true)]
+        [Display(Name = "Phone number")]
+        public string Phone { get; set; }
+
+        [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [DataType(DataType.Password)]
+        [Required]
+        [BindProperty(SupportsGet = true)]
+        [Display(Name = "Password")]
+        public string Password { get; set; }
+
+        [DataType(DataType.Password)]
+        [Display(Name = "Confirm password")]
+        [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+        public string ConfirmPassword { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public bool chkInAdministrators { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public bool chkInManagers { get; set; }
+
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly BIRLContext _context;
+        public AddUserModel(UserManager<IdentityUser> userManager, BIRLContext context)
+        {
+            _userManager = userManager;
+            _context = context;
+        }
+
+        public void OnGet()
+        {
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            var user = new IdentityUser { UserName = UserName, Email = Email };
+
+            if (user != null)
+            {
+                var result = await _userManager.CreateAsync(user, Password);
+
+                if(result.Succeeded)
+                {
+                    //Create a set of templated configuration records in BIRLCONFIG for this user
+
+                    foreach (var config in _context.Birlconfig.Where(c => c.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Birlconfig.Add(new Birlconfig
+                        {
+                            Configcategory = config.Configcategory,
+                            ConfigKey = config.ConfigKey,
+                            ConfigValue = config.ConfigValue,
+                            Sortdir = config.Sortdir,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Genres.Add(new Genres
+                        {
+                            Genre = genre.Genre,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Lists.Add(new Lists
+                        {
+                            Name = list.Name,
+                            Description = list.Description,
+                            ListUrl = list.ListUrl,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    try
+                    {
+                        _context.SaveChanges();
+                    }
+                    catch (DbException ex)
+                    {
+                        ModelState.AddModelError(string.Empty, ex.Message);
+                        return Page();
+                    }
+
+                }
+
+                if (result.Succeeded)
+                {
+                    var emailcode = await _userManager.GenerateChangeEmailTokenAsync(user, Email);
+                    result = await _userManager.ChangeEmailAsync(user, Email, emailcode);
+                }
+
+                if (result.Succeeded)
+                {
+                    var phonecode = await _userManager.GenerateChangePhoneNumberTokenAsync(user, Phone);
+                    result = await _userManager.ChangePhoneNumberAsync(user, Phone, phonecode);
+                }
+
+                if (result.Succeeded)
+                {
+                    if (chkInAdministrators)
+                    {
+                        result = await _userManager.AddToRoleAsync(user, Constants.AdministratorsRole);
+                    }
+
+                    if (chkInManagers)
+                    {
+                        result = await _userManager.AddToRoleAsync(user, Constants.ManagersRole);
+                    }
+                }
+
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+
+                    return Page();
+                }
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, $"Could not create user: {UserName}");
+                return Page();
+            }
+
+            return RedirectToPage("./Index");
+        }
+    }
+}

@@ -1,53 +1,52 @@
-using System;
-using BIRL.Authorization;
+global using System;
+global using BIRL.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace BIRL
+namespace BIRL;
+
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
+        var host = CreateHostBuilder(args).Build();
+        using (var scope = host.Services.CreateScope())
         {
-            var host = CreateHostBuilder(args).Build();
-            using (var scope = host.Services.CreateScope())
+            var services = scope.ServiceProvider;
+
+            try
             {
-                var services = scope.ServiceProvider;
+                //For development only, you can use user-secrets to store a password if desired
+                // requires using Microsoft.Extensions.Configuration;
+                //var config = host.Services.GetRequiredService<IConfiguration>();
 
-                try
-                {
-                    //For development only, you can use user-secrets to store a password if desired
-                    // requires using Microsoft.Extensions.Configuration;
-                    //var config = host.Services.GetRequiredService<IConfiguration>();
+                // Set password with the Secret Manager tool.
+                // dotnet user-secrets set adminUserPW <pw>
 
-                    // Set password with the Secret Manager tool.
-                    // dotnet user-secrets set adminUserPW <pw>
+                //var adminUserPw = config["adminUserPW"];
 
-                    //var adminUserPw = config["adminUserPW"];
+                var adminUserPw = "BIRLAdminchangeme2!";
 
-                    var adminUserPw = "BIRLAdminchangeme2!";
+                BIRLRoles.Initialize(services, adminUserPw).Wait();
 
-                    BIRLRoles.Initialize(services, adminUserPw).Wait();
-
-                    Models.SeedData.Initialize(services).Wait();
-                }
-                catch (Exception ex)
-                {
-                    var logger = services.GetRequiredService<ILogger<Program>>();
-                    logger.LogError(ex, $"Database error: {ex.Message}");
-                }
+                Models.SeedData.Initialize(services).Wait();
             }
-
-            host.Run();
+            catch (Exception ex)
+            {
+                var logger = services.GetRequiredService<ILogger<Program>>();
+                logger.LogError(ex, $"Database error: {ex.Message}");
+            }
         }
 
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
+        host.Run();
     }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) =>
+        Host.CreateDefaultBuilder(args)
+            .ConfigureWebHostDefaults(webBuilder =>
+            {
+                webBuilder.UseStartup<Startup>();
+            });
 }

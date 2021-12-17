@@ -1,12 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Data.Common;
-using System.Linq;
 using System.Threading.Tasks;
-using BIRL.Authorization;
-using BIRL.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BIRL.Areas.Identity.Pages.Admin

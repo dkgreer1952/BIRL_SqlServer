@@ -46,42 +46,6 @@
 		<None Remove="wwwroot\lib\fonts\**" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<Content Remove="wwwroot\css\vssver.scc" />
-		<Content Remove="wwwroot\images\vssver.scc" />
-		<Content Remove="wwwroot\js\vssver.scc" />
-		<Content Remove="wwwroot\lib\jquery-validation-unobtrusive\vssver.scc" />
-		<Content Remove="wwwroot\lib\jquery-validation\dist\vssver.scc" />
-		<Content Remove="wwwroot\lib\jquery-validation\vssver.scc" />
-		<Content Remove="wwwroot\lib\jquery\dist\vssver.scc" />
-		<Content Remove="wwwroot\lib\jquery\vssver.scc" />
-		<Content Remove="wwwroot\vssver.scc" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<None Remove="Areas\Identity\Data\Migrations\vssver.scc" />
-		<None Remove="Areas\Identity\Data\vssver.scc" />
-		<None Remove="Areas\Identity\Pages\Account\Manage\vssver.scc" />
-		<None Remove="Areas\Identity\Pages\Account\vssver.scc" />
-		<None Remove="Areas\Identity\Pages\Admin\vssver.scc" />
-		<None Remove="Areas\Identity\Pages\vssver.scc" />
-		<None Remove="Areas\Identity\vssver.scc" />
-		<None Remove="Authorization\vssver.scc" />
-		<None Remove="Database\vssver.scc" />
-		<None Remove="Models\vssver.scc" />
-		<None Remove="mssccprj.scc" />
-		<None Remove="Pages\Authors\vssver.scc" />
-		<None Remove="Pages\Booklists\vssver.scc" />
-		<None Remove="Pages\Books\vssver.scc" />
-		<None Remove="Pages\Configuration\vssver.scc" />
-		<None Remove="Pages\Genres\vssver.scc" />
-		<None Remove="Pages\Reports\vssver.scc" />
-		<None Remove="Pages\Shared\vssver.scc" />
-		<None Remove="Pages\vssver.scc" />
-		<None Remove="Properties\PublishProfiles\vssver.scc" />
-		<None Remove="Properties\vssver.scc" />
-		<None Remove="vssver.scc" />
-	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />

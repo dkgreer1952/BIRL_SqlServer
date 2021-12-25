@@ -81,7 +81,7 @@
 
 	<ItemGroup>
 	  <None Update="_App_Offline.htm">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
 	</ItemGroup>
 

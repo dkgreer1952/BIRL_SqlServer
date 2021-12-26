@@ -32,22 +32,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="Pages\Errors\**" />
-		<Compile Remove="wwwroot\lib\bootstrap\**" />
-		<Compile Remove="wwwroot\lib\fonts\**" />
-		<Content Remove="Pages\Errors\**" />
-		<Content Remove="wwwroot\lib\bootstrap\**" />
-		<Content Remove="wwwroot\lib\fonts\**" />
-		<EmbeddedResource Remove="Pages\Errors\**" />
-		<EmbeddedResource Remove="wwwroot\lib\bootstrap\**" />
-		<EmbeddedResource Remove="wwwroot\lib\fonts\**" />
-		<None Remove="Pages\Errors\**" />
-		<None Remove="wwwroot\lib\bootstrap\**" />
-		<None Remove="wwwroot\lib\fonts\**" />
-	</ItemGroup>
-
-
-	<ItemGroup>
 		<PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />
 		<PackageReference Include="DotNetCore.NPOI" Version="1.2.3" />
 		<PackageReference Include="Google.Apis" Version="1.55.0" />

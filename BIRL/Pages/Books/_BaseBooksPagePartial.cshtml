@@ -21,7 +21,7 @@
         </div>
         <div class="row center" style="margin-top: 45px; width: 100%;">
             <partial name="_BasePagePartial" />
-            <div class="col-md-6 border-thin center" style="overflow: hidden; width:100%">
+            <div class="col-md border-thin center" style="overflow: hidden; width:100%">
                 <table style="width: 100%; margin-top: 5px;">
                     <tr>
                         <td style="width: 80%">
@@ -126,7 +126,7 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="left-style"><a href="#" style="cursor:help;" data-toggle="popover" data-trigger="focus" title="Examples of Valid ISBNs" data-html="true" data-content="ISBN 978-0-596-52068-7<br>ISBN-13: 978-0-596-52068-7<br>978-3-16-148410-0<br>ISBN-10 0-8129-7593-6<br>978-0-525-52049-8<br>978 0 596 52068 7<br>9780596520687<br>0-596-52068-9<br>0-9752298-0-X<br>9971-5-0210-0">ISBN</a></td>
+                                    <td class="left-style"><a href="#" style="cursor:help;" data-bs-toggle="popover" data-bs-trigger="focus" title="Examples of Valid ISBNs" data-bs-html="true" data-bs-content="ISBN 978-0-596-52068-7<br>ISBN-13: 978-0-596-52068-7<br>978-3-16-148410-0<br>ISBN-10 0-8129-7593-6<br>978-0-525-52049-8<br>978 0 596 52068 7<br>9780596520687<br>0-596-52068-9<br>0-9752298-0-X<br>9971-5-0210-0">ISBN</a></td>
                                     <td>
                                         <div class="search">
                                             <input asp-for="@Model.Book.Isbn" oninput="setDirty();" type="search" style="display: inline; width:200px;" tabindex="11" class="form-control form-control-sm searchTerm" />
@@ -151,7 +151,7 @@
                 </table>
 
             </div>
-            <div class="col-md-6 border-thin center" style="overflow: hidden; width:100%">
+            <div class="col-md border-thin center" style="overflow: hidden; width:100%">
                 <div style="width: 100%; margin: 5px auto 5px auto; border: solid thin;">
                     <table cellpadding="5" class="book-info center">
                         <tr>
@@ -228,7 +228,7 @@
                                                     string placeholder = list.Added ? "Rank" : string.Empty;
                                                 }
                                                 <td style="width:200px;">
-                                                    <span title="@list.Description" data-toggle="tooltip" data-placement="left" data-html="true">@list.ListName</span>
+                                                    <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
                                                     <input type="hidden" name="@listname" value="@list.ListName" />
                                                     @{
                                                         if (list.Added)
@@ -294,14 +294,12 @@
     </form>
     @{ if (!string.IsNullOrEmpty(Model.msgInfo))
         {
-            <div id="InfoToast" class="toast show fade message" data-autohide="false">
+            <div id="InfoToast" class="toast show fade message" data-bs-autohide="false">
                 <div class="toast-header">
                     <i style="color:cornflowerblue; margin-right:5px;" class="fas fa-info-circle fa-2x"></i>
-                    <strong class="mr-auto">Google Information</strong>
+                    <strong class="me-auto">Google Information</strong>
                     <small>Info</small>
-                    <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
                 </div>
                 <div class="toast-body" style="white-space:pre-line;">@Model.msgInfo</div>
             </div>

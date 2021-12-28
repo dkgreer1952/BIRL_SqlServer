@@ -155,6 +155,7 @@ footer {
     /* Set the fixed height of the footer here */
     height: 20px;
     line-height: 20px; /* Vertically center the text there */
+    margin-left:5px;
 }
 
 .center {
@@ -197,8 +198,8 @@ footer {
     z-index: 2; /*Overlay the navbar*/
 }
 
-
-th > a:hover {
+/* No underlines on links within tables */
+table a {
     text-decoration: none;
 }
 
@@ -428,7 +429,8 @@ input[type="search"].searchTerm {
         color: white;
     }
 
-/* Tooltip */
+/* Tooltip color customizations */
+
 .tooltip > .tooltip-inner {
     background-color: var(--thumb-lumen);
     color: white;
@@ -437,14 +439,20 @@ input[type="search"].searchTerm {
     white-space: pre-line;
 }
 
-.bs-tooltip-auto[x-placement^=right] .arrow::before,
-.bs-tooltip-right .arrow::before {
-    border-right-color: var(--thumb-hover-lumen);
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--thumb-hover-lumen);
 }
 
-.bs-tooltip-auto[x-placement^=left] .arrow::before,
-.bs-tooltip-left .arrow::before {
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: var(--thumb-hover-lumen);
+}
+
+.tooltip.bs-tooltip-start .tooltip-arrow::before {
     border-left-color: var(--thumb-hover-lumen);
+}
+
+.tooltip.bs-tooltip-end .tooltip-arrow::before {
+    border-right-color: var(--thumb-hover-lumen);
 }
 
 .banner {

@@ -100,7 +100,7 @@
                 padding-left: 5px;
             }
 
-        .btn-link:hover {
+        .btn-link {
             text-decoration: none;
         }
     </style>
@@ -121,7 +121,7 @@
         <div class="form-group" style="margin-top: 45px;">
             <partial name="_BasePagePartial" />
             <div id="editfilters" style="margin-left: 5px;">
-                <table id="tblFilter" class="the-table rounded-table fixed_headers border-shadow">
+                <table id="tblFilter" class="table the-table rounded-table fixed_headers border-shadow">
                     @{
                         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
@@ -202,7 +202,7 @@
                     </tbody>
                 </table>
             </div>
-            <button onclick="ToggleOptions();" class="btn btn-primary btn-sm rounded  ml-2 mt-3">More Options</button>
+            <button onclick="ToggleOptions();" class="btn btn-primary btn-sm rounded m-lg-2">More Options</button>
             <input type="hidden" asp-for="showOptions" value="@Model.showOptions" />
 
             @{ string optionsdisplay = Model.showOptions.Equals("true") ? "display:table;" : "display:none;"; }

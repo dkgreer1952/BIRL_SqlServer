@@ -2,9 +2,9 @@
 @{ if (!string.IsNullOrEmpty(Model.ErrorMsg))
     {
         <div id="ErrorInfo" class="alert alert-danger alert-dismissible mb-0" role="alert" style="width: 100%;">
-            <button type="button" class="close" data-dismiss="alert">&times;</button>
+            <button type="button" class="close" data-bs-dismiss="alert">&times;</button>
             <span id="ErrorMsg">@Model.ErrorMsg</span>
-            <a href="#ErrorDetails" class="alert-link" data-toggle="collapse">Details</a>
+            <a href="#ErrorDetails" class="alert-link" data-bs-toggle="collapse">Details</a>
             <div id="ErrorDetails" class="alert alert-danger collapse" role="alert">
                 <span id="ErrorDetailsMsg">@Model.ErrorDetailsMsg</span>
             </div>

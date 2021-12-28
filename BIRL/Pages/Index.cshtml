@@ -43,32 +43,34 @@
     @{
         if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <a asp-area="Identity" asp-page="/Admin/Index">User Administration</a>
+            <a asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none">User Administration</a>
         }
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {
             <div style="width:30%; margin-left:auto; margin-right:auto;">
-                <form method="get" id="formDataOwner" class="form-inline px-1 py-1">
-                    <label asp-for="DataOwner" class="control-label mr-1"></label>
-                    <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="DataOwnerChanged();" class="form-control form-control-sm rounded" style="width:12em;">
-                        <option value="All">All</option>
-                    </select>
+                <form method="get" id="formDataOwner" class="row row-cols-sm-auto g-1 mt-1 mb-1 align-items-center">
+                    <label asp-for="DataOwner" class="col-12 mr-1"></label>
+                    <div class="col-12>">
+                        <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="DataOwnerChanged();" class="form-control form-control-sm rounded" style="width:12em;">
+                            <option value="All">All</option>
+                        </select>
+                    </div>
                 </form>
             </div>
         }
     }
 </div>
 @section Scripts {
-    <script type="text/javascript">
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+<script type="text/javascript">
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        function DataOwnerChanged() {
-            $('#formDataOwner').submit();
-        }
+    function DataOwnerChanged() {
+        $('#formDataOwner').submit();
+    }
 
-        $(document).ready(function () {
-            bcDataOwnerChanged.postMessage('Refresh');
-        });
+    $(document).ready(function () {
+        bcDataOwnerChanged.postMessage('Refresh');
+    });
 
-    </script>
+</script>
 }

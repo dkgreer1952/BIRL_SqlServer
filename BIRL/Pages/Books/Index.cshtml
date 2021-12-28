@@ -4,153 +4,154 @@
     ViewData["Title"] = Model.PageTitle;
 }
 @section styles {
-    <style type="text/css">
-        /* Hide specified table columns when display is less than 959px wide
-        ================================================== */
-        @@media all and (max-width: 959px) {
-            th.hidecol, td.hidecol {
-                display: none;
-                width: 0;
-                height: 0;
-                opacity: 0;
-                visibility: collapse;
-            }
-        }
-
-        /* Rank column is hidden by default.  It is shown only when Booklist is passed */
-        th.rank, td.rank {
+<style type="text/css">
+    /* Hide specified table columns when display is less than 959px wide
+            ================================================== */
+    @@media all and (max-width: 959px) {
+        th.hidecol, td.hidecol {
             display: none;
             width: 0;
             height: 0;
             opacity: 0;
             visibility: collapse;
         }
+    }
 
-        thead th {
-            vertical-align: bottom;
+    /* Rank column is hidden by default.  It is shown only when Booklist is passed */
+    th.rank, td.rank {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+
+    thead th {
+        vertical-align: bottom;
+    }
+
+        thead th a, tbody td a {
+            color: inherit;
         }
 
-            thead th a, tbody td a {
-                color: inherit;
-            }
+    tbody tr {
+        border-style: solid;
+        border-width: 2px;
+    }
 
-        tbody tr {
-            border-style: solid;
-            border-width: 2px;
+    .book_headers {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+        .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+            width: 4em;
         }
 
-        .book_headers {
-            width: 100%;
-            table-layout: fixed;
+        .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
+            width: 15em;
         }
 
-            .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
-                width: 4em;
+            .book_headers td:nth-child(2) > a {
+                white-space: pre-line;
             }
 
-            .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
-                width: 15em;
-            }
+        .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
+            width: 10em;
+        }
 
-                .book_headers td:nth-child(2) > a {
-                    white-space: pre-line;
-                }
+        .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
+            width: 7em;
+        }
 
-            .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
-                width: 10em;
-            }
+        .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
+            width: 5em;
+            overflow: hidden;
+        }
 
-            .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
-                width: 7em;
-            }
+        .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
+            width: 1.5em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
-                width: 5em;
-                overflow: hidden;
-            }
+        .book_headers td:nth-child(6) {
+            border-left: 1px solid gray;
+        }
 
-            .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
-                width: 1.5em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
+            width: 1.5em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(6) {
-                border-left: 1px solid gray;
-            }
+        .book_headers td:nth-child(7) {
+            border-left: 1px solid gray;
+        }
 
-            .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
-                width: 1.5em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(8), .book_headers th:nth-child(8) {
+            width: 1.5em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(7) {
-                border-left: 1px solid gray;
-            }
+        .book_headers td:nth-child(8) {
+            border-left: 1px solid gray;
+        }
 
-            .book_headers td:nth-child(8), .book_headers th:nth-child(8) {
-                width: 1.5em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(9), .book_headers th:nth-child(9) {
+            width: 1.5em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(8) {
-                border-left: 1px solid gray;
-            }
+        .book_headers td:nth-child(9) {
+            border-left: 1px solid gray;
+            border-right: 1px solid gray;
+        }
 
-            .book_headers td:nth-child(9), .book_headers th:nth-child(9) {
-                width: 1.5em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(10), .book_headers th:nth-child(10) {
+            width: 6em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(9) {
-                border-left: 1px solid gray;
-                border-right: 1px solid gray;
-            }
+        .book_headers td:nth-child(11), .book_headers th:nth-child(11) {
+            width: 6em;
+            text-align: center;
+        }
 
-            .book_headers td:nth-child(10), .book_headers th:nth-child(10) {
-                width: 6em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(12), .book_headers th:nth-child(12) {
+            width: 3em;
+            text-align: right;
+            padding-right: 10px;
+        }
 
-            .book_headers td:nth-child(11), .book_headers th:nth-child(11) {
-                width: 6em;
-                text-align: center;
-            }
+        .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
+            width: 1.5em;
+        }
 
-            .book_headers td:nth-child(12), .book_headers th:nth-child(12) {
-                width: 3em;
-                text-align: right;
-                padding-right: 10px;
-            }
+        /*Show multiple author and genre links on separate lines*/
+        .book_headers td > a {
+            display: block;
+        }
 
-            .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
-                width: 1.5em;
-            }
+    .scroll-area {
+        position: relative;
+        top: 82px;
+    }
 
-            /*Show multiple author and genre links on separate lines*/
-            .book_headers td > a {
-                display: block;
-            }
-
+    @@media (min-width: 768px) {
         .scroll-area {
             position: relative;
-            top: 82px;
+            top: 98px;
         }
+    }
 
-        @@media (min-width: 768px) {
-            .scroll-area {
-                position: relative;
-                top: 98px;
-            }
-        }
+    .footer {
+        margin-top: 65px;
+    }
 
-        .footer {
-            margin-top: 65px;
-        }
+    .tooltip > .tooltip-inner::after {
+        content: "…";
+    }
 
-        .tooltip > .tooltip-inner::after {
-            content: "…";
-        }
-    </style>
+</style>
 }
 
 <div class="fixed-headers birl_background border-primary" style="width:100%;">
@@ -169,7 +170,7 @@
         </form>
     </div>
     <div style="width: 100%; clear: both; text-align: center;">
-        <span class="badge badge-info rounded-pill mt-1" Style="float:right; font-size: medium;">@Model.NumBooks Books</span>
+        <span class="badge badge-info rounded-pill mt-1 bg-secondary" Style="float:right; font-size: medium;">@Model.NumBooks Books</span>
         @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
@@ -190,50 +191,75 @@
         <thead>
             @{
                 var d1 = new Dictionary<string, string> {
-                    {"sortOrder", ""},
-                    {"Search", @Model.Search}
-                };
+            {"sortOrder", ""},
+            {"Search", @Model.Search}
+            };
             }
 
             <tr>
-                @{ string css;
+                @{
+                    string css;
                     string rankclass = string.IsNullOrEmpty(Model.Booklist) ? "rank" : string.Empty;
                 }
                 @if (@Model.sortOrder == BooksModel.ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.BookIDSort;}
+                @{
+                    d1["sortOrder"] = @Model.BookIDSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">BookID</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.TitleSort;}
+                @{
+                    d1["sortOrder"] = @Model.TitleSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Title</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.AuthorSort;}
+                @{
+                    d1["sortOrder"] = @Model.AuthorSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Author</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Genre_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Genre_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.GenreSort;}
+                @{
+                    d1["sortOrder"] = @Model.GenreSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Genre</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Published_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Published_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.PublishedSort;}
+                @{
+                    d1["sortOrder"] = @Model.PublishedSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Published</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.HardcoverSort;}
+                @{
+                    d1["sortOrder"] = @Model.HardcoverSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Hardcover">H</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Paperback_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Paperback_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.PaperbackSort;}
+                @{
+                    d1["sortOrder"] = @Model.PaperbackSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Paperback">P</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Kindle_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Kindle_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.KindleSort;}
+                @{
+                    d1["sortOrder"] = @Model.KindleSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Kindle">K</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Nook_Asc_Sort) { css = "hidecol colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Nook_Desc_Sort) { css = "hidecol coldesc"; } else css = "hidecol";
-                @{d1["sortOrder"] = @Model.NookSort;}
+                @{
+                    d1["sortOrder"] = @Model.NookSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Nook">N</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Acquired_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Acquired_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.AcquiredSort;}
+                @{
+                    d1["sortOrder"] = @Model.AcquiredSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Acquired</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.ReadSort;}
+                @{
+                    d1["sortOrder"] = @Model.ReadSort;
+                }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Read</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Rank_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Rank_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.RankSort; }
+                @{
+                    d1["sortOrder"] = @Model.RankSort;
+                }
                 <th class="@css @rankclass"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Rank</a></th>
                 <th></th>
             </tr>
@@ -242,28 +268,29 @@
 </div>
 <div class="scroll-area">
     <partial name="_BasePagePartial" />
-    <table class="text-dark center book_headers table table-sm birl_background">
+    <table class="table table-sm text-dark center book_headers birl_background">
         <tbody>
-            @{ bool IsOdd = true;
+            @{
+                bool IsOdd = true;
                 if (Model.books != null)
                 {
                     var dBook = new Dictionary<string, string>
-                                    {
-                    {"BookID", ""},
-                    {"OwnerId", "" }
-                    };
+            {
+            {"BookID", ""},
+            {"OwnerId", "" }
+            };
 
                     var dAuthor = new Dictionary<string, string>
-                                    {
-                        {"AuthorID", "" },
-                        {"OwnerId", "" }
-                    };
+            {
+            {"AuthorID", "" },
+            {"OwnerId", "" }
+            };
 
                     var dGenre = new Dictionary<string, string>
-                                    {
-                        {"Genre", "" },
-                        {"OwnerId", "" }
-                    };
+            {
+            {"Genre", "" },
+            {"OwnerId", "" }
+            };
 
                     foreach (var book in Model.books)
                     {
@@ -287,7 +314,7 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <a href="#!" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-toggle="tooltip" data-placement="right" data-html="true">@book.Title</a>
+                                        <a href="#!" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true">@book.Title</a>
                                     }
                                     else
                                     {
@@ -336,15 +363,25 @@
                                 @book.Nook
                             </td>
                             <td>
-                                @{string aDate = book.Acquired == null ? string.Empty : ((DateTime)book.Acquired).ToString("MM/dd/yyyy");}
+                                @{
+                                    string aDate = book.Acquired == null ? string.Empty : ((DateTime)book.Acquired).ToString("MM/dd/yyyy");
+                                }
                                 @aDate
                             </td>
                             <td>
-                                @{aDate = book.Read == null ? string.Empty : ((DateTime)book.Read).ToString("MM/dd/yyyy");}
+                                @{
+                                    aDate = book.Read == null ? string.Empty : ((DateTime)book.Read).ToString("MM/dd/yyyy");
+                                }
                                 @aDate
                             </td>
-                            <td class="@rankclass">@{ if (book.Rank != 0)
-                                {@book.Rank}}</td>
+                            <td class="@rankclass">
+                                @{
+                                    if (book.Rank != 0)
+                                    {
+                                        @book.Rank
+                                    }
+                                }
+                            </td>
                             <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
                         </tr>
                         IsOdd = !IsOdd;
@@ -355,48 +392,48 @@
     </table>
 </div>
 @section Scripts {
-    <partial name="_LookUpsPartial" />
+<partial name="_LookUpsPartial" />
 
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
-        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+    var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        $(document).ready(function () {
-            $('[data-toggle="tooltip"]').tooltip();
-        });
+    $(document).ready(function () {
+        $('[data-bs-toggle="tooltip"]').tooltip();
+    });
 
-        $(function () {
-            $('[data-toggle="popover"]').popover()
-        });
+    $(function () {
+        $('[data-bs-toggle="popover"]').popover()
+    });
 
-        bcBooksRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcBooksRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcAuthorsRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcBookListRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcBookListRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcGenreRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcGenreRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        function FilterSelected() {
-            displayBusyIndicator();
-            $('#formFilter').submit();
-        };
+    function FilterSelected() {
+        displayBusyIndicator();
+        $('#formFilter').submit();
+    };
 
-    </script>
+</script>
 }

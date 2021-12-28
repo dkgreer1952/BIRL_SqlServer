@@ -13,6 +13,7 @@
             height: var(--table-height);
             margin-left: auto;
             margin-right: auto;
+            border: 1px solid black;
         }
 
         .fixed_headers {
@@ -74,10 +75,10 @@
             <input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
         </div>
     </form>
-    <span id="lblNumAuthors" class="badge badge-info rounded-pill" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumAuthors authors found</span>
+    <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-secondary" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumAuthors authors found</span>
 </div>
 <div>
-    <table class="the-table table-sm text-primary fixed_headers birl_background">
+    <table class="table table-sm the-table text-primary fixed_headers birl_background">
         <thead>
             <tr>
                 @{ string css;}

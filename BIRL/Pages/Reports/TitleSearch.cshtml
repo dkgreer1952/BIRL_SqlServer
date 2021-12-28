@@ -13,6 +13,7 @@
             height: var(--table-height);
             margin-left: auto;
             margin-right: auto;
+            border: 1px solid black;
         }
 
         .fixed_headers {
@@ -75,7 +76,7 @@
 }
 <div>
     <form method="get" id="formSearch">
-        <table style="width: 600px;" class="table-sm center text-dark">
+        <table style="width: 600px;" class="table table-sm center text-dark">
             <tr>
                 <td class="left-style" Style="width: 150px;">Enter Title Text</td>
                 <td>
@@ -94,7 +95,7 @@
         </table>
     </form>
     <div style="overflow: hidden; margin-top: 1em;">
-        <table id="tblBooks" class="the-table fixed_headers text-dark center birl_background">
+        <table id="tblBooks" class="table the-table fixed_headers text-dark center birl_background">
             @{
                 var d1 = new Dictionary<string, string> {
                     {"sortOrder", ""},

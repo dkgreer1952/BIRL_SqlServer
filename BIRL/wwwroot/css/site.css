@@ -135,8 +135,8 @@ body {
     --birl-bg-lumen: #cce6ff;
     --thumb-cerulean: #2FA4E7;
     --thumb-hover-cerulean: #1992d7;
-    --thumb-pulse: #A991D4;
-    --thumb-hover-pulse: #9476c9;
+    --thumb-pulse: #593196;
+    --thumb-hover-pulse: #482879;
     --thumb-spacelab: #446E9B;
     --thumb-hover-spacelab: #385b80;
     --thumb-lumen: #158CBA;
@@ -432,27 +432,27 @@ input[type="search"].searchTerm {
 /* Tooltip color customizations */
 
 .tooltip > .tooltip-inner {
-    background-color: var(--thumb-lumen);
+    background-color: var(--thumb-pulse);
     color: white;
-    border: 1px solid var(--thumb-hover-lumen);
+    border: 1px solid var(--thumb-hover-pulse);
     padding: 5px;
     white-space: pre-line;
 }
 
 .tooltip.bs-tooltip-top .tooltip-arrow::before {
-    border-top-color: var(--thumb-hover-lumen);
+    border-top-color: var(--thumb-hover-pulse);
 }
 
 .tooltip.bs-tooltip-bottom .tooltip-arrow::before {
-    border-bottom-color: var(--thumb-hover-lumen);
+    border-bottom-color: var(--thumb-hover-pulse);
 }
 
 .tooltip.bs-tooltip-start .tooltip-arrow::before {
-    border-left-color: var(--thumb-hover-lumen);
+    border-left-color: var(--thumb-hover-pulse);
 }
 
 .tooltip.bs-tooltip-end .tooltip-arrow::before {
-    border-right-color: var(--thumb-hover-lumen);
+    border-right-color: var(--thumb-hover-pulse);
 }
 
 .banner {
@@ -689,18 +689,18 @@ input[type=number] {
 ::-webkit-scrollbar-track {
     box-shadow: inset 0 0 5px grey;
     border-radius: 10px;
-    background: var(--birl-bg-lumen);
+    background: var(--birl-bg-pulse);
 }
 
 /* Handle */
 /* Colors from bootstrap btn-secondary background-color*/
 ::-webkit-scrollbar-thumb {
-    background: var(--thumb-lumen);
+    background: var(--thumb-pulse);
     border-radius: 10px;
 }
 
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--thumb-hover-lumen);
+        background-color: var(--thumb-hover-pulse);
     }
 /* End custom scroll bar styles*/

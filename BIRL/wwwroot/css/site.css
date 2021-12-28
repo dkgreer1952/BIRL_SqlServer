@@ -164,7 +164,7 @@ footer {
 }
 
 .birl_background {
-    background: var(--birl-bg-lumen);
+    background: var(--birl-bg-pulse);
 }
 
 /* Add a bottom border to each adjacent table within the bordered div, except the last table */

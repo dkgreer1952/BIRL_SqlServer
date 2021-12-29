@@ -68,14 +68,18 @@
     </style>
 
 }
-<div style="margin-top:15px;">
+<div style="margin-top:15px; width:36em; margin-left:auto; margin-right:auto;">
     <h3 class="text-center text-primary">Books by Author Report</h3>
-    <form method="post" id="theForm">
-        <div style="float: right; margin-right: 5px;" class="text-primary">
-            <input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
-        </div>
-    </form>
-    <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-secondary" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumAuthors authors found</span>
+        
+        <form method="post" id="theForm">
+            <table class="table table-sm" style="width:36em;">
+                <tr>
+                    <td style="width:25%"></td>
+                    <td style="width:50%; text-align:center;"><span id="lblNumAuthors" class="badge badge-info rounded-pill bg-secondary" style="font-size: medium; ">@Model.NumAuthors authors found</span></td>
+                    <td style="width:25%; text-align:right;"><input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" /></td>
+                </tr>
+            </table>
+        </form>
 </div>
 <div>
     <table class="table table-sm the-table text-primary fixed_headers birl_background">

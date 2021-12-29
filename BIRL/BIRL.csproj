@@ -18,8 +18,9 @@
 		<Copyright>© 2020 by Keith Greer</Copyright>
 		<PackageIcon>BIRL.png</PackageIcon>
 		<PackageId>BIRL (SQL Server Version)</PackageId>
-		<Version>1.6.1</Version>
+		<Version>1.7.0</Version>
 		<UserSecretsId>3ef0b14e-e8fa-4eb2-85cd-73507e34b273</UserSecretsId>
+		<PackageReleaseNotes>Upgraded Bootstrap to 5.1.3</PackageReleaseNotes>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">

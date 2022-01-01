@@ -60,7 +60,7 @@ public class Book
         Published = inBook.Published;
         Isbn = inBook.Isbn;
         Comments = inBook.Comments;
-        Description = inBook.Description;
+        Description = inBook.Description.Length > 400 ? inBook.Description[0..400] + "…" : inBook.Description;
         ThumbnailUrl = inBook.ThumbnailUrl;
         PreviewUrl = inBook.PreviewUrl;
         Moddate = inBook.Moddate;

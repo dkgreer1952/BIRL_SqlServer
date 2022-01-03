@@ -97,6 +97,8 @@ public class RegisterModel : PageModel
                     });
                 }
 
+                //Add a set of genres to kick start the user
+
                 foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
                 {
                     _context.Genres.Add(new Genres
@@ -106,6 +108,7 @@ public class RegisterModel : PageModel
                     });
                 }
 
+                //Add a set of booklists
 
                 foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
                 {

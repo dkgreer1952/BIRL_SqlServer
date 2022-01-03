@@ -85,7 +85,6 @@ public partial class EmailModel : PageModel
         if (Input.NewEmail != email)
         {
             var code = await _userManager.GenerateChangeEmailTokenAsync(user, Input.NewEmail);
-
             await _userManager.ChangeEmailAsync(user, Input.NewEmail, code);
         }
 

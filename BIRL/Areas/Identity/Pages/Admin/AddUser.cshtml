@@ -5,8 +5,8 @@
     ViewData["Title"] = "Add User";
 }
 @section styles {
-    <style type="text/css">
-    </style>
+<style type="text/css">
+</style>
 }
 <div>
     <form id="formadduser" method="post" class="" style="width:50%; margin-left:auto; margin-right:auto;">
@@ -14,29 +14,29 @@
         <hr />
         <div class="row">
             <div class="col-md-6">
-                <div class="form-group">
-                    <label asp-for="UserName"></label>
+                <div class="form-floating">
                     <input asp-for="UserName" class="form-control" />
+                    <label asp-for="UserName" class="form-label"></label>
                     <span asp-validation-for="UserName" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <label asp-for="Email"></label>
+                <div class="form-floating">
                     <input asp-for="Email" class="form-control" />
+                    <label asp-for="Email" class="form-label"></label>
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <label asp-for="Phone"></label>
-                    <input asp-for="Phone" class="form-control" />
+                <div class="form-floating">
+                    <input asp-for="Phone" class="form-control"data-val-regex="Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX" />
+                    <label asp-for="Phone" class="form-label"></label>
                     <span asp-validation-for="Phone" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <label asp-for="Password"></label>
+                <div class="form-floating">
                     <input asp-for="Password" class="form-control" />
+                    <label asp-for="Password" class="form-label"></label>
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <label asp-for="ConfirmPassword"></label>
+                <div class="form-floating">
                     <input asp-for="ConfirmPassword" class="form-control" />
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
                     <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                 </div>
             </div>
@@ -65,7 +65,7 @@
     </form>
 </div>
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+<partial name="_ValidationScriptsPartial" />
 <script type="text/javascript">
     function Cancel() {
         window.location = './Index';

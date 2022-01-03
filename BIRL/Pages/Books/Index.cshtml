@@ -158,7 +158,7 @@
             <div class="mr-3" style="float: left;">
                 <div class="search">
                     <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" class="form-control form-control-sm searchTerm" style="width: 270px; display: inline;" />
-                    <button asp-page-handler="Search" class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+                    <button asp-page-handler="Search" class="searchButton bg-info" title="Find"><i class="fas fa-search"></i></button>
                     <input asp-page-handler="Export" type="image" class="ExcelButton" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
                     <input type="hidden" asp-for="sortOrder" />
                 </div>
@@ -166,11 +166,11 @@
         </form>
     </div>
     <div style="width: 100%; clear: both; text-align: center;">
-        <span class="badge badge-info rounded-pill mt-1 bg-secondary" Style="float:right; font-size: medium;">@Model.NumBooks Books</span>
+        <span class="badge badge-info rounded-pill mt-1 bg-info" Style="float:right; font-size: medium;">@Model.NumBooks Books</span>
         @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
-                <span class="badge badge-info rounded-pill mt-1" Style="font-size: medium;">@Model.FilterDescription</span>
+                <span class="badge badge-info rounded-pill bg-info mt-1" Style="font-size: medium;">@Model.FilterDescription</span>
             }
             else
             {

@@ -4,13 +4,13 @@
     ViewData["Title"] = "Add Genre";
 }
 @section styles {
-    <style type="text/css">
-        .leftstyle {
-            text-align: right;
-            padding-right: .5em;
-            width: 50%;
-        }
-    </style>
+<style type="text/css">
+    .leftstyle {
+        text-align: right;
+        padding-right: .5em;
+        width: 50%;
+    }
+</style>
 }
 <partial name="_BasePagePartial" />
 <div>
@@ -19,32 +19,32 @@
     {
         <h3 class="text-center text-primary">Adding Genre for @Model.ConfigOwner</h3>
     }
-    <form method="post">
-        <table align="center" style="width:50%;" class="text-primary">
-            <tr>
-                <td class="leftstyle">Genre Name:</td>
-                <td>
-                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="@Model.genre.Genre" maxlength="25" style="width:220px;" class="form-control rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" style="text-align: center; padding-top:5px;">
-                    <button tabindex="2" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
-                        <span class="btn-save">Save</span>
-                    </button>
-                    <a href="#!" tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
-                </td>
-
-            </tr>
-        </table>
-
-    </form>
+    <div style="width:350px;" class="center">
+        <form method="post">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-floating mb-1">
+                        <input asp-for="genre.Genre" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();" maxlength="25" style="width:220px;" class="form-control rounded" />
+                        <label asp-for="genre.Genre" class="form-label"></label>
+                        <span asp-validation-for="genre.Genre" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button tabindex="2" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                    <span class="btn-save">Save</span>
+                </button>
+                <a href="#!" tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
 @section Scripts {
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        function Cancel() {
-            window.close();
-        };
-    </script>
+    function Cancel() {
+        window.close();
+    };
+<partial name="_ValidationScriptsPartial" />
+</script>
 }

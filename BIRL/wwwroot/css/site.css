@@ -7,6 +7,43 @@ nav.navbar {
     word-break: break-word;
 }
 
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/*Override bootstrap padding*/
+.container-fluid {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+body {
+    padding-top: 60px;
+    padding-bottom: 20px;
+    --birl-bg-pulse: #e6ccff;
+    --birl-bg-spacelab: #cce6ff;
+    --birl-bg-cerulean: #cce6ff;
+    --thumb-cerulean: #2FA4E7;
+    --thumb-hover-cerulean: #1992d7;
+    --thumb-pulse: #593196;
+    --thumb-hover-pulse: #482879;
+    --thumb-spacelab: #446E9B;
+    --thumb-hover-spacelab: #385b80;
+    font-family: 'Verdana' !important;
+}
+
+/* Set some basic padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
 /* For applying borders to table cells for diagnostic purposes */
 .diag-borders td, .diag-borders th {
     border-style: solid;
@@ -66,18 +103,6 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
     padding-right: 3px;
 }
 
-/* Sticky footer styles
--------------------------------------------------- */
-html {
-    font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
 .border-top {
     border-top: 1px solid #e5e5e5;
 }
@@ -93,57 +118,6 @@ html {
 button.accept-policy {
     font-size: 1rem;
     line-height: inherit;
-}
-
-/* Sticky footer styles
--------------------------------------------------- */
-html {
-    position: relative;
-    min-height: 100%;
-}
-
-/* Set some basic padding to keep content from hitting the edges */
-.body-content {
-    padding-left: 15px;
-    padding-right: 15px;
-}
-
-/*Override bootstrap padding*/
-.container-fluid {
-    padding-right: 0 !important;
-    padding-left: 0 !important;
-}
-
-body {
-    padding-top: 60px;
-    padding-bottom: 20px;
-    --birl-bg-pulse: #e6ccff;
-    --birl-bg-spacelab: #cce6ff;
-    --birl-bg-cerulean: #cce6ff;
-    --birl-bg-lumen: #cce6ff;
-    --thumb-cerulean: #2FA4E7;
-    --thumb-hover-cerulean: #1992d7;
-    --thumb-pulse: #593196;
-    --thumb-hover-pulse: #482879;
-    --thumb-spacelab: #446E9B;
-    --thumb-hover-spacelab: #385b80;
-    --thumb-lumen: #158CBA;
-    --thumb-hover-lumen: #117298;
-    font-family: 'Verdana' !important;
-    margin-bottom: 60px;
-}
-
-footer {
-    position: relative;
-    bottom: 0;
-    margin-top: 10px;
-    padding-top: 10px;
-    width: 100%;
-    white-space: nowrap;
-    /* Set the fixed height of the footer here */
-    height: 20px;
-    line-height: 20px; /* Vertically center the text there */
-    margin-left:5px;
 }
 
 .center {

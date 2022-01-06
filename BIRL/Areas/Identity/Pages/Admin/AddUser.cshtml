@@ -15,27 +15,27 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="form-floating">
-                    <input asp-for="UserName" class="form-control" />
+                    <input asp-for="UserName" class="form-control"  placeholder="UserName"/>
                     <label asp-for="UserName" class="form-label"></label>
                     <span asp-validation-for="UserName" class="text-danger"></span>
                 </div>
                 <div class="form-floating">
-                    <input asp-for="Email" class="form-control" />
+                    <input asp-for="Email" class="form-control" placeholder="Email" />
                     <label asp-for="Email" class="form-label"></label>
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
                 <div class="form-floating">
-                    <input asp-for="Phone" class="form-control"data-val-regex="Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX" />
+                    <input asp-for="Phone" class="form-control" placeholder="Phone" data-val-regex="Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX" />
                     <label asp-for="Phone" class="form-label"></label>
                     <span asp-validation-for="Phone" class="text-danger"></span>
                 </div>
                 <div class="form-floating">
-                    <input asp-for="Password" class="form-control" />
+                    <input asp-for="Password" class="form-control" placeholder="Password" />
                     <label asp-for="Password" class="form-label"></label>
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 <div class="form-floating">
-                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="Password"  />
                     <label asp-for="ConfirmPassword" class="form-label"></label>
                     <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                 </div>

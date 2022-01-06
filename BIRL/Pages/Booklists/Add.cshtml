@@ -4,18 +4,12 @@
     ViewData["Title"] = "Add Booklist";
 }
 @section styles {
-    <style type="text/css">
-        .leftstyle {
-            text-align: right;
-            padding-right: .5em;
-            width: 50%;
-        }
-
-        .urlwidth {
-            min-width: 90%;
-            width: 40em;
-        }
-    </style>
+<style type="text/css">
+    .urlwidth {
+        min-width: 90%;
+        width: 40em;
+    }
+</style>
 }
 <partial name="_BasePagePartial" />
 <div>
@@ -24,43 +18,46 @@
     {
         <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>
     }
-    <form method="post">
-        <table align="center" style="width:100%;" class="text-primary">
-            <tr>
-                <td class="leftstyle">List Name:</td>
-                <td>
-                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="booklist.Name" maxlength="10" style="width:100px;" class="form-control rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td class="leftstyle">Description:</td>
-                <td>
-                    <input tabindex="2" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:300px;" maxlength="255" class="form-control rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td class="leftstyle">URL:</td>
-                <td>
-                    <input tabindex="3" type="url" spellcheck="false" asp-for="booklist.ListUrl" maxlength="255" oninput="setDirty();" maxlength="255" class="form-control urlwidth rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" style="text-align: center; padding-top:5px;">
-                    <button tabindex="4" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
-                        <span class="btn-save">Save</span>
-                    </button>
-                    <a href="#!" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
-                </td>
-            </tr>
-        </table>
-
-    </form>
+    <div style="width:600px;" class="center">
+        <form method="post">
+            <div class="row row-cols-sm-2">
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="booklist.Name" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="10" style="width:100px;" class="form-control rounded" />
+                        <label asp-for="booklist.Name" class="form-label"></label>
+                        <span asp-validation-for="booklist.Name" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto"></div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="booklist.Description" tabindex="2" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" maxlength="255" class="form-control rounded" />
+                        <label asp-for="booklist.Description" class="form-label"></label>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto"></div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="booklist.ListUrl" tabindex="3" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" maxlength="255" class="form-control urlwidth rounded" />
+                        <label asp-for="booklist.ListUrl" class="form-label"></label>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button tabindex="4" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                    <span class="btn-save">Save</span>
+                </button>
+                <a href="#!" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
 @section Scripts {
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        function Cancel() {
-            window.close();
-        };
-    </script>
+    function Cancel() {
+        window.close();
+    };
+<partial name="_ValidationScriptsPartial" />
+</script>
 }

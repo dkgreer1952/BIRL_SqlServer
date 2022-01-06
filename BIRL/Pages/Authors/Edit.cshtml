@@ -9,59 +9,70 @@
         Last modified: @Model.Author.Moddate
     </div>
     <input id="txtDirty" name="txtDirty" type="hidden" value="false" />
-    <form method="post">
-        <table align="center" style="width:450px" class="text-primary">
-            <tr>
-                <td class="left-style" style="width:30%;">AuthorID:</td>
-                <td>
-                    <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:100px; display:inline;" />
-                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                    {
-                        <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
-                    }
-                    else
-                    {
-                        <input type="hidden" asp-for="Author.OwnerId" />
-                    }
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style">Name:</td>
-                <td>
-                    <input autofocus tabindex="1" oninput="setDirty();" asp-for="Author.Author" maxlength="255" style="width:300px; display:inline;" class="form-control rounded" />
-                    <a href="#" onclick="WikiName('Author_Author');" rel="noreferrer nofollow noopener external" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></a>
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style">Born:</td>
-                <td>
-                    <input tabindex="2" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:200px;" class="form-control rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style">Died:</td>
-                <td>
-                    <input tabindex="3" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:200px;" class="form-control rounded" />
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style">Description:</td>
-                <td>
-                    <textarea tabindex="4" oninput="setDirty();" asp-for="Author.Description" rows="10" cols="20" style="width:500px;" class="form-control rounded"></textarea>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" style="text-align: center; padding-top:5px;">
-                    <button tabindex="5" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
-                        <span class="btn-save">Save</span>
-                    </button>
-                    <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
-                </td>
-            </tr>
-        </table>
-    </form>
+    <div style="width:620px;" class="container center py-4">
+        <form method="post">
+            <div class="row row-cols-sm-2">
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                        <label asp-for="Author.AuthorId" class="form-label"></label>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                            <label asp-for="Author.OwnerId" class="form-label"></label>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Author.OwnerId" />
+                        }
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="Author.Author" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="255" style="width:270px;" class="form-control rounded" />
+                        <label asp-for="Author.Author" class="form-label"></label>
+                        <span asp-validation-for="Author.Author" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1" style="padding-top:15px; padding-bottom:15px">
+                        <a href="#" onclick="WikiName('Author_Author');" rel="noreferrer nofollow noopener external" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="Author.Born" tabindex="2" placeholder="Born" oninput="setDirty();" maxlength="25" style="width:100px;" class="form-control rounded" />
+                        <label asp-for="Author.Born" class="form-label"></label>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <input asp-for="Author.Died" tabindex="3" placeholder="Died" oninput="setDirty();" maxlength="25" style="width:100px;" class="form-control rounded" />
+                        <label asp-for="Author.Died" class="form-label"></label>
+                    </div>
+                </div>
+                <div class="col-sm ml-auto">
+                    <div class="form-floating mb-1">
+                        <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px; width:600px;" class="form-control rounded"></textarea>
+                        <label asp-for="Author.Description" class="form-label"></label>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button tabindex="5" onclick="setNoClick();" class="btn btn-primary btn-sm rounded mr-2">
+                    <span class="btn-save">Save</span>
+                </button>
+                <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
 
 @section Scripts {
-    <partial name="_AddEditAuthorPartial" />
+<partial name="_AddEditAuthorPartial" />
+<partial name="_ValidationScriptsPartial" />
 }

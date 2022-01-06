@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
 
@@ -10,6 +11,8 @@ public partial class Authors
     }
 
     public int AuthorId { get; set; }
+
+    [Required]
     public string Author { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }

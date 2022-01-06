@@ -13,8 +13,6 @@ public partial class Books
     }
 
     public int BookId { get; set; }
-
-    [Required]
     public string Title { get; set; }
     public string Edition { get; set; }
     public string FirstPublished { get; set; }

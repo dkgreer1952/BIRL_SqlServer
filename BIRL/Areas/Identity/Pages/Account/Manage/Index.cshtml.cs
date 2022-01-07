@@ -56,17 +56,18 @@ public class IndexModel : PageModel
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         /// 
-        /*
-            \s*?                             #Eat leading whitespace
-            \(*? ([0 - 9]{3})\)*?            #Area code, parentheses optional
-            ([-. ])*?([0 - 9]{3})([-. ])*?   #Prefix, -, ., or space optional
-            ([0 - 9]{4})                     #suffix
-            \s *?                            #Eat trailing whitespace
-            (? !.)                           #Fail if too long";
-        */
+    /*
+    \s*?                             #Eat leading whitespace
+    \(*? ([0 - 9]{3})\)*?            #Area code, parentheses optional
+    ([-. ])*?([0 - 9]{3})([-. ])*?   #Prefix, -, ., or space optional
+    ([0 - 9]{4})                     #suffix
+    |(\d*)                           #or all numeric
+    \s *?                            #Eat trailing whitespace
+    (? !.)                           #Fail if too long";
+    */
 
         [Phone]
-        [RegularExpression(@"^\s*?\(*?([0-9]{3})\)*?([-. ])*?([0-9]{3})([-. ])*?([0-9]{4})\s*?(?!.)")]
+        [RegularExpression(@"^\s*?\(*?([0-9]{3})\)*?([-. ])*?([0-9]{3})([-. ])*?([0-9]{4})|(\d*)\s*?(?!.)", ErrorMessage = "Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX, or all numeric")]
         [Display(Name = "Phone number")]
         public string PhoneNumber { get; set; }
     }

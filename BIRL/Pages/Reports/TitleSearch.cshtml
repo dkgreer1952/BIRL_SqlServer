@@ -4,123 +4,124 @@
     ViewData["Title"] = "Title Search";
 }
 @section styles {
-    <style type="text/css">
+<style type="text/css">
 
-        .the-table {
-            --table-width: 1250px; /* Sum of column widths*/
-            --table-height: 500px;
-            width: var(--table-width);
+    .the-table {
+        --table-width: 1250px; /* Sum of column widths*/
+        --table-height: 500px;
+        width: var(--table-width);
+        height: var(--table-height);
+        margin-left: auto;
+        margin-right: auto;
+        border: 1px solid black;
+    }
+
+    .fixed_headers {
+        margin-top: 20px;
+        width: 100%;
+        max-width: var(--table-width);
+        table-layout: fixed;
+        overflow: scroll;
+        border-collapse: collapse;
+        margin-left: auto;
+        margin-right: auto;
+        border-width: 1px;
+        border-style: solid;
+    }
+
+        .fixed_headers thead tr {
+            display: block;
+            max-width: calc(var(--table-width) - 21px); /*Adjust header width to allow for scroll bar width*/
+        }
+
+        .fixed_headers tbody {
+            display: block;
+            overflow: auto;
             height: var(--table-height);
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid black;
-        }
-
-        .fixed_headers {
-            margin-top: 20px;
             width: 100%;
-            max-width: var(--table-width);
-            table-layout: fixed;
-            overflow: scroll;
-            border-collapse: collapse;
-            margin-left: auto;
-            margin-right: auto;
-            border-width: 1px;
-            border-style: solid;
+            vertical-align: text-top;
         }
 
-            .fixed_headers thead tr {
-                display: block;
-                max-width: calc(var(--table-width) - 21px); /*Adjust header width to allow for scroll bar width*/
-            }
-
-            .fixed_headers tbody {
-                display: block;
-                overflow: auto;
-                height: var(--table-height);
-                width: 100%;
-                vertical-align: text-top;
-            }
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 200px;
-            }
-
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 200px;
-            }
-
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 200px;
-            }
-
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                width: 500px;
-            }
-
-            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-                width: 125px;
-                text-align:center;
-            }
-
-            .fixed_headers td {
-                vertical-align: top;
-            }
-
-        thead th a, tbody td a {
-            color: inherit;
+        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+            width: 200px;
         }
-    </style>
+
+        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+            width: 200px;
+        }
+
+        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+            width: 200px;
+        }
+
+        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+            width: 500px;
+        }
+
+        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+            width: 125px;
+            text-align: center;
+        }
+
+        .fixed_headers td {
+            vertical-align: top;
+        }
+
+    thead th a, tbody td a {
+        color: inherit;
+    }
+</style>
 
 }
 <div>
     <form method="get" id="formSearch">
-        <table style="width: 600px;" class="table table-sm center text-dark">
-            <tr>
-                <td class="left-style" Style="width: 150px;">Enter Title Text</td>
-                <td>
-                    <div class="search">
-                        <input asp-for="Title" autofocus type="search" placeholder="Title keywords" style="width: 300px;" class="form-control form-control-sm searchTerm" />
-                        <button id="btnSearch" class="searchButton bg-info" title="Find"><i class="fas fa-search"></i></button>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style" style="width: 150px;">Author</td>
-                <td>
-                    <input asp-for="Author" placeholder="Optional" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
-                </td>
-            </tr>
-        </table>
+        <div style="width: 400px;" class="center mt-2">
+            <div class="search mb-1">
+                <input asp-for="Title" autofocus type="search" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
+                <button id="btnSearch" class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+            </div>
+            <div>
+                <input asp-for="Author" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
+            </div>
+        </div>
     </form>
     <div style="overflow: hidden; margin-top: 1em;">
         <table id="tblBooks" class="table the-table fixed_headers text-dark center birl_background">
             @{
                 var d1 = new Dictionary<string, string> {
-                    {"sortOrder", ""},
-                    {"Title", @Model.Title},
-                    {"Author", Model.Author }
-                };
+            {"sortOrder", ""},
+            {"Title", @Model.Title},
+            {"Author", Model.Author }
+            };
             }
             <thead>
                 <tr class="text-primary">
-                    @{string css; }
+                    @{
+                        string css;
+                    }
                     @if (@Model.sortOrder == TitleSearchModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == TitleSearchModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{d1["sortOrder"] = @Model.TitleSort;}
+                    @{
+                        d1["sortOrder"] = @Model.TitleSort;
+                    }
                     <th class="@css"><a asp-page="./TitleSearch" asp-all-route-data="d1">Title</a></th>
                     @if (@Model.sortOrder == TitleSearchModel.ColSort.ISBN_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == TitleSearchModel.ColSort.ISBN_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{d1["sortOrder"] = @Model.ISBNSort;}
+                    @{
+                        d1["sortOrder"] = @Model.ISBNSort;
+                    }
                     <th class="@css"><a asp-page="./TitleSearch" asp-all-route-data="d1">ISBN</a></th>
                     @if (@Model.sortOrder == TitleSearchModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == TitleSearchModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{d1["sortOrder"] = @Model.AuthorSort;}
+                    @{
+                        d1["sortOrder"] = @Model.AuthorSort;
+                    }
                     <th class="@css"><a asp-page="./TitleSearch" asp-all-route-data="d1">Author</a></th>
                     <th>Description</th>
                     <th>Cover</th>
                 </tr>
             </thead>
             <tbody>
-                @{ bool IsOdd = true;
+                @{
+                    bool IsOdd = true;
                     if (Model.Items != null)
                     {
                         foreach (var item in Model.Items)

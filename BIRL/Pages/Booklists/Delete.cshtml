@@ -23,13 +23,13 @@
     <div style="width:600px;" class="center">
         <form method="post">
            <div class="row row-cols-sm-2">
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input asp-for="booklist.Name" readonly="readonly" class="form-control rounded text-muted" style="width:100px;" />
                         <label asp-for="booklist.Name" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
@@ -42,14 +42,14 @@
                         }
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input autofocus disabled="disabled" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:400px;" class="form-control rounded" />
                         <label asp-for="booklist.Description" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto"></div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm"></div>
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input disabled="disabled" type="url" spellcheck="false" asp-for="booklist.ListUrl" maxlength="255" oninput="setDirty();" class="form-control urlwidth rounded" />
                         <label asp-for="booklist.ListUrl" class="form-label"></label>

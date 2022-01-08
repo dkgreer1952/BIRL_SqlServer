@@ -10,13 +10,13 @@
     <div style="width:620px;" class="center">
         <form method="post">
             <div class="row row-cols-sm-2">
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
                         <label asp-for="Author.AuthorId" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
@@ -29,26 +29,26 @@
                         }
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input asp-for="Author.Author" readonly="readonly" oninput="setDirty();" maxlength="255" style="width:270px;" class="form-control rounded" />
                         <label asp-for="Author.Author" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto"></div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm"></div>
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input readonly="readonly" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:100px;" class="form-control rounded" />
                         <label asp-for="Author.Born" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <input readonly="readonly" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:100px;" class="form-control rounded" />
                         <label asp-for="Author.Died" class="form-label"></label>
                     </div>
                 </div>
-                <div class="col-sm ml-auto">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
                         <textarea readonly="readonly" oninput="setDirty();" asp-for="Author.Description" style="height:200px; width:600px;" class="form-control rounded"></textarea>
                         <label asp-for="Author.Description" class="form-label"></label>

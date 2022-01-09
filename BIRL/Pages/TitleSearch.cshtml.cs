@@ -3,7 +3,7 @@ using System.Text;
 using BIRL_Lib;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace BIRL.Pages.Reports;
+namespace BIRL.Pages;
 
 public class SearchResult
 {

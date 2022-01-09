@@ -202,10 +202,21 @@
                     </tbody>
                 </table>
             </div>
-            <button onclick="ToggleOptions();" class="btn btn-primary btn-sm rounded m-lg-2">More Options</button>
             <input type="hidden" asp-for="showOptions" value="@Model.showOptions" />
 
-            @{ string optionsdisplay = Model.showOptions.Equals("true") ? "display:table;" : "display:none;"; }
+            @{
+                string optionsdisplay;
+                if (Model.showOptions.Equals("true"))
+                {
+                    optionsdisplay = "display:table;";
+                    <button onclick="ToggleOptions();" title="Less options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-up fa-2x text-primary" ></i></button>
+                }
+                else
+                {
+                    optionsdisplay = "display:none;";
+                    <button onclick="ToggleOptions();" title="More options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-down fa-2x text-primary" ></i></button>
+                }
+            }
             <div id="editoptions" style="width:95%; margin-left: 5px; @optionsdisplay">
                 <table style="width: 100%;">
                     <tr>

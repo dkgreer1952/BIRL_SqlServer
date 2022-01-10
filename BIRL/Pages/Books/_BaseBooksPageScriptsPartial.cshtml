@@ -44,6 +44,14 @@
     function setAction(theAction) {
         setNoClick();
         $('#action').val(theAction)
+
+        //If this is an ISBN search post, put a placeholder in the Title field
+        //to appease the Title Required client-side validation.  The search 
+        //should return the proper Title and replace the placeholder.
+        if(theAction == 'SearchISBN')
+        {
+            $('#Book_Title').val('Searching for Title');
+        };
     };
 
     function ListSelected() {

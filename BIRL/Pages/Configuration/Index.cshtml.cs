@@ -292,7 +292,7 @@ public class IndexModel : BasePageModel
             else if (Action.Equals("AddRow"))
             {
                 //Rows are zero-based.  Insert a row below this one
-                int iRow = int.Parse(Request.Form["RowNum"]);
+                int iRow = int.Parse(RowNum);
 
                 if (iRow == -1)
                 {
@@ -328,7 +328,7 @@ public class IndexModel : BasePageModel
             else if (Action.Equals("DelRow"))
             {
                 //Rows are zero-based.  Delete this row
-                int iRow = int.Parse(Request.Form["RowNum"]);
+                int iRow = int.Parse(RowNum);
 
                 FilterList.RemoveAt(iRow);
 
@@ -336,7 +336,7 @@ public class IndexModel : BasePageModel
             else if (Action.Equals("MoveRowUp"))
             {
                 //Rows are zero-based.  Move this row up
-                int iRow = int.Parse(Request.Form["RowNum"]);
+                int iRow = int.Parse(RowNum);
                 FilterList[iRow].FilterID = iRow - 1;
                 FilterList[iRow - 1].FilterID = iRow;
 
@@ -346,7 +346,7 @@ public class IndexModel : BasePageModel
             else if (Action.Equals("MoveRowDown"))
             {
                 //Rows are zero-based.  Move this row down
-                int iRow = int.Parse(Request.Form["RowNum"]);
+                int iRow = int.Parse(RowNum);
 
                 FilterList[iRow].FilterID = iRow + 1;
                 FilterList[iRow + 1].FilterID = iRow;

@@ -25,16 +25,16 @@
             <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.Name" readonly="readonly" class="form-control rounded text-muted" style="width:100px;" />
-                        <label asp-for="booklist.Name" class="form-label"></label>
+                        <input asp-for="booklist.Name" readonly="readonly" class="form-control form-control-sm rounded text-muted" style="width:100px;" />
+                        <label asp-for="booklist.Name" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
-                            <label asp-for="booklist.OwnerId" class="form-label"></label>
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="text-muted form-control form-control-sm rounded" style="width:200px;" />
+                            <label asp-for="booklist.OwnerId" class="form-label col-form-label-sm"></label>
                         }
                         else
                         {
@@ -44,15 +44,15 @@
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.Description" autofocus="autofocus" tabindex="1" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" class="form-control rounded" />
-                        <label asp-for="booklist.Description" class="form-label"></label>
+                        <input asp-for="booklist.Description" autofocus="autofocus" tabindex="1" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" class="form-control form-control-sm rounded" />
+                        <label asp-for="booklist.Description" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm"></div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListUrl" tabindex="2" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" class="form-control urlwidth rounded" />
-                        <label asp-for="booklist.ListUrl" class="form-label"></label>
+                        <input asp-for="booklist.ListUrl" tabindex="2" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" class="form-control urlwidth form-control-sm rounded" />
+                        <label asp-for="booklist.ListUrl" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
             </div>

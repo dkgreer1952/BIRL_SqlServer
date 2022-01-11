@@ -12,16 +12,16 @@
             <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
-                        <label asp-for="Author.AuthorId" class="form-label"></label>
+                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control form-control-sm rounded" style="width:200px;" />
+                        <label asp-for="Author.AuthorId" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
-                            <label asp-for="Author.OwnerId" class="form-label"></label>
+                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control form-control-sm rounded" style="width:200px;" />
+                            <label asp-for="Author.OwnerId" class="form-label col-form-label-sm"></label>
                         }
                         else
                         {
@@ -31,27 +31,27 @@
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.Author" readonly="readonly" oninput="setDirty();" maxlength="255" style="width:270px;" class="form-control rounded" />
-                        <label asp-for="Author.Author" class="form-label"></label>
+                        <input asp-for="Author.Author" readonly="readonly" oninput="setDirty();" maxlength="255" style="width:270px;" class="form-control form-control-sm rounded" />
+                        <label asp-for="Author.Author" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm"></div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:100px;" class="form-control rounded" />
-                        <label asp-for="Author.Born" class="form-label"></label>
+                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:100px;" class="form-control form-control-sm rounded" />
+                        <label asp-for="Author.Born" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:100px;" class="form-control rounded" />
-                        <label asp-for="Author.Died" class="form-label"></label>
+                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:100px;" class="form-control form-control-sm rounded" />
+                        <label asp-for="Author.Died" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <textarea readonly="readonly" oninput="setDirty();" asp-for="Author.Description" style="height:200px; width:600px;" class="form-control rounded"></textarea>
-                        <label asp-for="Author.Description" class="form-label"></label>
+                        <textarea readonly="readonly" oninput="setDirty();" asp-for="Author.Description" style="height:200px; width:600px;" class="form-control form-control-sm rounded"></textarea>
+                        <label asp-for="Author.Description" class="form-label col-form-label-sm"></label>
                     </div>
                 </div>
             </div>

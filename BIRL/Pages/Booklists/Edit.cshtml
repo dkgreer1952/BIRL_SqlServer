@@ -33,7 +33,7 @@
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
                             <label asp-for="booklist.OwnerId" class="form-label"></label>
                         }
                         else
@@ -56,7 +56,7 @@
                     </div>
                 </div>
             </div>
-            <div>
+            <div class="mt-2">
                 <button tabindex="4" onclick="setNoClick();" class="btn btn-primary btn-sm rounded me-2">
                     <span class="btn-save">Save</span>
                 </button>

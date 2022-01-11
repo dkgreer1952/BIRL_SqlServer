@@ -12,7 +12,7 @@
             <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
                         <label asp-for="Author.AuthorId" class="form-label"></label>
                     </div>
                 </div>
@@ -20,7 +20,7 @@
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;" />
                             <label asp-for="Author.OwnerId" class="form-label"></label>
                         }
                         else
@@ -55,7 +55,7 @@
                     </div>
                 </div>
             </div>
-            <div>
+            <div class="mt-2">
                 <button tabindex="5" onclick="setNoClick();" class="btn btn-danger btn-sm rounded me-2">
                     <span class="btn-delete">Delete</span>
                 </button>

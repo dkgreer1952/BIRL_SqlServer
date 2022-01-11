@@ -2,6 +2,8 @@
 @model BIRL.Pages.Genres.DeleteModel
 @{
     ViewData["Title"] = "Delete Genre";
+    const string elementclass = "form-control form-control-sm rounded text-muted";
+    const string labelclass = "form-label col-form-label-sm";
 }
 @section styles {
 <style type="text/css">
@@ -24,16 +26,16 @@
             <div class="row">
                 <div class="col-sm-6">
                     <div class="form-floating mb-1">
-                        <input asp-for="genre.Genre" readonly="readonly oninput="setDirty();" maxlength="25" style="width:220px;" class="form-control form-control-sm rounded" />
-                        <label asp-for="genre.Genre" class="form-label col-form-label-sm"></label>
+                        <input asp-for="genre.Genre" readonly="readonly oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
+                        <label asp-for="genre.Genre" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="genre.OwnerId" readonly="readonly" class="text-muted form-control form-control-sm rounded" style="width:200px;" />
-                            <label asp-for="genre.OwnerId" class="form-label col-form-label-sm"></label>
+                            <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass" style="width:200px;" />
+                            <label asp-for="genre.OwnerId" class="@labelclass"></label>
                         }
                         else
                         {

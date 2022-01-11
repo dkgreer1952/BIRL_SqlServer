@@ -2,6 +2,8 @@
 @model BIRL.Pages.Authors.AddModel
 @{
     ViewData["Title"] = "Add Author";
+    const string elementclass = "form-control form-control-sm rounded";
+    const string labelclass = "form-label col-form-label-sm";
 }
 <partial name="_BasePagePartial" />
 <div>
@@ -15,8 +17,8 @@
            <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.Author" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="255" style="width:270px;" class="form-control form-control-sm rounded" />
-                        <label asp-for="Author.Author" class="form-label col-form-label-sm"></label>
+                        <input asp-for="Author.Author" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="255" style="width:270px;" class="@elementclass" />
+                        <label asp-for="Author.Author" class="@labelclass"></label>
                         <span asp-validation-for="Author.Author" class="text-danger"></span>
                     </div>
                 </div>
@@ -27,20 +29,20 @@
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.Born" tabindex="2" placeholder="Born" oninput="setDirty();" maxlength="25" style="width:100px;" class="form-control form-control-sm rounded" />
-                        <label asp-for="Author.Born" class="form-label col-form-label-sm"></label>
+                        <input asp-for="Author.Born" tabindex="2" placeholder="Born" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                        <label asp-for="Author.Born" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.Died" tabindex="3" placeholder="Died" oninput="setDirty();" maxlength="25" style="width:100px;" class="form-control form-control-sm rounded" />
-                        <label asp-for="Author.Died" class="form-label col-form-label-sm"></label>
+                        <input asp-for="Author.Died" tabindex="3" placeholder="Died" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                        <label asp-for="Author.Died" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <textarea asp-for="Author.Description" tabindex="4" placeholder="Desciption" oninput="setDirty();" style="height:200px; width:600px;" class="form-control form-control-sm rounded"></textarea>
-                        <label asp-for="Author.Description" class="form-label col-form-label-sm"></label>
+                        <textarea asp-for="Author.Description" tabindex="4" placeholder="Desciption" oninput="setDirty();" style="height:200px; width:600px;" class="@elementclass"></textarea>
+                        <label asp-for="Author.Description" class="@labelclass"></label>
                     </div>
                 </div>
             </div>

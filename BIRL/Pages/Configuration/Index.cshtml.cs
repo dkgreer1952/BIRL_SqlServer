@@ -192,42 +192,24 @@ public class IndexModel : BasePageModel
                 //All filters for this user...
                 var qryFilters = from f in _context.Filters
                                  where f.OwnerId.Equals(FormOwner)
-                                 orderby f.FilterId
                                  select f;
 
                 try
                 {
-                    //Add or update filters first...
+                    //Delete all the filters for this user...
+                    _context.Filters.RemoveRange(qryFilters);
+
+                    //Add the filters from the form
 
                     foreach (var filter in FilterList)
                     {
-                        var dbFilter = qryFilters.Where(f => f.Description.Equals(filter.Description)).FirstOrDefault();
-
-                        if (dbFilter == null)
+                        _context.Filters.Add(new Filters
                         {
-                            _context.Filters.Add(new Filters
-                            {
-                                FilterId = filter.FilterID,
-                                Description = filter.Description,
-                                Filter = filter.Query,
-                                OwnerId = FormOwner
-                            });
-                        }
-                        else
-                        {
-                            dbFilter.FilterId = filter.FilterID;
-                            dbFilter.Filter = filter.Query;
-                        }
-                    }
-
-                    //Now delete any filters from the database that are no longer in FilterList
-
-                    foreach (var existingFilter in qryFilters)
-                    {
-                        if (!FilterList.Any(f => f.Description.Equals(existingFilter.Description)))
-                        {
-                            _context.Filters.Remove(existingFilter);
-                        }
+                            FilterId = filter.FilterID,
+                            Description = filter.Description,
+                            Filter = filter.Query,
+                            OwnerId = FormOwner
+                        });
                     }
 
                     //Update the column sort values

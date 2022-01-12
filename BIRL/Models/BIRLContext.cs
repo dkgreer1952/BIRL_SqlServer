@@ -506,7 +506,7 @@ public partial class BIRLContext : DbContext
 
         modelBuilder.Entity<Filters>(entity =>
         {
-            entity.HasKey(e => new { e.Description, e.OwnerId });
+            entity.HasKey(e => new { e.FilterId, e.OwnerId });
 
             entity.ToTable("FILTERS");
 

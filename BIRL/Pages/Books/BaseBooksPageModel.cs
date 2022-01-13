@@ -89,7 +89,9 @@ public class BaseBooksPageModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public BookListList AssignedLists { get; set; }
-    public List<string> NewAuthors { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string NewAuthors { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public string Mode { get; set; }
@@ -558,16 +560,14 @@ public class BaseBooksPageModel : BasePageModel
                             }
                             else
                             {
-                                if (NewAuthors == null)
-                                    NewAuthors = new List<string>();
-
-                                authorName = $"{authorLast}, {authorFirst} {authorMI}".Trim();
-
-                                if (!NewAuthors.Contains(authorName))
+                                if (a > 1)
                                 {
-                                    NewAuthors.Add(authorName);
+                                    NewAuthors += $";{authorName}";
                                 }
-
+                                else
+                                {
+                                    NewAuthors += authorName;
+                                }
                             }
                         }
                     }
@@ -649,7 +649,27 @@ public class BaseBooksPageModel : BasePageModel
 
             AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
         }
+
+        //Rebuild NewAuthors
+
+        string[] theAuthors = NewAuthors.Split(';');
+        NewAuthors = string.Empty;
+
+        int i = 0;
+        foreach (string author in theAuthors)
+        {
+            if (author != NewAuthor)
+            {
+                if (i > 0)
+                {
+                    NewAuthors += $";{author}";
+                }
+                else
+                {
+                    NewAuthors = author;
+                }
+                i++;
+            }
+        }
     }
-
-
 }

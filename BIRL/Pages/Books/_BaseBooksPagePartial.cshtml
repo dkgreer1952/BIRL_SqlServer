@@ -200,21 +200,23 @@
                             </td>
                         </tr>
                     </table>
-                    @if (Model.NewAuthors != null)
+                    @if (!string.IsNullOrEmpty(Model.NewAuthors))
                     {
                         <table id="tblNewAuthors" cellpadding="5" class="book-info center">
                             <caption>Add Author(s):</caption>
                             @{
-                                if (Model.NewAuthors != null)
+                                string[] arNewAuthors = Model.NewAuthors.Split(';');
+
+                                foreach (var newauthor in arNewAuthors)
                                 {
-                                    foreach (var newauthor in Model.NewAuthors)
-                                    {
-                                        <tr>
-                                            <td style="width:250px;">@newauthor</td>
-                                            <td><a onclick="AddAuthor('@newauthor');" title="Add this author to database & assign" href="#"><i class="fas fa-user-plus"></i></a></td>
-                                        </tr>
-                                    }
+                                    <tr>
+                                        <td style="width:250px;">@newauthor</td>
+                                        <td><a onclick="AddAuthor('@newauthor');" title="Add this author to database & assign" href="#"><i class="fas fa-user-plus"></i></a></td>
+                                    </tr>
                                 }
+                                <tr style="display:none;">
+                                    <td><input type="hidden" asp-for="NewAuthors" value="@Model.NewAuthors"></td>
+                                </tr>
                             }
                         </table>
                     }

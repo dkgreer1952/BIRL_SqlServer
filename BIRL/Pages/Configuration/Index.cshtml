@@ -4,106 +4,106 @@
     ViewData["Title"] = "Configuration";
 }
 @section styles {
-    <style type="text/css">
-        .plus::after {
-            content: "\f067";
-            font-family: "Font Awesome 5 Free";
-            font-weight: 900;
-            height: 16px;
+<style type="text/css">
+    .plus::after {
+        content: "\f067";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        height: 16px;
+    }
+
+    .minus:after {
+        content: "\f068";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        height: 16px;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+
+    .border-shadow {
+        /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
+        /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
+        /*box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;*/
+        box-shadow: 10px 10px 5px #888;
+    }
+
+    .rounded-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 2px solid;
+        border-radius: 10px;
+        -moz-border-radius: 10px;
+        padding: 5px;
+    }
+
+    .the-table {
+        --table-height: 500px;
+        width: 95%;
+        height: var(--table-height);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .fixed_headers {
+        margin-top: 20px;
+        table-layout: fixed;
+        overflow: scroll;
+        margin-left: auto;
+        margin-right: auto;
+        vertical-align: central;
+    }
+
+        .fixed_headers thead tr {
+            display: block;
+            border-bottom: solid;
+            border-bottom-width: 1px;
         }
 
-        .minus:after {
-            content: "\f068";
-            font-family: "Font Awesome 5 Free";
-            font-weight: 900;
-            height: 16px;
-        }
-
-        a:hover {
-            text-decoration: none;
-        }
-
-        .border-shadow {
-            /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
-            /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
-            /*box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;*/
-            box-shadow: 10px 10px 5px #888;
-        }
-
-        .rounded-table {
-            border-collapse: separate;
-            border-spacing: 0;
-            border: 2px solid;
-            border-radius: 10px;
-            -moz-border-radius: 10px;
-            padding: 5px;
-        }
-
-        .the-table {
-            --table-height: 500px;
-            width: 95%;
+        .fixed_headers tbody {
+            display: block;
+            overflow: auto;
             height: var(--table-height);
-            margin-left: auto;
-            margin-right: auto;
+            vertical-align: text-top;
         }
 
-        .fixed_headers {
-            margin-top: 20px;
-            table-layout: fixed;
-            overflow: scroll;
-            margin-left: auto;
-            margin-right: auto;
-            vertical-align: central;
-        }
-
-            .fixed_headers thead tr {
-                display: block;
-                border-bottom: solid;
-                border-bottom-width: 1px;
-            }
-
-            .fixed_headers tbody {
-                display: block;
-                overflow: auto;
-                height: var(--table-height);
-                vertical-align: text-top;
-            }
-
-                .fixed_headers tbody td {
-                    vertical-align: middle;
-                    padding-left: 5px;
-                    padding-right: 5px;
-                }
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                display: none;
-            }
-
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 30%;
-            }
-
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 70%;
-            }
-
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            }
-
-            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-            }
-
-            .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
-                font-size: small;
+            .fixed_headers tbody td {
+                vertical-align: middle;
                 padding-left: 5px;
+                padding-right: 5px;
             }
 
-        .btn-link {
-            text-decoration: none;
+        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+
+        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+            display: none;
         }
-    </style>
+
+        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+            width: 30%;
+        }
+
+        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+            width: 70%;
+        }
+
+        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+        }
+
+        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+        }
+
+        .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
+            font-size: small;
+            padding-left: 5px;
+        }
+
+    .btn-link {
+        text-decoration: none;
+    }
+</style>
 }
 <div class="text-primary">
     <form method="post" id="formConfig">
@@ -144,7 +144,8 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @{ int id = 0;
+                        @{
+                            int id = 0;
                             string upclass;
                             string downclass;
                             string upstate;
@@ -163,7 +164,8 @@
                             {
                                 upclass = downclass = upstate = downstate = string.Empty;
                                 <tr>
-                                    @{ string filteridname = $"filter.filterid.{@id}";
+                                    @{
+                                        string filteridname = $"filter.filterid.{@id}";
                                         string filterdescriptionname = $"filter.description.{@id}";
                                         string filterqueryname = $"filter.query.{@id}";
                                     }
@@ -178,7 +180,8 @@
                                     </td>
                                     <td><button onclick="AddRow(@id);" class="plus btn-link bg-transparent  p-0 m-0 border-0" title="Add row below"></button></td>
                                     <td><button onclick="DelRow(@id);" class="minus btn-link bg-transparent p-0 m-0 border-0" title="Delete this row"></button></td>
-                                    @{ //Disable the top and bottom move buttons
+                                    @{
+                                        //Disable the top and bottom move buttons
                                         if (id == 0)
                                         {
                                             upclass = "text-muted";
@@ -209,12 +212,12 @@
                 if (Model.showOptions.Equals("true"))
                 {
                     optionsdisplay = "display:table;";
-                    <button onclick="ToggleOptions();" title="Less options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-up fa-2x text-primary" ></i></button>
+                    <button onclick="ToggleOptions();" title="Less options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-up fa-2x text-primary"></i></button>
                 }
                 else
                 {
                     optionsdisplay = "display:none;";
-                    <button onclick="ToggleOptions();" title="More options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-down fa-2x text-primary" ></i></button>
+                    <button onclick="ToggleOptions();" title="More options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-down fa-2x text-primary"></i></button>
                 }
             }
             <div id="editoptions" style="width:95%; margin-left: 5px; @optionsdisplay">
@@ -229,26 +232,24 @@
                         <td>Ascending</td>
                         <td>Descending</td>
                     </tr>
-                    @{
-                        foreach (var sort in Model.SortList)
-                        {
-                            string sortname = $"sort.name.{@sort.ColumnName}";
-                            string ascname = $"sort.{sort.ColumnName}.asc";
-                            string descname = $"sort.{sort.ColumnName}.desc";
+                    @foreach (var sort in Model.SortList)
+                    {
+                        string sortname = $"sort.name.{@sort.ColumnName}";
+                        string ascname = $"sort.{sort.ColumnName}.asc";
+                        string descname = $"sort.{sort.ColumnName}.desc";
 
-                            <tr>
-                                <td class="left-style" style="width: 20%;">
-                                    @sort.ColumnName:
-                                    <input type="hidden" id="@sortname" name="@sortname" value="@sort.ColumnName" />
-                                </td>
-                                <td>
-                                    <textarea id="@ascname" name="@ascname" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
-                                </td>
-                                <td>
-                                    <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
-                                </td>
-                            </tr>
-                        }
+                        <tr>
+                            <td class="left-style" style="width: 20%;">
+                                @sort.ColumnName:
+                                <input type="hidden" id="@sortname" name="@sortname" value="@sort.ColumnName" />
+                            </td>
+                            <td>
+                                <textarea id="@ascname" name="@ascname" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
+                            </td>
+                            <td>
+                                <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                            </td>
+                        </tr>
                     }
                     <tr>
                         <td></td>
@@ -265,15 +266,14 @@
                         </td>
                         <td></td>
                     </tr>
-                    @{ if (User.IsInRole(Constants.AdministratorsRole))
-                        {
-                            <tr>
-                                <td class="left-style">Banner:</td>
-                                <td colspan="2">
-                                    <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" />
-                                </td>
-                            </tr>
-                        }
+                    @if (User.IsInRole(Constants.AdministratorsRole))
+                    {
+                        <tr>
+                            <td class="left-style">Banner:</td>
+                            <td colspan="2">
+                                <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" />
+                            </td>
+                        </tr>
                     }
                 </table>
             </div>
@@ -281,59 +281,59 @@
     </form>
 </div>
 @section Scripts {
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        function setAction(theAction) {
-            setNoClick();
-            $('#action').val(theAction)
+    function setAction(theAction) {
+        setNoClick();
+        $('#action').val(theAction)
 
-            var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
-            $('#ScrollPos').val(tbody.scrollTop);
+        var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
+        $('#ScrollPos').val(tbody.scrollTop);
 
-        };
+    };
 
-        function ToggleOptions() {
-            setNoClick();
-            if ($('#showOptions').val() == 'true') {
-                $('#showOptions').val('false');
-            }
-            else {
-                $('#showOptions').val('true');
-            }
-        };
+    function ToggleOptions() {
+        setNoClick();
+        if ($('#showOptions').val() == 'true') {
+            $('#showOptions').val('false');
+        }
+        else {
+            $('#showOptions').val('true');
+        }
+    };
 
-        $(document).ready(function () {
-            var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
-            tbody.scrollTop = parseInt($('#ScrollPos').val());
-        });
+    $(document).ready(function () {
+        var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
+        tbody.scrollTop = parseInt($('#ScrollPos').val());
+    });
 
-        function AddRow(row) {
-            setDirty();
-            setAction('AddRow');
-            $('#RowNum').val(row);
-        };
+    function AddRow(row) {
+        setDirty();
+        setAction('AddRow');
+        $('#RowNum').val(row);
+    };
 
-        function DelRow(row) {
-            setDirty();
-            setAction('DelRow');
-            $('#RowNum').val(row);
-        };
+    function DelRow(row) {
+        setDirty();
+        setAction('DelRow');
+        $('#RowNum').val(row);
+    };
 
-        function MoveRowUp(row) {
-            setDirty();
-            setAction('MoveRowUp');
-            $('#RowNum').val(row);
-        };
+    function MoveRowUp(row) {
+        setDirty();
+        setAction('MoveRowUp');
+        $('#RowNum').val(row);
+    };
 
-        function MoveRowDown(row) {
-            setDirty();
-            setAction('MoveRowDown');
-            $('#RowNum').val(row);
-        };
+    function MoveRowDown(row) {
+        setDirty();
+        setAction('MoveRowDown');
+        $('#RowNum').val(row);
+    };
 
-        function Cancel() {
-            window.close();
-        };
+    function Cancel() {
+        window.close();
+    };
 
-    </script>
+</script>
 }

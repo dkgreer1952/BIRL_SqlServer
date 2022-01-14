@@ -13,7 +13,7 @@ public class SearchResult
     public string Description { get; set; }
     public string Thumbnail_URL { get; set; }
 }
-public class TitleSearchModel : PageModel
+public class TitleSearchModel : BasePageModel
 {
     static public class ColSort
     {
@@ -32,7 +32,7 @@ public class TitleSearchModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public TitleSearchModel()
+    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
         ISBNSort = ColSort.ISBN_Asc_Sort;

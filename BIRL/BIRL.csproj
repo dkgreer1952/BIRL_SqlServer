@@ -57,9 +57,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Reference Include="BIRL_Lib">
-	    <HintPath>..\..\BIRL_Lib\BIRL_Lib\bin\Release\net6.0\BIRL_Lib.dll</HintPath>
-	  </Reference>
+	  <ProjectReference Include="..\..\BIRL_Lib\BIRL_Lib\BIRL_Lib.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

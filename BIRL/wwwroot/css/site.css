@@ -50,6 +50,18 @@ body {
     border-width: thin;
 }
 
+/* Hide specified table columns when display is less than 959px wide
+        ================================================== */
+@media all and (max-width: 959px) {
+    th.hidecol, td.hidecol {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+}
+
 /* Set widths on the form inputs since otherwise they're 100% wide */
 input[type="text"],
 input[type="password"],

@@ -9,6 +9,19 @@
         color: inherit;
     }
 
+    /* Hide specified table columns when display is less than 959px wide
+                            ================================================== */
+
+    @@media all and (max-width: 959px) {
+        th.hidecol, td.hidecol {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
+        }
+    }
+
     .author_rows tr {
         border-style: solid;
         border-width: 2px;
@@ -16,34 +29,38 @@
     }
 
     .author_headers {
-        width: 650px;
+        width: 62em;
         table-layout: fixed;
     }
 
         .author_headers td:nth-child(1), .author_headers th:nth-child(1) {
-            width: 50px;
+            width: 4em;
         }
 
         .author_headers td:nth-child(2), .author_headers th:nth-child(2) {
-            width: 350px;
+            width: 15em;
         }
 
         .author_headers td:nth-child(3), .author_headers th:nth-child(3) {
-            width: 80px;
+            width: 8em;
         }
 
         .author_headers td:nth-child(4), .author_headers th:nth-child(4) {
-            width: 80px;
+            width: 8em;
         }
 
         .author_headers td:nth-child(5), .author_headers th:nth-child(5) {
-            width: 25px;
+            width: 25em;
+        }
+
+        .author_headers td:nth-child(6), .author_headers th:nth-child(6) {
+            width: 2em;
         }
 
 </style>
 }
 
-<div class="fixed-headers birl_background" style="width: 650px; left: 50%; margin-left: -325px; overflow: hidden;">
+<div class="fixed-headers birl_background" style="width: 62em; left: 50%; margin-left: -31em; overflow: hidden;">
     <table style="width:100%">
         <tr>
             <td>
@@ -74,81 +91,100 @@
     </table>
     <table id="tblAuthorsHeader" class="text-primary center author_headers">
         @{
-        var d1 = new Dictionary
-        <string, string>
-            {
-            {"sortOrder", ""},
-            {"Search", @Model.Search}
-            };
+            var d1 = new Dictionary
+                <string, string>
+        {
+        {"sortOrder", ""},
+        {"Search", @Model.Search}
+        };
+        }
+        <tr class="birl_background">
+            @{
+                string css;
             }
-            <tr class="birl_background">
-                @{string css; }
-                @if (@Model.sortOrder == AuthorsModel.ColSort.AuthorID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.AuthorID_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.AuthorIDSort;}
-                <th class="@css">
-                    <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">ID</a>
-                </th>
-                @if (@Model.sortOrder == AuthorsModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.AuthorSort;}
-                <th class="@css">
-                    <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Name</a>
-                </th>
-                @if (@Model.sortOrder == AuthorsModel.ColSort.Born_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Born_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.BornSort;}
-                <th class="@css">
-                    <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Born</a>
-                </th>
-                @if (@Model.sortOrder == AuthorsModel.ColSort.Died_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Died_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{d1["sortOrder"] = @Model.DiedSort;}
-                <th class="@css">
-                    <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Died</a>
-                </th>
-                <th></th>
-            </tr>
+            @if (@Model.sortOrder == AuthorsModel.ColSort.AuthorID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.AuthorID_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.AuthorIDSort;
+            }
+            <th class="@css">
+                <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">ID</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.AuthorSort;
+            }
+            <th class="@css">
+                <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Name</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsModel.ColSort.Born_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Born_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.BornSort;
+            }
+            <th class="@css">
+                <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Born</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsModel.ColSort.Died_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsModel.ColSort.Died_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.DiedSort;
+            }
+            <th class="@css">
+                <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Died</a>
+            </th>
+            <th class="hidecol">Description</th>
+            <th></th>
+        </tr>
     </table>
 </div>
 <partial name="_BasePagePartial" />
 <div class="scroll-area-sm">
     <table id="tblAuthors" class="text-dark center table table-sm author_headers author_rows">
-        @{ bool IsOdd = true;
-        if (Model.authors != null)
+        @{
+            bool IsOdd = true;
+            if (Model.authors != null)
+            {
+                var dAuthor = new Dictionary
+                <string, string>
         {
-        var dAuthor = new Dictionary
-        <string, string>
-            {
-            {"AuthorId", ""},
-            {"OwnerId", "" }
-            };
+        {"AuthorId", ""},
+        {"OwnerId", "" }
+        };
 
-            foreach (Models.Authors author in Model.authors)
-            {
-            dAuthor["AuthorId"] = author.AuthorId.ToString();
-            dAuthor["OwnerId"] = author.OwnerId;
+                foreach (Models.Authors author in Model.authors)
+                {
+                    dAuthor["AuthorId"] = author.AuthorId.ToString();
+                    dAuthor["OwnerId"] = author.OwnerId;
 
-            string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-            <tr class="@rowStyle">
-                <td>
-                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
-                </td>
-                <td>
-                    <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
+                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                    <tr class="@rowStyle">
+                        <td>
+                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
+                        </td>
+                        <td>
+                            <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
 
-                    <a href="#!" onclick="WikiName(`@author.Author`);" title="Look up author on Wikipedia">@author.Author</a>
-                </td>
-                <td>
-                    @author.Born
-                </td>
-                <td>
-                    @author.Died
-                </td>
-                <td>
-                    <a class="trash-icon" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank"></a>
-                </td>
-            </tr>
-            IsOdd = !IsOdd;
+                            <a href="#!" onclick="WikiName(`@author.Author`);" title="Look up author on Wikipedia">@author.Author</a>
+                        </td>
+                        <td>@author.Born</td>
+                        <td>@author.Died</td>
+                        <td class="hidecol">
+                            @{
+                                string description = string.Empty;
+                                if (!string.IsNullOrEmpty(author.Description))
+                                {
+                                    description = (author.Description.Length < 255) ? @author.Description : author.Description[0..255] + "…";
+                                }
+                                @description
+                                ;
+                            }
+                        </td>
+                        <td>
+                            <a class="trash-icon" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a>
+                        </td>
+                    </tr>
+                    IsOdd = !IsOdd;
+                }
             }
-            }
-            }
+        }
     </table>
 </div>
 @section Scripts {
@@ -156,16 +192,16 @@
 
 <script type="text/javascript">
 
-        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcAuthorsRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
 </script>
 

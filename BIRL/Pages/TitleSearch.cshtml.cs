@@ -154,4 +154,9 @@ public class TitleSearchModel : BasePageModel
             }
         }
     }
+
+    public void OnPost()
+    {
+        OnGet();
+    }
 }

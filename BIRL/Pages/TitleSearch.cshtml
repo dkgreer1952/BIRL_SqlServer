@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{sortOrder?}/{Title?}/{Author?}"
 @model BIRL.Pages.TitleSearchModel
 @{
     ViewData["Title"] = "Title Search";
@@ -76,7 +76,7 @@
 }
 <partial name="_BasePagePartial" />
 <div>
-    <form method="get" id="formSearch">
+    <form method="post" id="formSearch">
         <div style="width: 400px;" class="center mt-2">
             <div class="search mb-1">
                 <input asp-for="Title" autofocus type="search" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />

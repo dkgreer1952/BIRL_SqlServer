@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{sortOrder?}/{Search?}"
 @model BIRL.Pages.Authors.AuthorsModel
 @{
     ViewData["Title"] = "Authors";
@@ -16,7 +16,7 @@
     }
 
     .author_headers {
-        width: 62em;
+        width: 56em;
         table-layout: fixed;
     }
 
@@ -29,11 +29,11 @@
         }
 
         .author_headers td:nth-child(3), .author_headers th:nth-child(3) {
-            width: 8em;
+            width: 5em;
         }
 
         .author_headers td:nth-child(4), .author_headers th:nth-child(4) {
-            width: 8em;
+            width: 5em;
         }
 
         .author_headers td:nth-child(5), .author_headers th:nth-child(5) {
@@ -47,7 +47,7 @@
 </style>
 }
 
-<div class="fixed-headers birl_background" style="width: 62em; left: 50%; margin-left: -31em; overflow: hidden;">
+<div class="fixed-headers birl_background" style="width: 56em; left: 50%; margin-left: -28em; overflow: hidden;">
     <table style="width:100%">
         <tr>
             <td>

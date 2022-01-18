@@ -47,10 +47,13 @@
                 </div>
             </div>
             <div class="mt-2">
-                <button tabindex="5" onclick="setNoClick();" class="btn btn-primary btn-sm rounded me-2">
+                <button tabindex="5" asp-page-handler="Save" onclick="setNoClick();" class="btn btn-primary btn-sm rounded me-2">
                     <span class="btn-save">Save</span>
                 </button>
                 <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+                 <button asp-page-handler="DeleteFootnotes" tabindex="7" onclick="setNoClick();" class="btn btn-danger btn-sm rounded me-2" title="Remove footnotes">
+                    <span>[X]</span>
+                </button>                   
             </div>
         </form>
     </div>

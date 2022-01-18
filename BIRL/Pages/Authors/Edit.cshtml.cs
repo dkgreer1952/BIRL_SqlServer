@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
 
@@ -30,7 +31,7 @@ public class EditModel : BasePageModel
 
         return Page();
     }
-    public async Task<IActionResult> OnPostAsync()
+    public async Task<IActionResult> OnPostSave()
     {
         if (!ModelState.IsValid)
         {
@@ -63,6 +64,12 @@ public class EditModel : BasePageModel
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Author Updated" });
 
+    }
+
+    public void OnPostDeleteFootnotes()
+    {
+        Author.Description = Regex.Replace(Author.Description, @"\[(\d)+\]", string.Empty);
+        ModelState["Author.Description"].AttemptedValue = Author.Description; //Allow the TextArea to receive the update
     }
 
     private bool AuthorExists(int AuthorId, string OwnerId)

@@ -14,7 +14,7 @@ public class AddModel : BasePageModel
     public void OnGet()
     {
     }
-    public async Task<IActionResult> OnPostSave()
+    public async Task<IActionResult> OnPost()
     {
         Author.OwnerId = ConfigOwner;
 

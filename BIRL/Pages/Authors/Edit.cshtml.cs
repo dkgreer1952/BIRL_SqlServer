@@ -31,7 +31,7 @@ public class EditModel : BasePageModel
 
         return Page();
     }
-    public async Task<IActionResult> OnPostSave()
+    public async Task<IActionResult> OnPost()
     {
         if (!ModelState.IsValid)
         {

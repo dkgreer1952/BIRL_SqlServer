@@ -5,95 +5,107 @@
 }
 
 @section styles {
-    <style type="text/css">
+<style type="text/css">
 
-        .the-table {
-            --table-width: 1170px; /* Sum of column widths*/
-            --table-height: 500px;
-            width: var(--table-width);
-            height: var(--table-height);
-            margin-left: auto;
-            margin-right: auto;
-            border: 1px solid black;
-        }
+    .the-table {
+        --table-width: 1140px; /* Sum of column widths*/
+        --table-height: 500px;
+        width: var(--table-width);
+        height: var(--table-height);
+        margin-left: auto;
+        margin-right: auto;
+    }
 
-        .fixed_headers {
-            margin-top: 20px;
-            width: 100%;
+    .fixed_headers {
+        margin-top: 20px;
+        width: 100%;
+        max-width: var(--table-width);
+        table-layout: fixed;
+        overflow: scroll;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .fixed_headers thead tr {
+            display: block;
             max-width: var(--table-width);
-            table-layout: fixed;
-            overflow: scroll;
-            border-collapse: collapse;
-            margin-left: auto;
-            margin-right: auto;
-            border-width: 1px;
-            border-style: solid;
         }
 
-            .fixed_headers thead tr {
-                display: block;
-                max-width: calc(var(--table-width) - 20px); /*Adjust header width to allow for scroll bar width*/
-            }
-
-            .fixed_headers tbody {
-                display: block;
-                overflow: auto;
-                height: var(--table-height);
-                width: 100%;
-                vertical-align: text-top;
-            }
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 100px;
-            }
-
-            .fixed_headers td:nth-child(1) {
-                text-decoration: underline;
-            }
-
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 400px;
-            }
-
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 240px;
-            }
-
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                width: 130px;
-                text-align: center;
-            }
-
-            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-                width: 110px;
-                text-align: right;
-            }
-
-            .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
-                width: 95px;
-                text-align: center;
-            }
-
-            .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
-                width: 95px;
-                text-align: center;
-            }
-
-        thead th a, tbody td a {
-            color: inherit;
+        .fixed_headers tbody {
+            display: block;
+            overflow: auto;
+            height: var(--table-height);
+            width: 100%;
+            vertical-align: text-top;
         }
 
+        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+            width: 100px;
+        }
+
+        .fixed_headers td:nth-child(1) {
+            text-decoration: underline;
+        }
+
+        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+            width: 400px;
+        }
+
+        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+            width: 240px;
+        }
+
+        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+            width: 130px;
+            text-align: center;
+        }
+
+        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+            width: 110px;
+            text-align: right;
+        }
+
+        .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
+            width: 70px;
+            text-align: center;
+        }
+
+        .fixed_headers td:nth-child(6) {
+            padding-left: 40px;
+        }
+
+        .fixed_headers th:nth-child(6) {
+            padding-left: 30px;
+        }
+
+        .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
+            width: 70px;
+            text-align: center;
+        }
+
+        .fixed_headers td:nth-child(7) {
+            padding-left: 15px;
+        }
+
+        .fixed_headers th:nth-child(7) {
+            padding-left: 0px;
+        }
+
+    thead th a, tbody td a {
+        color: inherit;
+    }
+
+    #theform {
+        width: 380px;
+    }
+
+    @@media (min-width: 768px) {
         #theform {
-            width: 380px;
+            width: 400px;
         }
-
-        @@media (min-width: 768px) {
-            #theform {
-                width: 400px;
-            }
-        }
-    </style>
+    }
+</style>
 
 }
 <partial name="_BasePagePartial" />
@@ -128,61 +140,79 @@
     <div>
         <table class="table table-sm the-table text-primary fixed_headers birl_background">
             <thead>
-                @{ var d1 = new Dictionary<string, string> {
-                       {"chkDontHave", Model.chkDontHave.ToString() },
-                       {"chkNotRead", Model.chkNotRead.ToString() },
-                       {"chkOnList", Model.chkOnList.ToString() },
-                       {"sortOrder", "" }
-                   };
+                @{
+                    var d1 = new Dictionary<string, string> {
+                {"chkDontHave", Model.chkDontHave.ToString() },
+                {"chkNotRead", Model.chkNotRead.ToString() },
+                {"chkOnList", Model.chkOnList.ToString() },
+                {"sortOrder", "" }
+                };
                 }
                 <tr>
-                    @{ string css;}
+                    @{
+                        string css;
+                    }
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.BookIDSort;}
+                    @{
+                        d1["sortOrder"] = Model.BookIDSort;
+                    }
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">ID</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.TitleSort;}
+                    @{
+                        d1["sortOrder"] = Model.TitleSort;
+                    }
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Title</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.AuthorSort;}
+                    @{
+                        d1["sortOrder"] = Model.AuthorSort;
+                    }
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Author</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.PublishedSort;}
+                    @{
+                        d1["sortOrder"] = Model.PublishedSort;
+                    }
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Published</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.NumLists_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.NumLists_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.NumListsSort;}
+                    @{
+                        d1["sortOrder"] = Model.NumListsSort;
+                    }
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Lists</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.HaveSort;}
+                    @{
+                        d1["sortOrder"] = Model.HaveSort;
+                    }
                     <th class="@css hidecol">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Have</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
-                    @{ d1["sortOrder"] = Model.ReadSort;}
+                    @{
+                        d1["sortOrder"] = Model.ReadSort;
+                    }
                     <th class="@css hidecol">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Read</a>
                     </th>
                 </tr>
             </thead>
             <tbody>
-                @{ bool IsOdd = true;
+                @{
+                    bool IsOdd = true;
                     if (Model.Items != null)
                     {
                         var dBook = new Dictionary<string, string>
-                                            {
-                            {"BookID", ""},
-                            {"OwnerId", "" }
-                        };
+                {
+                {"BookID", ""},
+                {"OwnerId", "" }
+                };
 
                         foreach (var item in Model.Items)
                         {
@@ -217,24 +247,24 @@
     </div>
 </div>
 @section Scripts {
-    <partial name="_LookUpsPartial" />
+<partial name="_LookUpsPartial" />
 
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        var bcRefresh = new BroadcastChannel('Books_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcRefresh = new BroadcastChannel('Books_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        function CheckBoxClicked() {
-            $('#theForm').submit();
-        };
+    function CheckBoxClicked() {
+        $('#theForm').submit();
+    };
 
-    </script>
+</script>
 }

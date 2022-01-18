@@ -243,7 +243,7 @@
                                 if (!string.IsNullOrEmpty(author.Description))
                                 {
                                     description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                    <textarea style="width:24em;" readonly="readonly">@description</textarea>
+                                    <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
                                 }
                             }
                         </td>

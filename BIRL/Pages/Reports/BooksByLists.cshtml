@@ -8,7 +8,7 @@
 <style type="text/css">
 
     .the-table {
-        --table-width: 1140px; /* Sum of column widths*/
+        --table-width: 1110px; /* Sum of column widths*/
         --table-height: 500px;
         width: var(--table-width);
         height: var(--table-height);
@@ -57,40 +57,29 @@
         }
 
         .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            width: 130px;
+            width: 90px;
             text-align: center;
         }
 
         .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-            width: 110px;
+            width: 70px;
             text-align: right;
         }
 
         .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
-            width: 70px;
-            text-align: center;
-        }
-
-        .fixed_headers td:nth-child(6) {
-            padding-left: 40px;
-        }
-
-        .fixed_headers th:nth-child(6) {
-            padding-left: 30px;
+            width: 30px;
         }
 
         .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
-            width: 70px;
+            width: 75px;
             text-align: center;
         }
 
-        .fixed_headers td:nth-child(7) {
-            padding-left: 15px;
+        .fixed_headers td:nth-child(8), .fixed_headers th:nth-child(8) {
+            width: 75px;
+            text-align: center;
         }
 
-        .fixed_headers th:nth-child(7) {
-            padding-left: 0px;
-        }
 
     thead th a, tbody td a {
         color: inherit;
@@ -187,6 +176,7 @@
                     <th class="@css">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" onclick="ColSort();">Lists</a>
                     </th>
+                    <th></th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
                     @{
                         d1["sortOrder"] = Model.HaveSort;
@@ -234,6 +224,7 @@
                                 <td><a href="#!" onclick="WikiName(`@item.Author`);" title="Look up author on Wikipedia">@item.Author</a></td>
                                 <td>@item.FirstPublished</td>
                                 <td>@item.NumLists</td>
+                                <td></td>
                                 <td class="hidecol">@item.Have</td>
                                 <td class="hidecol">@item.Read</td>
                             </tr>

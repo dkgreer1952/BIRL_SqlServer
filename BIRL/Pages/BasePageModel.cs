@@ -40,19 +40,6 @@ public class BasePageModel : PageModel
         {
             case "OnGetAsync":
             case "OnGet":
-            case "OnPostAsync":
-            case "OnPost":
-            case "OnPostSearch":
-            case "OnPostFilter":
-            case "OnPostExport":
-                SetDataOwner();
-                break;
-        }
-
-        switch (theMethod)
-        {
-            case "OnGetAsync":
-            case "OnGet":
                 SetDataOwner();
                 LoadBannerMessage();
                 break;
@@ -65,6 +52,7 @@ public class BasePageModel : PageModel
             case "OnPostSearch":
             case "OnPostFilter":
             case "OnPostExport":
+            case "OnPostSave":
                 SetDataOwner();
                 break;
         }

@@ -4,84 +4,87 @@
     ViewData["Title"] = "Duplicate Titles";
 }
 @section styles {
-    <style type="text/css">
+<style type="text/css">
 
-        .the-table {
-            --table-width: 1020px; /* Sum of column widths*/
-            --table-height: 500px;
-            width: var(--table-width);
-            height: var(--table-height);
-            margin-left: auto;
-            margin-right: auto;
-        }
+    .the-table {
+        --table-width: 1020px; /* Sum of column widths*/
+        --table-height: 500px;
+        width: var(--table-width);
+        height: var(--table-height);
+        margin-left: auto;
+        margin-right: auto;
+        border-collapse: collapse;
+        border: solid black 1px;
+    }
 
-        .fixed_headers {
-            margin-top: 20px;
-            width: 100%;
+    .fixed_headers {
+        margin-top: 20px;
+        width: 100%;
+        max-width: var(--table-width);
+        table-layout: fixed;
+        overflow: scroll;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .fixed_headers thead tr {
+            display: block;
             max-width: var(--table-width);
-            table-layout: fixed;
-            overflow: scroll;
-            margin-left: auto;
-            margin-right: auto;
+            border-bottom:solid black 2px;
         }
 
-            .fixed_headers thead tr {
-                display: block;
-                max-width: calc(var(--table-width) - 21px); /*Adjust header width to allow for scroll bar width*/
-            }
-
-            .fixed_headers tbody {
-                display: block;
-                overflow: auto;
-                height: var(--table-height);
-                width: 100%;
-                vertical-align: text-top;
-            }
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 80px;
-            }
-
-            .fixed_headers td:nth-child(1) {
-                text-decoration: underline;
-            }
-
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 220px;
-            }
-
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 220px;
-            }
-
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                width: 80px;
-            }
-
-            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-                width: 100px;
-            }
-
-            .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
-                width: 120px;
-            }
-
-            .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
-                width: 180px;
-                text-align: center;
-            }
-
-        thead th a, tbody td a {
-            color: inherit;
+        .fixed_headers tbody {
+            display: block;
+            overflow: auto;
+            height: var(--table-height);
+            width: 100%;
+            vertical-align: text-top;
         }
-    </style>
+
+        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+            width: 80px;
+        }
+
+        .fixed_headers td:nth-child(1) {
+            text-decoration: underline;
+        }
+
+        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+            width: 220px;
+        }
+
+        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+            width: 220px;
+        }
+
+        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+            width: 80px;
+        }
+
+        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+            width: 100px;
+        }
+
+        .fixed_headers td:nth-child(6), .fixed_headers th:nth-child(6) {
+            width: 120px;
+        }
+
+        .fixed_headers td:nth-child(7), .fixed_headers th:nth-child(7) {
+            width: 180px;
+            text-align: center;
+        }
+
+    thead th a, tbody td a {
+        color: inherit;
+    }
+</style>
 
 }
 <partial name="_BasePagePartial" />
 <div>
     <h3 class="text-center text-primary">Possible Duplicate Titles Report</h3>
-    <table class="table table-sm the-table text-primary fixed_headers birl_background">
+    <table class="table table-sm table-borderless the-table text-primary fixed_headers birl_background">
         <thead>
             <tr>
                 <th>BookID</th>
@@ -94,16 +97,17 @@
             </tr>
         </thead>
         <tbody>
-            @{ string rowStyle = "table-secondary";
+            @{
+                string rowStyle = "table-secondary";
                 string lastTitle = string.Empty;
 
                 if (Model.Items != null)
                 {
                     var dBook = new Dictionary<string, string>
-                            {
-                        {"BookID", ""},
-                        {"OwnerId", "" }
-                    };
+            {
+            {"BookID", ""},
+            {"OwnerId", "" }
+            };
 
                     foreach (var item in Model.Items)
                     {
@@ -121,7 +125,9 @@
                             <td>@item.Author</td>
                             <td>@item.Edition</td>
                             <td>@item.FirstPublished</td>
-                            @{string aDate = @item.Acquired == null ? string.Empty : ((DateTime)@item.Acquired).ToString("MM/dd/yyyy");}
+                            @{
+                                string aDate = @item.Acquired == null ? string.Empty : ((DateTime)@item.Acquired).ToString("MM/dd/yyyy");
+                            }
                             <td>@aDate</td>
                             <td>@item.Isbn</td>
                         </tr>
@@ -136,13 +142,13 @@
 </div>
 @section Scripts {
 
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-    </script>
+</script>
 }

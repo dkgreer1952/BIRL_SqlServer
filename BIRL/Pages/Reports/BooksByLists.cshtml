@@ -14,6 +14,8 @@
         height: var(--table-height);
         margin-left: auto;
         margin-right: auto;
+        border-collapse: collapse;
+        border:solid black 1px;
     }
 
     .fixed_headers {
@@ -29,6 +31,7 @@
         .fixed_headers thead tr {
             display: block;
             max-width: var(--table-width);
+            border-bottom:solid black 2px;
         }
 
         .fixed_headers tbody {
@@ -127,7 +130,7 @@
         </div>
     </div>
     <div>
-        <table class="table table-sm the-table text-primary fixed_headers birl_background">
+        <table class="table table-sm table-borderless the-table text-primary fixed_headers birl_background">
             <thead>
                 @{
                     var d1 = new Dictionary<string, string> {

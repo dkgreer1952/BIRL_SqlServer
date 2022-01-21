@@ -44,7 +44,7 @@ public class AuthorsWithReferencesModel : BasePageModel
          * so fetch all records having a Description first and convert to a List,
          * then filter the List using a regular expression.
          */
-        Regex search = new(@"\[(\d)+\]|\[[a-z]\]");
+        Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
 
         IQueryable<Models.Authors> qryAuthors = from a in _context.Authors
                                                 where a.Description != null

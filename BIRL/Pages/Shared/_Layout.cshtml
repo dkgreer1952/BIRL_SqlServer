@@ -53,10 +53,10 @@
                                 @{
                                     if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                                     {
-                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw me-1"></i>Book List Excel Export</a>
-                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="Media"><i class="far fa-file-excel fa-fw me-1"></i>Media Info Excel Export</a>
-                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw me-1"></i>XML Export</a>
-                                        <div class="dropdown-divider"></div>
+                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw me-1"></i>Book List Excel Export</a>
+                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="Media"><i class="far fa-file-excel fa-fw me-1"></i>Media Info Excel Export</a>
+                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw me-1"></i>XML Export</a>
+                                                        <div class="dropdown-divider"></div>
                                     }
                                 }
                                 <a class="dropdown-item link-info" href="/Reports/BooksByLists" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Books by Lists Report</a>
@@ -64,7 +64,8 @@
                                 <a class="dropdown-item link-info" href="/Reports/DuplicateTitles" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Duplicate Titles Report</a>
                                 <a class="dropdown-item link-info" href="/Reports/AuthorsWithoutBooks" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Authors Without Books Report</a>
                                 <a class="dropdown-item link-info" href="/Reports/DuplicateISBNs" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Duplicate ISBN Report</a>
-                            </div>
+                                <a class="dropdown-item link-info" href="/Reports/AuthorsWithReferences" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Authors With References</a>
+                           </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/Configuration" target="_blank"><i class="fas fa-user-cog me-1"></i>Configuration</a>

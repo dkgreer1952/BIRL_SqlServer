@@ -1,0 +1,247 @@
+﻿@page "{sortOrder?}"
+@model BIRL.Pages.Reports.AuthorsWithReferencesModel
+@{
+    ViewData["Title"] = "Authors with References";
+}
+@section styles {
+<style type="text/css">
+    th a, td a {
+        color: inherit;
+    }
+
+    .author-headers {
+        --thewidth: 56em;
+        position: fixed;
+        top: 60px;
+        width: var(--thewidth);
+        height: auto;
+        padding: 5px;
+        overflow: hidden;
+        z-index: 1;
+        left: 50%;
+        transform: translate(-50%,0);
+        table-layout: fixed;
+    }
+
+    /* Drop off the Description column below this width */
+    @@media all and (max-width: 959px) {
+        .author-headers {
+            --thewidth: 31em;
+            position: fixed;
+            top: 60px;
+            width: var(--thewidth);
+            height: auto;
+            padding: 5px;
+            overflow: hidden;
+            padding: 5px;
+            z-index: 2;
+            left: 50%;
+            transform: translate(-50%,0);
+            table-layout: fixed;
+        }
+    }
+
+    @@media all and (max-width: 768px) {
+        .author-headers {
+            --thewidth: 31em;
+            position: fixed;
+            top: 52px;
+            width: var(--thewidth);
+            height: auto;
+            padding: 5px;
+            overflow: hidden;
+            padding: 5px;
+            z-index: 2;
+            left: 50%;
+            transform: translate(-50%,0);
+            table-layout: fixed;
+        }
+        /* Don't show certain elements on very small viewports such as a phone in portrait */
+        .hideme {
+            display: none;
+        }
+    }
+
+    .author-table {
+        width: calc(var(--thewidth)-0.5em);
+        margin-left: auto;
+        margin-right: auto;
+        table-layout: fixed;
+    }
+
+        .author-table td:nth-child(1), .author-table th:nth-child(1) {
+            width: 4em;
+        }
+
+        .author-table td:nth-child(1) {
+            text-decoration: underline;
+        }
+
+        .author-table td:nth-child(2), .author-table th:nth-child(2) {
+            width: 14em;
+        }
+
+        .author-table td:nth-child(3), .author-table th:nth-child(3) {
+            width: 5em;
+        }
+
+        .author-table td:nth-child(4), .author-table th:nth-child(4) {
+            width: 5em;
+        }
+
+        .author-table td:nth-child(5), .author-table th:nth-child(5) {
+            width: 25em;
+        }
+
+        .author-table td:nth-child(6), .author-table th:nth-child(6) {
+            width: 2em;
+        }
+
+    #tblAuthors {
+        position: relative;
+        top: 70px;
+    }
+
+        #tblAuthors tr {
+            border-style: solid;
+            border-width: 2px;
+            vertical-align: top;
+        }
+
+    @@media all and (max-width: 959px) {
+        #tblAuthors {
+            position: relative;
+            top: 105px;
+        }
+    }
+
+    @@media all and (max-width: 768px) {
+        #tblAuthors {
+            position: relative;
+            top: 60px;
+        }
+    }
+
+    @@media all and (max-width: 576px) {
+        #tblAuthors {
+            position: relative;
+            top: 90px;
+        }
+    }
+
+</style>
+}
+
+<div class="author-headers birl_background">
+    <div class="row row-cols-sm-auto mb-1 g-1">
+        <div class="col-sm">
+            <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                <i class="fas fa-user-edit me-1"></i>Add Author
+            </a>
+        </div>
+        <div class="col-sm hideme">
+            <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
+                <i class="fas fas fa-book fa-1x me-1"></i>Add Book
+            </a>
+        </div>
+        <div class="col-sm hideme">
+            <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
+        </div>
+    </div>
+    <table id="tblAuthorsHeader" class="author-table text-primary">
+        <tr class="birl_background">
+            @{
+                string css;
+            }
+            @if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.AuthorID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.AuthorID_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./AuthorsWithReferences" asp-route-sortOrder="@Model.AuthorIDSort" onclick="ColSort();">ID</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./AuthorsWithReferences" asp-route-sortOrder="@Model.AuthorSort" onclick="ColSort();">Name</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Born_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Born_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./AuthorsWithReferences" asp-route-sortOrder="@Model.BornSort" onclick="ColSort();">Born</a>
+            </th>
+            @if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Died_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == AuthorsWithReferencesModel.ColSort.Died_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./AuthorsWithReferences" asp-route-sortOrder="@Model.DiedSort" onclick="ColSort();">Died</a>
+            </th>
+            <th class="hidecol">Description</th>
+            <th></th>
+        </tr>
+    </table>
+</div>
+<partial name="_BasePagePartial" />
+<div>
+    <table id="tblAuthors" class="author-table table table-sm text-dark">
+        @{
+            bool IsOdd = true;
+            if (Model.Authors != null)
+            {
+                var dAuthor = new Dictionary
+                <string, string>
+        {
+        {"AuthorId", ""},
+        {"OwnerId", "" }
+        };
+
+                foreach (Models.Authors author in Model.Authors)
+                {
+                    dAuthor["AuthorId"] = author.AuthorId.ToString();
+                    dAuthor["OwnerId"] = author.OwnerId;
+
+                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                    <tr class="@rowStyle">
+                        <td>
+                            <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
+                        </td>
+                        <td>
+                            <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
+
+                            <a href="#!" onclick="WikiName(`@author.Author`);" title="Look up author on Wikipedia">@author.Author</a>
+                        </td>
+                        <td>@author.Born</td>
+                        <td>@author.Died</td>
+                        <td class="hidecol">
+                            @{
+                                string description = string.Empty;
+                                const int truncate = 255;
+                                if (!string.IsNullOrEmpty(author.Description))
+                                {
+                                    description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
+                                    <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
+                                }
+                            }
+                        </td>
+                        <td>
+                            <a class="trash-icon" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a>
+                        </td>
+                    </tr>
+                    IsOdd = !IsOdd;
+                }
+            }
+        }
+    </table>
+</div>
+@section Scripts {
+<partial name="_LookUpsPartial" />
+
+<script type="text/javascript">
+
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+
+    bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+</script>
+
+}

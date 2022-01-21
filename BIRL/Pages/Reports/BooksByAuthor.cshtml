@@ -7,7 +7,7 @@
 <style type="text/css">
 
     .the-table {
-        --table-width: 36em; /* Sum of column widths*/
+        --table-width: 37em; /* Sum of column widths*/
         --table-height: 500px;
         width: var(--table-width);
         height: var(--table-height);
@@ -48,18 +48,23 @@
 
         .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
             width: 6em;
-            text-align: center;
+            text-align: right;
         }
 
         .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
             width: 5em;
-            text-align: center;
+            text-align: right;
         }
 
         .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
             width: 5em;
-            text-align: center;
+            text-align: right;
         }
+
+        .fixed_headers th:nth-child(5) {
+            width: 1em;
+        }
+
 
     thead th a, tbody td a {
         color: inherit;
@@ -100,6 +105,7 @@
                 <th class="@css">
                     <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
                 </th>
+                <th></th>
             </tr>
         </thead>
         <tbody>

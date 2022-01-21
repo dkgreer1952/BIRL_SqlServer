@@ -47,7 +47,7 @@ public class AuthorsWithReferencesModel : BasePageModel
         Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
 
         IQueryable<Models.Authors> qryAuthors = from a in _context.Authors
-                                                where a.Description != null
+                                                where a.OwnerId.Equals(ConfigOwner) && a.Description != null
                                                 orderby a.Author
                                                 select a;
 

@@ -22,6 +22,11 @@ public class AddEditBaseModel : BasePageModel
 
     protected void DeleteFootnotes()
     {
+        if (string.IsNullOrEmpty(Author.Description))
+        {
+            return; //Nothing to do
+        }
+
         Regex searchReferences = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
         Regex searchQuotes = new("\"[^\"]+\""); //Everything between quotes
 

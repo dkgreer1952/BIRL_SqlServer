@@ -1,44 +1,82 @@
-﻿<script type="text/javascript">
-    var WikiWindow;
-
-    function Cancel() {
-        window.close();
-    };
-
-    function WikiName(id) {
-        var url = 'https:////en.wikipedia.org/wiki/';
-        var lastName;
-        var firstName;
-        var fullName;
-
-        var AuthorName = $('#' + id).val(); // or: document.getElementById(id).value;
-
-        //Do the work of converting the name to Wiki-speak (first_last)
-
-        if (AuthorName.length > 0) {
-
-            var comma = AuthorName.indexOf(`,`);
-
-            if (comma != -1) {
-                lastName = AuthorName.substring(0, comma);
-                firstName = AuthorName.substring(comma + 2);
-                fullName = firstName + `_` + lastName;
+﻿ @model AddEditBaseModel
+ @{
+    const string elementclass = "form-control form-control-sm rounded";
+    const string labelclass = "form-label col-form-label-sm";
+}
+<div style="width:620px;" class="container center py-4">
+    <input id="txtDirty" name="txtDirty" type="hidden" value="false" />
+    <form method="post">
+        <div class="row row-cols-sm-2">
+            @if (@Model.Mode == "Edit")
+            {
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input asp-for="Author.AuthorId" readonly="readonly" class="text-muted @elementclass" style="width:200px;" />
+                        <label asp-for="Author.AuthorId" class="@labelclass"></label>
+                    </div>
+                </div>
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <input asp-for="Author.OwnerId" readonly="readonly" class="text-muted @elementclass" style="width:200px;" />
+                            <label asp-for="Author.OwnerId" class="@labelclass"></label>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Author.OwnerId" />
+                        }
+                    </div>
+                </div>
             }
-            else {
-                fullName = AuthorName;
-            }
-
-            //Reuse an existing window on Wiki if open
-            if (WikiWindow == null || WikiWindow.closed) {
-                WikiWindow = window.open(url + fullName);
-            }
-            else {
-                WikiWindow.location = url + fullName;
-                WikiWindow.focus();
-            }
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <input asp-for="Author.Author" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="255" style="width:270px;" class="@elementclass" />
+                    <label asp-for="Author.Author" class="@labelclass"></label>
+                    <span asp-validation-for="Author.Author" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1" style="padding-top:15px; padding-bottom:15px">
+                    <a href="#" onclick="WikiName('Author_Author');" rel="noreferrer nofollow noopener external" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <input asp-for="Author.Born" tabindex="2" placeholder="Born" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                    <label asp-for="Author.Born" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <input asp-for="Author.Died" tabindex="3" placeholder="Died" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                    <label asp-for="Author.Died" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px; width:600px;" class="@elementclass"></textarea>
+                    <label asp-for="Author.Description" class="@labelclass"></label>
+                </div>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.OriginalDescription))
+        {
+            <div class="mt-2">
+                <div class="form-floating mb-1">
+                    <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; width:600px;" class="@elementclass"></textarea>
+                    <label asp-for="OriginalDescription" class="@labelclass"></label>
+                </div>
+            </div>
         }
-
-        return false;
-    };
-
-</script>
+        <div class="mt-2">
+            <button asp-page-handler="Save" tabindex="5" onclick="setNoClick();" class="btn btn-primary btn-save btn-sm rounded me-2">
+                <span>Save</span>
+            </button>
+            <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            <button asp-page-handler="DeleteFootnotes" tabindex="7" onclick="setNoClick();" class="btn btn-danger btn-sm rounded me-2" title="Remove footnotes">
+                <span>[X]</span>
+            </button>
+        </div>
+    </form>
+</div>

@@ -32,7 +32,10 @@ public class BasePageModel : PageModel
         _configuration = configuration;
         _settings = _configuration.GetSection("AppSettings").Get<AppSettings>();
         AuthorizationService = authorizationService;
+
         _cookie = "BIRL_DataOwner";
+
+        txtDirty = "false";
     }
 
     public override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
@@ -113,5 +116,8 @@ public class BasePageModel : PageModel
         msgBanner = qryBanner.FirstOrDefault();
 
     }
-
+    protected void SetDirty()
+    {
+        txtDirty = "true";
+    }
 }

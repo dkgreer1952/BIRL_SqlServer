@@ -158,8 +158,6 @@ public class BaseBooksPageModel : BasePageModel
 
     public SelectList UnassignedGenres { get; set; }
 
-
-
     protected void GetAssignedAuthors()
     {
 
@@ -274,6 +272,8 @@ public class BaseBooksPageModel : BasePageModel
         }
     }
 
+    //This function is responsible for responding to drop list selections for Authors, Book Lists, and Genres
+    //and also to Delete buttons for these.
     protected void InitForm()
     {
         //Fetch form values for the dynamic fields (i.e. read the screen) from the POST
@@ -612,7 +612,6 @@ public class BaseBooksPageModel : BasePageModel
 
             msgInfo = $"Author(s): {Authors}\r\nGenre(s): {Genres}";
 
-            txtDirty = "true";
         }
 
     }

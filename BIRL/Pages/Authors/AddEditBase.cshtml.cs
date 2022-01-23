@@ -17,7 +17,6 @@ public class AddEditBaseModel : BasePageModel
 
     public AddEditBaseModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        txtDirty = "false";
     }
 
     private void DeleteFootnotes()
@@ -72,7 +71,7 @@ public class AddEditBaseModel : BasePageModel
             Author.Description = searchReferences.Replace(Author.Description, string.Empty);
         }
 
-        txtDirty = "true";
+        SetDirty();
     }
 
     public void OnPostDeleteFootnotes()

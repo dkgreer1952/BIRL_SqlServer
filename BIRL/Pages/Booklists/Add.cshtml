@@ -15,7 +15,6 @@
 }
 <partial name="_BasePagePartial" />
 <div>
-    <input id="txtDirty" type="hidden" Text="false" />
     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
     {
         <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>

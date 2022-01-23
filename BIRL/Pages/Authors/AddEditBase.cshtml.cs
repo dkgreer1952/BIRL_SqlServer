@@ -15,10 +15,6 @@ public class AddEditBaseModel : BasePageModel
 
     public string Mode;
 
-    [BindProperty(SupportsGet = true)]
-    public string txtDirty { get; set; }
-
-
     public AddEditBaseModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
         txtDirty = "false";

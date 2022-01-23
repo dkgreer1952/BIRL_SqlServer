@@ -1,4 +1,5 @@
 ﻿@model BaseBooksPageModel
+<partial name="_BasePagePartial" />
 <div class="text-primary birl_background">
     <form method="post" id="formBook">
         <div class="fixed-headers birl_background border-primary" style="width: 100%; padding: 5px;">
@@ -7,7 +8,6 @@
             </button>
             <a href="#!" onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
             <span class="hide-preview float-end">@Model.Message</span>
-            <input type="hidden" asp-for="txtDirty" />
             <input id="action" name="action" type="hidden" />
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input id="DeleteAuthor" name="DeleteAuthor" type="hidden" />

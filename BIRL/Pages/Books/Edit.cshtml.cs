@@ -275,6 +275,8 @@ public class EditModel : BaseBooksPageModel
             AddAuthor();
         }
 
+        txtDirty = "true";
+
         //These two lines are required to get the html textarea fields to update properly.
         //Comments is also a textarea, but is never updated by server-side code.
 

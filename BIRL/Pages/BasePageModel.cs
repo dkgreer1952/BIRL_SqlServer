@@ -23,6 +23,9 @@ public class BasePageModel : PageModel
     public string DataOwner { get; set; }
     public string ConfigOwner { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string txtDirty { get; set; }
+
     public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
     {
         _context = context;

@@ -105,6 +105,7 @@
     }
 </style>
 }
+<partial name="_BasePagePartial" />
 <div class="text-primary">
     <form method="post" id="formConfig">
         <input id="action" name="action" type="hidden" />
@@ -113,7 +114,6 @@
                 <span class="btn-save">Save</span>
             </button>
             <a href="#!" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
-            <input asp-for="txtDirty" type="hidden" />
             <input asp-for="RowNum" type="hidden" />
             <input asp-for="ScrollPos" type="hidden" />
             <input asp-for="FormOwner" type="hidden" />

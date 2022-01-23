@@ -54,9 +54,6 @@ public class BaseBooksPageModel : BasePageModel
     public string msgInfo { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string txtDirty { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public Models.Books Book { get; set; }
 
     [BindProperty(SupportsGet = true)]

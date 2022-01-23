@@ -56,9 +56,6 @@ public class IndexModel : BasePageModel
     public string Banner { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string txtDirty { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public string RowNum { get; set; }
 
     [BindProperty(SupportsGet = true)]

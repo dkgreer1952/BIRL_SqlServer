@@ -15,22 +15,26 @@ public class AddEditBaseModel : BasePageModel
 
     public string Mode;
 
+    [BindProperty(SupportsGet = true)]
+    public string txtDirty { get; set; }
+
+
     public AddEditBaseModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-
+        txtDirty = "false";
     }
 
-    protected void DeleteFootnotes()
+    private void DeleteFootnotes()
     {
         if (string.IsNullOrEmpty(Author.Description))
         {
             return; //Nothing to do
         }
 
+        OriginalDescription = Author.Description;
+
         Regex searchReferences = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
         Regex searchQuotes = new("\"[^\"]+\""); //Everything between quotes
-
-        OriginalDescription = Author.Description;
 
         var quotes = searchQuotes.Matches(Author.Description); //Get the quotes
 
@@ -71,6 +75,8 @@ public class AddEditBaseModel : BasePageModel
         {
             Author.Description = searchReferences.Replace(Author.Description, string.Empty);
         }
+
+        txtDirty = "true";
     }
 
     public void OnPostDeleteFootnotes()

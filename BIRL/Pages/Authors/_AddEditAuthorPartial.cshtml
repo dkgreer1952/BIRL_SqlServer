@@ -4,7 +4,7 @@
     const string labelclass = "form-label col-form-label-sm";
 }
 <div style="width:620px;" class="container center py-4">
-    <input id="txtDirty" name="txtDirty" type="hidden" value="false" />
+    <input asp-for="txtDirty" type="hidden"  />
     <form method="post">
         <div class="row row-cols-sm-2">
             @if (@Model.Mode == "Edit")

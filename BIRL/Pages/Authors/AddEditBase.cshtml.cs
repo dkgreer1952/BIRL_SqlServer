@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace BIRL.Pages.Authors;
 
@@ -13,10 +12,13 @@ public class AddEditBaseModel : BasePageModel
     [Display(Name = "Original Description")]
     public string OriginalDescription { get; set; }
 
+    public bool DeleteFootnotesClicked { get; set; }
+
     public string Mode;
 
     public AddEditBaseModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
+        DeleteFootnotesClicked = false;
     }
 
     private void DeleteFootnotes()
@@ -25,6 +27,8 @@ public class AddEditBaseModel : BasePageModel
         {
             return; //Nothing to do
         }
+
+        DeleteFootnotesClicked = true;
 
         OriginalDescription = Author.Description;
 
@@ -46,32 +50,39 @@ public class AddEditBaseModel : BasePageModel
 
             foreach (Match quote in quotes)
             {
-                description.Replace(quote.Value, $"{placeholder}{i}");
+                description.Replace(quote.Value, $"{placeholder}{i:000}");
                 i++;
             }
 
-            //Delete references from what remains
+            string NoQuotes = description.ToString();
 
-            StringBuilder description2 = new(searchReferences.Replace(description.ToString(), string.Empty));
-
-            //Now put the quoted strings back in
-
-            i = 1;
-
-            foreach (Match quote in quotes)
+            if (searchReferences.Matches(NoQuotes).Count > 0)
             {
-                description2.Replace($"{placeholder}{i}", quote.Value);
-                i++;
-            }
+                //Delete references from what remains
 
-            Author.Description = description2.ToString();
+                StringBuilder description2 = new(searchReferences.Replace(NoQuotes, string.Empty));
+
+                //Now put the quoted strings back in
+
+                i = 1;
+
+                foreach (Match quote in quotes)
+                {
+                    description2.Replace($"{placeholder}{i:000}", quote.Value);
+                    i++;
+                }
+
+                Author.Description = description2.ToString();
+
+                SetDirty();
+            }
         }
-        else //No quoted strings
+        else if (searchReferences.Matches(Author.Description).Count > 0) //No quoted strings, but there are references
         {
             Author.Description = searchReferences.Replace(Author.Description, string.Empty);
-        }
 
-        SetDirty();
+            SetDirty();
+        }
     }
 
     public void OnPostDeleteFootnotes()

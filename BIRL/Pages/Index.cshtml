@@ -47,10 +47,10 @@
         }
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {
-            <div style="width:30%; margin-left:auto; margin-right:auto;">
-                <form method="get" id="formDataOwner" class="row row-cols-sm-auto g-1 mt-1 mb-1 align-items-center">
-                    <label asp-for="DataOwner" class="col-12 me-1"></label>
-                    <div class="col-12>">
+            <div style="width:25%;" class="center">
+                <form method="get" id="formDataOwner" class="row row-cols-sm-auto g-1 m-1">
+                    <label asp-for="DataOwner" class="col col-form-label"></label>
+                    <div class="col>">
                         <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="DataOwnerChanged();" class="form-control form-control-sm rounded" style="width:12em;">
                             <option value="All">All</option>
                         </select>

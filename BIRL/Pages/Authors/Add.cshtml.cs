@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 
 namespace BIRL.Pages.Authors;
 
-public class AddModel : AddEditBaseModel
+public class AddModel : AddEditBasePageModel
 {
     public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {

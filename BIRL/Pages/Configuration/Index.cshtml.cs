@@ -66,17 +66,27 @@ public class IndexModel : BasePageModel
 
 
     //Initial load
-    public void OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
         FormOwner = ConfigOwner;
-
-        //Sorts
 
         var qrySort = from s in _context.Birlconfig
                       where s.OwnerId.Equals(FormOwner)
                       && s.Configcategory.Equals("SORT")
                       orderby s.ConfigKey
                       select s;
+
+        var configRec = qrySort.AsNoTracking().FirstOrDefault();
+
+        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+                                        User, configRec,
+                                        BIRLOperations.Update);
+        if (!isAuthorized.Succeeded)
+        {
+            return Forbid();
+        }
+
+        //Sorts
 
         SortList = new List<ColumnSort>();
 
@@ -138,6 +148,8 @@ public class IndexModel : BasePageModel
         showFilterExamples = "false";
 
         Banner = qryBanner.FirstOrDefault();
+
+        return Page();
 
     }
 

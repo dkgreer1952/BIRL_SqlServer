@@ -123,13 +123,13 @@
             <div id="editfilters" style="margin-left: 5px;">
                 <table id="tblFilter" class="table the-table rounded-table fixed_headers border-shadow">
                     @{
-                        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        if (User.IsInRole(Constants.AdministratorsRole))
                         {
-                            <caption>Edit Filters for @Model.FormOwner</caption>
+                            <caption class="text-primary">Edit Filters for @Model.FormOwner</caption>
                         }
                         else
                         {
-                            <caption>Edit Filters</caption>
+                            <caption class="text-primary">Filters</caption>
                         }
                     }
 
@@ -224,7 +224,7 @@
                 <table style="width: 100%;">
                     <tr>
                         <td></td>
-                        <td style="width: 40%;"><h5>Column Sort Options</h5></td>
+                        <td style="width: 40%;"><h5 class="text-primary">Column Sort Options</h5></td>
                         <td Style="width: 40%;"></td>
                     </tr>
                     <tr>

@@ -37,9 +37,6 @@ public class IdentityHostingStartup : IHostingStartup
                   Authorization.AdministratorsAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                  Authorization.ManagersAuthorizationHandler>();
-
-            services.AddSingleton<IAuthorizationHandler,
                                   Authorization.AuthorOwnerAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
@@ -50,6 +47,10 @@ public class IdentityHostingStartup : IHostingStartup
 
             services.AddSingleton<IAuthorizationHandler,
                                   Authorization.GenreOwnerAuthorizationHandler>();
+
+            services.AddSingleton<IAuthorizationHandler,
+                                 Authorization.ConfigOwnerAuthorizationHandler>();
+
 
             services.Configure<IdentityOptions>(options =>
             {

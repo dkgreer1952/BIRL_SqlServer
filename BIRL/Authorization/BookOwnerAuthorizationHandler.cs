@@ -30,7 +30,7 @@ public class BookOwnerAuthorizationHandler : AuthorizationHandler<OperationAutho
             return Task.CompletedTask;
         }
 
-        if (resource.OwnerId == context.User.Identity.Name.ToUpper())
+        if (resource.OwnerId == context.User.Identity.Name.ToUpper() || context.User.IsInRole(Constants.ManagersRole))
         {
             context.Succeed(requirement);
         }

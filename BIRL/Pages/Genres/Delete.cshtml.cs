@@ -31,7 +31,7 @@ public class DeleteModel : BasePageModel
                                         BIRLOperations.Delete);
         if (!isAuthorized.Succeeded)
         {
-            return Forbid();
+            return RedirectToPage("/Forbid");
         }
 
         return Page();

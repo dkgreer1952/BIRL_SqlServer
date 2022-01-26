@@ -83,7 +83,11 @@ public class IndexModel : BasePageModel
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
-            return Forbid();
+            return RedirectToPage("/Forbid",
+                new
+                {
+                    Message = "Set Data Owner to your ID before attempting to access Configuration"
+                });
         }
 
         //Sorts

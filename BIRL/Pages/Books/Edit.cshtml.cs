@@ -26,7 +26,7 @@ public class EditModel : BaseBooksPageModel
 
         if (!isAuthorized.Succeeded)
         {
-            return Forbid();
+            return RedirectToPage("/Forbid");
         }
 
         Mode = "Edit";

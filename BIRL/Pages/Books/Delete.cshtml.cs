@@ -26,7 +26,7 @@ public class DeleteModel : BasePageModel
 
         if (!isAuthorized.Succeeded)
         {
-            return Forbid();
+            return RedirectToPage("/Forbid");
         }
 
         return Page();

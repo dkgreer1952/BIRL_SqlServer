@@ -54,6 +54,7 @@
 		<Folder Include="Database\" />
 		<Folder Include="Pages\Configuration\" />
 		<Folder Include="Pages\Genres\" />
+		<Folder Include="Pages\Errors\" />
 	</ItemGroup>
 
 	<ItemGroup>

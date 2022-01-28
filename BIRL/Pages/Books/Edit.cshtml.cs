@@ -8,6 +8,7 @@ public class EditModel : BaseBooksPageModel
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
         : base(context, configuration, authorizationService)
     {
+        Mode = "Edit";
     }
 
 
@@ -17,7 +18,8 @@ public class EditModel : BaseBooksPageModel
 
         if (Book == null)
         {
-            return NotFound();
+            ReportError($"Book with id: {BookID} was not found!");
+            return Page();
         }
 
         var isAuthorized = await AuthorizationService.AuthorizeAsync(
@@ -28,8 +30,6 @@ public class EditModel : BaseBooksPageModel
         {
             return RedirectToPage("/Forbid");
         }
-
-        Mode = "Edit";
 
         Message = $"Last modified: {Book.Moddate}";
 

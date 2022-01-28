@@ -1,5 +1,4 @@
 ﻿@model BaseBooksPageModel
-<partial name="_BasePagePartial" />
 <div class="text-primary birl_background">
     <form method="post" id="formBook">
         <div class="fixed-headers birl_background border-primary" style="width: 100%; padding: 5px;">
@@ -14,8 +13,8 @@
             <input id="DeleteBooklist" name="DeleteBooklist" type="hidden" />
             <input id="DeleteGenre" name="DeleteGenre" type="hidden" />
             <input id="newauthor" name="newauthor" type="hidden" />
-            <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book.PreviewUrl" />
-            <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book.ThumbnailUrl" />
+            <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
+            <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
             <input type="hidden" asp-for="Mode" value="@Model.Mode" />
             <input type="hidden" asp-for="Message" value="@Model.Message" />
         </div>
@@ -32,7 +31,7 @@
                                         <tr>
                                             <td class="left-style" style="width: 20%;">BookID</td>
                                             <td>
-                                                <input style="width:80px; display:inline;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book.BookId" class="form-control form-control-sm rounded text-muted" />
+                                                <input style="width:80px; display:inline;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="form-control form-control-sm rounded text-muted" />
                                                 @{
                                                     if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                                                     {
@@ -40,7 +39,7 @@
                                                     }
                                                     else
                                                     {
-                                                        <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book.OwnerId" />
+                                                        <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
                                                     }
                                                 }
 
@@ -76,19 +75,19 @@
                                 <tr>
                                     <td class="left-style">Edition</td>
                                     <td>
-                                        <input asp-for="Book.Edition" value="@Model.Book.Edition" oninput="setDirty();" tabindex="2" maxlength="20" class="form-control form-control-sm rounded" />
+                                        <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="2" maxlength="20" class="form-control form-control-sm rounded" />
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="left-style">First Published</td>
                                     <td>
-                                        <input asp-for="Book.FirstPublished" value="@Model.Book.FirstPublished" oninput="setDirty();" tabindex="3" maxlength="20" class="form-control form-control-sm rounded" />
+                                        <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="3" maxlength="20" class="form-control form-control-sm rounded" />
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="left-style">Published</td>
                                     <td>
-                                        <input asp-for="Book.Published" value="@Model.Book.Published" oninput="setDirty();" tabindex="4" maxlength="20" class="form-control form-control-sm rounded" />
+                                        <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="4" maxlength="20" class="form-control form-control-sm rounded" />
                                     </td>
                                 </tr>
                                 <tr>
@@ -116,7 +115,7 @@
                                     <td class="left-style">Acquired</td>
                                     <td>
                                         @{
-                                            string acquiredValue = Model.Book.Acquired == null ? string.Empty : ((DateTime)Model.Book.Acquired).ToString("yyyy-MM-dd");
+                                            string acquiredValue = Model.Book?.Acquired == null ? string.Empty : ((DateTime)Model.Book.Acquired).ToString("yyyy-MM-dd");
                                         }
                                         <input type="date" asp-for="@Model.Book.Acquired" value="@acquiredValue" oninput="setDirty();" tabindex="9" style="width:160px;" class="form-control form-control-sm rounded" />
                                     </td>
@@ -125,7 +124,7 @@
                                     <td class="left-style">Read</td>
                                     <td>
                                         @{
-                                            string readValue = Model.Book.Read == null ? string.Empty : ((DateTime)Model.Book.Read).ToString("yyyy-MM-dd");
+                                            string readValue = Model.Book?.Read == null ? string.Empty : ((DateTime)Model.Book.Read).ToString("yyyy-MM-dd");
                                         }
                                         <input type="date" asp-for="@Model.Book.Read" value="@readValue" oninput="setDirty();" tabindex="10" style="width:160px;" class="form-control form-control-sm rounded" />
                                     </td>
@@ -146,7 +145,7 @@
                             @{
                                 if (@Model.Book.PreviewUrl != null)
                                 {
-                                    <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
+                                    <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
                                    rel="noreferrer nofollow noopener external">
                                         <img style="border-style:inset;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
                                     </a>

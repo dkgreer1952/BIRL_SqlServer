@@ -143,7 +143,7 @@
                         </td>
                         <td style="vertical-align: top; text-align:center; padding-left:5px;" class="hide-preview">
                             @{
-                                if (@Model.Book.PreviewUrl != null)
+                                if (@Model.Book?.PreviewUrl != null)
                                 {
                                     <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
                                    rel="noreferrer nofollow noopener external">

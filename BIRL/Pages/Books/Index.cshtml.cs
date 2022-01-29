@@ -509,13 +509,27 @@ public class BooksModel : BasePageModel
             OwnerId = DataOwner.Equals("All") ? ConfigOwner : DataOwner;
         }
 
+        //Verify that this is a valid registered user
+        var qryDataOwner = from o in _context.Birlconfig
+                           where o.OwnerId.Equals(OwnerId)
+                           select o;
+
+        if (!qryDataOwner.Any())
+        {
+            return NotFound();
+        }
+
         //Check if this user is authorized to see this data
 
-        var Authorized = (User.IsInRole(Constants.AdministratorsRole) ||
-            User.IsInRole(Constants.ManagersRole) ||
-            User.Identity.Name.ToUpper() == OwnerId);
+        var qryBook = from b in _context.Books
+                      where b.OwnerId.Equals(OwnerId)
+                      select b;
 
-        if (!Authorized)
+        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+                            User, qryBook.FirstOrDefault(),
+                            BIRLOperations.Read);
+
+        if (!isAuthorized.Succeeded)
         {
             return RedirectToPage("/Forbid");
         }

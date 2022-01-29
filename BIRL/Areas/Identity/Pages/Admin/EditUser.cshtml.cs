@@ -148,12 +148,12 @@ public class EditUserModel : PageModel
                 if (Input.chkIsLocked)
                 {
                     //User is being deliberately locked out (account disabled).
-                    result = await _userManager.SetLockoutEndDateAsync(EditUser, DateTime.MaxValue);
+                    result = await _userManager.SetLockoutEndDateAsync(EditUser, DateTime.Now.AddYears(10));
                 }
                 else
                 {
                     //Unlock the account by setting the end date in the past.
-                    result = await _userManager.SetLockoutEndDateAsync(EditUser, DateTime.Now + TimeSpan.FromMinutes(-1));
+                    result = await _userManager.SetLockoutEndDateAsync(EditUser, DateTime.Now.AddMinutes(-1));
                 }
             }
 

@@ -531,7 +531,7 @@ public class BooksModel : BasePageModel
 
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Forbid");
+            return RedirectToPage("/Errors/Forbid");
         }
 
         var qryFilters = from f in _context.Filters

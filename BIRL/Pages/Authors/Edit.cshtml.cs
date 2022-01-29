@@ -24,7 +24,7 @@ public class EditModel : AddEditBasePageModel
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Forbid");
+            return RedirectToPage("/Errors/Forbid");
         }
 
         return Page();

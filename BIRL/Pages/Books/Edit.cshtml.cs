@@ -28,7 +28,7 @@ public class EditModel : BaseBooksPageModel
 
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Forbid");
+            return RedirectToPage("/Errors/Forbid");
         }
 
         Message = $"Last modified: {Book.Moddate}";

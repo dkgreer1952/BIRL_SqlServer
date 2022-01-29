@@ -83,7 +83,7 @@ public class IndexModel : BasePageModel
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Forbid",
+            return RedirectToPage("/Errors/Forbid",
                 new
                 {
                     Message = "Set Data Owner to your ID before attempting to access Configuration"

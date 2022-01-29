@@ -3,7 +3,6 @@
 @{
     ViewData["Title"] = "Add Author";
 }
-<partial name="_BasePagePartial" />
 <div>
     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
     {

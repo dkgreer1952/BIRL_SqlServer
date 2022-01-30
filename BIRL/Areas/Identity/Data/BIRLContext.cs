@@ -10,6 +10,15 @@ public class BIRLContext : IdentityDbContext<IdentityUser>
     {
     }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
+
+#if DEBUG
+        optionsBuilder.EnableSensitiveDataLogging();
+#endif
+
+    }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

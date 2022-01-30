@@ -4,30 +4,14 @@ namespace BIRL.Models;
 
 public partial class BIRLContext : DbContext
 {
-#if DEBUG
-    public static readonly ILoggerFactory MyLoggerFactory = LoggerFactory.Create(builder =>
-    {
-        builder
-            .AddFilter((category, level) =>
-                category == DbLoggerCategory.Database.Command.Name
-                && level == LogLevel.Information)
-            .AddDebug();
-    });
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder
-            .UseLoggerFactory(MyLoggerFactory)
-            .EnableSensitiveDataLogging();
+    {
+        base.OnConfiguring(optionsBuilder);
+#if DEBUG
+        optionsBuilder.EnableSensitiveDataLogging();
 #endif
-
-    //        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    //        {
-    //            if (!optionsBuilder.IsConfigured)
-    //            {
-    //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-    //                optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;");
-    //            }
-    //        }
+    }
 
 
     public BIRLContext()

@@ -73,7 +73,7 @@ public class TitleSearchModel : BasePageModel
                 sbSearch.Append($"inauthor:{Author.Trim()}");
             }
 
-            BookInfo[] Books = BookService.SearchTitles(sbSearch.ToString(), out string Error);
+            BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, sbSearch.ToString(), out string Error);
 
             if (Error == string.Empty)
             {

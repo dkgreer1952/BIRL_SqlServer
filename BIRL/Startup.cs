@@ -19,12 +19,19 @@ public class BIRL_Authentication
     public bool RequireUppercase { get; set; }
     public int RequiredLength { get; set; }
 }
+public class BIRL_Google
+{
+    public string ApplicationName { get; set; }
+    public string APIKey { get; set; }
+}
+
 public class AppSettings
 {
     public string Environment { get; set; }
     public string Version { get; set; }
     public int DataOwnerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
+    public BIRL_Google Google { get; set; }
 }
 
 public class Startup

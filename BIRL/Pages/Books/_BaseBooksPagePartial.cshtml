@@ -136,6 +136,11 @@
                                             <input asp-for="@Model.Book.Isbn" oninput="setDirty();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
                                             <button class="searchButton bg-info" tabindex="12" maxlength="30" onclick="setAction('SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                                         </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
                                         <span asp-validation-for="Book.Isbn" class="text-danger"></span>
                                     </td>
                                 </tr>

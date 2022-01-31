@@ -41,7 +41,7 @@ public class AddModel : BaseBooksPageModel
 
             if (!ISBN.IsValid(Book.Isbn, out string ISBNError))
             {
-                ReportError(ISBNError);
+                ModelState.AddModelError("Book.Isbn", ISBNError);
                 return Page();
             }
 
@@ -143,7 +143,7 @@ public class AddModel : BaseBooksPageModel
 
             if (ISBNError != string.Empty)
             {
-                ReportError(ISBNError);
+                ModelState.AddModelError("Book.Isbn", ISBNError);
             }
         }
 

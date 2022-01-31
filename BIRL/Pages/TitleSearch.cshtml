@@ -13,6 +13,7 @@
         height: var(--table-height);
         margin-left: auto;
         margin-right: auto;
+        border-collapse: collapse;
         border: 1px solid black;
     }
 
@@ -22,16 +23,14 @@
         max-width: var(--table-width);
         table-layout: fixed;
         overflow: scroll;
-        border-collapse: collapse;
         margin-left: auto;
         margin-right: auto;
-        border-width: 1px;
-        border-style: solid;
     }
 
         .fixed_headers thead tr {
             display: block;
-            max-width: calc(var(--table-width) - 21px); /*Adjust header width to allow for scroll bar width*/
+            max-width: var(--table-width);
+            border-bottom:solid black 2px;
         }
 
         .fixed_headers tbody {
@@ -60,7 +59,7 @@
         }
 
         .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-            width: 125px;
+            width: 128px;
             text-align: center;
         }
 
@@ -88,7 +87,7 @@
         </div>
     </form>
     <div style="overflow: hidden; margin-top: 1em;">
-        <table id="tblBooks" class="table the-table fixed_headers text-dark center birl_background">
+        <table id="tblBooks" class="table table-sm table-borderless the-table fixed_headers text-dark birl_background">
             @{
                 var d1 = new Dictionary<string, string> {
             {"sortOrder", ""},

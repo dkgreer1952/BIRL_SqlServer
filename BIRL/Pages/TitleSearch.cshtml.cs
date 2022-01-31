@@ -12,6 +12,8 @@ public class SearchResult
     public string Description { get; set; }
     public string Thumbnail_URL { get; set; }
 }
+
+[AllowAnonymous]
 public class TitleSearchModel : BasePageModel
 {
     static public class ColSort

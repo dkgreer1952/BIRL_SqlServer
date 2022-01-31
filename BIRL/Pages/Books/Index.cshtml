@@ -383,7 +383,6 @@
 
     var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
     var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
     var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
@@ -400,10 +399,6 @@
     };
 
     bcAuthorsRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
-
-    bcBookListRefresh.onmessage = function Refresh(msg) {
         location.reload();
     };
 

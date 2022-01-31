@@ -130,7 +130,7 @@ public class AddModel : BaseBooksPageModel
 
             }
 
-            return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Book Added" });
+            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Book", Action = "Added" });
 
         }
 

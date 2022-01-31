@@ -35,7 +35,7 @@ public class AddModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Booklist Added" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Booklist", Action = "Added" });
     }
 
 }

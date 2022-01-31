@@ -48,6 +48,6 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Author Deleted" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Author", Action = "Deleted" });
     }
 }

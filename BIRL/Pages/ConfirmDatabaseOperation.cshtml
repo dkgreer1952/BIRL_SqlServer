@@ -1,10 +1,12 @@
-﻿@page "{Action?}"
+﻿@page "{Item}/{Action}"
 @{
     ViewData["Title"] = "Confirmed";
+    var Item = RouteData.Values["Item"];
     var Action = RouteData.Values["Action"];
 }
 <div>
-    <h2 class="text-center">@Action</h2>
+    <input type="hidden" name="item_name" id="item_name" value="@Item" />
+    <h2 class="text-center">@Item @Action</h2>
 </div>
 @section Scripts {
     <script type="text/javascript">
@@ -14,10 +16,13 @@
         var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
 
         $(document).ready(function () {
-            bcRefresh.postMessage('Refresh_Books');
-            bcAuthorsRefresh.postMessage('Refresh_Authors');
-            bcBookListRefresh.postMessage('Refresh_BookLists');
-            bcGenreRefresh.postMessage('Refresh_GenreList');
+            switch ($('#item_name').val()) {
+                case 'Book'     : bcRefresh.postMessage('Refresh_Books'); break;
+                case 'Author'   : bcAuthorsRefresh.postMessage('Refresh_Authors'); break;
+                case 'Booklist' : bcBookListRefresh.postMessage('Refresh_BookLists'); break;
+                case 'Genre'    : bcGenreRefresh.postMessage('Refresh_GenreList'); break;
+                default :
+            }
 
             setTimeout(function () { window.close(); }, 1000);
         });

@@ -251,7 +251,7 @@ public class EditModel : BaseBooksPageModel
                 return Page();
             }
 
-            return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Book Updated" });
+            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Book", Action = "Updated" });
 
         }
 

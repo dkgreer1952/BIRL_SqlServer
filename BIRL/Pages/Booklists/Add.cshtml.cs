@@ -22,6 +22,18 @@ public class AddModel : BasePageModel
 
         booklist.OwnerId = ConfigOwner;
 
+        var qryBooklists = from l in _context.Lists
+                           where l.Name.Equals(booklist.Name) && l.OwnerId.Equals(booklist.OwnerId)
+                           select l;
+
+        if (qryBooklists.Any())
+        {
+            ModelState.AddModelError("booklist.Name", "Booklist name already exists");
+            SetDirty();
+
+            return Page();
+        }
+
         try
         {
             _context.Lists.Add(booklist);

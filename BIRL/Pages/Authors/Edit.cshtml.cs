@@ -36,6 +36,19 @@ public class EditModel : AddEditBasePageModel
             return Page();
         }
 
+        var qryAuthors = from a in _context.Authors
+                         where a.Author.Equals(Author.Author) &&
+                         !a.AuthorId.Equals(Author.AuthorId) &&
+                         a.OwnerId.Equals(Author.OwnerId)
+                         select a;
+
+        if (qryAuthors.Any())
+        {
+            ModelState.AddModelError("Author.Author", "Author already exists");
+            SetDirty();
+            return Page();
+        }
+
         try
         {
             _context.Attach(Author).State = EntityState.Modified;

@@ -23,6 +23,18 @@ public class AddModel : BasePageModel
 
         genre.OwnerId = ConfigOwner;
 
+        var qryGenres = from g in _context.Genres
+                        where g.Genre.Equals(genre.Genre) && g.OwnerId.Equals(genre.OwnerId)
+                        select g;
+
+        if (qryGenres.Any())
+        {
+            ModelState.AddModelError("genre.Genre", "Genre already exists");
+            SetDirty();
+
+            return Page();
+        }
+
         try
         {
             _context.Genres.Add(genre);

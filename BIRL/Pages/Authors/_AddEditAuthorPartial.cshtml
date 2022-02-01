@@ -60,20 +60,23 @@
             </div>
         </div>
         @{
-            if (@Model.txtDirty.Equals("true"))
+            if (Model.DeleteFootnotesClicked)
             {
-                <div class="mt-2">
-                    <div class="form-floating mb-1">
-                        <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; width:600px;" class="@elementclass"></textarea>
-                        <label asp-for="OriginalDescription" class="@labelclass"></label>
+                if (@Model.txtDirty.Equals("true"))
+                {
+                    <div class="mt-2">
+                        <div class="form-floating mb-1">
+                            <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; width:600px;" class="@elementclass"></textarea>
+                            <label asp-for="OriginalDescription" class="@labelclass"></label>
+                        </div>
                     </div>
-                </div>
-            }
-            else if(Model.DeleteFootnotesClicked)
-            {
-                <div class="mt-2">
-                    <span class="text-info">No changes made</span>
-                </div>
+                }
+                else
+                {
+                    <div class="mt-2">
+                        <span class="text-info">No changes made</span>
+                    </div>
+                }
             }
         }
         <div class="mt-2">

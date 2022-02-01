@@ -245,14 +245,19 @@
 
 <script type="text/javascript">
 
-    var bcRefresh = new BroadcastChannel('Books_Refresh');
+    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
 
-    bcRefresh.onmessage = function Refresh(msg) {
+    bcBooksRefresh.onmessage = function Refresh(msg) {
         location.reload();
     };
 
     bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+    bcBookListRefresh.onmessage = function Refresh(msg) {
         location.reload();
     };
 

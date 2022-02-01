@@ -10,14 +10,14 @@
 </div>
 @section Scripts {
     <script type="text/javascript">
-        var bcRefresh = new BroadcastChannel('Books_Refresh');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
         var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
         var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
 
         $(document).ready(function () {
             switch ($('#item_name').val()) {
-                case 'Book'     : bcRefresh.postMessage('Refresh_Books'); break;
+                case 'Book'     : bcBooksRefresh.postMessage('Refresh_Books'); break;
                 case 'Author'   : bcAuthorsRefresh.postMessage('Refresh_Authors'); break;
                 case 'Booklist' : bcBookListRefresh.postMessage('Refresh_BookLists'); break;
                 case 'Genre'    : bcGenreRefresh.postMessage('Refresh_GenreList'); break;

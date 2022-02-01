@@ -122,8 +122,13 @@
 <script type="text/javascript">
 
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
     bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+    bcBooksRefresh.onmessage = function Refresh(msg) {
         location.reload();
     };
 

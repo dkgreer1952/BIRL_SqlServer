@@ -96,8 +96,18 @@
 <script type="text/javascript">
 
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
 
     bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+    bcBooksRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
+
+    bcAuthorsRefresh.onmessage = function Refresh(msg) {
         location.reload();
     };
 

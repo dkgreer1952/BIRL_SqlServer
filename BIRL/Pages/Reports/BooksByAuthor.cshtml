@@ -145,9 +145,14 @@
 <script type="text/javascript">
 
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
 
     bcDataOwnerChanged.onmessage = function Refresh(msg) {
         location.reload();
+    };
+
+    bcAuthorsRefresh.onmessage = function Refresh(msg) {
+    location.reload();
     };
 
 </script>

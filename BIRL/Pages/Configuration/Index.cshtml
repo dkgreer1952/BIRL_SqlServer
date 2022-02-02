@@ -108,6 +108,7 @@
 <partial name="_BasePagePartial" />
 <div class="text-primary">
     <form method="post" id="formConfig">
+        <input type="hidden" asp-for="@Model.txtDirty" value="@Model.txtDirty" />
         <input id="action" name="action" type="hidden" />
         <div class="fixed-headers birl_background" style="width: 100%;">
             <button id="btnConfigSave" onclick="setAction('Save');" class="btn btn-primary btn-sm rounded">

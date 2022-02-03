@@ -97,7 +97,7 @@
         var noClick = false;
 
         function setDirty() {
-            $("#txtDirty").val('true');
+            $("#IsDirty").prop("checked", true);
         };
 
         function setNoClick(Click = true) {
@@ -107,7 +107,7 @@
         $(document).ready(function () {
 
             $(window).bind('beforeunload', function () {
-                if ($("#txtDirty").val() == 'true' && noClick == false) {
+                if ($("#IsDirty").prop("checked") == true && noClick == false) {
                     return 'You have unsaved changes, are you sure you want to discard them?';
                 }
             });
@@ -127,6 +127,6 @@
 
     </script>
 
-    @RenderSection("Scripts", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

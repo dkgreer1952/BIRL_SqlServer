@@ -24,7 +24,7 @@ public class BasePageModel : PageModel
     public string ConfigOwner { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string txtDirty { get; set; }
+    public bool IsDirty { get; set; }
 
     public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
     {
@@ -34,8 +34,6 @@ public class BasePageModel : PageModel
         AuthorizationService = authorizationService;
 
         _cookie = "BIRL_DataOwner";
-
-        txtDirty = "false";
     }
 
     public override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
@@ -118,6 +116,6 @@ public class BasePageModel : PageModel
     }
     protected void SetDirty()
     {
-        txtDirty = "true";
+        IsDirty = true;
     }
 }

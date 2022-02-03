@@ -285,7 +285,7 @@
 <script type="text/javascript">
 
     function setAction(theAction) {
-        setNoClick();
+        setLeaving();
         $('#action').val(theAction)
 
         var tbody = document.getElementById('tblFilter').getElementsByTagName('tbody')[0];
@@ -294,7 +294,7 @@
     };
 
     function ToggleOptions() {
-        setNoClick();
+        setLeaving();
         if ($('#showOptions').val() == 'true') {
             $('#showOptions').val('false');
         }

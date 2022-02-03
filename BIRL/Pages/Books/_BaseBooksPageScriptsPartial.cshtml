@@ -6,17 +6,17 @@
     var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
 
     bcAuthorsRefresh.onmessage = function RefreshAuthors() {
-        setNoClick();
+        setLeaving();
         $('#formBook').submit();
     };
 
     bcBookListRefresh.onmessage = function RefreshBooklists() {
-        setNoClick();
+        setLeaving();
         $('#formBook').submit();
     };
 
     bcGenreRefresh.onmessage = function RefreshGenres() {
-        setNoClick();
+        setLeaving();
         $('#formBook').submit();;
     };
 
@@ -42,7 +42,7 @@
     };
 
     function setAction(theAction) {
-        setNoClick();
+        setLeaving();
         $('#action').val(theAction)
 
         //If this is an ISBN search post, put a placeholder in the Title field
@@ -82,7 +82,7 @@
     };
 
     function AddAuthor(newAuthor) {
-        setNoClick();
+        setLeaving();
         setDirty();
         setAction('AddAuthor');
         $('#newauthor').val(newAuthor);

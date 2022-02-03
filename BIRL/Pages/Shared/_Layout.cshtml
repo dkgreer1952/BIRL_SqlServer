@@ -94,20 +94,20 @@
 
     <script type="text/javascript">
 
-        var noClick = false;
+        var Leaving = true;
 
         function setDirty() {
             $("#IsDirty").prop("checked", true);
         };
 
-        function setNoClick(Click = true) {
-            noClick = Click;
+        function setLeaving(IsLeaving = false) {
+            Leaving = IsLeaving;
         };
 
         $(document).ready(function () {
 
             $(window).bind('beforeunload', function () {
-                if ($("#IsDirty").prop("checked") && !noClick) {
+                if ($("#IsDirty").prop("checked") && Leaving) {
                     return 'You have unsaved changes, are you sure you want to discard them?';
                 }
             });

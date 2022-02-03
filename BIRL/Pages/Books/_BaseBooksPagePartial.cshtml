@@ -199,7 +199,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedAuthorID" asp-items="Model.UnassignedAuthors" onfocus="setNoClick()" onchange="ListSelected();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedAuthorID" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="ListSelected();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>
@@ -262,7 +262,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedList" asp-items="Model.UnassignedLists" onfocus="setNoClick()" onchange="ListSelected();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedList" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="ListSelected();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>
@@ -293,7 +293,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select tabindex="17" asp-for="SelectedGenre" asp-items="Model.UnassignedGenres" onfocus="setNoClick()" onchange="ListSelected();" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select tabindex="17" asp-for="SelectedGenre" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="ListSelected();" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>

@@ -20,7 +20,7 @@
 
     @RenderSection("styles", false)
 </head>
-<body class="birl_background" onload="hideBusyIndicator();">
+<body class="birl_background" onload="hideBusyIndicator();" onbeforeunload="return BeforeWeGo();">
     <header>
         <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top navbar-dark bg-primary">
             <div class="container">
@@ -104,14 +104,11 @@
             Leaving = IsLeaving;
         };
 
-        $(document).ready(function () {
-
-            $(window).bind('beforeunload', function () {
-                if ($("#IsDirty").prop("checked") && Leaving) {
-                    return 'You have unsaved changes, are you sure you want to discard them?';
-                }
-            });
-        });
+        function BeforeWeGo() {
+            if ($("#IsDirty").prop("checked") && Leaving) {
+                return 'You have unsaved changes, are you sure you want to discard them?';
+            }
+        };
 
         function displayBusyIndicator() {
             $('.loading').show();

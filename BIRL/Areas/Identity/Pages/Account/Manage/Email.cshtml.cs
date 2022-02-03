@@ -47,10 +47,7 @@ public partial class EmailModel : PageModel
         var email = await _userManager.GetEmailAsync(user);
         Email = email;
 
-        Input = new InputModel
-        {
-            NewEmail = email,
-        };
+        Input = new();
 
         IsEmailConfirmed = await _userManager.IsEmailConfirmedAsync(user);
     }

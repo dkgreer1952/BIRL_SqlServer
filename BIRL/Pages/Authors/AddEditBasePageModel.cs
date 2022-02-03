@@ -6,29 +6,24 @@ namespace BIRL.Pages.Authors;
 
 public class AddEditBasePageModel : BasePageModel
 {
-    static public class DescriptionStates
-    {
-        public const byte DeleteFootnotesClicked = 0b01;
-        public const byte DescriptionChanged = 0b10;
-    }
 
     [BindProperty(SupportsGet = true)]
     public Models.Authors Author { get; set; }
 
     [Display(Name = "Original Description")]
     public string OriginalDescription { get; set; }
-    public byte DescriptionState { get; set; }
+    public bool DeleteFootnotesClicked { get; set; }
+    public bool DescriptionChanged { get; set; }
 
     public string Mode;
 
     public AddEditBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        DescriptionState = 0;
     }
 
     private void DeleteFootnotes()
     {
-        DescriptionState |= DescriptionStates.DeleteFootnotesClicked;
+        DeleteFootnotesClicked = true;
 
         if (string.IsNullOrEmpty(Author.Description))
         {
@@ -79,7 +74,7 @@ public class AddEditBasePageModel : BasePageModel
 
                 Author.Description = description2.ToString();
 
-                DescriptionState |= DescriptionStates.DescriptionChanged;
+                DescriptionChanged = true;
 
                 SetDirty();
             }
@@ -88,7 +83,7 @@ public class AddEditBasePageModel : BasePageModel
         {
             Author.Description = searchReferences.Replace(Author.Description, string.Empty);
 
-            DescriptionState |= DescriptionStates.DescriptionChanged;
+            DescriptionChanged = true;
 
             SetDirty();
         }

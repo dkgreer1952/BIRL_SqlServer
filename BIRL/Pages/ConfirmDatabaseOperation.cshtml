@@ -17,6 +17,7 @@
 
         $(document).ready(function () {
             switch ($('#item_name').val()) {
+                case 'Configuration' :
                 case 'Book'     : bcBooksRefresh.postMessage('Refresh_Books'); break;
                 case 'Author'   : bcAuthorsRefresh.postMessage('Refresh_Authors'); break;
                 case 'Booklist' : bcBookListRefresh.postMessage('Refresh_BookLists'); break;

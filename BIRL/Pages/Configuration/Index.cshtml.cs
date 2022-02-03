@@ -281,7 +281,7 @@ public class IndexModel : BasePageModel
                     return Page();
                 }
 
-                return RedirectToPage("/ConfirmDatabaseOperation", new { Action = "Configuration Updated" });
+                return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Configuration", Action = "Updated" });
 
             }
             else if (Action.Equals("AddRow"))

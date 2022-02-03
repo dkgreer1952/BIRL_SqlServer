@@ -107,7 +107,7 @@
         $(document).ready(function () {
 
             $(window).bind('beforeunload', function () {
-                if ($("#IsDirty").prop("checked") == true && noClick == false) {
+                if ($("#IsDirty").prop("checked") && !noClick) {
                     return 'You have unsaved changes, are you sure you want to discard them?';
                 }
             });

@@ -105,12 +105,12 @@
     }
 </style>
 }
-<partial name="_BasePagePartial" />
 <div class="text-primary">
     <form method="post" id="formConfig">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <input id="action" name="action" type="hidden" />
         <div class="fixed-headers birl_background" style="width: 100%;">
+            <partial name="_BasePagePartial" />
             <button id="btnConfigSave" onclick="setAction('Save');" class="btn btn-primary btn-sm rounded">
                 <span class="btn-save">Save</span>
             </button>
@@ -120,7 +120,6 @@
             <input asp-for="FormOwner" type="hidden" />
         </div>
         <div class="form-group" style="margin-top: 45px;">
-            <partial name="_BasePagePartial" />
             <div id="editfilters" style="margin-left: 5px;">
                 <table id="tblFilter" class="table the-table rounded-table fixed_headers border-shadow">
                     @{

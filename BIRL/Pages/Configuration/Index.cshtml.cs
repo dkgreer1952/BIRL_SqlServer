@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Data;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace BIRL.Pages.Configuration;
@@ -202,6 +203,24 @@ public class IndexModel : BasePageModel
         {
             if (Action.Equals("Save"))
             {
+                //Make sure we don't have any duplicate filter descriptions before proceeding
+
+                var dups = FilterList.GroupBy(d => d.Description)
+                           .Where(d => d.Count() > 1)
+                           .Select(d => d.Key)
+                           .ToList();
+
+                if (dups.Count > 0)
+                {
+                    StringBuilder thedups = new();
+                    foreach (var dup in dups)
+                    {
+                        thedups.Append($"{dup}, ");
+                    }
+                    ReportError("No duplicate descriptions allowed", thedups.ToString()[0..^2]);
+                    return Page();
+                }
+
                 //All filters for this user...
                 var qryFilters = from f in _context.Filters
                                  where f.OwnerId.Equals(FormOwner)

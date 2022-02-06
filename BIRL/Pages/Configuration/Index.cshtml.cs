@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -205,7 +206,9 @@ public class IndexModel : BasePageModel
             {
                 //Make sure we don't have any duplicate filter descriptions before proceeding
 
-                var dups = FilterList.GroupBy(d => d.Description)
+                TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
+
+                var dups = FilterList.GroupBy(d => textInfo.ToTitleCase(d.Description))
                            .Where(d => d.Count() > 1)
                            .Select(d => d.Key)
                            .ToList();

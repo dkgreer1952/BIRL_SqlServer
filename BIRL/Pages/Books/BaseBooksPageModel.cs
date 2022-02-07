@@ -439,9 +439,10 @@ public class BaseBooksPageModel : BasePageModel
         BookInfo theBook = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out ISBNError);
         if (theBook != null)
         {
-            //ResetForm();
-
-            Book.Title = theBook.Title;
+            if (string.IsNullOrEmpty(Book.Title.Trim()) || Book.Title.Equals("Searching for Title"))
+            {
+                Book.Title = theBook.Title;
+            }
 
             if (string.IsNullOrEmpty(Book.Description))
             {
@@ -610,7 +611,7 @@ public class BaseBooksPageModel : BasePageModel
 
             //Display a toast message.
 
-            msgInfo = $"Author(s): {Authors}\r\nGenre(s): {Genres}";
+            msgInfo = $"Title: {theBook.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}";
 
         }
 

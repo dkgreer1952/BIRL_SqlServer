@@ -100,12 +100,16 @@
             $("#IsDirty").prop("checked", true);
         };
 
-        function setLeaving(IsLeaving = false) {
+         function isDirty() {
+            return $("#IsDirty").prop("checked");
+        }
+
+       function setLeaving(IsLeaving = false) {
             Leaving = IsLeaving;
         };
 
         function BeforeWeGo() {
-            if ($("#IsDirty").prop("checked") && Leaving) {
+            if (isDirty() && Leaving) {
                 return 'You have unsaved changes, are you sure you want to discard them?';
             }
         };

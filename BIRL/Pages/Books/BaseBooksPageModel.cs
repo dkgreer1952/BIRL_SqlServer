@@ -98,7 +98,11 @@ public class BaseBooksPageModel : BasePageModel
 
     protected string Action = string.Empty;
 
-    protected void LoadDropLists()
+    private int DeleteAuthorID = 0;
+    private string DeleteList = string.Empty;
+    private string DeleteGenre = string.Empty;
+
+    private void LoadUnassignedAuthors()
     {
         // Refresh authors dropist
         IQueryable<Models.Authors> qryUnassignedAuthors = from a in _context.Authors
@@ -116,6 +120,9 @@ public class BaseBooksPageModel : BasePageModel
 
         UnassignedAuthors = new SelectList(qryUnassignedAuthors.ToList(), "AuthorId", "Author");
 
+    }
+    private void LoadUnassignedLists()
+    {
         //Refresh booklists droplist
 
         var qryUnassignedLists = from l in _context.Lists
@@ -133,6 +140,9 @@ public class BaseBooksPageModel : BasePageModel
 
         UnassignedLists = new SelectList(qryUnassignedLists.ToList());
 
+    }
+    private void LoadUnassignedGenres()
+    {
         //Refresh Genres droplist
 
         var qryUnassignedGenres = from g in _context.Genres
@@ -150,6 +160,13 @@ public class BaseBooksPageModel : BasePageModel
 
         UnassignedGenres = new SelectList(qryUnassignedGenres.ToList());
 
+    }
+
+    protected void LoadDropLists()
+    {
+        LoadUnassignedAuthors();
+        LoadUnassignedLists();
+        LoadUnassignedGenres();
     }
 
     public SelectList UnassignedAuthors { get; set; }
@@ -279,10 +296,6 @@ public class BaseBooksPageModel : BasePageModel
         //Fetch form values for the dynamic fields (i.e. read the screen) from the POST
         //and put them into the model variables for the screen to redraw
 
-        int DeleteAuthorID = 0;
-        string DeleteList = string.Empty;
-        string DeleteGenre = string.Empty;
-
         foreach (var key in Request.Form.Keys)
         {
             if (key.StartsWith("list.name"))
@@ -371,63 +384,6 @@ public class BaseBooksPageModel : BasePageModel
             {
                 Action = Request.Form[key];
             }
-        }
-
-
-        if (DeleteAuthorID != 0)
-        {
-            AssignedAuthors.RemoveAt(AssignedAuthors.FindIndex(a => a.AuthorID.Equals(DeleteAuthorID) && a.OwnerId.Equals(Book.OwnerId)));
-        }
-
-        AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
-
-        AssignedLists.Remove(AssignedLists.Find(a => a.ListName.Equals(DeleteList)));
-        AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
-
-        AssignedGenres.Remove(AssignedGenres.Find(g => g.Name.Equals(DeleteGenre)));
-        AssignedGenres.Sort((a, b) => a.Name.CompareTo(b.Name));
-
-        //If one of the 3 droplists has a selected item, 
-        //add it to the corresponding assigned list
-        if (!string.IsNullOrEmpty(SelectedAuthorID) && SelectedAuthorID != "Top")
-        {
-            int id = int.Parse(SelectedAuthorID);
-
-            var qryAuthor = from a in _context.Authors
-                            where a.AuthorId.Equals(id) && a.OwnerId.Equals(Book.OwnerId)
-                            select a.Author;
-
-
-            AssignedAuthors.Add(new Author
-            {
-                Name = qryAuthor.FirstOrDefault(),
-                AuthorID = id,
-                OwnerId = Book.OwnerId
-            });
-
-            AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
-        }
-        else if (!string.IsNullOrEmpty(SelectedList) && SelectedList != "Top")
-        {
-            var qryList = from l in _context.Lists
-                          where l.Name.Equals(SelectedList) && l.OwnerId.Equals(Book.OwnerId)
-                          select l.Description;
-
-            AssignedLists.Add(new Booklist
-            {
-                ListName = SelectedList,
-                Description = qryList.FirstOrDefault(),
-                Rank = null,
-                Added = true
-            });
-
-            AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
-        }
-        else if (!string.IsNullOrEmpty(SelectedGenre) && SelectedGenre != "Top")
-        {
-            AssignedGenres.Add(new Genre(SelectedGenre, Book.OwnerId));
-
-            AssignedGenres.Sort((a, b) => a.Name.CompareTo(b.Name));
         }
 
         //Reload the lists after the above selected assignments.
@@ -616,7 +572,7 @@ public class BaseBooksPageModel : BasePageModel
         }
 
     }
-    protected void AddAuthor()
+    protected void AddNewAuthor()
     {
         //Add this author to the database and assign them to the book
         string NewAuthor = Request.Form["newauthor"];
@@ -669,4 +625,86 @@ public class BaseBooksPageModel : BasePageModel
             }
         }
     }
+
+    protected void AssignAuthor()
+    {
+        if (!string.IsNullOrEmpty(SelectedAuthorID) && SelectedAuthorID != "Top")
+        {
+            int id = int.Parse(SelectedAuthorID);
+
+            var qryAuthor = from a in _context.Authors
+                            where a.AuthorId.Equals(id) && a.OwnerId.Equals(Book.OwnerId)
+                            select a.Author;
+
+
+            AssignedAuthors.Add(new Author
+            {
+                Name = qryAuthor.FirstOrDefault(),
+                AuthorID = id,
+                OwnerId = Book.OwnerId
+            });
+
+            AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
+
+            LoadUnassignedAuthors();
+        }
+    }
+    protected void UnassignAuthor()
+    {
+        if (DeleteAuthorID != 0)
+        {
+            AssignedAuthors.RemoveAt(AssignedAuthors.FindIndex(a => a.AuthorID.Equals(DeleteAuthorID) && a.OwnerId.Equals(Book.OwnerId)));
+        }
+
+        AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
+
+        LoadUnassignedAuthors();
+
+    }
+    protected void AssignList()
+    {
+        if (!string.IsNullOrEmpty(SelectedList) && SelectedList != "Top")
+        {
+            var qryList = from l in _context.Lists
+                          where l.Name.Equals(SelectedList) && l.OwnerId.Equals(Book.OwnerId)
+                          select l.Description;
+
+            AssignedLists.Add(new Booklist
+            {
+                ListName = SelectedList,
+                Description = qryList.FirstOrDefault(),
+                Rank = null,
+                Added = true
+            });
+
+            AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+
+            LoadUnassignedLists();
+        }
+    }
+    protected void UnassignList()
+    {
+        AssignedLists.Remove(AssignedLists.Find(a => a.ListName.Equals(DeleteList)));
+        AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+
+        LoadUnassignedLists();
+    }
+    protected void AssignGenre()
+    {
+        if (!string.IsNullOrEmpty(SelectedGenre) && SelectedGenre != "Top")
+        {
+            AssignedGenres.Add(new Genre(SelectedGenre, Book.OwnerId));
+
+            AssignedGenres.Sort((a, b) => a.Name.CompareTo(b.Name));
+
+            LoadUnassignedGenres();
+        }
+    }
+    protected void UnassignGenre()
+    {
+        AssignedGenres.Remove(AssignedGenres.Find(g => g.Name.Equals(DeleteGenre)));
+        AssignedGenres.Sort((a, b) => a.Name.CompareTo(b.Name));
+        LoadUnassignedGenres();
+    }
+
 }

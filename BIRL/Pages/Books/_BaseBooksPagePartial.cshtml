@@ -192,14 +192,14 @@
                                                 <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorID" /></td>
                                                 <td style="display:none;"><input type="hidden" name="@authorname" value="@author.Name" /></td>
                                                 <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.Name</a></td>
-                                                <td><a class="trash-icon" onclick="DeleteAuthor('@author.AuthorID');" href="#"></a></td>
+                                                <td><a class="trash-icon" onclick="UnassignAuthor('@author.AuthorID');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedAuthorID" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="ListSelected();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedAuthorID" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>
@@ -216,7 +216,7 @@
                                 {
                                     <tr>
                                         <td style="width:250px;">@newauthor</td>
-                                        <td><a onclick="AddAuthor('@newauthor');" title="Add this author to database & assign" href="#"><i class="fas fa-user-plus"></i></a></td>
+                                        <td><a onclick="AddNewAuthor('@newauthor');" title="Add this author to database & assign" href="#"><i class="fas fa-user-plus"></i></a></td>
                                     </tr>
                                 }
                                 <tr style="display:none;">
@@ -255,14 +255,14 @@
                                                     }
                                                 </td>
                                                 <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:55px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                <td><a class="trash-icon" onclick="DeleteBooklist('@list.ListName');" href="#"></a></td>
+                                                <td><a class="trash-icon" onclick="UnassignList('@list.ListName');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedList" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="ListSelected();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedList" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>
@@ -286,14 +286,14 @@
                                                 }
                                                 <td style="display:none;"><input type="hidden" name="@genrename" value="@genre.Name" /></td>
                                                 <td style="width:350px;">@genre.Name</td>
-                                                <td><a class="trash-icon" onclick="DeleteGenre('@genre.Name');" href="#"></a></td>
+                                                <td><a class="trash-icon" onclick="UnassignGenre('@genre.Name');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select tabindex="17" asp-for="SelectedGenre" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="ListSelected();" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select tabindex="17" asp-for="SelectedGenre" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value="Top">---</option>
                                 </select>
                             </td>

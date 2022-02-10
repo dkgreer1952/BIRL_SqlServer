@@ -55,37 +55,49 @@
         };
     };
 
-    function ListSelected() {
+    function AssignAuthor() {
         setDirty();
-        setAction('SelList');
+        setAction('AssignAuthor');
         $('#formBook').submit();
     };
 
-    function DeleteAuthor(authorid) {
+    function UnassignAuthor(authorid) {
         setDirty();
-        setAction('DelAuthor');
+        setAction('UnassignAuthor');
         $('#DeleteAuthor').val(authorid);
         $('#formBook').submit();
     };
 
-    function DeleteBooklist(list) {
+    function AssignList() {
         setDirty();
-        setAction('DelBooklist');
+        setAction('AssignList');
+        $('#formBook').submit();
+    };
+
+    function UnassignList(list) {
+        setDirty();
+        setAction('UnassignList');
         $('#DeleteBooklist').val(list);
         $('#formBook').submit();
     };
 
-    function DeleteGenre(genre) {
+    function AssignGenre() {
         setDirty();
-        setAction('DelGenre');
+        setAction('AssignGenre');
+        $('#formBook').submit();
+    };
+
+    function UnassignGenre(genre) {
+        setDirty();
+        setAction('UnassignGenre');
         $('#DeleteGenre').val(genre);
         $('#formBook').submit();
     };
 
-    function AddAuthor(newAuthor) {
+    function AddNewAuthor(newAuthor) {
         setLeaving();
         setDirty();
-        setAction('AddAuthor');
+        setAction('AddNewAuthor');
         $('#newauthor').val(newAuthor);
         $('#formBook').submit();
     };

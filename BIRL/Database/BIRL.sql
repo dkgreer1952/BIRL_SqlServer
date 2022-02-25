@@ -1,31 +1,50 @@
 USE [BIRL]
 GO
-/****** Object:  Table [dbo].[Authors]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[Authors]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Authors](
 	[AuthorId] [int] NOT NULL,
-	[Author] [nvarchar](255) NOT NULL,
+	[AuthorName] [nvarchar](255) NOT NULL,
 	[Born] [varchar](25) NULL,
 	[Died] [varchar](25) NULL,
 	[Description] [ntext] NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
 	[Moddate] [datetime] NOT NULL,
  CONSTRAINT [PK_Authors] PRIMARY KEY CLUSTERED 
 (
 	[AuthorId] ASC,
 	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
  CONSTRAINT [UK_Authors] UNIQUE NONCLUSTERED 
 (
 	[OwnerId] ASC,
-	[Author] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+	[AuthorName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Books]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BooksAuthorsLink](
+	[BookId] [int] NOT NULL,
+	[AuthorId] [int] NOT NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+ CONSTRAINT [PK_BooksAuthorsLink] PRIMARY KEY CLUSTERED 
+(
+	[BookId] ASC,
+	[AuthorId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Books]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -48,95 +67,98 @@ CREATE TABLE [dbo].[Books](
 	[Thumbnail_URL] [varchar](1024) NULL,
 	[Preview_URL] [varchar](1024) NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[ModDate] [datetime] NOT NULL,
  CONSTRAINT [PK_Books] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
 	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 2/5/2022 7:27:39 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[BooksAuthorsLink](
-	[BookId] [int] NOT NULL,
-	[AuthorId] [int] NOT NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[Moddate] [datetime] NOT NULL,
- CONSTRAINT [PK_BooksAuthorsLink] PRIMARY KEY CLUSTERED 
-(
-	[BookId] ASC,
-	[AuthorId] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BookIdAuthor]
 AS
-SELECT        TOP (100) PERCENT books.BookId, string_agg(authors.Author, '; ') AS Author, authors.OwnerId
+SELECT        TOP (100) PERCENT books.BookId, string_agg(authors.AuthorName, '; ') AS AuthorName, authors.OwnerId
 FROM            dbo.Authors AS authors INNER JOIN
                          dbo.BooksAuthorsLink AS link ON authors.AuthorId = link.AuthorId AND authors.OwnerId = link.OwnerId RIGHT OUTER JOIN
                          dbo.Books AS books ON link.OwnerId = books.OwnerId AND link.BookId = books.BookId
 GROUP BY books.BookId, authors.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[BooksGenreLink](
 	[BookId] [int] NOT NULL,
-	[GenreId] [varchar](25) NOT NULL,
+	[GenreId] [int] NOT NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
  CONSTRAINT [PK_BooksGenreLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
 	[GenreId] ASC,
 	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdGenre]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[Genres]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Genres](
+	[GenreId] [int] NOT NULL,
+	[GenreName] [varchar](25) NOT NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[Moddate] [datetime] NOT NULL,
+ CONSTRAINT [PK_Genres] PRIMARY KEY CLUSTERED 
+(
+	[GenreId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[BookIdGenre]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BookIdGenre]
 AS
-SELECT        dbo.Books.BookId, string_agg(dbo.BooksGenreLink.GenreId, '; ') AS Genre, dbo.Books.OwnerId
-FROM            dbo.Books LEFT OUTER JOIN
-                         dbo.BooksGenreLink ON dbo.Books.OwnerId = dbo.BooksGenreLink.OwnerId AND dbo.Books.BookId = dbo.BooksGenreLink.BookId
+SELECT        dbo.Books.BookId, string_agg(dbo.Genres.GenreName, '; ') AS Genre, dbo.Books.OwnerId
+FROM            dbo.Genres INNER JOIN
+                         dbo.BooksGenreLink ON dbo.Genres.GenreId = dbo.BooksGenreLink.GenreId AND dbo.Genres.OwnerId = dbo.BooksGenreLink.OwnerId RIGHT OUTER JOIN
+                         dbo.Books ON dbo.BooksGenreLink.OwnerId = dbo.Books.OwnerId AND dbo.BooksGenreLink.BookId = dbo.Books.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[BooksListsLink](
 	[BookId] [int] NOT NULL,
-	[ListId] [varchar](10) NOT NULL,
+	[ListId] [int] NOT NULL,
 	[Rank] [int] NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
 	[Moddate] [datetime] NOT NULL,
  CONSTRAINT [PK_BooksListsLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
 	[ListId] ASC,
 	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdLists]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BookIdLists]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -148,31 +170,64 @@ FROM            dbo.Books LEFT OUTER JOIN
                          dbo.BooksListsLink ON dbo.Books.OwnerId = dbo.BooksListsLink.OwnerId AND dbo.Books.BookId = dbo.BooksListsLink.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_TitlesAndAuthors]
 AS
-SELECT        TOP (100) PERCENT book.BookId, book.Title, authors.Author, genres.Genre, book.[Read], 
-                       (SELECT        IIF((Acquired IS NOT NULL), 'X', NULL)) AS Have,
-                          book.Edition, book.Hardcover, book.Paperback, book.Kindle, book.Nook, book.Acquired, book.FirstPublished, book.Published, book.ISBN, 
-                         book.Comments, book.Description, book.Thumbnail_URL, book.Preview_URL, book.Moddate, dbo.BookIdLists.NumLists,
-                             (SELECT        DATEDIFF(DAY, book.Moddate, GETDATE()) AS Expr1) AS Age, book.OwnerId
+SELECT        TOP (100) PERCENT book.BookId, book.Title,  genres.Genre, authors.AuthorName,
+                         (SELECT        IIF((Acquired IS NOT NULL), 'X', NULL)) AS Have,
+                         book.[Read],
+                         book.Edition, book.Hardcover, book.Paperback, book.Kindle, book.Nook, book.Acquired, book.FirstPublished, book.Published, book.ISBN, book.Comments, 
+                         book.Description, book.Thumbnail_URL, book.Preview_URL, book.CreateDate, book.Moddate,  book.OwnerId, dbo.BookIdLists.NumLists,
+                             (SELECT        DATEDIFF(DAY, book.Moddate, GETDATE()) AS Expr1) AS Age
 FROM            dbo.BookIdGenre AS genres RIGHT OUTER JOIN
                          dbo.Books AS book ON genres.OwnerId = book.OwnerId AND genres.BookId = book.BookId LEFT OUTER JOIN
-                         dbo.BookIdAuthor AS authors ON book.OwnerId = authors.OwnerId AND book.BookId = authors.BookId LEFT OUTER JOIN
+                         dbo.BookIdAuthor as authors ON book.OwnerId = authors.OwnerId AND book.BookId = authors.BookId LEFT OUTER JOIN
                          dbo.BookIdLists ON book.OwnerId = dbo.BookIdLists.OwnerId AND book.BookId = dbo.BookIdLists.BookId
 GO
-/****** Object:  View [dbo].[BIRL_Duplicate_Titles]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[Lists]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Lists](
+	[ListId] [int] NOT NULL,
+	[ListName] [varchar](10) NOT NULL,
+	[Description] [varchar](255) NULL,
+	[ListURL] [varchar](255) NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[Moddate] [datetime] NOT NULL,
+ CONSTRAINT [PK_Lists] PRIMARY KEY CLUSTERED 
+(
+	[ListId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[BIRL_Lists]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[BIRL_Lists]
+AS
+SELECT        dbo.Lists.ListName, dbo.Lists.Description, dbo.Lists.ListURL, dbo.Lists.OwnerId, COUNT(dbo.BooksListsLink.BookId) AS NumBooks
+FROM            dbo.BooksListsLink RIGHT OUTER JOIN
+                         dbo.Lists ON dbo.BooksListsLink.OwnerId = dbo.Lists.OwnerId AND dbo.BooksListsLink.ListId = dbo.Lists.ListId
+GROUP BY dbo.Lists.ListName, dbo.Lists.Description, dbo.Lists.ListURL, dbo.Lists.OwnerId
+GO
+/****** Object:  View [dbo].[BIRL_Duplicate_Titles]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_Duplicate_Titles]
 AS
-SELECT        TOP (100) PERCENT BookId, Title, Author, Edition, FirstPublished, Acquired, ISBN, OwnerId
+SELECT        TOP (100) PERCENT BookId, Title, AuthorName, Edition, FirstPublished, Acquired, ISBN, OwnerId
 FROM            dbo.BIRL_TitlesAndAuthors AS b
 WHERE        (Title IN
                              (SELECT        Title
@@ -180,14 +235,14 @@ WHERE        (Title IN
                                GROUP BY Title, OwnerId
                                HAVING         (COUNT(Title) > 1)))
 GO
-/****** Object:  View [dbo].[BIRL_Duplicate_ISBN_Report]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BIRL_Duplicate_ISBN_Report]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_Duplicate_ISBN_Report]
 AS
-SELECT        BookId, Title, Author, ISBN, OwnerId
+SELECT        BookId, Title, AuthorName, ISBN, OwnerId
 FROM            dbo.BIRL_TitlesAndAuthors AS b
 WHERE        (ISBN IN
                              (SELECT        ISBN
@@ -195,73 +250,43 @@ WHERE        (ISBN IN
                                GROUP BY ISBN, OwnerId
                                HAVING         (COUNT(ISBN) > 1)))
 GO
-/****** Object:  View [dbo].[BIRL_Books_Lists_Report]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BIRL_Books_Lists_Report]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_Books_Lists_Report]
 AS
-SELECT        b.BookId, b.Title, b.Author, b.FirstPublished, b.NumLists, b.Have, IIF(b.[Read] IS NULL, NULL, 'X') AS [Read], b.OwnerId
+SELECT        b.BookId, b.Title, b.AuthorName, b.FirstPublished, b.NumLists, b.Have, IIF(b.[Read] IS NULL, NULL, 'X') AS [Read], b.OwnerId
 FROM            BIRL_TitlesAndAuthors b
 GO
-/****** Object:  View [dbo].[BIRL_Authors_NumBooks]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BIRL_Authors_NumBooks]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_Authors_NumBooks]
 AS
-SELECT        dbo.Authors.AuthorId, dbo.Authors.Author, COUNT(dbo.Books.BookId) AS NumBooks, COUNT(dbo.Books.Acquired) AS Have, COUNT(dbo.Books.[Read]) AS 'Read', dbo.Authors.OwnerId
+SELECT        dbo.Authors.AuthorId, dbo.Authors.AuthorName, COUNT(dbo.Books.BookId) AS NumBooks, COUNT(dbo.Books.Acquired) AS Have, COUNT(dbo.Books.[Read]) AS [Read], dbo.Authors.OwnerId
 FROM            dbo.Authors INNER JOIN
                          dbo.Books ON dbo.Authors.OwnerId = dbo.Books.OwnerId INNER JOIN
                          dbo.BooksAuthorsLink ON dbo.Authors.AuthorId = dbo.BooksAuthorsLink.AuthorId AND dbo.Authors.OwnerId = dbo.BooksAuthorsLink.OwnerId AND dbo.Books.BookId = dbo.BooksAuthorsLink.BookId AND 
                          dbo.Books.OwnerId = dbo.BooksAuthorsLink.OwnerId
-GROUP BY dbo.Authors.AuthorId, dbo.Authors.Author, dbo.Authors.OwnerId
+GROUP BY dbo.Authors.AuthorId, dbo.Authors.AuthorName, dbo.Authors.OwnerId
 GO
-/****** Object:  View [dbo].[BIRL_Authors_Without_Books]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  View [dbo].[BIRL_Authors_Without_Books]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_Authors_Without_Books]
 AS
-SELECT        dbo.Authors.AuthorId, dbo.Authors.Author, dbo.Authors.Moddate, dbo.Authors.OwnerId
+SELECT        dbo.Authors.AuthorId, dbo.Authors.AuthorName, dbo.Authors.Moddate, dbo.Authors.OwnerId
 FROM            dbo.Authors LEFT OUTER JOIN
                          dbo.BooksAuthorsLink ON dbo.Authors.OwnerId = dbo.BooksAuthorsLink.OwnerId AND dbo.Authors.AuthorId = dbo.BooksAuthorsLink.AuthorId
 WHERE        (dbo.BooksAuthorsLink.BookId IS NULL)
 GO
-/****** Object:  Table [dbo].[Lists]    Script Date: 2/5/2022 7:27:39 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Lists](
-	[Name] [varchar](10) NOT NULL,
-	[Description] [varchar](255) NULL,
-	[ListURL] [varchar](255) NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[Moddate] [datetime] NOT NULL,
- CONSTRAINT [PK_Lists] PRIMARY KEY CLUSTERED 
-(
-	[Name] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  View [dbo].[BIRL_Lists]    Script Date: 2/5/2022 7:27:39 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE VIEW [dbo].[BIRL_Lists]
-AS
-SELECT        dbo.Lists.Name, dbo.Lists.Description, dbo.Lists.ListURL, dbo.Lists.OwnerId, COUNT(dbo.BooksListsLink.BookId) AS NumBooks
-FROM            dbo.BooksListsLink RIGHT OUTER JOIN
-                         dbo.Lists ON dbo.BooksListsLink.OwnerId = dbo.Lists.OwnerId AND dbo.BooksListsLink.ListId = dbo.Lists.Name
-GROUP BY dbo.Lists.Name, dbo.Lists.Description, dbo.Lists.ListURL, dbo.Lists.OwnerId
-GO
-/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -272,16 +297,18 @@ CREATE TABLE [dbo].[BIRLCONFIG](
 	[CONFIG_VALUE] [varchar](2048) NULL,
 	[OwnerId] [varchar](256) NOT NULL,
 	[SORTDIR] [varchar](4) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[Moddate] [datetime] NOT NULL,
  CONSTRAINT [PK_BIRLCONFIG] PRIMARY KEY CLUSTERED 
 (
 	[CONFIGCATEGORY] ASC,
 	[CONFIG_KEY] ASC,
 	[OwnerId] ASC,
 	[SORTDIR] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[FILTERS]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Table [dbo].[FILTERS]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -289,57 +316,29 @@ GO
 CREATE TABLE [dbo].[FILTERS](
 	[FilterId] [int] NOT NULL,
 	[Description] [varchar](50) NOT NULL,
-	[Filter] [varchar](2048) NOT NULL,
+	[Query] [varchar](2048) NOT NULL,
 	[OwnerId] [varchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[Moddate] [datetime] NOT NULL,
  CONSTRAINT [PK_FILTERS] PRIMARY KEY CLUSTERED 
 (
 	[FilterId] ASC,
 	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY],
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[Genres]    Script Date: 2/5/2022 7:27:39 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Genres](
-	[Genre] [varchar](25) NOT NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[Moddate] [datetime] NOT NULL,
- CONSTRAINT [PK_Genres] PRIMARY KEY CLUSTERED 
-(
-	[Genre] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [idx_Title]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Index [idx_Title]    Script Date: 2/25/2022 5:55:14 PM ******/
 CREATE NONCLUSTERED INDEX [idx_Title] ON [dbo].[Books]
 (
 	[Title] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[BIRLCONFIG] ADD  CONSTRAINT [DF_BIRLCONFIG_SORTDIR]  DEFAULT ('NA') FOR [SORTDIR]
 GO
-ALTER TABLE [dbo].[BooksAuthorsLink]  WITH NOCHECK ADD  CONSTRAINT [FK_AuthorBook] FOREIGN KEY([BookId], [OwnerId])
-REFERENCES [dbo].[Books] ([BookId], [OwnerId])
-ON DELETE CASCADE
-NOT FOR REPLICATION 
-GO
-ALTER TABLE [dbo].[BooksAuthorsLink] CHECK CONSTRAINT [FK_AuthorBook]
-GO
-ALTER TABLE [dbo].[BooksAuthorsLink]  WITH NOCHECK ADD  CONSTRAINT [FK_BookAuthor] FOREIGN KEY([AuthorId], [OwnerId])
-REFERENCES [dbo].[Authors] ([AuthorId], [OwnerId])
-ON DELETE CASCADE
-NOT FOR REPLICATION 
-GO
-ALTER TABLE [dbo].[BooksAuthorsLink] CHECK CONSTRAINT [FK_BookAuthor]
-GO
 ALTER TABLE [dbo].[BooksGenreLink]  WITH NOCHECK ADD  CONSTRAINT [FK_Book_Genre] FOREIGN KEY([GenreId], [OwnerId])
-REFERENCES [dbo].[Genres] ([Genre], [OwnerId])
+REFERENCES [dbo].[Genres] ([GenreId], [OwnerId])
 ON DELETE CASCADE
 NOT FOR REPLICATION 
 GO
@@ -353,7 +352,7 @@ GO
 ALTER TABLE [dbo].[BooksGenreLink] CHECK CONSTRAINT [FK_Genre_Book]
 GO
 ALTER TABLE [dbo].[BooksListsLink]  WITH NOCHECK ADD  CONSTRAINT [FK_Book_List] FOREIGN KEY([ListId], [OwnerId])
-REFERENCES [dbo].[Lists] ([Name], [OwnerId])
+REFERENCES [dbo].[Lists] ([ListId], [OwnerId])
 ON DELETE CASCADE
 NOT FOR REPLICATION 
 GO
@@ -366,7 +365,7 @@ NOT FOR REPLICATION
 GO
 ALTER TABLE [dbo].[BooksListsLink] CHECK CONSTRAINT [FK_List_Book]
 GO
-/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 2/5/2022 7:27:39 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -387,7 +386,7 @@ BEGIN
 	SET NOCOUNT ON;
 
 	declare @AuthorId int;
-	declare @Author nvarchar(255);
+	declare @AuthorName nvarchar(255);
 	declare @Born varchar(25);
 	declare @Died varchar(25);
 	declare @Description nvarchar(max);
@@ -396,7 +395,7 @@ BEGIN
 	DECLARE the_Author CURSOR FOR
 	SELECT
 	AuthorId,
-	trim(replace(replace(Author, '’', ''''), '‘', '''')),
+	trim(replace(replace(AuthorName, '’', ''''), '‘', '''')),
 	Born,
 	Died,
 	Description,
@@ -407,7 +406,7 @@ BEGIN
 
 	FETCH NEXT FROM the_Author INTO
 	@AuthorId,
-	@Author,
+	@AuthorName,
 	@Born,
 	@Died,
 	@Description,
@@ -418,7 +417,7 @@ BEGIN
 
 	update Authors
 	set
-	Author = @Author,
+	AuthorName = @AuthorName,
 	Born = @Born,
 	Died = @Died,
 	Description = @Description,
@@ -428,7 +427,7 @@ BEGIN
 
 	FETCH NEXT FROM the_Author INTO
 	@AuthorId,
-	@Author,
+	@AuthorName,
 	@Born,
 	@Died,
 	@Description,
@@ -442,7 +441,7 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgEditAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -463,7 +462,7 @@ BEGIN
 	SET NOCOUNT ON;
 
     declare @AuthorId int;
-	declare @Author nvarchar(255);
+	declare @AuthorName nvarchar(255);
 	declare @Born varchar(25);
 	declare @Died varchar(25);
 	declare @Description nvarchar(max);
@@ -471,7 +470,7 @@ BEGIN
 
 	DECLARE the_Author CURSOR FOR
 	SELECT
-	trim(replace(replace(Author, '’', ''''), '‘', '''')),
+	trim(replace(replace(AuthorName, '’', ''''), '‘', '''')),
 	Born,
 	Died,
 	Description,
@@ -481,7 +480,7 @@ BEGIN
 	Open the_Author;
 
 	FETCH NEXT FROM the_Author INTO
-	@Author,
+	@AuthorName,
 	@Born,
 	@Died,
 	@Description,
@@ -492,13 +491,13 @@ BEGIN
 	WHILE @@FETCH_STATUS=0
 	BEGIN
 
-	insert into Authors (AuthorId, Author, Born, Died, Description, OwnerId, Moddate)
-	select @AuthorId, @Author, @Born, @Died, @Description, @OwnerId, GETDATE()
+	insert into Authors (AuthorId, AuthorName, Born, Died, Description, OwnerId, CreateDate, Moddate)
+	select @AuthorId, @AuthorName, @Born, @Died, @Description, @OwnerId, GETDATE(), GETDATE()
 
 	set @AuthorId += 1;
 
 	FETCH NEXT FROM the_Author INTO
-	@Author,
+	@AuthorName,
 	@Born,
 	@Died,
 	@Description,
@@ -511,7 +510,140 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgInsertAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditBirlConfig]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		Keith Greer
+-- Create date: 02/25/2022
+-- Description:	BIRLCONFIG Update Operations
+-- =============================================
+CREATE TRIGGER [dbo].[TrgEditBirlConfig]
+   ON  [dbo].[BIRLCONFIG] 
+  INSTEAD OF UPDATE
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    declare @ConfigCategory varchar(25);
+	declare @Config_Key nvarchar(25);
+	declare @Config_Value varchar(2048);
+	declare @OwnerId nvarchar(256);
+	declare @SortDir varchar(4);
+
+	DECLARE the_Config CURSOR FOR
+	SELECT
+	CONFIGCATEGORY,
+	CONFIG_KEY,
+	CONFIG_VALUE,
+	Upper(OwnerId),
+	SORTDIR
+	from inserted
+
+	Open the_Config;
+
+	FETCH NEXT FROM the_Config INTO
+	@ConfigCategory,
+	@Config_Key,
+	@Config_Value,
+	@OwnerId,
+	@SortDir;
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	update BIRLCONFIG
+	set
+	CONFIG_VALUE = @Config_Value,
+	Moddate = GETDATE()
+	where CONFIGCATEGORY = @ConfigCategory and
+	CONFIG_KEY = @Config_Key and
+	OwnerId = @OwnerId and
+	SORTDIR = @SortDir
+
+
+	FETCH NEXT FROM the_Config INTO
+	@ConfigCategory,
+	@Config_Key,
+	@Config_Value,
+	@OwnerId,
+	@SortDir;
+	END
+	CLOSE the_Config
+	DEALLOCATE the_Config
+
+END
+GO
+ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgEditBirlConfig]
+GO
+/****** Object:  Trigger [dbo].[TrgInsertBirlConfig]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		Keith Greer
+-- Create date: 02/25/2022
+-- Description:	BIRCONFIG Insert Operations
+-- =============================================
+CREATE TRIGGER [dbo].[TrgInsertBirlConfig]
+   ON  [dbo].[BIRLCONFIG]
+  INSTEAD OF INSERT
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    declare @ConfigCategory varchar(25);
+	declare @Config_Key nvarchar(25);
+	declare @Config_Value varchar(2048);
+	declare @OwnerId nvarchar(256);
+	declare @SortDir varchar(4);
+
+	DECLARE the_Config CURSOR FOR
+	SELECT
+	CONFIGCATEGORY,
+	CONFIG_KEY,
+	CONFIG_VALUE,
+	Upper(OwnerId),
+	SORTDIR
+	from inserted
+
+	Open the_Config;
+
+	FETCH NEXT FROM the_Config INTO
+	@ConfigCategory,
+	@Config_Key,
+	@Config_Value,
+	@OwnerId,
+	@SortDir;
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	insert into BIRLCONFIG (CONFIGCATEGORY, CONFIG_KEY, CONFIG_VALUE, OwnerId, SORTDIR, CreateDate, Moddate)
+	select @ConfigCategory, @Config_Key, @Config_Value, @OwnerId, @SortDir, GETDATE(), GETDATE()
+
+	FETCH NEXT FROM the_Config INTO
+	@ConfigCategory,
+	@Config_Key,
+	@Config_Value,
+	@OwnerId,
+	@SortDir;
+	END
+	CLOSE the_Config
+	DEALLOCATE the_Config
+
+END
+GO
+ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgInsertBirlConfig]
+GO
+/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -645,7 +777,7 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgEditBook]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -733,11 +865,11 @@ BEGIN
 	insert into Books 
 	(
 		BookId, Title, Edition, FirstPublished, Published, Hardcover, Paperback, Kindle, Nook, 
-		Acquired, [Read], ISBN, Comments, Description, Thumbnail_URL, Preview_URL, OwnerId, Moddate
+		Acquired, [Read], ISBN, Comments, Description, Thumbnail_URL, Preview_URL, OwnerId, CreateDate, Moddate
 	)
 	select
 	@id, @Title, @Edition, @FirstPublished, @Published, @Hardcover, @Paperback, @Kindle, @Nook,
-	@Acquired, @Read, @ISBN, @Comments, @Description, @Thumbnail_URL, @Preview_URL, @OwnerId, GETDATE()
+	@Acquired, @Read, @ISBN, @Comments, @Description, @Thumbnail_URL, @Preview_URL, @OwnerId, GETDATE(), GETDATE()
 
 	set @id += 1;
 
@@ -767,12 +899,11 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgInsertBook]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
 -- =============================================
 -- Author:		Keith Greer
 -- Create date: 09/09/2020
@@ -799,7 +930,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksAuthorsLink] ENABLE TRIGGER [TrgBooksAuthorsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -831,13 +962,11 @@ END
 GO
 ALTER TABLE [dbo].[BooksGenreLink] ENABLE TRIGGER [TrgBooksGenreLink]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
-
 -- =============================================
 -- Author:		Keith Greer
 -- Create date: 09/09/2020
@@ -858,6 +987,7 @@ BEGIN
 	i.ListId,
 	IIF(i.Rank=0, null, i.Rank),
 	Upper(i.OwnerId),
+	GETDATE(),
 	GETDATE()
 	from inserted i
 
@@ -865,7 +995,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgInsertBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -887,7 +1017,7 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @BookId int;
-	DECLARE @ListId varchar(10);
+	DECLARE @ListId int;
 	DECLARE @Rank int;
 	DECLARE @OwnerId nvarchar(256);
 
@@ -919,12 +1049,185 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgUpdateBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditFilter]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+-- =============================================
+-- Author:		Keith Greer
+-- Create date: 02/25/2022
+-- Description:	Filter Edit Operations
+-- =============================================
+CREATE TRIGGER [dbo].[TrgEditFilter] 
+   ON  [dbo].[FILTERS]
+   INSTEAD OF UPDATE
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
 
+    declare @FilterId int;
+	declare @Description nvarchar(50);
+	declare @Query varchar(2048);
+	declare @OwnerId nvarchar(256);
+
+	DECLARE the_Filter CURSOR FOR
+	SELECT
+	FilterId,
+	Description,
+	Query,
+	Upper(OwnerId)
+	from inserted
+
+	Open the_Filter;
+
+	FETCH NEXT FROM the_Filter INTO
+	@FilterId,
+	@Description,
+	@Query,
+	@OwnerId;
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	update FILTERS
+	set
+	Description = @Description,
+	Query = @Query,
+	Moddate = GETDATE()
+	where FilterId = @FilterId and OwnerId = @OwnerId
+
+	FETCH NEXT FROM the_Filter INTO
+	@FilterId,
+	@Description,
+	@Query,
+	@OwnerId;
+	END
+	CLOSE the_Filter
+	DEALLOCATE the_Filter
+
+END
+GO
+ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgEditFilter]
+GO
+/****** Object:  Trigger [dbo].[TrgInsertFilter]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		Keith Greer
+-- Create date: 02/25/2022
+-- Description:	Filter Insert Operations
+-- =============================================
+CREATE TRIGGER [dbo].[TrgInsertFilter] 
+   ON  [dbo].[FILTERS] 
+   INSTEAD OF INSERT
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    declare @FilterId int;
+	declare @Description nvarchar(50);
+	declare @Query varchar(2048);
+	declare @OwnerId nvarchar(256);
+
+	DECLARE the_Filter CURSOR FOR
+	SELECT
+	FilterId,
+	Description,
+	Query,
+	Upper(OwnerId)
+	from inserted
+
+	Open the_Filter;
+
+	FETCH NEXT FROM the_Filter INTO
+	@FilterId,
+	@Description,
+	@Query,
+	@OwnerId;
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	insert into FILTERS (FilterId, Description, Query, OwnerId, CreateDate, Moddate)
+	select @FilterId, @Description, @Query, @OwnerId, GETDATE(), GETDATE()
+
+	FETCH NEXT FROM the_Filter INTO
+	@FilterId,
+	@Description,
+	@Query,
+	@OwnerId;
+	END
+	CLOSE the_Filter
+	DEALLOCATE the_Filter
+END
+GO
+ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgInsertFilter]
+GO
+/****** Object:  Trigger [dbo].[TrgEditGenre]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TRIGGER [dbo].[TrgEditGenre] 
+   ON  [dbo].[Genres]
+   INSTEAD OF UPDATE
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+	declare @GenreId int;
+	declare @GenreName nvarchar(25);
+	declare @OwnerId nvarchar(256);
+
+	DECLARE the_Genre CURSOR FOR
+	SELECT
+	GenreId,
+	trim(replace(replace(GenreName, '’', ''''), '‘', '''')),
+	Upper(OwnerId)
+	from inserted
+
+	Open the_Genre;
+
+	FETCH NEXT FROM the_Genre INTO
+	@GenreId,
+	@GenreName,
+	@OwnerId;
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	update Genres
+	set
+	GenreName = @GenreName,
+	Moddate = GETDATE()
+	where GenreId = @GenreId and OwnerId = @OwnerId
+
+
+	FETCH NEXT FROM the_Genre INTO
+	@GenreId,
+	@GenreName,
+	@OwnerId;
+	END
+	CLOSE the_Genre
+	DEALLOCATE the_Genre
+END
+GO
+ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgEditGenre]
+GO
+/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 2/25/2022 5:55:14 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
 -- =============================================
 -- Author:		Keith Greer
 -- Create date: 09/09/2020
@@ -939,31 +1242,57 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	insert into Genres (Genre, OwnerId, Moddate)
-	select
-	trim(i.Genre),
-	Upper(i.OwnerId),
-	GETDATE()
-	from inserted i
+	declare @GenreId int;
+	declare @GenreName varchar(25);
+	declare @OwnerId nvarchar(256);
+
+	DECLARE the_Genre CURSOR FOR
+	SELECT
+	trim(replace(replace(GenreName, '’', ''''), '‘', '''')),
+	Upper(OwnerId)
+	from inserted
+
+	Open the_Genre;
+
+	FETCH NEXT FROM the_Genre INTO
+	@GenreName,
+	@OwnerId;
+
+
+	select @GenreId = ISNULL((select max(GenreId)+1 from Genres where OwnerId = @OwnerId), 1);
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	insert into Genres (GenreId, GenreName, OwnerId, CreateDate, Moddate)
+	select @GenreId, @GenreName, @OwnerId, GETDATE(), GETDATE()
+
+	set @GenreId += 1;
+
+	FETCH NEXT FROM the_Genre INTO
+	@GenreName,
+	@OwnerId;
+	END
+	CLOSE the_Genre
+	DEALLOCATE the_Genre
 
 
 END
 GO
 ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgInsertGenre]
 GO
-/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
 -- =============================================
 -- Author:		Keith Greer
--- Create date: 09/09/2020
--- Description:	List Edit operations
+-- Create date: 02/25/2022
+-- Description:	List Update Operations
 -- =============================================
-CREATE TRIGGER [dbo].[TrgEditList] 
-   ON  [dbo].[Lists] 
+CREATE TRIGGER [dbo].[TrgEditList]
+   ON  [dbo].[Lists]
    INSTEAD OF UPDATE
 AS 
 BEGIN
@@ -971,69 +1300,115 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	DECLARE @Name varchar(10);
-	DECLARE @Description varchar(255);
-	DECLARE @ListURL varchar(255);
-	DECLARE @OwnerId nvarchar(256);
+	declare @ListId int;
+	declare @ListName nvarchar(10);
+	declare @Description varchar(255);
+	declare @ListURL varchar(255);
+	declare @OwnerId nvarchar(256);
 
 	DECLARE the_List CURSOR FOR
 	SELECT
-	Name,
+	ListId,
+	trim(replace(replace(ListName, '’', ''''), '‘', '''')),
 	Description,
 	ListURL,
 	Upper(OwnerId)
-	FROM inserted
+	from inserted
 
 	Open the_List;
 
-	FETCH NEXT FROM the_List INTO @Name, @Description, @ListURL, @OwnerId;
+	FETCH NEXT FROM the_List INTO
+	@ListId,
+	@ListName,
+	@Description,
+	@ListURL,
+	@OwnerId;
 
 	WHILE @@FETCH_STATUS=0
 	BEGIN
-		update Lists
-		set
-		Description = IIF(trim(@Description)='',null,trim(@Description)),
-		ListURL = IIF(trim(@ListURL)='',null,trim(@ListURL)),
-		Moddate = GETDATE()
-		where Name=@Name and OwnerId=@OwnerId
-	FETCH NEXT FROM the_List INTO @Name, @Description, @ListURL, @OwnerId;
+
+	update Lists
+	set
+	ListName = @ListName,
+	Description = @Description,
+	ListURL = @ListURL,
+	Moddate = GETDATE()
+	where ListId = @ListId and OwnerId = @OwnerId
+
+
+	FETCH NEXT FROM the_List INTO
+	@ListId,
+	@ListName,
+	@Description,
+	@ListURL,
+	@OwnerId;
 	END
 	CLOSE the_List
 	DEALLOCATE the_List
-
 END
 GO
 ALTER TABLE [dbo].[Lists] ENABLE TRIGGER [TrgEditList]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 2/5/2022 7:27:40 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 2/25/2022 5:55:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-
 -- =============================================
 -- Author:		Keith Greer
--- Create date: 09/09/2020
--- Description:	List insert operations
+-- Create date: 02/25/2022
+-- Description:	Insert List operations
 -- =============================================
-CREATE TRIGGER [dbo].[TrgInsertList]
-   ON  [dbo].[Lists] 
-  INSTEAD OF INSERT
+CREATE TRIGGER [dbo].[TrgInsertList] 
+   ON  [dbo].[Lists]
+   INSTEAD OF INSERT
 AS 
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	insert into Lists (Name, Description, ListURL, OwnerId, Moddate)
-	select
-	trim((select i.Name)),
-	trim((select i.Description)),
-	i.ListURL,
-	Upper(i.OwnerId),
-	GETDATE()
-	from inserted i
+	declare @ListId int;
+	declare @ListName varchar(10);
+	declare @Description varchar(255);
+	declare @ListURL varchar(255);
+	declare @OwnerId nvarchar(256);
 
+	DECLARE the_List CURSOR FOR
+	SELECT
+	trim(replace(replace(ListName, '’', ''''), '‘', '''')),
+	Description,
+	ListURL,
+	Upper(OwnerId)
+	from inserted
+
+	Open the_List;
+
+	FETCH NEXT FROM the_List INTO
+	@ListName,
+	@Description,
+	@ListURL,
+	@OwnerId;
+
+
+	select @ListId = ISNULL((select max(ListId)+1 from Lists where OwnerId = @OwnerId), 1);
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	insert into Lists (ListId, ListName, Description, ListURL, OwnerId, CreateDate, Moddate)
+	select @ListId, @ListName, @Description, @ListURL, @OwnerId, GETDATE(), GETDATE()
+
+	set @ListId += 1;
+
+	FETCH NEXT FROM the_List INTO
+	@ListName,
+	@Description,
+	@ListURL,
+	@OwnerId;
+	END
+	CLOSE the_List
+	DEALLOCATE the_List
 
 END
 GO
@@ -1112,30 +1487,30 @@ Begin DesignProperties =
       Begin Tables = 
          Begin Table = "Authors"
             Begin Extent = 
-               Top = 6
-               Left = 38
-               Bottom = 136
-               Right = 208
+               Top = 23
+               Left = 64
+               Bottom = 207
+               Right = 234
             End
             DisplayFlags = 280
-            TopColumn = 0
+            TopColumn = 3
          End
          Begin Table = "Books"
             Begin Extent = 
-               Top = 6
-               Left = 246
-               Bottom = 136
-               Right = 418
+               Top = 5
+               Left = 760
+               Bottom = 284
+               Right = 932
             End
             DisplayFlags = 280
-            TopColumn = 0
+            TopColumn = 6
          End
          Begin Table = "BooksAuthorsLink"
             Begin Extent = 
-               Top = 6
-               Left = 456
-               Bottom = 136
-               Right = 626
+               Top = 24
+               Left = 366
+               Bottom = 154
+               Right = 536
             End
             DisplayFlags = 280
             TopColumn = 0
@@ -1806,46 +2181,6 @@ Begin DesignProperties =
          Left = 0
       End
       Begin Tables = 
-         Begin Table = "BookIdLists"
-            Begin Extent = 
-               Top = 6
-               Left = 38
-               Bottom = 129
-               Right = 189
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
-         Begin Table = "book"
-            Begin Extent = 
-               Top = 6
-               Left = 246
-               Bottom = 136
-               Right = 418
-            End
-            DisplayFlags = 280
-            TopColumn = 14
-         End
-         Begin Table = "authors"
-            Begin Extent = 
-               Top = 6
-               Left = 456
-               Bottom = 135
-               Right = 626
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
-         Begin Table = "genres"
-            Begin Extent = 
-               Top = 59
-               Left = 683
-               Bottom = 172
-               Right = 853
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
       End
    End
    Begin SQLPane = 
@@ -1955,7 +2290,7 @@ Begin DesignProperties =
                Right = 208
             End
             DisplayFlags = 280
-            TopColumn = 2
+            TopColumn = 0
          End
          Begin Table = "link"
             Begin Extent = 
@@ -1969,7 +2304,7 @@ Begin DesignProperties =
          End
          Begin Table = "books"
             Begin Extent = 
-               Top = 6
+               Top = 0
                Left = 491
                Bottom = 136
                Right = 663
@@ -2090,10 +2425,20 @@ Begin DesignProperties =
          End
          Begin Table = "BooksGenreLink"
             Begin Extent = 
-               Top = 6
-               Left = 291
-               Bottom = 119
-               Right = 461
+               Top = 17
+               Left = 293
+               Bottom = 130
+               Right = 463
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
+         Begin Table = "Genres"
+            Begin Extent = 
+               Top = 17
+               Left = 590
+               Bottom = 147
+               Right = 776
             End
             DisplayFlags = 280
             TopColumn = 0

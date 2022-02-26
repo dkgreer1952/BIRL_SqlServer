@@ -37,7 +37,7 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
 
-    public IList<Models.Authors> authors;
+    public IList<Models.Author> authors;
 
     public async Task<IActionResult> OnPost()
     {
@@ -47,8 +47,8 @@ public class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
-        IQueryable<Models.Authors> qryAuthors = from a in _context.Authors
-                                                orderby a.Author.ToLower()
+        IQueryable<Models.Author> qryAuthors = from a in _context.Authors
+                                                orderby a.AuthorName.ToLower()
                                                 select a;
 
         if (!DataOwner.Equals("All"))
@@ -58,7 +58,7 @@ public class AuthorsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            qryAuthors = qryAuthors.Where(s => s.Author.ToLower().Contains(Search.ToLower()));
+            qryAuthors = qryAuthors.Where(s => s.AuthorName.ToLower().Contains(Search.ToLower()));
         }
 
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
@@ -79,10 +79,10 @@ public class AuthorsModel : BasePageModel
                     qryAuthors = qryAuthors.OrderByDescending(i => i.AuthorId);
                     break;
                 case ColSort.Author_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(a => a.Author.ToLower());
+                    qryAuthors = qryAuthors.OrderBy(a => a.AuthorName.ToLower());
                     break;
                 case ColSort.Author_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(a => a.Author.ToLower());
+                    qryAuthors = qryAuthors.OrderByDescending(a => a.AuthorName.ToLower());
                     break;
                 case ColSort.Born_Asc_Sort:
                     qryAuthors = qryAuthors.OrderBy(b => b.Born);

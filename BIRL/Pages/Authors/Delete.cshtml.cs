@@ -9,7 +9,7 @@ public class DeleteModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Authors Author { get; set; }
+    public Models.Author Author { get; set; }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
         Author = await _context.Authors.FindAsync(AuthorId, OwnerId);

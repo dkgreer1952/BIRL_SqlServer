@@ -8,7 +8,7 @@ public class AddEditBasePageModel : BasePageModel
 {
 
     [BindProperty(SupportsGet = true)]
-    public Models.Authors Author { get; set; }
+    public Models.Author Author { get; set; }
 
     [Display(Name = "Original Description")]
     public string OriginalDescription { get; set; }

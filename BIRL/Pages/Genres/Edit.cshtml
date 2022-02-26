@@ -1,0 +1,74 @@
+﻿@page "{OwnerId}/{Genreid:int}"
+@model BIRL.Pages.Genres.EditModel
+@{
+    ViewData["Title"] = "Edit Genre";
+    const string elementclass = "form-control form-control-sm rounded";
+    const string labelclass = "form-label col-form-label-sm";
+}
+@section styles {
+<style type="text/css">
+    .leftstyle {
+        text-align: right;
+        padding-right: .5em;
+        width: 50%;
+    }
+
+</style>
+}
+
+@{
+    string ErrDisplay = string.IsNullOrEmpty(Model.ErrorMsg) ? "none" : "block";
+}
+<partial name="_BasePagePartial" />
+<div class="text-primary mx-1 float-end">
+    Created: @Model.genre?.CreateDate Last modified: @Model.genre?.Moddate
+</div>
+<div>
+    <div style="width:450px;" class="center py-4">
+        <form method="post">
+            <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+            <div class="row">
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input asp-for="genre.GenreId" readonly="readonly oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
+                        <label asp-for="genre.GenreId" class="@labelclass"></label>
+                    </div>
+                </div>
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <label asp-for="genre.OwnerId" class="@labelclass"></label>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="genre.OwnerId" />
+                        }
+                    </div>
+                </div>
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input asp-for="genre.GenreName" autofocus="true" oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
+                        <label asp-for="genre.GenreName" class="@labelclass"></label>
+                        <span asp-validation-for="genre.GenreName" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2">
+            <button asp-page-handler="Save" tabindex="5" onclick="setLeaving();" class="btn btn-primary btn-save btn-sm rounded me-2">
+                <span>Save</span>
+            </button>
+                <a href="#!" tabindex="1" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+<script type="text/javascript">
+
+    function Cancel() {
+        window.close();
+    };
+</script>
+}

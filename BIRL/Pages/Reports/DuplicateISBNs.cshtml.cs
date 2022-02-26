@@ -11,7 +11,7 @@ public class DuplicateISBNsModel : BasePageModel
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BirlDuplicateIsbnReport> qryItems = from i in _context.BirlDuplicateIsbnReport
+        IQueryable<BirlDuplicateIsbnReport> qryItems = from i in _context.BirlDuplicateIsbnReports
                                                        orderby i.Isbn, i.BookId
                                                        select i;
 

@@ -15,25 +15,40 @@
             vertical-align: top;
         }
 
+        .genre-table {
+
+        }
+
+        .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
+            width: 50px;
+        }
+
+        .genre-table td:nth-child(1) {
+            text-decoration:underline;
+        }
+
+        .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
+            width: 250px;
+        }
+
     </style>
 }
 <div class="fixed-headers birl_background border-primary" style="width: 300px; left: 50%; margin-left: -150px;">
     <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
         <i class="fab fa-readme"></i> Add Genre
     </a>
-    <span class="badge badge-info rounded-pill bg-secondary float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
-    <table style="width: 100%;" class="text-primary center">
+    <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
+    <table style="width: 100%;" class="text-primary center genre-table">
         <tr class="birl_background">
-            <th style="width: 100px;">
-                <a>Name</a>
-            </th>
+            <th>ID</th>
+            <th>Name</th>
             <th></th>
         </tr>
     </table>
 </div>
 <partial name="_BasePagePartial" />
 <div class="scroll-area-sm">
-    <table style="width: 300px;" class="text-dark center table table-sm list-row">
+    <table style="width: 300px;" class="text-dark center table table-sm list-row genre-table">
         @{ bool IsOdd = true;
             if (Model.genres != null)
             {
@@ -51,16 +66,17 @@
 
                 foreach (var genre in Model.genres)
                 {
-                    dGenre["Genre"] = genre.Genre;
+                    dGenre["Genreid"] = genre.GenreId.ToString();
                     dGenre["OwnerId"] = genre.OwnerId;
 
-                    dBook["Genre"] = genre.Genre;
+                    dBook["Genreid"] = genre.GenreId.ToString();
                     dBook["OwnerId"] = genre.OwnerId;
 
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
+                        <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
                         <td>
-                            <a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View books with this genre">@genre.Genre</a>
+                            <a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View books with this genre">@genre.GenreName</a>
                         </td>
                         <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank"></a></td>
                     </tr>

@@ -1,4 +1,4 @@
-﻿@page "{OwnerId}/{Name}"
+﻿@page "{OwnerId}/{Listid:int}"
 @model BIRL.Pages.Booklists.EditModel
 @{
     ViewData["Title"] = "Edit Booklist";
@@ -7,11 +7,6 @@
 }
 @section styles {
 <style type="text/css">
-    .leftstyle {
-        text-align: right;
-        padding-right: .5em;
-        width: 50%;
-    }
 
     .urlwidth {
         min-width: 90%;
@@ -21,7 +16,7 @@
 }
 <partial name="_BasePagePartial" />
 <div class="text-primary mx-1 float-end">
-    Last modified: @Model.booklist?.Moddate
+    Created: @Model.booklist?.CreateDate Last modified: @Model.booklist?.Moddate
 </div>
 <div>
     <div style="width:600px;" class="center py-4">
@@ -30,8 +25,8 @@
             <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.Name" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
-                        <label asp-for="booklist.Name" class="@labelclass"></label>
+                        <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
+                        <label asp-for="booklist.ListId" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm">
@@ -49,14 +44,22 @@
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.Description" autofocus="autofocus" tabindex="1" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" class="@elementclass" />
+                        <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:100px;" oninput="setDirty();" />
+                        <label asp-for="booklist.ListName" class="@labelclass"></label>
+                        <span asp-validation-for="booklist.ListName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-sm"></div>
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input asp-for="booklist.Description" tabindex="2" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" class="@elementclass" />
                         <label asp-for="booklist.Description" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm"></div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListUrl" tabindex="2" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" class="@elementclass urlwidth" />
+                        <input asp-for="booklist.ListUrl" tabindex="3" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" class="form-control urlwidth form-control-sm rounded" />
                         <label asp-for="booklist.ListUrl" class="@labelclass"></label>
                     </div>
                 </div>

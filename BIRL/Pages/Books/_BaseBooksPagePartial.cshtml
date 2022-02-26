@@ -3,16 +3,16 @@
     <form method="post" id="formBook">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="fixed-headers birl_background border-primary" style="width: 100%; padding: 5px;">
-            <button onclick="setAction('Save');" tabindex="21" class="btn btn-primary btn-sm rounded">
+            <button onclick="setAction('@Actions.Save');" tabindex="21" class="btn btn-primary btn-sm rounded">
                 <span class="btn-save">Save</span>
             </button>
             <a href="#!" onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
             <span class="hide-preview float-end">@Model.Message</span>
-            <input id="action" name="action" type="hidden" />
+            <input asp-for="Action" type="hidden" value="@Model.Action" />
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
-            <input id="DeleteAuthor" name="DeleteAuthor" type="hidden" />
-            <input id="DeleteBooklist" name="DeleteBooklist" type="hidden" />
-            <input id="DeleteGenre" name="DeleteGenre" type="hidden" />
+            <input asp-for="DeleteAuthorID" type="hidden" value="@Model.DeleteAuthorID" />
+            <input asp-for="DeleteListID" type="hidden" value="@Model.DeleteListID" />
+            <input asp-for="DeleteGenreID" type="hidden" value="@Model.DeleteGenreID" />
             <input id="newauthor" name="newauthor" type="hidden" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
@@ -62,8 +62,8 @@
                                                         string lastName = string.Empty;
                                                         if (Model.AssignedAuthors != null && Model.AssignedAuthors.Count > 0)
                                                         {
-                                                            int comma = Model.AssignedAuthors[0].Name.IndexOf(',');
-                                                            lastName = comma != -1 ? Model.AssignedAuthors[0].Name.Substring(0, comma) : Model.AssignedAuthors[0].Name;
+                                                            int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
+                                                            lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
                                                         }
                                                     }
                                                     <a href="#" onclick="GoodReads('Book_Title', '@lastName');" title="Look up on Goodreads"><i class="fab fa-goodreads fa-2x"></i></a>
@@ -135,7 +135,7 @@
                                     <td>
                                         <div class="search">
                                             <input asp-for="@Model.Book.Isbn" oninput="setDirty();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                                            <button class="searchButton bg-info" tabindex="12" maxlength="30" onclick="setAction('SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
+                                            <button class="searchButton bg-primary" tabindex="12" maxlength="30" onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                                         </div>
                                     </td>
                                 </tr>
@@ -151,7 +151,7 @@
                             @{
                                 if (@Model.Book?.PreviewUrl != null)
                                 {
-                                    <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
+                                    <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
                                    rel="noreferrer nofollow noopener external">
                                         <img style="border-style:inset;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
                                     </a>
@@ -183,24 +183,24 @@
                                         {
                                             <tr>
                                                 @{
-                                                    string authorid = $"author.id.{author.AuthorID}";
-                                                    string authorname = $"author.name.{author.AuthorID}";
-                                                    dAuthor["AuthorId"] = author.AuthorID.ToString();
+                                                    string authorid = $"author.id.{author.AuthorId}";
+                                                    string authorname = $"author.name.{author.AuthorName}";
+                                                    dAuthor["AuthorId"] = author.AuthorId.ToString();
                                                     dAuthor["OwnerId"] = author.OwnerId;
                                                 }
 
-                                                <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorID" /></td>
-                                                <td style="display:none;"><input type="hidden" name="@authorname" value="@author.Name" /></td>
-                                                <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.Name</a></td>
-                                                <td><a class="trash-icon" onclick="UnassignAuthor('@author.AuthorID');" href="#"></a></td>
+                                                <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorId" /></td>
+                                                <td style="display:none;"><input type="hidden" name="@authorname" value="@author.AuthorName" /></td>
+                                                <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a></td>
+                                                <td><a class="trash-icon" onclick="UnassignAuthor('@author.AuthorId');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedAuthorID" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
-                                    <option value="Top">---</option>
+                                <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
+                                    <option value=0>---</option>
                                 </select>
                             </td>
                         </tr>
@@ -239,13 +239,15 @@
                                         {
                                             <tr>
                                                 @{
+                                                    string listid = $"list.id.{list.Listid}";
                                                     string listname = $"list.name.{list.ListName}";
-                                                    string rankname = $"list.rank.{list.ListName}";
+                                                    string rankname = $"list.id.rank.{list.Listid}";
                                                     string addedname = $"list.added.{list.ListName}";
                                                     string placeholder = list.Added ? "Rank" : string.Empty;
                                                 }
                                                 <td style="width:200px;">
                                                     <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
+                                                    <input type="hidden" name="@listid" value="@list.Listid" />
                                                     <input type="hidden" name="@listname" value="@list.ListName" />
                                                     @{
                                                         if (list.Added)
@@ -254,16 +256,16 @@
                                                         }
                                                     }
                                                 </td>
-                                                <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:55px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                <td><a class="trash-icon" onclick="UnassignList('@list.ListName');" href="#"></a></td>
+                                                <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:55px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank"  /></td>
+                                                <td><a class="trash-icon" onclick="UnassignList('@list.Listid');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedList" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
-                                    <option value="Top">---</option>
+                                <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
+                                    <option value=0>---</option>
                                 </select>
                             </td>
                         </tr>
@@ -282,19 +284,19 @@
                                         {
                                             <tr>
                                                 @{
-                                                    string genrename = $"genre.name.{@genre.Name}";
+                                                    string genreid = $"genre.id.{@genre.GenreId}";
                                                 }
-                                                <td style="display:none;"><input type="hidden" name="@genrename" value="@genre.Name" /></td>
-                                                <td style="width:350px;">@genre.Name</td>
-                                                <td><a class="trash-icon" onclick="UnassignGenre('@genre.Name');" href="#"></a></td>
+                                                <td style="display:none;"><input type="hidden" name="@genreid" value="@genre.GenreId" /></td>
+                                                <td style="width:350px;">@genre.GenreName</td>
+                                                <td><a class="trash-icon" onclick="UnassignGenre('@genre.GenreId');" href="#"></a></td>
                                             </tr>
                                         }
                                     }
                                 </table>
                             </td>
                             <td>
-                                <select tabindex="17" asp-for="SelectedGenre" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
-                                    <option value="Top">---</option>
+                                <select tabindex="17" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
+                                    <option value=0>---</option>
                                 </select>
                             </td>
                         </tr>

@@ -9,7 +9,7 @@
 </style>
 }
 <div>
-    <form id="formadduser" method="post" class="" style="width:50%; margin-left:auto; margin-right:auto;">
+    <form id="formadduser" method="post"  class="" style="width:50%; margin-left:auto; margin-right:auto;">
         <h2>Add User</h2>
         <hr />
         @*https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion*@
@@ -26,7 +26,7 @@
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
                 <div class="form-floating">
-                    <input type="tel" asp-for="Phone" class="form-control" placeholder="Phone" autocomplete="new-password" />
+                    <input type="tel" asp-for="Phone" class="form-control" placeholder="Phone" autocomplete="new-password"  />
                     <label asp-for="Phone" class="form-label"></label>
                     <span asp-validation-for="Phone" class="text-danger"></span>
                 </div>

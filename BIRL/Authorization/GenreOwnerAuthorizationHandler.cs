@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization.Infrastructure;
 
 namespace BIRL.Authorization;
 
-public class GenreOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Genres>
+public class GenreOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Genre>
 {
     public GenreOwnerAuthorizationHandler() : base()
     {
@@ -12,7 +12,7 @@ public class GenreOwnerAuthorizationHandler : AuthorizationHandler<OperationAuth
     protected override Task
         HandleRequirementAsync(AuthorizationHandlerContext context,
                                OperationAuthorizationRequirement requirement,
-                               Genres resource)
+                               Genre resource)
     {
         if (context.User == null || resource == null)
         {

@@ -3,10 +3,10 @@
 public partial class BooksGenreLink
 {
     public int BookId { get; set; }
-    public string GenreId { get; set; }
+    public int GenreId { get; set; }
     public string OwnerId { get; set; }
-    public DateTime? Moddate { get; set; }
+    public DateTime? CreateDate { get; set; }
 
-    public virtual Books Books { get; set; }
-    public virtual Genres Genres { get; set; }
+    public virtual Book Book { get; set; }
+    public virtual Genre Genre { get; set; }
 }

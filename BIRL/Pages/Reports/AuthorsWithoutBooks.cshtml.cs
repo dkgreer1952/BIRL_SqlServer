@@ -9,11 +9,11 @@ public class AuthorsWithoutBooksModel : BasePageModel
     {
     }
 
-    public List<BirlAuthorsWithoutBooks> Items;
+    public List<BirlAuthorsWithoutBook> Items;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BirlAuthorsWithoutBooks> qryItems = from i in _context.BirlAuthorsWithoutBooks
-                                                       orderby i.Author
+        IQueryable<BirlAuthorsWithoutBook> qryItems = from i in _context.BirlAuthorsWithoutBooks
+                                                       orderby i.AuthorName
                                                        select i;
 
         if (!DataOwner.Equals("All"))

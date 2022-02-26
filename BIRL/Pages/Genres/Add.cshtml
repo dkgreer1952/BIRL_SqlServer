@@ -20,15 +20,15 @@
     {
         <h3 class="text-center text-primary">Adding Genre for @Model.ConfigOwner</h3>
     }
-    <div style="width:350px;" class="center">
+    <div style="width:450px;" class="center">
         <form method="post">
             <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
             <div class="row">
-                <div class="col-sm-6">
+                <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="genre.Genre" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
-                        <label asp-for="genre.Genre" class="@labelclass"></label>
-                        <span asp-validation-for="genre.Genre" class="text-danger"></span>
+                        <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
+                        <label asp-for="genre.GenreName" class="@labelclass"></label>
+                        <span asp-validation-for="genre.GenreName" class="text-danger"></span>
                     </div>
                 </div>
             </div>
@@ -47,6 +47,6 @@
     function Cancel() {
         window.close();
     };
-<partial name="_ValidationScriptsPartial" />
 </script>
+<partial name="_ValidationScriptsPartial" />
 }

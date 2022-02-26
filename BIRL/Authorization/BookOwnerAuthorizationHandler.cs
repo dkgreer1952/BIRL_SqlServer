@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization.Infrastructure;
 
 namespace BIRL.Authorization;
 
-public class BookOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Books>
+public class BookOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Book>
 {
     public BookOwnerAuthorizationHandler() : base()
     {
@@ -13,7 +13,7 @@ public class BookOwnerAuthorizationHandler : AuthorizationHandler<OperationAutho
     protected override Task
         HandleRequirementAsync(AuthorizationHandlerContext context,
                                OperationAuthorizationRequirement requirement,
-                               Books resource)
+                               Book resource)
     {
         if (context.User == null || resource == null)
         {

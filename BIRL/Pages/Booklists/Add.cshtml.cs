@@ -9,7 +9,7 @@ public class AddModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Lists booklist { get; set; }
+    public List booklist { get; set; }
     public void OnGet()
     {
     }
@@ -23,7 +23,7 @@ public class AddModel : BasePageModel
         booklist.OwnerId = ConfigOwner;
 
         var qryBooklists = from l in _context.Lists
-                           where l.Name.Equals(booklist.Name) && l.OwnerId.Equals(booklist.OwnerId)
+                           where l.ListName.Equals(booklist.ListName) && l.OwnerId.Equals(booklist.OwnerId)
                            select l;
 
         if (qryBooklists.Any())

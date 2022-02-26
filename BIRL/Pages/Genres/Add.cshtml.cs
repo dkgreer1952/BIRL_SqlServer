@@ -9,7 +9,7 @@ public class AddModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Genres genre { get; set; }
+    public Models.Genre genre { get; set; }
     public void OnGet()
     {
     }
@@ -24,12 +24,12 @@ public class AddModel : BasePageModel
         genre.OwnerId = ConfigOwner;
 
         var qryGenres = from g in _context.Genres
-                        where g.Genre.Equals(genre.Genre) && g.OwnerId.Equals(genre.OwnerId)
+                        where g.GenreName.Equals(genre.GenreName) && g.OwnerId.Equals(genre.OwnerId)
                         select g;
 
         if (qryGenres.Any())
         {
-            ModelState.AddModelError("genre.Genre", "Genre already exists");
+            ModelState.AddModelError("genre.GenreName", "Genre already exists");
             SetDirty();
 
             return Page();
@@ -52,3 +52,4 @@ public class AddModel : BasePageModel
     }
 
 }
+

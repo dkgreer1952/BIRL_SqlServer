@@ -5,13 +5,13 @@ namespace BIRL.Pages.Reports;
 
 public class DuplicateTitlesModel : BasePageModel
 {
-    public List<BirlDuplicateTitles> Items;
+    public List<BirlDuplicateTitle> Items;
     public DuplicateTitlesModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BirlDuplicateTitles> qryItems = from i in _context.BirlDuplicateTitles
+        IQueryable<BirlDuplicateTitle> qryItems = from i in _context.BirlDuplicateTitles
                                                    orderby i.Title
                                                    select i;
 

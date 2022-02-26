@@ -22,7 +22,7 @@ public class AddModel : AddEditBasePageModel
         }
 
         var qryAuthors = from a in _context.Authors
-                         where a.Author.Equals(Author.Author) &&
+                         where a.AuthorName.Equals(Author.AuthorName) && 
                          a.OwnerId.Equals(Author.OwnerId)
                          select a;
 

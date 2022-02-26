@@ -4,49 +4,63 @@
     ViewData["Title"] = "BookLists";
 }
 @section styles {
-    <style type="text/css">
-        th a, td a {
-            color: inherit;
-        }
+<style type="text/css">
+    th a, td a {
+        color: inherit;
+    }
 
-        .booklist {
-            width: 620px;
-            table-layout: fixed;
-        }
+    .booklist {
+        width: 675px;
+        table-layout: fixed;
+    }
 
-        .booklist_row tr {
-            border-style: solid;
-            border-width: 2px;
-            vertical-align: top;
-        }
+    .booklist_row tr {
+        border-style: solid;
+        border-width: 2px;
+        vertical-align: top;
+    }
 
-        .booklist td:nth-child(1), .booklist th:nth-child(1) {
-            width: 100px;
-        }
+    .booklist td:nth-child(1), .booklist th:nth-child(1) {
+        width: 55px;
+    }
 
-        .booklist td:nth-child(2), .booklist th:nth-child(2) {
-            width: 375px;
-        }
+    .booklist td:nth-child(1) {
+        text-decoration: underline;
+    }
 
-        .booklist td:nth-child(3), .booklist th:nth-child(3) {
-            width: 95px;
-            text-align: right;
-        }
+    .booklist td:nth-child(2), .booklist th:nth-child(2) {
+        width: 100px;
+    }
 
-        .booklist td:nth-child(4), .booklist th:nth-child(4) {
-            width: 25px;
-        }
+    .booklist td:nth-child(3), .booklist th:nth-child(3) {
+        width: 375px;
+    }
 
-    </style>
+    .booklist td:nth-child(4), .booklist th:nth-child(4) {
+        width: 95px;
+        text-align: right;
+    }
+
+    .booklist td:nth-child(5), .booklist th:nth-child(5) {
+        width: 25px;
+    }
+
+</style>
 }
-<div class="fixed-headers birl_background border-primary" style="width: 620px; left: 50%; margin-left: -310px;">
+<div class="fixed-headers birl_background border-primary" style="width: 675px; left: 50%; margin-left: -338px;">
     <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
         <i class="fas fa-clipboard-list"></i> Add Book List
     </a>
-    <span class="badge badge-info rounded-pill bg-secondary float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumLists Booklists</span>
+    <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumLists Booklists</span>
     <table ID="tblBookListHeader" style="width: 100%;" class="text-primary center booklist">
         <tr class="birl_background">
-            @{string css; }
+            @{
+                string css;
+            }
+            @if (@Model.sortOrder == IndexModel.ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
+            </th>
             @if (@Model.sortOrder == IndexModel.ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
             <th class="@css">
                 <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
@@ -66,35 +80,37 @@
 <partial name="_BasePagePartial" />
 <div class="scroll-area-sm">
     <table ID="tblBookList" class="text-dark center table table-sm booklist booklist_row">
-        @{ bool IsOdd = true;
+        @{
+            bool IsOdd = true;
             if (Model.booklists != null)
             {
                 var dBooklist = new Dictionary<string, string> {
-                    {"Name", ""},
-                    {"OwnerId", "" }
-                };
+        {"OwnerId", "" },
+        {"Listid", ""}
+        };
 
                 var dBook = new Dictionary<string, string> {
-                    {"OwnerId", "" },
-                    {"AuthorId", ""},
-                    {"Genre", "" },
-                    {"Booklist", "" }
-               };
+        {"OwnerId", "" },
+        {"AuthorId", ""},
+        {"Genre", "" },
+        {"Listid", "" }
+        };
 
                 foreach (var booklist in Model.booklists)
                 {
-                    dBooklist["Name"] = booklist.Name;
+                    dBooklist["Listid"] = booklist.ListId.ToString();
                     dBooklist["OwnerId"] = booklist.OwnerId;
 
                     dBook["OwnerId"] = booklist.OwnerId;
-                    dBook["Booklist"] = booklist.Name;
+                    dBook["Listid"] = booklist.ListId.ToString();
 
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
 
                     <tr class="@rowStyle">
                         <td>
-                            <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.Name</a>
+                            <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
                         </td>
+                        <td>@booklist.ListName</td>
                         <td>
                             <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
                         </td>
@@ -113,23 +129,23 @@
     </table>
 </div>
 @section Scripts {
-    <script type="text/javascript">
-        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
-        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+<script type="text/javascript">
+    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcBookListRefresh.onmessage = function RefreshBookList(msg) {
-            location.reload();
-        };
+    bcBookListRefresh.onmessage = function RefreshBookList(msg) {
+        location.reload();
+    };
 
-        bcBooksRefresh.onmessage = function RefreshBooks(msg) {
-            location.reload();
-        };
+    bcBooksRefresh.onmessage = function RefreshBooks(msg) {
+        location.reload();
+    };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-    </script>
+</script>
 
 }

@@ -9,20 +9,20 @@ public class DeleteModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Genres genre { get; set; }
-    public async Task<IActionResult> OnGetAsync(string Genre, string OwnerId)
+    public Models.Genre genre { get; set; }
+    public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
     {
-        if (string.IsNullOrEmpty(Genre) || string.IsNullOrEmpty(OwnerId))
+        if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))
         {
-            ReportError("No genre or OwnerId name passed");
+            ReportError("No genreid or OwnerId name passed");
             return Page();
         }
 
-        genre = await _context.Genres.FindAsync(Genre, OwnerId);
+        genre = await _context.Genres.FindAsync(Genreid, OwnerId);
 
         if (genre == null)
         {
-            ReportError($"Booklist: {Genre} was deleted by another process.");
+            ReportError($"Genre with id: {Genreid} was deleted by another process.");
             return Page();
         }
 
@@ -39,7 +39,7 @@ public class DeleteModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        string genreName = genre.Genre;
+        string genreName = genre.GenreName;
 
         if (string.IsNullOrEmpty(genreName) || string.IsNullOrEmpty(genre.OwnerId))
         {
@@ -47,7 +47,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        genre = await _context.Genres.FindAsync(genreName, genre.OwnerId);
+        genre = await _context.Genres.FindAsync(genre.GenreId, genre.OwnerId);
 
         if (genre != null)
         {
@@ -64,3 +64,4 @@ public class DeleteModel : BasePageModel
     }
 
 }
+

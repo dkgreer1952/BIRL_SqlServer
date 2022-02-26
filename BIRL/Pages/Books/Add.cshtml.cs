@@ -34,10 +34,7 @@ public class AddModel : BaseBooksPageModel
 
         InitForm(); //This function is called after any list selection, or when a delete button is clicked.
 
-        //Dispatch actions
-        #region Actions
-
-        if (Action.Equals("Save"))
+        if (Action.Equals(Actions.Save))
         {
             //All form fields except ISBN have been validated by the UI and/or 
             //loading code above at this point.
@@ -87,10 +84,10 @@ public class AddModel : BaseBooksPageModel
 
                 foreach (var author in AssignedAuthors)
                 {
-                    _context.BooksAuthorsLink.Add(new BooksAuthorsLink
+                    _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
                     {
                         BookId = Book.BookId,
-                        AuthorId = author.AuthorID,
+                        AuthorId = author.AuthorId,
                         OwnerId = Book.OwnerId
                     });
                 }
@@ -99,10 +96,10 @@ public class AddModel : BaseBooksPageModel
 
                 foreach (var list in AssignedLists)
                 {
-                    _context.BooksListsLink.Add(new BooksListsLink
+                    _context.BooksListsLinks.Add(new BooksListsLink
                     {
                         BookId = Book.BookId,
-                        ListId = list.ListName,
+                        ListId = list.Listid,
                         Rank = list.Rank,
                         OwnerId = Book.OwnerId
                     });
@@ -114,10 +111,10 @@ public class AddModel : BaseBooksPageModel
 
                 foreach (var genre in AssignedGenres)
                 {
-                    _context.BooksGenreLink.Add(new BooksGenreLink
+                    _context.BooksGenreLinks.Add(new BooksGenreLink
                     {
                         BookId = Book.BookId,
-                        GenreId = genre.Name,
+                        GenreId = genre.GenreId,
                         OwnerId = Book.OwnerId
                     });
                 }
@@ -127,6 +124,7 @@ public class AddModel : BaseBooksPageModel
             }
             catch (DbUpdateException ex)
             {
+
                 ReportError(ex.Message, ex.InnerException.Message);
 
                 return Page();
@@ -137,58 +135,6 @@ public class AddModel : BaseBooksPageModel
 
         }
 
-        if (Action.Equals("SearchISBN") && !string.IsNullOrEmpty(Book.Isbn))
-        {
-            if (ISBN.IsValid(Book.Isbn, out string ISBNError))
-            {
-                PopulateBookFromCloud(out ISBNError);
-            }
-
-            if (!string.IsNullOrEmpty(ISBNError))
-            {
-                ModelState.AddModelError("Book.Isbn", ISBNError);
-            }
-        }
-
-        if (Action.Equals("AddNewAuthor"))
-        {
-            AddNewAuthor();
-        }
-
-        if (Action.Equals("AssignAuthor"))
-        {
-            AssignAuthor();
-        }
-
-        if (Action.Equals("UnassignAuthor"))
-        {
-            UnassignAuthor();
-        }
-
-        if (Action.Equals("AssignList"))
-        {
-            AssignList();
-        }
-
-        if (Action.Equals("UnassignList"))
-        {
-            UnassignList();
-        }
-
-        if (Action.Equals("AssignGenre"))
-        {
-            AssignGenre();
-        }
-
-        if (Action.Equals("UnassignGenre"))
-        {
-            UnassignGenre();
-        }
-        #endregion
-
-        //Here if a post was made which modified the form content
-        SetDirty();
-
         //These two lines are required to get the html textarea fields to update properly.
         //Comments is also a textarea, but is never updated by server-side code.
 
@@ -198,4 +144,5 @@ public class AddModel : BaseBooksPageModel
         return Page();
     }
 }
+
 

@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 
 namespace BIRL.Authorization;
 
-public class BooklistOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Lists>
+public class BooklistOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, List>
 {
     public BooklistOwnerAuthorizationHandler() : base()
     {
@@ -12,7 +12,7 @@ public class BooklistOwnerAuthorizationHandler : AuthorizationHandler<OperationA
     protected override Task
         HandleRequirementAsync(AuthorizationHandlerContext context,
                                OperationAuthorizationRequirement requirement,
-                               Lists resource)
+                               List resource)
     {
         if (context.User == null || resource == null)
         {

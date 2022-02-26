@@ -188,7 +188,7 @@
         {"OwnerId", "" }
         };
 
-                foreach (Models.Authors author in Model.Authors)
+                foreach (Models.Author author in Model.Authors)
                 {
                     dAuthor["AuthorId"] = author.AuthorId.ToString();
                     dAuthor["OwnerId"] = author.OwnerId;
@@ -201,7 +201,7 @@
                         <td>
                             <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
 
-                            <a href="#!" onclick="WikiName(`@author.Author`);" title="Look up author on Wikipedia">@author.Author</a>
+                            <a href="#!" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</a>
                         </td>
                         <td>@author.Born</td>
                         <td>@author.Died</td>

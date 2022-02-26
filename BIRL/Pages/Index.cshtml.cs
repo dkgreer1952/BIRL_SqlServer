@@ -45,7 +45,7 @@ public class IndexModel : BasePageModel
             NumBooks = NumAuthors = NumLists = NumGenres = 0;
         }
 
-        var qryDataOwner = from o in _context.Birlconfig
+        var qryDataOwner = from o in _context.Birlconfigs
                            where !o.OwnerId.Equals("ALL") && !o.OwnerId.Equals("TEMPLATE")
                            orderby o.OwnerId
                            select o.OwnerId;

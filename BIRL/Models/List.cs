@@ -3,19 +3,22 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
 
-public partial class Lists
+public partial class List
 {
-    public Lists()
+    public List()
     {
-        BooksListsLink = new HashSet<BooksListsLink>();
+        BooksListsLinks = new HashSet<BooksListsLink>();
     }
 
+    public int ListId { get; set; }
+
     [Required]
-    public string Name { get; set; }
+    public string ListName { get; set; }
     public string Description { get; set; }
     public string ListUrl { get; set; }
     public string OwnerId { get; set; }
+    public DateTime? CreateDate { get; set; }
     public DateTime? Moddate { get; set; }
 
-    public virtual ICollection<BooksListsLink> BooksListsLink { get; set; }
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
 }

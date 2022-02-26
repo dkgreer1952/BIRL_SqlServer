@@ -3,13 +3,13 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
 
-public partial class Books
+public partial class Book
 {
-    public Books()
+    public Book()
     {
-        BooksAuthorsLink = new HashSet<BooksAuthorsLink>();
-        BooksGenreLink = new HashSet<BooksGenreLink>();
-        BooksListsLink = new HashSet<BooksListsLink>();
+        BooksAuthorsLinks = new HashSet<BooksAuthorsLink>();
+        BooksGenreLinks = new HashSet<BooksGenreLink>();
+        BooksListsLinks = new HashSet<BooksListsLink>();
     }
 
     public int BookId { get; set; }
@@ -65,9 +65,10 @@ public partial class Books
     public string ThumbnailUrl { get; set; }
     public string PreviewUrl { get; set; }
     public string OwnerId { get; set; }
-    public DateTime? Moddate { get; set; }
+    public DateTime? CreateDate { get; set; }
+    public DateTime? ModDate { get; set; }
 
-    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLink { get; set; }
-    public virtual ICollection<BooksGenreLink> BooksGenreLink { get; set; }
-    public virtual ICollection<BooksListsLink> BooksListsLink { get; set; }
+    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
+    public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
 }

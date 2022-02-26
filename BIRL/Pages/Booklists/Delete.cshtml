@@ -1,4 +1,4 @@
-﻿@page "{OwnerId}/{Name}"
+﻿@page "{OwnerId}/{Listid:int}"
 @model BIRL.Pages.Booklists.DeleteModel
 @{
     ViewData["Title"] = "Delete Booklist";
@@ -27,8 +27,8 @@
            <div class="row row-cols-sm-2">
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input asp-for="booklist.Name" readonly="readonly" class="@elementclass" style="width:100px;" />
-                        <label asp-for="booklist.Name" class="@labelclass"></label>
+                        <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
+                        <label asp-for="booklist.ListId" class="@labelclass"></label>
                     </div>
                 </div>
                 <div class="col-sm">
@@ -46,7 +46,14 @@
                 </div>
                 <div class="col-sm">
                     <div class="form-floating mb-1">
-                        <input autofocus disabled="disabled" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:400px;" class="@elementclass" />
+                        <input asp-for="booklist.ListName" readonly="readonly" class="@elementclass" style="width:100px;" />
+                        <label asp-for="booklist.ListName" class="@labelclass"></label>
+                    </div>
+                </div>
+                <div class="col-sm"></div>
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input readonly="readonly" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:400px;" class="@elementclass" />
                         <label asp-for="booklist.Description" class="@labelclass"></label>
                     </div>
                 </div>

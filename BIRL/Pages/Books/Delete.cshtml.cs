@@ -9,7 +9,7 @@ public class DeleteModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Books book { get; set; }
+    public Models.Book book { get; set; }
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
         book = await _context.Books.FindAsync(BookID, OwnerId);
@@ -21,8 +21,8 @@ public class DeleteModel : BasePageModel
         }
 
         var isAuthorized = await AuthorizationService.AuthorizeAsync(
-                                User, book,
-                                BIRLOperations.Delete);
+                            User, book,
+                            BIRLOperations.Delete);
 
         if (!isAuthorized.Succeeded)
         {
@@ -51,3 +51,4 @@ public class DeleteModel : BasePageModel
     }
 
 }
+

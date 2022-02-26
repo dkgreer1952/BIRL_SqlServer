@@ -134,7 +134,7 @@
 }
 
 <div class="author-headers birl_background">
-    <div class="row row-cols-sm-auto mb-1">
+    <div class="row row-cols-sm-auto mb-1 g-1">
         <div class="col-sm">
             <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
                 <i class="fas fa-user-edit me-1"></i>Add Author
@@ -219,7 +219,7 @@
         {"OwnerId", "" }
         };
 
-                foreach (Models.Authors author in Model.authors)
+                foreach (var author in Model.authors)
                 {
                     dAuthor["AuthorId"] = author.AuthorId.ToString();
                     dAuthor["OwnerId"] = author.OwnerId;
@@ -232,7 +232,7 @@
                         <td>
                             <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
 
-                            <a href="#!" onclick="WikiName(`@author.Author`);" title="Look up author on Wikipedia">@author.Author</a>
+                            <a href="#!" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</a>
                         </td>
                         <td>@author.Born</td>
                         <td>@author.Died</td>

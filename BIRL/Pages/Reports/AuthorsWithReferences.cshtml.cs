@@ -26,7 +26,7 @@ public class AuthorsWithReferencesModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public List<Models.Authors> Authors { get; set; }
+    public List<Models.Author> Authors { get; set; }
 
     public int NumAuthors;
 
@@ -46,9 +46,9 @@ public class AuthorsWithReferencesModel : BasePageModel
          */
         Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
 
-        IQueryable<Models.Authors> qryAuthors = from a in _context.Authors
+        IQueryable<Models.Author> qryAuthors = from a in _context.Authors
                                                 where a.OwnerId.Equals(ConfigOwner) && a.Description != null
-                                                orderby a.Author
+                                                orderby a.AuthorName
                                                 select a;
 
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
@@ -69,10 +69,10 @@ public class AuthorsWithReferencesModel : BasePageModel
                     qryAuthors = qryAuthors.OrderByDescending(i => i.AuthorId);
                     break;
                 case ColSort.Author_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(a => a.Author.ToLower());
+                    qryAuthors = qryAuthors.OrderBy(a => a.AuthorName.ToLower());
                     break;
                 case ColSort.Author_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(a => a.Author.ToLower());
+                    qryAuthors = qryAuthors.OrderByDescending(a => a.AuthorName.ToLower());
                     break;
                 case ColSort.Born_Asc_Sort:
                     qryAuthors = qryAuthors.OrderBy(b => b.Born);

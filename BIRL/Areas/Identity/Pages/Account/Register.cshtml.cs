@@ -85,9 +85,9 @@ public class RegisterModel : PageModel
 
                 //Create a set of templated configuration records in BIRLCONFIG for this user
 
-                foreach (var config in _context.Birlconfig.Where(c => c.OwnerId.Equals("TEMPLATE")))
+                foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
                 {
-                    _context.Birlconfig.Add(new Birlconfig
+                    _context.Birlconfigs.Add(new Birlconfig
                     {
                         Configcategory = config.Configcategory,
                         ConfigKey = config.ConfigKey,
@@ -101,9 +101,10 @@ public class RegisterModel : PageModel
 
                 foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
                 {
-                    _context.Genres.Add(new Genres
+                    _context.Genres.Add(new Genre
                     {
-                        Genre = genre.Genre,
+                        GenreId = genre.GenreId,
+                        GenreName = genre.GenreName,
                         OwnerId = user.NormalizedUserName
                     });
                 }
@@ -112,9 +113,10 @@ public class RegisterModel : PageModel
 
                 foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
                 {
-                    _context.Lists.Add(new Lists
+                    _context.Lists.Add(new List
                     {
-                        Name = list.Name,
+                        ListId = list.ListId,
+                        ListName = list.ListName,
                         Description = list.Description,
                         ListUrl = list.ListUrl,
                         OwnerId = user.NormalizedUserName

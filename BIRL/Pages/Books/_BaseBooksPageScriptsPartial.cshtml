@@ -17,24 +17,16 @@
 
     bcGenreRefresh.onmessage = function RefreshGenres() {
         setLeaving();
-        $('#formBook').submit();;
+        $('#formBook').submit();
     };
 
     $(document).ready(function () {
-
         $('.toast').toast('show');
-
-        $('#SelectedAuthorID')[0].selectedIndex = 0;
-        $('#SelectedList')[0].selectedIndex = 0;
-        $('#SelectedGenre')[0].selectedIndex = 0;
+        $('[data-bs-toggle="tooltip"]').tooltip();
     });
 
     $(function () {
-        $('[data-bs-toggle="popover"]').popover()
-    });
-
-    $(document).ready(function () {
-        $('[data-bs-toggle="tooltip"]').tooltip();
+        $('[data-bs-toggle="popover"]').popover();
     });
 
     function Cancel() {
@@ -43,13 +35,13 @@
 
     function setAction(theAction) {
         setLeaving();
-        $('#action').val(theAction)
+        $('#Action').val(theAction);
 
-        //If this is an ISBN search post and no Title has yet been entered, 
+        //If this is an ISBN search post and no Title has yet been entered,
         //put a placeholder in the Title field to appease the Title Required client-side validation.
         //The search should return the proper Title and replace the placeholder.
 
-        if(theAction == 'SearchISBN' && $('#Book_Title').val().trim() == '')
+        if(theAction == '@Actions.SearchISBN' && $('#Book_Title').val().trim() == '')
         {
             $('#Book_Title').val('Searching for Title');
         };
@@ -57,47 +49,47 @@
 
     function AssignAuthor() {
         setDirty();
-        setAction('AssignAuthor');
+        setAction('@Actions.AssignAuthor');
         $('#formBook').submit();
     };
 
     function UnassignAuthor(authorid) {
         setDirty();
-        setAction('UnassignAuthor');
-        $('#DeleteAuthor').val(authorid);
+        setAction('@Actions.UnassignAuthor');
+        $('#DeleteAuthorID').val(authorid);
         $('#formBook').submit();
     };
 
     function AssignList() {
         setDirty();
-        setAction('AssignList');
+        setAction('@Actions.AssignList');
         $('#formBook').submit();
     };
 
-    function UnassignList(list) {
+    function UnassignList(listid) {
         setDirty();
-        setAction('UnassignList');
-        $('#DeleteBooklist').val(list);
+        setAction('@Actions.UnassignList');
+        $('#DeleteListID').val(listid);
         $('#formBook').submit();
     };
 
     function AssignGenre() {
         setDirty();
-        setAction('AssignGenre');
+        setAction('@Actions.AssignGenre');
         $('#formBook').submit();
     };
 
-    function UnassignGenre(genre) {
+    function UnassignGenre(genreid) {
         setDirty();
-        setAction('UnassignGenre');
-        $('#DeleteGenre').val(genre);
+        setAction('@Actions.UnassignGenre');
+        $('#DeleteGenreID').val(genreid);
         $('#formBook').submit();
     };
 
     function AddNewAuthor(newAuthor) {
         setLeaving();
         setDirty();
-        setAction('AddNewAuthor');
+        setAction('@Actions.AddNewAuthor');
         $('#newauthor').val(newAuthor);
         $('#formBook').submit();
     };

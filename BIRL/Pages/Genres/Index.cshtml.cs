@@ -10,11 +10,11 @@ public class IndexModel : BasePageModel
     {
     }
 
-    public IList<Models.Genres> genres;
+    public IList<Models.Genre> genres;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<Models.Genres> qryGenres = from g in _context.Genres
-                                              orderby g.Genre, g.OwnerId
+        IQueryable<Models.Genre> qryGenres = from g in _context.Genres
+                                              orderby g.GenreName, g.OwnerId
                                               select g;
 
         if (!DataOwner.Equals("All"))

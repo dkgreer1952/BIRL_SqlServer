@@ -62,8 +62,8 @@ public class BooksByListsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Default
-        IQueryable<BirlBooksListsReport> qryItems = from i in _context.BirlBooksListsReport
-                                                    orderby i.NumLists descending, i.Author.ToLower() ascending, i.Title.ToLower() ascending
+        IQueryable<BirlBooksListsReport> qryItems = from i in _context.BirlBooksListsReports
+                                                    orderby i.NumLists descending, i.AuthorName.ToLower() ascending, i.Title.ToLower() ascending
                                                     select i;
 
         if (!DataOwner.Equals("All"))
@@ -114,22 +114,22 @@ public class BooksByListsModel : BasePageModel
                     qryItems = qryItems.OrderByDescending(i => i.Title.ToLower());
                     break;
                 case ColSort.Author_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Author.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderBy(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.Author_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Author.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderByDescending(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.Published_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.FirstPublished).ThenBy(i => i.Author.ToLower()).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderBy(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.Published_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.Author.ToLower()).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.NumLists_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.NumLists).ThenBy(i => i.Author.ToLower()).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderBy(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.NumLists_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.NumLists).ThenBy(i => i.Author.ToLower()).ThenBy(i => i.Title.ToLower());
+                    qryItems = qryItems.OrderByDescending(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
                     break;
                 case ColSort.Have_Asc_Sort:
                     qryItems = qryItems.OrderBy(i => i.Have).ThenByDescending(i => i.NumLists);

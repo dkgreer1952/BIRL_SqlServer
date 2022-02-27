@@ -73,7 +73,7 @@ public class BasePageModel : PageModel
         ErrorDetailsMsg = Details;
     }
 
-    public void SetDataOwner()
+    private void SetDataOwner()
     {
         var cookieOptions = new CookieOptions
         {

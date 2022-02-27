@@ -145,7 +145,7 @@ public class EditModel : BaseBooksPageModel
                                    where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                    select l;
 
-                var OrigLists = qryOrigLists.AsNoTracking().ToList();
+                var OrigLists = qryOrigLists.ToList();
 
                 //Locate any list links not in the original set and add them...
 
@@ -166,7 +166,6 @@ public class EditModel : BaseBooksPageModel
                     else if (FindList.Rank != list.Rank) //Found an existing list link.  Check the Rank to see if it's changed
                     {
                         FindList.Rank = list.Rank;
-                        _context.Attach(FindList).State = EntityState.Modified;
                     }
                 }
 

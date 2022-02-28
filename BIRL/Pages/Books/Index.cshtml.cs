@@ -379,7 +379,7 @@ public class BooksModel : BasePageModel
             string[] arBooklists = Booklists.Split(',');
 
             StringBuilder sbSelect = new($"bookid in (select b.bookid from BOOKS b where b.ownerid='{OwnerId}' " +
-                $"minus select distinct(l.bookid) from bookslistslink l where l.ownerid='{OwnerId}' " +
+                $"except select distinct(l.bookid) from bookslistslink l where l.ownerid='{OwnerId}' " +
                 $"and l.listid in (select l2.listid from lists l2 where l2.ownerid='{OwnerId}' " +
                 $"and l2.listname in (");
 
@@ -458,7 +458,7 @@ public class BooksModel : BasePageModel
             string[] arGenres = Genres.Split(',');
 
             StringBuilder sbSelect = new(
-                $"bookid in (select b.bookid from books b where b.ownerid='{OwnerId}' minus " +
+                $"bookid in (select b.bookid from books b where b.ownerid='{OwnerId}' except " +
                 $"select distinct(gl.bookid) from booksgenrelink gl where gl.ownerid='{OwnerId}' " +
                 $"and gl.genreid in (select g.genreid from genres g where g.ownerid='{OwnerId}' " +
                 $"and g.genrename in (");

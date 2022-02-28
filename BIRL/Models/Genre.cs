@@ -13,6 +13,7 @@ public partial class Genre
     public int GenreId { get; set; }
 
     [Required]
+    [MaxLength(25)]
     public string GenreName { get; set; }
     public string OwnerId { get; set; }
     public DateTime? CreateDate { get; set; }

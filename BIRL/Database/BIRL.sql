@@ -12,8 +12,8 @@ CREATE TABLE [dbo].[Authors](
 	[Died] [varchar](25) NULL,
 	[Description] [ntext] NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_Authors] PRIMARY KEY CLUSTERED 
 (
 	[AuthorId] ASC,
@@ -35,7 +35,7 @@ CREATE TABLE [dbo].[BooksAuthorsLink](
 	[BookId] [int] NOT NULL,
 	[AuthorId] [int] NOT NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
  CONSTRAINT [PK_BooksAuthorsLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
@@ -67,8 +67,8 @@ CREATE TABLE [dbo].[Books](
 	[Thumbnail_URL] [varchar](1024) NULL,
 	[Preview_URL] [varchar](1024) NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[ModDate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[ModDate] [datetime] NULL,
  CONSTRAINT [PK_Books] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
@@ -98,7 +98,7 @@ CREATE TABLE [dbo].[BooksGenreLink](
 	[BookId] [int] NOT NULL,
 	[GenreId] [int] NOT NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
  CONSTRAINT [PK_BooksGenreLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
@@ -116,8 +116,8 @@ CREATE TABLE [dbo].[Genres](
 	[GenreId] [int] NOT NULL,
 	[GenreName] [varchar](25) NOT NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_Genres] PRIMARY KEY CLUSTERED 
 (
 	[GenreId] ASC,
@@ -148,8 +148,8 @@ CREATE TABLE [dbo].[BooksListsLink](
 	[ListId] [int] NOT NULL,
 	[Rank] [int] NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_BooksListsLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
@@ -265,8 +265,8 @@ CREATE TABLE [dbo].[Lists](
 	[Description] [varchar](255) NULL,
 	[ListURL] [varchar](255) NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_Lists] PRIMARY KEY CLUSTERED 
 (
 	[ListId] ASC,
@@ -297,8 +297,8 @@ CREATE TABLE [dbo].[BIRLCONFIG](
 	[CONFIG_VALUE] [varchar](2048) NULL,
 	[OwnerId] [varchar](256) NOT NULL,
 	[SORTDIR] [varchar](4) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_BIRLCONFIG] PRIMARY KEY CLUSTERED 
 (
 	[CONFIGCATEGORY] ASC,
@@ -318,8 +318,8 @@ CREATE TABLE [dbo].[FILTERS](
 	[Description] [varchar](50) NOT NULL,
 	[Query] [varchar](2048) NOT NULL,
 	[OwnerId] [varchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
  CONSTRAINT [PK_FILTERS] PRIMARY KEY CLUSTERED 
 (
 	[FilterId] ASC,

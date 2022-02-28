@@ -101,7 +101,7 @@ public class BookEx
     public string ThumbnailUrl { get; set; }
     public string PreviewUrl { get; set; }
     public int Rank { get; set; } //Set only in the context of a booklist query
-    public DateTime Moddate { get; set; }
+    public DateTime? Moddate { get; set; }
     public decimal? Numlists { get; set; }
     public decimal? Age { get; set; }
     public string Ownerid { get; set; }

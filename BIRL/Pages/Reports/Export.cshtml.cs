@@ -268,7 +268,7 @@ public static class Export
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
             cell.CellStyle = longdateStyle;
-            cell.SetCellValue(book.Moddate);
+            cell.SetCellValue((DateTime)book.Moddate);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.NumLists]);
             cell.CellStyle = VertStyle;

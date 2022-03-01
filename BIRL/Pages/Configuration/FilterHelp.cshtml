@@ -67,7 +67,7 @@
     <code>
         bookid in
         (select distinct(g.bookid) from booksgenrelink g where g.ownerid='theowner' --All books having at least one genre
-                minus
+                except
                 --Take away any books in any of these genres
                 select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid='theowner' and g2.genreid in (
                 select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (

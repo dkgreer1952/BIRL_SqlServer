@@ -52,31 +52,34 @@
     <code>
         bookid in
         (
-        --Select all the books on any one of the modern library lists
-        select distinct(a.bookid) from bookslistslink a
-        where a.listid in ('MLNB', 'MLNR', 'MLB', 'MLR')
-        intersect
-        --and intersect them with the books on BOTC
-        select b.bookid from bookslistslink b
-        where b.listid = 'BOTC'
+            --Select all the books on any one of the modern library lists
+            select distinct(a.bookid) from bookslistslink a where a.ownerid='theowner'
+            and a.listid in (select l.listid from lists l where l.ownerid='theowner' and
+            l.listname in (
+            'MLNB', 'MLNR', 'MLB', 'MLR'))
+            intersect
+            --and intersect them with the books on BOTC
+            select distinct(ll.bookid) from bookslistslink ll where ll.ownerid='theowner'
+            and ll.listid = (select l.listid from lists l where l.ownerid='theowner' and l.listname='BOTC')
         )
-
     </code>
     <h6 class="mb-0">Example 2: Nonfiction</h6>
     <code>
-        bookid in (select distinct(g.bookid) from booksgenrelink g --All books having at least one genre
-        minus
-        --Take away any books in any of these genres
-        select distinct(g2.bookid) from booksgenrelink g2 where g2.genreid in (
-        'Fiction',
-        'Historical Fiction',
-        'Science Fiction',
-        'Literary Fiction',
-        'Gothic Fiction',
-        'Children''s Fiction',
-        'Mythology',
-        'Fantasy'
-        ))
+        bookid in
+        (select distinct(g.bookid) from booksgenrelink g where g.ownerid='theowner' --All books having at least one genre
+                minus
+                --Take away any books in any of these genres
+                select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid='theowner' and g2.genreid in (
+                select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (
+                'Fiction',
+                'Historical Fiction',
+                'Science Fiction',
+                'Literary Fiction',
+                'Gothic Fiction',
+                'Children''s Fiction',
+                'Mythology',
+                'Fantasy')
+                ))    
     </code>
     <h5 class="mt-3">Available filter and sort columns</h5>
     <div class="center border-shadow rounded-table border-secondary FilterCol">

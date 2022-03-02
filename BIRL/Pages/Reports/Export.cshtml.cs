@@ -876,7 +876,7 @@ public class BooksExport
     {
     }
 
-    public BooksExport(Models.Book book)
+    public BooksExport(Book book)
     {
         Bookid = book.BookId;
         Title = book.Title;

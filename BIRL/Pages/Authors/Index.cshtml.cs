@@ -37,7 +37,7 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
 
-    public IList<Models.Author> authors;
+    public IList<Author> authors;
 
     public async Task<IActionResult> OnPost()
     {
@@ -47,7 +47,7 @@ public class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
-        IQueryable<Models.Author> qryAuthors = from a in _context.Authors
+        IQueryable<Author> qryAuthors = from a in _context.Authors
                                                 orderby a.AuthorName.ToLower()
                                                 select a;
 

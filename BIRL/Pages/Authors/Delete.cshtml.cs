@@ -4,12 +4,12 @@ namespace BIRL.Pages.Authors;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(Models.BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Author Author { get; set; }
+    public Author Author { get; set; }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
         Author = await _context.Authors.FindAsync(AuthorId, OwnerId);

@@ -9,7 +9,7 @@ public class AddModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Genre genre { get; set; }
+    public Genre genre { get; set; }
     public void OnGet()
     {
     }

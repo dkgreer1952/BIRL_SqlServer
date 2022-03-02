@@ -54,7 +54,7 @@ public class GenreList : List<Genre>
 
 public class BaseBooksPageModel : BasePageModel
 {
-    public BaseBooksPageModel(Models.BIRLContext context,
+    public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
         IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
@@ -66,7 +66,7 @@ public class BaseBooksPageModel : BasePageModel
     public string msgInfo { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Book Book { get; set; }
+    public Book Book { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public bool chkHardcover { get; set; }
@@ -210,7 +210,7 @@ public class BaseBooksPageModel : BasePageModel
 
             foreach (int id in authorids)
             {
-                Models.Author author = qryAssignedAuthors.Where(a => a.AuthorId.Equals(id)).FirstOrDefault();
+                Author author = qryAssignedAuthors.Where(a => a.AuthorId.Equals(id)).FirstOrDefault();
 
                 if (author != null)
                 {
@@ -619,7 +619,7 @@ public class BaseBooksPageModel : BasePageModel
         //Add this author to the database and assign them to the book
         string NewAuthor = Request.Form["newauthor"];
 
-        _context.Authors.Add(new Models.Author
+        _context.Authors.Add(new Author
         {
             AuthorName = NewAuthor,
             OwnerId = Book.OwnerId

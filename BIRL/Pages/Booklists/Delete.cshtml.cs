@@ -4,7 +4,7 @@ namespace BIRL.Pages.Booklists;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(Models.BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
 

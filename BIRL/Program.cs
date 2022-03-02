@@ -31,7 +31,7 @@ public class Program
 
                 BIRLRoles.Initialize(services, adminUserPw).Wait();
 
-                Models.SeedData.Initialize(services).Wait();
+                SeedData.Initialize(services).Wait();
             }
             catch (Exception ex)
             {

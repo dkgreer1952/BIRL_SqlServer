@@ -4,12 +4,12 @@ namespace BIRL.Pages.Genres;
 
 public class EditModel : BasePageModel
 {
-    public EditModel(Models.BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
 
     [BindProperty(SupportsGet = true)]
-    public Models.Genre genre { get; set; }
+    public Genre genre { get; set; }
     public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
     {
         if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))

@@ -26,7 +26,7 @@ public class AuthorsWithReferencesModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public List<Models.Author> Authors { get; set; }
+    public List<Author> Authors { get; set; }
 
     public int NumAuthors;
 
@@ -46,7 +46,7 @@ public class AuthorsWithReferencesModel : BasePageModel
          */
         Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
 
-        IQueryable<Models.Author> qryAuthors = from a in _context.Authors
+        IQueryable<Author> qryAuthors = from a in _context.Authors
                                                 where a.OwnerId.Equals(ConfigOwner) && a.Description != null
                                                 orderby a.AuthorName
                                                 select a;

@@ -233,6 +233,11 @@
                         <tr>
                             <td style="width: 55%">
                                 <table id="tblBookList" style="width: 100%;">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Rank</th>
+                                        <th></th>
+                                    </tr>
                                     @if (Model.AssignedLists != null)
                                     {
                                         foreach (var list in Model.AssignedLists)
@@ -242,7 +247,7 @@
                                                     string listid = $"list.id.{list.Listid}";
                                                     string rankname = $"list.rank.{list.Listid}";
                                                     string addedname = $"list.added.{list.Listid}";
-                                                    string placeholder = list.Added ? "Rank" : string.Empty;
+                                                    string placeholder = list.Added ? "Added" : string.Empty;
                                                 }
                                                 <td style="width:200px;">
                                                     <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>

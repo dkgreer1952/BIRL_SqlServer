@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using BIRL_Lib;
+using System.Threading.Tasks;
 
 namespace BIRL.Pages.Books;
 
@@ -125,7 +126,7 @@ public class BaseBooksPageModel : BasePageModel
     public SelectList UnassignedLists { get; set; }
     public SelectList UnassignedGenres { get; set; }
 
-    private void LoadUnassignedAuthors()
+    private async Task LoadUnassignedAuthors()
     {
         // Refresh authors dropist
         IQueryable<Author> qryUnassignedAuthors = from a in _context.Authors
@@ -141,10 +142,10 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !AssignedAuthorIds.ToList().Contains(a.AuthorId));
         }
 
-        UnassignedAuthors = new SelectList(qryUnassignedAuthors.ToList(), "AuthorId", "AuthorName");
+        UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), "AuthorId", "AuthorName");
 
     }
-    private void LoadUnassignedLists()
+    private async Task LoadUnassignedLists()
     {
         //Refresh booklists droplist
 
@@ -162,10 +163,10 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedLists = qryUnassignedLists.Where(l => !AssignedListIds.ToList().Contains(l.ListId));
         }
 
-        UnassignedLists = new SelectList(qryUnassignedLists.ToList(), "ListId", "ListName");
+        UnassignedLists = new SelectList(await qryUnassignedLists.ToListAsync(), "ListId", "ListName");
 
     }
-    private void LoadUnassignedGenres()
+    private async Task LoadUnassignedGenres()
     {
         //Refresh Genres droplist
 
@@ -182,14 +183,14 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedGenres = qryUnassignedGenres.Where(g => !AssignedGenreIds.ToList().Contains(g.GenreId));
         }
 
-        UnassignedGenres = new SelectList(qryUnassignedGenres.ToList(), "GenreId", "GenreName");
+        UnassignedGenres = new SelectList(await qryUnassignedGenres.ToListAsync(), "GenreId", "GenreName");
 
     }
-    protected void LoadDropLists()
+    protected async Task LoadDropLists()
     {
-        LoadUnassignedAuthors();
-        LoadUnassignedLists();
-        LoadUnassignedGenres();
+        await LoadUnassignedAuthors();
+        await LoadUnassignedLists();
+        await LoadUnassignedGenres();
     }
     protected void GetAssignedAuthors()
     {
@@ -311,7 +312,7 @@ public class BaseBooksPageModel : BasePageModel
 
     //This function is responsible for responding to drop list selections for Authors, Book Lists, and Genres
     //and also to Delete buttons for these.
-    protected void InitForm()
+    protected async Task InitForm()
     {
         //Fetch form values for the dynamic fields (i.e. read the screen) from the POST
         //and put them into the model variables for the screen to redraw
@@ -325,7 +326,9 @@ public class BaseBooksPageModel : BasePageModel
                 //Another page or process could have deleted this list out from under us since the last form load
                 //Verify it still exists before adding it to the AssignedLists
 
-                if (_context.Lists.Any(l => l.ListId.Equals(listid) && l.OwnerId.Equals(Book.OwnerId)))
+                var theList = _context.Lists.Find(listid, Book.OwnerId);
+
+                if (theList != null)
                 {
                     var rank = Request.Form[$"list.rank.{listid}"];
 
@@ -346,38 +349,31 @@ public class BaseBooksPageModel : BasePageModel
 
                     var IsAdded = Request.Form[$"list.added.{listid}"];
 
-                    var qryList = from l in _context.Lists
-                                  where l.ListId.Equals(listid) && l.OwnerId.Equals(Book.OwnerId)
-                                  select l;
-
-                    var theList = qryList.FirstOrDefault();
-
-                    if (theList != null)
+                    AssignedLists.Add(new Booklist
                     {
-                        AssignedLists.Add(new Booklist
-                        {
-                            Listid = theList.ListId,
-                            ListName = theList.ListName,
-                            Rank = nrank,
-                            Description = theList.Description,
-                            Ownerid = theList.OwnerId,
-                            Added = !string.IsNullOrEmpty(IsAdded)
-                        });
-                    }
+                        Listid = theList.ListId,
+                        ListName = theList.ListName,
+                        Rank = nrank,
+                        Description = theList.Description,
+                        Ownerid = theList.OwnerId,
+                        Added = !string.IsNullOrEmpty(IsAdded)
+                    });
                 }
             }
             else if (key.StartsWith("author.id"))
             {
-                var authorid = int.Parse(Request.Form[key]);
+                _ = int.TryParse(Request.Form[key], out int authorid);
 
                 //Another page or process could have deleted this author out from under us since the last form load
                 //Verify it still exists before adding it to the AssignedAuthors
 
-                if (_context.Authors.Any(a => a.AuthorId.Equals(authorid) && a.OwnerId.Equals(Book.OwnerId)))
+                var theAuthor = _context.Authors.Find(authorid, Book.OwnerId);
+
+                if (theAuthor != null)
                 {
                     AssignedAuthors.Add(new Author
                     {
-                        AuthorName = _context.Authors.First(a => a.AuthorId.Equals(authorid) && a.OwnerId.Equals(Book.OwnerId)).AuthorName, //Author name may have been edited
+                        AuthorName = theAuthor.AuthorName, //Author name may have been edited
                         AuthorId = authorid,
                         OwnerId = Book.OwnerId
                     });
@@ -399,7 +395,7 @@ public class BaseBooksPageModel : BasePageModel
             }
         }
         //Reload the lists after the above selected assignments.
-        LoadDropLists();
+        await LoadDropLists();
 
         //Dispatch actions
 
@@ -416,13 +412,13 @@ public class BaseBooksPageModel : BasePageModel
                     ModelState.AddModelError("Book.Isbn", ISBNError);
                 }
                 break;
-            case Actions.AddNewAuthor: AddNewAuthor(); break;
-            case Actions.AssignAuthor: AssignAuthor(); break;
-            case Actions.UnassignAuthor: UnassignAuthor(); break;
-            case Actions.AssignList: AssignList(); break;
-            case Actions.UnassignList: UnassignList(); break;
-            case Actions.AssignGenre: AssignGenre(); break;
-            case Actions.UnassignGenre: UnassignGenre(); break;
+            case Actions.AddNewAuthor: await AddNewAuthor(); break;
+            case Actions.AssignAuthor: await AssignAuthor(); break;
+            case Actions.UnassignAuthor: await UnassignAuthor(); break;
+            case Actions.AssignList: await AssignList(); break;
+            case Actions.UnassignList: await UnassignList(); break;
+            case Actions.AssignGenre: await AssignGenre(); break;
+            case Actions.UnassignGenre: await UnassignGenre(); break;
             default:
                 break;
         }
@@ -614,7 +610,7 @@ public class BaseBooksPageModel : BasePageModel
         }
 
     }
-    protected void AddNewAuthor()
+    protected async Task AddNewAuthor()
     {
         //Add this author to the database and assign them to the book
         string NewAuthor = Request.Form["newauthor"];
@@ -631,7 +627,7 @@ public class BaseBooksPageModel : BasePageModel
                            where a.AuthorName.Equals(NewAuthor) && a.OwnerId.Equals(Book.OwnerId)
                            select a;
 
-        var theAuthor = qryNewAuthor.FirstOrDefault();
+        var theAuthor = await qryNewAuthor.FirstOrDefaultAsync();
 
         if (theAuthor != null)
         {
@@ -662,7 +658,7 @@ public class BaseBooksPageModel : BasePageModel
             }
         }
     }
-    protected void AssignAuthor()
+    protected async Task AssignAuthor()
     {
         if (SelectedAuthorId != 0)
         {
@@ -683,9 +679,9 @@ public class BaseBooksPageModel : BasePageModel
         {
             ReportError($"Author id: {SelectedAuthorId} is invalid");
         }
-        LoadUnassignedAuthors();
+        await LoadUnassignedAuthors();
     }
-    protected void UnassignAuthor()
+    protected async Task UnassignAuthor()
     {
         if (DeleteAuthorID != 0)
         {
@@ -694,10 +690,10 @@ public class BaseBooksPageModel : BasePageModel
 
         AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
 
-        LoadUnassignedAuthors();
+        await LoadUnassignedAuthors();
 
     }
-    protected void AssignList()
+    protected async Task AssignList()
     {
         if (SelectedListId != 0)
         {
@@ -719,9 +715,9 @@ public class BaseBooksPageModel : BasePageModel
             ReportError($"Selected List id: {SelectedListId} was invalid");
         }
 
-        LoadUnassignedLists();
+        await LoadUnassignedLists();
     }
-    protected void UnassignList()
+    protected async Task UnassignList()
     {
         if (DeleteListID != 0)
         {
@@ -729,9 +725,9 @@ public class BaseBooksPageModel : BasePageModel
             AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
         }
 
-        LoadUnassignedLists();
+        await LoadUnassignedLists();
     }
-    protected void AssignGenre()
+    protected async Task AssignGenre()
     {
         if (SelectedGenreId != 0)
         {
@@ -753,16 +749,16 @@ public class BaseBooksPageModel : BasePageModel
             ReportError($"Genre id {SelectedGenreId} is invalid");
         }
 
-        LoadUnassignedGenres();
+        await LoadUnassignedGenres();
     }
-    protected void UnassignGenre()
+    protected async Task UnassignGenre()
     {
         if (DeleteGenreID != 0)
         {
             AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(DeleteGenreID) && g.OwnerId.Equals(Book.OwnerId)));
             AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
         }
-        LoadUnassignedGenres();
+        await LoadUnassignedGenres();
     }
 
 }

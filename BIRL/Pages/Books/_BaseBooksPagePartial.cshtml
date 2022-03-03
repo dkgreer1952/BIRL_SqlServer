@@ -240,15 +240,13 @@
                                             <tr>
                                                 @{
                                                     string listid = $"list.id.{list.Listid}";
-                                                    string listname = $"list.name.{list.ListName}";
                                                     string rankname = $"list.rank.{list.Listid}";
-                                                    string addedname = $"list.added.{list.ListName}";
+                                                    string addedname = $"list.added.{list.Listid}";
                                                     string placeholder = list.Added ? "Rank" : string.Empty;
                                                 }
                                                 <td style="width:200px;">
                                                     <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
                                                     <input type="hidden" name="@listid" value="@list.Listid" />
-                                                    <input type="hidden" name="@listname" value="@list.ListName" />
                                                     @{
                                                         if (list.Added)
                                                         {

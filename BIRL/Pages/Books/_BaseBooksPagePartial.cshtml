@@ -199,7 +199,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onfocus="setLeaving()" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value=0>---</option>
                                 </select>
                             </td>
@@ -267,7 +267,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onfocus="setLeaving()" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value=0>---</option>
                                 </select>
                             </td>
@@ -298,7 +298,7 @@
                                 </table>
                             </td>
                             <td>
-                                <select tabindex="17" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" onfocus="setLeaving()" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
+                                <select tabindex="17" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
                                     <option value=0>---</option>
                                 </select>
                             </td>

@@ -605,7 +605,14 @@ public class BaseBooksPageModel : BasePageModel
 
             //Display a toast message.
 
-            msgInfo = $"Title: {theBook.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}";
+            string isEBook = string.Empty;
+
+            if (theBook.IsEBook != null)
+            {
+                isEBook = theBook.IsEBook.ToString();
+            }
+
+            msgInfo = $"Title: {theBook.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 
         }
 

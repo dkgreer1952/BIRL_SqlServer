@@ -52,7 +52,7 @@ public class EditModel : BasePageModel
                          g.OwnerId.Equals(genre.OwnerId)
                          select g;
 
-        if (qryGenres.Any())
+        if (await qryGenres.AnyAsync())
         {
             ModelState.AddModelError("genre.GenreName", "Genre already exists");
             SetDirty();

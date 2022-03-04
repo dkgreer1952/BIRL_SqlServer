@@ -27,7 +27,7 @@ public class AddModel : BasePageModel
                         where g.GenreName.Equals(genre.GenreName) && g.OwnerId.Equals(genre.OwnerId)
                         select g;
 
-        if (qryGenres.Any())
+        if (await qryGenres.AnyAsync())
         {
             ModelState.AddModelError("genre.GenreName", "Genre already exists");
             SetDirty();
@@ -37,7 +37,7 @@ public class AddModel : BasePageModel
 
         try
         {
-            _context.Genres.Add(genre);
+            await _context.Genres.AddAsync(genre);
 
             await _context.SaveChangesAsync();
         }

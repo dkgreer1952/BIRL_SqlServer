@@ -39,7 +39,7 @@ public class DeleteModel : BasePageModel
     }
     public async Task<IActionResult> OnPostAsync()
     {
-        if (_context.Lists.Any(l => l.OwnerId.Equals(booklist.OwnerId) && l.ListId == booklist.ListId))
+        if (await _context.Lists.AnyAsync(l => l.OwnerId.Equals(booklist.OwnerId) && l.ListId == booklist.ListId))
         {
             _context.Lists.Remove(booklist);
             await _context.SaveChangesAsync();

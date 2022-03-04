@@ -45,7 +45,7 @@ public class EditModel : BasePageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            if (!BooklistExists())
+            if (!await BooklistExists())
             {
                 ReportError($"Booklist: {booklist.ListName} was deleted by another process.", ex.Message);
                 return Page();
@@ -66,9 +66,9 @@ public class EditModel : BasePageModel
 
     }
 
-    private bool BooklistExists()
+    private async Task<bool> BooklistExists()
     {
-        return _context.Lists.Any(l => l.ListId.Equals(booklist.ListId) && l.OwnerId.Equals(booklist.OwnerId));
+        return await _context.Lists.AnyAsync(l => l.ListId.Equals(booklist.ListId) && l.OwnerId.Equals(booklist.OwnerId));
     }
 
 

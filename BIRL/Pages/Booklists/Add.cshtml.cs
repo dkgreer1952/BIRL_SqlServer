@@ -26,7 +26,7 @@ public class AddModel : BasePageModel
                            where l.ListName.Equals(booklist.ListName) && l.OwnerId.Equals(booklist.OwnerId)
                            select l;
 
-        if (qryBooklists.Any())
+        if (await qryBooklists.AnyAsync())
         {
             ModelState.AddModelError("booklist.Name", "Booklist name already exists");
             SetDirty();
@@ -36,7 +36,7 @@ public class AddModel : BasePageModel
 
         try
         {
-            _context.Lists.Add(booklist);
+            await _context.Lists.AddAsync(booklist);
 
             await _context.SaveChangesAsync();
         }

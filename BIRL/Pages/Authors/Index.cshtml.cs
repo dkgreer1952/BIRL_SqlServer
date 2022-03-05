@@ -37,6 +37,9 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public bool chkAll { get; set; }
+
     public IList<Author> authors;
 
     public async Task<IActionResult> OnPost()
@@ -47,8 +50,8 @@ public class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
-        IQueryable<Author> qryAuthors = from a in _context.Authors
-                                                orderby a.AuthorName.ToLower()
+        IQueryable<Author> qryAuthors = from a in _context.Authors.AsNoTracking()
+                                                orderby a.Moddate descending
                                                 select a;
 
         if (!DataOwner.Equals("All"))
@@ -102,7 +105,14 @@ public class AuthorsModel : BasePageModel
 
         }
 
-        authors = await qryAuthors.AsNoTracking().ToListAsync();
+        if (chkAll)
+        {
+            authors = await qryAuthors.ToListAsync();
+        }
+        else
+        {
+            authors = await qryAuthors.Take(200).ToListAsync();
+        }
 
         NumAuthors = authors.Count;
 

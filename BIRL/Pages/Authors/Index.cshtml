@@ -40,6 +40,11 @@
             transform: translate(-50%,0);
             table-layout: fixed;
         }
+
+        /* Don't show certain elements on very small viewports such as a phone in portrait */
+        .hideme {
+            display: none;
+        }
     }
 
     @@media all and (max-width: 768px) {
@@ -56,10 +61,6 @@
             left: 50%;
             transform: translate(-50%,0);
             table-layout: fixed;
-        }
-        /* Don't show certain elements on very small viewports such as a phone in portrait */
-        .hideme {
-            display: none;
         }
     }
 
@@ -100,7 +101,7 @@
 
     #tblAuthors {
         position: relative;
-        top: 70px;
+        top: 80px;
     }
 
         #tblAuthors tr {
@@ -112,21 +113,21 @@
     @@media all and (max-width: 959px) {
         #tblAuthors {
             position: relative;
-            top: 105px;
+            top: 110px;
         }
     }
 
     @@media all and (max-width: 768px) {
         #tblAuthors {
             position: relative;
-            top: 60px;
+            top: 95px;
         }
     }
 
     @@media all and (max-width: 576px) {
         #tblAuthors {
             position: relative;
-            top: 90px;
+            top: 100px;
         }
     }
 
@@ -134,28 +135,34 @@
 }
 
 <div class="author-headers birl_background">
-    <div class="row row-cols-sm-auto mb-1 g-1">
-        <div class="col-sm">
+    <div class="row mb-1 g-1">
+        <div class="col-2">
             <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
                 <i class="fas fa-user-edit me-1"></i>Add Author
             </a>
         </div>
-        <div class="col-sm hideme">
+        <div class="col-2 hideme">
             <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
                 <i class="fas fas fa-book fa-1x me-1"></i>Add Book
             </a>
         </div>
-        <div class="col-sm hideme">
+        <div class="col-2 hideme">
             <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
         </div>
-        <div class="col-sm">
-            <form method="post" id="formSearch">
-                <div>
+        <div class="col-6">
+            <form method="post" id="theForm" class="row  row-cols-sm-auto mb-1 g-1">
+                <div class="col">
                     <div class="search">
                         <input asp-for="Search" placeholder="Author Search" type="search" class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                         <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
                         <input type="hidden" asp-for="sortOrder" />
                     </div>
+                </div>
+                <div class="col">
+                    <label class='custom-checkbox'>
+                        <input type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
+                        <span>Select All</span>
+                    </label>
                 </div>
             </form>
         </div>

@@ -142,7 +142,7 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !AssignedAuthorIds.ToList().Contains(a.AuthorId));
         }
 
-        UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), "AuthorId", "AuthorName");
+        UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), nameof(Author.AuthorId), nameof(Author.AuthorName));
 
     }
     private async Task LoadUnassignedLists()
@@ -163,7 +163,7 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedLists = qryUnassignedLists.Where(l => !AssignedListIds.ToList().Contains(l.ListId));
         }
 
-        UnassignedLists = new SelectList(await qryUnassignedLists.ToListAsync(), "ListId", "ListName");
+        UnassignedLists = new SelectList(await qryUnassignedLists.ToListAsync(), nameof(List.ListId), nameof(List.ListName));
 
     }
     private async Task LoadUnassignedGenres()
@@ -183,7 +183,7 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedGenres = qryUnassignedGenres.Where(g => !AssignedGenreIds.ToList().Contains(g.GenreId));
         }
 
-        UnassignedGenres = new SelectList(await qryUnassignedGenres.ToListAsync(), "GenreId", "GenreName");
+        UnassignedGenres = new SelectList(await qryUnassignedGenres.ToListAsync(), nameof(Genre.GenreId), nameof(Genre.GenreName));
 
     }
     protected async Task LoadDropLists()

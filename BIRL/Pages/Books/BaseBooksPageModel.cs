@@ -129,7 +129,7 @@ public class BaseBooksPageModel : BasePageModel
     private async Task LoadUnassignedAuthors()
     {
         // Refresh authors dropist
-        IQueryable<Author> qryUnassignedAuthors = from a in _context.Authors
+        IQueryable<Author> qryUnassignedAuthors = from a in _context.Authors.AsNoTracking()
                                                   where a.OwnerId.Equals(Book.OwnerId)
                                                   orderby a.AuthorName.ToLower()
                                                   select a;
@@ -149,7 +149,7 @@ public class BaseBooksPageModel : BasePageModel
     {
         //Refresh booklists droplist
 
-        IQueryable<List> qryUnassignedLists = from l in _context.Lists
+        IQueryable<List> qryUnassignedLists = from l in _context.Lists.AsNoTracking()
                                               where l.OwnerId.Equals(Book.OwnerId)
                                               orderby l.ListName
                                               select l;
@@ -170,7 +170,7 @@ public class BaseBooksPageModel : BasePageModel
     {
         //Refresh Genres droplist
 
-        IQueryable<Genre> qryUnassignedGenres = from g in _context.Genres
+        IQueryable<Genre> qryUnassignedGenres = from g in _context.Genres.AsNoTracking()
                                                 where g.OwnerId.Equals(Book.OwnerId)
                                                 orderby g.GenreName
                                                 select g;

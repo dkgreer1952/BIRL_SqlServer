@@ -1,0 +1,36 @@
+﻿@page "{Id:int}/{Type}"
+@model BIRL.Pages.EditLogModel
+@{
+    ViewData["Title"] = "Edit Log Entry";
+    const string elementclass = "form-control form-control-sm rounded";
+    const string labelclass = "form-label col-form-label-sm";
+}
+<div style="width:600px;" class="center py-4">
+    <form method="post" id="theForm">
+        <div class="row row-cols-sm-2">
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <input asp-for="EntryId" readonly="readonly" class="@elementclass" placeholder="EntryId" />
+                    <label asp-for="EntryId" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <input asp-for="EntryType" readonly="readonly" class="@elementclass" placeholder="EntryType" />
+                    <label asp-for="EntryType" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="EntryText" placeholder="EntryText"></textarea>
+                    <label asp-for="EntryText" class="@labelclass"></label>
+                </div>
+            </div>
+        </div>
+        <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
+            <span class="btn-save">Save</span>
+        </button>
+        <button asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+    </form>
+
+</div>

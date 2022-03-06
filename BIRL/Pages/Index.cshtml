@@ -46,6 +46,10 @@
             width: 50px;
         }
 
+        .fixed_headers td:nth-child(1) a {
+            text-decoration:underline;
+        }
+
         .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
             width: 75px;
         }
@@ -147,7 +151,7 @@
                 <th>ID</th>
                 <th>Type</th>
                 <th>Date</th>
-                <th>Entry</th>
+                <th>Entry<a asp-page="./AddLog" style="float:right;" title="Add Entry">+</a></th>
             </tr>
         </thead>
         <tbody>
@@ -155,11 +159,20 @@
                 bool IsOdd = true;
                 if (Model.TheLog != null)
                 {
+                    var d1 = new Dictionary<string, string>
+                    {
+                    {"Id", ""},
+                    {"Type", ""}
+                    };
+
                     foreach (var item in Model.TheLog)
                     {
+                        d1["Id"] = item.Id.ToString();
+                        d1["Type"] = item.Type;
+
                         string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                         <tr class="@rowStyle">
-                            <td>@item.Id</td>
+                            <td><a asp-page="./EditLog" asp-all-route-data="d1">@item.Id</a></td>
                             <td>@item.Type</td>
                             <td>@item.LogDate?.ToString("MM/dd/yyyy")</td>
                             <td>@item.Entry</td>
@@ -181,8 +194,8 @@
 <script type="text/javascript">
     var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-    function DataOwnerChanged() {
-        $('#formDataOwner').submit();
+    function SubmitForm() {
+        $('#theForm').submit();
     }
 
     $(document).ready(function () {

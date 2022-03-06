@@ -10,7 +10,7 @@ public enum LogType
     Request,
     Bug,
     Fix,
-    Any
+    All
 }
 
 [AllowAnonymous]
@@ -68,7 +68,7 @@ public class IndexModel : BasePageModel
 
         DataOwners = new SelectList(qryDataOwner.Distinct().ToList());
 
-        if (LogType.Equals(LogType.Any))
+        if (LogType.Equals(LogType.All))
         {
             TheLog = _context.ActivityLogs.OrderByDescending(l => l.LogDate).ToList();
         }

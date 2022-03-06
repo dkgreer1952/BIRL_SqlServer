@@ -10,7 +10,7 @@ public partial class BIRLContext : DbContext
         : base(options)
     {
     }
-
+    public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
     public virtual DbSet<BirlAuthorsNumBook> BirlAuthorsNumBooks { get; set; }
     public virtual DbSet<BirlAuthorsWithoutBook> BirlAuthorsWithoutBooks { get; set; }
@@ -39,8 +39,28 @@ public partial class BIRLContext : DbContext
 #endif
     }
 
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<ActivityLog>(entity =>
+        {
+            entity.HasKey(e => new { e.Id, e.Type });
+
+            entity.ToTable("Activity_Log");
+
+            entity.Property(e => e.Type)
+                .HasMaxLength(25)
+                .IsUnicode(false);
+
+            entity.Property(e => e.Entry)
+                .HasMaxLength(2048)
+                .IsUnicode(false);
+
+            entity.Property(e => e.LogDate)
+                .HasColumnType("datetime")
+                .HasColumnName("Log_Date");
+        });
+
         modelBuilder.Entity<Author>(entity =>
         {
             entity.HasKey(e => new { e.AuthorId, e.OwnerId });

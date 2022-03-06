@@ -3,6 +3,72 @@
 @{
     ViewData["Title"] = "BIRL";
 }
+@section styles {
+<style type="text/css">
+
+    .the-table {
+        --table-width: 675px; /* Sum of column widths*/
+        --table-height: 500px;
+        width: var(--table-width);
+        height: var(--table-height);
+        margin-left: auto;
+        margin-right: auto;
+        border-collapse: collapse;
+        border: 1px solid black;
+    }
+
+    .fixed_headers {
+        margin-top: 20px;
+        width: 100%;
+        max-width: var(--table-width);
+        table-layout: fixed;
+        overflow: scroll;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .fixed_headers thead tr {
+            display: block;
+            max-width: var(--table-width);
+            border-bottom: solid black 2px;
+        }
+
+        .fixed_headers tbody {
+            display: block;
+            overflow: auto;
+            height: var(--table-height);
+            width: 100%;
+            vertical-align: text-top;
+        }
+
+        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+            width: 50px;
+        }
+
+        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+            width: 75px;
+        }
+
+        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+            width: 150px;
+        }
+
+        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+            width: 400px;
+        }
+
+        .fixed_headers td {
+            vertical-align: top;
+        }
+
+    thead th a, tbody td a {
+        color: inherit;
+    }
+</style>
+
+}
+
 <partial name="_BasePagePartial" />
 <div class="text-center">
     <h1 class="text-primary">Book Inventory and Reading List</h1>
@@ -47,18 +113,63 @@
         }
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {
-            <div style="width:20em;" class="center">
-                <form method="get" id="formDataOwner" class="row row-cols-sm-auto g-1 m-1">
-                    <label asp-for="DataOwner" class="col col-form-label"></label>
-                    <div class="col">
-                        <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="DataOwnerChanged();" class="form-control form-control-sm rounded" style="width:12em;">
-                            <option value="All">All</option>
-                        </select>
+            <div style="width:300px;" class="center">
+                <form method="post" id="theForm" asp-action="OnPost">
+                    <div class="row g-1 m-1">
+                        <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
+                        <div class="col">
+                            <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
+                                <option value="All">All</option>
+                            </select>
+                        </div>
+                        <div class="row g-1 m-1">
+                            <label asp-for="LogType" class="col col-form-label" style="width:170px; text-align:right;"></label>
+                            <div class="col">
+                                <select asp-for="LogType" asp-items="Html.GetEnumSelectList<LogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
+                                    <option value="">Pick one</option>
+                                </select>
+                            </div>
+                        </div>
+
                     </div>
+                </form>
+                <form method="get" id="formLogType">
                 </form>
             </div>
         }
     }
+</div>
+<div style="overflow: hidden; margin-top: 1em;">
+    <table id="tblLog" class="table table-sm table-borderless the-table  fixed_headers text-dark birl_background">
+        <caption>Activity Log</caption>
+        <thead>
+            <tr class="text-primary">
+                <th>ID</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Entry</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                bool IsOdd = true;
+                if (Model.TheLog != null)
+                {
+                    foreach (var item in Model.TheLog)
+                    {
+                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                        <tr class="@rowStyle">
+                            <td>@item.Id</td>
+                            <td>@item.Type</td>
+                            <td>@item.LogDate?.ToString("MM/dd/yyyy")</td>
+                            <td>@item.Entry</td>
+                        </tr>
+                        IsOdd = !IsOdd;
+                    }
+                }
+            }
+        </tbody>
+    </table>
 </div>
 <footer class="border-top text-muted ms-1">
     <div class="container-fluid">

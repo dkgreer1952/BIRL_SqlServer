@@ -1,6 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages;
+
+public enum LogType
+{
+    Feature,
+    Request,
+    Bug,
+    Fix,
+    Any
+}
 
 [AllowAnonymous]
 public class IndexModel : BasePageModel
@@ -13,6 +24,11 @@ public class IndexModel : BasePageModel
     public string Environment { get; set; }
     public string Version { get; set; }
     public SelectList DataOwners { get; set; }
+
+    [Display(Name = "Log Type:")]
+    [BindProperty(SupportsGet = true)]
+    public LogType LogType { get; set; }
+    public IList<ActivityLog> TheLog { get; set; }
 
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
@@ -52,5 +68,20 @@ public class IndexModel : BasePageModel
 
         DataOwners = new SelectList(qryDataOwner.Distinct().ToList());
 
+        if (LogType.Equals(LogType.Any))
+        {
+            TheLog = _context.ActivityLogs.OrderByDescending(l => l.LogDate).ToList();
+        }
+        else
+        {
+            TheLog = _context.ActivityLogs.Where(l => l.Type.Equals(LogType.ToString())).OrderByDescending(l => l.LogDate).ToList();
+        }
+
     }
+
+    public void OnPost()
+    {
+        OnGet();
+    }
+
 }

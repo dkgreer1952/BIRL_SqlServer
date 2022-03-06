@@ -16,3 +16,5 @@ disable trigger TrgInsertGenre on [BIRL].[dbo].Genres;
 disable trigger TrgEditGenre on [BIRL].[dbo].Genres;
 disable trigger TrgInsertList on [BIRL].[dbo].Lists;
 disable trigger TrgEditList on [BIRL].[dbo].Lists;
+disable trigger TrgInsertLog on [BIRL].[dbo].Activity_Log;
+disable trigger TrgUpdateLog on [BIRL].[dbo].Activity_Log;

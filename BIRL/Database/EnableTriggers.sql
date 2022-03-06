@@ -16,3 +16,5 @@ enable trigger TrgInsertGenre on [BIRL].[dbo].Genres;
 enable trigger TrgEditGenre on [BIRL].[dbo].Genres;
 enable trigger TrgInsertList on [BIRL].[dbo].Lists;
 enable trigger TrgEditList on [BIRL].[dbo].Lists;
+enable trigger TrgInsertLog on [BIRL].[dbo].Activity_Log;
+enable trigger TrgUpdateLog on [BIRL].[dbo].Activity_Log;

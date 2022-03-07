@@ -10,20 +10,27 @@
         <div class="row row-cols-sm-2">
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <input asp-for="EntryId" readonly="readonly" class="@elementclass" placeholder="EntryId" />
-                    <label asp-for="EntryId" class="@labelclass"></label>
+                    <input asp-for="TheEntry.Id" readonly="readonly" class="@elementclass" placeholder="EntryId" />
+                    <label asp-for="TheEntry.Id" class="@labelclass"></label>
                 </div>
             </div>
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <input asp-for="EntryType" readonly="readonly" class="@elementclass" placeholder="EntryType" />
-                    <label asp-for="EntryType" class="@labelclass"></label>
+                    <input asp-for="TheEntry.Type" readonly="readonly" class="@elementclass" placeholder="EntryType" />
+                    <label asp-for="TheEntry.Type" class="@labelclass"></label>
                 </div>
             </div>
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="EntryText" placeholder="EntryText"></textarea>
-                    <label asp-for="EntryText" class="@labelclass"></label>
+                    <input asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" />
+                    <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm"></div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+                    <label asp-for="TheEntry.Entry" class="@labelclass"></label>
                 </div>
             </div>
         </div>

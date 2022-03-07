@@ -1,23 +1,28 @@
 
+using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
 namespace BIRL.Pages;
+
+public enum AddLogType
+{
+    Feature,
+    Request,
+    Bug,
+    Fix
+}
 
 public class AddLogModel : BasePageModel
 {
     public AddLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     { }
 
+    [Display(Name = "Log Type:")]
     [BindProperty(SupportsGet = true)]
-    public string EntryType { get; set; }
+    public AddLogType LogType { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string EntryText { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public LogType LogType { get; set; }
-
-    public ActivityLog theEntry { get; set; }
+    public ActivityLog TheEntry { get; set; }
 
     public void OnGet()
     {
@@ -25,13 +30,9 @@ public class AddLogModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        theEntry = new()
-        {
-            Entry = EntryText,
-            Type = LogType.ToString()
-        };
+        TheEntry.Type = LogType.ToString();
 
-        _context.ActivityLogs.Add(theEntry);
+        _context.ActivityLogs.Add(TheEntry);
 
         await _context.SaveChangesAsync();
 

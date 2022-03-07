@@ -10,17 +10,21 @@
         <div class="row row-cols-sm-2">
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <select asp-for="LogType" asp-items="Html.GetEnumSelectList<LogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
-                        <option value="">Pick one</option>
+                    <select asp-for="LogType" asp-items="Html.GetEnumSelectList<AddLogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
                     </select>
-                    <label asp-for="EntryType" class="@labelclass"></label>
+                    <label asp-for="LogType" class="@labelclass"></label>
                 </div>
             </div>
-            <div class="col-sm"></div>
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="EntryText" placeholder="EntryText"></textarea>
-                    <label asp-for="EntryText" class="@labelclass"></label>
+                    <input asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" />
+                    <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-floating mb-1">
+                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+                    <label asp-for="TheEntry.Entry" class="@labelclass"></label>
                 </div>
             </div>
         </div>

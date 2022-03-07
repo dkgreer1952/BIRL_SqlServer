@@ -18,7 +18,7 @@
     }
 
     .fixed_headers {
-        margin-top: 20px;
+        margin-top: 10px;
         width: 100%;
         max-width: var(--table-width);
         table-layout: fixed;
@@ -46,9 +46,9 @@
             width: 50px;
         }
 
-        .fixed_headers td:nth-child(1) a {
-            text-decoration:underline;
-        }
+            .fixed_headers td:nth-child(1) a {
+                text-decoration: underline;
+            }
 
         .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
             width: 75px;
@@ -109,11 +109,13 @@
         </tbody>
     </table>
 </div>
-<div class="text-center mt-3">
+<div class="mt-3">
     @{
         if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <a asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none">User Administration</a>
+            <div class="text-center">
+                <a asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none">User Administration</a>
+            </div>
         }
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {
@@ -130,7 +132,6 @@
                             <label asp-for="LogType" class="col col-form-label" style="width:170px; text-align:right;"></label>
                             <div class="col">
                                 <select asp-for="LogType" asp-items="Html.GetEnumSelectList<LogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
-                                    <option value="">Pick one</option>
                                 </select>
                             </div>
                         </div>
@@ -140,49 +141,49 @@
                 <form method="get" id="formLogType">
                 </form>
             </div>
+            <div style="overflow: hidden; margin-top: 1em;">
+                <table id="tblLog" class="table table-sm table-borderless the-table  fixed_headers text-dark birl_background">
+                    <caption>Activity Log</caption>
+                    <thead>
+                        <tr class="text-primary">
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Entry<a asp-page="./AddLog" style="float:right;" title="Add Entry">+</a></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            bool IsOdd = true;
+                            if (Model.TheLog != null)
+                            {
+                                var d1 = new Dictionary<string, string>
+                {
+                {"Id", ""},
+                {"Type", ""}
+                };
+
+                                foreach (var item in Model.TheLog)
+                                {
+                                    d1["Id"] = item.Id.ToString();
+                                    d1["Type"] = item.Type;
+
+                                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                                    <tr class="@rowStyle">
+                                        <td><a asp-page="./EditLog" asp-all-route-data="d1">@item.Id</a></td>
+                                        <td>@item.Type</td>
+                                        <td>@Html.DisplayFor(m => @item.LogDate)</td>
+                                        <td>@item.Entry</td>
+                                    </tr>
+                                    IsOdd = !IsOdd;
+                                }
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
         }
     }
-</div>
-<div style="overflow: hidden; margin-top: 1em;">
-    <table id="tblLog" class="table table-sm table-borderless the-table  fixed_headers text-dark birl_background">
-        <caption>Activity Log</caption>
-        <thead>
-            <tr class="text-primary">
-                <th>ID</th>
-                <th>Type</th>
-                <th>Date</th>
-                <th>Entry<a asp-page="./AddLog" style="float:right;" title="Add Entry">+</a></th>
-            </tr>
-        </thead>
-        <tbody>
-            @{
-                bool IsOdd = true;
-                if (Model.TheLog != null)
-                {
-                    var d1 = new Dictionary<string, string>
-                    {
-                    {"Id", ""},
-                    {"Type", ""}
-                    };
-
-                    foreach (var item in Model.TheLog)
-                    {
-                        d1["Id"] = item.Id.ToString();
-                        d1["Type"] = item.Type;
-
-                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                        <tr class="@rowStyle">
-                            <td><a asp-page="./EditLog" asp-all-route-data="d1">@item.Id</a></td>
-                            <td>@item.Type</td>
-                            <td>@item.LogDate?.ToString("MM/dd/yyyy")</td>
-                            <td>@item.Entry</td>
-                        </tr>
-                        IsOdd = !IsOdd;
-                    }
-                }
-            }
-        </tbody>
-    </table>
 </div>
 <footer class="border-top text-muted ms-1">
     <div class="container-fluid">

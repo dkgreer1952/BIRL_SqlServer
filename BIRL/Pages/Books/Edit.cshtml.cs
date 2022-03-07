@@ -38,9 +38,9 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        GetAssignedAuthors();
-        GetAssignedLists();
-        GetAssignedGenres();
+        await GetAssignedAuthors();
+        await GetAssignedLists();
+        await GetAssignedGenres();
 
         await LoadDropLists();
 

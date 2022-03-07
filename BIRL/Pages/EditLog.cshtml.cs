@@ -7,6 +7,7 @@ public class EditLogModel : BasePageModel
     public EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     { }
 
+    [BindProperty(SupportsGet = true)]
     public ActivityLog TheEntry { get; set; }
 
     public async Task<IActionResult> OnGetAsync(int Id, string Type)

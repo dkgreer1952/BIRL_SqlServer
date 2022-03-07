@@ -22,7 +22,7 @@
             </div>
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <input asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-ddTHH:mm")" />
+                    <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-ddTHH:mm")" />
                     <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
                 </div>
             </div>

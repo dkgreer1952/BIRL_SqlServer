@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using BIRL_Lib;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace BIRL.Pages.Books;
 
@@ -106,6 +107,11 @@ public class BaseBooksPageModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public int DeleteGenreID { get; set; }
     #endregion
+
+    public async override void OnPageHandlerExecuted(PageHandlerExecutedContext context)
+    {
+        await LoadDropLists();
+    }
 
     public SelectList UnassignedAuthors { get; set; }
     public SelectList UnassignedLists { get; set; }

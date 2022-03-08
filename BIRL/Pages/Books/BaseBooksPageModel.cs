@@ -17,9 +17,6 @@ static public class Actions
     public const string UnassignGenre = "UnassignGenre";
     public const string AddNewAuthor = "AddNewAuthor";
 }
-public class AuthorList : List<Author>
-{
-}
 
 public class Booklist
 {
@@ -79,12 +76,11 @@ public class BaseBooksPageModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public int SelectedGenreId { get; set; }
 
-
     [BindProperty(SupportsGet = true)]
     public List<Genre> AssignedGenres { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public AuthorList AssignedAuthors { get; set; }
+    public List<Author> AssignedAuthors { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public List<Booklist> AssignedLists { get; set; }
@@ -183,52 +179,13 @@ public class BaseBooksPageModel : BasePageModel
     }
     protected async Task GetAssignedAuthors()
     {
+        var qryAssignedAuthors = from l in _context.BooksAuthorsLinks
+                                 .Include(l => l.Author)
+                                   where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
+                                   orderby l.Author.AuthorName
+                                   select l.Author;
 
-        var qryAssignedAuthorIDs = from a in _context.BooksAuthorsLinks
-                                   where a.BookId.Equals(Book.BookId) && a.OwnerId.Equals(Book.OwnerId)
-                                   select a.AuthorId;
-
-        var qryAssignedAuthors = from a in _context.Authors
-                                 where a.OwnerId.Equals(Book.OwnerId)
-                                 select a;
-
-        var authorids = await qryAssignedAuthorIDs.ToListAsync();
-
-        if (authorids.Count > 0)
-        {
-            AuthorList authors = new();
-
-            foreach (int id in authorids)
-            {
-                Author author = await qryAssignedAuthors.Where(a => a.AuthorId.Equals(id)).FirstOrDefaultAsync();
-
-                if (author != null)
-                {
-                    authors.Add(new Author
-                    {
-                        AuthorId = author.AuthorId,
-                        AuthorName = author.AuthorName,
-                        OwnerId = author.OwnerId
-                    });
-                }
-            }
-
-            var qrySortedAuthors = from a in authors
-                                   orderby a.AuthorName
-                                   select a;
-
-            AssignedAuthors = new AuthorList();
-
-            foreach (var author in qrySortedAuthors)
-            {
-                AssignedAuthors.Add(new Author
-                {
-                    AuthorName = author.AuthorName,
-                    AuthorId = author.AuthorId,
-                    OwnerId = author.OwnerId
-                });
-            }
-        }
+        AssignedAuthors = await qryAssignedAuthors.ToListAsync();
     }
     protected async Task GetAssignedLists()
     {
@@ -242,26 +199,13 @@ public class BaseBooksPageModel : BasePageModel
     }
     protected async Task GetAssignedGenres()
     {
-        var qryAssignedGenreIds = from g in _context.BooksGenreLinks
+        var qryAssignedGenres = from g in _context.BooksGenreLinks
+                                .Include(g => g.Genre)
                                   where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
-                                  select g.GenreId;
+                                  orderby g.Genre.GenreName
+                                  select g.Genre;
 
-        var qryGenre = from g in _context.Genres
-                       where g.OwnerId.Equals(Book.OwnerId)
-                       select g;
-
-        AssignedGenres = new();
-
-        var theGenres = await qryAssignedGenreIds.ToListAsync();
-
-        if (theGenres != null && theGenres.Count > 0)
-        {
-            foreach (var genre in theGenres)
-            {
-                var theGenre = await qryGenre.Where(g => g.GenreId.Equals(genre)).FirstAsync();
-                AssignedGenres.Add(theGenre);
-            }
-        }
+        AssignedGenres = await qryAssignedGenres.ToListAsync();
     }
 
     //This function is responsible for responding to drop list selections for Authors, Book Lists, and Genres

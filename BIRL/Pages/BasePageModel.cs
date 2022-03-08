@@ -36,7 +36,7 @@ public class BasePageModel : PageModel
         _cookie = "BIRL_DataOwner";
     }
 
-    public override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
+    public async override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
     {
         string theMethod = context?.HandlerMethod?.MethodInfo?.Name;
 
@@ -61,7 +61,7 @@ public class BasePageModel : PageModel
                 break;
         }
 
-        return base.OnPageHandlerExecutionAsync(context, next);
+        await next.Invoke();
     }
 
 

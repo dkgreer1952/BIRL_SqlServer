@@ -34,7 +34,17 @@ public class AddLogModel : BasePageModel
 
         _context.ActivityLogs.Add(TheEntry);
 
-        await _context.SaveChangesAsync();
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex)
+        {
+            ReportError(ex.Message, ex.InnerException.Message);
+
+            return Page();
+        }
+
 
         return RedirectToPage("/Index");
     }

@@ -25,7 +25,7 @@ public class AddModel : BaseBooksPageModel
     {
         Book.OwnerId = ConfigOwner;
 
-        await InitForm(); //This function is called after any list selection, or when a delete button is clicked.
+        InitForm(); //This function is called after any list selection, or when a delete button is clicked.
 
         if (Action.Equals(Actions.Save))
         {

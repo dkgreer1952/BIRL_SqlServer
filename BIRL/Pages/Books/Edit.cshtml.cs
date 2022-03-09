@@ -14,7 +14,7 @@ public class EditModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
-        Book = await _context.Books.FirstOrDefaultAsync(b => b.BookId.Equals(BookID) && b.OwnerId.Equals(OwnerId));
+        Book = await _context.Books.FindAsync(BookID, OwnerId);
 
         if (Book == null)
         {

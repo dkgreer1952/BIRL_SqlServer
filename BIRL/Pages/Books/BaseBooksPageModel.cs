@@ -109,13 +109,21 @@ public class BaseBooksPageModel : BasePageModel
     #endregion
 
     //This function is called by the Razor framework subsequent to the OnGet, but before the result
-    public override void OnPageHandlerExecuted(PageHandlerExecutedContext context) => LoadDropLists();
+    //public override void OnPageHandlerExecuted(PageHandlerExecutedContext context) => LoadDropLists();
 
     public SelectList UnassignedAuthors { get; set; }
     public SelectList UnassignedLists { get; set; }
     public SelectList UnassignedGenres { get; set; }
 
-    private void LoadUnassignedAuthors()
+    private class UnassignedAuthorsList { }
+    private class UnassignedListsList { }
+    private class UnassignedGenresList { }
+
+    private class AssignedAuthorsList { }
+    private class AssignedListsList { }
+    private class AssignedGenresList { }
+
+    private async Task<UnassignedAuthorsList> LoadUnassignedAuthorsAsync()
     {
         // Refresh authors dropist
         IQueryable<Author> qryUnassignedAuthors = from a in _context.Authors.AsNoTracking()
@@ -131,9 +139,11 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !AssignedAuthorIds.ToList().Contains(a.AuthorId));
         }
 
-        UnassignedAuthors = new SelectList(qryUnassignedAuthors.ToList(), nameof(Author.AuthorId), nameof(Author.AuthorName));
+        UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), nameof(Author.AuthorId), nameof(Author.AuthorName));
+        
+        return new UnassignedAuthorsList();
     }
-    private void LoadUnassignedLists()
+    private async Task<UnassignedListsList> LoadUnassignedListsAsync()
     {
         //Refresh booklists droplist
 
@@ -151,10 +161,12 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedLists = qryUnassignedLists.Where(l => !AssignedListIds.ToList().Contains(l.ListId));
         }
 
-        UnassignedLists = new SelectList(qryUnassignedLists.ToList(), nameof(List.ListId), nameof(List.ListName));
+        UnassignedLists = new SelectList(await qryUnassignedLists.ToListAsync(), nameof(List.ListId), nameof(List.ListName));
+
+        return new UnassignedListsList();
 
     }
-    private void LoadUnassignedGenres()
+    private async Task<UnassignedGenresList> LoadUnassignedGenresAsync()
     {
         //Refresh Genres droplist
 
@@ -171,45 +183,83 @@ public class BaseBooksPageModel : BasePageModel
             qryUnassignedGenres = qryUnassignedGenres.Where(g => !AssignedGenreIds.ToList().Contains(g.GenreId));
         }
 
-        UnassignedGenres = new SelectList(qryUnassignedGenres.ToList(), nameof(Genre.GenreId), nameof(Genre.GenreName));
+        UnassignedGenres = new SelectList(await qryUnassignedGenres.ToListAsync(), nameof(Genre.GenreId), nameof(Genre.GenreName));
+
+        return new UnassignedGenresList();
 
     }
-    private void LoadDropLists()
+    protected async Task LoadDropListsAsync()
     {
-        LoadUnassignedAuthors();
-        LoadUnassignedLists();
-        LoadUnassignedGenres();
+        await LoadUnassignedAuthorsAsync();
+        await LoadUnassignedListsAsync();
+        await LoadUnassignedGenresAsync();
+
+        //The parallel, asynchronous code below isn't supported on SQL Server.
+        //It will throw an InvalidOperation fault.  It does however seem to
+        //work on Oracle. 😊
+        //See: https://docs.microsoft.com/en-us/ef/core/miscellaneous/async
+
+        //Task<UnassignedAuthorsList> UnassignedAuthorsTask = LoadUnassignedAuthorsAsync();
+        //Task<UnassignedListsList> UnassignedListsTask = LoadUnassignedListsAsync();
+        //Task<UnassignedGenresList> UnassignedGenresTask = LoadUnassignedGenresAsync();
+
+        //await Task.WhenAll(UnassignedAuthorsTask, UnassignedListsTask, UnassignedGenresTask);
     }
-    protected async Task GetAssignedAuthors()
+    private async Task<AssignedAuthorsList> GetAssignedAuthorsAsync()
     {
         var qryAssignedAuthors = from l in _context.BooksAuthorsLinks
-                                 .Include(l => l.Author)
+                                 .Include(l => l.Author).AsNoTracking()
                                    where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                    orderby l.Author.AuthorName
                                    select l.Author;
 
         AssignedAuthors = await qryAssignedAuthors.ToListAsync();
+
+        return new AssignedAuthorsList();
     }
-    protected async Task GetAssignedLists()
+    private async Task<AssignedListsList> GetAssignedListsAsync()
     {
         var qryAssignedLists = from l in _context.BooksListsLinks
-                               .Include(l => l.List)
+                               .Include(l => l.List).AsNoTracking()
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
                                select new Booklist(l.List, l.Rank, false); 
 
         AssignedLists = await qryAssignedLists.ToListAsync();
+
+        return new AssignedListsList();
     }
-    protected async Task GetAssignedGenres()
+    private async Task<AssignedGenresList> GetAssignedGenresAsync()
     {
         var qryAssignedGenres = from g in _context.BooksGenreLinks
-                                .Include(g => g.Genre)
+                                .Include(g => g.Genre).AsNoTracking()
                                   where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
                                   orderby g.Genre.GenreName
                                   select g.Genre;
 
         AssignedGenres = await qryAssignedGenres.ToListAsync();
+
+        return new AssignedGenresList();
     }
+
+    protected async Task GetAssignments()
+    {
+        await GetAssignedAuthorsAsync();
+        await GetAssignedListsAsync();
+        await GetAssignedGenresAsync();
+
+        //The parallel, asynchronous code below isn't supported on SQL Server.
+        //It will throw an InvalidOperation fault.  It does however seem to
+        //work on Oracle. 😊
+        //See: https://docs.microsoft.com/en-us/ef/core/miscellaneous/async
+
+        //Task<AssignedAuthorsList> AssignedAuthorsTask = GetAssignedAuthorsAsync();
+        //Task<AssignedListsList> AssignedListsTask = GetAssignedListsAsync();
+        //Task<AssignedGenresList> AssignedGenresTask = GetAssignedGenresAsync();
+
+        //await Task.WhenAll(AssignedAuthorsTask, AssignedListsTask, AssignedGenresTask);
+    }
+
 
     //This function is responsible for responding to drop list selections for Authors, Book Lists, and Genres
     //and also to Delete buttons for these.
@@ -579,19 +629,13 @@ public class BaseBooksPageModel : BasePageModel
         {
             ReportError($"Author id: {SelectedAuthorId} is invalid");
         }
-        LoadUnassignedAuthors();
     }
     protected void UnassignAuthor()
     {
         if (DeleteAuthorID != 0)
         {
-            AssignedAuthors.Remove(AssignedAuthors.Find(a => a.AuthorId.Equals(DeleteAuthorID) && a.OwnerId.Equals(Book.OwnerId)));
+            AssignedAuthors.Remove(AssignedAuthors.Find(a => a.AuthorId.Equals(DeleteAuthorID)));
         }
-
-        AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
-
-        LoadUnassignedAuthors();
-
     }
     protected void AssignList()
     {
@@ -614,18 +658,13 @@ public class BaseBooksPageModel : BasePageModel
         {
             ReportError($"Selected List id: {SelectedListId} was invalid");
         }
-
-        LoadUnassignedLists();
     }
     protected void UnassignList()
     {
         if (DeleteListID != 0)
         {
-            AssignedLists.Remove(AssignedLists.Find(a => a.Listid.Equals(DeleteListID) && a.Ownerid.Equals(Book.OwnerId)));
-            AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+            AssignedLists.Remove(AssignedLists.Find(a => a.Listid.Equals(DeleteListID)));
         }
-
-        LoadUnassignedLists();
     }
     protected void AssignGenre()
     {
@@ -648,17 +687,13 @@ public class BaseBooksPageModel : BasePageModel
         {
             ReportError($"Genre id {SelectedGenreId} is invalid");
         }
-
-        LoadUnassignedGenres();
     }
     protected void UnassignGenre()
     {
         if (DeleteGenreID != 0)
         {
-            AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(DeleteGenreID) && g.OwnerId.Equals(Book.OwnerId)));
-            AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
+            AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(DeleteGenreID)));
         }
-        LoadUnassignedGenres();
     }
 
 }

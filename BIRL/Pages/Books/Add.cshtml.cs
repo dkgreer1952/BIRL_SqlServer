@@ -10,7 +10,7 @@ public class AddModel : BaseBooksPageModel
     {
     }
 
-    public void OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
         Mode = "Add";
 
@@ -20,12 +20,18 @@ public class AddModel : BaseBooksPageModel
         }
 
         Book.OwnerId = ConfigOwner;
+
+        await LoadDropListsAsync();
+
+        return Page();
+
     }
     public async Task<IActionResult> OnPostAsync()
     {
         Book.OwnerId = ConfigOwner;
 
         InitForm(); //This function is called after any list selection, or when a delete button is clicked.
+        await LoadDropListsAsync();
 
         if (Action.Equals(Actions.Save))
         {

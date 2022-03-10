@@ -14,6 +14,7 @@ public class EditModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
+        //Note: We await here because the Book must be loaded before the asynchronous operations below can work
         Book = await _context.Books.FindAsync(BookID, OwnerId);
 
         if (Book == null)
@@ -38,9 +39,10 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        await GetAssignedAuthors();
-        await GetAssignedLists();
-        await GetAssignedGenres();
+        //Must load the assignments first...
+        await GetAssignments();
+        //Followed by the drop lists
+        await LoadDropListsAsync();
 
         return Page();
     }
@@ -54,6 +56,7 @@ public class EditModel : BaseBooksPageModel
     public async Task<IActionResult> OnPostAsync()
     {
         InitForm(); //This function is called after any list selection, or when a delete button is clicked.
+        await LoadDropListsAsync();
 
         if (Action.Equals(Actions.Save))
         {

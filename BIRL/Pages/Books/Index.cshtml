@@ -361,9 +361,9 @@
                                 @aDate
                             </td>
                             <td class="@rankclass">@{
-                                    if (book.Rank != 0)
+                                    if (@book.Lists.Count > 0 && @book.Lists[0].Rank != 0)
                                     {
-                                        @book.Rank
+                                        @book.Lists[0].Rank
                                     }
                                 }</td>
                             <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>

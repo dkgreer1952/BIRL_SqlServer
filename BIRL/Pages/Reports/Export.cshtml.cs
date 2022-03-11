@@ -180,8 +180,6 @@ public static class Export
 
         ICell cell;
 
-        var lstBooksForUser = _context.BooksListsLinks.Include(list => list.List).Where(o => o.OwnerId.Equals(books[0].Ownerid)).ToList();
-
         foreach (var book in books)
         {
             IRow row = excelSheet.CreateRow(r);
@@ -276,12 +274,12 @@ public static class Export
 
             //Populate the booklists
 
-            foreach (BooksListsLink list in lstBooksForUser.Where(b => b.BookId.Equals(book.Bookid)))
+            foreach (var list in book.Lists)
             {
-                cell = row.CreateCell((int)ColHash[list.List.ListName]);
+                cell = row.CreateCell((int)ColHash[list.ListName]);
                 cell.CellStyle = centerStyle;
 
-                if (list.Rank == null)
+                if (list.Rank == 0)
                 {
                     cell.SetCellValue("X");
                 }
@@ -1000,16 +998,11 @@ public class ExportModel : BasePageModel
 
             try
             {
-                books = BIRLBooksView.GetBooks($"OwnerId = '{DataOwner}'", Sort, _context, out ErrorDetails);
-            }
-            catch (DbException db)
-            {
-                ReportError(db.Message, ErrorDetails);
-                return Page();
+                books = await BIRLBooksView.GetBooks($"OwnerId = '{DataOwner}'", Sort, _context);
             }
             catch (Exception ex)
             {
-                ReportError(ex.Message, ex.StackTrace);
+                ReportError(ex.Message, ex.InnerException.Message);
                 return Page();
             }
 

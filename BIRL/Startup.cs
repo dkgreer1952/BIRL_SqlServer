@@ -32,6 +32,7 @@ public class AppSettings
     public int DataOwnerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
+    public int AuthorsFetchSize { get; set; }
 }
 
 public class Startup

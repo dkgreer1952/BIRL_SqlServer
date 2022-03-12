@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
 using System.Text;
 using System.Threading.Tasks;
 using BIRL.Pages.Reports;
@@ -128,7 +129,7 @@ public class BookEx
 }
 public static class BIRLBooksView
 {
-    public static async Task<List<BookEx>> GetBooks(string Filter, string Sort, BIRLContext context)
+    public static async Task<List<BookEx>> GetBooks(string Filter, string Sort, BIRLContext context, int Listid = 0)
     {
         List<BookEx> books = new();
 
@@ -165,20 +166,35 @@ public static class BIRLBooksView
                                          .Where(link => link.OwnerId.Equals(tempBooks[0].OwnerId))
                                          select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
 
-                var qryListsAndBooks = from l in context.BooksListsLinks
-                                        .Include(lists => lists.List)
-                                        .Where(l => l.OwnerId.Equals(tempBooks[0].OwnerId))
-                                       select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
-
-
                 var qryGenresAndBooks = from g in context.BooksGenreLinks
                                         .Include(genres => genres.Genre)
                                         .Where(g => g.OwnerId.Equals(tempBooks[0].OwnerId))
                                         select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
 
                 var AuthorsAndBooksList = await qryAuthorsAndBooks.AsNoTracking().ToListAsync();
-                var ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
                 var GenresAndBooksList = await qryGenresAndBooks.AsNoTracking().ToListAsync();
+
+                //We only need to load the Lists member if Listid is other than 0, indicating this is
+                //a books-on-list view.
+
+                List<ListBooks> ListsAndBooksList;
+
+                if (Listid == 0)
+                {
+                    //Not a books-on-list view.  Just initialize the Lists member, but don't load it.
+                    ListsAndBooksList =  new List<ListBooks>();
+                }
+                else
+                {
+                    //We have a list specified.  Load the Lists member.
+                    var qryListsAndBooks = from l in context.BooksListsLinks
+                                            .Include(lists => lists.List)
+                                            .Where(l => l.OwnerId.Equals(tempBooks[0].OwnerId) && l.ListId.Equals(Listid))
+                                           select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+
+                    ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
+                }
+
 
                 foreach (var book in tempBooks)
                 {
@@ -188,7 +204,7 @@ public static class BIRLBooksView
                                         .OrderBy(a => a.AuthorName).ToList(),
 
                         Lists = ListsAndBooksList.Where(l => l.BookId.Equals(book.BookId))
-                                        .OrderBy(l => l.ListName).ToList(),
+                                        .ToList(),
 
                         Genres = GenresAndBooksList.Where(b => b.BookId.Equals(book.BookId) && b.Owner.Equals(book.OwnerId))
                                         .OrderBy(g => g.GenreName).ToList()
@@ -520,6 +536,25 @@ public class BooksModel : BasePageModel
 
             await OnGetAsync(); //Get the data
 
+            //Now augment each book with all its lists and ranks
+
+            if (books.Count > 0)
+            {
+                var qryLists = from l in _context.BooksListsLinks
+                            .Include(lists => lists.List)
+                            .Where(l => l.OwnerId.Equals(books[0].Ownerid))
+                               select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+
+                var theLists = await qryLists.ToListAsync();
+
+                foreach (var book in books)
+                {
+                    book.Lists.Clear();
+
+                    book.Lists = theLists.Where(l => l.BookId.Equals(book.Bookid)).ToList();
+                }
+            }
+
             return File(Export.ExportExcel(books, _context, User.Identity.Name),
                 Export.MIMETypes.Spreadsheet,
                 "BookList.xlsx");
@@ -652,11 +687,13 @@ public class BooksModel : BasePageModel
         {
             //Verify that this author id is still in the AUTHORS table
 
-            if (_context.Authors.Any(a => a.AuthorId.Equals(AuthorID) && a.OwnerId.Equals(OwnerId)))
+            var theAuthor = _context.Authors.Find(AuthorID, OwnerId);
+
+            if (theAuthor != null)
             {
                 Filter = $"BOOKID IN ( select a.bookid from booksauthorslink a where a.authorid = {AuthorID} and a.OwnerId = '{OwnerId}') and OwnerId = '{OwnerId}'";
 
-                PageTitle = $"Author: {_context.Authors.First(a => a.AuthorId.Equals(AuthorID) && a.OwnerId.Equals(OwnerId)).AuthorName}";
+                PageTitle = $"Author: {theAuthor.AuthorName}";
 
                 FilterDescription = PageTitle;
             }
@@ -671,7 +708,7 @@ public class BooksModel : BasePageModel
         {
             //Verify that this Genre is still in the GENRES table
 
-            var theGenre = _context.Genres.FirstOrDefault(g => g.GenreId.Equals(Genreid) && g.OwnerId.Equals(OwnerId));
+            var theGenre = _context.Genres.Find(Genreid, OwnerId);
 
             if (theGenre != null)
             {
@@ -693,17 +730,14 @@ public class BooksModel : BasePageModel
         {
             //Verify that this booklist is still in the LISTS table
 
-            if (_context.Lists.Any(l => l.ListId.Equals(Listid) && l.OwnerId.Equals(OwnerId)))
+            var theList = _context.Lists.Find(Listid, OwnerId);
+
+            if (theList != null)
             {
                 Filter = $"BOOKID IN (select l.bookid from bookslistslink l where l.listid = {Listid} and l.OwnerId = '{OwnerId}') and ownerid='{OwnerId}'";
 
-                var theList = _context.Lists.FirstOrDefault(l => l.ListId.Equals(Listid) && l.OwnerId.Equals(OwnerId));
-
-                if (theList != null)
-                {
-                    PageTitle = $"Booklist: {theList.ListName}";
-                    FilterDescription = $"Booklist: {theList.Description}";
-                }
+                PageTitle = $"Booklist: {theList.ListName}";
+                FilterDescription = $"Booklist: {theList.Description}";
             }
             else
             {
@@ -829,7 +863,13 @@ public class BooksModel : BasePageModel
 
         try
         {
-            books = await BIRLBooksView.GetBooks(Filter, Sort, _context);
+            DateTime beginLoad = DateTime.Now;
+
+            books = await BIRLBooksView.GetBooks(Filter, Sort, _context, Listid);
+
+            var ElaspedLoad = DateTime.Now - beginLoad;
+
+            Debug.WriteLine($"Data load time (ms): {ElaspedLoad.Milliseconds}");
 
             if (!Listid.Equals(0))
             {

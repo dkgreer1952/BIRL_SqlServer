@@ -5,7 +5,6 @@ namespace BIRL.Pages.Booklists;
 
 public class ListReport
 {
-    protected int _numbooks = 0;
     public int ListId { get; set; }
     public string ListName { get; set; }
     public string ListUrl { get; set; }

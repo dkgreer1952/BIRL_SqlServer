@@ -17,7 +17,6 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<BirlBooksListsReport> BirlBooksListsReports { get; set; }
     public virtual DbSet<BirlDuplicateIsbnReport> BirlDuplicateIsbnReports { get; set; }
     public virtual DbSet<BirlDuplicateTitle> BirlDuplicateTitles { get; set; }
-    public virtual DbSet<BirlList> BirlLists { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
     public virtual DbSet<Birlconfig> Birlconfigs { get; set; }
     public virtual DbSet<Book> Books { get; set; }
@@ -202,34 +201,6 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Title)
                 .IsRequired()
                 .HasMaxLength(255);
-        });
-
-        modelBuilder.Entity<BirlList>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Lists");
-
-            entity.Property(e => e.Description)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-
-            entity.Property(e => e.ListId)
-                .IsRequired();
-
-            entity.Property(e => e.ListName)
-                .IsRequired()
-                .HasMaxLength(10)
-                .IsUnicode(false);
-
-            entity.Property(e => e.ListUrl)
-                .HasMaxLength(255)
-                .IsUnicode(false)
-                .HasColumnName("ListURL");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
         });
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>

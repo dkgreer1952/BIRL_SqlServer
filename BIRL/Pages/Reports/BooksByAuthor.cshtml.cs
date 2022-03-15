@@ -16,19 +16,6 @@ public class BooksByAuthorItems
     public int NumBooks { get; set; }
     public int Have { get; set; }
     public int HaveRead { get; set; }
-
-    public int CompareNumBooks(BooksByAuthorItems x, BooksByAuthorItems y)
-    {
-        int ret = x.NumBooks.CompareTo(y.NumBooks);
-        return ret != 0 ? ret : string.Compare(x.AuthorName.ToLower(), y.AuthorName.ToLower());
-    }
-
-    public int CompareNumBooksDescending(BooksByAuthorItems y, BooksByAuthorItems x)
-    {
-        int ret = x.NumBooks.CompareTo(y.NumBooks);
-        return ret != 0 ? ret : string.Compare(y.AuthorName.ToLower(), x.AuthorName.ToLower());
-    }
-
 }
 
 public class BooksByAuthorModel : BasePageModel
@@ -60,7 +47,7 @@ public class BooksByAuthorModel : BasePageModel
     public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
         AuthorSort = ColSort.Author_Asc_Sort;
-        BooksSort = ColSort.Books_Asc_Sort;
+        BooksSort = ColSort.Books_Desc_Sort;
         HaveSort = ColSort.Have_Asc_Sort;
         ReadSort = ColSort.Read_Asc_Sort;
 
@@ -103,58 +90,27 @@ public class BooksByAuthorModel : BasePageModel
             qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
         }
 
-        //Default sort:
-        Items = await qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync();
+        //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
+
+        AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
+        BooksSort = sortOrder == ColSort.Books_Desc_Sort ? ColSort.Books_Asc_Sort : ColSort.Books_Desc_Sort;
+        HaveSort = sortOrder == ColSort.Have_Asc_Sort ? ColSort.Have_Desc_Sort : ColSort.Have_Asc_Sort;
+        ReadSort = sortOrder == ColSort.Read_Asc_Sort ? ColSort.Read_Desc_Sort : ColSort.Read_Asc_Sort;
+
+        Items = sortOrder switch
+        {
+            ColSort.Author_Asc_Sort => await qryReport.OrderBy(l => l.AuthorName).ToListAsync(),
+            ColSort.Author_Desc_Sort => await qryReport.OrderByDescending(l => l.AuthorName).ToListAsync(),
+            ColSort.Books_Asc_Sort => await qryReport.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
+            ColSort.Books_Desc_Sort => await qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
+            ColSort.Have_Asc_Sort => await qryReport.OrderBy(l => l.Have).ToListAsync(),
+            ColSort.Have_Desc_Sort => await qryReport.OrderByDescending(l => l.Have).ToListAsync(),
+            ColSort.Read_Asc_Sort => await qryReport.OrderBy(l => l.HaveRead).ToListAsync(),
+            ColSort.Read_Desc_Sort => await qryReport.OrderByDescending(l => l.HaveRead).ToListAsync(),
+            _ => await qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
+        };
 
         NumAuthors = Items.Count;
-
-        if (NumAuthors == 0)
-        {
-            return Page();
-        }
-
-        Items.Sort((a, b) => a.CompareNumBooksDescending(a, b));
-
-        if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
-        {
-            //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
-
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-            BooksSort = sortOrder == ColSort.Books_Asc_Sort ? ColSort.Books_Desc_Sort : ColSort.Books_Asc_Sort;
-            HaveSort = sortOrder == ColSort.Have_Asc_Sort ? ColSort.Have_Desc_Sort : ColSort.Have_Asc_Sort;
-            ReadSort = sortOrder == ColSort.Read_Asc_Sort ? ColSort.Read_Desc_Sort : ColSort.Read_Asc_Sort;
-
-            switch (sortOrder)
-            {
-                case ColSort.Author_Asc_Sort:
-                    Items.Sort((a, b) => a.AuthorName.ToLower().CompareTo(b.AuthorName.ToLower()));
-                    break;
-                case ColSort.Author_Desc_Sort:
-                    Items.Sort((a, b) => b.AuthorName.ToLower().CompareTo(a.AuthorName.ToLower()));
-                    break;
-                case ColSort.Books_Asc_Sort:
-                    Items.Sort((a, b) => a.CompareNumBooks(a, b));
-                    break;
-                case ColSort.Books_Desc_Sort:
-                    Items.Sort((a, b) => a.CompareNumBooksDescending(a, b));
-                    break;
-                case ColSort.Have_Asc_Sort:
-                    Items.Sort((a, b) => a.Have.CompareTo(b.Have));
-                    break;
-                case ColSort.Have_Desc_Sort:
-                    Items.Sort((a, b) => b.Have.CompareTo(a.Have));
-                    break;
-                case ColSort.Read_Asc_Sort:
-                    Items.Sort((a, b) => a.HaveRead.CompareTo(b.HaveRead));
-                    break;
-                case ColSort.Read_Desc_Sort:
-                    Items.Sort((a, b) => b.HaveRead.CompareTo(a.HaveRead));
-                    break;
-                default: break;
-
-            }
-
-        }
 
         return Page();
     }

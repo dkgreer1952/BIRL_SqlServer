@@ -3,6 +3,54 @@ using System.Threading.Tasks;
 
 namespace BIRL.Pages.Reports;
 
+public class BooksByAuthorItems
+{
+    private string _authorname = String.Empty;
+    private List<string> _authorlist;
+    public int AuthorId { get; set; }
+    public string OwnerId { get; set; }
+    public List<string> AuthorList
+    {
+        get => _authorlist;
+        set
+        {
+            _authorlist = value;
+            if (value != null && value.Count > 0)
+            {
+                _authorname = value[0];
+            }
+        }
+    }
+    public string AuthorName
+    {
+        get => _authorname;
+        set
+        {
+            if (AuthorList.Count > 0)
+            {
+                _authorname = AuthorList[0];
+            }
+        }
+
+    }
+    public int NumBooks { get; set; }
+    public int Have { get; set; }
+    public int HaveRead { get; set; }
+
+    public int CompareNumBooks(BooksByAuthorItems x, BooksByAuthorItems y)
+    {
+        int ret = x.NumBooks.CompareTo(y.NumBooks);
+        return ret != 0 ? ret : string.Compare(x.AuthorName.ToLower(), y.AuthorName.ToLower());
+    }
+
+    public int CompareNumBooksDescending(BooksByAuthorItems y, BooksByAuthorItems x)
+    {
+        int ret = x.NumBooks.CompareTo(y.NumBooks);
+        return ret != 0 ? ret : string.Compare(y.AuthorName.ToLower(), x.AuthorName.ToLower());
+    }
+
+}
+
 public class BooksByAuthorModel : BasePageModel
 {
     static public class ColSort
@@ -22,7 +70,7 @@ public class BooksByAuthorModel : BasePageModel
     public string HaveSort { get; set; }
     public string ReadSort { get; set; }
 
-    public List<BirlAuthorsNumBook> Items;
+    public List<BooksByAuthorItems> Items;
 
     public int NumAuthors;
 
@@ -39,14 +87,39 @@ public class BooksByAuthorModel : BasePageModel
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        //Default
-        IQueryable<BirlAuthorsNumBook> qryItems = from i in _context.BirlAuthorsNumBooks
-                                                   orderby i.NumBooks descending, i.AuthorName.ToLower() ascending
-                                                   select i;
+#pragma warning disable CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
+        IQueryable<BooksByAuthorItems> qryReport = from a in _context.Authors.AsNoTracking()
+                                                   join l in _context.BooksAuthorsLinks.AsNoTracking() on new { a.OwnerId, a.AuthorId } equals new { l.OwnerId, l.AuthorId } into l2
+                                                   from l3 in l2.DefaultIfEmpty()
+                                                   join b in _context.Books.AsNoTracking() on new { l3.OwnerId, l3.BookId } equals new { b.OwnerId, b.BookId } into b2
+                                                   from b3 in b2.DefaultIfEmpty()
+                                                   select new { a.AuthorId, a.OwnerId, a.AuthorName, b3.BookId, b3.Acquired, b3.Read } into x
+                                                   group x by new { x.AuthorId, x.OwnerId } into g
+                                                   select new BooksByAuthorItems
+                                                   {
+                                                       AuthorId = g.Key.AuthorId,
+                                                       OwnerId = g.Key.OwnerId,
+                                                       AuthorList = (List<string>)g.Select(a => a.AuthorName),
+                                                       NumBooks = g.Where(b => b.BookId != null).Count(),
+                                                       Have = g.Where(b => b.Acquired != null).Count(),
+                                                       HaveRead = g.Where(b => b.Read != null).Count()
+                                                   };
+#pragma warning restore CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
         if (!DataOwner.Equals("All"))
         {
-            qryItems = qryItems.Where(o => o.OwnerId.Equals(DataOwner));
+            qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
         }
+
+        Items = await qryReport.ToListAsync();
+
+        NumAuthors = Items.Count;
+
+        if (NumAuthors == 0)
+        {
+            return Page();
+        }
+
+        Items.Sort((a, b) => a.CompareNumBooksDescending(a, b));
 
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
         {
@@ -60,38 +133,34 @@ public class BooksByAuthorModel : BasePageModel
             switch (sortOrder)
             {
                 case ColSort.Author_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => a.AuthorName.ToLower().CompareTo(b.AuthorName.ToLower()));
                     break;
                 case ColSort.Author_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => b.AuthorName.ToLower().CompareTo(a.AuthorName.ToLower()));
                     break;
                 case ColSort.Books_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.NumBooks).ThenBy(i => i.AuthorName);
+                    Items.Sort((a, b) => a.CompareNumBooks(a, b));
                     break;
                 case ColSort.Books_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.NumBooks).ThenBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => a.CompareNumBooksDescending(a, b));
                     break;
                 case ColSort.Have_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Have).ThenBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => a.Have.CompareTo(b.Have));
                     break;
                 case ColSort.Have_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Have).ThenBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => b.Have.CompareTo(a.Have));
                     break;
                 case ColSort.Read_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Read).ThenBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => a.HaveRead.CompareTo(b.HaveRead));
                     break;
                 case ColSort.Read_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Read).ThenBy(i => i.AuthorName.ToLower());
+                    Items.Sort((a, b) => b.HaveRead.CompareTo(a.HaveRead));
                     break;
                 default: break;
 
             }
 
         }
-
-        Items = await qryItems.AsNoTracking().ToListAsync();
-
-        NumAuthors = Items.Count;
 
         return Page();
     }

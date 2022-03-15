@@ -452,7 +452,7 @@ public static class Export
         return outstream;
 
     }
-    public static MemoryStream ExportExcel(IList<BirlAuthorsNumBook> Items, string user = "BIRL")
+    public static MemoryStream ExportExcel(IList<BooksByAuthorItems> Items, string user = "BIRL")
     {
         if (Items == null || Items.Count == 0)
         {
@@ -510,7 +510,7 @@ public static class Export
             HaveCell.CellStyle = VertStyle;
 
             ICell ReadCell = row.CreateCell(3);
-            ReadCell.SetCellValue((int)item.Read);
+            ReadCell.SetCellValue((int)item.HaveRead);
             ReadCell.CellStyle = VertStyle;
 
             r++;

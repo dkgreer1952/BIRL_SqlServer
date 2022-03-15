@@ -12,7 +12,6 @@ public partial class BIRLContext : DbContext
     }
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
-    public virtual DbSet<BirlAuthorsNumBook> BirlAuthorsNumBooks { get; set; }
     public virtual DbSet<BirlAuthorsWithoutBook> BirlAuthorsWithoutBooks { get; set; }
     public virtual DbSet<BirlBooksListsReport> BirlBooksListsReports { get; set; }
     public virtual DbSet<BirlDuplicateIsbnReport> BirlDuplicateIsbnReports { get; set; }
@@ -86,21 +85,6 @@ public partial class BIRLContext : DbContext
                 .IsUnicode(false);
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");
-        });
-
-        modelBuilder.Entity<BirlAuthorsNumBook>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Authors_NumBooks");
-
-            entity.Property(e => e.AuthorName)
-                .IsRequired()
-                .HasMaxLength(255);
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
         });
 
         modelBuilder.Entity<BirlAuthorsWithoutBook>(entity =>

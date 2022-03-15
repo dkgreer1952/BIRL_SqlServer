@@ -62,10 +62,6 @@ public class IndexModel : BasePageModel
             qryLists = qryLists.Where(l => !l.OwnerId.Equals("TEMPLATE"));
         }
 
-
-        var qryInnerSelect = qryLists
-            .GroupBy(x => new { x.ListId, x.ListName, x.Description, x.ListUrl, x.OwnerId, x.BooksListsLinks.Count });
-
         IQueryable<ListReport> qryListReport = from l in qryLists
                                                select new ListReport
                                                {

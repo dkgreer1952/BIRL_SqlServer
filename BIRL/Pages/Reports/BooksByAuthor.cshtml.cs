@@ -5,33 +5,13 @@ namespace BIRL.Pages.Reports;
 
 public class BooksByAuthorItems
 {
-    private string _authorname = String.Empty;
-    private List<string> _authorlist;
+    private string _authorname = string.Empty;
     public int AuthorId { get; set; }
     public string OwnerId { get; set; }
-    public List<string> AuthorList
-    {
-        get => _authorlist;
-        set
-        {
-            _authorlist = value;
-            if (value != null && value.Count > 0)
-            {
-                _authorname = value[0];
-            }
-        }
-    }
     public string AuthorName
     {
         get => _authorname;
-        set
-        {
-            if (AuthorList.Count > 0)
-            {
-                _authorname = AuthorList[0];
-            }
-        }
-
+        set => _authorname = value ?? string.Empty;
     }
     public int NumBooks { get; set; }
     public int Have { get; set; }
@@ -85,26 +65,39 @@ public class BooksByAuthorModel : BasePageModel
         ReadSort = ColSort.Read_Asc_Sort;
 
     }
+    //For reference, the functionally corresponding SQL Server query is:
+    //SELECT dbo.Authors.AuthorId, dbo.Authors.AuthorName, COUNT(dbo.Books.BookId) AS NumBooks, COUNT(dbo.Books.Acquired) AS Have, COUNT(dbo.Books.[Read]) AS [HaveRead], dbo.Authors.OwnerId
+    //FROM            dbo.Authors INNER JOIN
+    //                            dbo.Books ON dbo.Authors.OwnerId = dbo.Books.OwnerId INNER JOIN
+
+    //                            dbo.BooksAuthorsLink ON dbo.Authors.AuthorId = dbo.BooksAuthorsLink.AuthorId AND dbo.Authors.OwnerId = dbo.BooksAuthorsLink.OwnerId AND dbo.Books.BookId = dbo.BooksAuthorsLink.BookId AND
+    //                            dbo.Books.OwnerId = dbo.BooksAuthorsLink.OwnerId
+    //GROUP BY dbo.Authors.AuthorId, dbo.Authors.AuthorName, dbo.Authors.OwnerId
+
     public async Task<IActionResult> OnGetAsync()
     {
 #pragma warning disable CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
-        IQueryable<BooksByAuthorItems> qryReport = from a in _context.Authors.AsNoTracking()
-                                                   join l in _context.BooksAuthorsLinks.AsNoTracking() on new { a.OwnerId, a.AuthorId } equals new { l.OwnerId, l.AuthorId } into l2
-                                                   from l3 in l2.DefaultIfEmpty()
-                                                   join b in _context.Books.AsNoTracking() on new { l3.OwnerId, l3.BookId } equals new { b.OwnerId, b.BookId } into b2
-                                                   from b3 in b2.DefaultIfEmpty()
-                                                   select new { a.AuthorId, a.OwnerId, a.AuthorName, b3.BookId, b3.Acquired, b3.Read } into x
-                                                   group x by new { x.AuthorId, x.OwnerId } into g
-                                                   select new BooksByAuthorItems
-                                                   {
-                                                       AuthorId = g.Key.AuthorId,
-                                                       OwnerId = g.Key.OwnerId,
-                                                       AuthorList = (List<string>)g.Select(a => a.AuthorName),
-                                                       NumBooks = g.Where(b => b.BookId != null).Count(),
-                                                       Have = g.Where(b => b.Acquired != null).Count(),
-                                                       HaveRead = g.Where(b => b.Read != null).Count()
-                                                   };
+        IQueryable<BooksByAuthorItems> qryReport =
+            from a in _context.Authors.AsNoTracking()
+            join l in _context.BooksAuthorsLinks.AsNoTracking()
+            on new { a.OwnerId, a.AuthorId } equals new { l.OwnerId, l.AuthorId } into l2
+            from l3 in l2.DefaultIfEmpty()
+            join b in _context.Books.AsNoTracking()
+            on new { l3.OwnerId, l3.BookId } equals new { b.OwnerId, b.BookId } into b2
+            from b3 in b2.DefaultIfEmpty()
+            select new { a.AuthorId, a.OwnerId, a.AuthorName, b3.BookId, b3.Acquired, b3.Read } into x
+            group x by new { x.AuthorId, x.AuthorName, x.OwnerId } into g
+            select new BooksByAuthorItems
+            {
+                AuthorId = g.Key.AuthorId,
+                OwnerId = g.Key.OwnerId,
+                AuthorName = g.Key.AuthorName,
+                NumBooks = g.Where(b => b.BookId != null).Count(),
+                Have = g.Where(b => b.Acquired != null).Count(),
+                HaveRead = g.Where(b => b.Read != null).Count()
+            };
 #pragma warning restore CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
+
         if (!DataOwner.Equals("All"))
         {
             qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));

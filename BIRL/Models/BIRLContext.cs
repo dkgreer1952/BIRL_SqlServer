@@ -12,9 +12,7 @@ public partial class BIRLContext : DbContext
     }
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
-    public virtual DbSet<BirlAuthorsWithoutBook> BirlAuthorsWithoutBooks { get; set; }
     public virtual DbSet<BirlDuplicateIsbnReport> BirlDuplicateIsbnReports { get; set; }
-    public virtual DbSet<BirlDuplicateTitle> BirlDuplicateTitles { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
     public virtual DbSet<Birlconfig> Birlconfigs { get; set; }
     public virtual DbSet<Book> Books { get; set; }
@@ -86,23 +84,6 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Moddate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<BirlAuthorsWithoutBook>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Authors_Without_Books");
-
-            entity.Property(e => e.AuthorName)
-                .IsRequired()
-                .HasMaxLength(255);
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-        });
-
         modelBuilder.Entity<BirlDuplicateIsbnReport>(entity =>
         {
             entity.HasNoKey();
@@ -110,38 +91,6 @@ public partial class BIRLContext : DbContext
             entity.ToView("BIRL_Duplicate_ISBN_Report");
 
             entity.Property(e => e.AuthorName).HasMaxLength(4000);
-
-            entity.Property(e => e.Isbn)
-                .HasMaxLength(30)
-                .IsUnicode(false)
-                .HasColumnName("ISBN");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-
-            entity.Property(e => e.Title)
-                .IsRequired()
-                .HasMaxLength(255);
-        });
-
-        modelBuilder.Entity<BirlDuplicateTitle>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Duplicate_Titles");
-
-            entity.Property(e => e.Acquired).HasColumnType("date");
-
-            entity.Property(e => e.AuthorName).HasMaxLength(4000);
-
-            entity.Property(e => e.Edition)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-
-            entity.Property(e => e.FirstPublished)
-                .HasMaxLength(20)
-                .IsUnicode(false);
 
             entity.Property(e => e.Isbn)
                 .HasMaxLength(30)

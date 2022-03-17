@@ -111,8 +111,8 @@
 
                     foreach (var item in Model.Items)
                     {
-                        dBook["BookID"] = item.BookId.ToString();
-                        dBook["OwnerId"] = item.OwnerId;
+                        dBook["BookID"] = item.Bookid.ToString();
+                        dBook["OwnerId"] = item.Ownerid;
 
                         if (!item.Title.Equals(lastTitle))
                         {
@@ -120,11 +120,11 @@
                         }
 
                         <tr class="@rowStyle">
-                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                             <td>@item.Title</td>
-                            <td>@item.AuthorName</td>
+                            <td>@item.Authorname</td>
                             <td>@item.Edition</td>
-                            <td>@item.FirstPublished</td>
+                            <td>@item.Firstpublished</td>
                             @{
                                 string aDate = @item.Acquired == null ? string.Empty : ((DateTime)@item.Acquired).ToString("MM/dd/yyyy");
                             }

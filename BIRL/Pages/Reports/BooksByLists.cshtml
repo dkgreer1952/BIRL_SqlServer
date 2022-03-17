@@ -209,24 +209,24 @@
 
                         foreach (var item in Model.Items)
                         {
-                            dBook["BookID"] = item.BookId.ToString();
-                            dBook["OwnerId"] = item.OwnerId;
+                            dBook["BookID"] = item.Bookid.ToString();
+                            dBook["OwnerId"] = item.Ownerid;
 
                             string lastName = string.Empty;
 
-                            if (!string.IsNullOrEmpty(item.AuthorName))
+                            if (!string.IsNullOrEmpty(item.Authorname))
                             {
-                                int comma = item.AuthorName.IndexOf(',');
-                                lastName = comma != -1 ? item.AuthorName.Substring(0, comma) : item.AuthorName;
+                                int comma = item.Authorname.IndexOf(',');
+                                lastName = comma != -1 ? item.Authorname.Substring(0, comma) : item.Authorname;
 
                             }
                             string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                             <tr class="@rowStyle">
-                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                                 <td><a href="#!" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</a></td>
-                                <td><a href="#!" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</a></td>
-                                <td>@item.FirstPublished</td>
-                                <td>@item.NumLists</td>
+                                <td><a href="#!" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</a></td>
+                                <td>@item.Firstpublished</td>
+                                <td>@item.Numlists</td>
                                 <td></td>
                                 <td class="hidecol">@item.Have</td>
                                 <td class="hidecol">@item.Read</td>

@@ -13,7 +13,6 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
     public virtual DbSet<BirlAuthorsWithoutBook> BirlAuthorsWithoutBooks { get; set; }
-    public virtual DbSet<BirlBooksListsReport> BirlBooksListsReports { get; set; }
     public virtual DbSet<BirlDuplicateIsbnReport> BirlDuplicateIsbnReports { get; set; }
     public virtual DbSet<BirlDuplicateTitle> BirlDuplicateTitles { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
@@ -102,35 +101,6 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.OwnerId)
                 .IsRequired()
                 .HasMaxLength(256);
-        });
-
-        modelBuilder.Entity<BirlBooksListsReport>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Books_Lists_Report");
-
-            entity.Property(e => e.AuthorName).HasMaxLength(4000);
-
-            entity.Property(e => e.FirstPublished)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-
-            entity.Property(e => e.Have)
-                .HasMaxLength(1)
-                .IsUnicode(false);
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-
-            entity.Property(e => e.Read)
-                .HasMaxLength(1)
-                .IsUnicode(false);
-
-            entity.Property(e => e.Title)
-                .IsRequired()
-                .HasMaxLength(255);
         });
 
         modelBuilder.Entity<BirlDuplicateIsbnReport>(entity =>

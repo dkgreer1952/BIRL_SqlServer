@@ -302,7 +302,7 @@ public static class Export
 
         return outstream;
     }
-    public static MemoryStream ExportExcel(IList<BirlBooksListsReport> books, BIRLContext _context, string user = "BIRL")
+    public static MemoryStream ExportExcel(IList<BooksByListsItem> books, BIRLContext _context, string user = "BIRL")
     {
         //This array sets the order of the columns
         var Columns = new string[]
@@ -366,7 +366,7 @@ public static class Export
         const int ListColWidth = 6 * 256;
 
         var qryLists = from l in _context.Lists
-                       where l.OwnerId.Equals(books[0].OwnerId)
+                       where l.OwnerId.Equals(books[0].Ownerid)
                        orderby l.ListName
                        select l.ListName;
 
@@ -387,14 +387,14 @@ public static class Export
 
         ICell cell;
 
-        var lstBooksForUser = _context.BooksListsLinks.Include(list => list.List).Where(o => o.OwnerId.Equals(books[0].OwnerId)).ToList();
+        var lstBooksForUser = _context.BooksListsLinks.Include(list => list.List).Where(o => o.OwnerId.Equals(books[0].Ownerid)).ToList();
 
         foreach (var book in books)
         {
             IRow row = excelSheet.CreateRow(r);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.BookID]);
-            cell.SetCellValue(book.BookId);
+            cell.SetCellValue(book.Bookid);
             cell.CellStyle = VertStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Title]);
@@ -402,15 +402,15 @@ public static class Export
             cell.CellStyle = WrapStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Author]);
-            cell.SetCellValue(book.AuthorName);
+            cell.SetCellValue(book.Authorname);
             cell.CellStyle = WrapStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.FirstPublished]);
-            cell.SetCellValue(book.FirstPublished);
+            cell.SetCellValue(book.Firstpublished);
             cell.CellStyle = VertStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.NumLists]);
-            cell.SetCellValue((int)book.NumLists);
+            cell.SetCellValue((int)book.Numlists);
             cell.CellStyle = VertStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Have]);
@@ -423,7 +423,7 @@ public static class Export
 
             //Populate the booklists
 
-            foreach (BooksListsLink list in lstBooksForUser.Where(b => b.BookId.Equals(book.BookId)))
+            foreach (BooksListsLink list in lstBooksForUser.Where(b => b.BookId.Equals(book.Bookid)))
             {
                 cell = row.CreateCell((int)ColHash[list.List.ListName]);
                 cell.CellStyle = centerStyle;

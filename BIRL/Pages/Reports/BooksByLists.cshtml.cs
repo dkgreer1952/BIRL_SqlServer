@@ -3,6 +3,34 @@ using System.Threading.Tasks;
 
 namespace BIRL.Pages.Reports;
 
+public class BooksByListsItem
+{
+    private int _numlists = 0;
+    private string _authorname;
+    public int Bookid { get; set; }
+    public string Title { get; set; }
+    public string Authorname => _authorname;
+    public string Firstpublished { get; set; }
+    public int Numlists { get => _numlists; }
+    public string Have { get; set; }
+    public string Read { get; set; }
+    public string Ownerid { get; set; }
+    public ICollection<BooksAuthorsLink> Authors 
+    {
+        set
+        {
+            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName).ToList());
+        }
+    }
+    public ICollection<BooksListsLink> Lists 
+    { 
+        set
+        {
+            _numlists = value.Count;
+        }
+    }
+}
+
 public class BooksByListsModel : BasePageModel
 {
     [BindProperty(SupportsGet = true)]
@@ -34,7 +62,7 @@ public class BooksByListsModel : BasePageModel
         public const string Read_Desc_Sort = "Read_Desc_Sort";
     }
 
-    public List<BirlBooksListsReport> Items;
+    public List<BooksByListsItem> Items;
 
     public int numBooks { get; set; }
 
@@ -61,96 +89,77 @@ public class BooksByListsModel : BasePageModel
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        //Default
-        IQueryable<BirlBooksListsReport> qryItems = from i in _context.BirlBooksListsReports
-                                                    orderby i.NumLists descending, i.AuthorName.ToLower() ascending, i.Title.ToLower() ascending
-                                                    select i;
+        IQueryable<BooksByListsItem> qryReport =
+            from b in _context.Books
+            .Include(l => l.BooksAuthorsLinks).ThenInclude(a => a.Author)
+            .Include(l => l.BooksListsLinks)
+            select new BooksByListsItem
+            {
+                Bookid = b.BookId,
+                Ownerid = b.OwnerId,
+                Title = b.Title,
+                Firstpublished = b.FirstPublished,
+                Have = b.Acquired != null ? "X" : string.Empty,
+                Read = b.Read != null ? "X" : string.Empty,
+                Authors = b.BooksAuthorsLinks.OrderBy(a => a.Author.AuthorName).ToList(),
+                Lists = b.BooksListsLinks
+           };
+
 
         if (!DataOwner.Equals("All"))
         {
-            qryItems = qryItems.Where(o => o.OwnerId.Equals(DataOwner));
+            qryReport = qryReport.Where(o => o.Ownerid.Equals(DataOwner));
         }
+
+        Items = await qryReport.ToListAsync();
 
         //Filtering
         if (chkDontHave)
         {
-            qryItems = qryItems.Where(i => string.IsNullOrEmpty(i.Have));
+            Items = Items.Where(i => string.IsNullOrEmpty(i.Have)).ToList();
         }
 
         if (chkNotRead)
         {
-            qryItems = qryItems.Where(i => string.IsNullOrEmpty(i.Read));
+            Items = Items.Where(i => string.IsNullOrEmpty(i.Read)).ToList();
         }
 
         if (chkOnList)
         {
-            qryItems = qryItems.Where(i => i.NumLists > 0);
+            Items = Items.Where(i => i.Numlists > 0).ToList();
         }
 
-        if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
-        {
-            //Toggle the column sort direction if the same column was clicked.  Set all others to default sort.
-
-            BookIDSort = sortOrder == ColSort.BookID_Asc_Sort ? ColSort.BookID_Desc_Sort : ColSort.BookID_Asc_Sort;
-            TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-            PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
-            NumListsSort = sortOrder == ColSort.NumLists_Desc_Sort ? ColSort.NumLists_Asc_Sort : ColSort.NumLists_Desc_Sort;
-            HaveSort = sortOrder == ColSort.Have_Desc_Sort ? ColSort.Have_Asc_Sort : ColSort.Have_Desc_Sort;
-            ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
-
-            switch (sortOrder)
-            {
-                case ColSort.BookID_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.BookId);
-                    break;
-                case ColSort.BookID_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.BookId);
-                    break;
-                case ColSort.Title_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.Title_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Title.ToLower());
-                    break;
-                case ColSort.Author_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.Author_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.Published_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.Published_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.NumLists_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.NumLists_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower());
-                    break;
-                case ColSort.Have_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Have).ThenByDescending(i => i.NumLists);
-                    break;
-                case ColSort.Have_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Have).ThenByDescending(i => i.NumLists);
-                    break;
-                case ColSort.Read_Asc_Sort:
-                    qryItems = qryItems.OrderBy(i => i.Read).ThenByDescending(i => i.NumLists);
-                    break;
-                case ColSort.Read_Desc_Sort:
-                    qryItems = qryItems.OrderByDescending(i => i.Read).ThenByDescending(i => i.NumLists);
-                    break;
-                default: break;
-
-            }
-
-        }
-
-        Items = await qryItems.AsNoTracking().ToListAsync();
         numBooks = Items.Count;
+
+        //Toggle the column sort direction if the same column was clicked.  Set all others to default sort.
+
+        BookIDSort = sortOrder == ColSort.BookID_Asc_Sort ? ColSort.BookID_Desc_Sort : ColSort.BookID_Asc_Sort;
+        TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
+        AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
+        PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
+        NumListsSort = sortOrder == ColSort.NumLists_Desc_Sort ? ColSort.NumLists_Asc_Sort : ColSort.NumLists_Desc_Sort;
+        HaveSort = sortOrder == ColSort.Have_Desc_Sort ? ColSort.Have_Asc_Sort : ColSort.Have_Desc_Sort;
+        ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
+
+        Items = sortOrder switch
+        {
+            ColSort.BookID_Asc_Sort => Items.OrderBy(i => i.Bookid).ToList(),
+            ColSort.BookID_Desc_Sort => Items.OrderByDescending(i => i.Bookid).ToList(),
+            ColSort.Title_Asc_Sort => Items.OrderBy(i => i.Title.ToLower()).ToList(),
+            ColSort.Title_Desc_Sort => Items.OrderByDescending(i => i.Title.ToLower()).ToList(),
+            ColSort.Author_Asc_Sort => Items.OrderBy(i => i.Authorname.ToLower()).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.Author_Desc_Sort => Items.OrderByDescending(i => i.Authorname.ToLower()).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.Published_Asc_Sort => Items.OrderBy(i => i.Firstpublished).ThenBy(i => i.Authorname.ToLower()).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.Published_Desc_Sort => Items.OrderByDescending(i => i.Firstpublished).ThenBy(i => i.Authorname.ToLower()).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.NumLists_Asc_Sort => Items.OrderBy(i => i.Numlists).ThenBy(i => i.Authorname.ToLower()).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.NumLists_Desc_Sort => Items.OrderByDescending(i => i.Numlists).ThenBy(i => i.Authorname.ToLower()).ThenBy(i => i.Title.ToLower()).ToList(),
+            ColSort.Have_Asc_Sort => Items.OrderBy(i => i.Have).ThenByDescending(i => i.Numlists).ToList(),
+            ColSort.Have_Desc_Sort => Items.OrderByDescending(i => i.Have).ThenByDescending(i => i.Numlists).ToList(),
+            ColSort.Read_Asc_Sort => Items.OrderBy(i => i.Read).ThenByDescending(i => i.Numlists).ToList(),
+            ColSort.Read_Desc_Sort => Items.OrderByDescending(i => i.Read).ThenByDescending(i => i.Numlists).ToList(),
+            _ => Items.OrderByDescending(i => i.Numlists).ThenBy(i => i.Authorname.ToLower()).ThenBy(i => i.Title.ToLower()).ToList()
+        };
+
 
         return Page();
     }

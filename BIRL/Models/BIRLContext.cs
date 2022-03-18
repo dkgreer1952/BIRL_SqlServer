@@ -12,7 +12,6 @@ public partial class BIRLContext : DbContext
     }
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
-    public virtual DbSet<BirlDuplicateIsbnReport> BirlDuplicateIsbnReports { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
     public virtual DbSet<Birlconfig> Birlconfigs { get; set; }
     public virtual DbSet<Book> Books { get; set; }
@@ -82,28 +81,6 @@ public partial class BIRLContext : DbContext
                 .IsUnicode(false);
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");
-        });
-
-        modelBuilder.Entity<BirlDuplicateIsbnReport>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Duplicate_ISBN_Report");
-
-            entity.Property(e => e.AuthorName).HasMaxLength(4000);
-
-            entity.Property(e => e.Isbn)
-                .HasMaxLength(30)
-                .IsUnicode(false)
-                .HasColumnName("ISBN");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-
-            entity.Property(e => e.Title)
-                .IsRequired()
-                .HasMaxLength(255);
         });
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>

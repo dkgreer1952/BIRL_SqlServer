@@ -7,7 +7,7 @@
 <style type="text/css">
 
     .the-table {
-        --table-width: 710px; /* Sum of column widths*/
+        --table-width: 830px; /* Sum of column widths*/
         --table-height: 500px;
         width: var(--table-width);
         height: var(--table-height);
@@ -59,7 +59,7 @@
         }
 
         .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            width: 80px;
+            width: 260px;
         }
 
     thead th a, tbody td a {
@@ -95,8 +95,8 @@
 
                     foreach (var item in Model.Items)
                     {
-                        dBook["BookID"] = item.BookId.ToString();
-                        dBook["OwnerId"] = item.OwnerId;
+                        dBook["BookID"] = item.Bookid.ToString();
+                        dBook["OwnerId"] = item.Ownerid;
 
                         if (!item.Isbn.Equals(lastISBN))
                         {
@@ -104,9 +104,9 @@
 
                         }
                         <tr class="@rowStyle">
-                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                             <td>@item.Title</td>
-                            <td>@item.AuthorName</td>
+                            <td>@item.Authorname</td>
                             <td>@item.Isbn</td>
                         </tr>
 

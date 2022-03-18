@@ -19,7 +19,7 @@ public class BooksByListsItem
     {
         set
         {
-            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName).ToList());
+            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName));
         }
     }
     public ICollection<BooksListsLink> Lists 

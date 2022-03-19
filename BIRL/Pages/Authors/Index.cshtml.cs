@@ -50,7 +50,7 @@ public class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
-        IQueryable<Author> qryAuthors = from a in _context.Authors.AsNoTracking()
+        IQueryable<Author> qryAuthors = from a in _context.Authors
                                                 orderby a.Moddate descending
                                                 select a;
 
@@ -109,11 +109,11 @@ public class AuthorsModel : BasePageModel
 
         if (chkAll)
         {
-            authors = await qryAuthors.ToListAsync();
+            authors = await qryAuthors.AsNoTracking().ToListAsync();
         }
         else
         {
-            authors = await qryAuthors.Take(_settings.AuthorsFetchSize).ToListAsync();
+            authors = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToListAsync();
         }
 
         return Page();

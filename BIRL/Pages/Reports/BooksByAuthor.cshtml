@@ -69,15 +69,25 @@
             width: 1em;
         }
 
-
     thead th a, tbody td a {
         color: inherit;
     }
+
+    #theform {
+        width: 380px;
+    }
+
+    @@media (min-width: 768px) {
+        #theform {
+            width: 400px;
+        }
+    }
+
 </style>
 
 }
 <partial name="_BasePagePartial" />
-<div style="margin-top:15px; width:36em; margin-left:auto; margin-right:auto;">
+<div style="margin-top:15px; max-width:36em; margin-left:auto; margin-right:auto;">
     <form method="post" id="theForm" class="float-end">
         <input type="image" asp-page-handler="Export" class="ExcelButton" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
     </form>

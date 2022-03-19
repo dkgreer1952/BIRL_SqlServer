@@ -19,7 +19,7 @@ public class BooksByListsItem
     {
         set
         {
-            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName));
+            _authorname = string.Join("; ", value.OrderBy(a => a.Author.AuthorName).Select(a => a.Author.AuthorName));
         }
     }
     public ICollection<BooksListsLink> Lists 
@@ -101,7 +101,7 @@ public class BooksByListsModel : BasePageModel
                 Firstpublished = b.FirstPublished,
                 Have = b.Acquired != null ? "X" : string.Empty,
                 Read = b.Read != null ? "X" : string.Empty,
-                Authors = b.BooksAuthorsLinks.OrderBy(a => a.Author.AuthorName).ToList(),
+                Authors = b.BooksAuthorsLinks,
                 Lists = b.BooksListsLinks
            };
 
@@ -111,7 +111,7 @@ public class BooksByListsModel : BasePageModel
             qryReport = qryReport.Where(o => o.Ownerid.Equals(DataOwner));
         }
 
-        Items = await qryReport.ToListAsync();
+        Items = await qryReport.AsNoTracking().ToListAsync();
 
         //Filtering
         if (chkDontHave)

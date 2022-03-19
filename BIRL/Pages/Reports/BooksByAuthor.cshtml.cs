@@ -5,17 +5,27 @@ namespace BIRL.Pages.Reports;
 
 public class BooksByAuthorItems
 {
+    private int _numbooks;
+    private int _have;
+    private int _haveread;
+
     private string _authorname = string.Empty;
     public int AuthorId { get; set; }
     public string OwnerId { get; set; }
-    public string AuthorName
+    public string AuthorName { get; set; }
+    public int NumBooks => _numbooks;
+    public int Have => _have;
+    public int HaveRead => _haveread;
+
+    public ICollection<BooksAuthorsLink> BooksAuthorsLinks
     {
-        get => _authorname;
-        set => _authorname = value ?? string.Empty;
+        set
+        {
+            _numbooks = value.Count;
+            _have = value.Select(b => b.Book.Acquired).Where(a => a != null).Count();
+            _haveread = value.Select(b => b.Book.Read).Where(a => a != null).Count();
+        }
     }
-    public int NumBooks { get; set; }
-    public int Have { get; set; }
-    public int HaveRead { get; set; }
 }
 
 public class BooksByAuthorModel : BasePageModel
@@ -63,32 +73,23 @@ public class BooksByAuthorModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-#pragma warning disable CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
         IQueryable<BooksByAuthorItems> qryReport =
-            from a in _context.Authors.AsNoTracking()
-            join l in _context.BooksAuthorsLinks.AsNoTracking()
-            on new { a.OwnerId, a.AuthorId } equals new { l.OwnerId, l.AuthorId } into l2
-            from l3 in l2.DefaultIfEmpty()
-            join b in _context.Books.AsNoTracking()
-            on new { l3.OwnerId, l3.BookId } equals new { b.OwnerId, b.BookId } into b2
-            from b3 in b2.DefaultIfEmpty()
-            select new { a.AuthorId, a.OwnerId, a.AuthorName, b3.BookId, b3.Acquired, b3.Read } into x
-            group x by new { x.AuthorId, x.AuthorName, x.OwnerId } into g
+            from a in _context.Authors.Include(a => a.BooksAuthorsLinks).ThenInclude(b => b.Book)
             select new BooksByAuthorItems
             {
-                AuthorId = g.Key.AuthorId,
-                OwnerId = g.Key.OwnerId,
-                AuthorName = g.Key.AuthorName,
-                NumBooks = g.Where(b => b.BookId != null).Count(),
-                Have = g.Where(b => b.Acquired != null).Count(),
-                HaveRead = g.Where(b => b.Read != null).Count()
+                AuthorId = a.AuthorId,
+                AuthorName = a.AuthorName,
+                OwnerId = a.OwnerId,
+                BooksAuthorsLinks = a.BooksAuthorsLinks
             };
-#pragma warning restore CS0472 // The result of the expression is always the same since a value of this type is never equal to 'null'
 
         if (!DataOwner.Equals("All"))
         {
             qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
         }
+
+        Items = await qryReport.AsNoTracking().ToListAsync();
+        NumAuthors = Items.Count;
 
         //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
@@ -99,18 +100,16 @@ public class BooksByAuthorModel : BasePageModel
 
         Items = sortOrder switch
         {
-            ColSort.Author_Asc_Sort => await qryReport.OrderBy(l => l.AuthorName).ToListAsync(),
-            ColSort.Author_Desc_Sort => await qryReport.OrderByDescending(l => l.AuthorName).ToListAsync(),
-            ColSort.Books_Asc_Sort => await qryReport.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
-            ColSort.Books_Desc_Sort => await qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
-            ColSort.Have_Asc_Sort => await qryReport.OrderBy(l => l.Have).ToListAsync(),
-            ColSort.Have_Desc_Sort => await qryReport.OrderByDescending(l => l.Have).ToListAsync(),
-            ColSort.Read_Asc_Sort => await qryReport.OrderBy(l => l.HaveRead).ToListAsync(),
-            ColSort.Read_Desc_Sort => await qryReport.OrderByDescending(l => l.HaveRead).ToListAsync(),
-            _ => await qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToListAsync(),
+            ColSort.Author_Asc_Sort => Items.OrderBy(l => l.AuthorName).ToList(),
+            ColSort.Author_Desc_Sort => Items.OrderByDescending(l => l.AuthorName).ToList(),
+            ColSort.Books_Asc_Sort => Items.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToList(),
+            ColSort.Books_Desc_Sort => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToList(),
+            ColSort.Have_Asc_Sort => Items.OrderBy(l => l.Have).ToList(),
+            ColSort.Have_Desc_Sort => Items.OrderByDescending(l => l.Have).ToList(),
+            ColSort.Read_Asc_Sort => Items.OrderBy(l => l.HaveRead).ToList(),
+            ColSort.Read_Desc_Sort => Items.OrderByDescending(l => l.HaveRead).ToList(),
+            _ => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToList(),
         };
-
-        NumAuthors = Items.Count;
 
         return Page();
     }

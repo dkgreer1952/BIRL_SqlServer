@@ -316,7 +316,7 @@ public static class Export
                 ColumnNames.NumLists
         };
 
-        if (books == null || books.Count() == 0)
+        if (books == null || books.Length == 0)
         {
             //Nothing to export
             return null;
@@ -454,7 +454,7 @@ public static class Export
     }
     public static MemoryStream ExportExcel(BooksByAuthorItems[] Items, string user = "BIRL")
     {
-        if (Items == null || Items.Count() == 0)
+        if (Items == null || Items.Length == 0)
         {
             //Nothing to export
             return null;

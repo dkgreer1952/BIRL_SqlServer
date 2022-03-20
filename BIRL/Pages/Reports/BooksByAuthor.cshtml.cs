@@ -87,7 +87,7 @@ public class BooksByAuthorModel : BasePageModel
         }
 
         Items = await qryReport.AsNoTracking().ToArrayAsync();
-        NumAuthors = Items.Count();
+        NumAuthors = Items.Length;
 
         //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 

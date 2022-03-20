@@ -129,7 +129,7 @@ public class BooksByListsModel : BasePageModel
             Items = Items.Where(i => i.Numlists > 0).ToArray();
         }
 
-        numBooks = Items.Count();
+        numBooks = Items.Length;
 
         //Toggle the column sort direction if the same column was clicked.  Set all others to default sort.
 

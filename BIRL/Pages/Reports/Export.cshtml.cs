@@ -46,7 +46,7 @@ public static class Export
         public const string Spreadsheet = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         public const string XMLFile = "application/xhtml+xml";
     }
-    public static MemoryStream ExportExcel(IList<BookEx> books, BIRLContext _context, string user = "BIRL")
+    public static MemoryStream ExportExcel(BookEx[] books, BIRLContext _context, string user = "BIRL")
     {
         //This array sets the order of the columns
         var Columns = new string[]
@@ -73,7 +73,7 @@ public static class Export
                 ColumnNames.NumLists
         };
 
-        if (books == null || books.Count == 0)
+        if (books == null || books.Length == 0)
         {
             //Nothing to export
             return null;
@@ -947,7 +947,7 @@ public class ExportModel : BasePageModel
 {
     public List<BooksExport> BooksExList { get; set; }
 
-    private IList<BookEx> books;
+    private BookEx[] books;
 
     public string message;
 

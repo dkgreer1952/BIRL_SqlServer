@@ -93,7 +93,7 @@ public class IndexModel : BasePageModel
             };
         }
 
-        booklists = await qryListReport.ToArrayAsync();
+        booklists = await qryListReport.AsNoTracking().ToArrayAsync();
         NumLists = booklists.Length;
 
         return Page();

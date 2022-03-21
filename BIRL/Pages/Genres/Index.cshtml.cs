@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace BIRL.Pages.Genres;
@@ -10,7 +9,7 @@ public class IndexModel : BasePageModel
     {
     }
 
-    public IList<Genre> genres;
+    public Genre[] genres;
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<Genre> qryGenres = from g in _context.Genres
@@ -26,9 +25,9 @@ public class IndexModel : BasePageModel
             qryGenres = qryGenres.Where(g => !g.OwnerId.Equals("TEMPLATE"));
         }
 
-        genres = await qryGenres.AsNoTracking().ToListAsync();
+        genres = await qryGenres.AsNoTracking().ToArrayAsync();
 
-        NumGenres = genres.Count;
+        NumGenres = genres.Length;
 
         return Page();
     }

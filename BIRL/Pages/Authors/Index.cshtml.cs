@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Data;
 using System.Threading.Tasks;
 
@@ -40,7 +39,7 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public bool chkAll { get; set; }
 
-    public IList<Author> authors;
+    public Author[] authors;
 
     public async Task<IActionResult> OnPost()
     {
@@ -75,45 +74,27 @@ public class AuthorsModel : BasePageModel
             BornSort = sortOrder == ColSort.Born_Asc_Sort ? ColSort.Born_Desc_Sort : ColSort.Born_Asc_Sort;
             DiedSort = sortOrder == ColSort.Died_Asc_Sort ? ColSort.Died_Desc_Sort : ColSort.Died_Asc_Sort;
 
-            switch (sortOrder)
+            qryAuthors = sortOrder switch
             {
-                case ColSort.AuthorID_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(i => i.AuthorId);
-                    break;
-                case ColSort.AuthorID_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(i => i.AuthorId);
-                    break;
-                case ColSort.Author_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(a => a.AuthorName.ToLower());
-                    break;
-                case ColSort.Author_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(a => a.AuthorName.ToLower());
-                    break;
-                case ColSort.Born_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(b => b.Born);
-                    break;
-                case ColSort.Born_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(b => b.Born);
-                    break;
-                case ColSort.Died_Asc_Sort:
-                    qryAuthors = qryAuthors.OrderBy(d => d.Died);
-                    break;
-                case ColSort.Died_Desc_Sort:
-                    qryAuthors = qryAuthors.OrderByDescending(d => d.Died);
-                    break;
-                default: break;
-
-            }
-
+                ColSort.AuthorID_Asc_Sort => qryAuthors.OrderBy(i => i.AuthorId),
+                ColSort.AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
+                ColSort.Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName.ToLower()),
+                ColSort.Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName.ToLower()),
+                ColSort.Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born),
+                ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born),
+                ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died),
+                ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died),
+                _ => qryAuthors,
+            };
         }
 
         if (chkAll)
         {
-            authors = await qryAuthors.AsNoTracking().ToListAsync();
+            authors = await qryAuthors.AsNoTracking().ToArrayAsync();
         }
         else
         {
-            authors = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToListAsync();
+            authors = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToArrayAsync();
         }
 
         return Page();

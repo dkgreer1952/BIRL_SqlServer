@@ -45,37 +45,30 @@ public class IndexModel : BasePageModel
     public string sortOrder { get; set; }
 
 
-    public List<ListReport> booklists;
+    public ListReport[] booklists;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<List> qryLists = from l in _context.Lists.AsNoTracking()
-                                    .Include(l => l.BooksListsLinks).AsNoTracking()
-                                    orderby l.ListName
-                                    select l;
+        IQueryable<ListReport> qryListReport = from l in _context.Lists
+                                    .Include(l => l.BooksListsLinks)
+                                           select new ListReport
+                                           {
+                                               ListId = l.ListId,
+                                               ListName = l.ListName,
+                                               Description = l.Description,
+                                               ListUrl = l.ListUrl,
+                                               OwnerId = l.OwnerId,
+                                               NumBooks = l.BooksListsLinks.Count
+                                           };
 
         if (!DataOwner.Equals("All"))
         {
-            qryLists = qryLists.Where(l => l.OwnerId.Equals(DataOwner));
+            qryListReport = qryListReport.Where(l => l.OwnerId.Equals(DataOwner));
         }
         else
         {
-            qryLists = qryLists.Where(l => !l.OwnerId.Equals("TEMPLATE"));
+            qryListReport = qryListReport.Where(l => !l.OwnerId.Equals("TEMPLATE"));
         }
 
-        IQueryable<ListReport> qryListReport = from l in qryLists
-                                               select new ListReport
-                                               {
-                                                   ListId = l.ListId,
-                                                   ListName = l.ListName,
-                                                   Description = l.Description,
-                                                   ListUrl = l.ListUrl,
-                                                   NumBooks = l.BooksListsLinks.Count,
-                                                   OwnerId = l.OwnerId
-                                               };
-
-
-        booklists = await qryListReport.ToListAsync();
-        NumLists = booklists.Count;
 
         if (!string.IsNullOrEmpty(sortOrder))
         {
@@ -86,36 +79,22 @@ public class IndexModel : BasePageModel
             DescriptionSort = sortOrder == ColSort.Description_Asc_Sort ? ColSort.Description_Desc_Sort : ColSort.Description_Asc_Sort;
             NumBooksSort = sortOrder == ColSort.NumBooks_Asc_Sort ? ColSort.NumBooks_Desc_Sort : ColSort.NumBooks_Asc_Sort;
 
-            switch (sortOrder)
+            qryListReport = sortOrder switch
             {
-                case ColSort.ListId_Asc_Sort:
-                    booklists.Sort((a, b) => a.ListId.CompareTo(b.ListId));
-                    break;
-                case ColSort.ListId_Desc_Sort:
-                    booklists.Sort((a, b) => b.ListId.CompareTo(a.ListId));
-                    break;
-                case ColSort.ListName_Asc_Sort:
-                    booklists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
-                    break;
-                case ColSort.ListName_Desc_Sort:
-                    booklists.Sort((a, b) => b.ListName.CompareTo(a.ListName));
-                    break;
-                case ColSort.Description_Asc_Sort:
-                    booklists.Sort((a, b) => a.Description.CompareTo(b.Description));
-                    break;
-                case ColSort.Description_Desc_Sort:
-                    booklists.Sort((a, b) => b.Description.CompareTo(a.Description));
-                    break;
-                case ColSort.NumBooks_Asc_Sort:
-                    booklists.Sort((a, b) => a.NumBooks.CompareTo(b.NumBooks));
-                    break;
-                case ColSort.NumBooks_Desc_Sort:
-                    booklists.Sort((a, b) => b.NumBooks.CompareTo(a.NumBooks));
-                    break;
-                default: break;
-            }
-
+                ColSort.ListId_Asc_Sort => qryListReport.OrderBy(l => l.ListId),
+                ColSort.ListId_Desc_Sort => qryListReport.OrderByDescending(l => l.ListId),
+                ColSort.ListName_Asc_Sort => qryListReport.OrderBy(l => l.ListName),
+                ColSort.ListName_Desc_Sort => qryListReport.OrderByDescending(l => l.ListName),
+                ColSort.Description_Asc_Sort => qryListReport.OrderBy(l => l.Description),
+                ColSort.Description_Desc_Sort => qryListReport.OrderByDescending(l => l.Description),
+                ColSort.NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.NumBooks),
+                ColSort.NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.NumBooks),
+                _ => qryListReport.OrderBy(l => l.ListName),
+            };
         }
+
+        booklists = await qryListReport.ToArrayAsync();
+        NumLists = booklists.Length;
 
         return Page();
     }

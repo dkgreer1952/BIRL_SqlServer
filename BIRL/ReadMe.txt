@@ -1,1 +1,0 @@
-﻿Reference: https://docs.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-3.1

@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace BIRL.Data;
 
-public class BIRLContext : IdentityDbContext<IdentityUser>
+public class BIRLSecurityContext : IdentityDbContext<IdentityUser>
 {
-    public BIRLContext(DbContextOptions<BIRLContext> options)
+    public BIRLSecurityContext(DbContextOptions<BIRLSecurityContext> options)
         : base(options)
     {
     }

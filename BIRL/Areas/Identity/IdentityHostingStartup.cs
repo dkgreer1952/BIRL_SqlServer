@@ -14,13 +14,13 @@ public class IdentityHostingStartup : IHostingStartup
         {
             var _settings = context.Configuration.GetSection("AppSettings").Get<AppSettings>();
 
-            services.AddDbContext<Data.BIRLContext>(options =>
+            services.AddDbContext<Data.BIRLSecurityContext>(options =>
                 options.UseSqlServer(
                     context.Configuration.GetConnectionString("BIRLContext")));
 
             services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<Data.BIRLContext>();
+                .AddEntityFrameworkStores<Data.BIRLSecurityContext>();
 
             services.AddAuthorization(options =>
             {
@@ -34,22 +34,22 @@ public class IdentityHostingStartup : IHostingStartup
                 //Use AddScoped when the handler requires more than just the context to do its job, or uses EF
 
                 services.AddSingleton<IAuthorizationHandler,
-                  Authorization.AdministratorsAuthorizationHandler>();
+                  AdministratorsAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                  Authorization.AuthorOwnerAuthorizationHandler>();
+                                  AuthorOwnerAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                  Authorization.BooklistOwnerAuthorizationHandler>();
+                                  BooklistOwnerAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                  Authorization.BookOwnerAuthorizationHandler>();
+                                  BookOwnerAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                  Authorization.GenreOwnerAuthorizationHandler>();
+                                  GenreOwnerAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
-                                 Authorization.ConfigOwnerAuthorizationHandler>();
+                                 ConfigOwnerAuthorizationHandler>();
 
 
             services.Configure<IdentityOptions>(options =>

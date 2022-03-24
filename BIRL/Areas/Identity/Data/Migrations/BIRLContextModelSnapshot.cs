@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace WebApp1.Data.Migrations
 {
-    [DbContext(typeof(BIRL.Data.BIRLContext))]
+    [DbContext(typeof(BIRL.Data.BIRLSecurityContext))]
     partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

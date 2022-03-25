@@ -37,7 +37,7 @@
 		<PackageReference Include="DotNetCore.NPOI" Version="1.2.3" />
 		<PackageReference Include="Google.Apis" Version="1.56.0" />
 		<PackageReference Include="Google.Apis.Auth" Version="1.56.0" />
-		<PackageReference Include="Google.Apis.Books.v1" Version="1.56.0.2231" />
+		<PackageReference Include="Google.Apis.Books.v1" Version="1.56.0.2633" />
 		<PackageReference Include="Google.Apis.Core" Version="1.56.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="6.0.3" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="6.0.3" />

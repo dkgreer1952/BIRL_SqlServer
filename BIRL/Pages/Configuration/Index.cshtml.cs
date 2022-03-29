@@ -165,8 +165,8 @@ public class IndexModel : BasePageModel
             if (key.StartsWith("filter.filterid"))
             {
                 int filterid = int.Parse(Request.Form[key]);
-                string filterdescription = Request.Form[$"filter.description.{filterid}"];
-                string filterquery = Request.Form[$"filter.query.{filterid}"];
+                string filterdescription = Request.Form[$"filter.description.{filterid}"].ToString().Trim();
+                string filterquery = Request.Form[$"filter.query.{filterid}"].ToString().Trim();
 
                 FilterList.Add(new Filter
                 {

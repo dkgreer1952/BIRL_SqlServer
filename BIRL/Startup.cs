@@ -72,7 +72,7 @@ public class Startup
             app.UseHsts();
         }
 
-        app.UseHttpsRedirection();
+        //app.UseHttpsRedirection(); //TODO: Uncomment if site is secured
         app.UseStaticFiles();
         app.UseStatusCodePagesWithReExecute("/errors/{0}");
         app.UseRouting();

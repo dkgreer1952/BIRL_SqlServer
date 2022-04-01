@@ -81,7 +81,14 @@ public static class BIRLRoles
             throw new Exception("The testUserPw password was probably not strong enough!");
         }
 
-        return await userManager.AddToRoleAsync(user, role);
+        if (!await userManager.IsInRoleAsync(user, role))
+        {
+            return await userManager.AddToRoleAsync(user, role);
+        }
+        else
+        {
+            return IdentityResult.Success;
+        }
 
     }
 

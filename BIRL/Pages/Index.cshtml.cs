@@ -63,7 +63,6 @@ public class IndexModel : BasePageModel
 
         var qryDataOwner = from o in _context.Birlconfigs
                            where !o.OwnerId.Equals("ALL") && !o.OwnerId.Equals("TEMPLATE")
-                           orderby o.OwnerId
                            select o.OwnerId;
 
         DataOwners = new SelectList(qryDataOwner.Distinct().ToList());

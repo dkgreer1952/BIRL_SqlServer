@@ -3,7 +3,7 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
 }
-<div style="width:620px;" class="container center py-4">
+<div style="width:620px;" class="container center py-4 text-primary">
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="row row-cols-sm-2">
@@ -38,7 +38,7 @@
             </div>
             <div class="col-sm">
                 <div class="form-floating mb-1" style="padding-top:15px; padding-bottom:15px">
-                    <a href="#" onclick="WikiName('Author_AuthorName');" rel="noreferrer nofollow noopener external" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></a>
+                    <span class="btn-lnk" href="#" onclick="WikiName('Author_AuthorName');" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></span>
                 </div>
             </div>
             <div class="col-sm">

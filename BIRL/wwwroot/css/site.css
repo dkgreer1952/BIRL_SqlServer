@@ -115,6 +115,18 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
     padding-right: 3px;
 }
 
+.btn-lnk {
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+    white-space: pre-line;
+    word-wrap: break-word;
+    text-align: left;
+    vertical-align: top;
+    display: block;
+} 
+
 .border-top {
     border-top: 1px solid #e5e5e5;
 }

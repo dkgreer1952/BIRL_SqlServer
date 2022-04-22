@@ -223,8 +223,8 @@
                             string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                             <tr class="@rowStyle">
                                 <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                                <td><span class="btn-lnk link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
-                                <td><span class="btn-lnk link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
+                                <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
+                                <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
                                 <td>@item.Firstpublished</td>
                                 <td>@item.Numlists</td>
                                 <td></td>

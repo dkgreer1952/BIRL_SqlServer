@@ -78,7 +78,7 @@
                         <td>
                             <a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View books with this genre">@genre.GenreName</a>
                         </td>
-                        <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank"></a></td>
+                        <td><a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank"></a></td>
                     </tr>
                     IsOdd = !IsOdd;
                 }

@@ -115,7 +115,7 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
     padding-right: 3px;
 }
 
-.btn-lnk {
+.link-span {
     cursor: pointer;
     background: none;
     border: none;
@@ -125,7 +125,15 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
     text-align: left;
     vertical-align: top;
     display: block;
-} 
+}
+
+.link-span-button:hover {
+    -o-transform: scale(1.1);
+    -moz-transform: scale(1.1);
+    -webkit-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    transform: scale(1.1);
+}
 
 .border-top {
     border-top: 1px solid #e5e5e5;
@@ -220,15 +228,15 @@ table a {
         text-decoration: none;
     }
 
-.trash-icon {
-    color: red;
+.trash-icon:hover {
+    cursor: pointer;
 }
 
-    .trash-icon::after {
-        content: "\f2ed";
-        font-family: "Font Awesome 5 Free";
-        font-weight: 400;
-    }
+.trash-icon::after {
+    content: "\f2ed";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 400;
+}
 
 .border-thin {
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
@@ -536,7 +544,7 @@ input[type="search"].searchTerm {
         border: 0;
     }
 
-    /* Plain gray spinning dots */
+        /* Plain gray spinning dots */
         .loading:not(:required):after {
             content: '';
             display: block;
@@ -554,7 +562,7 @@ input[type="search"].searchTerm {
             box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
         }
 
-        /* Color wheel spinner */
+/* Color wheel spinner */
 /*        .loading:not(:required):after {
             content: '';
             display: block;

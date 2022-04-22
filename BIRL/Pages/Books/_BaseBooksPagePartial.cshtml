@@ -66,7 +66,7 @@
                                                             lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
                                                         }
                                                     }
-                                                    <span class="btn-lnk" onclick="GoodReads('Book_Title', '@lastName');" title="Look up on Goodreads"><i class="fab fa-goodreads fa-2x"></i></span>
+                                                    <span class="link-span link-span-button" onclick="GoodReads('Book_Title', '@lastName');" title="Look up on Goodreads"><i class="fab fa-goodreads fa-2x"></i></span>
                                                 </td>
                                             </tr>
                                         </table>
@@ -192,7 +192,7 @@
                                                 <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorId" /></td>
                                                 <td style="display:none;"><input type="hidden" name="@authorname" value="@author.AuthorName" /></td>
                                                 <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a></td>
-                                                <td><a class="trash-icon" onclick="UnassignAuthor('@author.AuthorId');" href="#"></a></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignAuthor('@author.AuthorId');" ></span></td>
                                             </tr>
                                         }
                                     }
@@ -260,7 +260,7 @@
                                                     }
                                                 </td>
                                                 <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank"  /></td>
-                                                <td><a class="trash-icon" onclick="UnassignList('@list.Listid');" href="#"></a></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignList('@list.Listid');" ></span></td>
                                             </tr>
                                         }
                                     }
@@ -291,7 +291,7 @@
                                                 }
                                                 <td style="display:none;"><input type="hidden" name="@genreid" value="@genre.GenreId" /></td>
                                                 <td style="width:350px;">@genre.GenreName</td>
-                                                <td><a class="trash-icon" onclick="UnassignGenre('@genre.GenreId');" href="#"></a></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignGenre('@genre.GenreId');" ></span></td>
                                             </tr>
                                         }
                                     }

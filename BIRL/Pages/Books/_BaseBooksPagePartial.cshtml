@@ -6,7 +6,7 @@
             <button onclick="setAction('@Actions.Save');" tabindex="21" class="btn btn-primary btn-sm rounded">
                 <span class="btn-save">Save</span>
             </button>
-            <a href="#!" onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <span class="hide-preview float-end">@Model.Message</span>
             <input asp-for="Action" type="hidden" value="@Model.Action" />
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
@@ -66,7 +66,7 @@
                                                             lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
                                                         }
                                                     }
-                                                    <span class="link-span link-span-button" onclick="GoodReads('Book_Title', '@lastName');" title="Look up on Goodreads"><i class="fab fa-goodreads fa-2x"></i></span>
+                                                    <span class="btn btn-primary btn-sm rounded" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
                                                 </td>
                                             </tr>
                                         </table>

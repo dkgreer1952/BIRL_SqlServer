@@ -127,14 +127,6 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
     display: block;
 }
 
-.link-span-button:hover {
-    -o-transform: scale(1.1);
-    -moz-transform: scale(1.1);
-    -webkit-transform: scale(1.1);
-    -ms-transform: scale(1.1);
-    transform: scale(1.1);
-}
-
 .border-top {
     border-top: 1px solid #e5e5e5;
 }

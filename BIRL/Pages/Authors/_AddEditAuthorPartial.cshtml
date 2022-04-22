@@ -38,8 +38,8 @@
             </div>
             <div class="col-sm">
                 <div class="form-floating mb-1" style="padding-top:15px; padding-bottom:15px">
-                    <span class="link-span link-span-button border-1 bg-primary rounded-1" style="color:white; width:32px; height:32px; line-height:32px; text-align:center; " 
-                    onclick="WikiName('Author_Authorname');" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-lg"></i></span>
+                    <span class="btn btn-primary btn-sm rounded"  
+                    onclick="WikiName('Author_Authorname');" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w fa-2x"></i></span>
                 </div>
             </div>
             <div class="col-sm">
@@ -85,7 +85,7 @@
             <button asp-page-handler="Save" tabindex="5" onclick="setLeaving();" class="btn btn-primary btn-save btn-sm rounded me-2">
                 <span>Save</span>
             </button>
-            <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+            <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button asp-page-handler="DeleteFootnotes" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove footnotes">
                 <span>[X]</span>
             </button>

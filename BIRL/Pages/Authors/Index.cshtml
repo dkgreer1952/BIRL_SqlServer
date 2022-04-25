@@ -24,6 +24,26 @@
         table-layout: fixed;
     }
 
+    @@media all and (max-width: 959px) {
+        .author-headers {
+            position: fixed;
+            top: 60px;
+            width: 31em;
+            height: auto;
+            padding: 5px;
+            overflow: hidden;
+            padding: 5px;
+            z-index: 2;
+            left: 50%;
+            transform: translate(-50%,0);
+            table-layout: fixed;
+        }
+        /* Don't show certain elements on very small viewports such as a phone in portrait */
+        .hideme {
+            display: none;
+        }
+    }
+
     @@media all and (max-width: 768px) {
         .author-headers {
             position: fixed;
@@ -89,7 +109,7 @@
     @@media all and (max-width: 959px) {
         #tblAuthors {
             position: relative;
-            top: 110px;
+            top: 75px;
         }
     }
 
@@ -103,7 +123,7 @@
     @@media all and (max-width: 576px) {
         #tblAuthors {
             position: relative;
-            top: 100px;
+            top: 85px;
         }
     }
 
@@ -111,7 +131,7 @@
 }
 
 <div class="author-headers birl_background">
-   <table class="center">
+    <table class="center">
         <tr>
             <td>
                 <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">

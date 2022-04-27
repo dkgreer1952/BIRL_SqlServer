@@ -87,27 +87,38 @@ public class BooksByAuthorModel : BasePageModel
         }
 
         Items = await qryReport.AsNoTracking().ToArrayAsync();
+
+        Items = Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray();
+
         NumAuthors = Items.Length;
 
-        //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
-
-        AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-        BooksSort = sortOrder == ColSort.Books_Desc_Sort ? ColSort.Books_Asc_Sort : ColSort.Books_Desc_Sort;
-        HaveSort = sortOrder == ColSort.Have_Asc_Sort ? ColSort.Have_Desc_Sort : ColSort.Have_Asc_Sort;
-        ReadSort = sortOrder == ColSort.Read_Asc_Sort ? ColSort.Read_Desc_Sort : ColSort.Read_Asc_Sort;
-
-        Items = sortOrder switch
+        if (!string.IsNullOrEmpty(sortOrder))
         {
-            ColSort.Author_Asc_Sort => Items.OrderBy(l => l.AuthorName).ToArray(),
-            ColSort.Author_Desc_Sort => Items.OrderByDescending(l => l.AuthorName).ToArray(),
-            ColSort.Books_Asc_Sort => Items.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
-            ColSort.Books_Desc_Sort => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
-            ColSort.Have_Asc_Sort => Items.OrderBy(l => l.Have).ToArray(),
-            ColSort.Have_Desc_Sort => Items.OrderByDescending(l => l.Have).ToArray(),
-            ColSort.Read_Asc_Sort => Items.OrderBy(l => l.HaveRead).ToArray(),
-            ColSort.Read_Desc_Sort => Items.OrderByDescending(l => l.HaveRead).ToArray(),
-            _ => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
-        };
+            //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
+
+            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
+            BooksSort = sortOrder == ColSort.Books_Desc_Sort ? ColSort.Books_Asc_Sort : ColSort.Books_Desc_Sort;
+            HaveSort = sortOrder == ColSort.Have_Asc_Sort ? ColSort.Have_Desc_Sort : ColSort.Have_Asc_Sort;
+            ReadSort = sortOrder == ColSort.Read_Asc_Sort ? ColSort.Read_Desc_Sort : ColSort.Read_Asc_Sort;
+
+            Items = sortOrder switch
+            {
+                ColSort.Author_Asc_Sort => Items.OrderBy(l => l.AuthorName).ToArray(),
+                ColSort.Author_Desc_Sort => Items.OrderByDescending(l => l.AuthorName).ToArray(),
+                ColSort.Books_Asc_Sort => Items.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
+                ColSort.Books_Desc_Sort => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
+                ColSort.Have_Asc_Sort => Items.OrderBy(l => l.Have).ToArray(),
+                ColSort.Have_Desc_Sort => Items.OrderByDescending(l => l.Have).ToArray(),
+                ColSort.Read_Asc_Sort => Items.OrderBy(l => l.HaveRead).ToArray(),
+                ColSort.Read_Desc_Sort => Items.OrderByDescending(l => l.HaveRead).ToArray(),
+                _ => null //Invalid sortOrder parameter
+            };
+        }
+
+        if (Items is null)
+        {
+            return NotFound();
+        }
 
         return Page();
     }

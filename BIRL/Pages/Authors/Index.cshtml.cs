@@ -84,8 +84,13 @@ public class AuthorsModel : BasePageModel
                 ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born),
                 ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died),
                 ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died),
-                _ => qryAuthors,
+                _ => null //Invalid sortOrder parameter
             };
+        }
+
+        if (qryAuthors is null)
+        {
+            return NotFound();
         }
 
         if (chkAll)

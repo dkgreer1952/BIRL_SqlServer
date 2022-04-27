@@ -86,7 +86,7 @@ public class AuthorsWithReferencesModel : BasePageModel
                 case ColSort.Died_Desc_Sort:
                     qryAuthors = qryAuthors.OrderByDescending(d => d.Died);
                     break;
-                default: break;
+                default: return NotFound();
 
             }
 

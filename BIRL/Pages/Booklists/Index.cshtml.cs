@@ -49,6 +49,7 @@ public class IndexModel : BasePageModel
     {
         IQueryable<ListReport> qryListReport = from l in _context.Lists
                                     .Include(l => l.BooksListsLinks)
+                                    orderby l.ListName
                                            select new ListReport
                                            {
                                                ListId = l.ListId,
@@ -88,8 +89,13 @@ public class IndexModel : BasePageModel
                 ColSort.Description_Desc_Sort => qryListReport.OrderByDescending(l => l.Description),
                 ColSort.NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.NumBooks),
                 ColSort.NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.NumBooks),
-                _ => qryListReport.OrderBy(l => l.ListName),
+                _ => null //sortOrder parameter is invalid
             };
+        }
+
+        if (qryListReport is null)
+        {
+            return NotFound();
         }
 
         booklists = await qryListReport.AsNoTracking().ToArrayAsync();

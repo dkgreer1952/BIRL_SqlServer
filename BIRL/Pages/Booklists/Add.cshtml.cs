@@ -2,14 +2,13 @@ using System.Threading.Tasks;
 
 namespace BIRL.Pages.Booklists;
 
-public class AddModel : BasePageModel
+public class AddModel : BooklistBasePageModel
 {
     public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
+        Mode = "Add";
     }
 
-    [BindProperty(SupportsGet = true)]
-    public List booklist { get; set; }
     public void OnGet()
     {
     }
@@ -51,3 +50,4 @@ public class AddModel : BasePageModel
     }
 
 }
+

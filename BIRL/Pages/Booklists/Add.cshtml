@@ -2,8 +2,6 @@
 @model BIRL.Pages.Booklists.AddModel
 @{
     ViewData["Title"] = "Add Booklist";
-    const string elementclass = "form-control form-control-sm rounded";
-    const string labelclass = "form-label col-form-label-sm";
 }
 @section styles {
 <style type="text/css">
@@ -13,47 +11,16 @@
     }
 </style>
 }
+
 <partial name="_BasePagePartial" />
-<div>
+<div style="width:600px;" class="container-fluid center">
     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
     {
         <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>
     }
-    <div style="width:600px;" class="center">
-        <form method="post">
-            <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-            <div class="row row-cols-sm-2">
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" placeholder="Name" oninput="setDirty();" maxlength="10" style="width:9em;" class="@elementclass" />
-                        <label asp-for="booklist.ListName" class="@labelclass"></label>
-                        <span asp-validation-for="booklist.ListName" class="text-danger"></span>
-                    </div>
-                </div>
-                <div class="col-sm"></div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="booklist.Description" tabindex="2" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" maxlength="255" class="@elementclass" />
-                        <label asp-for="booklist.Description" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm"></div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListUrl" tabindex="3" placeholder="URL" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" maxlength="255" class="@elementclass" />
-                        <label asp-for="booklist.ListUrl" class="@labelclass"></label>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-2">
-                <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
-                    <span class="btn-save">Save</span>
-                </button>
-                <span tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            </div>
-        </form>
-    </div>
+    <partial name="_AddEditBooklistPartial" />
 </div>
+
 @section Scripts {
 <script type="text/javascript">
 
@@ -62,5 +29,6 @@
     };
 
 </script>
-<partial name="_ValidationScriptsPartial" />
 }
+
+<partial name="_ValidationScriptsPartial" />

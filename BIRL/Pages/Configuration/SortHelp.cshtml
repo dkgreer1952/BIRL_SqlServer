@@ -1,0 +1,199 @@
+﻿@page
+@{
+    ViewData["Title"] = "Sorting Help";
+}
+@section styles {
+    <style type="text/css">
+        .border-shadow {
+            box-shadow: 10px 10px 5px #888;
+        }
+
+        .rounded-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid;
+            border-radius: 10px;
+            -moz-border-radius: 10px;
+            padding: 5px;
+        }
+
+        code {
+            white-space: pre-line;
+        }
+
+        .FilterCol {
+            overflow: hidden;
+        }
+    </style>
+}
+<div class="center text-primary" id="sorthelp" style="width:95%;">
+    <h2>Sorting Help</h2>
+    <article>
+        <p>
+            This section of the configuration relates solely to the ordering of the BIRL Books records.
+            There are 11 columns in the view:
+        </p>
+        <ol>
+            <li>Book ID</li>
+            <li>Author</li>
+            <li>Genre</li>
+            <li>Title</li>
+            <li>Published</li>
+            <li>Hardcover</li>
+            <li>Paperback</li>
+            <li>Kindle</li>
+            <li>Nook</li>
+            <li>Acquired</li>
+            <li>Read</li>
+        </ol>
+        <p>
+            When the view is initially presented, the <em>default</em> sort is used.
+        </p>
+        <p>
+            The records may be sorted by clicking on the desired column header.  Clicking the same column header a second time
+            reverses the sort order of the column.  An ascending or descending marker is placed to the right of the header
+            to indicate the direction of the sort.
+        </p>
+        <p>
+            The sort configuration allows you to specify the default, and each of the 11 column sort specifications for both
+            ascending and descending directions.  The default has only an ascending setting.
+        </p>
+        <p>
+            The syntax used to specify sorting must comply with the underlying database (Oracle or SQL Server) "order by" SQL clause,
+            and each clause may use one or more of the following column names:
+        </p>
+
+            <h5 class="mt-3">Available filter and sort columns</h5>
+    <div class="center border-shadow rounded-table border-secondary FilterCol">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        BookID
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Title
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        AuthorName
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Genre
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Have
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Read
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Hardcover
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Paperback
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Kindle
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Nook
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        FirstPublished
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Published
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Comments
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Description
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Thumbnail_URL
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Preview_URL
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        ISBN
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Acquired
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        NumLists
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Age
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+                        Edition
+                    </div>
+                    <div class="col-6 FilterCol">
+                        Moddate
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row">
+                    <div class="col-6 FilterCol">
+
+                    </div>
+                    <div class="col-6 FilterCol">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </article>
+</div>

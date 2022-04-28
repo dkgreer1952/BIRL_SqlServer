@@ -227,7 +227,7 @@
                     <tr>
                         <td></td>
                         <td style="width: 40%;"><h5 class="text-primary">Column Sort Options</h5></td>
-                        <td Style="width: 40%;"></td>
+                        <td Style="width: 40%; text-align:right;"><a asp-page="./SortHelp" target="_blank" style="cursor:help;" title="Sorting help" class="btn-link border-0  bg-transparent"><i class="fas fa-question-circle fa-2x"></i></a></td>
                     </tr>
                     <tr>
                         <td></td>
@@ -249,7 +249,10 @@
                                 <textarea id="@ascname" name="@ascname" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
                             </td>
                             <td>
-                                <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                                @if (sort.ColumnName != "DEFAULT")
+                                {
+                                    <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                                }
                             </td>
                         </tr>
                     }

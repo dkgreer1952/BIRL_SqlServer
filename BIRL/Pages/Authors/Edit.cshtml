@@ -4,12 +4,7 @@
     ViewData["Title"] = "Edit Author";
 }
 <partial name="_BasePagePartial" />
-<div>
-    <div class="text-primary mx-1 float-end">
-        Created: @Model.Author?.CreateDate Last modified: @Model.Author?.Moddate
-    </div>
-    <partial name="_AddEditAuthorPartial" />
-</div>
+<partial name="_AddEditAuthorPartial" />
 
 @section Scripts {
 <partial name="_AddEditAuthorScriptsPartial" />

@@ -8,20 +8,20 @@
 <partial name="_BasePagePartial" />
 <div>
     <h2 style="text-align:center;">Confirm delete author</h2>
-    <div style="width:620px;" class="center">
+    <div style="max-width:350px;" class="container-fluid center">
         <form method="post">
-            <div class="row row-cols-sm-2">
-                <div class="col-sm">
+            <div class="row">
+                <div class="col">
                     <div class="form-floating mb-1">
-                        <input asp-for="Author.AuthorId" readonly="readonly" class="@elementclass" style="width:200px;" />
+                        <input asp-for="Author.AuthorId" readonly="readonly" class="@elementclass" style="width:100px;" />
                         <label asp-for="Author.AuthorId" class="@labelclass"></label>
                     </div>
                 </div>
-                <div class="col-sm">
+                <div class="col">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="Author.OwnerId" readonly="readonly" class="@elementclass" style="width:200px;" />
+                            <input asp-for="Author.OwnerId" readonly="readonly" class="@elementclass" style="width:150px;" />
                             <label asp-for="Author.OwnerId" class="@labelclass"></label>
                         }
                         else
@@ -30,35 +30,14 @@
                         }
                     </div>
                 </div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="Author.AuthorName" readonly="readonly" oninput="setDirty();" maxlength="255" style="width:270px;" class="@elementclass" />
-                        <label asp-for="Author.AuthorName" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm"></div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Born" maxlength="25" style="width:100px;" class="@elementclass" />
-                        <label asp-for="Author.Born" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input readonly="readonly" oninput="setDirty();" asp-for="Author.Died" maxlength="25" style="width:100px;" class="@elementclass" />
-                        <label asp-for="Author.Died" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <textarea readonly="readonly" oninput="setDirty();" asp-for="Author.Description" style="height:200px; width:600px;" class="@elementclass"></textarea>
-                        <label asp-for="Author.Description" class="@labelclass"></label>
-                    </div>
-                </div>
+            </div>
+            <div class="form-floating mb-1">
+                <input asp-for="Author.AuthorName" readonly="readonly" oninput="setDirty();" maxlength="255" style="width:270px;" class="@elementclass" />
+                <label asp-for="Author.AuthorName" class="@labelclass"></label>
             </div>
             <div class="mt-2">
-                <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
-                    <span class="btn-delete">Delete</span>
+                <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2">
+                    Delete
                 </button>
                 <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             </div>

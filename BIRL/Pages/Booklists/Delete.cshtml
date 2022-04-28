@@ -5,37 +5,23 @@
     const string elementclass = "form-control form-control-sm rounded text-muted";
     const string labelclass = "form-label col-form-label-sm";
 }
-@section styles {
-<style type="text/css">
-    .leftstyle {
-        text-align: right;
-        padding-right: .5em;
-        width: 50%;
-    }
-
-    .urlwidth {
-        min-width: 90%;
-        width: 40em;
-    }
-</style>
-}
 <partial name="_BasePagePartial" />
 <div>
     <h2 class="text-center">Confirm Delete Booklist</h2>
-    <div style="width:600px;" class="center">
+    <div style="max-width:400px;" class="center">
         <form method="post">
-           <div class="row row-cols-sm-2">
-                <div class="col-sm">
+            <div class="row">
+                <div class="col">
                     <div class="form-floating mb-1">
                         <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
                         <label asp-for="booklist.ListId" class="@labelclass"></label>
                     </div>
                 </div>
-                <div class="col-sm">
+                <div class="col">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass" style="width:200px;" />
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass" style="width:150px;" />
                             <label asp-for="booklist.OwnerId" class="@labelclass"></label>
                         }
                         else
@@ -44,26 +30,14 @@
                         }
                     </div>
                 </div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListName" readonly="readonly" class="@elementclass" style="width:100px;" />
-                        <label asp-for="booklist.ListName" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm"></div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input readonly="readonly" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="width:400px;" class="@elementclass" />
-                        <label asp-for="booklist.Description" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col-sm"></div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input disabled="disabled" type="url" spellcheck="false" asp-for="booklist.ListUrl" maxlength="255" oninput="setDirty();" class="@elementclass" />
-                        <label asp-for="booklist.ListUrl" class="@labelclass"></label>
-                    </div>
-                </div>
+            </div>
+            <div class="form-floating mb-1">
+                <input asp-for="booklist.ListName" readonly="readonly" class="@elementclass" style="width:100px;" />
+                <label asp-for="booklist.ListName" class="@labelclass"></label>
+            </div>
+            <div class="form-floating mb-1">
+                <input readonly="readonly" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="max-width:400px;" class="@elementclass" />
+                <label asp-for="booklist.Description" class="@labelclass"></label>
             </div>
             <div class="mt-2">
                 <button tabindex="4" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">

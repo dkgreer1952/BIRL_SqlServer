@@ -5,37 +5,23 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
 }
-@section styles {
-<style type="text/css">
-    .leftstyle {
-        text-align: right;
-        padding-right: .5em;
-        width: 50%;
-    }
-
-</style>
-}
-
-@{
-    string ErrDisplay = string.IsNullOrEmpty(Model.ErrorMsg) ? "none" : "block";
-}
 <partial name="_BasePagePartial" />
 <div>
     <h2 class="text-center">Confirm Delete Genre</h2>
-    <div style="width:450px;" class="center">
+    <div style="max-width:350px;" class="center">
         <form method="post">
             <div class="row">
-                <div class="col-sm">
+                <div class="col">
                     <div class="form-floating mb-1">
-                        <input asp-for="genre.GenreId" readonly="readonly oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
+                        <input asp-for="genre.GenreId" readonly="readonly oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
                         <label asp-for="genre.GenreId" class="@labelclass"></label>
                     </div>
                 </div>
-                <div class="col-sm">
+                <div class="col">
                     <div class="form-floating mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:150px;" />
                             <label asp-for="genre.OwnerId" class="@labelclass"></label>
                         }
                         else
@@ -44,16 +30,14 @@
                         }
                     </div>
                 </div>
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="genre.GenreName" readonly="readonly oninput="setDirty();" maxlength="25" style="width:220px;" class="@elementclass" />
-                        <label asp-for="genre.GenreName" class="@labelclass"></label>
-                    </div>
-                </div>
+            </div>
+            <div class="form-floating mb-1">
+                <input asp-for="genre.GenreName" readonly="readonly oninput="setDirty();" maxlength="25" style="max-width:220px;" class="@elementclass" />
+                <label asp-for="genre.GenreName" class="@labelclass"></label>
             </div>
             <div class="mt-2">
-                <button tabindex="2" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
-                    <span class="btn-delete">Delete</span>
+                <button tabindex="2" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2">
+                    Delete
                 </button>
                 <span tabindex="1" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             </div>

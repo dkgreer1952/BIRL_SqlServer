@@ -20,23 +20,21 @@
     {
         <h3 class="text-center text-primary">Adding Genre for @Model.ConfigOwner</h3>
     }
-    <div style="width:450px;" class="center">
+    <div style="max-width:450px;" class="center">
         <form method="post">
             <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-            <div class="row">
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
-                        <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();" style="width:18em;" class="@elementclass" />
-                        <label asp-for="genre.GenreName" class="@labelclass"></label>
-                        <span asp-validation-for="genre.GenreName" class="text-danger"></span>
-                    </div>
+            <div class="center" style="max-width:300px;">
+                <div class="form-floating mb-1">
+                    <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();" style="width:18em;" class="@elementclass" />
+                    <label asp-for="genre.GenreName" class="@labelclass"></label>
+                    <span asp-validation-for="genre.GenreName" class="text-danger"></span>
                 </div>
-            </div>
-            <div class="mt-2">
-                <button tabindex="2" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
-                    <span class="btn-save">Save</span>
-                </button>
-                <span tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+                <div class="mt-2">
+                    <button tabindex="2" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">
+                        Save
+                    </button>
+                    <span tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+                </div>
             </div>
         </form>
     </div>

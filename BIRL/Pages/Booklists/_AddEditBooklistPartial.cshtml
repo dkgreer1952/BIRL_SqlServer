@@ -6,34 +6,37 @@
 
 <form method="post">
     <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-    <div class="row">
-        <div class="col">
-            <div class="form-floating mb-1">
-                <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
-                <label asp-for="booklist.ListId" class="@labelclass"></label>
+    @if (@Model.Mode == "Edit")
+    {
+        <div class="row">
+            <div class="col">
+                <div class="form-floating mb-1">
+                    <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
+                    <label asp-for="booklist.ListId" class="@labelclass"></label>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating mb-1">
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                        <label asp-for="booklist.OwnerId" class="@labelclass"></label>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="booklist.OwnerId" />
+                    }
+                </div>
             </div>
         </div>
-        <div class="col">
-            <div class="form-floating mb-1">
-                @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                {
-                    <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
-                    <label asp-for="booklist.OwnerId" class="@labelclass"></label>
-                }
-                else
-                {
-                    <input type="hidden" asp-for="booklist.OwnerId" />
-                }
-            </div>
-        </div>
-    </div>
+    }
     <div class="form-floating mb-1">
         <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />
         <label asp-for="booklist.ListName" class="@labelclass"></label>
         <span asp-validation-for="booklist.ListName" class="text-danger"></span>
     </div>
     <div class="form-floating mb-1">
-        <input asp-for="booklist.Description" tabindex="2" placeholder="Description" oninput="setDirty();" maxlength="255" style="width:400px;" class="@elementclass" />
+        <input asp-for="booklist.Description" tabindex="2" placeholder="Description" oninput="setDirty();" maxlength="255" style="max-width:400px;" class="@elementclass" />
         <label asp-for="booklist.Description" class="@labelclass"></label>
     </div>
     <div class="form-floating mb-1">

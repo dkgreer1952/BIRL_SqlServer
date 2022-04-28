@@ -66,7 +66,7 @@
             </div>
         </div>
         <div class="form-floating mb-1">
-            <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px; width:500px;" class="@elementclass"></textarea>
+            <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px; max-width:500px;" class="@elementclass"></textarea>
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
         @{
@@ -76,7 +76,7 @@
                 {
                     <div class="mt-2">
                         <div class="form-floating mb-1">
-                            <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; width:500px;" class="@elementclass"></textarea>
+                            <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; max-width:500px;" class="@elementclass"></textarea>
                             <label asp-for="OriginalDescription" class="@labelclass"></label>
                         </div>
                     </div>

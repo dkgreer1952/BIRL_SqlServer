@@ -7,7 +7,7 @@
                 <span class="btn-save">Save</span>
             </button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            <span class="hide-preview float-end">@Model.Message</span>
+            <span class="hide-sm float-end">@Model.Message</span>
             <input asp-for="Action" type="hidden" value="@Model.Action" />
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input asp-for="DeleteAuthorID" type="hidden" value="@Model.DeleteAuthorID" />
@@ -147,7 +147,7 @@
                                 </tr>
                             </table>
                         </td>
-                        <td style="vertical-align: top; text-align:center; padding-left:5px;" class="hide-preview">
+                        <td style="vertical-align: top; text-align:center; padding-left:5px;" class="hide-sm">
                             @{
                                 if (@Model.Book?.PreviewUrl != null)
                                 {

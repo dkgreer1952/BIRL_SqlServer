@@ -163,9 +163,9 @@ button.accept-policy {
         border-bottom: none;
     }
 
-/* Hide the thumbnail and preview link on AddBook and EditBook forms for smartphones in portrait */
-@media all and (max-width: 375px) {
-    .hide-preview {
+/* Hide elements for smartphones in portrait */
+@media (max-width: 575.98px) {
+    .hide-sm {
         display: none;
         width: 0;
         height: 0;

@@ -10,7 +10,7 @@
         {
             <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author.CreateDate">
             <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
-            <div class="text-primary">
+            <div class="text-primary hide-preview">
                 Created: @Model.Author?.CreateDate?.ToString("g") Modified: @Model.Author?.Moddate?.ToString("g")
             </div>
             <div class="row">

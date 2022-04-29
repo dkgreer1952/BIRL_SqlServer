@@ -8,7 +8,7 @@
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         @if (@Model.Mode == "Edit")
         {
-            <div>
+            <div class="text-primary hide-preview">
                 Created: @Model.booklist?.CreateDate?.ToString("g") Last modified: @Model.booklist?.Moddate?.ToString("g")
             </div>
             <div class="row">

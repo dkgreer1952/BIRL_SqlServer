@@ -3,23 +3,9 @@
 @{
     ViewData["Title"] = "Add Booklist";
 }
-@section styles {
-<style type="text/css">
-    .urlwidth {
-        min-width: 90%;
-        max-width: 40em;
-    }
-</style>
-}
 
 <partial name="_BasePagePartial" />
-<div style="max-width:600px;" class="container-fluid center">
-    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-    {
-        <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>
-    }
-    <partial name="_AddEditBooklistPartial" />
-</div>
+<partial name="_AddEditBooklistPartial" />
 
 @section Scripts {
 <script type="text/javascript">

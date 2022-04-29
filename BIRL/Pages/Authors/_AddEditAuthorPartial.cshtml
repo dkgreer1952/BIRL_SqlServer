@@ -3,7 +3,7 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
 }
-<div style="max-width:600px;" class="container-fluid center text-primary">
+<div style="max-width:520px;" class="container-fluid center text-primary">
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         @if (@Model.Mode == "Edit")
@@ -11,7 +11,7 @@
             <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author.CreateDate">
             <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
             <div class="text-primary">
-                Created: @Model.Author?.CreateDate Modified: @Model.Author?.Moddate
+                Created: @Model.Author?.CreateDate?.ToString("g") Modified: @Model.Author?.Moddate?.ToString("g")
             </div>
             <div class="row">
                 <div class="col">
@@ -66,7 +66,7 @@
             </div>
         </div>
         <div class="form-floating mb-1">
-            <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px; max-width:500px;" class="@elementclass"></textarea>
+            <textarea asp-for="Author.Description" tabindex="4" placeholder="Description" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
         @{
@@ -76,7 +76,7 @@
                 {
                     <div class="mt-2">
                         <div class="form-floating mb-1">
-                            <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px; max-width:500px;" class="@elementclass"></textarea>
+                            <textarea asp-for="OriginalDescription" readonly="readonly" placeholder="Original Description" style="height:200px;" class="@elementclass"></textarea>
                             <label asp-for="OriginalDescription" class="@labelclass"></label>
                         </div>
                     </div>

@@ -3,19 +3,8 @@
 @{
     ViewData["Title"] = "Edit Booklist";
 }
-@section styles {
-<style type="text/css">
-    .urlwidth {
-        min-width: 90%;
-        max-width: 40em;
-    }
-</style>
-}
 <partial name="_BasePagePartial" />
-<div style="max-width:600px;" class="container-fluid center">
-    Created: @Model.booklist?.CreateDate Last modified: @Model.booklist?.Moddate
-    <partial name="_AddEditBooklistPartial" />
-</div>
+<partial name="_AddEditBooklistPartial" />
 
 @section Scripts {
 <script type="text/javascript">

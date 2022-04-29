@@ -6,24 +6,24 @@
     const string labelclass = "form-label col-form-label-sm";
 }
 <partial name="_BasePagePartial" />
-<div style="max-width:450px;" class="center ">
+<div style="max-width:350px;" class="center ">
     <div class="text-primary mx-1">
-        Created: @Model.genre?.CreateDate Last modified: @Model.genre?.Moddate
+        Created: @Model.genre?.CreateDate?.ToString("g") Last modified: @Model.genre?.Moddate?.ToString("g")
     </div>
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="row">
-            <div class="col-4">
+            <div class="col">
                 <div class="form-floating mb-1">
-                    <input asp-for="genre.GenreId" readonly="readonly" oninput="setDirty();" class="@elementclass" />
+                    <input asp-for="genre.GenreId" readonly="readonly" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                     <label asp-for="genre.GenreId" class="@labelclass"></label>
                 </div>
             </div>
-            <div class="col-6">
+            <div class="col">
                 <div class="form-floating mb-1">
                     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                     {
-                        <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass text-muted" />
+                        <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-muted" />
                         <label asp-for="genre.OwnerId" class="@labelclass"></label>
                     }
                     else
@@ -34,7 +34,7 @@
             </div>
         </div>
         <div class="form-floating mb-1">
-            <input asp-for="genre.GenreName" autofocus="true" oninput="setDirty();" style="width:18em;" class="@elementclass" />
+            <input asp-for="genre.GenreName" autofocus="true" oninput="setDirty();" class="@elementclass" />
             <label asp-for="genre.GenreName" class="@labelclass"></label>
             <span asp-validation-for="genre.GenreName" class="text-danger"></span>
         </div>

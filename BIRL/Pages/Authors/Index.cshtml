@@ -13,7 +13,6 @@
     .author-headers {
         position: fixed;
         top: 60px;
-        width: 56em;
         height: auto;
         padding: 5px;
         overflow: hidden;
@@ -28,7 +27,6 @@
         .author-headers {
             position: fixed;
             top: 60px;
-            width: 31em;
             height: auto;
             padding: 5px;
             overflow: hidden;
@@ -48,7 +46,6 @@
         .author-headers {
             position: fixed;
             top: 52px;
-            width: 31em;
             height: auto;
             padding: 5px;
             overflow: hidden;
@@ -116,14 +113,14 @@
     @@media all and (max-width: 768px) {
         #tblAuthors {
             position: relative;
-            top: 95px;
+            top: 60px;
         }
     }
 
     @@media all and (max-width: 576px) {
         #tblAuthors {
             position: relative;
-            top: 85px;
+            top: 60px;
         }
     }
 
@@ -138,12 +135,12 @@
                     <i class="fas fa-user-edit me-1"></i>Add Author
                 </a>
             </td>
-            <td class="hidecol-md">
+            <td class="hidecol-sm">
                 <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
                     <i class="fas fas fa-book fa-1x me-1"></i>Add Book
                 </a>
             </td>
-            <td class="hidecol-md">
+            <td class="hidecol-sm">
                 <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
             </td>
             <td>

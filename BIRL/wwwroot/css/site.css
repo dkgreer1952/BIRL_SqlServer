@@ -50,9 +50,9 @@ body {
     border-width: thin;
 }
 
-/* Hide specified table columns when display is less than 959px wide
+/* Hide specified table columns when display is less than 991.98px wide
         ================================================== */
-@media all and (max-width: 959px) {
+@media (max-width: 991.98px) {
     th.hidecol, td.hidecol {
         display: none;
         width: 0;
@@ -377,11 +377,6 @@ label.custom-checkbox {
         margin-top: auto;
         margin-bottom: auto;
     }*/
-@media all and (max-width: 959px) {
-    .ExcelButton {
-        display: none;
-    }
-}
 
 .ExcelButton:hover {
     border: dotted;

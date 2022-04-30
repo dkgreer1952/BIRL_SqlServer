@@ -138,12 +138,12 @@
                     <i class="fas fa-user-edit me-1"></i>Add Author
                 </a>
             </td>
-            <td class="hidecol">
+            <td class="hidecol-md">
                 <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
                     <i class="fas fas fa-book fa-1x me-1"></i>Add Book
                 </a>
             </td>
-            <td class="hidecol">
+            <td class="hidecol-md">
                 <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
             </td>
             <td>
@@ -205,7 +205,7 @@
             <th class="@css">
                 <a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Died</a>
             </th>
-            <th class="hidecol">Description</th>
+            <th class="hidecol-sm">Description</th>
             <th></th>
         </tr>
     </table>
@@ -241,7 +241,7 @@
                         </td>
                         <td>@author.Born</td>
                         <td>@author.Died</td>
-                        <td class="hidecol">
+                        <td class="hidecol-sm">
                             @{
                                 string description = string.Empty;
                                 const int truncate = 255;

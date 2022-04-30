@@ -169,7 +169,7 @@
             <th class="@css">
                 <a asp-page="./AuthorsWithReferences" asp-route-sortOrder="@Model.DiedSort" onclick="ColSort();">Died</a>
             </th>
-            <th class="hidecol">Description</th>
+            <th class="hidecol-md">Description</th>
             <th></th>
         </tr>
     </table>
@@ -205,7 +205,7 @@
                         </td>
                         <td>@author.Born</td>
                         <td>@author.Died</td>
-                        <td class="hidecol">
+                        <td class="hidecol-md">
                             @{
                                 string description = string.Empty;
                                 const int truncate = 255;

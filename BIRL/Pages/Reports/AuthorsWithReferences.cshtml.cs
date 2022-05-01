@@ -26,7 +26,7 @@ public class AuthorsWithReferencesModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public List<Author> Authors { get; set; }
+    public List<Author> authors { get; set; }
 
     public int NumAuthors;
 
@@ -94,9 +94,9 @@ public class AuthorsWithReferencesModel : BasePageModel
 
         var AuthorList = await qryAuthors.AsNoTracking().ToListAsync();
 
-        Authors = AuthorList.FindAll(a => search.Matches(a.Description).Count > 0);
+        authors = AuthorList.FindAll(a => search.Matches(a.Description).Count > 0);
 
-        NumAuthors = Authors.Count;
+        NumAuthors = authors.Count;
 
         return Page();
 

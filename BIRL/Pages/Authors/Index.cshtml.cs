@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Data;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace BIRL.Pages.Authors;
@@ -39,9 +41,17 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public bool chkAll { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public bool chkRefs { get; set; }
+
     public Author[] authors;
 
     public async Task<IActionResult> OnPost()
+    {
+        return await OnGetAsync();
+    }
+
+    public async Task<IActionResult> OnPostSearch()
     {
         return await OnGetAsync();
     }
@@ -93,14 +103,35 @@ public class AuthorsModel : BasePageModel
             return NotFound();
         }
 
-        if (chkAll)
+        List<Author> AuthorList;
+
+
+        if (chkRefs)
         {
-            authors = await qryAuthors.AsNoTracking().ToArrayAsync();
+            /*
+            * Cannot use regular expressions within a server-side LINQ query,
+            * so fetch all records having a Description first and convert to a List,
+            * then filter the List using a regular expression.
+            */
+            Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
+
+            AuthorList = (await qryAuthors.AsNoTracking().Where(a => a.Description != null).ToListAsync())
+                .FindAll(a => search.Matches(a.Description).Count > 0);
+
+            //AuthorList = AuthorList.FindAll(a => search.Matches(a.Description).Count > 0);
+
+            NumAuthors = AuthorList.Count;
+        }
+        else if (chkAll)
+        {
+            AuthorList = await qryAuthors.AsNoTracking().ToListAsync();
         }
         else
         {
-            authors = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToArrayAsync();
+            AuthorList = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToListAsync();
         }
+
+        authors = AuthorList.ToArray();
 
         return Page();
     }

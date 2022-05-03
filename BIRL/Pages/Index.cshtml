@@ -128,7 +128,7 @@
                                 <option value="All">All</option>
                             </select>
                         </div>
-                        <div class="row g-1 m-1">
+                        <div class="row g-1 m-1 hide-sm">
                             <label asp-for="LogType" class="col col-form-label" style="width:170px; text-align:right;"></label>
                             <div class="col">
                                 <select asp-for="LogType" asp-items="Html.GetEnumSelectList<LogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
@@ -141,7 +141,7 @@
                 <form method="get" id="formLogType">
                 </form>
             </div>
-            <div style="overflow: hidden; margin-top: 1em;">
+            <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
                 <table id="tblLog" class="table table-sm table-borderless the-table  fixed_headers text-dark birl_background">
                     <caption>Activity Log</caption>
                     <thead>

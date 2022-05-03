@@ -6,11 +6,11 @@ namespace BIRL.Pages;
 
 public enum LogType
 {
+    All,
     Feature,
     Request,
     Bug,
-    Fix,
-    All
+    Fix
 }
 
 [AllowAnonymous]

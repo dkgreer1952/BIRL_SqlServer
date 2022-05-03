@@ -565,7 +565,7 @@ public class BooksModel : BasePageModel
 
     }
 
-    public async Task<IActionResult> OnPostSearch()
+    public async Task<IActionResult> OnPost()
     {
         return await OnGetAsync();
     }

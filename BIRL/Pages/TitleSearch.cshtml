@@ -30,7 +30,7 @@
         .fixed_headers thead tr {
             display: block;
             max-width: var(--table-width);
-            border-bottom:solid black 2px;
+            border-bottom: solid black 2px;
         }
 
         .fixed_headers tbody {
@@ -132,9 +132,11 @@
                                 <td>@item.ISBN</td>
                                 <td>@item.Author</td>
                                 <td>@item.Description</td>
-                                <td><a href="@item.Preview_URL" target="_blank" title="Preview Book" 
-                                rel="noreferrer nofollow noopener external">
-                                <img src="@item.Thumbnail_URL" style="border-style:inset;" /></a></td>
+                                <td>
+                                    <span onclick="OpenPreview('@item.Preview_URL');" class="link-span link-info" title="Preview Book">
+                                        <img src="@item.Thumbnail_URL" style="border-style:inset;" />
+                                    </span>
+                                </td>
                             </tr>
                             IsOdd = !IsOdd;
                         }
@@ -144,3 +146,20 @@
         </table>
     </div>
 </div>
+@section Scripts {
+<script type="text/javascript">
+    var PreviewWindow;
+
+    function OpenPreview(PreviewURL) {
+        if (PreviewWindow == null || PreviewWindow.closed) {
+            PreviewWindow = window.open(PreviewURL);
+        }
+        else {
+            PreviewWindow.location = PreviewURL;
+            PreviewWindow.focus();
+        }
+
+        return false;
+    };
+</script>
+}

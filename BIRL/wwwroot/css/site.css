@@ -420,6 +420,12 @@ input[type="search"].searchTerm {
         color: white;
     }
 
+    .searchButton:disabled {
+        color: grey;
+        background-color: lightgrey !important;
+        cursor: default;
+    }
+
 /* Tooltip color customizations */
 
 .tooltip > .tooltip-inner {

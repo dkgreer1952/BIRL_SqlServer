@@ -134,8 +134,8 @@
                                     <td class="left-style"><a href="#" style="cursor:help;" data-bs-toggle="popover" data-bs-trigger="focus" title="Examples of Valid ISBNs" data-bs-html="true" data-bs-content="ISBN 978-0-596-52068-7<br>ISBN-13: 978-0-596-52068-7<br>978-3-16-148410-0<br>ISBN-10 0-8129-7593-6<br>978-0-525-52049-8<br>978 0 596 52068 7<br>9780596520687<br>0-596-52068-9<br>0-9752298-0-X<br>9971-5-0210-0">ISBN</a></td>
                                     <td>
                                         <div class="search">
-                                            <input asp-for="@Model.Book.Isbn" oninput="setDirty();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                                            <button class="searchButton bg-primary" tabindex="12" maxlength="30" onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
+                                            <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
+                                            <button id="searchISBN" class="searchButton bg-primary" tabindex="12" maxlength="30" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                                         </div>
                                     </td>
                                 </tr>

@@ -132,7 +132,9 @@
                                 <td>@item.ISBN</td>
                                 <td>@item.Author</td>
                                 <td>@item.Description</td>
-                                <td><img src="@item.Thumbnail_URL" style="border-style:inset;" /></td>
+                                <td><a href="@item.Preview_URL" target="_blank" title="Preview Book" 
+                                rel="noreferrer nofollow noopener external">
+                                <img src="@item.Thumbnail_URL" style="border-style:inset;" /></a></td>
                             </tr>
                             IsOdd = !IsOdd;
                         }

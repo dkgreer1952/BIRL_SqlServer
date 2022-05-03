@@ -11,6 +11,7 @@ public class SearchResult
     public string ISBN { get; set; }
     public string Description { get; set; }
     public string Thumbnail_URL { get; set; }
+    public string Preview_URL { get; set; }
 }
 
 [AllowAnonymous]
@@ -108,7 +109,8 @@ public class TitleSearchModel : BasePageModel
                         ISBN = book.ISBN,
                         Author = Authors,
                         Description = book.Description,
-                        Thumbnail_URL = book.Thumbnail
+                        Thumbnail_URL = book.Thumbnail,
+                        Preview_URL = book.PreviewLink
                     });
                 }
 

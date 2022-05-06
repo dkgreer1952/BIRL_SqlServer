@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Add Genre";
     const string elementclass = "form-control form-control-sm rounded";
-    const string labelclass = "form-label col-form-label-sm";
+    const string labelclass = "form-label col-form-label-sm label-bold text-dark";
 }
 <partial name="_BasePagePartial" />
 <div>
@@ -15,7 +15,7 @@
         <form method="post">
             <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
             <div class="form-floating mb-1">
-                <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" placeholder="Genre" oninput="setDirty();"  class="@elementclass" />
+                <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" oninput="setDirty();"  class="@elementclass" />
                 <label asp-for="genre.GenreName" class="@labelclass"></label>
                 <span asp-validation-for="genre.GenreName" class="text-danger"></span>
             </div>

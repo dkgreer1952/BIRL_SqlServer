@@ -17,6 +17,8 @@ public partial class Book
     [Required]
     public string Title { get; set; }
     public string Edition { get; set; }
+
+    [Display(Name = "First Published")]
     public string FirstPublished { get; set; }
     public string Published { get; set; }
     public string Hardcover { get; set; }

@@ -326,7 +326,7 @@ public class BooksModel : BasePageModel
                       && c.Configcategory.Equals("FILTER") && c.ConfigKey.Equals("BOOKS")
                       select f;
 
-        return qryDesc.FirstOrDefault();
+        return qryDesc.AsNoTracking().FirstOrDefault();
     }
 
     private string GetSort(string Column, string SortDir)
@@ -626,7 +626,7 @@ public class BooksModel : BasePageModel
                          orderby f.FilterId
                          select f.Description;
 
-        Filters = new SelectList(await qryFilters.ToListAsync());
+        Filters = new SelectList(await qryFilters.AsNoTracking().ToListAsync());
 
         //Locate the currently active filter
 
@@ -636,15 +636,13 @@ public class BooksModel : BasePageModel
                         select f.ConfigValue;
 
         //And set it as selected
-        SelectedFilter = qryFilter.FirstOrDefault();
+        SelectedFilter = qryFilter.AsNoTracking().FirstOrDefault();
 
         //Handle filtering
 
         //If we have some text in the search box...
         if (!string.IsNullOrEmpty(Search))
         {
-            //Booklist = string.Empty; //Search overrides Booklist filter.  Set to empty to remove the Rank column display.
-
             StringBuilder sbFilter = new();
 
             char[] separators = new char[] { '|', ';' };

@@ -334,6 +334,9 @@ table caption {
     }
 }
 
+label.label-bold {
+    font-weight: bolder;
+}
 
 /* Styled checkbox */
 label.custom-checkbox {

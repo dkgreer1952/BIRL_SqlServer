@@ -13,6 +13,7 @@ public partial class Author
     public int AuthorId { get; set; }
 
     [Required]
+    [Display(Name = "Name")]
     public string AuthorName { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }

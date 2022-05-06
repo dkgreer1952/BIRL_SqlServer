@@ -1,7 +1,29 @@
-﻿using System.Collections.Generic;
+﻿using BIRL_Lib;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
+
+public class ISBNValidator : ValidationAttribute
+{
+    protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+    {
+        string Isbn = value as string;
+
+        if (string.IsNullOrWhiteSpace(Isbn))
+        {
+            return ValidationResult.Success;
+        }
+        else if (ISBN.IsValid(Isbn, out string msg))
+        {
+            return ValidationResult.Success;
+        }
+        else
+        {
+            return new ValidationResult(msg);
+        }
+    }
+}
 
 public partial class Book
 {
@@ -28,39 +50,7 @@ public partial class Book
     public DateTime? Acquired { get; set; }
     public DateTime? Read { get; set; }
 
-    /*Sample valid ISBN formats:
-     * ISBN 978-0-596-52068-7
-     * ISBN-13: 978-0-596-52068-7
-     * 978-3-16-148410-0
-     * ISBN-10 0-8129-7593-6
-     * 978-0-525-52049-8
-     * 978 0 596 52068 7
-     * 9780596520687
-     * 0-596-52068-9
-     * 0-9752298-0-X
-     * 9971-5-0210-0
-
-    @"^
-    (?:ISBN(?:-1[03])?:?\ )?           #Optional ISBN/ISBN-10/ISBN-13 identifier.
-    (?=                                #Basic format pre-checks (lookahead):
-            [0-9X]{10}$                #Require 10 digits/Xs (no separators).
-        |                              #Or:
-            (?=(?:[0-9]+[-\ ]){3})     #Require 3 separators
-            [-\ 0-9X]{13}$             #out of 13 characters total.
-        |                              #Or:
-            97[89][0-9]{10}$            #978/979 plus 10 digits (13 total).
-        |                              #Or:
-            (?=(?:[0-9]+[-\ ]){4})     #Require 4 separators
-            [-\ 0-9]{17}$              #out of 17 characters total.
-    )                                  #End format pre-checks.
-    (?:97[89][-\ ]?)?                  #Optional ISBN-13 prefix.
-    [0-9]{1,5}[-\ ]?                   #1-5 digit group identifier.
-    [0-9]+[-\ ]?[0-9]+[-\ ]?           #Publisher and title identifiers.
-    [0-9X]                             #Check digit.
-    $";
-    */
-
-    [RegularExpression(@"^(?:ISBN(?:-1[03])?:?\ )?(?=[0-9X]{10}$|(?=(?:[0-9]+[-\ ]){3})[-\ 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[-\ ]){4})[-\ 0-9]{17}$)(?:97[89][-\ ]?)?[0-9]{1,5}[-\ ]?[0-9]+[-\ ]?[0-9]+[-\ ]?[0-9X]$", ErrorMessage = "Invalid ISBN format")]
+    [ISBNValidator]
     public string Isbn { get; set; }
     public string Comments { get; set; }
     public string Description { get; set; }

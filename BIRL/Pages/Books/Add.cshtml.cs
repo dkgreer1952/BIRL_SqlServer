@@ -35,48 +35,17 @@ public class AddModel : BaseBooksPageModel
 
         if (Action.Equals(Actions.Save))
         {
-            //All form fields except ISBN have been validated by the UI and/or 
+            //All form fields have been validated by the UI and/or 
             //loading code above at this point.
 
-            //Validate the AcquiredStr and ReadStr values
+            if (!ModelState.IsValid)
+            {
+                //Diagnostic code
+                //var errors = ModelState
+                //    .Where(x => x.Value.Errors.Count > 0)
+                //    .Select(x => new { x.Key, x.Value.Errors })
+                //    .ToArray();
 
-            if (string.IsNullOrWhiteSpace(AcquiredStr))
-            {
-                Book.Acquired = null;
-            }
-            else if (DateTime.TryParse(AcquiredStr, out DateTime Acquired))
-            {
-                Book.Acquired = Acquired;
-            }
-            else
-            {
-                ModelState.AddModelError("AcquiredStr", "Invalid date");
-                return Page();
-            }
-
-            if (string.IsNullOrWhiteSpace(ReadStr))
-            {
-                Book.Read = null;
-            }
-            else if (DateTime.TryParse(ReadStr, out DateTime Read))
-            {
-                Book.Read = Read;
-            }
-            else
-            {
-                ModelState.AddModelError("ReadStr", "Invalid date");
-                return Page();
-            }
-
-            if (!ISBN.IsValid(Book.Isbn, out string ISBNError))
-            {
-                ModelState.AddModelError("Book.Isbn", ISBNError);
-                return Page();
-            }
-
-            if (string.IsNullOrEmpty(Book.Title?.Trim()))
-            {
-                ReportError("Title must be entered.");
                 return Page();
             }
 
@@ -84,10 +53,9 @@ public class AddModel : BaseBooksPageModel
             Book.Title = Book.Title.Replace("’", "'");
             Book.Title = Book.Title.Replace("‘", "'");
 
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
+            Book.Acquired = DateTime.Parse(AcquiredStr);
+            Book.Read = DateTime.Parse(ReadStr);
+
             try
             {
 

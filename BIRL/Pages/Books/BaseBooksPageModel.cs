@@ -23,7 +23,7 @@ public class Booklist
 {
     public Booklist() { }
 
-    public Booklist(List inList, int? inRank, bool bAdded=false)
+    public Booklist(List inList, int? inRank, bool bAdded = false)
     {
         Listid = inList.ListId;
         ListName = inList.ListName;
@@ -47,6 +47,13 @@ public class BaseBooksPageModel : BasePageModel
         IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
 
+    }
+    public class DateValidator : ValidationAttribute
+    {
+        public override bool IsValid(object value)
+        {
+            return string.IsNullOrWhiteSpace((string)value) || DateTime.TryParse((string)value, out _);
+        }
     }
 
     #region Properties
@@ -108,10 +115,12 @@ public class BaseBooksPageModel : BasePageModel
     public int DeleteGenreID { get; set; }
 
     [BindProperty(SupportsGet = true)]
+    [DateValidator(ErrorMessage = "Invalid date")]
     [Display(Name = "Acquired")]
     public string AcquiredStr { get; set; }
 
     [BindProperty(SupportsGet = true)]
+    [DateValidator(ErrorMessage = "Invalid date")]
     [Display(Name = "Read")]
     public string ReadStr { get; set; }
 
@@ -149,7 +158,7 @@ public class BaseBooksPageModel : BasePageModel
         }
 
         UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), nameof(Author.AuthorId), nameof(Author.AuthorName));
-        
+
         return new UnassignedAuthorsList();
     }
     private async Task<UnassignedListsList> LoadUnassignedListsAsync()
@@ -218,9 +227,9 @@ public class BaseBooksPageModel : BasePageModel
     {
         var qryAssignedAuthors = from l in _context.BooksAuthorsLinks
                                  .Include(l => l.Author).AsNoTracking()
-                                   where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
-                                   orderby l.Author.AuthorName
-                                   select l.Author;
+                                 where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
+                                 orderby l.Author.AuthorName
+                                 select l.Author;
 
         AssignedAuthors = await qryAssignedAuthors.ToListAsync();
 
@@ -232,7 +241,7 @@ public class BaseBooksPageModel : BasePageModel
                                .Include(l => l.List).AsNoTracking()
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
-                               select new Booklist(l.List, l.Rank, false); 
+                               select new Booklist(l.List, l.Rank, false);
 
         AssignedLists = await qryAssignedLists.ToListAsync();
 
@@ -242,9 +251,9 @@ public class BaseBooksPageModel : BasePageModel
     {
         var qryAssignedGenres = from g in _context.BooksGenreLinks
                                 .Include(g => g.Genre).AsNoTracking()
-                                  where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
-                                  orderby g.Genre.GenreName
-                                  select g.Genre;
+                                where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
+                                orderby g.Genre.GenreName
+                                select g.Genre;
 
         AssignedGenres = await qryAssignedGenres.ToListAsync();
 

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using BIRL_Lib;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc.Filters;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages.Books;
 
@@ -106,6 +106,15 @@ public class BaseBooksPageModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public int DeleteGenreID { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    [Display(Name = "Acquired")]
+    public string AcquiredStr { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    [Display(Name = "Read")]
+    public string ReadStr { get; set; }
+
     #endregion
 
     //This function is called by the Razor framework subsequent to the OnGet, but before the result

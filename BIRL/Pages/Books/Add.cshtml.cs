@@ -38,6 +38,36 @@ public class AddModel : BaseBooksPageModel
             //All form fields except ISBN have been validated by the UI and/or 
             //loading code above at this point.
 
+            //Validate the AcquiredStr and ReadStr values
+
+            if (string.IsNullOrWhiteSpace(AcquiredStr))
+            {
+                Book.Acquired = null;
+            }
+            else if (DateTime.TryParse(AcquiredStr, out DateTime Acquired))
+            {
+                Book.Acquired = Acquired;
+            }
+            else
+            {
+                ModelState.AddModelError("AcquiredStr", "Invalid date");
+                return Page();
+            }
+
+            if (string.IsNullOrWhiteSpace(ReadStr))
+            {
+                Book.Read = null;
+            }
+            else if (DateTime.TryParse(ReadStr, out DateTime Read))
+            {
+                Book.Read = Read;
+            }
+            else
+            {
+                ModelState.AddModelError("ReadStr", "Invalid date");
+                return Page();
+            }
+
             if (!ISBN.IsValid(Book.Isbn, out string ISBNError))
             {
                 ModelState.AddModelError("Book.Isbn", ISBNError);

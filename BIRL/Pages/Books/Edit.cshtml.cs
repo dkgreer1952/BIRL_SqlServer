@@ -39,6 +39,9 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
+        AcquiredStr = Book?.Acquired == null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
+        ReadStr = Book?.Read == null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");
+
         //Must load the assignments first...
         await GetAssignments();
         //Followed by the drop lists
@@ -62,6 +65,36 @@ public class EditModel : BaseBooksPageModel
         {
             //All form fields except ISBN have been validated by the UI and/or 
             //loading code above at this point.
+
+            //Validate the AcquiredStr and ReadStr values
+
+            if (string.IsNullOrWhiteSpace(AcquiredStr))
+            {
+                Book.Acquired = null;
+            }
+            else if (DateTime.TryParse(AcquiredStr, out DateTime Acquired))
+            {
+                Book.Acquired = Acquired;
+            }
+            else
+            {
+                ModelState.AddModelError("AcquiredStr", "Invalid date");
+                return Page();
+            }
+
+            if (string.IsNullOrWhiteSpace(ReadStr))
+            {
+                Book.Read = null;
+            }
+            else if (DateTime.TryParse(ReadStr, out DateTime Read))
+            {
+                Book.Read = Read;
+            }
+            else
+            {
+                ModelState.AddModelError("ReadStr", "Invalid date");
+                return Page();
+            }
 
             if (!ISBN.IsValid(Book.Isbn, out string ISBNError))
             {

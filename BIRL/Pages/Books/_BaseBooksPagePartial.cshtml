@@ -129,23 +129,19 @@
                     </div>
                 </div>
                 <div class="row ms-1">
-                    @{
-                        string acquiredValue = Model.Book?.Acquired == null ? string.Empty : ((DateTime)Model.Book.Acquired).ToString("yyyy-MM-dd");
-                    }
                     <div class="col-auto">
                         <div class="form-floating mb-1">
-                            <input type="date" asp-for="Book.Acquired" value="@acquiredValue" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
-                            <label asp-for="Book.Acquired" class="@labelclass"></label>
+                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
+                            <label asp-for="AcquiredStr" class="@labelclass"></label>
                         </div>
+                        <span asp-validation-for="AcquiredStr" class="text-danger"></span>
                     </div>
-                    @{
-                        string readValue = Model.Book?.Read == null ? string.Empty : ((DateTime)Model.Book.Read).ToString("yyyy-MM-dd");
-                    }
                     <div class="col-auto">
                         <div class="form-floating mb-1">
-                            <input type="date" asp-for="Book.Read" value="@readValue" oninput="setDirty();" tabindex="10" style="width:160px;" class="@elementclass" />
-                            <label asp-for="Book.Read" class="@labelclass"></label>
+                            <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:160px;" class="@elementclass" />
+                            <label asp-for="ReadStr" class="@labelclass"></label>
                         </div>
+                        <span asp-validation-for="ReadStr" class="text-danger"></span>
                     </div>
                 </div>
                 <div class="row ms-1">

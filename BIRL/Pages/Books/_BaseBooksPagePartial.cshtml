@@ -23,14 +23,14 @@
             <input type="hidden" asp-for="Mode" value="@Model.Mode" />
             <input type="hidden" asp-for="Message" value="@Model.Message" />
         </div>
-        <div class="row center" style="margin-top: 45px; width: 100%;">
+        <div class="row" style="margin-top: 45px; width: 100%;">
             <partial name="_BasePagePartial" />
-            <div class="col-md border-thin center py-1" style="overflow: hidden;">
-                <div class="hide-sm">
+            <div class="col-md border-thin mx-1 py-1">
+                <div class="hide-sm float-end">
                     @{
                         if (@Model.Book?.PreviewUrl != null)
                         {
-                            <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book" style="float:right; overflow:hidden; width:130px;"
+                            <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
                            rel="noreferrer nofollow noopener external">
                                 <img style="border-style:inset;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
                             </a>
@@ -42,7 +42,7 @@
                     {
                         <div class="col-auto">
 
-                            <div class="form-floating mb-1">
+                            <div class="form-floating">
                                 <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
                                 <label asp-for="Book.BookId" class="@labelclass"></label>
                             </div>
@@ -50,7 +50,7 @@
                         <div class="col-auto">
                             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                             {
-                                <div class="form-floating mb-1">
+                                <div class="form-floating">
                                     <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
                                     <label asp-for="Book.OwnerId" class="@labelclass"></label>
                                 </div>
@@ -63,7 +63,7 @@
                     }
                     <div class="row">
                         <div class="col">
-                            <div class="form-floating mb-1">
+                            <div class="form-floating">
                                 <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:75%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                                 <label asp-for="Book.Title" class="@labelclass"></label>
                                 @{
@@ -84,25 +84,25 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        <div class="form-floating mb-1">
+                        <div class="form-floating">
                             <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                             <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>
                     </div>
                     <div class="col">
-                        <div class="form-floating mb-1">
+                        <div class="form-floating">
                             <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
                             <label asp-for="Book.Published" class="@labelclass"></label>
                         </div>
                     </div>
                     <div class="col">
-                        <div class="form-floating mb-1">
+                        <div class="form-floating">
                             <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
                             <label asp-for="Book.Edition" class="@labelclass"></label>
                         </div>
                     </div>
                 </div>
-                <div class="row ms-1">
+                <div class="row">
                     <div class="col-auto">
                         <label class='custom-checkbox' style="width:110px;">
                             <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
@@ -128,7 +128,7 @@
                         </label>
                     </div>
                 </div>
-                <div class="row ms-1">
+                <div class="row">
                     <div class="col-auto">
                         <div class="form-floating mb-1">
                             <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
@@ -144,20 +144,16 @@
                         <span asp-validation-for="ReadStr" class="text-danger"></span>
                     </div>
                 </div>
-                <div class="row ms-1">
-                    <div class="col-auto">
-                        <a href="#" style="cursor:help; text-decoration:none;" data-bs-toggle="popover" data-bs-trigger="focus" title="Examples of Valid ISBNs" data-bs-html="true" data-bs-content="ISBN 978-0-596-52068-7<br>ISBN-13: 978-0-596-52068-7<br>978-3-16-148410-0<br>ISBN-10 0-8129-7593-6<br>978-0-525-52049-8<br>978 0 596 52068 7<br>9780596520687<br>0-596-52068-9<br>0-9752298-0-X<br>9971-5-0210-0">ISBN</a>
+                <div>
+                    <label asp-for="@Model.Book.Isbn" class="form-label col-form-label-sm label-bold my-0"></label>
+                    <div class="search">
+                        <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
+                        <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                     </div>
-                    <div class="col-auto">
-                        <div class="search">
-                            <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                            <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
-                        </div>
-                        <span asp-validation-for="Book.Isbn" class="text-danger"></span>
-                    </div>
+                    <span asp-validation-for="Book.Isbn" class="text-danger"></span>
                 </div>
             </div>
-            <div class="col-md border-thin center" style="overflow: hidden;">
+            <div class="col-md border-thin">
                 <div style="margin: 5px auto 5px auto; border: solid thin;">
                     <table cellpadding="5" class="book-info center">
                         <tr>

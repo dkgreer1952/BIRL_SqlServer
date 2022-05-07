@@ -36,6 +36,7 @@ public partial class Book
     public DateTime? Read { get; set; }
 
     [MaxLength(30)]
+    [Display(Name = "ISBN")]
     [ISBNValidator]
     public string Isbn { get; set; }
 

@@ -46,11 +46,11 @@
             <span asp-validation-for="booklist.ListName" class="text-danger"></span>
         </div>
         <div class="form-floating mb-1">
-            <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" maxlength="255" style="max-width:400px;" class="@elementclass" />
+            <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
             <label asp-for="booklist.Description" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">
-            <input asp-for="booklist.ListUrl" tabindex="3" type="url" spellcheck="false" maxlength="255" oninput="setDirty();" class="form-control urlwidth form-control-sm rounded" />
+            <input asp-for="booklist.ListUrl" tabindex="3" type="url" spellcheck="false" oninput="setDirty();" class="@elementclass" />
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
 

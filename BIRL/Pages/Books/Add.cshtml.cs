@@ -53,8 +53,8 @@ public class AddModel : BaseBooksPageModel
             Book.Title = Book.Title.Replace("’", "'");
             Book.Title = Book.Title.Replace("‘", "'");
 
-            Book.Acquired = DateTime.Parse(AcquiredStr);
-            Book.Read = DateTime.Parse(ReadStr);
+            if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
+            if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
 
             try
             {

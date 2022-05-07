@@ -39,7 +39,7 @@
         <div class="row">
             <div class="col">
                 <div class="form-floating mb-1">
-                    <input asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" oninput="setDirty();" maxlength="255" style="width:235px;" class="@elementclass" />
+                    <input asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" oninput="setDirty();" style="width:235px;" class="@elementclass" />
                     <label asp-for="Author.AuthorName" class="@labelclass"></label>
                     <span asp-validation-for="Author.AuthorName" class="text-danger"></span>
                 </div>
@@ -54,13 +54,13 @@
         <div class="row">
             <div class="col">
                 <div class="form-floating mb-1">
-                    <input asp-for="Author.Born" tabindex="2" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                    <input asp-for="Author.Born" tabindex="2" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                     <label asp-for="Author.Born" class="@labelclass"></label>
                 </div>
             </div>
             <div class="col">
                 <div class="form-floating mb-1">
-                    <input asp-for="Author.Died" tabindex="3" oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
+                    <input asp-for="Author.Died" tabindex="3" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                     <label asp-for="Author.Died" class="@labelclass"></label>
                 </div>
             </div>

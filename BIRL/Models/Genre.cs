@@ -14,6 +14,7 @@ public partial class Genre
 
     [Required]
     [MaxLength(25)]
+    [Display(Name = "Name")]
     public string GenreName { get; set; }
     public string OwnerId { get; set; }
     public DateTime? CreateDate { get; set; }

@@ -64,7 +64,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="form-floating mb-1">
-                                <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:75%; height:75px; display:inline;" tabindex="1" maxlength="253" class="@elementclass"></textarea>
+                                <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:75%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                                 <label asp-for="Book.Title" class="@labelclass"></label>
                                 @{
                                     string lastName = string.Empty;
@@ -85,19 +85,19 @@
                 <div class="row">
                     <div class="col">
                         <div class="form-floating mb-1">
-                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" maxlength="20" class="@elementclass" />
+                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                             <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>
                     </div>
                     <div class="col">
                         <div class="form-floating mb-1">
-                            <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" maxlength="20" class="@elementclass" />
+                            <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
                             <label asp-for="Book.Published" class="@labelclass"></label>
                         </div>
                     </div>
                     <div class="col">
                         <div class="form-floating mb-1">
-                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" maxlength="20" class="@elementclass" />
+                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
                             <label asp-for="Book.Edition" class="@labelclass"></label>
                         </div>
                     </div>
@@ -105,25 +105,25 @@
                 <div class="row ms-1">
                     <div class="col-auto">
                         <label class='custom-checkbox' style="width:110px;">
-                            <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" maxlength="10" tabindex="5" />
+                            <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
                             <span>Hardcover</span>
                         </label>
                     </div>
                     <div class="col-auto">
                         <label class='custom-checkbox' style="width:110px;">
-                            <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" maxlength="10" tabindex="6" />
+                            <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
                             <span>Paperback</span>
                         </label>
                     </div>
                     <div class="col-auto">
                         <label class='custom-checkbox' style="width:80px;">
-                            <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" maxlength="10" tabindex="7" />
+                            <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
                             <span>Kindle</span>
                         </label>
                     </div>
                     <div class="col-auto">
                         <label class='custom-checkbox' style="width:80px;">
-                            <input type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" maxlength="10" tabindex="8" />
+                            <input type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" tabindex="8" />
                             <span>Nook</span>
                         </label>
                     </div>
@@ -152,8 +152,8 @@
                         <div class="search">
                             <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
                             <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
-                            <span asp-validation-for="Book.Isbn" class="text-danger px-1"></span>
                         </div>
+                        <span asp-validation-for="Book.Isbn" class="text-danger px-1"></span>
                     </div>
                 </div>
             </div>
@@ -187,7 +187,7 @@
                                                 <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorId" /></td>
                                                 <td style="display:none;"><input type="hidden" name="@authorname" value="@author.AuthorName" /></td>
                                                 <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a></td>
-                                                <td><span class="trash-icon link-danger" onclick="UnassignAuthor('@author.AuthorId');" ></span></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignAuthor('@author.AuthorId');"></span></td>
                                             </tr>
                                         }
                                     }
@@ -254,8 +254,8 @@
                                                         }
                                                     }
                                                 </td>
-                                                <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank"  /></td>
-                                                <td><span class="trash-icon link-danger" onclick="UnassignList('@list.Listid');" ></span></td>
+                                                <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignList('@list.Listid');"></span></td>
                                             </tr>
                                         }
                                     }
@@ -286,7 +286,7 @@
                                                 }
                                                 <td style="display:none;"><input type="hidden" name="@genreid" value="@genre.GenreId" /></td>
                                                 <td style="width:350px;">@genre.GenreName</td>
-                                                <td><span class="trash-icon link-danger" onclick="UnassignGenre('@genre.GenreId');" ></span></td>
+                                                <td><span class="trash-icon link-danger" onclick="UnassignGenre('@genre.GenreId');"></span></td>
                                             </tr>
                                         }
                                     }
@@ -308,7 +308,7 @@
         </div>
         <div class="border-thin" style="width:100%">
             <p style="margin: 2px;">Comments</p>
-            <textarea asp-for="@Model.Book.Comments" oninput="setDirty();" maxlength="1000" style="height:50px;" tabindex="20" class="@elementclass"></textarea>
+            <textarea asp-for="@Model.Book.Comments" oninput="setDirty();" style="height:50px;" tabindex="20" class="@elementclass"></textarea>
         </div>
     </form>
     @{

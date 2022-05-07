@@ -153,7 +153,7 @@
                             <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
                             <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                         </div>
-                        <span asp-validation-for="Book.Isbn" class="text-danger px-1"></span>
+                        <span asp-validation-for="Book.Isbn" class="text-danger"></span>
                     </div>
                 </div>
             </div>

@@ -334,6 +334,10 @@ table caption {
     }
 }
 
+.form-floating {
+    overflow: hidden;
+}
+
 label.label-bold {
     font-weight: bolder;
 }

@@ -81,7 +81,7 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        <div class="form-floating" style="overflow:hidden;">
+                        <div class="form-floating">
                             <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                             <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>

@@ -26,22 +26,19 @@
         <div class="row" style="margin-top: 45px; width: 100%;">
             <partial name="_BasePagePartial" />
             <div class="col-md border-thin mx-1 py-1">
-                <div class="hide-sm float-end">
-                    @{
-                        if (@Model.Book?.PreviewUrl != null)
-                        {
-                            <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
-                           rel="noreferrer nofollow noopener external">
-                                <img style="border-style:inset;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
-                            </a>
-                        }
-                    }
-                </div>
-                <div class="row">
-                    @if (Model.Mode.Equals("Edit"))
-                    {
+                @if (@Model.Book?.PreviewUrl != null)
+                {
+                    <div class="hide-sm float-end">
+                        <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
+                       rel="noreferrer nofollow noopener external">
+                            <img style="border-style:inset;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
+                        </a>
+                    </div>
+                }
+                @if (Model.Mode.Equals("Edit"))
+                {
+                    <div class="row">
                         <div class="col-auto">
-
                             <div class="form-floating">
                                 <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
                                 <label asp-for="Book.BookId" class="@labelclass"></label>
@@ -60,22 +57,22 @@
                                 <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
                             }
                         </div>
-                    }
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-floating">
-                                <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:75%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
-                                <label asp-for="Book.Title" class="@labelclass"></label>
-                                @{
-                                    string lastName = string.Empty;
-                                    if (Model.AssignedAuthors != null && Model.AssignedAuthors.Count > 0)
-                                    {
-                                        int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
-                                        lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
-                                    }
+                    </div>
+                }
+                <div class="row">
+                    <div class="col">
+                        <div class="form-floating">
+                            <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
+                            <label asp-for="Book.Title" class="@labelclass"></label>
+                            @{
+                                string lastName = string.Empty;
+                                if (Model.AssignedAuthors != null && Model.AssignedAuthors.Count > 0)
+                                {
+                                    int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
+                                    lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
                                 }
-                                <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
-                            </div>
+                            }
+                            <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
                         </div>
                         <div>
                             <span asp-validation-for="Book.Title" class="text-danger"></span>
@@ -84,7 +81,7 @@
                 </div>
                 <div class="row">
                     <div class="col">
-                        <div class="form-floating">
+                        <div class="form-floating" style="overflow:hidden;">
                             <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                             <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>

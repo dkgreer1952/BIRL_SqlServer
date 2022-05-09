@@ -83,47 +83,32 @@
                         <label asp-for="Book.Edition" class="@labelclass"></label>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-auto">
-                        <label class='custom-checkbox' style="width:110px;">
-                            <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
-                            <span>Hardcover</span>
-                        </label>
-                    </div>
-                    <div class="col-auto">
-                        <label class='custom-checkbox' style="width:110px;">
-                            <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
-                            <span>Paperback</span>
-                        </label>
-                    </div>
-                    <div class="col-auto">
-                        <label class='custom-checkbox' style="width:80px;">
-                            <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
-                            <span>Kindle</span>
-                        </label>
-                    </div>
-                    <div class="col-auto">
-                        <label class='custom-checkbox' style="width:80px;">
-                            <input type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" tabindex="8" />
-                            <span>Nook</span>
-                        </label>
-                    </div>
+                <label class='custom-checkbox float-start' style="width:110px;">
+                    <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
+                    <span>Hardcover</span>
+                </label>
+                <label class='custom-checkbox float-start' style="width:110px;">
+                    <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
+                    <span>Paperback</span>
+                </label>
+                <label class='custom-checkbox float-start' style="width:80px;">
+                    <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
+                    <span>Kindle</span>
+                </label>
+                <label class='custom-checkbox' style="width:80px;">
+                    <input type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" tabindex="8" />
+                    <span>Nook</span>
+                </label>
+                <br />
+                <div class="form-floating float-start mb-1">
+                    <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
+                    <label asp-for="AcquiredStr" class="@labelclass"></label>
+                    <span asp-validation-for="AcquiredStr" class="text-danger"></span>
                 </div>
-                <div class="row">
-                    <div class="col-auto">
-                        <div class="form-floating mb-1">
-                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
-                            <label asp-for="AcquiredStr" class="@labelclass"></label>
-                            <span asp-validation-for="AcquiredStr" class="text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="col-auto">
-                        <div class="form-floating mb-1">
-                            <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:160px;" class="@elementclass" />
-                            <label asp-for="ReadStr" class="@labelclass"></label>
-                            <span asp-validation-for="ReadStr" class="text-danger"></span>
-                        </div>
-                    </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:160px;" class="@elementclass" />
+                    <label asp-for="ReadStr" class="@labelclass"></label>
+                    <span asp-validation-for="ReadStr" class="text-danger"></span>
                 </div>
                 <div class="search mt-1">
                     <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />

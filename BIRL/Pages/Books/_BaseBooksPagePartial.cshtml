@@ -69,16 +69,16 @@
                 <div>
                     <span asp-validation-for="Book.Title" class="text-danger"></span>
                 </div>
-                <div style="width:100%;">
-                    <div class="form-floating float-start" style="width:33%; max-width:120px;">
+                <div>
+                    <div class="form-floating float-start" style="max-width:120px;">
                         <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                         <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                     </div>
-                    <div class="form-floating float-start" style="width:33%; max-width:120px;">
+                    <div class="form-floating float-start" style="max-width:120px;">
                         <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
                         <label asp-for="Book.Published" class="@labelclass"></label>
                     </div>
-                    <div class="form-floating" style="width:33%; max-width:120px;">
+                    <div class="form-floating" style="max-width:120px;">
                         <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
                         <label asp-for="Book.Edition" class="@labelclass"></label>
                     </div>
@@ -101,12 +101,12 @@
                 </label>
                 <br />
                 <div class="form-floating float-start mb-1">
-                    <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:160px;" class="@elementclass" />
+                    <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />
                     <label asp-for="AcquiredStr" class="@labelclass"></label>
                     <span asp-validation-for="AcquiredStr" class="text-danger"></span>
                 </div>
                 <div class="form-floating mb-1">
-                    <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:160px;" class="@elementclass" />
+                    <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:130px;" class="@elementclass" />
                     <label asp-for="ReadStr" class="@labelclass"></label>
                     <span asp-validation-for="ReadStr" class="text-danger"></span>
                 </div>

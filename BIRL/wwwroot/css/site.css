@@ -546,7 +546,6 @@ input[type="search"].searchTerm {
         background-color: rgba(0,0,0,0.3);
     }
 
-    /* :not(:required) hides these rules from IE9 and below */
     .loading {
         font: 0/0 a;
         color: transparent;
@@ -574,7 +573,7 @@ input[type="search"].searchTerm {
         }
 */
 /* Color wheel spinner */
-/*        .loading:not(:required):after {
+/*        .loading:after {
             content: '';
             display: block;
             font-size: 10px;

@@ -38,13 +38,13 @@
                     }
                     @if (Model.Mode.Equals("Edit"))
                     {
-                        <div class="form-floating float-start p-1">
+                        <div class="form-floating float-start">
                             <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
                             <label asp-for="Book.BookId" class="@labelclass"></label>
                         </div>
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <div class="form-floating p-1">
+                            <div class="form-floating">
                                 <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
                                 <label asp-for="Book.OwnerId" class="@labelclass"></label>
                             </div>
@@ -54,7 +54,7 @@
                             <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
                         }
                     }
-                    <div class="form-floating p-1">
+                    <div class="form-floating">
                         <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                         <label asp-for="Book.Title" class="@labelclass"></label>
                         @{
@@ -67,18 +67,18 @@
                         }
                         <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
                     </div>
-                    <div claass="px-1">
+                    <div class="px-1">
                         <span asp-validation-for="Book.Title" class="text-danger"></span>
                     </div>
-                    <div class="form-floating float-start p-1" style="max-width:120px;">
+                    <div class="form-floating float-start" style="max-width:120px;">
                         <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
                         <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                     </div>
-                    <div class="form-floating float-start p-1" style="max-width:120px;">
+                    <div class="form-floating float-start" style="max-width:120px;">
                         <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
                         <label asp-for="Book.Published" class="@labelclass"></label>
                     </div>
-                    <div class="form-floating p-1" style="max-width:170px;">
+                    <div class="form-floating" style="max-width:170px;">
                         <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
                         <label asp-for="Book.Edition" class="@labelclass"></label>
                     </div>
@@ -100,7 +100,7 @@
                             <span>Nook</span>
                         </label>
                     </div>
-                    <div class="form-floating float-start p-1">
+                    <div class="form-floating float-start">
                         <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />
                         <label asp-for="AcquiredStr" class="@labelclass"></label>
                         <span asp-validation-for="AcquiredStr" class="text-danger"></span>

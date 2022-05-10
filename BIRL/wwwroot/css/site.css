@@ -336,6 +336,7 @@ table caption {
 
 .form-floating {
     overflow: hidden;
+    padding: 5px;
 }
 
 label.label-bold {

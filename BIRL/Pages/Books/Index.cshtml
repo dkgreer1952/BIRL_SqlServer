@@ -191,62 +191,62 @@
                 @{
                     d1["sortOrder"] = @Model.BookIDSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">BookID</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >BookID</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.TitleSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Title</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Title</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.AuthorSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Author</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Author</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Genre_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Genre_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.GenreSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Genre</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Genre</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Published_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Published_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.PublishedSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Published</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Published</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.HardcoverSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Hardcover">H</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Hardcover">H</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Paperback_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Paperback_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.PaperbackSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Paperback">P</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Paperback">P</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Kindle_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Kindle_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.KindleSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Kindle">K</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Kindle">K</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Nook_Asc_Sort) { css = "hidecol-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Nook_Desc_Sort) { css = "hidecol-sm coldesc"; } else css = "hidecol-sm";
                 @{
                     d1["sortOrder"] = @Model.NookSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();" title="Nook">N</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Nook">N</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Acquired_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Acquired_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.AcquiredSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Acquired</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Acquired</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.ReadSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Read</a></th>
+                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Read</a></th>
                 @if (@Model.sortOrder == BooksModel.ColSort.Rank_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Rank_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.RankSort;
                 }
-                <th class="@css @rankclass"><a asp-page="./Index" asp-all-route-data="d1" onclick="ColSort();">Rank</a></th>
+                <th class="@css @rankclass"><a asp-page="./Index" asp-all-route-data="d1" >Rank</a></th>
                 <th></th>
             </tr>
         </thead>
@@ -410,7 +410,6 @@
     };
 
     function FilterSelected() {
-        displayBusyIndicator();
         $('#formFilter').submit();
     };
 

@@ -6,7 +6,7 @@
 <div class="text-primary birl_background">
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-        <div class="fixed-headers birl_background border-primary" style="width: 100%; padding: 5px;">
+        <div class="fixed-headers birl_background border-primary p-1" style="width: 100%;">
             <button onclick="setAction('@Actions.Save');" tabindex="21" class="btn btn-primary btn-sm rounded">
                 <span class="btn-save">Save</span>
             </button>
@@ -38,13 +38,13 @@
                     }
                     @if (Model.Mode.Equals("Edit"))
                     {
-                        <div class="form-floating float-start ms-1">
+                        <div class="form-floating float-start p-1">
                             <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
                             <label asp-for="Book.BookId" class="@labelclass"></label>
                         </div>
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <div class="form-floating">
+                            <div class="form-floating p-1">
                                 <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
                                 <label asp-for="Book.OwnerId" class="@labelclass"></label>
                             </div>
@@ -67,7 +67,7 @@
                         }
                         <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
                     </div>
-                    <div>
+                    <div claass="px-1">
                         <span asp-validation-for="Book.Title" class="text-danger"></span>
                     </div>
                     <div class="form-floating float-start p-1" style="max-width:120px;">
@@ -83,15 +83,15 @@
                         <label asp-for="Book.Edition" class="@labelclass"></label>
                     </div>
                     <div class="p-1">
-                        <label class='custom-checkbox me-1' style="white-space:nowrap;">
+                        <label class='custom-checkbox me-2' style="white-space:nowrap;">
                             <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
                             <span>Hardcover</span>
                         </label>
-                        <label class='custom-checkbox me-1' style="white-space:nowrap;">
+                        <label class='custom-checkbox me-2' style="white-space:nowrap;">
                             <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
                             <span>Paperback</span>
                         </label>
-                        <label class='custom-checkbox me-1' style="white-space:nowrap;">
+                        <label class='custom-checkbox me-2' style="white-space:nowrap;">
                             <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
                             <span>Kindle</span>
                         </label>
@@ -114,7 +114,9 @@
                         <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
                         <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
                     </div>
-                    <span asp-validation-for="Book.Isbn" class="text-danger"></span>
+                    <div class="px-1">
+                        <span asp-validation-for="Book.Isbn" class="text-danger"></span>
+                    </div>
                 </div>
                 <div class="col-md border-thin">
                     <div style="margin: 5px auto 5px auto; border: solid thin;">

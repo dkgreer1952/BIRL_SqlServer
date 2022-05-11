@@ -50,27 +50,6 @@ body {
     border-width: thin;
 }
 
-/* Hide specified table columns when display is less than 991.98px wide
-        ================================================== */
-@media (max-width: 991.98px) {
-    th.hidecol-md, td.hidecol-md {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
-
-@media (max-width: 767.98px) {
-    th.hidecol-sm, td.hidecol-sm {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
 
 /* Set widths on the form inputs since otherwise they're 100% wide */
 input[type="text"],
@@ -173,8 +152,30 @@ button.accept-policy {
         border-bottom: none;
     }
 
+/* Hide specified elements for tablets and smaller */
+@media (max-width: 991.98px) {
+    .hide-lg {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+}
+
+/* Hide elements for smartphones in landscape and smaller */
+@media (max-width: 767.98px) {
+    .hide-md {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+}
+
 /* Hide elements for smartphones in portrait */
-@media (max-width: 575.98px) {
+@media (max-width:575.98px) {
     .hide-sm {
         display: none;
         width: 0;

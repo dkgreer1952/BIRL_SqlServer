@@ -184,14 +184,14 @@
                     @{
                         d1["sortOrder"] = Model.HaveSort;
                     }
-                    <th class="@css hidecol-md">
+                    <th class="@css hide-md">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" >Have</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
                     @{
                         d1["sortOrder"] = Model.ReadSort;
                     }
-                    <th class="@css hidecol-md">
+                    <th class="@css hide-md">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" >Read</a>
                     </th>
                 </tr>
@@ -228,8 +228,8 @@
                                 <td>@item.Firstpublished</td>
                                 <td>@item.Numlists</td>
                                 <td></td>
-                                <td class="hidecol-md">@item.Have</td>
-                                <td class="hidecol-md">@item.Read</td>
+                                <td class="hide-md">@item.Have</td>
+                                <td class="hide-md">@item.Read</td>
                             </tr>
 
                             IsOdd = !IsOdd;

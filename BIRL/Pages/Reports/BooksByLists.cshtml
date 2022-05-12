@@ -162,7 +162,7 @@
                     @{
                         d1["sortOrder"] = Model.AuthorSort;
                     }
-                    <th class="@css">
+                    <th class="@css hide-sm">
                         <a asp-page="./BooksByLists" asp-all-route-data="d1" >Author</a>
                     </th>
                     @if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByListsModel.ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
@@ -225,7 +225,7 @@
                                 <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                                 <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
                                 <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
-                                <td>@item.Firstpublished</td>
+                                <td class="hide-sm">@item.Firstpublished</td>
                                 <td>@item.Numlists</td>
                                 <td></td>
                                 <td class="hide-md">@item.Have</td>

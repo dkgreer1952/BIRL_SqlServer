@@ -33,7 +33,7 @@
     }
 
         .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
-            width: 4em;
+            width: 3em;
         }
 
         .book_headers td:nth-child(1) {
@@ -41,7 +41,7 @@
         }
 
         .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
-            width: 15em;
+            width: 12em;
         }
 
             .book_headers td:nth-child(2) > a {
@@ -49,7 +49,7 @@
             }
 
         .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
-            width: 10em;
+            width: 8em;
         }
 
         .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
@@ -144,7 +144,7 @@
         <form method="post" id="formSearch">
             <div class="me-3 float-start">
                 <div class="search">
-                    <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 270px; display: inline;" />
+                    <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                     <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
                     <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
                     <input type="hidden" asp-for="sortOrder" />
@@ -163,7 +163,7 @@
             {
                 <form method="post" id="formFilter" asp-page-handler="Filter">
                     <span class="text-dark hide-sm">Filter: </span>
-                    <select asp-for="SelectedFilter" asp-items="Model.Filters" onchange="FilterSelected();" style="display:inline; width:400px;" class="form-control form-control-sm rounded">
+                    <select asp-for="SelectedFilter" asp-items="Model.Filters" onchange="FilterSelected();" style="display:inline; width:300px;" class="form-control form-control-sm rounded">
                         <option value="">None</option>
                     </select>
                 </form>
@@ -199,51 +199,51 @@
                     d1["sortOrder"] = @Model.AuthorSort;
                 }
                 <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Author</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Genre_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Genre_Desc_Sort) { css = "hide-sm coldesc"; } else css = "hide-sm";
+                @if (@Model.sortOrder == BooksModel.ColSort.Genre_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Genre_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.GenreSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Genre</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Published_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Published_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-sm"><a asp-page="./Index" asp-all-route-data="d1" >Genre</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.PublishedSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Published</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" >Published</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.HardcoverSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Hardcover">H</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Paperback_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Paperback_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1"  title="Hardcover">H</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Paperback_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Paperback_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.PaperbackSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Paperback">P</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Kindle_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Kindle_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1"  title="Paperback">P</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Kindle_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Kindle_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.KindleSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Kindle">K</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Nook_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Nook_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1"  title="Kindle">K</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Nook_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Nook_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.NookSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1"  title="Nook">N</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Acquired_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Acquired_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1"  title="Nook">N</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Acquired_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Acquired_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.AcquiredSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Acquired</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Read_Asc_Sort) { css = "hide-md colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Read_Desc_Sort) { css = "hide-md coldesc"; } else css = "hide-md";
+                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" >Acquired</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.ReadSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1" >Read</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Rank_Asc_Sort) { css = "hide-sm colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Rank_Desc_Sort) { css = "hide-sm coldesc"; } else css = "hide-sm";
+                <th class="@css hide-md "><a asp-page="./Index" asp-all-route-data="d1" >Read</a></th>
+                @if (@Model.sortOrder == BooksModel.ColSort.Rank_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Rank_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.RankSort;
                 }
-                <th class="@css @rankclass"><a asp-page="./Index" asp-all-route-data="d1" >Rank</a></th>
+                <th class="@css @rankclass hide-sm"><a asp-page="./Index" asp-all-route-data="d1" >Rank</a></th>
                 <th></th>
             </tr>
         </thead>

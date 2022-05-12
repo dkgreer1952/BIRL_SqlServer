@@ -9,9 +9,30 @@
         color: inherit;
     }
 
+    .fixed {
+        position: fixed;
+        top: 50px;
+        z-index: 2;
+        padding: 5px;
+    }
+
+
+    @@media (min-width: 768px) {
+        .fixed {
+            position: fixed;
+            top: 60px;
+            z-index: 2;
+            padding: 5px;
+        }
+    }
+
     .booklist {
-        width: 695px;
-        table-layout: fixed;
+        --thewidth: 65em;
+        width: 100%;
+        max-width: var(--thewidth);
+        margin-left: auto;
+        margin-right: auto;
+        z-index: 1;
     }
 
     .booklist_row tr {
@@ -21,7 +42,7 @@
     }
 
     .booklist td:nth-child(1), .booklist th:nth-child(1) {
-        width: 55px;
+        width: 5em;
     }
 
     .booklist td:nth-child(1) {
@@ -29,104 +50,106 @@
     }
 
     .booklist td:nth-child(2), .booklist th:nth-child(2) {
-        width: 120px;
+        width: 12em;
     }
 
     .booklist td:nth-child(3), .booklist th:nth-child(3) {
-        width: 375px;
+        width: 37em;
     }
 
     .booklist td:nth-child(4), .booklist th:nth-child(4) {
-        width: 95px;
+        width: 9em;
         text-align: right;
     }
 
     .booklist td:nth-child(5), .booklist th:nth-child(5) {
-        width: 25px;
+        width: 2em;
     }
 
 </style>
 }
-<div class="fixed-headers birl_background border-primary" style="width: 695px; left: 50%; margin-left: -338px;">
-    <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-        <i class="fas fa-clipboard-list"></i> Add Book List
-    </a>
-    <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumLists Booklists</span>
-    <table ID="tblBookListHeader" style="width: 100%;" class="text-primary center booklist">
-        <tr class="birl_background">
+<div class="booklist">
+    <div class="fixed birl_background border-primary ">
+        <span class="badge badge-info rounded-pill bg-info float-end" style="font-size: medium;">@Model.NumLists Booklists</span>
+        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+            <i class="fas fa-clipboard-list"></i> Add Book List
+        </a>
+        <table ID="tblBookListHeader" style="width: 100%;" class="text-primary center booklist">
+            <tr class="birl_background">
+                @{
+                    string css;
+                }
+                @if (@Model.sortOrder == IndexModel.ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
+                </th>
+                @if (@Model.sortOrder == IndexModel.ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
+                </th>
+                @if (@Model.sortOrder == IndexModel.ColSort.Description_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.Description_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
+                </th>
+                @if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@css">
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
+                </th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <partial name="_BasePagePartial" />
+    <div class="scroll-area-sm">
+        <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
             @{
-                string css;
-            }
-            @if (@Model.sortOrder == IndexModel.ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
-            </th>
-            @if (@Model.sortOrder == IndexModel.ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
-            </th>
-            @if (@Model.sortOrder == IndexModel.ColSort.Description_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.Description_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
-            </th>
-            @if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
-            </th>
-            <th></th>
-        </tr>
-    </table>
-</div>
-<partial name="_BasePagePartial" />
-<div class="scroll-area-sm">
-    <table ID="tblBookList" class="text-dark center table table-sm booklist booklist_row">
-        @{
-            bool IsOdd = true;
-            if (Model.booklists != null)
-            {
-                var dBooklist = new Dictionary<string, string> {
-        {"OwnerId", "" },
-        {"Listid", ""}
-        };
-
-                var dBook = new Dictionary<string, string> {
-        {"OwnerId", "" },
-        {"AuthorId", ""},
-        {"Genre", "" },
-        {"Listid", "" }
-        };
-
-                foreach (var booklist in Model.booklists)
+                bool IsOdd = true;
+                if (Model.booklists != null)
                 {
-                    dBooklist["Listid"] = booklist.ListId.ToString();
-                    dBooklist["OwnerId"] = booklist.OwnerId;
+                    var dBooklist = new Dictionary<string, string> {
+            {"OwnerId", "" },
+            {"Listid", ""}
+            };
 
-                    dBook["OwnerId"] = booklist.OwnerId;
-                    dBook["Listid"] = booklist.ListId.ToString();
+                    var dBook = new Dictionary<string, string> {
+            {"OwnerId", "" },
+            {"AuthorId", ""},
+            {"Genre", "" },
+            {"Listid", "" }
+            };
 
-                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                    foreach (var booklist in Model.booklists)
+                    {
+                        dBooklist["Listid"] = booklist.ListId.ToString();
+                        dBooklist["OwnerId"] = booklist.OwnerId;
 
-                    <tr class="@rowStyle">
-                        <td>
-                            <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
-                        </td>
-                        <td>@booklist.ListName</td>
-                        <td>
-                            <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                        </td>
-                        <td>
-                            <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                        </td>
-                        <td>
-                            <a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank"></a>
-                        </td>
-                    </tr>
+                        dBook["OwnerId"] = booklist.OwnerId;
+                        dBook["Listid"] = booklist.ListId.ToString();
 
-                    IsOdd = !IsOdd;
+                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+
+                        <tr class="@rowStyle">
+                            <td>
+                                <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
+                            </td>
+                            <td>@booklist.ListName</td>
+                            <td>
+                                <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                            </td>
+                            <td>
+                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                            </td>
+                            <td>
+                                <a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank"></a>
+                            </td>
+                        </tr>
+
+                        IsOdd = !IsOdd;
+                    }
                 }
             }
-        }
-    </table>
+        </table>
+    </div>
 </div>
 @section Scripts {
 <script type="text/javascript">

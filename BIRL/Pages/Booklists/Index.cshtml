@@ -79,19 +79,19 @@
                 @{
                     string css;
                 }
-                @if (@Model.sortOrder == IndexModel.ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
+                @if (@Model.sortOrder == ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
                 <th class="@css">
                     <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
                 </th>
-                @if (@Model.sortOrder == IndexModel.ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
+                @if (@Model.sortOrder == ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
                 <th class="@css">
                     <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
                 </th>
-                @if (@Model.sortOrder == IndexModel.ColSort.Description_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.Description_Desc_Sort) { css = "coldesc"; } else css = null;
+                @if (@Model.sortOrder == ColSort.Description_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Description_Desc_Sort) { css = "coldesc"; } else css = null;
                 <th class="@css">
                     <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
                 </th>
-                @if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == IndexModel.ColSort.NumBooks_Desc_Sort) { css = "coldesc"; } else css = null;
+                @if (@Model.sortOrder == ColSort.NumBooks_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.NumBooks_Desc_Sort) { css = "coldesc"; } else css = null;
                 <th class="@css">
                     <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
                 </th>

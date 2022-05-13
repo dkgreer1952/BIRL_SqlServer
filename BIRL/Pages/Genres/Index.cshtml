@@ -1,37 +1,36 @@
-﻿@page
+﻿@page "{sortOrder?}"
 @model BIRL.Pages.Genres.IndexModel
 @{
     ViewData["Title"] = "Genres";
 }
 @section styles {
-    <style type="text/css">
-        th a, td a {
-            color: inherit;
-        }
+<style type="text/css">
+    th a, td a {
+        color: inherit;
+    }
 
-        .list-row tr {
-            border-style: solid;
-            border-width: 2px;
-            vertical-align: top;
-        }
+    .list-row tr {
+        border-style: solid;
+        border-width: 2px;
+        vertical-align: top;
+    }
 
-        .genre-table {
-
-        }
+    .genre-table {
+    }
 
         .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
             width: 50px;
         }
 
         .genre-table td:nth-child(1) {
-            text-decoration:underline;
+            text-decoration: underline;
         }
 
         .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
             width: 250px;
         }
 
-    </style>
+</style>
 }
 <div class="fixed-headers birl_background border-primary" style="width: 300px; left: 50%; margin-left: -150px;">
     <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
@@ -40,8 +39,17 @@
     <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
     <table style="width: 100%;" class="text-primary center genre-table">
         <tr class="birl_background">
-            <th>ID</th>
-            <th>Name</th>
+            @{
+                string css;
+            }
+            @if (@Model.sortOrder == ColSort.GenreId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.GenreId_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.GenreName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.GenreName_Desc_Sort) { css = "coldesc"; } else css = null;
+            <th class="@css">
+                <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
+            </th>
             <th></th>
         </tr>
     </table>
@@ -49,20 +57,21 @@
 <partial name="_BasePagePartial" />
 <div class="scroll-area-sm">
     <table style="width: 300px;" class="text-dark center table table-sm list-row genre-table">
-        @{ bool IsOdd = true;
+        @{
+            bool IsOdd = true;
             if (Model.genres != null)
             {
                 var dGenre = new Dictionary<string, string> {
-                    {"Genre", ""},
-                    {"OwnerId", "" }
-                };
+        {"Genre", ""},
+        {"OwnerId", "" }
+        };
 
                 var dBook = new Dictionary<string, string>
-                {
-                    {"OwnerId", "" },
-                    {"AuthorID", "" },
-                    {"Genre", "" }
-                };
+        {
+        {"OwnerId", "" },
+        {"AuthorID", "" },
+        {"Genre", "" }
+        };
 
                 foreach (var genre in Model.genres)
                 {
@@ -87,17 +96,17 @@
     </table>
 </div>
 @section Scripts {
-    <script type="text/javascript">
-        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+<script type="text/javascript">
+    var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcGenreRefresh.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcGenreRefresh.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
-            location.reload();
-        };
+    bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        location.reload();
+    };
 
-    </script>
+</script>
 }

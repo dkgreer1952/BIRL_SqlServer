@@ -879,10 +879,10 @@ public class BooksModel : BasePageModel
                     switch (sortOrder) //If it was the Rank column header...
                     {
                         case ColSort.Rank_Asc_Sort:
-                            books = books.OrderBy(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(t => t.Title).ToArray();
+                            books = books.OrderBy(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray();
                             break;
                         case ColSort.Rank_Desc_Sort:
-                            books = books.OrderByDescending(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(t => t.Title).ToArray();
+                            books = books.OrderByDescending(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray();
                             break;
                         default: //Other column sorting handled earlier
                             break;

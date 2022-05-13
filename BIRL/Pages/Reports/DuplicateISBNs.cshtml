@@ -7,9 +7,10 @@
 <style type="text/css">
 
     .the-table {
-        --table-width: 830px; /* Sum of column widths*/
+        --table-width: 55em; /* Sum of column widths*/
         --table-height: 500px;
-        width: var(--table-width);
+        max-width: var(--table-width);
+        width: 100%;
         height: var(--table-height);
         margin-left: auto;
         margin-right: auto;
@@ -19,8 +20,6 @@
 
     .fixed_headers {
         margin-top: 20px;
-        width: 100%;
-        max-width: var(--table-width);
         table-layout: fixed;
         overflow: scroll;
         margin-left: auto;
@@ -30,7 +29,7 @@
         .fixed_headers thead tr {
             display: block;
             max-width: var(--table-width);
-            border-bottom:solid black 2px;
+            border-bottom: solid black 2px;
         }
 
         .fixed_headers tbody {
@@ -43,7 +42,7 @@
 
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/
         .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-            width: 80px;
+            width: 5em;
         }
 
         .fixed_headers td:nth-child(1) {
@@ -51,15 +50,15 @@
         }
 
         .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-            width: 250px;
+            width: 20em;
         }
 
         .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-            width: 220px;
+            width: 15em;
         }
 
         .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            width: 260px;
+            width: 15em;
         }
 
     thead th a, tbody td a {
@@ -74,7 +73,7 @@
     <table class="table table-sm table-borderless the-table text-primary fixed_headers birl_background">
         <thead>
             <tr>
-                <th>BookID</th>
+                <th>ID</th>
                 <th>Title</th>
                 <th>Author</th>
                 <th>ISBN</th>

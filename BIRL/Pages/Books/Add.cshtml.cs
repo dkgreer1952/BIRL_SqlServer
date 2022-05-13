@@ -33,7 +33,7 @@ public class AddModel : BaseBooksPageModel
         InitForm(); //This function is called after any list selection, or when a delete button is clicked.
         await LoadDropListsAsync();
 
-        if (Action.Equals(Actions.Save))
+        if (Action != null && Action.Equals(Actions.Save))
         {
             //All form fields have been validated by the UI and/or 
             //loading code above at this point.

@@ -30,37 +30,36 @@ public class BooksByListsItem
         }
     }
 }
+static public class ColSort
+{
+    public const string BookID_Asc_Sort = "BookID_Asc_Sort";
+    public const string BookID_Desc_Sort = "BookID_Desc_Sort";
+    public const string Title_Asc_Sort = "Title_Asc_Sort";
+    public const string Title_Desc_Sort = "Title_Desc_Sort";
+    public const string Author_Asc_Sort = "Author_Asc_Sort";
+    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Published_Asc_Sort = "Published_Asc_Sort";
+    public const string Published_Desc_Sort = "Published_Desc_Sort";
+    public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
+    public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
+    public const string Have_Asc_Sort = "Have_Asc_Sort";
+    public const string Have_Desc_Sort = "Have_Desc_Sort";
+    public const string Read_Asc_Sort = "Read_Asc_Sort";
+    public const string Read_Desc_Sort = "Read_Desc_Sort";
+}
 
 public class BooksByListsModel : BasePageModel
 {
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public string BookIDSort { get; set; }
-    public string TitleSort { get; set; }
-    public string AuthorSort { get; set; }
-    public string PublishedSort { get; set; }
-    public string NumListsSort { get; set; }
-    public string HaveSort { get; set; }
-    public string ReadSort { get; set; }
-
-    static public class ColSort
-    {
-        public const string BookID_Asc_Sort = "BookID_Asc_Sort";
-        public const string BookID_Desc_Sort = "BookID_Desc_Sort";
-        public const string Title_Asc_Sort = "Title_Asc_Sort";
-        public const string Title_Desc_Sort = "Title_Desc_Sort";
-        public const string Author_Asc_Sort = "Author_Asc_Sort";
-        public const string Author_Desc_Sort = "Author_Desc_Sort";
-        public const string Published_Asc_Sort = "Published_Asc_Sort";
-        public const string Published_Desc_Sort = "Published_Desc_Sort";
-        public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
-        public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
-        public const string Have_Asc_Sort = "Have_Asc_Sort";
-        public const string Have_Desc_Sort = "Have_Desc_Sort";
-        public const string Read_Asc_Sort = "Read_Asc_Sort";
-        public const string Read_Desc_Sort = "Read_Desc_Sort";
-    }
+    public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
+    public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
+    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
+    public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
+    public string NumListsSort { get; set; } = ColSort.NumLists_Desc_Sort;
+    public string HaveSort { get; set; } = ColSort.Have_Desc_Sort;
+    public string ReadSort { get; set; } = ColSort.Read_Desc_Sort;
 
     public BooksByListsItem[] Items;
 
@@ -73,19 +72,10 @@ public class BooksByListsModel : BasePageModel
     public bool chkNotRead { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public bool chkOnList { get; set; }
+    public int NumLists { get; set; } = 1;
 
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        BookIDSort = ColSort.BookID_Asc_Sort;
-        TitleSort = ColSort.Title_Asc_Sort;
-        AuthorSort = ColSort.Author_Asc_Sort;
-        PublishedSort = ColSort.Published_Asc_Sort;
-        NumListsSort = ColSort.NumLists_Desc_Sort;
-        HaveSort = ColSort.Have_Desc_Sort;
-        ReadSort = ColSort.Read_Desc_Sort;
-
-        chkOnList = true; //Default filters
     }
     public async Task<IActionResult> OnGetAsync()
     {
@@ -114,6 +104,8 @@ public class BooksByListsModel : BasePageModel
         Items = await qryReport.AsNoTracking().ToArrayAsync();
 
         //Filtering
+        Items = Items.Where(i => i.Numlists >= NumLists).ToArray();
+
         if (chkDontHave)
         {
             Items = Items.Where(i => string.IsNullOrEmpty(i.Have)).ToArray();
@@ -122,11 +114,6 @@ public class BooksByListsModel : BasePageModel
         if (chkNotRead)
         {
             Items = Items.Where(i => string.IsNullOrEmpty(i.Read)).ToArray();
-        }
-
-        if (chkOnList)
-        {
-            Items = Items.Where(i => i.Numlists > 0).ToArray();
         }
 
         Items = Items

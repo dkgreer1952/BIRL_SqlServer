@@ -308,7 +308,7 @@ table caption {
     height: auto;
     overflow: auto;
     padding: 5px;
-    z-index: 1;
+    z-index: 2;
 }
 
 @media (min-width: 768px) {
@@ -319,19 +319,61 @@ table caption {
         height: auto;
         overflow: auto;
         padding: 5px;
+        z-index: 2;
+    }
+}
+
+.scroll-area-1 {
+    position: relative;
+    top: 55px;
+    z-index: 1;
+}
+
+.scroll-area-2 {
+    position: relative;
+    top: 120px;
+    z-index: 1;
+}
+
+@media (min-width: 576px) {
+    .scroll-area-1 {
+        position: relative;
+        top: 50px;
+        z-index: 1;
+    }
+
+    .scroll-area-2 {
+        position: relative;
+        top: 100px;
         z-index: 1;
     }
 }
 
-.scroll-area-sm {
-    position: relative;
-    top: 55px;
+@media (min-width: 768px) {
+    .scroll-area-1 {
+        position: relative;
+        top: 70px;
+        z-index: 1;
+    }
+
+    .scroll-area-2 {
+        position: relative;
+        top: 110px;
+        z-index: 1;
+    }
 }
 
-@media (min-width: 768px) {
-    .scroll-area-sm {
+@media (min-width: 992px) {
+    .scroll-area-1 {
         position: relative;
-        top: 67px;
+        top: 70px;
+        z-index: 1;
+    }
+
+    .scroll-area-2 {
+        position: relative;
+        top: 110px;
+        z-index: 1;
     }
 }
 

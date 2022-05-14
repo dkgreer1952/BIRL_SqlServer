@@ -8,69 +8,46 @@
 
     .the-table {
         --table-width: 55em; /* Sum of column widths*/
-        --table-height: 500px;
         max-width: var(--table-width);
         width: 100%;
-        height: var(--table-height);
         margin-left: auto;
         margin-right: auto;
         border-collapse: collapse;
-        border: solid black 1px;
     }
-
-    .fixed_headers {
-        margin-top: 20px;
-        table-layout: fixed;
-        overflow: scroll;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-        .fixed_headers thead tr {
-            display: block;
-            max-width: var(--table-width);
-            border-bottom: solid black 2px;
-        }
-
-        .fixed_headers tbody {
-            display: block;
-            overflow: auto;
-            height: var(--table-height);
-            width: 100%;
-            vertical-align: text-top;
-        }
 
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+        .the-table td:nth-child(1), .the-table th:nth-child(1) {
             width: 5em;
         }
 
-        .fixed_headers td:nth-child(1) {
+        .the-table td:nth-child(1) {
             text-decoration: underline;
         }
 
-        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+        .the-table td:nth-child(2), .the-table th:nth-child(2) {
             width: 20em;
         }
 
-        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+        .the-table td:nth-child(3), .the-table th:nth-child(3) {
             width: 15em;
         }
 
-        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+        .the-table td:nth-child(4), .the-table th:nth-child(4) {
             width: 15em;
         }
 
-    thead th a, tbody td a {
-        color: inherit;
+    thead th {
+        white-space: nowrap;
     }
-</style>
 
+        thead th a, tbody td a {
+            color: inherit;
+        }
+</style>
 }
-<partial name="_BasePagePartial" />
-<div>
+<div class="fixed-headers birl_background border-primary">
     <h3 class="text-center text-primary">Duplicate ISBN Report</h3>
-    <table class="table table-sm table-borderless the-table text-primary fixed_headers birl_background">
+    <table class="table table-sm table-borderless the-table text-primary birl_background mb-0">
         <thead>
             <tr>
                 <th>ID</th>
@@ -79,6 +56,11 @@
                 <th>ISBN</th>
             </tr>
         </thead>
+    </table>
+</div>
+<partial name="_BasePagePartial" />
+<div class="scroll-area-1">
+    <table class="table table-sm table-borderless the-table text-primary birl_background mt-2">
         <tbody>
             @{
                 string rowStyle = "table-secondary";

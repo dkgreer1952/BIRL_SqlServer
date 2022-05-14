@@ -2,7 +2,7 @@
 for details on configuring this project to bundle and minify static web assets. */
 
 nav.navbar {
-    z-index: 2;
+    z-index: 3;
     white-space: nowrap;
     word-break: break-word;
 }

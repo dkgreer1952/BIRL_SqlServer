@@ -7,31 +7,20 @@
 @section styles {
 <style type="text/css">
 
-    @@media (min-width: 1200px) {
-        .the-table {
-            --table-width: 72em; /* Sum of column widths*/
-            max-width: var(--table-width);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            border-collapse: collapse;
-            table-layout: fixed;
-            overflow: hidden;
-        }
-    }
-
     .the-table {
-        --table-width: 72em; /* Sum of column widths*/
+        --table-width: 45em; /* Sum of column widths*/
         max-width: var(--table-width);
         width: 100%;
         margin-left: auto;
         margin-right: auto;
         border-collapse: collapse;
+        table-layout: fixed;
+        overflow: hidden;
     }
 
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/
         .the-table td:nth-child(1), .the-table th:nth-child(1) {
-            width: 4em;
+            width: 3em;
         }
 
         .the-table td:nth-child(1) {
@@ -39,73 +28,62 @@
         }
 
         .the-table td:nth-child(2), .the-table th:nth-child(2) {
-            width: 20em;
+            width: 10em;
         }
 
         .the-table td:nth-child(3), .the-table th:nth-child(3) {
-            width: 14em;
+            width: 8em;
         }
 
         .the-table td:nth-child(4), .the-table th:nth-child(4) {
-            width: 8em;
+            width: 5em;
             text-align: center;
         }
 
         .the-table td:nth-child(5), .the-table th:nth-child(5) {
-            width: 8em;
+            width: 4em;
             text-align: right;
+            padding-right: 2em;
         }
+
 
         .the-table td:nth-child(6), .the-table th:nth-child(6) {
             width: 3em;
+            text-align: center;
         }
 
         .the-table td:nth-child(7), .the-table th:nth-child(7) {
-            width: 8em;
+            width: 3em;
             text-align: center;
         }
 
-        .the-table td:nth-child(8), .the-table th:nth-child(8) {
-            width: 8em;
-            text-align: center;
-        }
-
-    thead th {
+    th {
         white-space: nowrap;
     }
 
-
-        thead th a, tbody td a {
+        th a, td a {
             color: inherit;
         }
-
-    #theform {
-        width: 380px;
-    }
-
-    @@media (min-width: 768px) {
-        #theform {
-            width: 400px;
-        }
-    }
 
     .row {
         width: 100%;
         display: flex;
         flex-direction: row;
-        justify-content: flex-start;
+        justify-content: center;
     }
 
 </style>
 
 }
 <div class="fixed-headers birl_background border-primary">
-    <div class="row">
+    <div class="row mb-1 the-table">
         <div class="col-sm">
             <h3 class="text-center text-primary">Books By Lists Report</h3>
-            <span id="lblNumBooks" class="badge badge-info rounded-pill bg-info" style="margin: 0 auto; font-size: medium; display: table;">@Model.numBooks books found</span>
+            <div style="width: 100%" class="text-center">
+                <span class="badge badge-info rounded-pill bg-info px-3" style="font-size: medium; ">@Model.numBooks books found</span>
+            </div>
         </div>
-        <div class="col-sm text-center">
+        <div class="col-sm">
             <form method="post" id="theForm">
                 <div class="text-primary">
                     <label class='custom-checkbox' title="Only books not yet acquired">
@@ -137,121 +115,114 @@
             </form>
         </div>
     </div>
-    <table class="table table-sm table-borderless the-table text-primary birl_background mb-0">
-        <thead>
+    <table class="table table-sm the-table text-primary mb-0">
+        @{
+            var d1 = new Dictionary<string, string> {
+        {"chkDontHave", Model.chkDontHave.ToString() },
+        {"chkNotRead", Model.chkNotRead.ToString() },
+        {"NumLists", Model.NumLists.ToString() },
+        {"sortOrder", "" }
+        };
+        }
+        <tr>
             @{
-                var d1 = new Dictionary<string, string> {
-            {"chkDontHave", Model.chkDontHave.ToString() },
-            {"chkNotRead", Model.chkNotRead.ToString() },
-            {"NumLists", Model.NumLists.ToString() },
-            {"sortOrder", "" }
-            };
+                string css;
             }
-            <tr>
-                @{
-                    string css;
-                }
-                @if (@Model.sortOrder == ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.BookIDSort;
-                }
-                <th class="@css">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">ID</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.TitleSort;
-                }
-                <th class="@css">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Title</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.AuthorSort;
-                }
-                <th class="@css">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Author</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.PublishedSort;
-                }
-                <th class="@css hide-sm">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Published</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.NumLists_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.NumLists_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.NumListsSort;
-                }
-                <th class="@css">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Lists</a>
-                </th>
-                <th></th>
-                @if (@Model.sortOrder == ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.HaveSort;
-                }
-                <th class="@css hide-md">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Have</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
-                @{
-                    d1["sortOrder"] = @Model.ReadSort;
-                }
-                <th class="@css hide-md">
-                    <a asp-page="./BooksByLists" asp-all-route-data="d1">Read</a>
-                </th>
-            </tr>
-        </thead>
+            @if (@Model.sortOrder == ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.BookIDSort;
+            }
+            <th class="@css">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">ID</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.TitleSort;
+            }
+            <th class="@css">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Title</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.AuthorSort;
+            }
+            <th class="@css">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Author</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.PublishedSort;
+            }
+            <th class="@css hide-sm">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Published</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.NumLists_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.NumLists_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.NumListsSort;
+            }
+            <th class="@css">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Lists</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.Have_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Have_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.HaveSort;
+            }
+            <th class="@css hide-md">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Have</a>
+            </th>
+            @if (@Model.sortOrder == ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
+            @{
+                d1["sortOrder"] = @Model.ReadSort;
+            }
+            <th class="@css hide-md">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Read</a>
+            </th>
+        </tr>
     </table>
 </div>
 <partial name="_BasePagePartial" />
-<div class="scroll-area-2">
-    <table class="table table-sm table-borderless the-table text-primary birl_background">
-        <tbody>
-            @{
-                bool IsOdd = true;
-                if (Model.Items != null)
-                {
-                    var dBook = new Dictionary<string, string>
+<div class="scroll-area-2 mt-1">
+    <table class="table table-sm the-table text-primary">
+        @{
+            bool IsOdd = true;
+            if (Model.Items != null)
             {
-            {"BookID", ""},
-            {"OwnerId", "" }
-            };
+                var dBook = new Dictionary<string, string>
+        {
+        {"BookID", ""},
+        {"OwnerId", "" }
+        };
 
-                    foreach (var item in Model.Items)
+                foreach (var item in Model.Items)
+                {
+                    dBook["BookID"] = item.Bookid.ToString();
+                    dBook["OwnerId"] = item.Ownerid;
+
+                    string lastName = string.Empty;
+
+                    if (!string.IsNullOrEmpty(item.Authorname))
                     {
-                        dBook["BookID"] = item.Bookid.ToString();
-                        dBook["OwnerId"] = item.Ownerid;
+                        int comma = item.Authorname.IndexOf(',');
+                        lastName = comma != -1 ? item.Authorname.Substring(0, comma) : item.Authorname;
 
-                        string lastName = string.Empty;
-
-                        if (!string.IsNullOrEmpty(item.Authorname))
-                        {
-                            int comma = item.Authorname.IndexOf(',');
-                            lastName = comma != -1 ? item.Authorname.Substring(0, comma) : item.Authorname;
-
-                        }
-                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                        <tr class="@rowStyle">
-                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                            <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
-                            <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
-                            <td class="hide-sm">@item.Firstpublished</td>
-                            <td>@item.Numlists</td>
-                            <td></td>
-                            <td class="hide-md">@item.Have</td>
-                            <td class="hide-md">@item.Read</td>
-                        </tr>
-
-                        IsOdd = !IsOdd;
                     }
+                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                    <tr class="@rowStyle">
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                        <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
+                        <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
+                        <td class="hide-sm">@item.Firstpublished</td>
+                        <td>@item.Numlists</td>
+                        <td class="hide-md">@item.Have</td>
+                        <td class="hide-md">@item.Read</td>
+                    </tr>
+
+                    IsOdd = !IsOdd;
                 }
             }
-        </tbody>
+        }
     </table>
 </div>
-
 @section Scripts {
 <partial name="_LookUpsPartial" />
 

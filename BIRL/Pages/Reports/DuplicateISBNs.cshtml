@@ -6,6 +6,19 @@
 @section styles {
 <style type="text/css">
 
+    @@media (min-width: 1200px) {
+        .the-table {
+            --table-width: 55em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
+        }
+    }
+
     .the-table {
         --table-width: 55em; /* Sum of column widths*/
         max-width: var(--table-width);
@@ -13,7 +26,6 @@
         margin-left: auto;
         margin-right: auto;
         border-collapse: collapse;
-        table-layout: fixed;
     }
 
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/

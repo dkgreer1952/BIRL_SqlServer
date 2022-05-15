@@ -152,6 +152,17 @@ button.accept-policy {
         border-bottom: none;
     }
 
+/* Hide specified elements for anything smaller than desktop */
+@media (max-width: 1199.98px) {
+    .hide-xl {
+        display: none;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+}
+
 /* Hide specified elements for tablets and smaller */
 @media (max-width: 991.98px) {
     .hide-lg {

@@ -11,7 +11,7 @@
         <div class="row row-cols-sm-2">
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <input asp-for="TheEntry.Id" readonly="readonly"  style="width: 150px;" class="@elementclass" placeholder="EntryId" />
+                    <input asp-for="TheEntry.Id" readonly="readonly"  style="width: 150px;" class="@elementclass text-muted" placeholder="EntryId" />
                     <label asp-for="TheEntry.Id" class="@labelclass"></label>
                 </div>
             </div>
@@ -26,7 +26,7 @@
             }
         </div>
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+            <textarea style="height:200px;" class="@elementclass" autofocus asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
             <label asp-for="TheEntry.Entry" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">

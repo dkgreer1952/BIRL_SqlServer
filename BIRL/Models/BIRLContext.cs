@@ -38,13 +38,9 @@ public partial class BIRLContext : DbContext
     {
         modelBuilder.Entity<ActivityLog>(entity =>
         {
-            entity.HasKey(e => new { e.Id, e.Type });
-
             entity.ToTable("Activity_Log");
 
-            entity.Property(e => e.Type)
-                .HasMaxLength(25)
-                .IsUnicode(false);
+            entity.Property(e => e.Id).ValueGeneratedNever();
 
             entity.Property(e => e.Entry)
                 .HasMaxLength(2048)
@@ -53,6 +49,12 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.LogDate)
                 .HasColumnType("datetime")
                 .HasColumnName("Log_Date");
+
+            entity.Property(e => e.Moddate).HasColumnType("datetime");
+
+            entity.Property(e => e.Status)
+                .HasMaxLength(2048)
+                .IsUnicode(false);
         });
 
         modelBuilder.Entity<Author>(entity =>

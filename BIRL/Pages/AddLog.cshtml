@@ -8,26 +8,20 @@
 <partial name="_BasePagePartial" />
 <div style="width:600px;" class="center py-4">
     <form method="post" id="theForm">
-        <div class="row row-cols-sm-2">
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <select asp-for="LogType" asp-items="Html.GetEnumSelectList<AddLogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
-                    </select>
-                    <label asp-for="LogType" class="@labelclass"></label>
-                </div>
+        @if (User.IsInRole(Constants.AdministratorsRole))
+        {
+            <div class="form-floating mb-1">
+                <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" style="width: 150px;" />
+                <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
             </div>
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" />
-                    <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
-                </div>
-            </div>
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
-                    <label asp-for="TheEntry.Entry" class="@labelclass"></label>
-                </div>
-            </div>
+        }
+        <div class="form-floating mb-1">
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+            <label asp-for="TheEntry.Entry" class="@labelclass"></label>
+        </div>
+        <div class="form-floating mb-1">
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
+            <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
         <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
             <span class="btn-save">Save</span>

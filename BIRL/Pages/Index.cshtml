@@ -7,9 +7,10 @@
 <style type="text/css">
 
     .the-table {
-        --table-width: 675px; /* Sum of column widths*/
+        --table-width: 1110px; /* Sum of column widths*/
         --table-height: 500px;
-        width: var(--table-width);
+        max-width: var(--table-width);
+        width: 100%;
         height: var(--table-height);
         margin-left: auto;
         margin-right: auto;
@@ -51,15 +52,19 @@
             }
 
         .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-            width: 75px;
+            width: 110px;
         }
 
         .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-            width: 150px;
+            width: 420px;
         }
 
         .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            width: 400px;
+            width: 420px;
+        }
+
+        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+            width: 110px;
         }
 
         .fixed_headers td {
@@ -128,17 +133,7 @@
                                 <option value="All">All</option>
                             </select>
                         </div>
-                        <div class="row g-1 m-1 hide-sm">
-                            <label asp-for="LogType" class="col col-form-label" style="width:170px; text-align:right;"></label>
-                            <div class="col">
-                                <select asp-for="LogType" asp-items="Html.GetEnumSelectList<LogType>()" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:12em;">
-                                </select>
-                            </div>
-                        </div>
-
                     </div>
-                </form>
-                <form method="get" id="formLogType">
                 </form>
             </div>
             <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
@@ -147,9 +142,10 @@
                     <thead>
                         <tr class="text-primary">
                             <th>ID</th>
-                            <th>Type</th>
                             <th>Date</th>
-                            <th>Entry<a asp-page="./AddLog" style="float:right;" title="Add Entry">+</a></th>
+                            <th>Entry</th>
+                            <th>Status</th>
+                            <th>Updated<a asp-page="./AddLog" style="float:right; font-size:large;" class="text-success" title="Add Entry">+</a></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,23 +153,15 @@
                             bool IsOdd = true;
                             if (Model.TheLog != null)
                             {
-                                var d1 = new Dictionary<string, string>
-                {
-                {"Id", ""},
-                {"Type", ""}
-                };
-
                                 foreach (var item in Model.TheLog)
                                 {
-                                    d1["Id"] = item.Id.ToString();
-                                    d1["Type"] = item.Type;
-
                                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                                     <tr class="@rowStyle">
-                                        <td><a asp-page="./EditLog" asp-all-route-data="d1">@item.Id</a></td>
-                                        <td>@item.Type</td>
+                                        <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
                                         <td>@Html.DisplayFor(m => @item.LogDate)</td>
                                         <td>@item.Entry</td>
+                                        <td>@item.Status</td>
+                                        <td>@Html.DisplayFor(m => @item.Moddate)</td>
                                     </tr>
                                     IsOdd = !IsOdd;
                                 }

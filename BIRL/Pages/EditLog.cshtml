@@ -1,4 +1,4 @@
-﻿@page "{Id:int}/{Type}"
+﻿@page "{Id:int}"
 @model BIRL.Pages.EditLogModel
 @{
     ViewData["Title"] = "Edit Log Entry";
@@ -11,29 +11,27 @@
         <div class="row row-cols-sm-2">
             <div class="col-sm">
                 <div class="form-floating mb-1">
-                    <input asp-for="TheEntry.Id" readonly="readonly" class="@elementclass" placeholder="EntryId" />
+                    <input asp-for="TheEntry.Id" readonly="readonly"  style="width: 150px;" class="@elementclass" placeholder="EntryId" />
                     <label asp-for="TheEntry.Id" class="@labelclass"></label>
                 </div>
             </div>
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <input asp-for="TheEntry.Type" readonly="readonly" class="@elementclass" placeholder="EntryType" />
-                    <label asp-for="TheEntry.Type" class="@labelclass"></label>
+            @if (User.IsInRole(Constants.AdministratorsRole))
+            {
+                <div class="col-sm">
+                    <div class="form-floating mb-1">
+                        <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-dd")" style="width: 150px;"  />
+                        <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
+                    </div>
                 </div>
-            </div>
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-ddTHH:mm")" />
-                    <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
-                </div>
-            </div>
-            <div class="col-sm"></div>
-            <div class="col-sm">
-                <div class="form-floating mb-1">
-                    <textarea style="height:200px; width:600px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
-                    <label asp-for="TheEntry.Entry" class="@labelclass"></label>
-                </div>
-            </div>
+            }
+        </div>
+        <div class="form-floating mb-1">
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+            <label asp-for="TheEntry.Entry" class="@labelclass"></label>
+        </div>
+        <div class="form-floating mb-1">
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
+            <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
         <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
             <span class="btn-save">Save</span>

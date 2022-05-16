@@ -76,6 +76,7 @@ public class BooksByListsModel : BasePageModel
 
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
+        NumLists = _settings.ListsToReport;
     }
     public async Task<IActionResult> OnGetAsync()
     {

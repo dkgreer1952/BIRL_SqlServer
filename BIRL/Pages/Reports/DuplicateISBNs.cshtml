@@ -6,19 +6,6 @@
 @section styles {
 <style type="text/css">
 
-    @@media (min-width: 1200px) {
-        .the-table {
-            --table-width: 55em; /* Sum of column widths*/
-            max-width: var(--table-width);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            border-collapse: collapse;
-            table-layout: fixed;
-            overflow: hidden;
-        }
-    }
-
     .the-table {
         --table-width: 55em; /* Sum of column widths*/
         max-width: var(--table-width);
@@ -26,11 +13,13 @@
         margin-left: auto;
         margin-right: auto;
         border-collapse: collapse;
+        table-layout: fixed;
+        overflow: hidden;
     }
 
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/
         .the-table td:nth-child(1), .the-table th:nth-child(1) {
-            width: 5em;
+            width: 10%;
         }
 
         .the-table td:nth-child(1) {
@@ -38,77 +27,73 @@
         }
 
         .the-table td:nth-child(2), .the-table th:nth-child(2) {
-            width: 20em;
+            width: 30%;
         }
 
         .the-table td:nth-child(3), .the-table th:nth-child(3) {
-            width: 15em;
+            width: 30%;
         }
 
         .the-table td:nth-child(4), .the-table th:nth-child(4) {
-            width: 15em;
+            width: 30%;
         }
 
-    thead th {
+    th {
         white-space: nowrap;
     }
 
-        thead th a, tbody td a {
+        th a, td a {
             color: inherit;
         }
 </style>
 }
-<div class="fixed-headers birl_background border-primary">
+<div class="fixed-headers birl_background">
     <h3 class="text-center text-primary">Duplicate ISBN Report</h3>
-    <table class="table table-sm table-borderless the-table text-primary birl_background mb-0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Author</th>
-                <th>ISBN</th>
-            </tr>
-        </thead>
+    <table class="table table-sm the-table text-primary mb-0">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+        </tr>
     </table>
 </div>
 <partial name="_BasePagePartial" />
 <div class="scroll-area-1">
-    <table class="table table-sm table-borderless the-table text-primary birl_background mt-2">
-        <tbody>
-            @{
-                string rowStyle = "table-secondary";
-                string lastISBN = string.Empty;
+    <table class="table table-sm the-table text-primary mt-2">
+        @{
+            string rowStyle = "table-secondary";
+            string lastISBN = string.Empty;
 
-                if (Model.Items != null)
-                {
-                    var dBook = new Dictionary<string, string>
+            if (Model.Items != null)
             {
-            {"BookID", ""},
-            {"OwnerId", "" }
-            };
+                var dBook = new Dictionary<string, string>
+        {
+        {"BookID", ""},
+        {"OwnerId", "" }
+        };
 
-                    foreach (var item in Model.Items)
+                foreach (var item in Model.Items)
+                {
+                    dBook["BookID"] = item.Bookid.ToString();
+                    dBook["OwnerId"] = item.Ownerid;
+
+                    if (!item.Isbn.Equals(lastISBN))
                     {
-                        dBook["BookID"] = item.Bookid.ToString();
-                        dBook["OwnerId"] = item.Ownerid;
+                        rowStyle = rowStyle.Equals("table-primary") ? "table-secondary" : "table-primary";
 
-                        if (!item.Isbn.Equals(lastISBN))
-                        {
-                            rowStyle = rowStyle.Equals("table-primary") ? "table-secondary" : "table-primary";
-
-                        }
-                        <tr class="@rowStyle">
-                            <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                            <td>@item.Title</td>
-                            <td>@item.Authorname</td>
-                            <td>@item.Isbn</td>
-                        </tr>
-
-                        lastISBN = item.Isbn;
                     }
+                    <tr class="@rowStyle">
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                        <td>@item.Title</td>
+                        <td>@item.Authorname</td>
+                        <td>@item.Isbn</td>
+                    </tr>
+
+                    lastISBN = item.Isbn;
                 }
             }
-        </tbody>
+        }
     </table>
 </div>
 @section Scripts {

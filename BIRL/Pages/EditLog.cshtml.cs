@@ -67,6 +67,40 @@ public class EditLogModel : BasePageModel
         return RedirectToPage("/Index");
     }
 
+    public async Task<IActionResult> OnPostDeleteAsync()
+    {
+        if (!ModelState.IsValid)
+        {
+            return Page();
+        }
+
+        try
+        {
+            _context.Remove(TheEntry);
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            if (!await EntryExists())
+            {
+                ReportError($"Entry  with id: {TheEntry.Id} was deleted by another process.", ex.Message);
+                return Page();
+            }
+            else
+            {
+                throw;
+            }
+        }
+        catch (DbUpdateException ex)
+        {
+            ReportError(ex.Message, ex.InnerException.Message);
+
+            return Page();
+        }
+
+        return RedirectToPage("/Index");
+
+    }
 
     private async Task<bool> EntryExists()
     {

@@ -9,12 +9,6 @@
         color: inherit;
     }
 
-    .list-row tr {
-        border-style: solid;
-        border-width: 2px;
-        vertical-align: top;
-    }
-
     .genre-table {
     }
 
@@ -30,6 +24,15 @@
             width: 250px;
         }
 
+        .genre-table th {
+            border-bottom: solid 2px;
+        }
+
+    #tblGenres tr {
+        border-style: solid;
+        border-width: 2px;
+    }
+
 </style>
 }
 <div class="fixed-headers birl_background border-primary" style="width: 300px; left: 50%; margin-left: -150px;">
@@ -37,8 +40,8 @@
         <i class="fab fa-readme"></i> Add Genre
     </a>
     <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
-    <table style="width: 100%;" class="text-primary center genre-table">
-        <tr class="birl_background">
+    <table class="text-primary genre-table">
+        <tr>
             @{
                 string css;
             }
@@ -56,7 +59,7 @@
 </div>
 <partial name="_BasePagePartial" />
 <div class="scroll-area-1">
-    <table style="width: 300px;" class="text-dark center table table-sm list-row genre-table">
+    <table id="tblGenres" style="width: 300px;" class="text-dark center table table-sm genre-table">
         @{
             bool IsOdd = true;
             if (Model.genres != null)

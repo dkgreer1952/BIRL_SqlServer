@@ -18,6 +18,10 @@
         overflow: hidden;
     }
 
+        .the-table th {
+            border-bottom: solid 2px;
+        }
+
         /*Use fixed widths for both the column headers, and the data (tbody) columns*/
         .the-table td:nth-child(1), .the-table th:nth-child(1) {
             width: 3em;
@@ -70,6 +74,11 @@
         display: flex;
         flex-direction: row;
         justify-content: center;
+    }
+
+    #tblReport tr {
+        border-style: solid;
+        border-width: 2px;
     }
 
 </style>
@@ -182,7 +191,7 @@
 </div>
 <partial name="_BasePagePartial" />
 <div class="scroll-area-2 mt-1">
-    <table class="table table-sm the-table text-primary">
+    <table id="tblReport" class="table table-sm the-table text-primary">
         @{
             bool IsOdd = true;
             if (Model.Items != null)

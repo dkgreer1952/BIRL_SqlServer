@@ -18,6 +18,10 @@
         table-layout: fixed;
     }
 
+        .authors th {
+            border-bottom: solid 2px;
+        }
+
         .authors td:nth-child(1), .authors th:nth-child(1) {
             width: 4em;
         }
@@ -46,6 +50,11 @@
             width: 2em;
         }
 
+    #tblAuthors tr {
+        border-style: solid;
+        border-width: 2px;
+    }
+
     .row {
         width: 100%;
         display: flex;
@@ -55,7 +64,7 @@
 
 </style>
 }
-<div class="fixed-headers birl_background border-primary">
+<div class="fixed-headers birl_background">
     <form method="post" id="theForm" class="row row-cols-sm-auto mb-1 g-1 authors" >
         <div class="col">
             <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">

@@ -4,103 +4,133 @@
     ViewData["Title"] = "Authors";
 }
 @section styles {
-<style type="text/css">
-    th a, td a {
-        color: inherit;
-    }
-
-    .authors {
-        --thewidth: 55em;
-        width: 100%;
-        max-width: var(--thewidth);
-        margin-left: auto;
-        margin-right: auto;
-        table-layout: fixed;
-    }
-
-        .authors th {
-            border-bottom: solid 2px;
+    <style type="text/css">
+        th a, td a {
+            color: inherit;
         }
 
-        .authors td:nth-child(1), .authors th:nth-child(1) {
-            width: 4em;
+        .authors {
+            --thewidth: 55em;
+            width: 100%;
+            max-width: var(--thewidth);
+            margin-left: auto;
+            margin-right: auto;
+            table-layout: fixed;
         }
 
-        .authors td:nth-child(1) {
-            text-decoration: underline;
+            .authors th {
+                border-bottom: solid 2px;
+            }
+
+                .authors td:nth-child(1), .authors th:nth-child(1) {
+                    width: 4em;
+                }
+
+            .authors td:nth-child(1) {
+                text-decoration: underline;
+            }
+
+            .authors td:nth-child(2), .authors th:nth-child(2) {
+                width: 14em;
+            }
+
+            .authors td:nth-child(3), .authors th:nth-child(3) {
+                width: 5em;
+            }
+
+            .authors td:nth-child(4), .authors th:nth-child(4) {
+                width: 5em;
+            }
+
+            .authors td:nth-child(5), .authors th:nth-child(5) {
+                width: 25em;
+            }
+
+            .authors td:nth-child(6), .authors th:nth-child(6) {
+                width: 2em;
+            }
+
+        #tblAuthors tr {
+            border-style: solid;
+            border-width: 2px;
         }
 
-        .authors td:nth-child(2), .authors th:nth-child(2) {
-            width: 14em;
+        .row {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
         }
 
-        .authors td:nth-child(3), .authors th:nth-child(3) {
-            width: 5em;
+        .scroll-area {
+            position: relative;
+            top: 55px;
+            z-index: 1;
         }
 
-        .authors td:nth-child(4), .authors th:nth-child(4) {
-            width: 5em;
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 50px;
+                z-index: 1;
+            }
         }
 
-        .authors td:nth-child(5), .authors th:nth-child(5) {
-            width: 25em;
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 70px;
+                z-index: 1;
+            }
         }
 
-        .authors td:nth-child(6), .authors th:nth-child(6) {
-            width: 2em;
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 70px;
+                z-index: 1;
+            }
         }
 
-    #tblAuthors tr {
-        border-style: solid;
-        border-width: 2px;
-    }
-
-    .row {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-
-</style>
+    </style>
 }
-<div class="fixed-headers birl_background">
-    <form method="post" id="theForm" class="row row-cols-sm-auto mb-1 g-1 authors" >
-        <div class="col">
-            <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                <i class="fas fa-user-edit me-1"></i>Add Author
-            </a>
-        </div>
-        <div class="col hide-sm">
-            <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
-                <i class="fas fas fa-book fa-1x me-1"></i>Add Book
-            </a>
-        </div>
-        <div class="col hide-md">
-            <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
-        </div>
-        <div class="col">
-            <div class="search">
-                <input asp-for="Search" placeholder="Author Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
-                <input type="hidden" asp-for="sortOrder" />
+    <div class="fixed-headers birl_background">
+        <form method="post" id="theForm" class="row row-cols-sm-auto mb-1 g-1 authors">
+            <div class="col">
+                <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                    <i class="fas fa-user-edit me-1"></i>Add Author
+                </a>
             </div>
-        </div>
-        <div class="col hide-sm">
-            <label class='custom-checkbox' title="Do not limit records fetched">
-                <input type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
-                <span>Show All</span>
-            </label>
-        </div>
-        <div class="col hide-md">
-            <label class='custom-checkbox' title="Show only authors with references in the description">
-                <input type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
-                <span>Refs Only</span>
-            </label>
-        </div>
-    </form>
-    <table id="tblAuthorsHeader" class="text-primary authors">
-        @{
+            <div class="col hide-sm">
+                <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
+                    <i class="fas fas fa-book fa-1x me-1"></i>Add Book
+                </a>
+            </div>
+            <div class="col hide-md">
+                <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
+            </div>
+            <div class="col">
+                <div class="search">
+                    <input asp-for="Search" placeholder="Author Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
+                    <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+                    <input type="hidden" asp-for="sortOrder" />
+                </div>
+            </div>
+            <div class="col hide-sm">
+                <label class='custom-checkbox' title="Do not limit records fetched">
+                    <input type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
+                    <span>Show All</span>
+                </label>
+            </div>
+            <div class="col hide-md">
+                <label class='custom-checkbox' title="Show only authors with references in the description">
+                    <input type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
+                    <span>Refs Only</span>
+                </label>
+            </div>
+        </form>
+        <table id="tblAuthorsHeader" class="text-primary authors">
+            @{
             var d1 = new Dictionary<string, string>
         {
         {"sortOrder", ""},
@@ -146,8 +176,8 @@
         </tr>
     </table>
 </div>
-<partial name="_BasePagePartial" />
-<div class="scroll-area-1 mt-1">
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
     <table id="tblAuthors" class="table table-sm text-dark authors">
         @{
             bool IsOdd = true;
@@ -200,25 +230,25 @@
 </div>
 
 @section Scripts {
-<partial name="_LookUpsPartial" />
+    <partial name="_LookUpsPartial" />
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-    bcAuthorsRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    function CheckBoxClicked() {
-        $('#theForm').submit();
-    };
+        function CheckBoxClicked() {
+            $('#theForm').submit();
+        };
 
-</script>
+    </script>
 
 }

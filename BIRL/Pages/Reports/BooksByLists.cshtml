@@ -5,127 +5,157 @@
 }
 
 @section styles {
-<style type="text/css">
+    <style type="text/css">
 
-    .the-table {
-        --table-width: 55em; /* Sum of column widths*/
-        max-width: var(--table-width);
-        width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-        overflow: hidden;
-    }
-
-        .the-table th {
-            border-bottom: solid 2px;
+        .the-table {
+            --table-width: 55em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
         }
 
-        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-        .the-table td:nth-child(1), .the-table th:nth-child(1) {
-            width: 3em;
+            .the-table th {
+                border-bottom: solid 2px;
+            }
+
+                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                    width: 3em;
+                }
+
+            .the-table td:nth-child(1) {
+                text-decoration: underline;
+            }
+
+            .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                width: 10em;
+            }
+
+            .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                width: 8em;
+            }
+
+            .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                width: 5em;
+                text-align: center;
+            }
+
+            .the-table td:nth-child(5), .the-table th:nth-child(5) {
+                width: 4em;
+                text-align: right;
+                padding-right: 2em;
+            }
+
+
+            .the-table td:nth-child(6), .the-table th:nth-child(6) {
+                width: 3em;
+                text-align: center;
+            }
+
+            .the-table td:nth-child(7), .the-table th:nth-child(7) {
+                width: 3em;
+                text-align: center;
+            }
+
+        th {
+            white-space: nowrap;
         }
 
-        .the-table td:nth-child(1) {
-            text-decoration: underline;
+            th a, td a {
+                color: inherit;
+            }
+
+        .row {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
         }
 
-        .the-table td:nth-child(2), .the-table th:nth-child(2) {
-            width: 10em;
+        #tblReport tr {
+            border-style: solid;
+            border-width: 2px;
         }
 
-        .the-table td:nth-child(3), .the-table th:nth-child(3) {
-            width: 8em;
+        .scroll-area {
+            position: relative;
+            top: 120px;
+            z-index: 1;
         }
 
-        .the-table td:nth-child(4), .the-table th:nth-child(4) {
-            width: 5em;
-            text-align: center;
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 95px;
+                z-index: 1;
+            }
         }
 
-        .the-table td:nth-child(5), .the-table th:nth-child(5) {
-            width: 4em;
-            text-align: right;
-            padding-right: 2em;
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 110px;
+                z-index: 1;
+            }
         }
 
-
-        .the-table td:nth-child(6), .the-table th:nth-child(6) {
-            width: 3em;
-            text-align: center;
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 115px;
+                z-index: 1;
+            }
         }
 
-        .the-table td:nth-child(7), .the-table th:nth-child(7) {
-            width: 3em;
-            text-align: center;
-        }
-
-    th {
-        white-space: nowrap;
-    }
-
-        th a, td a {
-            color: inherit;
-        }
-
-    .row {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-    }
-
-    #tblReport tr {
-        border-style: solid;
-        border-width: 2px;
-    }
-
-</style>
+    </style>
 
 }
-<div class="fixed-headers birl_background border-primary">
-    <div class="row mb-1 the-table">
-        <div class="col-sm">
-            <h3 class="text-center text-primary">Books By Lists Report</h3>
-            <div class="text-center">
-                <span class="badge badge-info rounded-pill bg-info px-3" style="font-size: medium; ">@Model.numBooks books found</span>
+    <div class="fixed-headers birl_background border-primary">
+        <div class="row mb-1 the-table">
+            <div class="col-sm">
+                <h3 class="text-center text-primary">Books By Lists Report</h3>
+                <div class="text-center">
+                    <span class="badge badge-info rounded-pill bg-info px-3" style="font-size: medium; ">@Model.numBooks books found</span>
+                </div>
+            </div>
+            <div class="col-sm">
+                <form method="post" id="theForm">
+                    <div class="text-primary">
+                        <input type="image" asp-page-handler="Export" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
+                        <label class='custom-checkbox' title="Only books not yet acquired">
+                            <input type="checkbox" asp-for="chkDontHave" onclick="CheckBoxClicked();" />
+                            <span>Don't Have</span>
+                        </label>
+                        <label class='custom-checkbox' title="Only books not yet read">
+                            <input type="checkbox" asp-for="chkNotRead" onclick="CheckBoxClicked();" />
+                            <span>Not Read</span>
+                        </label>
+                        <label style="white-space: nowrap;" title="Only books on at least this many lists">
+                            On Lists:
+                            <select asp-for="NumLists" onchange="CheckBoxClicked();" class="form-control form-control-sm rounded" style="width:3em; display:inline;">
+                                <option>0</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option>10</option>
+                            </select>
+                        </label>
+                    </div>
+                </form>
             </div>
         </div>
-        <div class="col-sm">
-            <form method="post" id="theForm">
-                <div class="text-primary">
-                    <input type="image" asp-page-handler="Export" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
-                    <label class='custom-checkbox' title="Only books not yet acquired">
-                        <input type="checkbox" asp-for="chkDontHave" onclick="CheckBoxClicked();" />
-                        <span>Don't Have</span>
-                    </label>
-                    <label class='custom-checkbox' title="Only books not yet read">
-                        <input type="checkbox" asp-for="chkNotRead" onclick="CheckBoxClicked();" />
-                        <span>Not Read</span>
-                    </label>
-                    <label style="white-space: nowrap;" title="Only books on at least this many lists">
-                        On Lists:
-                        <select asp-for="NumLists" onchange="CheckBoxClicked();" class="form-control form-control-sm rounded" style="width:3em; display:inline;">
-                            <option>0</option>
-                            <option>1</option>
-                            <option>2</option>
-                            <option>3</option>
-                            <option>4</option>
-                            <option>5</option>
-                            <option>6</option>
-                            <option>7</option>
-                            <option>8</option>
-                            <option>9</option>
-                            <option>10</option>
-                        </select>
-                    </label>
-                </div>
-            </form>
-        </div>
-    </div>
-    <table class="table table-sm the-table text-primary mb-0">
-        @{
+        <table class="table table-sm the-table text-primary mb-0">
+            @{
             var d1 = new Dictionary<string, string> {
         {"chkDontHave", Model.chkDontHave.ToString() },
         {"chkNotRead", Model.chkNotRead.ToString() },
@@ -189,8 +219,8 @@
         </tr>
     </table>
 </div>
-<partial name="_BasePagePartial" />
-<div class="scroll-area-2 mt-1">
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm the-table text-primary">
         @{
             bool IsOdd = true;
@@ -233,29 +263,29 @@
     </table>
 </div>
 @section Scripts {
-<partial name="_LookUpsPartial" />
+    <partial name="_LookUpsPartial" />
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
-    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
 
-    bcBooksRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcBooksRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcBookListRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcBookListRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    function CheckBoxClicked() {
-        $('#theForm').submit();
-    };
+        function CheckBoxClicked() {
+            $('#theForm').submit();
+        };
 
-</script>
+    </script>
 }

@@ -4,76 +4,106 @@
     ViewData["Title"] = "Books By Author";
 }
 @section styles {
-<style type="text/css">
+    <style type="text/css">
 
-    .the-table {
-        --table-width: 38em; /* Sum of column widths*/
-        max-width: var(--table-width);
-        width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-        overflow: hidden;
-    }
-
-        .the-table th {
-            border-bottom: solid 2px;
+        .the-table {
+            --table-width: 38em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
         }
 
-        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-        .the-table td:nth-child(1), .the-table th:nth-child(1) {
-            width: 40%;
+            .the-table th {
+                border-bottom: solid 2px;
+            }
+
+                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                    width: 40%;
+                }
+
+                .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                    width: 20%;
+                    text-align: right;
+                }
+
+            .the-table td:nth-child(2) {
+                text-decoration: underline;
+            }
+
+            .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                width: 20%;
+                text-align: right;
+            }
+
+            .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                width: 20%;
+                text-align: right;
+            }
+
+        th {
+            white-space: nowrap;
         }
 
-        .the-table td:nth-child(2), .the-table th:nth-child(2) {
-            width: 20%;
-            text-align: right;
+            th a, td a {
+                color: inherit;
+            }
+
+        #tblReport tr {
+            border-style: solid;
+            border-width: 2px;
         }
 
-        .the-table td:nth-child(2) {
-            text-decoration: underline;
+        .scroll-area {
+            position: relative;
+            top: 85px;
+            z-index: 1;
         }
 
-        .the-table td:nth-child(3), .the-table th:nth-child(3) {
-            width: 20%;
-            text-align: right;
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 90px;
+                z-index: 1;
+            }
         }
 
-        .the-table td:nth-child(4), .the-table th:nth-child(4) {
-            width: 20%;
-            text-align: right;
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 70px;
+                z-index: 1;
+            }
         }
 
-    th {
-        white-space: nowrap;
-    }
-
-        th a, td a {
-            color: inherit;
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 110px;
+                z-index: 1;
+            }
         }
 
-    #tblReport tr {
-        border-style: solid;
-        border-width: 2px;
-    }
-
-</style>
+    </style>
 
 }
-<div class="fixed-headers birl_background border-primary">
-    <div class="the-table">
-        <form method="post" id="theForm" class="float-end">
-            <input type="image" asp-page-handler="Export" class="ExcelButton hide-sm" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
-        </form>
-        <h3 class="text-center text-primary">Books by Author Report</h3>
-        <div class="text-center">
-            <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-info px-4" style="font-size: medium;">@Model.NumAuthors authors found</span>
+    <div class="fixed-headers birl_background border-primary">
+        <div class="the-table">
+            <form method="post" id="theForm" class="float-end">
+                <input type="image" asp-page-handler="Export" class="ExcelButton hide-sm" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
+            </form>
+            <h3 class="text-center text-primary">Books by Author Report</h3>
+            <div class="text-center">
+                <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-info px-4" style="font-size: medium;">@Model.NumAuthors authors found</span>
+            </div>
         </div>
-    </div>
-    <table class="table table-sm the-table text-primary mb-0">
-        <tr>
-            @{
+        <table class="table table-sm the-table text-primary mb-0">
+            <tr>
+                @{
                 string css;
             }
             @if (@Model.sortOrder == BooksByAuthorModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksByAuthorModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
@@ -96,8 +126,8 @@
         </tr>
     </table>
 </div>
-<partial name="_BasePagePartial" />
-<div class="scroll-area-1 mt-5">
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-borderless the-table text-primary birl_background">
         @{
             bool IsOdd = true;
@@ -131,23 +161,23 @@
 
 @section Scripts {
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
-    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcAuthorsRefresh.onmessage = function Refresh(msg) {
-    location.reload();
-    };
+        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcBooksRefresh.onmessage = function Refresh(msg) {
-    location.reload();
-    };
+        bcBooksRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-</script>
+    </script>
 }

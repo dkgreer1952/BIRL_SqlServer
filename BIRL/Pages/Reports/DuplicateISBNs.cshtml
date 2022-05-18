@@ -4,74 +4,104 @@
     ViewData["Title"] = "Duplicate ISBNs";
 }
 @section styles {
-<style type="text/css">
+    <style type="text/css">
 
-    .the-table {
-        --table-width: 55em; /* Sum of column widths*/
-        max-width: var(--table-width);
-        width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-        overflow: hidden;
-    }
-
-        .the-table th {
-            border-bottom: solid 2px;
+        .the-table {
+            --table-width: 55em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
         }
 
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .the-table td:nth-child(1), .the-table th:nth-child(1) {
-                width: 10%;
+            .the-table th {
+                border-bottom: solid 2px;
             }
 
-        .the-table td:nth-child(1) {
-            text-decoration: underline;
+                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                    width: 10%;
+                }
+
+            .the-table td:nth-child(1) {
+                text-decoration: underline;
+            }
+
+            .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                width: 30%;
+            }
+
+            .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                width: 30%;
+            }
+
+            .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                width: 30%;
+            }
+
+        th {
+            white-space: nowrap;
         }
 
-        .the-table td:nth-child(2), .the-table th:nth-child(2) {
-            width: 30%;
+            th a, td a {
+                color: inherit;
+            }
+
+        #tblReport tr {
+            border-style: solid;
+            border-width: 2px;
         }
 
-        .the-table td:nth-child(3), .the-table th:nth-child(3) {
-            width: 30%;
+        .scroll-area {
+            position: relative;
+            top: 55px;
+            z-index: 1;
         }
 
-        .the-table td:nth-child(4), .the-table th:nth-child(4) {
-            width: 30%;
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 60px;
+                z-index: 1;
+            }
         }
 
-    th {
-        white-space: nowrap;
-    }
-
-        th a, td a {
-            color: inherit;
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 75px;
+                z-index: 1;
+            }
         }
 
-    #tblReport tr {
-        border-style: solid;
-        border-width: 2px;
-    }
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 80px;
+                z-index: 1;
+            }
+        }
 
-</style>
+    </style>
 }
-<div class="fixed-headers birl_background">
-    <h3 class="text-center text-primary">Duplicate ISBN Report</h3>
-    <table class="table table-sm the-table text-primary mb-0">
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>ISBN</th>
-        </tr>
-    </table>
-</div>
-<partial name="_BasePagePartial" />
-<div class="scroll-area-1">
-    <table id="tblReport" class="table table-sm the-table text-primary mt-2">
-        @{
+    <div class="fixed-headers birl_background">
+        <h3 class="text-center text-primary">Duplicate ISBN Report</h3>
+        <table class="table table-sm the-table text-primary mb-0">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table id="tblReport" class="table table-sm the-table text-primary mt-2">
+            @{
             string rowStyle = "table-secondary";
             string lastISBN = string.Empty;
 
@@ -108,18 +138,18 @@
 </div>
 @section Scripts {
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
-    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcBooksRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcBooksRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-</script>
+    </script>
 }

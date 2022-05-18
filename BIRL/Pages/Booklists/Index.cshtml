@@ -4,83 +4,113 @@
     ViewData["Title"] = "BookLists";
 }
 @section styles {
-<style type="text/css">
-    th a, td a {
-        color: inherit;
-    }
+    <style type="text/css">
+        th a, td a {
+            color: inherit;
+        }
 
-    .fixed {
-        position: fixed;
-        top: 50px;
-        z-index: 2;
-        padding: 5px;
-    }
-
-
-    @@media (min-width: 768px) {
         .fixed {
             position: fixed;
-            top: 60px;
+            top: 50px;
             z-index: 2;
             padding: 5px;
         }
-    }
 
-    .booklist {
-        --thewidth: 65em;
-        width: 100%;
-        max-width: var(--thewidth);
-        margin-left: auto;
-        margin-right: auto;
-        z-index: 1;
-    }
 
-    .booklist th {
-        border-bottom: solid 2px;
-    }
+        @@media (min-width: 768px) {
+            .fixed {
+                position: fixed;
+                top: 60px;
+                z-index: 2;
+                padding: 5px;
+            }
+        }
 
-    .booklist td:nth-child(1), .booklist th:nth-child(1) {
-        width: 5em;
-    }
+        .booklist {
+            --thewidth: 65em;
+            width: 100%;
+            max-width: var(--thewidth);
+            margin-left: auto;
+            margin-right: auto;
+            z-index: 1;
+        }
 
-    .booklist td:nth-child(1) {
-        text-decoration: underline;
-    }
+            .booklist th {
+                border-bottom: solid 2px;
+            }
 
-    .booklist td:nth-child(2), .booklist th:nth-child(2) {
-        width: 12em;
-    }
+                .booklist td:nth-child(1), .booklist th:nth-child(1) {
+                    width: 5em;
+                }
 
-    .booklist td:nth-child(3), .booklist th:nth-child(3) {
-        width: 37em;
-    }
+            .booklist td:nth-child(1) {
+                text-decoration: underline;
+            }
 
-    .booklist td:nth-child(4), .booklist th:nth-child(4) {
-        width: 9em;
-        text-align: right;
-    }
+            .booklist td:nth-child(2), .booklist th:nth-child(2) {
+                width: 12em;
+            }
 
-    .booklist td:nth-child(5), .booklist th:nth-child(5) {
-        width: 2em;
-    }
+            .booklist td:nth-child(3), .booklist th:nth-child(3) {
+                width: 37em;
+            }
 
-    #tblBookList tr {
-        border-style: solid;
-        border-width: 2px;
-        vertical-align: top;
-    }
+            .booklist td:nth-child(4), .booklist th:nth-child(4) {
+                width: 9em;
+                text-align: right;
+            }
 
-</style>
+            .booklist td:nth-child(5), .booklist th:nth-child(5) {
+                width: 2em;
+            }
+
+        #tblBookList tr {
+            border-style: solid;
+            border-width: 2px;
+            vertical-align: top;
+        }
+
+        .scroll-area {
+            position: relative;
+            top: 55px;
+            z-index: 1;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 50px;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 70px;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 70px;
+                z-index: 1;
+            }
+        }
+
+    </style>
 }
-<div class="booklist">
-    <div class="fixed birl_background border-primary ">
-        <span class="badge badge-info rounded-pill bg-info float-end" style="font-size: medium;">@Model.NumLists Booklists</span>
-        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-            <i class="fas fa-clipboard-list"></i> Add Book List
-        </a>
-        <table ID="tblBookListHeader" class="text-primary center booklist">
-            <tr class="birl_background">
-                @{
+    <div class="booklist">
+        <div class="fixed birl_background border-primary ">
+            <span class="badge badge-info rounded-pill bg-info float-end" style="font-size: medium;">@Model.NumLists Booklists</span>
+            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                <i class="fas fa-clipboard-list"></i> Add Book List
+            </a>
+            <table ID="tblBookListHeader" class="text-primary center booklist">
+                <tr class="birl_background">
+                    @{
                     string css;
                 }
                 @if (@Model.sortOrder == ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
@@ -103,8 +133,8 @@
             </tr>
         </table>
     </div>
-    <partial name="_BasePagePartial" />
-    <div class="scroll-area-1">
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
         <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
             @{
                 bool IsOdd = true;
@@ -156,23 +186,23 @@
     </div>
 </div>
 @section Scripts {
-<script type="text/javascript">
-    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
-    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    <script type="text/javascript">
+        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-    bcBookListRefresh.onmessage = function RefreshBookList(msg) {
-        location.reload();
-    };
+        bcBookListRefresh.onmessage = function RefreshBookList(msg) {
+            location.reload();
+        };
 
-    bcBooksRefresh.onmessage = function RefreshBooks(msg) {
-        location.reload();
-    };
+        bcBooksRefresh.onmessage = function RefreshBooks(msg) {
+            location.reload();
+        };
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-</script>
+    </script>
 
 }

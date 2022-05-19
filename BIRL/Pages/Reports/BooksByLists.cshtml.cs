@@ -175,7 +175,7 @@ public class BooksByListsModel : BasePageModel
     {
         await OnGetAsync(); //Get the data
 
-        return File(Export.ExportExcel(Items, _context, User.Identity.Name),
+        return File(Export.ExportExcel(Items, _context, User.Identity.Name, "Books by Lists"),
             Export.MIMETypes.Spreadsheet,
             "BooksByLists.xlsx");
     }

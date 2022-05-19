@@ -8,7 +8,7 @@ using BIRL.Pages.Books;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections;
-using System.Data.Common;
+using NPOI.HSSF.UserModel;
 
 
 namespace BIRL.Pages.Reports;
@@ -46,7 +46,7 @@ public static class Export
         public const string Spreadsheet = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         public const string XMLFile = "application/xhtml+xml";
     }
-    public static MemoryStream ExportExcel(BookEx[] books, BIRLContext _context, string user = "BIRL")
+    public static MemoryStream ExportExcel(BookEx[] books, BIRLContext _context, string user = "BIRL", string Header = "")
     {
         //This array sets the order of the columns
         var Columns = new string[]
@@ -112,7 +112,6 @@ public static class Export
 
         ISheet excelSheet = workbook.CreateSheet("Booklist");
 
-
         //This hash table is used to look up the column numbers by column name
         Hashtable ColHash = new();
         IRow HeaderRow = excelSheet.CreateRow(0);
@@ -175,6 +174,12 @@ public static class Export
 
             col++;
         }
+
+        excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+        excelSheet.PrintSetup.Landscape = true;
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, col);
 
         int r = 1;
 
@@ -302,7 +307,7 @@ public static class Export
 
         return outstream;
     }
-    public static MemoryStream ExportExcel(BooksByListsItem[] books, BIRLContext _context, string user = "BIRL")
+    public static MemoryStream ExportExcel(BooksByListsItem[] books, BIRLContext _context, string user = "BIRL", string Header = "")
     {
         //This array sets the order of the columns
         var Columns = new string[]
@@ -383,6 +388,12 @@ public static class Export
             col++;
         }
 
+        excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+        excelSheet.PrintSetup.Landscape = true;
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, col);
+
         int r = 1;
 
         ICell cell;
@@ -452,7 +463,7 @@ public static class Export
         return outstream;
 
     }
-    public static MemoryStream ExportExcel(BooksByAuthorItems[] Items, string user = "BIRL")
+    public static MemoryStream ExportExcel(BooksByAuthorItems[] Items, string user = "BIRL", string Header = "")
     {
         if (Items == null || Items.Length == 0)
         {
@@ -473,9 +484,9 @@ public static class Export
         ICellStyle VertStyle = workbook.CreateCellStyle();
         VertStyle.VerticalAlignment = VerticalAlignment.Top;
 
-        ICellStyle centerStyle = workbook.CreateCellStyle();
-        centerStyle.Alignment = HorizontalAlignment.Center;
-        centerStyle.VerticalAlignment = VerticalAlignment.Top;
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.Alignment = HorizontalAlignment.Right;
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
 
         ICellStyle WrapStyle = workbook.CreateCellStyle();
         WrapStyle.WrapText = true;
@@ -483,11 +494,22 @@ public static class Export
 
         excelSheet.SetColumnWidth(0, 20 * 256);
 
+        ICell cell;
+
         IRow HeaderRow = excelSheet.CreateRow(0);
         HeaderRow.CreateCell(0).SetCellValue("Author");
-        HeaderRow.CreateCell(1).SetCellValue("# Books");
-        HeaderRow.CreateCell(2).SetCellValue("Have");
-        HeaderRow.CreateCell(3).SetCellValue("Read");
+
+        cell = HeaderRow.CreateCell(1);
+        cell.SetCellValue("# Books");
+        cell.CellStyle = rightStyle;
+
+        cell = HeaderRow.CreateCell(2);
+        cell.SetCellValue("Have");
+        cell.CellStyle = rightStyle;
+
+        cell = HeaderRow.CreateCell(3);
+        cell.SetCellValue("Read");
+        cell.CellStyle = rightStyle;
 
         excelSheet.CreateFreezePane(1, 1);
 
@@ -515,6 +537,12 @@ public static class Export
 
             r++;
         }
+
+        excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+        excelSheet.PrintSetup.Landscape = true;
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 3);
 
         MemoryStream memory = new();
 
@@ -846,7 +874,7 @@ public class GenresExport
     }
 
 }
-public class BooksExport 
+public class BooksExport
 {
     public int Bookid;
     public string Title;
@@ -896,18 +924,18 @@ public class BooksExport
 
         Authors = new();
 
-        foreach(var author in book.BooksAuthorsLinks)
+        foreach (var author in book.BooksAuthorsLinks)
         {
             Authors.Add(new AuthorsExport
             {
                 Authorid = author.Author.AuthorId,
-                Authorname = author.Author.AuthorName           
+                Authorname = author.Author.AuthorName
             });
         }
 
         Booklists = new();
 
-        foreach(var list in book.BooksListsLinks)
+        foreach (var list in book.BooksListsLinks)
         {
             Booklists.Add(new BookListsExport
             {
@@ -919,7 +947,7 @@ public class BooksExport
 
         Genres = new();
 
-        foreach(var genre in book.BooksGenreLinks)
+        foreach (var genre in book.BooksGenreLinks)
         {
             Genres.Add(new GenresExport
             {
@@ -934,7 +962,7 @@ public class BooksExport
 
         StringBuilder sbAuthors = new();
 
-        foreach (var author in Authors )
+        foreach (var author in Authors)
         {
             sbAuthors.Append($"{author.Authorname}; ");
         }

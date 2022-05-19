@@ -558,7 +558,9 @@ public class BooksModel : BasePageModel
                 }
             }
 
-            return File(Export.ExportExcel(books, _context, User.Identity.Name),
+            string header = !string.IsNullOrEmpty(FilterDescription) ? FilterDescription : SelectedFilter;
+
+            return File(Export.ExportExcel(books, _context, User.Identity.Name, header),
                 Export.MIMETypes.Spreadsheet,
                 "BookList.xlsx");
         }

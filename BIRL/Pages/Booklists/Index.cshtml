@@ -110,33 +110,26 @@
             </a>
             <table ID="tblBookListHeader" class="text-primary center booklist">
                 <tr class="birl_background">
-                    @{
-                    string css;
-                }
-                @if (@Model.sortOrder == ColSort.ListId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.ListId_Desc_Sort) { css = "coldesc"; } else css = null;
-                <th class="@css">
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.ListName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.ListName_Desc_Sort) { css = "coldesc"; } else css = null;
-                <th class="@css">
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.Description_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.Description_Desc_Sort) { css = "coldesc"; } else css = null;
-                <th class="@css">
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
-                </th>
-                @if (@Model.sortOrder == ColSort.NumBooks_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.NumBooks_Desc_Sort) { css = "coldesc"; } else css = null;
-                <th class="@css">
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
-                </th>
-                <th></th>
-            </tr>
-        </table>
-    </div>
-    <div class="scroll-area">
-        <partial name="_BasePagePartial" />
-        <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
-            @{
+                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
+                    </th>
+                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.ListName_Asc_Sort, IndexModel.ColSort.ListName_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
+                    </th>
+                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
+                    </th>
+                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
+                    </th>
+                    <th></th>
+                </tr>
+            </table>
+        </div>
+        <div class="scroll-area">
+            <partial name="_BasePagePartial" />
+            <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
+                @{
                 bool IsOdd = true;
                 if (Model.booklists != null)
                 {

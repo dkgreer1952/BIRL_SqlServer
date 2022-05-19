@@ -118,4 +118,12 @@ public class BasePageModel : PageModel
     {
         IsDirty = true;
     }
+
+    public string SortIndicator(string order, string asc, string desc)
+    {
+        if (order == asc) return "colasc";
+        else if (order == desc) return "coldesc";
+        else return string.Empty;
+    }
+
 }

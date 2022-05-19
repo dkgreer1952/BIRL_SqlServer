@@ -4,161 +4,161 @@
     ViewData["Title"] = Model.PageTitle;
 }
 @section styles {
-<style type="text/css">
-    /* Rank column is hidden by default.  It is shown only when Booklist is passed */
-    th.rank, td.rank {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-
-    thead th {
-        vertical-align: bottom;
-    }
-
-        thead th a, tbody td a {
-            color: inherit;
+    <style type="text/css">
+        /* Rank column is hidden by default.  It is shown only when Booklist is passed */
+        th.rank, td.rank {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
         }
 
-    tbody tr {
-        border-style: solid;
-        border-width: 2px;
-    }
-
-    .book_headers {
-        width: 100%;
-        table-layout: fixed;
-    }
-
-        .book_headers th {
-            border-bottom: solid 2px;
+        thead th {
+            vertical-align: bottom;
         }
 
-            .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+            thead th a, tbody td a {
+                color: inherit;
+            }
+
+        tbody tr {
+            border-style: solid;
+            border-width: 2px;
+        }
+
+        .book_headers {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .book_headers th {
+                border-bottom: solid 2px;
+            }
+
+                .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+                    width: 3em;
+                }
+
+            .book_headers td:nth-child(1) {
+                text-decoration: underline;
+            }
+
+            .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
+                width: 12em;
+            }
+
+                .book_headers td:nth-child(2) > a {
+                    white-space: pre-line;
+                }
+
+            .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
+                width: 8em;
+            }
+
+            .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
+                width: 7em;
+            }
+
+            .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
+                width: 5em;
+                overflow: hidden;
+            }
+
+            .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
+                width: 1.5em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(6) {
+                border-left: 1px solid gray;
+            }
+
+            .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
+                width: 1.5em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(7) {
+                border-left: 1px solid gray;
+            }
+
+            .book_headers td:nth-child(8), .book_headers th:nth-child(8) {
+                width: 1.5em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(8) {
+                border-left: 1px solid gray;
+            }
+
+            .book_headers td:nth-child(9), .book_headers th:nth-child(9) {
+                width: 1.5em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(9) {
+                border-left: 1px solid gray;
+                border-right: 1px solid gray;
+            }
+
+            .book_headers td:nth-child(10), .book_headers th:nth-child(10) {
+                width: 6em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(11), .book_headers th:nth-child(11) {
+                width: 6em;
+                text-align: center;
+            }
+
+            .book_headers td:nth-child(12), .book_headers th:nth-child(12) {
                 width: 3em;
+                text-align: right;
+                padding-right: 10px;
             }
 
-        .book_headers td:nth-child(1) {
-            text-decoration: underline;
-        }
-
-        .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
-            width: 12em;
-        }
-
-            .book_headers td:nth-child(2) > a {
-                white-space: pre-line;
+            .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
+                width: 1.5em;
             }
 
-        .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
-            width: 8em;
-        }
 
-        .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
-            width: 7em;
-        }
+            /*Show multiple author and genre links on separate lines*/
+            .book_headers td > a {
+                display: block;
+            }
 
-        .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
-            width: 5em;
-            overflow: hidden;
-        }
-
-        .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
-            width: 1.5em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(6) {
-            border-left: 1px solid gray;
-        }
-
-        .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
-            width: 1.5em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(7) {
-            border-left: 1px solid gray;
-        }
-
-        .book_headers td:nth-child(8), .book_headers th:nth-child(8) {
-            width: 1.5em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(8) {
-            border-left: 1px solid gray;
-        }
-
-        .book_headers td:nth-child(9), .book_headers th:nth-child(9) {
-            width: 1.5em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(9) {
-            border-left: 1px solid gray;
-            border-right: 1px solid gray;
-        }
-
-        .book_headers td:nth-child(10), .book_headers th:nth-child(10) {
-            width: 6em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(11), .book_headers th:nth-child(11) {
-            width: 6em;
-            text-align: center;
-        }
-
-        .book_headers td:nth-child(12), .book_headers th:nth-child(12) {
-            width: 3em;
-            text-align: right;
-            padding-right: 10px;
-        }
-
-        .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
-            width: 1.5em;
-        }
-
-
-        /*Show multiple author and genre links on separate lines*/
-        .book_headers td > a {
-            display: block;
-        }
-
-    .scroll-area {
-        position: relative;
-        top: 85px;
-    }
-
-    @@media (min-width: 768px) {
         .scroll-area {
             position: relative;
-            top: 98px;
+            top: 85px;
         }
-    }
-</style>
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 98px;
+            }
+        }
+    </style>
 }
-<div class="fixed-headers birl_background border-primary" style="width:100%;">
-    <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded"><i class="fas fa-book fa-1x"></i> Add Book</a>
-    <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm"><i class="fas fa-user-edit"></i> Add Author</a>
-    <div class="float-end">
-        <form method="post" id="formSearch">
-            <div class="me-3 float-start">
-                <div class="search">
-                    <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                    <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
-                    <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
-                    <input type="hidden" asp-for="sortOrder" />
+    <div class="fixed-headers birl_background border-primary" style="width:100%;">
+        <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded"><i class="fas fa-book fa-1x"></i> Add Book</a>
+        <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm"><i class="fas fa-user-edit"></i> Add Author</a>
+        <div class="float-end">
+            <form method="post" id="formSearch">
+                <div class="me-3 float-start">
+                    <div class="search">
+                        <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
+                        <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+                        <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
+                        <input type="hidden" asp-for="sortOrder" />
+                    </div>
                 </div>
-            </div>
-        </form>
-    </div>
-    <div style="width: 100%; clear: both; text-align: center;">
-        <span class="badge badge-info rounded-pill mt-1 bg-info float-end hide-sm" Style="font-size: medium;">@Model.NumBooks Books</span>
-        @{
+            </form>
+        </div>
+        <div style="width: 100%; clear: both; text-align: center;">
+            <span class="badge badge-info rounded-pill mt-1 bg-info float-end hide-sm" Style="font-size: medium;">@Model.NumBooks Books</span>
+            @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
                 <span class="badge badge-info rounded-pill mt-1 bg-info" Style="font-size: medium;">@Model.FilterDescription</span>
@@ -185,69 +185,80 @@
 
             <tr>
                 @{
-                    string css;
                     string rankclass = Model.Listid.Equals(0) ? "rank" : string.Empty;
                 }
-                @if (@Model.sortOrder == BooksModel.ColSort.BookID_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.BookID_Desc_Sort) { css = "coldesc"; } else css = null;
                 @{
                     d1["sortOrder"] = @Model.BookIDSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1">ID</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Title_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Title_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class=@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.BookID_Asc_Sort, BooksModel.ColSort.BookID_Desc_Sort)>
+                    <a asp-page="./Index" asp-all-route-data="d1">ID</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.TitleSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1">Title</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Author_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Author_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class=@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Title_Asc_Sort, BooksModel.ColSort.Title_Desc_Sort)>
+                    <a asp-page="./Index" asp-all-route-data="d1">Title</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.AuthorSort;
                 }
-                <th class="@css"><a asp-page="./Index" asp-all-route-data="d1">Author</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Genre_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Genre_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class=@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Author_Asc_Sort, BooksModel.ColSort.Author_Desc_Sort)>
+                    <a asp-page="./Index" asp-all-route-data="d1">Author</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.GenreSort;
                 }
-                <th class="@css hide-sm"><a asp-page="./Index" asp-all-route-data="d1">Genre</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Published_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Published_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Genre_Asc_Sort, BooksModel.ColSort.Genre_Desc_Sort) hide-sm">
+                    <a asp-page="./Index" asp-all-route-data="d1">Genre</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.PublishedSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1">Published</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Hardcover_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Published_Asc_Sort, BooksModel.ColSort.Published_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1">Published</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.HardcoverSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">H</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Paperback_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Paperback_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Hardcover_Asc_Sort, BooksModel.ColSort.Hardcover_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">H</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.PaperbackSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" title="Paperback">P</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Kindle_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Kindle_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Paperback_Asc_Sort, BooksModel.ColSort.Paperback_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">P</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.KindleSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" title="Kindle">K</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Nook_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Nook_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Kindle_Asc_Sort, BooksModel.ColSort.Kindle_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">K</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.NookSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1" title="Nook">N</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Acquired_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Acquired_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Nook_Asc_Sort, BooksModel.ColSort.Nook_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1" title="Nook">N</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.AcquiredSort;
                 }
-                <th class="@css hide-md"><a asp-page="./Index" asp-all-route-data="d1">Acquired</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Read_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Read_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Acquired_Asc_Sort, BooksModel.ColSort.Acquired_Desc_Sort) hide-md">
+                    <a asp-page="./Index" asp-all-route-data="d1">Acquired</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.ReadSort;
                 }
-                <th class="@css hide-md "><a asp-page="./Index" asp-all-route-data="d1">Read</a></th>
-                @if (@Model.sortOrder == BooksModel.ColSort.Rank_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == BooksModel.ColSort.Rank_Desc_Sort) { css = "coldesc"; } else css = null;
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Read_Asc_Sort, BooksModel.ColSort.Read_Desc_Sort) hide-md ">
+                    <a asp-page="./Index" asp-all-route-data="d1">Read</a>
+                </th>
                 @{
                     d1["sortOrder"] = @Model.RankSort;
                 }
-                <th class="@css @rankclass"><a asp-page="./Index" asp-all-route-data="d1">Rank</a></th>
+                <th class="@Model.SortIndicator(Model.sortOrder, BooksModel.ColSort.Rank_Asc_Sort, BooksModel.ColSort.Rank_Desc_Sort) @rankclass">
+                    <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
+                </th>
                 <th></th>
             </tr>
         </thead>
@@ -380,172 +391,172 @@
 </div>
 
 @section Scripts {
-<partial name="_LookUpsPartial" />
+    <partial name="_LookUpsPartial" />
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-    var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
+        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-    $(document).ready(function () {
-        $('[data-bs-toggle="tooltip"]').tooltip();
-    });
+        $(document).ready(function() {
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        });
 
-    $(function () {
-        $('[data-bs-toggle="popover"]').popover()
-    });
+        $(function() {
+            $('[data-bs-toggle="popover"]').popover()
+        });
 
-    bcBooksRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcBooksRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcAuthorsRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcGenreRefresh.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcGenreRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    bcDataOwnerChanged.onmessage = function Refresh(msg) {
-        location.reload();
-    };
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
 
-    function FilterSelected() {
-        $('#formFilter').submit();
-    };
-    /* Rank column is hidden by default.  It is shown only when Booklist is passed */
-    th.rank, td.rank {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
+        function FilterSelected() {
+            $('#formFilter').submit();
+        };
+        /* Rank column is hidden by default.  It is shown only when Booklist is passed */
+        th.rank, td.rank {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
+        }
 
-    thead th {
-        vertical-align: bottom;
-    }
+                                                                                                    thead th {
+            vertical - align: bottom;
+        }
 
-        thead th a, tbody td a {
+                                                                                                        thead th a, tbody td a {
             color: inherit;
         }
 
-    tbody tr {
-        border-style: solid;
-        border-width: 2px;
-    }
+                                                                                                    tbody tr {
+            border - style: solid;
+            border - width: 2px;
+        }
 
-    .book_headers {
-        width: 100%;
-        table-layout: fixed;
-    }
+                                                                                                    .book_headers {
+            width: 100 %;
+            table - layout: fixed;
+        }
 
-        .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+                                                                                                        .book_headers td: nth - child(1), .book_headers th: nth - child(1) {
             width: 4em;
         }
 
-        .book_headers td:nth-child(1) {
-            text-decoration:underline;
+                                                                                                        .book_headers td: nth - child(1) {
+            text - decoration: underline;
         }
 
-        .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
+                                                                                                        .book_headers td: nth - child(2), .book_headers th: nth - child(2) {
             width: 15em;
         }
 
-            .book_headers td:nth-child(2) > a {
-                white-space: pre-line;
-            }
+                                                                                                            .book_headers td: nth - child(2) > a {
+            white - space: pre - line;
+        }
 
-        .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
+                                                                                                        .book_headers td: nth - child(3), .book_headers th: nth - child(3) {
             width: 10em;
         }
 
-        .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
+                                                                                                        .book_headers td: nth - child(4), .book_headers th: nth - child(4) {
             width: 7em;
         }
 
-        .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
+                                                                                                        .book_headers td: nth - child(5), .book_headers th: nth - child(5) {
             width: 5em;
             overflow: hidden;
         }
 
-        .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
+                                                                                                        .book_headers td: nth - child(6), .book_headers th: nth - child(6) {
             width: 1.5em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(6) {
-            border-left: 1px solid gray;
+                                                                                                        .book_headers td: nth - child(6) {
+            border - left: 1px solid gray;
         }
 
-        .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
+                                                                                                        .book_headers td: nth - child(7), .book_headers th: nth - child(7) {
             width: 1.5em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(7) {
-            border-left: 1px solid gray;
+                                                                                                        .book_headers td: nth - child(7) {
+            border - left: 1px solid gray;
         }
 
-        .book_headers td:nth-child(8), .book_headers th:nth-child(8) {
+                                                                                                        .book_headers td: nth - child(8), .book_headers th: nth - child(8) {
             width: 1.5em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(8) {
-            border-left: 1px solid gray;
+                                                                                                        .book_headers td: nth - child(8) {
+            border - left: 1px solid gray;
         }
 
-        .book_headers td:nth-child(9), .book_headers th:nth-child(9) {
+                                                                                                        .book_headers td: nth - child(9), .book_headers th: nth - child(9) {
             width: 1.5em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(9) {
-            border-left: 1px solid gray;
-            border-right: 1px solid gray;
+                                                                                                        .book_headers td: nth - child(9) {
+            border - left: 1px solid gray;
+            border - right: 1px solid gray;
         }
 
-        .book_headers td:nth-child(10), .book_headers th:nth-child(10) {
+                                                                                                        .book_headers td: nth - child(10), .book_headers th: nth - child(10) {
             width: 6em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(11), .book_headers th:nth-child(11) {
+                                                                                                        .book_headers td: nth - child(11), .book_headers th: nth - child(11) {
             width: 6em;
-            text-align: center;
+            text - align: center;
         }
 
-        .book_headers td:nth-child(12), .book_headers th:nth-child(12) {
+                                                                                                        .book_headers td: nth - child(12), .book_headers th: nth - child(12) {
             width: 3em;
-            text-align: right;
-            padding-right: 10px;
+            text - align: right;
+            padding - right: 10px;
         }
 
-        .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
+                                                                                                        .book_headers td: nth - child(13), .book_headers th: nth - child(13) {
             width: 1.5em;
         }
 
 
-        /*Show multiple author and genre links on separate lines*/
-        .book_headers td > a {
+                                                                                                        /*Show multiple author and genre links on separate lines*/
+                                                                                                        .book_headers td > a {
             display: block;
         }
 
-    .scroll-area {
-        position: relative;
-        top: 85px;
-    }
-
-    @@media (min-width: 768px) {
-        .scroll-area {
+                                                                                                    .scroll - area {
             position: relative;
-            top: 98px;
+            top: 85px;
         }
-    }
 
-</script>
+        @@media(min - width: 768px) {
+                                                                                                        .scroll - area {
+                position: relative;
+                top: 98px;
+            }
+        }
+
+    </script>
 }

@@ -1,16 +1,17 @@
 using System.Threading.Tasks;
 
 namespace BIRL.Pages.Genres;
-static public class ColSort
-{
-    public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
-    public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
-    public const string GenreName_Asc_Sort = "GenreName_Asc_Sort";
-    public const string GenreName_Desc_Sort = "GenreName_Desc_Sort";
-}
 
 public class IndexModel : BasePageModel
 {
+    static public class ColSort
+    {
+        public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
+        public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
+        public const string GenreName_Asc_Sort = "GenreName_Asc_Sort";
+        public const string GenreName_Desc_Sort = "GenreName_Desc_Sort";
+    }
+
     public int NumGenres;
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {

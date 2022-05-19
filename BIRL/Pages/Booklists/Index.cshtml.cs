@@ -12,20 +12,20 @@ public class ListReport
     public string OwnerId { get; set; }
 }
 
-static public class ColSort
-{
-    public const string ListId_Asc_Sort = "ListId_Asc_Sort";
-    public const string ListId_Desc_Sort = "ListId_Desc_Sort";
-    public const string ListName_Asc_Sort = "ListName_Asc_Sort";
-    public const string ListName_Desc_Sort = "ListName_Desc_Sort";
-    public const string Description_Asc_Sort = "Description_Asc_Sort";
-    public const string Description_Desc_Sort = "Description_Desc_Sort";
-    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
-}
-
 public class IndexModel : BasePageModel
 {
+    static public class ColSort
+    {
+        public const string ListId_Asc_Sort = "ListId_Asc_Sort";
+        public const string ListId_Desc_Sort = "ListId_Desc_Sort";
+        public const string ListName_Asc_Sort = "ListName_Asc_Sort";
+        public const string ListName_Desc_Sort = "ListName_Desc_Sort";
+        public const string Description_Asc_Sort = "Description_Asc_Sort";
+        public const string Description_Desc_Sort = "Description_Desc_Sort";
+        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
+    }
+
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }

@@ -30,26 +30,27 @@ public class BooksByListsItem
         }
     }
 }
-static public class ColSort
-{
-    public const string BookID_Asc_Sort = "BookID_Asc_Sort";
-    public const string BookID_Desc_Sort = "BookID_Desc_Sort";
-    public const string Title_Asc_Sort = "Title_Asc_Sort";
-    public const string Title_Desc_Sort = "Title_Desc_Sort";
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
-    public const string Published_Asc_Sort = "Published_Asc_Sort";
-    public const string Published_Desc_Sort = "Published_Desc_Sort";
-    public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
-    public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
-    public const string Have_Asc_Sort = "Have_Asc_Sort";
-    public const string Have_Desc_Sort = "Have_Desc_Sort";
-    public const string Read_Asc_Sort = "Read_Asc_Sort";
-    public const string Read_Desc_Sort = "Read_Desc_Sort";
-}
 
 public class BooksByListsModel : BasePageModel
 {
+    static public class ColSort
+    {
+        public const string BookID_Asc_Sort = "BookID_Asc_Sort";
+        public const string BookID_Desc_Sort = "BookID_Desc_Sort";
+        public const string Title_Asc_Sort = "Title_Asc_Sort";
+        public const string Title_Desc_Sort = "Title_Desc_Sort";
+        public const string Author_Asc_Sort = "Author_Asc_Sort";
+        public const string Author_Desc_Sort = "Author_Desc_Sort";
+        public const string Published_Asc_Sort = "Published_Asc_Sort";
+        public const string Published_Desc_Sort = "Published_Desc_Sort";
+        public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
+        public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
+        public const string Have_Asc_Sort = "Have_Asc_Sort";
+        public const string Have_Desc_Sort = "Have_Desc_Sort";
+        public const string Read_Asc_Sort = "Read_Asc_Sort";
+        public const string Read_Desc_Sort = "Read_Desc_Sort";
+    }
+
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 

@@ -72,25 +72,20 @@
         <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
         <table class="text-primary genre-table">
             <tr>
-                @{
-                string css;
-            }
-            @if (@Model.sortOrder == ColSort.GenreId_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.GenreId_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
-            </th>
-            @if (@Model.sortOrder == ColSort.GenreName_Asc_Sort) { css = "colasc"; } else if (@Model.sortOrder == ColSort.GenreName_Desc_Sort) { css = "coldesc"; } else css = null;
-            <th class="@css">
-                <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
-            </th>
-            <th></th>
-        </tr>
-    </table>
-</div>
-<div class="scroll-area">
-    <partial name="_BasePagePartial" />
-    <table id="tblGenres" style="width: 300px;" class="text-dark center table table-sm genre-table">
-        @{
+                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
+                </th>
+                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
+                </th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table id="tblGenres" style="width: 300px;" class="text-dark center table table-sm genre-table">
+            @{
             bool IsOdd = true;
             if (Model.genres != null)
             {

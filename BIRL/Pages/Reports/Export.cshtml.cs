@@ -33,10 +33,6 @@ public static class Export
         public static readonly string Have = "Have";
         public static readonly string Read = "Read";
         public static readonly string ISBN = "ISBN";
-        public static readonly string Comments = "Comments";
-        public static readonly string Description = "Description";
-        public static readonly string Thumbnail = "Thumbnail";
-        public static readonly string Preview = "Preview";
         public static readonly string ModDate = "ModDate";
         public static readonly string NumLists = "NumLists";
     }
@@ -65,10 +61,6 @@ public static class Export
                 ColumnNames.Acquired,
                 ColumnNames.Read,
                 ColumnNames.ISBN,
-                ColumnNames.Comments,
-                ColumnNames.Description,
-                ColumnNames.Thumbnail,
-                ColumnNames.Preview,
                 ColumnNames.ModDate,
                 ColumnNames.NumLists
         };
@@ -142,7 +134,7 @@ public static class Export
 
         //Set column widths.
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Title], 30 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 35 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 25 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Genre], 20 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.FirstPublished], 14 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Published], 14 * 256);
@@ -178,8 +170,14 @@ public static class Export
         excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
-        excelSheet.PrintSetup.Landscape = true;
+
+        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
         excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, col);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
 
         int r = 1;
 
@@ -252,22 +250,6 @@ public static class Export
             cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);
             cell.CellStyle = VertStyle;
             cell.SetCellValue(book.Isbn);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Comments]);
-            cell.CellStyle = VertStyle;
-            cell.SetCellValue(book.Comments);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Description]);
-            cell.CellStyle = VertStyle;
-            cell.SetCellValue(book.Description);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Thumbnail]);
-            cell.CellStyle = VertStyle;
-            cell.SetCellValue(book.ThumbnailUrl);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Preview]);
-            cell.CellStyle = VertStyle;
-            cell.SetCellValue(book.PreviewUrl);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
             cell.CellStyle = longdateStyle;
@@ -362,7 +344,7 @@ public static class Export
         excelSheet.CreateFreezePane(3, 1);
 
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Title], 30 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 35 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 25 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.FirstPublished], 14 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Have], 5 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Read], 5 * 256);
@@ -391,8 +373,14 @@ public static class Export
         excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
-        excelSheet.PrintSetup.Landscape = true;
+
+        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
         excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, col);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
 
         int r = 1;
 
@@ -541,8 +529,14 @@ public static class Export
         excelSheet.Header.Center = string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&");
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
-        excelSheet.PrintSetup.Landscape = true;
+
+        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
         excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 3);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
 
         MemoryStream memory = new();
 
@@ -686,6 +680,18 @@ public static class Export
 
             r++;
         }
+
+        excelSheet.Header.Center = "Books && Media";
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+
+        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 10);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
 
         MemoryStream memory = new();
 

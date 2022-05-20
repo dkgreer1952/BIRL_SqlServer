@@ -37,6 +37,12 @@ public class DeleteUserModel : PageModel
 
         if (DeleteUser != null)
         {
+            //You can't delete yourself
+            if (DeleteUser.UserName == User.Identity.Name)
+            {
+                return Forbid();
+            }
+
             UserName = DeleteUser.UserName;
             Email = DeleteUser.Email;
             Phone = DeleteUser.PhoneNumber;

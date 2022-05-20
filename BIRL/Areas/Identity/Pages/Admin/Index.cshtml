@@ -6,80 +6,80 @@
 @section styles {
     <style type="text/css">
 
-                .the-table {
-                    --table-width: 625px; /* Sum of column widths*/
-                    --table-height: 300px;
-                    width: var(--table-width);
-                    height: var(--table-height);
-                    margin-left: auto;
-                    margin-right: auto;
-                    text-align: left;
-                }
+        .the-table {
+            --table-width: 625px; /* Sum of column widths*/
+            --table-height: 300px;
+            width: var(--table-width);
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
 
-                .fixed_headers {
-                    margin-top: 20px;
-                    width: 100%;
-                    max-width: var(--table-width);
-                    table-layout: fixed;
-                    overflow: scroll;
-                    border-collapse: collapse;
-                    margin-left: auto;
-                    margin-right: auto;
-                    border-width: 1px;
-                    border-style: solid;
-                }
+        .fixed_headers {
+            margin-top: 20px;
+            width: 100%;
+            max-width: var(--table-width);
+            table-layout: fixed;
+            overflow: scroll;
+            border-collapse: collapse;
+            margin-left: auto;
+            margin-right: auto;
+            border-width: 1px;
+            border-style: solid;
+        }
 
-                    .fixed_headers thead tr {
-                        display: block;
-                        /*max-width: calc(var(--table-width) - 21px);*/ /*Adjust header width to allow for scroll bar width*/
-                    }
+            .fixed_headers thead tr {
+                display: block;
+                /*max-width: calc(var(--table-width) - 21px);*/ /*Adjust header width to allow for scroll bar width*/
+            }
 
-                    .fixed_headers tbody {
-                        display: block;
-                        overflow: auto;
-                        height: var(--table-height);
-                        width: 100%;
-                        vertical-align: text-top;
-                    }
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                width: 100%;
+                vertical-align: text-top;
+            }
 
-                    /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-                    .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                        width: 200px;
-                    }
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                width: 200px;
+            }
 
-                    .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                        width: 200px;
-                    }
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 200px;
+            }
 
-                    .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                        width: 200px;
-                    }
+            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+                width: 200px;
+            }
 
-                    .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                        width: 25px;
-                    }
+            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+                width: 25px;
+            }
 
 
-                /*        thead th a, tbody td a {
-                    color: inherit;
-                }
-        */
+        /*        thead th a, tbody td a {
+                            color: inherit;
+                        }
+                */
     </style>
 }
-<div class="text-center">
-    <h2>User Administration</h2>
+    <div class="text-center">
+        <h2>User Administration</h2>
 
-    <table class="the-table table-sm text-primary fixed_headers birl_background">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @{
+        <table class="the-table table-sm text-primary fixed_headers birl_background">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
                 if (Model.Users != null)
                 {
                     foreach (var user in Model.Users)
@@ -88,7 +88,12 @@
                             <td><a asp-page="./EditUser" asp-route-UserId="@user.Id" title="Edit User">@user.UserName</a></td>
                             <td>@user.Email</td>
                             <td>@user.PhoneNumber</td>
-                            <td><a class="trash-icon link-danger" asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"></a></td>
+                            <td>
+                                @if (user.UserName != User.Identity.Name) //Can't delete yourself
+                                {
+                                    <a class="trash-icon link-danger" asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"></a>
+                                }
+                            </td>
                         </tr>
                     }
                 }

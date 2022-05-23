@@ -149,7 +149,7 @@
                 <div class="me-3 float-start">
                     <div class="search">
                         <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                        <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+                        <button class="searchButton bg-primary" asp-page-handler="Search" title="Find"><i class="fas fa-search"></i></button>
                         <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
                         <input type="hidden" asp-for="sortOrder" />
                     </div>

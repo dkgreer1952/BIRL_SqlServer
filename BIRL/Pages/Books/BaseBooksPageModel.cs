@@ -647,10 +647,6 @@ public class BaseBooksPageModel : BasePageModel
                 ReportError($"Author with id: {SelectedAuthorId} not found");
             }
         }
-        else
-        {
-            ReportError($"Author id: {SelectedAuthorId} is invalid");
-        }
     }
     protected void UnassignAuthor()
     {
@@ -676,10 +672,6 @@ public class BaseBooksPageModel : BasePageModel
                 ReportError($"List with id: {SelectedListId} was not found");
             }
         }
-        else
-        {
-            ReportError($"Selected List id: {SelectedListId} was invalid");
-        }
     }
     protected void UnassignList()
     {
@@ -704,10 +696,6 @@ public class BaseBooksPageModel : BasePageModel
             {
                 ReportError($"Genre with id {SelectedGenreId} not found");
             }
-        }
-        else
-        {
-            ReportError($"Genre id {SelectedGenreId} is invalid");
         }
     }
     protected void UnassignGenre()

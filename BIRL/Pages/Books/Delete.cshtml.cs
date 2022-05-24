@@ -16,7 +16,7 @@ public class DeleteModel : BasePageModel
 
         if (book == null)
         {
-            ReportError($"Book with ID: {BookID} was deleted by another process.");
+            ReportError($"Book with ID: {BookID} was not found.");
             return Page();
         }
 

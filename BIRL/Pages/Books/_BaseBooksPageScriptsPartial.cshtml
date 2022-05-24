@@ -67,10 +67,12 @@
     };
 
     function AssignAuthor() {
-        setLeaving();
-        setDirty();
-        setAction('@Actions.AssignAuthor');
-        $('#formBook').submit();
+        if ($('#SelectedAuthorId').val() != '0') {
+            setLeaving();
+            setDirty();
+            setAction('@Actions.AssignAuthor');
+            $('#formBook').submit();
+        }
     };
 
     function UnassignAuthor(authorid) {
@@ -81,10 +83,12 @@
     };
 
     function AssignList() {
-        setLeaving();
-        setDirty();
-        setAction('@Actions.AssignList');
-        $('#formBook').submit();
+        if ($('#SelectedListId').val() != '0') {
+            setLeaving();
+            setDirty();
+            setAction('@Actions.AssignList');
+            $('#formBook').submit();
+        }
     };
 
     function UnassignList(listid) {
@@ -95,10 +99,12 @@
     };
 
     function AssignGenre() {
-        setLeaving();
-        setDirty();
-        setAction('@Actions.AssignGenre');
-        $('#formBook').submit();
+        if ($('#SelectedGenreId').val() != '0') {
+            setLeaving();
+            setDirty();
+            setAction('@Actions.AssignGenre');
+            $('#formBook').submit();
+        }
     };
 
     function UnassignGenre(genreid) {

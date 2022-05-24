@@ -1,6 +1,6 @@
 USE [BIRL]
 GO
-/****** Object:  Table [dbo].[Authors]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Authors]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[Authors](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -44,7 +44,7 @@ CREATE TABLE [dbo].[BooksAuthorsLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Books]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Books]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -76,7 +76,7 @@ CREATE TABLE [dbo].[Books](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -89,7 +89,7 @@ FROM            dbo.Authors AS authors INNER JOIN
                          dbo.Books AS books ON link.OwnerId = books.OwnerId AND link.BookId = books.BookId
 GROUP BY books.BookId, authors.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -107,7 +107,7 @@ CREATE TABLE [dbo].[BooksGenreLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Genres]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Genres]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -125,7 +125,7 @@ CREATE TABLE [dbo].[Genres](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdGenre]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  View [dbo].[BookIdGenre]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -138,7 +138,7 @@ FROM            dbo.Genres INNER JOIN
                          dbo.Books ON dbo.BooksGenreLink.OwnerId = dbo.Books.OwnerId AND dbo.BooksGenreLink.BookId = dbo.Books.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -158,7 +158,7 @@ CREATE TABLE [dbo].[BooksListsLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdLists]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  View [dbo].[BookIdLists]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -170,7 +170,7 @@ FROM            dbo.Books LEFT OUTER JOIN
                          dbo.BooksListsLink ON dbo.Books.OwnerId = dbo.BooksListsLink.OwnerId AND dbo.Books.BookId = dbo.BooksListsLink.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -188,7 +188,7 @@ FROM            dbo.BookIdGenre AS genres RIGHT OUTER JOIN
                          dbo.BookIdAuthor as authors ON book.OwnerId = authors.OwnerId AND book.BookId = authors.BookId LEFT OUTER JOIN
                          dbo.BookIdLists ON book.OwnerId = dbo.BookIdLists.OwnerId AND book.BookId = dbo.BookIdLists.BookId
 GO
-/****** Object:  Table [dbo].[Activity_Log]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Activity_Log]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -205,7 +205,7 @@ CREATE TABLE [dbo].[Activity_Log](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -227,7 +227,23 @@ CREATE TABLE [dbo].[BIRLCONFIG](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[FILTERS]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Err_Log]    Script Date: 5/24/2022 7:41:52 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Err_Log](
+	[ID] [int] NOT NULL,
+	[Message] [varchar](2048) NOT NULL,
+	[Err_Details] [varchar](2048) NULL,
+	[Err_Date] [datetime] NULL,
+ CONSTRAINT [PK_Err_Log] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[FILTERS]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -246,7 +262,7 @@ CREATE TABLE [dbo].[FILTERS](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Lists]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Table [dbo].[Lists]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -268,7 +284,7 @@ CREATE TABLE [dbo].[Lists](
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [idx_Title]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Index [idx_Title]    Script Date: 5/24/2022 7:41:52 AM ******/
 CREATE NONCLUSTERED INDEX [idx_Title] ON [dbo].[Books]
 (
 	[Title] ASC
@@ -318,7 +334,7 @@ NOT FOR REPLICATION
 GO
 ALTER TABLE [dbo].[BooksListsLink] CHECK CONSTRAINT [FK_List_Book]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertLog]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertLog]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -388,7 +404,7 @@ END
 GO
 ALTER TABLE [dbo].[Activity_Log] ENABLE TRIGGER [TrgInsertLog]
 GO
-/****** Object:  Trigger [dbo].[TrgUpdateLog]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgUpdateLog]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -464,7 +480,7 @@ END
 GO
 ALTER TABLE [dbo].[Activity_Log] ENABLE TRIGGER [TrgUpdateLog]
 GO
-/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -540,7 +556,7 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgEditAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -609,7 +625,7 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgInsertAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgEditBirlConfig]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditBirlConfig]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -679,7 +695,7 @@ END
 GO
 ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgEditBirlConfig]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBirlConfig]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBirlConfig]    Script Date: 5/24/2022 7:41:52 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -742,7 +758,7 @@ END
 GO
 ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgInsertBirlConfig]
 GO
-/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -876,7 +892,7 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgEditBook]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -998,7 +1014,7 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgInsertBook]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1029,7 +1045,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksAuthorsLink] ENABLE TRIGGER [TrgBooksAuthorsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 5/15/2022 7:34:30 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1061,7 +1077,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksGenreLink] ENABLE TRIGGER [TrgBooksGenreLink]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1094,7 +1110,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgInsertBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1148,7 +1164,71 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgUpdateBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgEditFilter]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertErrLog]    Script Date: 5/24/2022 7:41:53 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- =============================================
+-- Author:		Keith Greer
+-- Create date: 05/24/2022
+-- Description:	Insert Log operations
+-- =============================================
+CREATE TRIGGER [dbo].[TrgInsertErrLog] 
+   ON  [dbo].[Err_Log] 
+   INSTEAD OF INSERT
+AS 
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    declare @Id int;
+	declare @Message nvarchar(2048);
+	declare @Err_Details varchar(2048);
+	declare @Err_Date datetime;
+
+	DECLARE the_Log CURSOR FOR
+	SELECT
+	Id,
+	Message,
+	Err_Details,
+	Err_date
+	from inserted
+
+	Open the_Log;
+
+	FETCH NEXT FROM the_Log INTO
+	@Id,
+	@Message,
+	@Err_Details,
+	@Err_Date;
+
+	select @Id = ISNULL((select max(Id)+1 from Err_Log), 1);
+
+	WHILE @@FETCH_STATUS=0
+	BEGIN
+
+	insert into Err_log (Id, Message, Err_Details, Err_Date)
+	select @Id, @Message, @Err_Details, GETDATE()
+
+	set @Id += 1;
+
+	FETCH NEXT FROM the_Log INTO
+	@Id,
+	@Message,
+	@Err_Details,
+	@Err_Date;
+	END
+	CLOSE the_Log
+	DEALLOCATE the_Log
+
+END
+GO
+ALTER TABLE [dbo].[Err_Log] ENABLE TRIGGER [TrgInsertErrLog]
+GO
+/****** Object:  Trigger [dbo].[TrgEditFilter]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1211,7 +1291,7 @@ END
 GO
 ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgEditFilter]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertFilter]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertFilter]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1269,7 +1349,7 @@ END
 GO
 ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgInsertFilter]
 GO
-/****** Object:  Trigger [dbo].[TrgEditGenre]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditGenre]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1322,7 +1402,7 @@ END
 GO
 ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgEditGenre]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1380,7 +1460,7 @@ END
 GO
 ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgInsertGenre]
 GO
-/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1448,7 +1528,7 @@ END
 GO
 ALTER TABLE [dbo].[Lists] ENABLE TRIGGER [TrgEditList]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 5/15/2022 7:34:31 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 5/24/2022 7:41:53 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON

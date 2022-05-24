@@ -8,8 +8,8 @@
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         @if (@Model.Mode == "Edit")
         {
-            <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author.CreateDate">
-            <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
+            <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
+            <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
             <div class="text-primary hide-sm">
                 Created: @Model.Author?.CreateDate?.ToString("g") Modified: @Model.Author?.Moddate?.ToString("g")
             </div>

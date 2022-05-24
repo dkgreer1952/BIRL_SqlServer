@@ -71,6 +71,32 @@ public class BasePageModel : PageModel
     {
         ErrorMsg = Message;
         ErrorDetailsMsg = Details;
+
+
+        //Since ReportError is often called in the context of a DbException involving BIRLContext,
+        //we cannot use BIRLContext for logging the error here.  We will thus use a context
+        //dedicated to logging.
+
+        var ctxOptions = new DbContextOptionsBuilder<LogContext>()
+            .UseSqlServer(_configuration.GetConnectionString("BIRLContext"))
+            .Options;
+
+        var ctx = new LogContext(ctxOptions);
+
+        try
+        {
+            ctx.ErrLog.Add(new ErrLog
+            {
+                Message = Message,
+                ErrDetails = Details
+            });
+
+            ctx.SaveChanges();
+        }
+        catch //Just swallow it if something went wrong.  All bets are off.
+        {
+        }
+
     }
 
     private void SetDataOwner()

@@ -361,23 +361,15 @@
                                 @book.Nook
                             </td>
                             <td class="hide-md">
-                                @{
-                                    string aDate = book.Acquired == null ? string.Empty : ((DateTime)book.Acquired).ToString("MM/dd/yyyy");
-                                }
-                                @aDate
+                                @Html.DisplayFor(item => book.Acquired)
                             </td>
                             <td class="hide-md">
-                                @{
-                                    aDate = book.Read == null ? string.Empty : ((DateTime)book.Read).ToString("MM/dd/yyyy");
-                                }
-                                @aDate
+                                @Html.DisplayFor(item => book.Read)
                             </td>
                             <td class="@rankclass">
-                                @{
-                                    if (@book.Lists.Count > 0 && @book.Lists[0].Rank != 0)
-                                    {
-                                        @book.Lists[0].Rank
-                                    }
+                                @if (book.Lists.Count > 0 && book.Lists[0].Rank != 0)
+                                {
+                                    @book.Lists[0].Rank
                                 }
                             </td>
                             <td><a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>

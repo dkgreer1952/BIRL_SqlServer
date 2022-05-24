@@ -57,15 +57,8 @@ public class EditModel : AddEditBasePageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            if (!await AuthorExists(Author.AuthorId, Author.OwnerId))
-            {
-                ReportError($"Author with id: {Author.AuthorId} was deleted by another process.", ex.Message);
-                return Page();
-            }
-            else
-            {
-                throw;
-            }
+            ReportError($"Author with id: {Author.AuthorId} was deleted by another process.", ex.Message);
+            return Page();
         }
         catch (DbUpdateException ex)
         {
@@ -75,11 +68,6 @@ public class EditModel : AddEditBasePageModel
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Author", Action = "Updated" });
 
-    }
-
-    private async Task<bool> AuthorExists(int AuthorId, string OwnerId)
-    {
-        return await _context.Authors.AnyAsync(a => a.AuthorId.Equals(AuthorId) && a.OwnerId.Equals(OwnerId));
     }
 }
 

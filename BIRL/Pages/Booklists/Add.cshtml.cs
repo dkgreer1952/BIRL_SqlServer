@@ -27,7 +27,7 @@ public class AddModel : BooklistBasePageModel
 
         if (await qryBooklists.AnyAsync())
         {
-            ModelState.AddModelError("booklist.Name", "Booklist name already exists");
+            ModelState.AddModelError("booklist.Listname", "Booklist name already exists");
             SetDirty();
 
             return Page();

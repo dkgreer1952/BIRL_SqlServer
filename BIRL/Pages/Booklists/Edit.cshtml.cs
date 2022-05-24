@@ -31,8 +31,21 @@ public class EditModel : BooklistBasePageModel
     }
     public async Task<IActionResult> OnPostAsync()
     {
+        var qryLists = from l in _context.Lists
+                       where l.ListName.Equals(booklist.ListName) &&
+                       !l.ListId.Equals(booklist.ListId) &&
+                       l.OwnerId.Equals(booklist.OwnerId)
+                       select l;
+
         if (!ModelState.IsValid)
         {
+            return Page();
+        }
+
+        if (await qryLists.AnyAsync())
+        {
+            ModelState.AddModelError("booklist.Listname", "Booklist name already exists");
+            SetDirty();
             return Page();
         }
 
@@ -44,15 +57,8 @@ public class EditModel : BooklistBasePageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            if (!await BooklistExists())
-            {
-                ReportError($"Booklist: {booklist.ListName} was deleted by another process.", ex.Message);
-                return Page();
-            }
-            else
-            {
-                throw;
-            }
+            ReportError($"Booklist: {booklist.ListName} was deleted by another process.", ex.Message);
+            return Page();
         }
         catch (DbUpdateException ex)
         {
@@ -64,12 +70,5 @@ public class EditModel : BooklistBasePageModel
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Booklist", Action = "Updated" });
 
     }
-
-    private async Task<bool> BooklistExists()
-    {
-        return await _context.Lists.AnyAsync(l => l.ListId.Equals(booklist.ListId) && l.OwnerId.Equals(booklist.OwnerId));
-    }
-
-
 }
 

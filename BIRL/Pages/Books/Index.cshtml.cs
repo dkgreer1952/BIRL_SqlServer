@@ -260,18 +260,18 @@ public class BooksModel : BasePageModel
         public const string Rank_Desc_Sort = "Rank_Desc_Sort";
     }
 
-    public string BookIDSort { get; set; }
-    public string TitleSort { get; set; }
-    public string AuthorSort { get; set; }
-    public string GenreSort { get; set; }
-    public string PublishedSort { get; set; }
-    public string HardcoverSort { get; set; }
-    public string PaperbackSort { get; set; }
-    public string KindleSort { get; set; }
-    public string NookSort { get; set; }
-    public string AcquiredSort { get; set; }
-    public string ReadSort { get; set; }
-    public string RankSort { get; set; }
+    public string BookIDSort { get; set; } = ColSort.BookID_Desc_Sort;
+    public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
+    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
+    public string GenreSort { get; set; } = ColSort.Genre_Asc_Sort;
+    public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
+    public string HardcoverSort { get; set; } = ColSort.Hardcover_Asc_Sort;
+    public string PaperbackSort { get; set; } = ColSort.Paperback_Asc_Sort;
+    public string KindleSort { get; set; } = ColSort.Kindle_Asc_Sort;
+    public string NookSort { get; set; } = ColSort.Nook_Asc_Sort;
+    public string AcquiredSort { get; set; } = ColSort.Acquired_Desc_Sort;
+    public string ReadSort { get; set; } = ColSort.Read_Desc_Sort;
+    public string RankSort { get; set; } = ColSort.Rank_Desc_Sort;
     public int NumBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -302,18 +302,6 @@ public class BooksModel : BasePageModel
     public bool chkDescriptions { get; set; }
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        BookIDSort = ColSort.BookID_Desc_Sort;
-        TitleSort = ColSort.Title_Asc_Sort;
-        AuthorSort = ColSort.Author_Asc_Sort;
-        GenreSort = ColSort.Genre_Asc_Sort;
-        PublishedSort = ColSort.Published_Asc_Sort;
-        HardcoverSort = ColSort.Hardcover_Asc_Sort;
-        PaperbackSort = ColSort.Paperback_Asc_Sort;
-        KindleSort = ColSort.Kindle_Asc_Sort;
-        NookSort = ColSort.Nook_Asc_Sort;
-        AcquiredSort = ColSort.Acquired_Desc_Sort;
-        ReadSort = ColSort.Read_Desc_Sort;
-        RankSort = ColSort.Rank_Desc_Sort;
     }
     private Filter GetDefaultFilter()
     {
@@ -346,8 +334,8 @@ public class BooksModel : BasePageModel
     {
         string result = filter;
 
-        //See if strFilter is a "special case", defined as requiring an algorithm to produce a viable SQL query,
-        //as opposed to strFilter being a SQL query itself.
+        //See if filter is a "special case", defined as requiring an algorithm to produce a viable SQL query,
+        //as opposed to filter being a SQL query itself.
         //Six special cases are handled:
         //  1. BOOKLIST INTERSECT
         //  2. BOOKLIST IN

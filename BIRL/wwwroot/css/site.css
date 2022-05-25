@@ -50,6 +50,9 @@ body {
     border-width: thin;
 }
 
+th {
+    white-space: nowrap;
+}
 
 /* Set widths on the form inputs since otherwise they're 100% wide */
 input[type="text"],

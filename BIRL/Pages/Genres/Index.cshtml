@@ -24,6 +24,16 @@
                 width: 250px;
             }
 
+            .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
+                width: 90px;
+            }
+
+            .genre-table td:nth-child(3) {
+                text-align: right;
+                text-decoration: underline;
+            }
+
+
             .genre-table th {
                 border-bottom: solid 2px;
             }
@@ -78,6 +88,9 @@
                 <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
                 </th>
+                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">#Books</a>
+                </th>
                 <th></th>
             </tr>
         </table>
@@ -112,9 +125,8 @@
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
                         <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
-                        <td>
-                            <a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View books with this genre">@genre.GenreName</a>
-                        </td>
+                        <td>@genre.GenreName</td>
+                        <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
                         <td><a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank"></a></td>
                     </tr>
                     IsOdd = !IsOdd;

@@ -2,6 +2,14 @@ using System.Threading.Tasks;
 
 namespace BIRL.Pages.Genres;
 
+public class GenreReport
+{
+    public int GenreId { get; set; }
+    public string GenreName { get; set; }
+    public int NumBooks { get; set; }
+    public string OwnerId { get; set; }
+}
+
 public class IndexModel : BasePageModel
 {
     static public class ColSort
@@ -10,6 +18,8 @@ public class IndexModel : BasePageModel
         public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
         public const string GenreName_Asc_Sort = "GenreName_Asc_Sort";
         public const string GenreName_Desc_Sort = "GenreName_Desc_Sort";
+        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
     }
 
     public int NumGenres;
@@ -18,24 +28,32 @@ public class IndexModel : BasePageModel
     }
     public string GenreIdSort { get; set; } = ColSort.GenreId_Asc_Sort;
     public string GenreNameSort { get; set; } = ColSort.GenreName_Asc_Sort;
+    public string NumBooksSort { get; set; } = ColSort.NumBooks_Asc_Sort;
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public Genre[] genres;
+    public GenreReport[] genres;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<Genre> qryGenres = from g in _context.Genres
-                                              orderby g.GenreName, g.OwnerId
-                                              select g;
+        IQueryable<GenreReport> qryGenreReport = from g in _context.Genres
+                                                 .Include(g => g.BooksGenreLinks)
+                                                 orderby g.GenreName, g.OwnerId
+                                                 select new GenreReport
+                                                 {
+                                                     GenreId = g.GenreId,
+                                                     GenreName = g.GenreName,
+                                                     OwnerId = g.OwnerId,
+                                                     NumBooks = g.BooksGenreLinks.Count
+                                                 };
 
         if (!DataOwner.Equals("All"))
         {
-            qryGenres = qryGenres.Where(g => g.OwnerId.Equals(DataOwner));
+            qryGenreReport = qryGenreReport.Where(g => g.OwnerId.Equals(DataOwner));
         }
         else
         {
-            qryGenres = qryGenres.Where(g => !g.OwnerId.Equals("TEMPLATE"));
+            qryGenreReport = qryGenreReport.Where(g => !g.OwnerId.Equals("TEMPLATE"));
         }
 
         if (!string.IsNullOrEmpty(sortOrder))
@@ -45,24 +63,27 @@ public class IndexModel : BasePageModel
 
             GenreIdSort = sortOrder == ColSort.GenreId_Asc_Sort ? ColSort.GenreId_Desc_Sort : ColSort.GenreId_Asc_Sort;
             GenreNameSort = sortOrder == ColSort.GenreName_Asc_Sort ? ColSort.GenreName_Desc_Sort : ColSort.GenreName_Asc_Sort;
+            NumBooksSort = sortOrder == ColSort.NumBooks_Asc_Sort ? ColSort.NumBooks_Desc_Sort : ColSort.NumBooks_Asc_Sort;
 
-            qryGenres = sortOrder switch
+            qryGenreReport = sortOrder switch
             {
-                ColSort.GenreId_Asc_Sort => qryGenres.OrderBy(l => l.GenreId),
-                ColSort.GenreId_Desc_Sort => qryGenres.OrderByDescending(l => l.GenreId),
-                ColSort.GenreName_Asc_Sort => qryGenres.OrderBy(l => l.GenreName),
-                ColSort.GenreName_Desc_Sort => qryGenres.OrderByDescending(l => l.GenreName),
+                ColSort.GenreId_Asc_Sort => qryGenreReport.OrderBy(l => l.GenreId),
+                ColSort.GenreId_Desc_Sort => qryGenreReport.OrderByDescending(l => l.GenreId),
+                ColSort.GenreName_Asc_Sort => qryGenreReport.OrderBy(l => l.GenreName),
+                ColSort.GenreName_Desc_Sort => qryGenreReport.OrderByDescending(l => l.GenreName),
+                ColSort.NumBooks_Asc_Sort => qryGenreReport.OrderBy(l => l.NumBooks),
+                ColSort.NumBooks_Desc_Sort => qryGenreReport.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
             };
         }
 
-        if (qryGenres is null)
+        if (qryGenreReport is null)
         {
             return NotFound();
         }
 
 
-        genres = await qryGenres.AsNoTracking().ToArrayAsync();
+        genres = await qryGenreReport.AsNoTracking().ToArrayAsync();
 
         NumGenres = genres.Length;
 

@@ -40,25 +40,14 @@ public class BasePageModel : PageModel
     {
         string theMethod = context?.HandlerMethod?.MethodInfo?.Name;
 
-        switch (theMethod)
+        if (theMethod.StartsWith("OnGet"))
         {
-            case "OnGetAsync":
-            case "OnGet":
-                SetDataOwner();
-                LoadBannerMessage();
-                break;
+            SetDataOwner();
+            LoadBannerMessage();
         }
-
-        switch (theMethod)
+        else if (theMethod.StartsWith("OnPost"))
         {
-            case "OnPostAsync":
-            case "OnPost":
-            case "OnPostSearch":
-            case "OnPostFilter":
-            case "OnPostExport":
-            case "OnPostSave":
-                SetDataOwner();
-                break;
+            SetDataOwner();
         }
 
         await base.OnPageHandlerExecutionAsync(context, next);

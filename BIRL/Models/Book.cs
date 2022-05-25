@@ -32,11 +32,7 @@ public partial class Book
     public string Paperback { get; set; }
     public string Kindle { get; set; }
     public string Nook { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy hh:mm tt}", ApplyFormatInEditMode = true)]
     public DateTime? Acquired { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy hh:mm tt}", ApplyFormatInEditMode = true)]
     public DateTime? Read { get; set; }
 
     [MaxLength(30)]

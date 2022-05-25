@@ -184,7 +184,7 @@ public static class BIRLBooksView
                 if (Listid == 0)
                 {
                     //Not a books-on-list view.  Just initialize the Lists member, but don't load it.
-                    ListsAndBooksList =  new List<ListBooks>();
+                    ListsAndBooksList = new List<ListBooks>();
                 }
                 else
                 {
@@ -525,7 +525,11 @@ public class BooksModel : BasePageModel
         return result;
     }
 
-    public async Task<IActionResult> OnPostExport()
+    public async Task<IActionResult> OnPostAsync()
+    {
+        return await OnGetAsync();
+    }
+    public async Task<IActionResult> OnPostExportAsync()
     {
         //Build and return an Excel spreadsheet
 
@@ -566,18 +570,11 @@ public class BooksModel : BasePageModel
         }
 
     }
-
-    public async Task<IActionResult> OnPost()
+    public async Task<IActionResult> OnPostSearchAsync()
     {
         return await OnGetAsync();
     }
-
-    public async Task<IActionResult> OnPostSearch()
-    {
-        return await OnGetAsync();
-    }
-
-    public async Task<IActionResult> OnPostFilter()
+    public async Task<IActionResult> OnPostFilterAsync()
     {
         var filter = _context.Birlconfigs
             .Where(c => c.Configcategory.Equals("FILTER") &&

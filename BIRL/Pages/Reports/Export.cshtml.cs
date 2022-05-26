@@ -18,7 +18,7 @@ public static class Export
     //The names of the columns as they appear in the spreadsheet
     private static class ColumnNames
     {
-        public static readonly string BookID = "BookID";
+        public static readonly string BookID = "ID";
         public static readonly string Title = "Title";
         public static readonly string Author = "Author";
         public static readonly string Genre = "Genre";
@@ -83,6 +83,10 @@ public static class Export
 
         //Create column styles
 
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
+        rightStyle.Alignment = HorizontalAlignment.Right;
+
         ICellStyle VertStyle = workbook.CreateCellStyle();
         VertStyle.VerticalAlignment = VerticalAlignment.Top;
 
@@ -119,6 +123,8 @@ public static class Export
             headerCell.SetCellValue(Columns[c]);
             //headerCell.CellStyle = headerStyle;
         }
+
+        HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
 
         //set media header styles and column widths
 
@@ -330,6 +336,11 @@ public static class Export
         ISheet excelSheet = workbook.CreateSheet("BooksByLists");
 
         //Create column styles
+
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
+        rightStyle.Alignment = HorizontalAlignment.Right;
+
         ICellStyle VertStyle = workbook.CreateCellStyle();
         VertStyle.VerticalAlignment = VerticalAlignment.Top;
 
@@ -379,6 +390,8 @@ public static class Export
             ListCell.SetCellValue(ListName);
             col++;
         }
+
+        HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
 
         excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
@@ -526,15 +539,15 @@ public static class Export
             AuthorCell.CellStyle = WrapStyle;
 
             ICell NumbooksCell = row.CreateCell(1);
-            NumbooksCell.SetCellValue((int)item.NumBooks);
+            NumbooksCell.SetCellValue(item.NumBooks);
             NumbooksCell.CellStyle = VertStyle;
 
             ICell HaveCell = row.CreateCell(2);
-            HaveCell.SetCellValue((int)item.Have);
+            HaveCell.SetCellValue(item.Have);
             HaveCell.CellStyle = VertStyle;
 
             ICell ReadCell = row.CreateCell(3);
-            ReadCell.SetCellValue((int)item.HaveRead);
+            ReadCell.SetCellValue(item.HaveRead);
             ReadCell.CellStyle = VertStyle;
 
             r++;
@@ -544,7 +557,7 @@ public static class Export
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
-        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
+        excelSheet.PrintSetup.Landscape = false; //Must be set before RepeatingRows
         excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 3);
 
         excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
@@ -554,7 +567,6 @@ public static class Export
 
         var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
         printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
-        printSetup.PaperSize = (short)PaperSize.US_Statement;
 
         MemoryStream memory = new();
 
@@ -597,6 +609,10 @@ public static class Export
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
 
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
+        rightStyle.Alignment = HorizontalAlignment.Right;
+
         ICellStyle VertStyle = workbook.CreateCellStyle();
         VertStyle.VerticalAlignment = VerticalAlignment.Top;
 
@@ -619,6 +635,8 @@ public static class Export
             ColHash.Add(Columns[c], c);
             HeaderRow.CreateCell(c).SetCellValue(Columns[c]);
         }
+
+        HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
 
         //set media header styles and column widths
 

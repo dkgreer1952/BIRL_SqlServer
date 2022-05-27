@@ -1,1 +1,29 @@
-Scaffold-DbContext "Server=localhost\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -force
+To scaffold Identity:
+Reference: https://docs.microsoft.com/en-us/aspnet/core/security/authentication/scaffold-identity?view=aspnetcore-6.0&tabs=visual-studio
+
+FIRST:  Add Sql Server Packages:
+
+Microsoft.EntityFrameworkCore.SqlServer
+Microsoft.EntityFrameworkCore.Tools
+
+Install-Package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore
+Add-Migration CreateIdentitySchema
+Update-Database
+
+To scaffold the application tables & views:
+
+Scaffold-DbContext -context BIRLContext "Server=localhost\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -tables ACTIVITY_LOG,AUTHORS,BOOKS,LISTS,GENRES,BOOKSAUTHORSLINK,BOOKSGENRELINK,BOOKSLISTSLINK,BIRLCONFIG,FILTERS,BIRL_TITLESANDAUTHORS  -Force 
+Scaffold-DbContext -context LogContext "Server=localhost\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -tables ERR_LOG  -Force 
+optional: -DataAnnotations -NoPluralize
+
+Optional Packages:
+
+Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore
+
+	ASP.NET Core middleware for Entity Framework Core error pages. Use this middleware to detect and diagnose errors with 
+	Entity Framework Core migrations.
+
+Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation
+
+	Runtime compilation support for Razor views and Razor Pages in ASP.NET Core MVC.
+

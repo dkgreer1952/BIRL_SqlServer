@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Collections.Generic;
 using BIRL_Lib;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages.Books;

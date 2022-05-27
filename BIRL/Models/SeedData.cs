@@ -1,6 +1,4 @@
 ﻿global using System.Linq;
-using Microsoft.Extensions.DependencyInjection;
-using System.Threading.Tasks;
 
 namespace BIRL.Models;
 

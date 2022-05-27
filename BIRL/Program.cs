@@ -1,9 +1,5 @@
 global using System;
 global using BIRL.Authorization;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 namespace BIRL;
 

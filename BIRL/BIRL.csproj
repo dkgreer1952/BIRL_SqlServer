@@ -21,6 +21,8 @@
 		<Version>1.9.0</Version>
 		<UserSecretsId>3ef0b14e-e8fa-4eb2-85cd-73507e34b273</UserSecretsId>
 		<PackageReleaseNotes>Responsive improvements</PackageReleaseNotes>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">

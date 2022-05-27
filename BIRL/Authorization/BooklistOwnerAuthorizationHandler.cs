@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authorization.Infrastructure;
-using System.Threading.Tasks;
 
 namespace BIRL.Authorization;
 

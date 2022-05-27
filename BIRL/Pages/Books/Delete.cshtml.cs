@@ -1,5 +1,3 @@
-using System.Threading.Tasks;
-
 namespace BIRL.Pages.Books;
 
 public class DeleteModel : BasePageModel

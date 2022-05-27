@@ -1,5 +1,3 @@
-using System.Threading.Tasks;
-
 namespace BIRL.Pages.Authors;
 
 public class EditModel : AddEditBasePageModel

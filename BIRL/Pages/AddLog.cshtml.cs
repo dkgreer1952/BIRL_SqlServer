@@ -1,7 +1,3 @@
-
-using System.ComponentModel.DataAnnotations;
-using System.Threading.Tasks;
-
 namespace BIRL.Pages;
 public class AddLogModel : BasePageModel
 {

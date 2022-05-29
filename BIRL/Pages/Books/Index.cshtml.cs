@@ -751,7 +751,7 @@ public class BooksModel : BasePageModel
             {
                 if (!string.IsNullOrEmpty(Filter))
                 {
-                    Filter += $" and OwnerId = '{OwnerId}'";
+                    Filter += $"\r\nand OwnerId = '{OwnerId}'";
                 }
                 else
                 {

@@ -35,7 +35,7 @@ body {
     --thumb-hover-pulse: #482879;
     --thumb-spacelab: #446E9B;
     --thumb-hover-spacelab: #385b80;
-    font-family: 'Verdana' !important;
+    font-family: Verdana, Arial, sans-serif !important;
 }
 
 /* Set some basic padding to keep content from hitting the edges */

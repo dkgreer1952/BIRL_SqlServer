@@ -129,7 +129,7 @@ public class BooksByAuthorModel : BasePageModel
     {
         await OnGetAsync(); //Get the data
 
-        return File(Export.ExportExcel(Items, User.Identity.Name, "Books by Author"),
+        return File(Export.ExportExcel(Items, "Books by Author", User.Identity.Name),
             Export.MIMETypes.Spreadsheet,
             "BooksByAuthor.xlsx");
     }

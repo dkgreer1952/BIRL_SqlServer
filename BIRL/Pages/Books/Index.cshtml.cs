@@ -560,19 +560,28 @@ public class BooksModel : BasePageModel
                 }
             }
 
-            string header = !string.IsNullOrEmpty(FilterDescription) ? FilterDescription : SelectedFilter;
+            string header = "Books List";
+
+            if (!string.IsNullOrEmpty(FilterDescription))
+            {
+                header = FilterDescription;
+            }
+            else if (!string.IsNullOrEmpty(SelectedFilter))
+            {
+                header = SelectedFilter;
+            }
 
             if (Listid == 0)
             {
-                return File(Export.ExportExcel(books, _context, User.Identity.Name, header),
+                return File(Export.ExportExcel(books, _context,  header, User.Identity.Name),
                     Export.MIMETypes.Spreadsheet,
-                    "BookList.xlsx");
+                    $"{header}.xlsx");
             }
             else
             {
-                return File(Export.ExportExcel(books, _context, Listid, User.Identity.Name, header),
+                return File(Export.ExportExcel(books, header, User.Identity.Name),
                     Export.MIMETypes.Spreadsheet,
-                    "BookList.xlsx");
+                    $"{header}.xlsx");
             }
         }
 

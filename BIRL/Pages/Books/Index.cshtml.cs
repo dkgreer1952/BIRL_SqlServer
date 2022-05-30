@@ -30,7 +30,7 @@ public class ListBooks
 {
     public int BookId { get; set; }
     public int ListId { get; set; }
-    public int? Rank { get; set; }
+    public int Rank { get; set; }
     public string ListName { get; set; }
     public string Owner { get; set; }
     public ListBooks() { }
@@ -39,7 +39,7 @@ public class ListBooks
     {
         BookId = inBookId;
         ListId = inListId;
-        Rank = inRank == null ? 0 : inRank;
+        Rank = inRank == null ? 0 : (int)inRank;
         ListName = inListName;
         Owner = inOwner;
     }
@@ -533,10 +533,22 @@ public class BooksModel : BasePageModel
 
             if (books.Length > 0)
             {
-                var qryLists = from l in _context.BooksListsLinks
+                IQueryable<ListBooks> qryLists;
+
+                if (Listid == 0)
+                {
+                    qryLists = from l in _context.BooksListsLinks
                             .Include(lists => lists.List)
                             .Where(l => l.OwnerId.Equals(books[0].Ownerid))
                                select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+                }
+                else
+                {
+                    qryLists = from l in _context.BooksListsLinks
+                                .Include(lists => lists.List)
+                                .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
+                               select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+                }
 
                 var theLists = await qryLists.ToListAsync();
 
@@ -550,9 +562,18 @@ public class BooksModel : BasePageModel
 
             string header = !string.IsNullOrEmpty(FilterDescription) ? FilterDescription : SelectedFilter;
 
-            return File(Export.ExportExcel(books, _context, User.Identity.Name, header),
-                Export.MIMETypes.Spreadsheet,
-                "BookList.xlsx");
+            if (Listid == 0)
+            {
+                return File(Export.ExportExcel(books, _context, User.Identity.Name, header),
+                    Export.MIMETypes.Spreadsheet,
+                    "BookList.xlsx");
+            }
+            else
+            {
+                return File(Export.ExportExcel(books, _context, Listid, User.Identity.Name, header),
+                    Export.MIMETypes.Spreadsheet,
+                    "BookList.xlsx");
+            }
         }
 
     }

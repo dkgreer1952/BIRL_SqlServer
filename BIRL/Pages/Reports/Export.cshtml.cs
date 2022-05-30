@@ -26,6 +26,7 @@ public static class Export
         public static readonly string Paperback = "P";
         public static readonly string Kindle = "K";
         public static readonly string Nook = "N";
+        public static readonly string Rank = "Rank";
         public static readonly string Acquired = "Acquired";
         public static readonly string Have = "Have";
         public static readonly string Read = "Read";
@@ -288,6 +289,232 @@ public static class Export
                     cell.SetCellValue((int)list.Rank);
                 }
             }
+
+            r++;
+        }
+
+        MemoryStream memory = new();
+
+        workbook.Write(memory);  //memory stream is closed by the Write
+
+        //So, we must create a new stream for output or else an exception will be thrown
+        MemoryStream outstream = new(memory.ToArray());
+        memory.Dispose();
+
+        return outstream;
+    }
+    public static MemoryStream ExportExcel(BookEx[] books, BIRLContext _context, int ListId, string user = "BIRL", string Header = "")
+    {
+        //This array sets the order of the columns
+        var Columns = new string[]
+        {
+                ColumnNames.BookID,
+                ColumnNames.Title,
+                ColumnNames.Author,
+                ColumnNames.Genre,
+                ColumnNames.Edition,
+                ColumnNames.FirstPublished,
+                ColumnNames.Published,
+                ColumnNames.Hardcover,
+                ColumnNames.Paperback,
+                ColumnNames.Kindle,
+                ColumnNames.Nook,
+                ColumnNames.Rank,
+                ColumnNames.Acquired,
+                ColumnNames.Read,
+                ColumnNames.ISBN,
+                ColumnNames.ModDate,
+        };
+
+        if (books == null || books.Length == 0)
+        {
+            //Nothing to export
+            return null;
+        }
+
+        //Build and return an Excel spreadsheet
+        XSSFWorkbook workbook = new();
+        var xmlProps = workbook.GetProperties();
+        var underlyingProps = xmlProps.ExtendedProperties.GetUnderlyingProperties();
+        underlyingProps.Application = "BIRL";
+        var coreProps = xmlProps.CoreProperties;
+        coreProps.Creator = user;
+
+        ICreationHelper helper = workbook.GetCreationHelper();
+
+        //Create column styles
+
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
+        rightStyle.Alignment = HorizontalAlignment.Right;
+
+        ICellStyle VertStyle = workbook.CreateCellStyle();
+        VertStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle WrapStyle = workbook.CreateCellStyle();
+        WrapStyle.WrapText = true;
+        WrapStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle dateStyle = workbook.CreateCellStyle();
+        dateStyle.DataFormat = helper.CreateDataFormat().GetFormat("mm/dd/yyyy");
+        dateStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle longdateStyle = workbook.CreateCellStyle();
+        longdateStyle.DataFormat = helper.CreateDataFormat().GetFormat("mm/dd/yyyy hh:mm:ss");
+        longdateStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle centerStyle = workbook.CreateCellStyle();
+        centerStyle.Alignment = HorizontalAlignment.Center;
+        centerStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        //ICellStyle headerStyle = workbook.CreateCellStyle();
+        //headerStyle.FillForegroundColor = IndexedColors.Grey25Percent.Index;
+        //headerStyle.FillPattern = FillPattern.ThinBackwardDiagonals;
+
+        ISheet excelSheet = workbook.CreateSheet("Booklist");
+
+        //This hash table is used to look up the column numbers by column name
+        Hashtable ColHash = new();
+        IRow HeaderRow = excelSheet.CreateRow(0);
+
+        for (int c = 0; c < Columns.Length; c++)
+        {
+            ColHash.Add(Columns[c], c);
+            var headerCell = HeaderRow.CreateCell(c);
+            headerCell.SetCellValue(Columns[c]);
+            //headerCell.CellStyle = headerStyle;
+        }
+
+        HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Rank]).CellStyle = rightStyle;
+
+        //set media header styles and column widths
+
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Hardcover]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Paperback]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Kindle]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Nook]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Read]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.Acquired]).CellStyle = centerStyle;
+
+        const int MediaWidth = 3 * 256;
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Hardcover], MediaWidth);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Paperback], MediaWidth);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Kindle], MediaWidth);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Nook], MediaWidth);
+
+        excelSheet.CreateFreezePane((int)ColHash[ColumnNames.Genre], 1);
+
+        //Set column widths.
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Title], 30 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 25 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Genre], 20 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.FirstPublished], 14 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Published], 14 * 256);
+
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Acquired], 12 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Read], 12 * 256);
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ISBN], 18 * 256);
+
+        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ModDate], 20 * 256);
+
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+
+        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 16);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
+
+        var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
+        printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
+        printSetup.PaperSize = (short)PaperSize.US_Statement;  //Don't ask why, but this properly sets Legal size.  PaperSize.US_Legal doesn't.
+
+        int r = 1;
+
+        ICell cell;
+
+        foreach (var book in books)
+        {
+            IRow row = excelSheet.CreateRow(r);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.BookID]);
+            cell.CellStyle = VertStyle;
+            cell.SetCellValue(book.Bookid);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Title]);
+            cell.CellStyle = WrapStyle;
+            cell.SetCellValue(book.Title);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Author]);
+            cell.CellStyle = WrapStyle;
+            cell.SetCellValue(book.AuthorsConcat);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Genre]);
+            cell.CellStyle = WrapStyle;
+            cell.SetCellValue(book.GenresConcat);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Edition]);
+            cell.CellStyle = VertStyle;
+            cell.SetCellValue(book.Edition);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.FirstPublished]);
+            cell.CellStyle = VertStyle;
+            cell.SetCellValue(book.Firstpublished);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Published]);
+            cell.CellStyle = VertStyle;
+            cell.SetCellValue(book.Published);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Hardcover]);
+            cell.CellStyle = centerStyle;
+            cell.SetCellValue(book.Hardcover);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Paperback]);
+            cell.CellStyle = centerStyle;
+            cell.SetCellValue(book.Paperback);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Kindle]);
+            cell.CellStyle = centerStyle;
+            cell.SetCellValue(book.Kindle);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Nook]);
+            cell.CellStyle = centerStyle;
+            cell.SetCellValue(book.Nook);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Rank]);
+            cell.CellStyle = rightStyle;
+            if (book.Lists[0].Rank != 0)
+                cell.SetCellValue((int)book.Lists[0].Rank);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Acquired]);
+            cell.CellStyle = dateStyle;
+
+            if (book.Acquired != null)
+            {
+                cell.SetCellValue((DateTime)book.Acquired);
+            }
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
+            cell.CellStyle = dateStyle;
+
+            if (book.Read != null)
+            {
+                cell.SetCellValue((DateTime)book.Read);
+            }
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);
+            cell.CellStyle = VertStyle;
+            cell.SetCellValue(book.Isbn);
+
+            cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
+            cell.CellStyle = longdateStyle;
+            cell.SetCellValue((DateTime)book.Moddate);
 
             r++;
         }

@@ -56,7 +56,6 @@
                                     if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                                     {
                                                         <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw me-1"></i>Book List Excel Export</a>
-                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="Media"><i class="far fa-file-excel fa-fw me-1"></i>Media Info Excel Export</a>
                                                         <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw me-1"></i>XML Export</a>
                                                         <div class="dropdown-divider"></div>
                                     }

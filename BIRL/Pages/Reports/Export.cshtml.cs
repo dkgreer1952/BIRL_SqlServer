@@ -808,171 +808,6 @@ public static class Export
 
         return outstream;
     }
-    public static MemoryStream ExportMedia(BookEx[] books, string user = "BIRL")
-    {
-
-        //This array sets the order of the columns
-        var Columns = new string[]
-        {
-                ColumnNames.BookID,
-                ColumnNames.Title,
-                ColumnNames.Author,
-                ColumnNames.Genre,
-                ColumnNames.Have,
-                ColumnNames.Read,
-                ColumnNames.FirstPublished,
-                ColumnNames.Hardcover,
-                ColumnNames.Paperback,
-                ColumnNames.Kindle,
-                ColumnNames.Nook
-        };
-
-        if (books == null)
-        {
-            return null;
-        }
-
-        XSSFWorkbook workbook = new();
-        var xmlProps = workbook.GetProperties();
-        var underlyingProps = xmlProps.ExtendedProperties.GetUnderlyingProperties();
-        underlyingProps.Application = "BIRL";
-        var coreProps = xmlProps.CoreProperties;
-        coreProps.Creator = user;
-
-        ICellStyle rightStyle = workbook.CreateCellStyle();
-        rightStyle.VerticalAlignment = VerticalAlignment.Top;
-        rightStyle.Alignment = HorizontalAlignment.Right;
-
-        ICellStyle VertStyle = workbook.CreateCellStyle();
-        VertStyle.VerticalAlignment = VerticalAlignment.Top;
-
-        ICellStyle WrapStyle = workbook.CreateCellStyle();
-        WrapStyle.WrapText = true;
-        WrapStyle.VerticalAlignment = VerticalAlignment.Top;
-
-        ICellStyle centerStyle = workbook.CreateCellStyle();
-        centerStyle.Alignment = HorizontalAlignment.Center;
-        centerStyle.VerticalAlignment = VerticalAlignment.Top;
-
-        ISheet excelSheet = workbook.CreateSheet("Books and Media");
-        IRow HeaderRow = excelSheet.CreateRow(0);
-
-        //This hash table is used to look up the column numbers by column name
-        Hashtable ColHash = new();
-
-        for (int c = 0; c < Columns.Length; c++)
-        {
-            ColHash.Add(Columns[c], c);
-            HeaderRow.CreateCell(c).SetCellValue(Columns[c]);
-        }
-
-        HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
-
-        //set media header styles and column widths
-
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Hardcover]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Paperback]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Kindle]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Nook]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Have]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.Read]).CellStyle = centerStyle;
-
-        const int MediaWidth = 3 * 256;
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Hardcover], MediaWidth);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Paperback], MediaWidth);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Kindle], MediaWidth);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Nook], MediaWidth);
-
-        //Set column widths.
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Title], 30 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Author], 35 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Genre], 20 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Have], 6 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Read], 6 * 256);
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.FirstPublished], 14 * 256);
-
-
-        excelSheet.CreateFreezePane((int)ColHash[ColumnNames.Genre], 1);
-
-        int r = 1;
-        ICell cell;
-
-        foreach (var book in books)
-        {
-            IRow row = excelSheet.CreateRow(r);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.BookID]);
-            cell.CellStyle = VertStyle;
-            cell.SetCellValue(book.Bookid);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Title]);
-            cell.CellStyle = WrapStyle;
-            cell.SetCellValue(book.Title);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Author]);
-            cell.CellStyle = WrapStyle;
-            cell.SetCellValue(book.AuthorsConcat);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Genre]);
-            cell.CellStyle = WrapStyle;
-            cell.SetCellValue(book.GenresConcat);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Have]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Have);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Read == null ? string.Empty : "X");
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.FirstPublished]);
-            cell.SetCellValue(book.Firstpublished);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Hardcover]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Hardcover);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Paperback]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Paperback);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Kindle]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Kindle);
-
-            cell = row.CreateCell((int)ColHash[ColumnNames.Nook]);
-            cell.CellStyle = centerStyle;
-            cell.SetCellValue(book.Nook);
-
-            r++;
-        }
-
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + "Books && Media";
-        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
-        excelSheet.Footer.Right = DateTime.Now.ToString("g");
-
-        excelSheet.PrintSetup.Landscape = true; //Must be set before RepeatingRows
-        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 10);
-
-        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
-        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
-        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
-        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
-
-        var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
-        printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
-        printSetup.PaperSize = (short)PaperSize.US_Statement;
-
-        MemoryStream memory = new();
-
-        workbook.Write(memory);  //memory stream is closed by the Write
-
-        //So, we must create a new stream for output or else an exception will be thrown
-        MemoryStream outstream = new(memory.ToArray());
-        memory.Dispose();
-
-        return outstream;
-    }
     public static MemoryStream ExportXML(IList<BooksExport> books)
     {
         if (books == null || books.Count == 0)
@@ -1123,7 +958,6 @@ public class AuthorsExport
         Authorname = inAuthor.AuthorName;
     }
 }
-
 public class BookListsExport
 {
     public int Listid;
@@ -1137,7 +971,6 @@ public class BookListsExport
         Listname = inList.ListName;
     }
 }
-
 public class GenresExport
 {
     public int Genreid;
@@ -1252,9 +1085,6 @@ public class ExportModel : BasePageModel
     public List<BooksExport> BooksExList { get; set; }
 
     private BookEx[] books;
-
-    public string message;
-
     public ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
@@ -1277,11 +1107,9 @@ public class ExportModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        message = "Export Page";
-
         if (string.IsNullOrEmpty(ExportType))
         {
-            ReportError("Export type is empty.  Must be Booklist, Media, or XML.");
+            ReportError("Export type is empty.  Must be Booklist or XML.");
             return Page();
         }
 
@@ -1291,7 +1119,7 @@ public class ExportModel : BasePageModel
             return Page();
         }
 
-        if (ExportType == "BookList" || ExportType == "Media")
+        if (ExportType == "BookList")
         {
             //Fetch data
             //No filter, default sort for user
@@ -1331,13 +1159,6 @@ public class ExportModel : BasePageModel
                     Export.MIMETypes.Spreadsheet,
                     "BookList.xlsx");
             }
-
-            if (ExportType == "Media")
-            {
-                return File(Export.ExportMedia(books, User.Identity.Name),
-                    Export.MIMETypes.Spreadsheet,
-                    "BooksAndMedia.xlsx");
-            }
         }
         else if (ExportType == "XML")
         {
@@ -1368,7 +1189,7 @@ public class ExportModel : BasePageModel
         }
         else
         {
-            message = $"Unhandled export type: {ExportType}";
+            ReportError($"Unhandled export type: {ExportType}");
         }
 
         return Page();

@@ -135,7 +135,7 @@ public static class BIRLBooksView
 
         if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select * from BIRL_TITLESANDAUTHORS where {Filter} order by {Sort}";
+            sql = $"select * from BIRL_TITLESANDAUTHORS where {Filter}\r\norder by {Sort}";
         }
         else if (!string.IsNullOrEmpty(Filter) && string.IsNullOrEmpty(Sort))
         {
@@ -143,7 +143,7 @@ public static class BIRLBooksView
         }
         else if (string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select * from BIRL_TITLESANDAUTHORS order by {Sort}";
+            sql = $"select * from BIRL_TITLESANDAUTHORS\r\norder by {Sort}";
         }
         else
         {
@@ -215,9 +215,9 @@ public static class BIRLBooksView
                 }
             }
         }
-        catch (DbException)
+        catch (DbException ex)
         {
-            throw new InvalidOperationException("Database error", new InvalidOperationException(sql));
+            throw new InvalidOperationException($"Error while executing: {sql}", ex);
         }
 
         return books;
@@ -910,9 +910,14 @@ public class BooksModel : BasePageModel
                 }
             }
         }
+        catch (InvalidOperationException ex)
+        {
+            ReportError(ex.Message, ex.InnerException?.Message);
+            return Page();
+        }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, ex.InnerException?.Message);
             return Page();
         }
 

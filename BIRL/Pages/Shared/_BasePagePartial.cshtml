@@ -3,12 +3,12 @@
 {
     <div id="ErrorInfo" class="alert alert-danger alert-dismissible mb-0" role="alert" style="width: 100%;">
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        <span id="ErrorMsg">@Model.ErrorMsg</span>
+        <p id="ErrorMsg" style="white-space:pre-line;">@Model.ErrorMsg</p>
         @if (!string.IsNullOrEmpty(@Model.ErrorDetailsMsg))
         {
             <a href="#ErrorDetails" class="alert-link" data-bs-toggle="collapse">Details</a>
             <div id="ErrorDetails" class="alert alert-danger collapse" role="alert">
-                <span id="ErrorDetailsMsg">@Model.ErrorDetailsMsg</span>
+                <span id="ErrorDetailsMsg" style="white-space:pre-line;">@Model.ErrorDetailsMsg</span>
             </div>
         }
     </div>

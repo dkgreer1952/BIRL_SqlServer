@@ -573,7 +573,7 @@ public class BooksModel : BasePageModel
 
             if (Listid == 0)
             {
-                return File(Export.ExportExcel(books, _context,  header, User.Identity.Name),
+                return File(Export.ExportExcel(books, _context, header, User.Identity.Name),
                     Export.MIMETypes.Spreadsheet,
                     $"{header}.xlsx");
             }
@@ -616,269 +616,279 @@ public class BooksModel : BasePageModel
                            where o.OwnerId.Equals(OwnerId)
                            select o;
 
-        if (!qryDataOwner.Any())
+        try
         {
-            return NotFound();
-        }
 
-        //Check if this user is authorized to see this data
-
-        var qryBook = from b in _context.Books
-                      where b.OwnerId.Equals(OwnerId)
-                      select b;
-
-        var theBook = qryBook.FirstOrDefault();
-
-        if (theBook != null)
-        {
-            var isAuthorized = await AuthorizationService.AuthorizeAsync(
-                                User, theBook,
-                                BIRLOperations.Read);
-
-            if (!isAuthorized.Succeeded)
+            if (!qryDataOwner.Any())
             {
-                return RedirectToPage("/Errors/Forbid");
+                return NotFound();
             }
-        }
 
-        var qryFilters = from f in _context.Filters
-                         where f.OwnerId.Equals(ConfigOwner)
-                         orderby f.FilterId
-                         select f.Description;
+            //Check if this user is authorized to see this data
 
-        Filters = new SelectList(await qryFilters.AsNoTracking().ToListAsync());
+            var qryBook = from b in _context.Books
+                          where b.OwnerId.Equals(OwnerId)
+                          select b;
 
-        //Locate the currently active filter
+            var theBook = qryBook.FirstOrDefault();
 
-        var qryFilter = from f in _context.Birlconfigs
-                        where f.Configcategory.Equals("FILTER") && f.ConfigKey.Equals("BOOKS")
-                        && f.OwnerId.Equals(ConfigOwner)
-                        select f.ConfigValue;
-
-        //And set it as selected
-        SelectedFilter = qryFilter.AsNoTracking().FirstOrDefault();
-
-        //Handle filtering
-
-        //If we have some text in the search box...
-        if (!string.IsNullOrEmpty(Search))
-        {
-            StringBuilder sbFilter = new();
-
-            char[] separators = new char[] { '|', ';' };
-            string[] arFilters = Search.Split(separators);
-
-            //Build the filter syntax.
-
-            int i = 0;
-            StringBuilder searchBuilder = new();
-            foreach (string search in arFilters)
+            if (theBook != null)
             {
-                //Prepare search filter for special characters
+                var isAuthorized = await AuthorizationService.AuthorizeAsync(
+                                    User, theBook,
+                                    BIRLOperations.Read);
 
-                if (i > 0)
+                if (!isAuthorized.Succeeded)
                 {
-                    sbFilter.Append(" or ");
+                    return RedirectToPage("/Errors/Forbid");
+                }
+            }
+
+            var qryFilters = from f in _context.Filters
+                             where f.OwnerId.Equals(ConfigOwner)
+                             orderby f.FilterId
+                             select f.Description;
+
+            Filters = new SelectList(await qryFilters.AsNoTracking().ToListAsync());
+
+            //Locate the currently active filter
+
+            var qryFilter = from f in _context.Birlconfigs
+                            where f.Configcategory.Equals("FILTER") && f.ConfigKey.Equals("BOOKS")
+                            && f.OwnerId.Equals(ConfigOwner)
+                            select f.ConfigValue;
+
+            //And set it as selected
+            SelectedFilter = qryFilter.AsNoTracking().FirstOrDefault();
+
+            //Handle filtering
+
+            //If we have some text in the search box...
+            if (!string.IsNullOrEmpty(Search))
+            {
+                StringBuilder sbFilter = new();
+
+                char[] separators = new char[] { '|', ';' };
+                string[] arFilters = Search.Split(separators);
+
+                //Build the filter syntax.
+
+                int i = 0;
+                StringBuilder searchBuilder = new();
+                foreach (string search in arFilters)
+                {
+                    //Prepare search filter for special characters
+
+                    if (i > 0)
+                    {
+                        sbFilter.Append(" or ");
+                    }
+
+                    searchBuilder.Clear();
+                    searchBuilder.Append(search);
+
+                    searchBuilder.Replace("'", "''");
+                    searchBuilder.Replace("%", "\\%");
+
+                    sbFilter.Append($"lower(title) like '%{searchBuilder.ToString().Trim().ToLower()}%' or lower(authorname) like '%{searchBuilder.ToString().Trim().ToLower()}%'");
+                    i++;
                 }
 
-                searchBuilder.Clear();
-                searchBuilder.Append(search);
-
-                searchBuilder.Replace("'", "''");
-                searchBuilder.Replace("%", "\\%");
-
-                sbFilter.Append($"lower(title) like '%{searchBuilder.ToString().Trim().ToLower()}%' or lower(authorname) like '%{searchBuilder.ToString().Trim().ToLower()}%'");
-                i++;
-            }
-
-            if (!DataOwner.Equals("All"))
-            {
-                Filter = $"({sbFilter}) and OwnerId = '{OwnerId}'";
-            }
-            else
-            {
-                Filter = sbFilter.ToString();
-            }
-
-            PageTitle = $"Search: {Search}";
-            FilterDescription = $"Title or Author like: {Search}";
-
-        }
-        else if (AuthorID != 0) //Default routing parameter value
-        {
-            //Verify that this author id is still in the AUTHORS table
-
-            var theAuthor = _context.Authors.Find(AuthorID, OwnerId);
-
-            if (theAuthor != null)
-            {
-                Filter = $"BOOKID IN ( select a.bookid from booksauthorslink a where a.authorid = {AuthorID} and a.OwnerId = '{OwnerId}') and OwnerId = '{OwnerId}'";
-
-                PageTitle = $"Author: {theAuthor.AuthorName}";
-
-                FilterDescription = PageTitle;
-            }
-            else
-            {
-                ReportError($"Author ID {AuthorID} was deleted by another process.");
-                PageTitle = "ERROR";
-                return Page();
-            }
-        }
-        else if (Genreid != 0) //Default routing parameter value
-        {
-            //Verify that this Genre is still in the GENRES table
-
-            var theGenre = _context.Genres.Find(Genreid, OwnerId);
-
-            if (theGenre != null)
-            {
-                Filter = $"BOOKID IN ( select l.bookid from booksgenrelink l where l.genreid = {Genreid} and l.ownerid='{OwnerId}') and ownerid='{OwnerId}'";
-
-
-                PageTitle = $"Genre: {theGenre.GenreName}";
-
-                FilterDescription = PageTitle;
-            }
-            else
-            {
-                ReportError($"Genreid {Genreid} was deleted by another process.");
-                PageTitle = "ERROR";
-                return Page();
-            }
-        }
-        else if (!Listid.Equals(0))
-        {
-            //Verify that this booklist is still in the LISTS table
-
-            var theList = _context.Lists.Find(Listid, OwnerId);
-
-            if (theList != null)
-            {
-                Filter = $"BOOKID IN (select l.bookid from bookslistslink l where l.listid = {Listid} and l.OwnerId = '{OwnerId}') and ownerid='{OwnerId}'";
-
-                PageTitle = $"Booklist: {theList.ListName}";
-                FilterDescription = $"Booklist: {theList.Description}";
-            }
-            else
-            {
-                ReportError($"Booklist with Listid {Listid} was not found.");
-                PageTitle = "ERROR";
-                return Page();
-            }
-        }
-        else //No filter parameter passed.  Look up the default from the config table
-        {
-            FilterDescription = "";
-
-            Filter filter;
-            if ((filter = GetDefaultFilter()) != null)
-            {
-                Filter = FilterEnhance(filter.Query);
-            }
-
-            if (!DataOwner.Equals("All"))
-            {
-                if (!string.IsNullOrEmpty(Filter))
+                if (!DataOwner.Equals("All"))
                 {
-                    Filter += $"\r\nand OwnerId = '{OwnerId}'";
+                    Filter = $"({sbFilter}) and OwnerId = '{OwnerId}'";
                 }
                 else
                 {
-                    Filter = $"OwnerId = '{OwnerId}'";
+                    Filter = sbFilter.ToString();
+                }
+
+                PageTitle = $"Search: {Search}";
+                FilterDescription = $"Title or Author like: {Search}";
+
+            }
+            else if (AuthorID != 0) //Default routing parameter value
+            {
+                //Verify that this author id is still in the AUTHORS table
+
+                var theAuthor = _context.Authors.Find(AuthorID, OwnerId);
+
+                if (theAuthor != null)
+                {
+                    Filter = $"BOOKID IN ( select a.bookid from booksauthorslink a where a.authorid = {AuthorID} and a.OwnerId = '{OwnerId}') and OwnerId = '{OwnerId}'";
+
+                    PageTitle = $"Author: {theAuthor.AuthorName}";
+
+                    FilterDescription = PageTitle;
+                }
+                else
+                {
+                    ReportError($"Author ID {AuthorID} was deleted by another process.");
+                    PageTitle = "ERROR";
+                    return Page();
                 }
             }
-        }
-
-        //end filtering
-
-        //Handle sorting
-
-        if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
-        {
-            //Toggle the column sort direction if the same column was clicked.
-            //Set all others to their respective default initial sort direction.
-
-            BookIDSort = sortOrder == ColSort.BookID_Desc_Sort ? ColSort.BookID_Asc_Sort : ColSort.BookID_Desc_Sort;
-            TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-            GenreSort = sortOrder == ColSort.Genre_Asc_Sort ? ColSort.Genre_Desc_Sort : ColSort.Genre_Asc_Sort;
-            PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
-            HardcoverSort = sortOrder == ColSort.Hardcover_Asc_Sort ? ColSort.Hardcover_Desc_Sort : ColSort.Hardcover_Asc_Sort;
-            PaperbackSort = sortOrder == ColSort.Paperback_Asc_Sort ? ColSort.Paperback_Desc_Sort : ColSort.Paperback_Asc_Sort;
-            KindleSort = sortOrder == ColSort.Kindle_Asc_Sort ? ColSort.Kindle_Desc_Sort : ColSort.Kindle_Asc_Sort;
-            NookSort = sortOrder == ColSort.Nook_Asc_Sort ? ColSort.Nook_Desc_Sort : ColSort.Nook_Asc_Sort;
-            AcquiredSort = sortOrder == ColSort.Acquired_Desc_Sort ? ColSort.Acquired_Asc_Sort : ColSort.Acquired_Desc_Sort;
-            ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
-            RankSort = sortOrder == ColSort.Rank_Desc_Sort ? ColSort.Rank_Asc_Sort : ColSort.Rank_Desc_Sort;
-
-            switch (sortOrder)
+            else if (Genreid != 0) //Default routing parameter value
             {
-                case ColSort.BookID_Asc_Sort:
-                    Sort = GetSort("BOOKID", "ASC"); break;
-                case ColSort.BookID_Desc_Sort:
-                    Sort = GetSort("BOOKID", "DESC"); break;
-                case ColSort.Title_Asc_Sort:
-                    Sort = GetSort("TITLE", "ASC"); break;
-                case ColSort.Title_Desc_Sort:
-                    Sort = GetSort("TITLE", "DESC"); break;
-                case ColSort.Author_Asc_Sort:
-                    Sort = GetSort("AUTHOR", "ASC"); break;
-                case ColSort.Author_Desc_Sort:
-                    Sort = GetSort("AUTHOR", "DESC"); break;
-                case ColSort.Genre_Asc_Sort:
-                    Sort = GetSort("GENRE", "ASC"); break;
-                case ColSort.Genre_Desc_Sort:
-                    Sort = GetSort("GENRE", "DESC"); break;
-                case ColSort.Published_Asc_Sort:
-                    Sort = GetSort("PUBLISHED", "ASC"); break;
-                case ColSort.Published_Desc_Sort:
-                    Sort = GetSort("PUBLISHED", "DESC"); break;
-                case ColSort.Hardcover_Asc_Sort:
-                    Sort = GetSort("HARDCOVER", "ASC"); break;
-                case ColSort.Hardcover_Desc_Sort:
-                    Sort = GetSort("HARDCOVER", "DESC"); break;
-                case ColSort.Paperback_Asc_Sort:
-                    Sort = GetSort("PAPERBACK", "ASC"); break;
-                case ColSort.Paperback_Desc_Sort:
-                    Sort = GetSort("PAPERBACK", "DESC"); break;
-                case ColSort.Kindle_Asc_Sort:
-                    Sort = GetSort("KINDLE", "ASC"); break;
-                case ColSort.Kindle_Desc_Sort:
-                    Sort = GetSort("KINDLE", "DESC"); break;
-                case ColSort.Nook_Asc_Sort:
-                    Sort = GetSort("NOOK", "ASC"); break;
-                case ColSort.Nook_Desc_Sort:
-                    Sort = GetSort("NOOK", "DESC"); break;
-                case ColSort.Acquired_Asc_Sort:
-                    Sort = GetSort("ACQUIRED", "ASC"); break;
-                case ColSort.Acquired_Desc_Sort:
-                    Sort = GetSort("ACQUIRED", "DESC"); break;
-                case ColSort.Read_Asc_Sort:
-                    Sort = GetSort("READ", "ASC"); break;
-                case ColSort.Read_Desc_Sort:
-                    Sort = GetSort("READ", "DESC"); break;
-                default: break;
+                //Verify that this Genre is still in the GENRES table
+
+                var theGenre = _context.Genres.Find(Genreid, OwnerId);
+
+                if (theGenre != null)
+                {
+                    Filter = $"BOOKID IN ( select l.bookid from booksgenrelink l where l.genreid = {Genreid} and l.ownerid='{OwnerId}') and ownerid='{OwnerId}'";
+
+
+                    PageTitle = $"Genre: {theGenre.GenreName}";
+
+                    FilterDescription = PageTitle;
+                }
+                else
+                {
+                    ReportError($"Genreid {Genreid} was deleted by another process.");
+                    PageTitle = "ERROR";
+                    return Page();
+                }
             }
+            else if (!Listid.Equals(0))
+            {
+                //Verify that this booklist is still in the LISTS table
+
+                var theList = _context.Lists.Find(Listid, OwnerId);
+
+                if (theList != null)
+                {
+                    Filter = $"BOOKID IN (select l.bookid from bookslistslink l where l.listid = {Listid} and l.OwnerId = '{OwnerId}') and ownerid='{OwnerId}'";
+
+                    PageTitle = $"Booklist: {theList.ListName}";
+                    FilterDescription = $"Booklist: {theList.Description}";
+                }
+                else
+                {
+                    ReportError($"Booklist with Listid {Listid} was not found.");
+                    PageTitle = "ERROR";
+                    return Page();
+                }
+            }
+            else //No filter parameter passed.  Look up the default from the config table
+            {
+                FilterDescription = "";
+
+                Filter filter;
+                if ((filter = GetDefaultFilter()) != null)
+                {
+                    Filter = FilterEnhance(filter.Query);
+                }
+
+                if (!DataOwner.Equals("All"))
+                {
+                    if (!string.IsNullOrEmpty(Filter))
+                    {
+                        Filter += $"\r\nand OwnerId = '{OwnerId}'";
+                    }
+                    else
+                    {
+                        Filter = $"OwnerId = '{OwnerId}'";
+                    }
+                }
+            }
+
+            //end filtering
+
+            //Handle sorting
+
+            if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
+            {
+                //Toggle the column sort direction if the same column was clicked.
+                //Set all others to their respective default initial sort direction.
+
+                BookIDSort = sortOrder == ColSort.BookID_Desc_Sort ? ColSort.BookID_Asc_Sort : ColSort.BookID_Desc_Sort;
+                TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
+                AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
+                GenreSort = sortOrder == ColSort.Genre_Asc_Sort ? ColSort.Genre_Desc_Sort : ColSort.Genre_Asc_Sort;
+                PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
+                HardcoverSort = sortOrder == ColSort.Hardcover_Asc_Sort ? ColSort.Hardcover_Desc_Sort : ColSort.Hardcover_Asc_Sort;
+                PaperbackSort = sortOrder == ColSort.Paperback_Asc_Sort ? ColSort.Paperback_Desc_Sort : ColSort.Paperback_Asc_Sort;
+                KindleSort = sortOrder == ColSort.Kindle_Asc_Sort ? ColSort.Kindle_Desc_Sort : ColSort.Kindle_Asc_Sort;
+                NookSort = sortOrder == ColSort.Nook_Asc_Sort ? ColSort.Nook_Desc_Sort : ColSort.Nook_Asc_Sort;
+                AcquiredSort = sortOrder == ColSort.Acquired_Desc_Sort ? ColSort.Acquired_Asc_Sort : ColSort.Acquired_Desc_Sort;
+                ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
+                RankSort = sortOrder == ColSort.Rank_Desc_Sort ? ColSort.Rank_Asc_Sort : ColSort.Rank_Desc_Sort;
+
+                switch (sortOrder)
+                {
+                    case ColSort.BookID_Asc_Sort:
+                        Sort = GetSort("BOOKID", "ASC"); break;
+                    case ColSort.BookID_Desc_Sort:
+                        Sort = GetSort("BOOKID", "DESC"); break;
+                    case ColSort.Title_Asc_Sort:
+                        Sort = GetSort("TITLE", "ASC"); break;
+                    case ColSort.Title_Desc_Sort:
+                        Sort = GetSort("TITLE", "DESC"); break;
+                    case ColSort.Author_Asc_Sort:
+                        Sort = GetSort("AUTHOR", "ASC"); break;
+                    case ColSort.Author_Desc_Sort:
+                        Sort = GetSort("AUTHOR", "DESC"); break;
+                    case ColSort.Genre_Asc_Sort:
+                        Sort = GetSort("GENRE", "ASC"); break;
+                    case ColSort.Genre_Desc_Sort:
+                        Sort = GetSort("GENRE", "DESC"); break;
+                    case ColSort.Published_Asc_Sort:
+                        Sort = GetSort("PUBLISHED", "ASC"); break;
+                    case ColSort.Published_Desc_Sort:
+                        Sort = GetSort("PUBLISHED", "DESC"); break;
+                    case ColSort.Hardcover_Asc_Sort:
+                        Sort = GetSort("HARDCOVER", "ASC"); break;
+                    case ColSort.Hardcover_Desc_Sort:
+                        Sort = GetSort("HARDCOVER", "DESC"); break;
+                    case ColSort.Paperback_Asc_Sort:
+                        Sort = GetSort("PAPERBACK", "ASC"); break;
+                    case ColSort.Paperback_Desc_Sort:
+                        Sort = GetSort("PAPERBACK", "DESC"); break;
+                    case ColSort.Kindle_Asc_Sort:
+                        Sort = GetSort("KINDLE", "ASC"); break;
+                    case ColSort.Kindle_Desc_Sort:
+                        Sort = GetSort("KINDLE", "DESC"); break;
+                    case ColSort.Nook_Asc_Sort:
+                        Sort = GetSort("NOOK", "ASC"); break;
+                    case ColSort.Nook_Desc_Sort:
+                        Sort = GetSort("NOOK", "DESC"); break;
+                    case ColSort.Acquired_Asc_Sort:
+                        Sort = GetSort("ACQUIRED", "ASC"); break;
+                    case ColSort.Acquired_Desc_Sort:
+                        Sort = GetSort("ACQUIRED", "DESC"); break;
+                    case ColSort.Read_Asc_Sort:
+                        Sort = GetSort("READ", "ASC"); break;
+                    case ColSort.Read_Desc_Sort:
+                        Sort = GetSort("READ", "DESC"); break;
+                    default: break;
+                }
+            }
+            else //Initial load.  Get the default sort
+            {
+                Sort = GetSort("DEFAULT", "ASC");
+            }
+
+            //end sorting
+
+            //Set any options
+
+            var qryToolTipOption = from o in _context.Birlconfigs
+                                   where o.OwnerId.Equals(ConfigOwner)
+                                   && o.Configcategory.Equals("OPTION")
+                                   && o.ConfigKey.Equals("TOOLTIPS")
+                                   select o;
+
+            var ToolTipOption = await qryToolTipOption.FirstOrDefaultAsync();
+
+            chkDescriptions = ToolTipOption?.ConfigValue != null && ToolTipOption.ConfigValue.Equals("X");
+
         }
-        else //Initial load.  Get the default sort
+        catch (DbException ex)
         {
-            Sort = GetSort("DEFAULT", "ASC");
+            ReportError(ex.Message);
+            return Page();
         }
-
-        //end sorting
-
-        //Set any options
-
-        var qryToolTipOption = from o in _context.Birlconfigs
-                               where o.OwnerId.Equals(ConfigOwner)
-                               && o.Configcategory.Equals("OPTION")
-                               && o.ConfigKey.Equals("TOOLTIPS")
-                               select o;
-
-        var ToolTipOption = await qryToolTipOption.FirstOrDefaultAsync();
-
-        chkDescriptions = ToolTipOption?.ConfigValue != null && ToolTipOption.ConfigValue.Equals("X");
 
         //Fetch the data
 

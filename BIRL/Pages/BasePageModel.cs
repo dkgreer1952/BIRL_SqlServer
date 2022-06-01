@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using System.Data.Common;
 
 namespace BIRL.Pages;
 
@@ -124,8 +125,14 @@ public class BasePageModel : PageModel
                                        b.ConfigKey.Equals("BANNER")
                                        select b.ConfigValue;
 
-        msgBanner = qryBanner.FirstOrDefault();
-
+        try
+        {
+            msgBanner = qryBanner.FirstOrDefault();
+        }
+        catch (DbException ex)
+        {
+            ErrorMsg = ex.Message;
+        }
     }
     protected void SetDirty()
     {

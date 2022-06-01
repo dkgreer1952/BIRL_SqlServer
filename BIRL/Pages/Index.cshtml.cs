@@ -24,6 +24,9 @@ public class IndexModel : BasePageModel
         Environment = _settings.Environment;
         Version = _settings.Version;
 
+        if (!string.IsNullOrEmpty(ErrorMsg))
+            return;
+
         if (DataOwner != null)
         {
             if (!DataOwner.Equals("All"))

@@ -232,8 +232,8 @@ public class IndexModel : BasePageModel
                         _context.Filters.Add(new Filter
                         {
                             FilterId = filter.FilterId+1,
-                            Description = string.IsNullOrWhiteSpace(filter.Description) ? null : filter.Description,
-                            Query = string.IsNullOrWhiteSpace(filter.Query) ? null : filter.Query,
+                            Description = filter.Description,
+                            Query = filter.Query,
                             OwnerId = FormOwner
                         });
                     }

@@ -124,9 +124,6 @@ public class BaseBooksPageModel : BasePageModel
 
     #endregion
 
-    //This function is called by the Razor framework subsequent to the OnGet, but before the result
-    //public override void OnPageHandlerExecuted(PageHandlerExecutedContext context) => LoadDropLists();
-
     public SelectList UnassignedAuthors { get; set; }
     public SelectList UnassignedLists { get; set; }
     public SelectList UnassignedGenres { get; set; }

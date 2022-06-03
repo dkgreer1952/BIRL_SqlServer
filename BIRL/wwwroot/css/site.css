@@ -672,20 +672,6 @@ input[type="search"].searchTerm {
 
 /* End Wait Spinner*/
 
-/* Remove the up/down spinner buttons on the Rank box */
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Firefox */
-input[type=number] {
-    -moz-appearance: textfield;
-}
-/* End spinner customization */
-
 /* Customize the scroll bar */
 /* width */
 ::-webkit-scrollbar {

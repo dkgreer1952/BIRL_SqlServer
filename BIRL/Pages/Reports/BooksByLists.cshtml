@@ -125,31 +125,21 @@
             <div class="col-sm">
                 <form method="post" id="theForm">
                     <div class="text-primary">
-                        <input type="image" asp-page-handler="Export" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
                         <label class='custom-checkbox' title="Only books not yet acquired">
-                            <input type="checkbox" asp-for="chkDontHave" onclick="SubmitForm();" />
+                            <input type="checkbox" asp-for="chkDontHave" />
                             <span>Don't Have</span>
                         </label>
                         <label class='custom-checkbox' title="Only books not yet read">
-                            <input type="checkbox" asp-for="chkNotRead" onclick="SubmitForm();" />
+                            <input type="checkbox" asp-for="chkNotRead" />
                             <span>Not Read</span>
                         </label>
                         <label style="white-space: nowrap;" title="Only books on at least this many lists">
-                            On Lists:
-                            <select asp-for="NumLists" onchange="SubmitForm();" class="form-control form-control-sm rounded" style="width:3em; display:inline;">
-                                <option>0</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
-                                <option>6</option>
-                                <option>7</option>
-                                <option>8</option>
-                                <option>9</option>
-                                <option>10</option>
-                            </select>
+                            <span class="hide-sm">On lists:</span>
+                            <input asp-for="NumLists" autofocus min="0" class="form-control form-control-sm rounded" style="width:4em; display:inline;" />
                         </label>
+                        <button type="submit" class="btn btn-primary btn-sm btn-cancel rounded"
+                            title="Refresh page"></button>
+                        <input type="image" asp-page-handler="Export" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
                     </div>
                 </form>
             </div>

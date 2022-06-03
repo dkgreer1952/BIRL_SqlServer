@@ -126,20 +126,20 @@
                 <form method="post" id="theForm">
                     <div class="text-primary">
                         <label class='custom-checkbox' title="Only books not yet acquired">
-                            <input type="checkbox" asp-for="chkDontHave" />
+                            <input type="checkbox" asp-for="chkDontHave" tabindex="2" onfocus="setCheckBorder('chkDontHave');" onblur="setCheckNoBorder('chkDontHave');" />
                             <span>Don't Have</span>
                         </label>
                         <label class='custom-checkbox' title="Only books not yet read">
-                            <input type="checkbox" asp-for="chkNotRead" />
+                            <input type="checkbox" asp-for="chkNotRead" tabindex="3" onfocus="setCheckBorder('chkNotRead');" onblur="setCheckNoBorder('chkNotRead');" />
                             <span>Not Read</span>
                         </label>
                         <label style="white-space: nowrap;" title="Only books on at least this many lists">
                             <span class="hide-sm">On lists:</span>
-                            <input asp-for="NumLists" autofocus min="0" class="form-control form-control-sm rounded" style="width:4em; display:inline;" />
+                            <input asp-for="NumLists" tabindex="1" autofocus min="0" class="form-control form-control-sm rounded" style="width:4em; display:inline;" />
                         </label>
                         <button type="submit" class="btn btn-primary btn-sm btn-cancel rounded"
                             title="Refresh page"></button>
-                        <input type="image" asp-page-handler="Export" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
+                        <input type="image" asp-page-handler="Export" tabindex="4" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
                     </div>
                 </form>
             </div>
@@ -263,8 +263,12 @@
             location.reload();
         };
 
-        function SubmitForm() {
-            $('#theForm').submit();
+        function setCheckBorder(chkName) {
+            document.getElementById(chkName).parentElement.style = 'border:1px dotted';
+        };
+
+        function setCheckNoBorder(chkName) {
+            document.getElementById(chkName).parentElement.style = '';
         };
 
     </script>

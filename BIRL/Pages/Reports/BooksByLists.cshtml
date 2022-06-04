@@ -1,4 +1,4 @@
-﻿@page "{chkDontHave:bool?}/{chkNotRead:bool?}/{NumLists:int?}/{sortOrder?}"
+﻿@page "{HaveType?}/{ReadType?}/{NumLists:int?}/{sortOrder?}"
 @model BIRL.Pages.Reports.BooksByListsModel
 @{
     ViewData["Title"] = "Books by Lists";
@@ -125,16 +125,18 @@
             <div class="col-sm">
                 <form method="post" id="theForm">
                     <div class="text-primary">
-                        <label class='custom-checkbox' title="Only books not yet acquired">
-                            <input type="checkbox" asp-for="chkDontHave" tabindex="2" onfocus="setCheckBorder('chkDontHave');" onblur="setCheckNoBorder('chkDontHave');" />
-                            <span>Don't Have</span>
+                        <label>
+                            <span>Have</span>
+                            <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
+                            </select>
                         </label>
-                        <label class='custom-checkbox' title="Only books not yet read">
-                            <input type="checkbox" asp-for="chkNotRead" tabindex="3" onfocus="setCheckBorder('chkNotRead');" onblur="setCheckNoBorder('chkNotRead');" />
-                            <span>Not Read</span>
+                        <label>
+                            <span>Read</span>
+                            <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
+                            </select>
                         </label>
                         <label style="white-space: nowrap;" title="Only books on at least this many lists">
-                            <span class="hide-sm">On lists:</span>
+                            <span>Lists:</span>
                             <input asp-for="NumLists" tabindex="1" autofocus min="0" class="form-control form-control-sm rounded" style="width:4em; display:inline;" />
                         </label>
                         <button type="submit" class="btn btn-primary btn-sm btn-cancel rounded"
@@ -147,8 +149,8 @@
         <table class="table table-sm the-table text-primary mb-0">
             @{
             var d1 = new Dictionary<string, string> {
-        {"chkDontHave", Model.chkDontHave.ToString() },
-        {"chkNotRead", Model.chkNotRead.ToString() },
+        {"HaveType", Model.HaveType.ToString() },
+        {"ReadType", Model.ReadType.ToString() },
         {"NumLists", Model.NumLists.ToString() },
         {"sortOrder", "" }
         };

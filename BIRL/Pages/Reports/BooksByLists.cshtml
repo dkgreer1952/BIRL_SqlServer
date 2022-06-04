@@ -189,13 +189,13 @@
             @{
                 d1["sortOrder"] = @Model.HaveSort;
             }
-            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Have_Asc_Sort, BooksByListsModel.ColSort.Have_Desc_Sort) hide-md">
+            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Have_Asc_Sort, BooksByListsModel.ColSort.Have_Desc_Sort) hide-sm">
                 <a asp-page="./BooksByLists" asp-all-route-data="d1">Have</a>
             </th>
             @{
                 d1["sortOrder"] = @Model.ReadSort;
             }
-            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Read_Asc_Sort, BooksByListsModel.ColSort.Read_Desc_Sort) hide-md">
+            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Read_Asc_Sort, BooksByListsModel.ColSort.Read_Desc_Sort) hide-sm">
                 <a asp-page="./BooksByLists" asp-all-route-data="d1">Read</a>
             </th>
         </tr>
@@ -234,8 +234,8 @@
                         <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
                         <td class="hide-sm">@item.Firstpublished</td>
                         <td>@item.Numlists</td>
-                        <td class="hide-md">@item.Have</td>
-                        <td class="hide-md">@item.Read</td>
+                        <td class="hide-sm">@item.Have</td>
+                        <td class="hide-sm">@item.Read</td>
                     </tr>
 
                     IsOdd = !IsOdd;
@@ -263,14 +263,6 @@
 
         bcBookListRefresh.onmessage = function Refresh(msg) {
             location.reload();
-        };
-
-        function setCheckBorder(chkName) {
-            document.getElementById(chkName).parentElement.style = 'border:1px dotted';
-        };
-
-        function setCheckNoBorder(chkName) {
-            document.getElementById(chkName).parentElement.style = '';
         };
 
     </script>

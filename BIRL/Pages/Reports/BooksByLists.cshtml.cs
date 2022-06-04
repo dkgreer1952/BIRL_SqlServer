@@ -1,5 +1,11 @@
 namespace BIRL.Pages.Reports;
 
+public enum HaveReadType
+{
+    Any,
+    Yes,
+    No
+}
 public class BooksByListsItem
 {
     private int _numlists = 0;
@@ -49,6 +55,12 @@ public class BooksByListsModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
+    public HaveReadType HaveType { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public HaveReadType ReadType { get; set; }
+
+    [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
     public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
@@ -62,12 +74,6 @@ public class BooksByListsModel : BasePageModel
     public BooksByListsItem[] Items;
 
     public int numBooks { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public bool chkDontHave { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public bool chkNotRead { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public int NumLists { get; set; } = 1;
@@ -105,14 +111,22 @@ public class BooksByListsModel : BasePageModel
         //Filtering
         Items = Items.Where(i => i.Numlists >= NumLists).ToArray();
 
-        if (chkDontHave)
+        if (HaveType == HaveReadType.No)
         {
             Items = Items.Where(i => string.IsNullOrEmpty(i.Have)).ToArray();
         }
+        else if (HaveType == HaveReadType.Yes)
+        {
+            Items = Items.Where(i => !string.IsNullOrEmpty(i.Have)).ToArray();
+        }
 
-        if (chkNotRead)
+        if (ReadType == HaveReadType.No)
         {
             Items = Items.Where(i => string.IsNullOrEmpty(i.Read)).ToArray();
+        }
+        else if (ReadType == HaveReadType.Yes)
+        {
+            Items = Items.Where(i => !string.IsNullOrEmpty(i.Read)).ToArray();
         }
 
         Items = Items

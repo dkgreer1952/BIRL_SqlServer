@@ -8,7 +8,7 @@
     <style type="text/css">
 
         .the-table {
-            --table-width: 55em; /* Sum of column widths*/
+            --table-width: 59em; /* Sum of column widths*/
             max-width: var(--table-width);
             width: 100%;
             margin-left: auto;
@@ -52,12 +52,12 @@
 
 
             .the-table td:nth-child(6), .the-table th:nth-child(6) {
-                width: 3em;
+                width: 5em;
                 text-align: center;
             }
 
             .the-table td:nth-child(7), .the-table th:nth-child(7) {
-                width: 3em;
+                width: 5em;
                 text-align: center;
             }
 
@@ -125,12 +125,12 @@
             <div class="col-sm">
                 <form method="post" id="theForm">
                     <div class="text-primary">
-                        <label>
+                        <label style="white-space: nowrap;">
                             <span>Have</span>
                             <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
                             </select>
                         </label>
-                        <label>
+                        <label style="white-space: nowrap;">
                             <span>Read</span>
                             <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
                             </select>
@@ -189,13 +189,13 @@
             @{
                 d1["sortOrder"] = @Model.HaveSort;
             }
-            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Have_Asc_Sort, BooksByListsModel.ColSort.Have_Desc_Sort) hide-sm">
-                <a asp-page="./BooksByLists" asp-all-route-data="d1">Have</a>
+            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Acquired_Asc_Sort, BooksByListsModel.ColSort.Acquired_Desc_Sort) hide-md">
+                <a asp-page="./BooksByLists" asp-all-route-data="d1">Acquired</a>
             </th>
             @{
                 d1["sortOrder"] = @Model.ReadSort;
             }
-            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Read_Asc_Sort, BooksByListsModel.ColSort.Read_Desc_Sort) hide-sm">
+            <th class="@Model.SortIndicator(Model.sortOrder, BooksByListsModel.ColSort.Read_Asc_Sort, BooksByListsModel.ColSort.Read_Desc_Sort) hide-md">
                 <a asp-page="./BooksByLists" asp-all-route-data="d1">Read</a>
             </th>
         </tr>
@@ -216,26 +216,26 @@
 
                 foreach (var item in Model.Items)
                 {
-                    dBook["BookID"] = item.Bookid.ToString();
-                    dBook["OwnerId"] = item.Ownerid;
+                    dBook["BookID"] = item.BookId.ToString();
+                    dBook["OwnerId"] = item.OwnerId;
 
                     string lastName = string.Empty;
 
-                    if (!string.IsNullOrEmpty(item.Authorname))
+                    if (!string.IsNullOrEmpty(item.AuthorName))
                     {
-                        int comma = item.Authorname.IndexOf(',');
-                        lastName = comma != -1 ? item.Authorname.Substring(0, comma) : item.Authorname;
+                        int comma = item.AuthorName.IndexOf(',');
+                        lastName = comma != -1 ? item.AuthorName.Substring(0, comma) : item.AuthorName;
 
                     }
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
                         <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
-                        <td><span class="link-span link-info" onclick="WikiName(`@item.Authorname`);" title="Look up author on Wikipedia">@item.Authorname</span></td>
-                        <td class="hide-sm">@item.Firstpublished</td>
-                        <td>@item.Numlists</td>
-                        <td class="hide-sm">@item.Have</td>
-                        <td class="hide-sm">@item.Read</td>
+                        <td><span class="link-span link-info" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span></td>
+                        <td class="hide-sm">@item.FirstPublished</td>
+                        <td>@item.NumLists</td>
+                        <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>
+                        <td class="hide-md">@Html.DisplayFor(m =>@item.Read)</td>
                     </tr>
 
                     IsOdd = !IsOdd;

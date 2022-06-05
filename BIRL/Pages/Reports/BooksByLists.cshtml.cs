@@ -59,7 +59,7 @@ public class BooksByListsModel : BasePageModel
     {
         IQueryable<BirlTitlesAndAuthor> qryReport =
             from b in _context.BirlTitlesAndAuthors
-            orderby b.NumLists descending
+            orderby b.NumLists descending, b.AuthorName.ToLower(), b.Title.ToLower()
             select b;
 
 

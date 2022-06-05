@@ -98,7 +98,7 @@
             </form>
             <h3 class="text-center text-primary">Books by Author Report</h3>
             <div class="text-center">
-                <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-info px-4" style="font-size: medium;">@Model.NumAuthors authors found</span>
+                <span id="lblNumAuthors" class="badge badge-info rounded-pill bg-info px-4" style="font-size: medium;">@Model.NumAuthors Authors</span>
             </div>
         </div>
         <table class="table table-sm the-table text-primary mb-0">
@@ -142,8 +142,8 @@
                     <tr class="@rowStyle">
                         <td>@item.AuthorName</td>
                         <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.BooksAuthorsLinks.Count</a></td>
-                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Acquired).Where(a => a != null).Count()</td>
-                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Read).Where(a => a != null).Count()</td>
+                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Acquired).Count(c => c.HasValue)</td>
+                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Read).Count(c => c.HasValue)</td>
                     </tr>
                     IsOdd = !IsOdd;
                 }

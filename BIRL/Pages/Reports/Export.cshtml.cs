@@ -785,11 +785,11 @@ public static class Export
             NumbooksCell.CellStyle = VertStyle;
 
             ICell HaveCell = row.CreateCell(2);
-            HaveCell.SetCellValue(item.BooksAuthorsLinks.Select(a => a.Book.Acquired).Where(a => a != null).Count());
+            HaveCell.SetCellValue(item.BooksAuthorsLinks.Select(a => a.Book.Acquired).Count(c => c.HasValue));
             HaveCell.CellStyle = VertStyle;
 
             ICell ReadCell = row.CreateCell(3);
-            ReadCell.SetCellValue(item.BooksAuthorsLinks.Select(a => a.Book.Read).Where(a => a != null).Count());
+            ReadCell.SetCellValue(item.BooksAuthorsLinks.Select(a => a.Book.Read).Count(c => c.HasValue));
             ReadCell.CellStyle = VertStyle;
 
             r++;

@@ -70,10 +70,10 @@ public class BooksByAuthorModel : BasePageModel
                 ColSort.Author_Desc_Sort => qryReport.OrderByDescending(l => l.AuthorName),
                 ColSort.Books_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
                 ColSort.Books_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
-                ColSort.Have_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Where(a => a != null).Count()),
-                ColSort.Have_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Where(a => a != null).Count()),
-                ColSort.Read_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Where(a => a != null).Count()),
-                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Where(a => a != null).Count()),
+                ColSort.Have_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Count(c => c.HasValue)),
+                ColSort.Have_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Count(c => c.HasValue)),
+                ColSort.Read_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Count(c => c.HasValue)),
+                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Count(c => c.HasValue)),
                 _ => null //Invalid sortOrder parameter
             };
         }

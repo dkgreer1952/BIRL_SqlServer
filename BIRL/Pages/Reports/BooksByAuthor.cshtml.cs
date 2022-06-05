@@ -1,28 +1,5 @@
 namespace BIRL.Pages.Reports;
 
-public class BooksByAuthorItems
-{
-    private int _numbooks;
-    private int _have;
-    private int _haveread;
-    public int AuthorId { get; set; }
-    public string OwnerId { get; set; }
-    public string AuthorName { get; set; }
-    public int NumBooks => _numbooks;
-    public int Have => _have;
-    public int HaveRead => _haveread;
-
-    public ICollection<BooksAuthorsLink> BooksAuthorsLinks
-    {
-        set
-        {
-            _numbooks = value.Count;
-            _have = value.Select(b => b.Book.Acquired).Where(a => a != null).Count();
-            _haveread = value.Select(b => b.Book.Read).Where(a => a != null).Count();
-        }
-    }
-}
-
 public class BooksByAuthorModel : BasePageModel
 {
     static public class ColSort
@@ -42,7 +19,7 @@ public class BooksByAuthorModel : BasePageModel
     public string HaveSort { get; set; }
     public string ReadSort { get; set; }
 
-    public BooksByAuthorItems[] Items;
+    public Author[] Items;
 
     public int NumAuthors;
 
@@ -68,26 +45,15 @@ public class BooksByAuthorModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BooksByAuthorItems> qryReport =
+        IQueryable<Author> qryReport =
             from a in _context.Authors.Include(a => a.BooksAuthorsLinks).ThenInclude(b => b.Book)
-            select new BooksByAuthorItems
-            {
-                AuthorId = a.AuthorId,
-                AuthorName = a.AuthorName,
-                OwnerId = a.OwnerId,
-                BooksAuthorsLinks = a.BooksAuthorsLinks
-            };
+            orderby a.BooksAuthorsLinks.Count descending, a.AuthorName
+            select a;
 
         if (!DataOwner.Equals("All"))
         {
             qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
         }
-
-        Items = await qryReport.AsNoTracking().ToArrayAsync();
-
-        Items = Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray();
-
-        NumAuthors = Items.Length;
 
         if (!string.IsNullOrEmpty(sortOrder))
         {
@@ -98,24 +64,28 @@ public class BooksByAuthorModel : BasePageModel
             HaveSort = sortOrder == ColSort.Have_Asc_Sort ? ColSort.Have_Desc_Sort : ColSort.Have_Asc_Sort;
             ReadSort = sortOrder == ColSort.Read_Asc_Sort ? ColSort.Read_Desc_Sort : ColSort.Read_Asc_Sort;
 
-            Items = sortOrder switch
+            qryReport = sortOrder switch
             {
-                ColSort.Author_Asc_Sort => Items.OrderBy(l => l.AuthorName).ToArray(),
-                ColSort.Author_Desc_Sort => Items.OrderByDescending(l => l.AuthorName).ToArray(),
-                ColSort.Books_Asc_Sort => Items.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
-                ColSort.Books_Desc_Sort => Items.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName).ToArray(),
-                ColSort.Have_Asc_Sort => Items.OrderBy(l => l.Have).ToArray(),
-                ColSort.Have_Desc_Sort => Items.OrderByDescending(l => l.Have).ToArray(),
-                ColSort.Read_Asc_Sort => Items.OrderBy(l => l.HaveRead).ToArray(),
-                ColSort.Read_Desc_Sort => Items.OrderByDescending(l => l.HaveRead).ToArray(),
+                ColSort.Author_Asc_Sort => qryReport.OrderBy(l => l.AuthorName),
+                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(l => l.AuthorName),
+                ColSort.Books_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
+                ColSort.Books_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
+                ColSort.Have_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Where(a => a != null).Count()),
+                ColSort.Have_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Where(a => a != null).Count()),
+                ColSort.Read_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Where(a => a != null).Count()),
+                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Where(a => a != null).Count()),
                 _ => null //Invalid sortOrder parameter
             };
         }
 
-        if (Items is null)
+        if (qryReport is null)
         {
             return NotFound();
         }
+
+        Items = await qryReport.AsNoTracking().ToArrayAsync();
+
+        NumAuthors = Items.Length;
 
         return Page();
     }

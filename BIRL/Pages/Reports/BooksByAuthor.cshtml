@@ -141,9 +141,9 @@
 
                     <tr class="@rowStyle">
                         <td>@item.AuthorName</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
-                        <td>@item.Have</td>
-                        <td>@item.HaveRead</td>
+                        <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.BooksAuthorsLinks.Count</a></td>
+                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Acquired).Where(a => a != null).Count()</td>
+                        <td>@item.BooksAuthorsLinks.Select(a => a.Book.Read).Where(a => a != null).Count()</td>
                     </tr>
                     IsOdd = !IsOdd;
                 }

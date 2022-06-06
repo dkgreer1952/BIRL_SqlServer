@@ -10,6 +10,9 @@ public class IndexModel : BasePageModel
     public int NumAuthors;
     public int NumLists;
     public int NumGenres;
+
+    public string ReadPercentage;
+
     public string Environment { get; set; }
     public string Version { get; set; }
     public SelectList DataOwners { get; set; }
@@ -35,6 +38,12 @@ public class IndexModel : BasePageModel
                 NumAuthors = _context.Authors.Count(o => o.OwnerId.Equals(DataOwner));
                 NumLists = _context.Lists.Count(o => o.OwnerId.Equals(DataOwner));
                 NumGenres = _context.Genres.Count(o => o.OwnerId.Equals(DataOwner));
+
+                var qryOwnedBooks = _context.Books.Where(o => o.OwnerId.Equals(DataOwner) && o.Acquired.HasValue);
+                double ownedBooks = qryOwnedBooks.Count();
+                double readBooks = qryOwnedBooks.Count(r => r.Read.HasValue);
+                double percent = readBooks / ownedBooks * 100.0;
+                ReadPercentage = $"{percent:F1}%";
             }
             else
             {

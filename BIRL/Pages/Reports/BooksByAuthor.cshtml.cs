@@ -14,10 +14,10 @@ public class BooksByAuthorModel : BasePageModel
         public const string Read_Desc_Sort = "Read_Desc_Sort";
     }
 
-    public string AuthorSort { get; set; }
-    public string BooksSort { get; set; }
-    public string HaveSort { get; set; }
-    public string ReadSort { get; set; }
+    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
+    public string BooksSort { get; set; } = ColSort.Books_Desc_Sort;
+    public string HaveSort { get; set; } = ColSort.Have_Asc_Sort;
+    public string ReadSort { get; set; } = ColSort.Read_Asc_Sort;
 
     public Author[] Items;
 
@@ -28,11 +28,6 @@ public class BooksByAuthorModel : BasePageModel
 
     public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        AuthorSort = ColSort.Author_Asc_Sort;
-        BooksSort = ColSort.Books_Desc_Sort;
-        HaveSort = ColSort.Have_Asc_Sort;
-        ReadSort = ColSort.Read_Asc_Sort;
-
     }
     //For reference, the functionally corresponding SQL Server query is:
     //SELECT dbo.Authors.AuthorId, dbo.Authors.AuthorName, COUNT(dbo.Books.BookId) AS NumBooks, COUNT(dbo.Books.Acquired) AS Have, COUNT(dbo.Books.[Read]) AS [HaveRead], dbo.Authors.OwnerId

@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BIRL.Pages.Reports;
 
 public class DuplicateTitleItem
@@ -8,6 +10,8 @@ public class DuplicateTitleItem
     public string Authorname => _authorname;
     public string Edition { get; set; }
     public string Firstpublished { get; set; }
+
+    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
     public DateTime? Acquired { get; set; }
     public string Isbn { get; set; }
     public string Ownerid { get; set; }

@@ -139,10 +139,7 @@
                         <td>@item.Authorname</td>
                         <td class="hide-sm">@item.Edition</td>
                         <td class="hide-sm">@item.Firstpublished</td>
-                        @{
-                            string aDate = @item.Acquired == null ? string.Empty : ((DateTime)@item.Acquired).ToString("MM/dd/yyyy");
-                        }
-                        <td class="hide-md">@aDate</td>
+                        <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
                     </tr>
 
                     lastTitle = item.Title;

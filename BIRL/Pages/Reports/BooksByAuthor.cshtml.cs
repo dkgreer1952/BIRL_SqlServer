@@ -1,5 +1,15 @@
 namespace BIRL.Pages.Reports;
 
+public class BooksByAuthorItem
+{
+    public int AuthorId { get; set; }
+    public string AuthorName { get; set; }
+    public int NumBooks { get; set; }
+    public int NumAcquired { get; set; }
+    public int NumRead { get; set; }
+    public string OwnerId { get; set; }
+}
+
 public class BooksByAuthorModel : BasePageModel
 {
     static public class ColSort
@@ -19,7 +29,7 @@ public class BooksByAuthorModel : BasePageModel
     public string HaveSort { get; set; } = ColSort.Have_Asc_Sort;
     public string ReadSort { get; set; } = ColSort.Read_Asc_Sort;
 
-    public Author[] Items;
+    public BooksByAuthorItem[] Items;
 
     public int NumAuthors;
 
@@ -40,10 +50,18 @@ public class BooksByAuthorModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<Author> qryReport =
+        IQueryable<BooksByAuthorItem> qryReport =
             from a in _context.Authors.Include(a => a.BooksAuthorsLinks).ThenInclude(b => b.Book)
             orderby a.BooksAuthorsLinks.Count descending, a.AuthorName
-            select a;
+            select new BooksByAuthorItem
+            {
+                AuthorId = a.AuthorId,
+                AuthorName = a.AuthorName,
+                NumBooks = a.BooksAuthorsLinks.Count,
+                NumAcquired = a.BooksAuthorsLinks.Select(b => b.Book.Acquired).Count(c => c.HasValue),
+                NumRead = a.BooksAuthorsLinks.Select(b => b.Book.Read).Count(c => c.HasValue),
+                OwnerId = a.OwnerId
+            };
 
         if (!DataOwner.Equals("All"))
         {
@@ -63,12 +81,12 @@ public class BooksByAuthorModel : BasePageModel
             {
                 ColSort.Author_Asc_Sort => qryReport.OrderBy(l => l.AuthorName),
                 ColSort.Author_Desc_Sort => qryReport.OrderByDescending(l => l.AuthorName),
-                ColSort.Books_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
-                ColSort.Books_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Count).ThenBy(l => l.AuthorName),
-                ColSort.Have_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Count(c => c.HasValue)),
-                ColSort.Have_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Acquired).Count(c => c.HasValue)),
-                ColSort.Read_Asc_Sort => qryReport.OrderBy(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Count(c => c.HasValue)),
-                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(l => l.BooksAuthorsLinks.Select(b => b.Book.Read).Count(c => c.HasValue)),
+                ColSort.Books_Asc_Sort => qryReport.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName),
+                ColSort.Books_Desc_Sort => qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName),
+                ColSort.Have_Asc_Sort => qryReport.OrderBy(l => l.NumAcquired),
+                ColSort.Have_Desc_Sort => qryReport.OrderByDescending(l => l.NumAcquired),
+                ColSort.Read_Asc_Sort => qryReport.OrderBy(l => l.NumRead),
+                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(l => l.NumRead),
                 _ => null //Invalid sortOrder parameter
             };
         }

@@ -10,7 +10,7 @@
         }
 
         .authors {
-            --thewidth: 55em;
+            --thewidth: 57em;
             width: 100%;
             max-width: var(--thewidth);
             margin-left: auto;
@@ -47,6 +47,15 @@
             }
 
             .authors td:nth-child(6), .authors th:nth-child(6) {
+                width: 2em;
+                text-align: right;
+            }
+
+            .authors td:nth-child(6) {
+                text-decoration: underline;
+            }
+
+            .authors td:nth-child(7), .authors th:nth-child(7) {
                 width: 2em;
             }
 
@@ -165,6 +174,12 @@
                 <a asp-page="./Index" asp-all-route-data="d1">Died</a>
             </th>
             <th class="hide-md">Description</th>
+            @{
+                d1["sortOrder"] = @Model.NumBooksSort;
+            }
+            <th class="@Model.SortIndicator(Model.sortOrder, AuthorsModel.ColSort.NumBooks_Asc_Sort, AuthorsModel.ColSort.NumBooks_Desc_Sort)">
+                <a asp-page="./Index" asp-all-route-data="d1" title="# of books">#</a>
+            </th>
             <th></th>
         </tr>
     </table>
@@ -186,7 +201,7 @@
                 foreach (var author in Model.authors)
                 {
                     dAuthor["AuthorId"] = author.AuthorId.ToString();
-                    dAuthor["OwnerId"] = author.OwnerId;
+                    dAuthor["OwnerId"] = author.Ownerid;
 
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
@@ -194,8 +209,6 @@
                             <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
                         </td>
                         <td>
-                            <a class="search-icon" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
-
                             <span class="link-span link-info" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
                         </td>
                         <td class="hide-sm">@author.Born</td>
@@ -210,6 +223,9 @@
                                     <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
                                 }
                             }
+                        </td>
+                        <td>
+                            <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
                         </td>
                         <td>
                             <a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a>

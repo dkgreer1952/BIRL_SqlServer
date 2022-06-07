@@ -3,6 +3,17 @@ using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
 
+public class AuthorItem
+{
+    public int AuthorId { get; set; }
+    public string AuthorName { get; set; }
+    public string Born { get; set; }
+    public string Died { get; set; }
+    public string Description { get; set; }
+    public string Ownerid { get; set; }
+    public int NumBooks { get; set; }
+}
+
 public class AuthorsModel : BasePageModel
 {
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
@@ -11,6 +22,7 @@ public class AuthorsModel : BasePageModel
         AuthorSort = ColSort.Author_Asc_Sort;
         BornSort = ColSort.Born_Asc_Sort;
         DiedSort = ColSort.Died_Asc_Sort;
+        NumBooksSort = ColSort.NumBooks_Desc_Sort;
     }
     public int NumAuthors { get; set; }
 
@@ -24,11 +36,15 @@ public class AuthorsModel : BasePageModel
         public const string Born_Desc_Sort = "Born_Desc_Sort";
         public const string Died_Asc_Sort = "Died_Asc_Sort";
         public const string Died_Desc_Sort = "Died_Desc_Sort";
+        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
     }
     public string AuthorIDSort { get; set; }
     public string AuthorSort { get; set; }
     public string BornSort { get; set; }
     public string DiedSort { get; set; }
+    public string NumBooksSort { get; set; }
+
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
@@ -42,7 +58,7 @@ public class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public bool chkRefs { get; set; }
 
-    public Author[] authors;
+    public AuthorItem[] authors;
 
     public async Task<IActionResult> OnPost()
     {
@@ -51,13 +67,22 @@ public class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
-        IQueryable<Author> qryAuthors = from a in _context.Authors
+        IQueryable<AuthorItem> qryAuthors = from a in _context.Authors.AsNoTracking()
                                                 orderby a.Moddate descending
-                                                select a;
+                                            select new AuthorItem
+                                            {
+                                                AuthorId = a.AuthorId,
+                                                AuthorName = a.AuthorName,
+                                                Born = a.Born,
+                                                Died = a.Died,
+                                                Description = a.Description,
+                                                Ownerid = a.OwnerId,
+                                                NumBooks = a.BooksAuthorsLinks.Count
+                                            };
 
         if (!DataOwner.Equals("All"))
         {
-            qryAuthors = qryAuthors.Where(a => a.OwnerId.Equals(DataOwner));
+            qryAuthors = qryAuthors.Where(a => a.Ownerid.Equals(DataOwner));
         }
 
         if (!string.IsNullOrEmpty(Search))
@@ -75,6 +100,7 @@ public class AuthorsModel : BasePageModel
             AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
             BornSort = sortOrder == ColSort.Born_Asc_Sort ? ColSort.Born_Desc_Sort : ColSort.Born_Asc_Sort;
             DiedSort = sortOrder == ColSort.Died_Asc_Sort ? ColSort.Died_Desc_Sort : ColSort.Died_Asc_Sort;
+            NumBooksSort = sortOrder == ColSort.NumBooks_Desc_Sort ? ColSort.NumBooks_Asc_Sort : ColSort.NumBooks_Desc_Sort;
 
             qryAuthors = sortOrder switch
             {
@@ -86,6 +112,8 @@ public class AuthorsModel : BasePageModel
                 ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born),
                 ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died),
                 ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died),
+                ColSort.NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks),
+                ColSort.NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks),
                 _ => null //Invalid sortOrder parameter
             };
         }
@@ -95,7 +123,7 @@ public class AuthorsModel : BasePageModel
             return NotFound();
         }
 
-        List<Author> AuthorList;
+        List<AuthorItem> AuthorList;
 
 
         if (chkRefs)
@@ -107,7 +135,7 @@ public class AuthorsModel : BasePageModel
             */
             Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
 
-            AuthorList = (await qryAuthors.AsNoTracking().Where(a => a.Description != null).ToListAsync())
+            AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
                 .FindAll(a => search.Matches(a.Description).Count > 0);
 
             //AuthorList = AuthorList.FindAll(a => search.Matches(a.Description).Count > 0);
@@ -116,11 +144,11 @@ public class AuthorsModel : BasePageModel
         }
         else if (chkAll)
         {
-            AuthorList = await qryAuthors.AsNoTracking().ToListAsync();
+            AuthorList = await qryAuthors.ToListAsync();
         }
         else
         {
-            AuthorList = await qryAuthors.AsNoTracking().Take(_settings.AuthorsFetchSize).ToListAsync();
+            AuthorList = await qryAuthors.Take(_settings.AuthorsFetchSize).ToListAsync();
         }
 
         authors = AuthorList.ToArray();

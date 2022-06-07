@@ -1147,7 +1147,7 @@ public class ExportModel : BasePageModel
                 IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
                     .Include(lists => lists.List)
                     .Where(l => l.OwnerId.Equals(books[0].Ownerid))
-                    select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+                                                 select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
 
                 var theLists = await qryLists.AsNoTracking().ToListAsync();
 
@@ -1165,12 +1165,9 @@ public class ExportModel : BasePageModel
                 return Page();
             }
 
-            if (ExportType == "BookList")
-            {
-                return File(Export.ExportExcel(books, _context, "Books List", User.Identity.Name),
-                    Export.MIMETypes.Spreadsheet,
-                    "BookList.xlsx");
-            }
+            return File(Export.ExportExcel(books, _context, "Books List", User.Identity.Name),
+                Export.MIMETypes.Spreadsheet,
+                "BookList.xlsx");
         }
         else if (ExportType == "XML")
         {

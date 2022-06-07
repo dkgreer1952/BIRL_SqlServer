@@ -127,7 +127,7 @@ public class BooksByListsModel : BasePageModel
             return NotFound();
         }
 
-        Items = await qryReport.ToArrayAsync();
+        Items = await qryReport.AsNoTracking().ToArrayAsync();
         numBooks = Items.Length;
 
         return Page();

@@ -47,7 +47,7 @@
             }
 
             .authors td:nth-child(6), .authors th:nth-child(6) {
-                width: 2em;
+                width: 3em;
                 text-align: right;
             }
 
@@ -178,7 +178,7 @@
                 d1["sortOrder"] = @Model.NumBooksSort;
             }
             <th class="@Model.SortIndicator(Model.sortOrder, AuthorsModel.ColSort.NumBooks_Asc_Sort, AuthorsModel.ColSort.NumBooks_Desc_Sort)">
-                <a asp-page="./Index" asp-all-route-data="d1" title="# of books">#</a>
+                <a asp-page="./Index" asp-all-route-data="d1">Books</a>
             </th>
             <th></th>
         </tr>

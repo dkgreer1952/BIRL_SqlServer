@@ -10,7 +10,7 @@
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
 		<CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
-		<ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
+		<ApplicationIcon>Book-Stack.ico</ApplicationIcon>
 		<Authors>Keith Greer</Authors>
 		<Company>KG Consulting</Company>
 		<Product>Book Inventory and Reading List</Product>
@@ -29,6 +29,10 @@
 		<DebugType>none</DebugType>
 		<DebugSymbols>false</DebugSymbols>
 	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Include="Book-Stack.ico" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Globalization.UseNls" Value="true" />

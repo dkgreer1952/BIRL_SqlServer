@@ -19,6 +19,7 @@
     </environment>
 
     <link rel="preload" href="/images/BookTurningPages2.gif" as="image" type="image/gif" />
+    <link rel="shortcut icon" href="~/images/Book-Stack.ico">
 
     @RenderSection("styles", false)
 </head>
@@ -55,16 +56,16 @@
                                 @{
                                     if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                                     {
-                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw me-1"></i>Book List Excel Export</a>
-                                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw me-1"></i>XML Export</a>
-                                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="BookList"><i class="far fa-file-excel fa-fw me-1"></i>Book List Excel Export</a>
+                                        <a class="dropdown-item link-info" asp-page="/Reports/Export" asp-route-ExportType="XML"><i class="far fa-file-code fa-fw me-1"></i>XML Export</a>
+                                        <div class="dropdown-divider"></div>
                                     }
                                 }
                                 <a class="dropdown-item link-info" href="/Reports/BooksByLists" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Books by Lists</a>
                                 <a class="dropdown-item link-info" href="/Reports/BooksByAuthor" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Books by Author</a>
                                 <a class="dropdown-item link-info" href="/Reports/DuplicateISBNs" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Duplicate ISBNs</a>
                                 <a class="dropdown-item link-info" href="/Reports/DuplicateTitles" target="_blank"><i class="fas fa-file-alt fa-fw me-1"></i>Duplicate Titles</a>
-                           </div>
+                            </div>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="/Configuration" target="_blank"><i class="fas fa-user-cog me-1"></i>Configuration</a>
@@ -99,11 +100,11 @@
             $("#IsDirty").prop("checked", true);
         };
 
-         function isDirty() {
+        function isDirty() {
             return $("#IsDirty").prop("checked");
         }
 
-       function setLeaving(IsLeaving = false) {
+        function setLeaving(IsLeaving = false) {
             Leaving = IsLeaving;
         };
 

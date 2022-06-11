@@ -1,6 +1,6 @@
 USE [BIRL]
 GO
-/****** Object:  Table [dbo].[Authors]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[Authors]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -26,7 +26,7 @@ CREATE TABLE [dbo].[Authors](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -44,7 +44,7 @@ CREATE TABLE [dbo].[BooksAuthorsLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Books]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[Books]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -76,7 +76,7 @@ CREATE TABLE [dbo].[Books](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BIRL_Books_By_Author]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  View [dbo].[BIRL_Books_By_Author]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -89,7 +89,7 @@ FROM            dbo.Books INNER JOIN
                          dbo.Authors ON dbo.Books.OwnerId = dbo.Authors.OwnerId AND dbo.BooksAuthorsLink.AuthorId = dbo.Authors.AuthorId AND dbo.BooksAuthorsLink.OwnerId = dbo.Authors.OwnerId
 GROUP BY dbo.Authors.AuthorId, dbo.Authors.AuthorName, dbo.Authors.OwnerId
 GO
-/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -102,56 +102,7 @@ FROM            dbo.Authors AS authors INNER JOIN
                          dbo.Books AS books ON link.OwnerId = books.OwnerId AND link.BookId = books.BookId
 GROUP BY books.BookId, authors.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 6/7/2022 7:50:56 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[BooksGenreLink](
-	[BookId] [int] NOT NULL,
-	[GenreId] [int] NOT NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NULL,
- CONSTRAINT [PK_BooksGenreLink] PRIMARY KEY CLUSTERED 
-(
-	[BookId] ASC,
-	[GenreId] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[Genres]    Script Date: 6/7/2022 7:50:56 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Genres](
-	[GenreId] [int] NOT NULL,
-	[GenreName] [varchar](25) NOT NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NULL,
-	[Moddate] [datetime] NULL,
- CONSTRAINT [PK_Genres] PRIMARY KEY CLUSTERED 
-(
-	[GenreId] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  View [dbo].[BookIdGenre]    Script Date: 6/7/2022 7:50:56 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE VIEW [dbo].[BookIdGenre]
-AS
-SELECT        dbo.Books.BookId, string_agg(dbo.Genres.GenreName, '; ') AS Genre, dbo.Books.OwnerId
-FROM            dbo.Genres INNER JOIN
-                         dbo.BooksGenreLink ON dbo.Genres.GenreId = dbo.BooksGenreLink.GenreId AND dbo.Genres.OwnerId = dbo.BooksGenreLink.OwnerId RIGHT OUTER JOIN
-                         dbo.Books ON dbo.BooksGenreLink.OwnerId = dbo.Books.OwnerId AND dbo.BooksGenreLink.BookId = dbo.Books.BookId
-GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
-GO
-/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -171,7 +122,7 @@ CREATE TABLE [dbo].[BooksListsLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdLists]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  View [dbo].[BookIdLists]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -183,25 +134,84 @@ FROM            dbo.Books LEFT OUTER JOIN
                          dbo.BooksListsLink ON dbo.Books.OwnerId = dbo.BooksListsLink.OwnerId AND dbo.Books.BookId = dbo.BooksListsLink.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  View [dbo].[BIRL_Books]    Script Date: 6/11/2022 10:05:24 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[BIRL_Books]
+AS
+SELECT        TOP (100) PERCENT dbo.Books.BookId, dbo.Books.Title, dbo.BookIdAuthor.AuthorName, dbo.Books.Edition, dbo.Books.FirstPublished, dbo.Books.Published, dbo.Books.Hardcover, dbo.Books.Paperback, dbo.Books.Kindle, 
+                         dbo.Books.Nook, dbo.Books.Acquired, dbo.Books.[Read], dbo.Books.ISBN, dbo.Books.CreateDate, dbo.Books.ModDate, dbo.Books.OwnerId, dbo.BookIdLists.NumLists
+FROM            dbo.Books LEFT OUTER JOIN
+                         dbo.BookIdAuthor ON dbo.Books.OwnerId = dbo.BookIdAuthor.OwnerId AND dbo.Books.BookId = dbo.BookIdAuthor.BookId LEFT OUTER JOIN
+                         dbo.BookIdLists ON dbo.Books.BookId = dbo.BookIdLists.BookId AND dbo.Books.OwnerId = dbo.BookIdLists.OwnerId
+GO
+/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 6/11/2022 10:05:24 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BooksGenreLink](
+	[BookId] [int] NOT NULL,
+	[GenreId] [int] NOT NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NULL,
+ CONSTRAINT [PK_BooksGenreLink] PRIMARY KEY CLUSTERED 
+(
+	[BookId] ASC,
+	[GenreId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Genres]    Script Date: 6/11/2022 10:05:24 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Genres](
+	[GenreId] [int] NOT NULL,
+	[GenreName] [varchar](25) NOT NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NULL,
+	[Moddate] [datetime] NULL,
+ CONSTRAINT [PK_Genres] PRIMARY KEY CLUSTERED 
+(
+	[GenreId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[BookIdGenre]    Script Date: 6/11/2022 10:05:24 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[BookIdGenre]
+AS
+SELECT        dbo.Books.BookId, string_agg(dbo.Genres.GenreName, '; ') AS Genre, dbo.Books.OwnerId
+FROM            dbo.Genres INNER JOIN
+                         dbo.BooksGenreLink ON dbo.Genres.GenreId = dbo.BooksGenreLink.GenreId AND dbo.Genres.OwnerId = dbo.BooksGenreLink.OwnerId RIGHT OUTER JOIN
+                         dbo.Books ON dbo.BooksGenreLink.OwnerId = dbo.Books.OwnerId AND dbo.BooksGenreLink.BookId = dbo.Books.BookId
+GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
+GO
+/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[BIRL_TitlesAndAuthors]
 AS
-SELECT        TOP (100) PERCENT book.BookId, book.Title,  genres.Genre, authors.AuthorName,
-                         (SELECT        IIF((Acquired IS NOT NULL), 'X', NULL)) AS Have,
-                         book.[Read],
-                         book.Edition, book.Hardcover, book.Paperback, book.Kindle, book.Nook, book.Acquired, book.FirstPublished, book.Published, book.ISBN, book.Comments, 
-                         book.Description, book.Thumbnail_URL, book.Preview_URL, book.CreateDate, book.Moddate,  book.OwnerId, dbo.BookIdLists.NumLists,
+SELECT        TOP (100) PERCENT book.BookId, book.Title, dbo.BookIdGenre.Genre, dbo.BookIdAuthor.AuthorName, book.[Read], book.Edition, book.Hardcover, book.Paperback, book.Kindle, book.Nook, book.Acquired, book.FirstPublished, 
+                         book.Published, book.ISBN, book.Comments, book.Description, book.Thumbnail_URL, book.Preview_URL, book.CreateDate, book.ModDate, book.OwnerId, dbo.BookIdLists.NumLists,
                              (SELECT        DATEDIFF(DAY, book.Moddate, GETDATE()) AS Expr1) AS Age
-FROM            dbo.BookIdGenre AS genres RIGHT OUTER JOIN
-                         dbo.Books AS book ON genres.OwnerId = book.OwnerId AND genres.BookId = book.BookId LEFT OUTER JOIN
-                         dbo.BookIdAuthor as authors ON book.OwnerId = authors.OwnerId AND book.BookId = authors.BookId LEFT OUTER JOIN
-                         dbo.BookIdLists ON book.OwnerId = dbo.BookIdLists.OwnerId AND book.BookId = dbo.BookIdLists.BookId
+FROM            dbo.BookIdLists RIGHT OUTER JOIN
+                         dbo.Books AS book ON dbo.BookIdLists.BookId = book.BookId AND dbo.BookIdLists.OwnerId = book.OwnerId LEFT OUTER JOIN
+                         dbo.BookIdAuthor ON book.BookId = dbo.BookIdAuthor.BookId AND book.OwnerId = dbo.BookIdAuthor.OwnerId LEFT OUTER JOIN
+                         dbo.BookIdGenre ON book.BookId = dbo.BookIdGenre.BookId AND book.OwnerId = dbo.BookIdGenre.OwnerId
 GO
-/****** Object:  Table [dbo].[Activity_Log]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[Activity_Log]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -218,7 +228,7 @@ CREATE TABLE [dbo].[Activity_Log](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[BIRLCONFIG]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -240,7 +250,7 @@ CREATE TABLE [dbo].[BIRLCONFIG](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Err_Log]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[Err_Log]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -256,7 +266,7 @@ CREATE TABLE [dbo].[Err_Log](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[FILTERS]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[FILTERS]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -275,7 +285,7 @@ CREATE TABLE [dbo].[FILTERS](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Lists]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Table [dbo].[Lists]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -297,7 +307,7 @@ CREATE TABLE [dbo].[Lists](
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [idx_Title]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Index [idx_Title]    Script Date: 6/11/2022 10:05:24 AM ******/
 CREATE NONCLUSTERED INDEX [idx_Title] ON [dbo].[Books]
 (
 	[Title] ASC
@@ -347,7 +357,7 @@ NOT FOR REPLICATION
 GO
 ALTER TABLE [dbo].[BooksListsLink] CHECK CONSTRAINT [FK_List_Book]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertLog]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertLog]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -417,7 +427,7 @@ END
 GO
 ALTER TABLE [dbo].[Activity_Log] ENABLE TRIGGER [TrgInsertLog]
 GO
-/****** Object:  Trigger [dbo].[TrgUpdateLog]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Trigger [dbo].[TrgUpdateLog]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -493,7 +503,7 @@ END
 GO
 ALTER TABLE [dbo].[Activity_Log] ENABLE TRIGGER [TrgUpdateLog]
 GO
-/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditAuthor]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -569,7 +579,7 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgEditAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 6/7/2022 7:50:56 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertAuthor]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -638,7 +648,7 @@ END
 GO
 ALTER TABLE [dbo].[Authors] ENABLE TRIGGER [TrgInsertAuthor]
 GO
-/****** Object:  Trigger [dbo].[TrgEditBirlConfig]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditBirlConfig]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -708,7 +718,7 @@ END
 GO
 ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgEditBirlConfig]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBirlConfig]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBirlConfig]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -771,7 +781,7 @@ END
 GO
 ALTER TABLE [dbo].[BIRLCONFIG] ENABLE TRIGGER [TrgInsertBirlConfig]
 GO
-/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditBook]    Script Date: 6/11/2022 10:05:24 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -905,7 +915,7 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgEditBook]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBook]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1027,7 +1037,7 @@ END
 GO
 ALTER TABLE [dbo].[Books] ENABLE TRIGGER [TrgInsertBook]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksAuthorsLink]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1058,7 +1068,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksAuthorsLink] ENABLE TRIGGER [TrgBooksAuthorsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgBooksGenreLink]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1090,7 +1100,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksGenreLink] ENABLE TRIGGER [TrgBooksGenreLink]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertBooksListsLink]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1123,7 +1133,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgInsertBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgUpdateBooksListsLink]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1177,7 +1187,7 @@ END
 GO
 ALTER TABLE [dbo].[BooksListsLink] ENABLE TRIGGER [TrgUpdateBooksListsLink]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertErrLog]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertErrLog]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1241,7 +1251,7 @@ END
 GO
 ALTER TABLE [dbo].[Err_Log] ENABLE TRIGGER [TrgInsertErrLog]
 GO
-/****** Object:  Trigger [dbo].[TrgEditFilter]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditFilter]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1304,7 +1314,7 @@ END
 GO
 ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgEditFilter]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertFilter]    Script Date: 6/7/2022 7:50:57 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertFilter]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1362,7 +1372,7 @@ END
 GO
 ALTER TABLE [dbo].[FILTERS] ENABLE TRIGGER [TrgInsertFilter]
 GO
-/****** Object:  Trigger [dbo].[TrgEditGenre]    Script Date: 6/7/2022 7:50:58 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditGenre]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1415,7 +1425,7 @@ END
 GO
 ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgEditGenre]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 6/7/2022 7:50:58 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertGenre]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1473,7 +1483,7 @@ END
 GO
 ALTER TABLE [dbo].[Genres] ENABLE TRIGGER [TrgInsertGenre]
 GO
-/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 6/7/2022 7:50:58 AM ******/
+/****** Object:  Trigger [dbo].[TrgEditList]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1541,7 +1551,7 @@ END
 GO
 ALTER TABLE [dbo].[Lists] ENABLE TRIGGER [TrgEditList]
 GO
-/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 6/7/2022 7:50:58 AM ******/
+/****** Object:  Trigger [dbo].[TrgInsertList]    Script Date: 6/11/2022 10:05:25 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -1605,6 +1615,137 @@ BEGIN
 END
 GO
 ALTER TABLE [dbo].[Lists] ENABLE TRIGGER [TrgInsertList]
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPane1', @value=N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
+Begin DesignProperties = 
+   Begin PaneConfigurations = 
+      Begin PaneConfiguration = 0
+         NumPanes = 4
+         Configuration = "(H (1[40] 4[20] 2[20] 3) )"
+      End
+      Begin PaneConfiguration = 1
+         NumPanes = 3
+         Configuration = "(H (1 [50] 4 [25] 3))"
+      End
+      Begin PaneConfiguration = 2
+         NumPanes = 3
+         Configuration = "(H (1 [50] 2 [25] 3))"
+      End
+      Begin PaneConfiguration = 3
+         NumPanes = 3
+         Configuration = "(H (4 [30] 2 [40] 3))"
+      End
+      Begin PaneConfiguration = 4
+         NumPanes = 2
+         Configuration = "(H (1 [56] 3))"
+      End
+      Begin PaneConfiguration = 5
+         NumPanes = 2
+         Configuration = "(H (2 [66] 3))"
+      End
+      Begin PaneConfiguration = 6
+         NumPanes = 2
+         Configuration = "(H (4 [50] 3))"
+      End
+      Begin PaneConfiguration = 7
+         NumPanes = 1
+         Configuration = "(V (3))"
+      End
+      Begin PaneConfiguration = 8
+         NumPanes = 3
+         Configuration = "(H (1[56] 4[18] 2) )"
+      End
+      Begin PaneConfiguration = 9
+         NumPanes = 2
+         Configuration = "(H (1 [75] 4))"
+      End
+      Begin PaneConfiguration = 10
+         NumPanes = 2
+         Configuration = "(H (1[66] 2) )"
+      End
+      Begin PaneConfiguration = 11
+         NumPanes = 2
+         Configuration = "(H (4 [60] 2))"
+      End
+      Begin PaneConfiguration = 12
+         NumPanes = 1
+         Configuration = "(H (1) )"
+      End
+      Begin PaneConfiguration = 13
+         NumPanes = 1
+         Configuration = "(V (4))"
+      End
+      Begin PaneConfiguration = 14
+         NumPanes = 1
+         Configuration = "(V (2))"
+      End
+      ActivePaneConfig = 0
+   End
+   Begin DiagramPane = 
+      Begin Origin = 
+         Top = 0
+         Left = 0
+      End
+      Begin Tables = 
+         Begin Table = "Books"
+            Begin Extent = 
+               Top = 23
+               Left = 34
+               Bottom = 153
+               Right = 206
+            End
+            DisplayFlags = 280
+            TopColumn = 15
+         End
+         Begin Table = "BookIdAuthor"
+            Begin Extent = 
+               Top = 18
+               Left = 438
+               Bottom = 131
+               Right = 608
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
+         Begin Table = "BookIdLists"
+            Begin Extent = 
+               Top = 157
+               Left = 453
+               Bottom = 270
+               Right = 623
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
+      End
+   End
+   Begin SQLPane = 
+   End
+   Begin DataPane = 
+      Begin ParameterDefaults = ""
+      End
+   End
+   Begin CriteriaPane = 
+      Begin ColumnWidths = 11
+         Column = 1440
+         Alias = 900
+         Table = 1170
+         Output = 720
+         Append = 1400
+         NewValue = 1170
+         SortType = 1350
+         SortOrder = 1410
+         GroupBy = 1350
+         Filter = 1350
+         Or = 1350
+         Or = 1350
+         Or = 1350
+      End
+   End
+End
+' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'BIRL_Books'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPaneCount', @value=1 , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'BIRL_Books'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPane1', @value=N'[0E232FF0-B466-11cf-A24F-00AA00A3EFFF, 1.00]
 Begin DesignProperties = 
@@ -1808,6 +1949,46 @@ Begin DesignProperties =
          Left = 0
       End
       Begin Tables = 
+         Begin Table = "BookIdLists"
+            Begin Extent = 
+               Top = 250
+               Left = 537
+               Bottom = 363
+               Right = 707
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
+         Begin Table = "book"
+            Begin Extent = 
+               Top = 23
+               Left = 96
+               Bottom = 227
+               Right = 268
+            End
+            DisplayFlags = 280
+            TopColumn = 5
+         End
+         Begin Table = "BookIdAuthor"
+            Begin Extent = 
+               Top = 3
+               Left = 530
+               Bottom = 116
+               Right = 700
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
+         Begin Table = "BookIdGenre"
+            Begin Extent = 
+               Top = 124
+               Left = 534
+               Bottom = 237
+               Right = 704
+            End
+            DisplayFlags = 280
+            TopColumn = 0
+         End
       End
    End
    Begin SQLPane = 
@@ -2040,15 +2221,15 @@ Begin DesignProperties =
          Left = 0
       End
       Begin Tables = 
-         Begin Table = "Books"
+         Begin Table = "Genres"
             Begin Extent = 
-               Top = 6
-               Left = 38
-               Bottom = 177
-               Right = 210
+               Top = 17
+               Left = 590
+               Bottom = 147
+               Right = 776
             End
             DisplayFlags = 280
-            TopColumn = 12
+            TopColumn = 0
          End
          Begin Table = "BooksGenreLink"
             Begin Extent = 
@@ -2060,15 +2241,15 @@ Begin DesignProperties =
             DisplayFlags = 280
             TopColumn = 0
          End
-         Begin Table = "Genres"
+         Begin Table = "Books"
             Begin Extent = 
-               Top = 17
-               Left = 590
-               Bottom = 147
-               Right = 776
+               Top = 6
+               Left = 38
+               Bottom = 293
+               Right = 210
             End
             DisplayFlags = 280
-            TopColumn = 0
+            TopColumn = 12
          End
       End
    End

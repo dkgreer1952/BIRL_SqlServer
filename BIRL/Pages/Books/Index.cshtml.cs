@@ -74,7 +74,6 @@ public class BookEx
         Title = inBook.Title;
         AuthorsConcat = inBook.AuthorName;
         GenresConcat = inBook.Genre;
-        Have = inBook.Have;
         Read = inBook.Read;
         Edition = inBook.Edition;
         Hardcover = inBook.Hardcover;
@@ -101,7 +100,6 @@ public class BookEx
     public IList<AuthorBooks> Authors { get; set; }
     public IList<ListBooks> Lists { get; set; }
     public IList<GenreBooks> Genres { get; set; }
-    public string Have { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Read { get; set; }

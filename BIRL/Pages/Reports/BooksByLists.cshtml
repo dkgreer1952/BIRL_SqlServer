@@ -231,7 +231,23 @@
                     <tr class="@rowStyle">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
                         <td><span class="link-span link-info" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
-                        <td><span class="link-span link-info" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span></td>
+                        <td>
+                            @{
+                                if(item.AuthorName.Contains(';'))
+                                {
+                                    string[] arAuthors = item.AuthorName.Split(';', StringSplitOptions.TrimEntries);
+
+                                    foreach(string author in arAuthors)
+                                    {
+                                        <span class="link-span link-info" onclick="WikiName(`@author`);" title="Look up author on Wikipedia">@author</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="link-span link-info" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span>
+                                }
+                            }
+                        </td>
                         <td class="hide-sm">@item.FirstPublished</td>
                         <td>@item.NumLists</td>
                         <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>

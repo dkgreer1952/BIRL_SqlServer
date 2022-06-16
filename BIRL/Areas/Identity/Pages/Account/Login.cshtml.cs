@@ -24,6 +24,7 @@ public class LoginModel : PageModel
 
     public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
+    [BindProperty(Name = "ReturnUrl", SupportsGet = true)]
     public string ReturnUrl { get; set; }
 
     [TempData]

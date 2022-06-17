@@ -41,8 +41,13 @@ public class IndexModel : BasePageModel
 
                 var qryOwnedBooks = _context.Books.Where(o => o.OwnerId.Equals(DataOwner) && o.Acquired.HasValue);
                 double ownedBooks = qryOwnedBooks.Count();
-                double readBooks = qryOwnedBooks.Count(r => r.Read.HasValue);
-                double percent = readBooks / ownedBooks * 100.0;
+                double percent = 0;
+
+                if (ownedBooks > 0)
+                {
+                    double readBooks = qryOwnedBooks.Count(r => r.Read.HasValue);
+                    percent = readBooks / ownedBooks * 100.0;
+                }
                 ReadPercentage = $"{percent:F1}%";
             }
             else

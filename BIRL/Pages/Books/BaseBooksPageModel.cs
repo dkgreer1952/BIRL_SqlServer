@@ -389,45 +389,45 @@ public class BaseBooksPageModel : BasePageModel
     }
     protected void PopulateBookFromCloud(out string ISBNError)
     {
-        BookInfo theBook = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out ISBNError);
-        if (theBook != null)
+        BookInfo[] theBooks = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out ISBNError);
+        if (theBooks != null && theBooks.Length == 1)
         {
             if (string.IsNullOrEmpty(Book.Title.Trim()) || Book.Title.Equals("Searching for Title"))
             {
-                Book.Title = theBook.Title;
+                Book.Title = theBooks[0].Title;
             }
 
             if (string.IsNullOrEmpty(Book.Description))
             {
-                Book.Description = theBook.Description;
+                Book.Description = theBooks[0].Description;
             }
             else
             {
-                Book.Description = $"{Book.Description}\r\n\r\n{theBook.Description}";
+                Book.Description = $"{Book.Description}\r\n\r\n{theBooks[0].Description}";
             }
 
-            if (DateTime.TryParse(theBook.Published, out DateTime dtPublished))
+            if (DateTime.TryParse(theBooks[0].Published, out DateTime dtPublished))
             {
                 Book.Published = dtPublished.ToString("MM/dd/yyyy");
             }
             else
             {
-                Book.Published = theBook.Published;
+                Book.Published = theBooks[0].Published;
             }
 
-            if (!string.IsNullOrEmpty(theBook.PreviewLink))
+            if (!string.IsNullOrEmpty(theBooks[0].PreviewLink))
             {
-                Book.PreviewUrl = theBook.PreviewLink;
-                Book.ThumbnailUrl = theBook.Thumbnail;
+                Book.PreviewUrl = theBooks[0].PreviewLink;
+                Book.ThumbnailUrl = theBooks[0].Thumbnail;
             }
 
             string Authors = string.Empty;
 
-            if (theBook.Authors != null)
+            if (theBooks[0].Authors != null)
             {
                 int a = 0;
 
-                foreach (string author in theBook.Authors)
+                foreach (string author in theBooks[0].Authors)
                 {
                     if (a == 0)
                     {
@@ -528,11 +528,11 @@ public class BaseBooksPageModel : BasePageModel
 
             string Genres = string.Empty;
 
-            if (theBook.Genres != null)
+            if (theBooks[0].Genres != null)
             {
                 int g = 0;
 
-                foreach (string genre in theBook.Genres)
+                foreach (string genre in theBooks[0].Genres)
                 {
                     if (g == 0)
                     {
@@ -567,14 +567,19 @@ public class BaseBooksPageModel : BasePageModel
 
             string isEBook = string.Empty;
 
-            if (theBook.IsEBook != null)
+            if (theBooks[0].IsEBook != null)
             {
-                isEBook = theBook.IsEBook.ToString();
+                isEBook = theBooks[0].IsEBook.ToString();
             }
 
-            msgInfo = $"Title: {theBook.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
+            msgInfo = $"Title: {theBooks[0].Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 
         }
+        else
+        {
+            ModelState.AddModelError("Book.Isbn", "Google book search was ambiguous");
+        }
+
 
     }
     protected void AddNewAuthor()

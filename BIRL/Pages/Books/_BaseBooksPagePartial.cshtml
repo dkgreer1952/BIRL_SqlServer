@@ -264,6 +264,41 @@
                 </div>
             </div>
         </div>
+        @{
+            if (Model.Volumes != null && Model.Volumes.Length > 1)
+            {
+                <div class="border-thin">
+                    <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
+                    <p>Select one, and click the Assign button below</p>
+                    <table id="tblVolumes" class="table table-sm table-borderless text-dark birl_background">
+                        @{
+                            bool IsOdd = true;
+                            int vol = 0;
+                            foreach (var volume in Model.Volumes)
+                            {
+                                string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                                string radioid = $"vol{vol}";
+                                <tr class="@rowStyle">
+                                    <td><input type="radio" id="@radioid" name="volume" value="@vol" /></td>
+                                    <td>@volume.Title</td>
+                                    <td>@volume.Published</td>
+                                    <td>@string.Join("; ", @volume.Authors)</td>
+                                    <td>@volume.Description</td>
+                                    <td>
+                                        <span onclick="OpenPreview('@volume.PreviewLink');" class="link-span link-info" title="Preview Book">
+                                            <img src="@volume.Thumbnail" style="border-style:inset;" />
+                                        </span>
+                                    </td>
+                                </tr>
+                                IsOdd = !IsOdd;
+                                vol++;
+                            }
+                        }
+                    </table>
+                    <button id="assignVolume" class="btn-primary" onclick="setAction('@Actions.AssignVolume');" title="Assign selected volume">Assign</button>
+                </div>
+            }
+        }
         <div class="border-thin" style="width:100%">
             <p style="margin: 2px;">Description</p>
             <textarea asp-for="@Model.Book.Description" oninput="setDirty();" style="height:150px;" tabindex="19" class="@elementclass"></textarea>

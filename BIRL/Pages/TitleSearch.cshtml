@@ -155,19 +155,5 @@
     </div>
 </div>
 @section Scripts {
-    <script type="text/javascript">
-        var PreviewWindow;
-
-        function OpenPreview(PreviewURL) {
-            if (PreviewWindow == null || PreviewWindow.closed) {
-                PreviewWindow = window.open(PreviewURL);
-            }
-            else {
-                PreviewWindow.location = PreviewURL;
-                PreviewWindow.focus();
-            }
-
-            return false;
-        };
-    </script>
+<partial name="_LookupsPartial" />
 }

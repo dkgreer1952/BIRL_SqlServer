@@ -1,7 +1,6 @@
 ﻿<script type="text/javascript">
     var WikiWindow;
     var GoodReadsWindow;
-    var PreviewWindow;
 
     function WikiName(AuthorName) {
         var url = 'https:////en.wikipedia.org/wiki/';
@@ -60,18 +59,6 @@
         }
         return false;
 
-    };
-
-    function OpenPreview(PreviewURL) {
-        if (PreviewWindow == null || PreviewWindow.closed) {
-            PreviewWindow = window.open(PreviewURL);
-        }
-        else {
-            PreviewWindow.location = PreviewURL;
-            PreviewWindow.focus();
-        }
-
-        return false;
     };
 
 </script>

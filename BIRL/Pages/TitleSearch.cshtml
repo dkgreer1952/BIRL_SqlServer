@@ -79,7 +79,7 @@
             <div style="width: 400px;" class="center mt-2">
                 <div class="search mb-1">
                     <input asp-for="Title" autofocus type="search" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
-                    <button id="btnSearch" class="searchButton bg-primary" title="Find"  asp-page-handler="TitleSearch"><i class="fas fa-search"></i></button>
+                    <button id="btnSearch" class="searchButton bg-primary" title="Find" asp-page-handler="TitleSearch"><i class="fas fa-search"></i></button>
                 </div>
                 <div>
                     <input asp-for="Author" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
@@ -155,5 +155,21 @@
     </div>
 </div>
 @section Scripts {
-<partial name="_LookupsPartial" />
+    <script type="text/javascript">
+
+        var PreviewWindow;
+
+        function OpenPreview(PreviewURL) {
+            if (PreviewWindow == null || PreviewWindow.closed) {
+                PreviewWindow = window.open(PreviewURL);
+            }
+            else {
+                PreviewWindow.location = PreviewURL;
+                PreviewWindow.focus();
+            }
+
+            return false;
+        };
+
+    </script>
 }

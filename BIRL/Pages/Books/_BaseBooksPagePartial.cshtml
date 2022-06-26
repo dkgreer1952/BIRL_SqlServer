@@ -32,7 +32,7 @@
                         <div class="hide-sm float-end">
                             <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
                            rel="noreferrer nofollow noopener external">
-                                <img style="border-style:outset; height:200px;" title="Preview Book" src="@Model.Book.ThumbnailUrl" />
+                                <img style="border-style:outset; height:200px;" src="@Model.Book.ThumbnailUrl" />
                             </a>
                         </div>
                     }
@@ -285,9 +285,9 @@
                                     <td>@string.Join("; ", @volume.Authors)</td>
                                     <td>@volume.Description</td>
                                     <td>
-                                        <span onclick="OpenPreview('@volume.PreviewLink');" class="link-span link-info" title="Preview Book">
+                                        <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
                                             <img src="@volume.Thumbnail" style="border-style:inset;" />
-                                        </span>
+                                        </a>
                                     </td>
                                 </tr>
                                 IsOdd = !IsOdd;

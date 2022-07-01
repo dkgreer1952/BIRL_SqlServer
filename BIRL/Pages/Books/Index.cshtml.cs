@@ -293,6 +293,12 @@ public class BooksModel : BasePageModel
     public int Listid { get; set; }
 
     [BindProperty(SupportsGet = true)]
+    public int YearAcquired { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public bool Physical { get; set; }
+
+    [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
 
     public bool chkDescriptions { get; set; }
@@ -766,6 +772,21 @@ public class BooksModel : BasePageModel
                     ReportError($"Booklist with Listid {Listid} was not found.");
                     PageTitle = "ERROR";
                     return Page();
+                }
+            }
+            else if (!YearAcquired.Equals(0))
+            {
+                if (Physical)
+                {
+                    Filter = $"DATEPART(YEAR, acquired) ={YearAcquired} and (Hardcover is not null or Paperback is not null) and OwnerId='{OwnerId}'";
+                    PageTitle = $"Year acquired: {YearAcquired}";
+                    FilterDescription = PageTitle + " (Physical)";
+                }
+                else
+                {
+                    Filter = $"DATEPART(YEAR, acquired) ={YearAcquired} and OwnerId='{OwnerId}'";
+                    PageTitle = $"Year acquired: {YearAcquired}";
+                    FilterDescription = PageTitle;
                 }
             }
             else //No filter parameter passed.  Look up the default from the config table

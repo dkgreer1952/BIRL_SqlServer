@@ -1,0 +1,158 @@
+﻿@page "{sortOrder?}"
+@model BIRL.Pages.Reports.AcquiredByYearModel
+@{
+    ViewData["Title"] = "Acquired by Year";
+}
+@section styles {
+    <style type="text/css">
+
+        .the-table {
+            --table-width: 20em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
+        }
+
+            .the-table th {
+                border-bottom: solid 2px;
+            }
+
+                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                    width: 40%;
+                }
+
+                .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                    width: 20%;
+                    text-align: right;
+                }
+
+            .the-table td:nth-child(2) {
+                text-decoration: underline;
+            }
+
+        th {
+            white-space: nowrap;
+        }
+
+            th a, td a {
+                color: inherit;
+            }
+
+        #tblReport tr {
+            border-style: solid;
+            border-width: 2px;
+        }
+
+        .scroll-area {
+            position: relative;
+            top: 65px;
+            z-index: 1;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 65px;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                position: relative;
+                top: 85px;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 992px) {
+            .scroll-area {
+                position: relative;
+                top: 85px;
+                z-index: 1;
+            }
+        }
+
+    </style>
+}
+
+    <div class="fixed-headers birl_background border-primary">
+        <div class="the-table">
+            <h3 class="text-center text-primary">Acquired by Year</h3>
+            <form method="post" id="theForm" class="text-center">
+                <label class='custom-checkbox'>
+                    <input type="checkbox" asp-for="chkPhysical" onclick="SubmitForm();" />
+                    <span>Physical</span>
+                </label>
+            </form>
+        </div>
+        <table class="table table-sm the-table text-primary mb-0">
+            <tr>
+                <th class=@Model.SortIndicator(Model.sortOrder, AcquiredByYearModel.ColSort.Year_Asc_Sort, AcquiredByYearModel.ColSort.Year_Desc_Sort)>
+                    <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.YearSort">Year</a>
+                </th>
+                <th class=@Model.SortIndicator(Model.sortOrder, AcquiredByYearModel.ColSort.Books_Asc_Sort, AcquiredByYearModel.ColSort.Books_Desc_Sort)>
+                    <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.BooksSort">Books</a>
+                </th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table id="tblReport" class="table table-sm the-table text-primary">
+            @{
+            bool IsOdd = true;
+            if (Model.Items != null)
+            {
+                var dAcquired = new Dictionary<string, string>
+        {
+        {"YearAcquired", "" },
+        {"Physical", ""},
+        {"OwnerId", "" }
+        };
+
+                foreach (var item in Model.Items)
+                {
+                    dAcquired["YearAcquired"] = item.Year.ToString();
+                    dAcquired["Physical"] = Model.chkPhysical.ToString();
+                    dAcquired["OwnerId"] = item.Ownerid;
+
+                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+
+                    <tr class="@rowStyle">
+                        <td>@item.Year</td>
+                        <td><a asp-page="/Books/Index" asp-all-route-data="dAcquired" target="_blank" title="View these books">@item.Numbooks</a></td>
+                    </tr>
+                    IsOdd = !IsOdd;
+                }
+            }
+        }
+    </table>
+
+</div>
+@section Scripts {
+
+    <script type="text/javascript">
+
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
+
+        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+        bcBooksRefresh.onmessage = function Refresh(msg) {
+            location.reload();
+        };
+
+        function SubmitForm() {
+            $('#theForm').submit();
+        }
+
+    </script>
+}

@@ -33,35 +33,30 @@ namespace BIRL.Pages.Reports
         }
         public async Task<IActionResult> OnGetAsync()
         {
-            IQueryable<AcquiredByYearModelItems> qryReport;
+            IQueryable<Book> qry = from b in _context.Books
+                                   where b.Acquired != null
+                                   select b;
+
 
             if (chkPhysical)
             {
-                qryReport = from i in _context.BirlAcquiredByYearPhysical.AsNoTracking()
-                            orderby i.Year
-                            select new AcquiredByYearModelItems
-                            {
-                                Year = i.Year,
-                                Numbooks = i.NumBooks,
-                                Ownerid = i.OwnerId
-                            };
-            }
-            else
-            {
-                qryReport = from i in _context.BirlAcquiredByYear.AsNoTracking()
-                            orderby i.Year
-                            select new AcquiredByYearModelItems
-                            {
-                                Year = i.Year,
-                                Numbooks = i.NumBooks,
-                                Ownerid = i.OwnerId
-                            };
+                qry = qry.Where(i => i.Hardcover != null || i.Paperback != null);
             }
 
             if (!DataOwner.Equals("All"))
             {
-                qryReport = qryReport.Where(o => o.Ownerid.Equals(DataOwner));
+                qry = qry.Where(o => o.OwnerId.Equals(DataOwner));
             }
+
+            IQueryable<AcquiredByYearModelItems> qryReport = qry
+                                                            .GroupBy(x => new { ((DateTime)x.Acquired).Year, x.OwnerId })
+                                                            .OrderBy(x => x.Key.Year)
+                                                            .Select(x => new AcquiredByYearModelItems
+                                                            {
+                                                                Year = x.Key.Year,
+                                                                Numbooks = x.Count(),
+                                                                Ownerid = x.Key.OwnerId
+                                                            });
 
             if (!string.IsNullOrEmpty(sortOrder))
             {

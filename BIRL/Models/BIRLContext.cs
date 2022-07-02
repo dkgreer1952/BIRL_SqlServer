@@ -10,8 +10,6 @@ public partial class BIRLContext : DbContext
         : base(options)
     {
     }
-    public virtual DbSet<BirlAcquiredByYearPhysical> BirlAcquiredByYearPhysical { get; set; }
-    public virtual DbSet<BirlAcquiredByYear> BirlAcquiredByYear { get; set; }
     public virtual DbSet<BirlBooks> BirlBooks { get; set; }
     public virtual DbSet<BirlBooksByAuthor> BirlBooksByAuthor { get; set; }
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
@@ -37,28 +35,6 @@ public partial class BIRLContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<BirlAcquiredByYearPhysical>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Acquired_By_Year_Physical");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-        });
-
-        modelBuilder.Entity<BirlAcquiredByYear>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Acquired_By_Year");
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-        });
-
         modelBuilder.Entity<BirlBooks>(entity =>
         {
             entity.HasNoKey();

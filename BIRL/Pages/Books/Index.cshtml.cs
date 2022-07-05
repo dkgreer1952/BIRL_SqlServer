@@ -708,7 +708,7 @@ public class BooksModel : BasePageModel
                 }
 
                 PageTitle = $"Search: {Search}";
-                FilterDescription = $"Title or Author like: {Search}";
+                FilterDescription = $"Title or Author contains: {Search}";
 
             }
             else if (AuthorID != 0) //Default routing parameter value

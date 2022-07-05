@@ -25,119 +25,107 @@ public class AddModel : BaseBooksPageModel
         return Page();
 
     }
-    public async Task<IActionResult> OnPostAsync()
+    public async Task<IActionResult> OnPostSaveAsync()
     {
         Book.OwnerId = ConfigOwner;
 
         InitForm(); //This function is called after any list selection, or when a delete button is clicked.
         await LoadDropListsAsync();
 
-        if (Action != null && Action.Equals(Actions.Save))
+        //All form fields have been validated by the UI and/or 
+        //loading code above at this point.
+
+        if (!ModelState.IsValid)
         {
-            //All form fields have been validated by the UI and/or 
-            //loading code above at this point.
+            //Diagnostic code
+            //var errors = ModelState
+            //    .Where(x => x.Value.Errors.Count > 0)
+            //    .Select(x => new { x.Key, x.Value.Errors })
+            //    .ToArray();
 
-            if (!ModelState.IsValid)
+            return Page();
+        }
+
+        Book.Title = StringOps.CompactWhitespace(Book.Title);
+        Book.Title = Book.Title.Replace("’", "'");
+        Book.Title = Book.Title.Replace("‘", "'");
+
+        if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
+        if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
+
+        try
+        {
+
+            Book.Hardcover = chkHardcover ? "X" : null;
+            Book.Paperback = chkPaperback ? "X" : null;
+            Book.Kindle = chkKindle ? "X" : null;
+            Book.Nook = chkNook ? "X" : null;
+
+            //Generate the next sequential BookId
+            //NOTE: This MUST mimic the code in the Insert trigger on Books,
+            //which does the actual assignment of the id during insertion.
+            //The value generated here is to satisfy the linked table insertions.
+            //Entity Framework will transactionalize this entire sequence of
+            //saves to ensure everything succeeds, or fails, collectively.
+
+            var OwnerBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
+
+            Book.BookId = OwnerBooks.Any() ? OwnerBooks.Max(b => b.BookId) + 1 : 1;
+
+            _context.Books.Add(Book);
+
+            //Add the author links
+
+            foreach (var author in AssignedAuthors)
             {
-                //Diagnostic code
-                //var errors = ModelState
-                //    .Where(x => x.Value.Errors.Count > 0)
-                //    .Select(x => new { x.Key, x.Value.Errors })
-                //    .ToArray();
-
-                return Page();
+                _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
+                {
+                    BookId = Book.BookId,
+                    AuthorId = author.AuthorId,
+                    OwnerId = Book.OwnerId
+                });
             }
 
-            Book.Title = StringOps.CompactWhitespace(Book.Title);
-            Book.Title = Book.Title.Replace("’", "'");
-            Book.Title = Book.Title.Replace("‘", "'");
+            //Add the Booklists
 
-            if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
-            if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
-
-            try
+            foreach (var list in AssignedLists)
             {
-
-                Book.Hardcover = chkHardcover ? "X" : null;
-                Book.Paperback = chkPaperback ? "X" : null;
-                Book.Kindle = chkKindle ? "X" : null;
-                Book.Nook = chkNook ? "X" : null;
-
-                //Generate the next sequential BookId
-                //NOTE: This MUST mimic the code in the Insert trigger on Books,
-                //which does the actual assignment of the id during insertion.
-                //The value generated here is to satisfy the linked table insertions.
-                //Entity Framework will transactionalize this entire sequence of
-                //saves to ensure everything succeeds, or fails, collectively.
-
-                var OwnerBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
-
-                Book.BookId = OwnerBooks.Any() ? OwnerBooks.Max(b => b.BookId) + 1 : 1;
-
-                _context.Books.Add(Book);
-
-                //Add the author links
-
-                foreach (var author in AssignedAuthors)
+                _context.BooksListsLinks.Add(new BooksListsLink
                 {
-                    _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
-                    {
-                        BookId = Book.BookId,
-                        AuthorId = author.AuthorId,
-                        OwnerId = Book.OwnerId
-                    });
-                }
-
-                //Add the Booklists
-
-                foreach (var list in AssignedLists)
-                {
-                    _context.BooksListsLinks.Add(new BooksListsLink
-                    {
-                        BookId = Book.BookId,
-                        ListId = list.Listid,
-                        Rank = list.Rank,
-                        OwnerId = Book.OwnerId
-                    });
-                }
-
-                //Genre links...
-
-                //Add Genre links
-
-                foreach (var genre in AssignedGenres)
-                {
-                    _context.BooksGenreLinks.Add(new BooksGenreLink
-                    {
-                        BookId = Book.BookId,
-                        GenreId = genre.GenreId,
-                        OwnerId = Book.OwnerId
-                    });
-                }
-
-
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex)
-            {
-
-                ReportError(ex.Message, ex.InnerException.Message);
-
-                return Page();
-
+                    BookId = Book.BookId,
+                    ListId = list.Listid,
+                    Rank = list.Rank,
+                    OwnerId = Book.OwnerId
+                });
             }
 
-            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Book", Action = "Added" });
+            //Genre links...
+
+            //Add Genre links
+
+            foreach (var genre in AssignedGenres)
+            {
+                _context.BooksGenreLinks.Add(new BooksGenreLink
+                {
+                    BookId = Book.BookId,
+                    GenreId = genre.GenreId,
+                    OwnerId = Book.OwnerId
+                });
+            }
+
+
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex)
+        {
+
+            ReportError(ex.Message, ex.InnerException.Message);
+
+            return Page();
 
         }
 
-        //These two lines are required to get the html textarea fields to update properly.
-        //Comments is also a textarea, but is never updated by server-side code.
-
-        ModelState["Book.Title"].AttemptedValue = Book.Title;
-        ModelState["Book.Description"].AttemptedValue = Book.Description;
-
-        return Page();
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Book", Action = "Added" });
     }
 }
 

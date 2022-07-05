@@ -26,7 +26,7 @@
 
         if($('#Book_Isbn').val().trim() != '')
         {
-            $('#searchISBN').prop('disabled', false);
+            $('#btnSearchISBN').prop('disabled', false);
         }
     });
 
@@ -40,10 +40,10 @@
 
         if($('#Book_Isbn').val().trim() != '')
         {
-            $('#searchISBN').prop('disabled', false);
+            $('#btnSearchISBN').prop('disabled', false);
         }
         else {
-            $('#searchISBN').prop('disabled', true);
+            $('#btnSearchISBN').prop('disabled', true);
         }
 
     }
@@ -52,15 +52,14 @@
         window.close();
     };
 
-    function setAction(theAction) {
+    function SearchISBN() {
         setLeaving();
-        $('#Action').val(theAction);
 
-        //If this is an ISBN search post and no Title has yet been entered,
+        //If no Title has yet been entered,
         //put a placeholder in the Title field to appease the Title Required client-side validation.
         //The search should return the proper Title and replace the placeholder.
 
-        if(theAction == '@Actions.SearchISBN' && $('#Book_Title').val().trim() == '')
+        if($('#Book_Title').val().trim() == '')
         {
             $('#Book_Title').val('Searching for Title');
         };
@@ -68,58 +67,20 @@
 
     function AssignAuthor() {
         if ($('#SelectedAuthorId').val() != '0') {
-            setLeaving();
-            setDirty();
-            setAction('@Actions.AssignAuthor');
-            $('#formBook').submit();
+            $('#btnAssignAuthor').click();
         }
-    };
-
-    function UnassignAuthor(authorid) {
-        setDirty();
-        setAction('@Actions.UnassignAuthor');
-        $('#DeleteAuthorID').val(authorid);
-        $('#formBook').submit();
     };
 
     function AssignList() {
         if ($('#SelectedListId').val() != '0') {
-            setLeaving();
-            setDirty();
-            setAction('@Actions.AssignList');
-            $('#formBook').submit();
+            $('#btnAssignList').click();
         }
-    };
-
-    function UnassignList(listid) {
-        setDirty();
-        setAction('@Actions.UnassignList');
-        $('#DeleteListID').val(listid);
-        $('#formBook').submit();
     };
 
     function AssignGenre() {
         if ($('#SelectedGenreId').val() != '0') {
-            setLeaving();
-            setDirty();
-            setAction('@Actions.AssignGenre');
-            $('#formBook').submit();
+            $('#btnAssignGenre').click();
         }
-    };
-
-    function UnassignGenre(genreid) {
-        setDirty();
-        setAction('@Actions.UnassignGenre');
-        $('#DeleteGenreID').val(genreid);
-        $('#formBook').submit();
-    };
-
-    function AddNewAuthor(newAuthor) {
-        setLeaving();
-        setDirty();
-        setAction('@Actions.AddNewAuthor');
-        $('#newauthor').val(newAuthor);
-        $('#formBook').submit();
     };
 
     function setCheckBorder(chkName) {

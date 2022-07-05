@@ -7,17 +7,10 @@
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="fixed-headers birl_background border-primary p-1" style="width: 100%;">
-            <button onclick="setAction('@Actions.Save');" tabindex="21" class="btn btn-primary btn-sm rounded">
-                <span class="btn-save">Save</span>
-            </button>
+            <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <span class="hide-sm float-end">@Model.Message</span>
-            <input asp-for="Action" type="hidden" value="@Model.Action" />
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
-            <input asp-for="DeleteAuthorID" type="hidden" value="@Model.DeleteAuthorID" />
-            <input asp-for="DeleteListID" type="hidden" value="@Model.DeleteListID" />
-            <input asp-for="DeleteGenreID" type="hidden" value="@Model.DeleteGenreID" />
-            <input id="newauthor" name="newauthor" type="hidden" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
             <input type="hidden" asp-for="Mode" value="@Model.Mode" />
@@ -42,18 +35,19 @@
                             <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
                             <label asp-for="Book.BookId" class="@labelclass"></label>
                         </div>
-                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                        {
-                            <div class="form-floating">
-                                <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
-                                <label asp-for="Book.OwnerId" class="@labelclass"></label>
-                            </div>
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
-                        }
                     }
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <div class="form-floating">
+                            <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <label asp-for="Book.OwnerId" class="@labelclass"></label>
+                        </div>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
+                    }
+
                     <div class="form-floating">
                         <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                         <label asp-for="Book.Title" class="@labelclass"></label>
@@ -112,7 +106,7 @@
                     </div>
                     <div class="search p-1">
                         <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                        <button id="searchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="setAction('@Actions.SearchISBN');" title="Search and Load"><i class="fas fa-search"></i></button>
+                        <button id="btnSearchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fas fa-search"></i></button>
                     </div>
                     <div class="px-1">
                         <span asp-validation-for="Book.Isbn" class="text-danger"></span>
@@ -148,7 +142,7 @@
                                                     <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorId" /></td>
                                                     <td style="display:none;"><input type="hidden" name="@authorname" value="@author.AuthorName" /></td>
                                                     <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a></td>
-                                                    <td><span class="trash-icon link-danger" onclick="UnassignAuthor('@author.AuthorId');"></span></td>
+                                                   <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
                                                 </tr>
                                             }
                                         }
@@ -158,6 +152,7 @@
                                     <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="13" style="width:200px;" class="form-control form-control-sm rounded">
                                         <option value=0>---</option>
                                     </select>
+                                    <button id="btnAssignAuthor" onclick="setLeaving();" style="display:none" asp-page-handler="AssignAuthor"></button>
                                 </td>
                             </tr>
                         </table>
@@ -172,7 +167,7 @@
                                     {
                                         <tr>
                                             <td style="width:250px;">@newauthor</td>
-                                            <td><a onclick="AddNewAuthor('@newauthor');" title="Add this author to database & assign" href="#"><i class="fas fa-user-plus"></i></a></td>
+                                            <td><button onclick="setLeaving();" class="btn btn-sm text-primary bg-transparent" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@newauthor"><i class="fas fa-user-plus"></i></button></td>
                                         </tr>
                                     }
                                     <tr style="display:none;">
@@ -216,7 +211,7 @@
                                                         }
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                    <td><span class="trash-icon link-danger" onclick="UnassignList('@list.Listid');"></span></td>
+                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
                                                 </tr>
                                             }
                                         }
@@ -226,6 +221,7 @@
                                     <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onchange="AssignList();" tabindex="15" style="width:200px;" class="form-control form-control-sm rounded">
                                         <option value=0>---</option>
                                     </select>
+                                    <button id="btnAssignList" onclick="setLeaving();" style="display:none" asp-page-handler="AssignList"></button>
                                 </td>
                             </tr>
                         </table>
@@ -247,7 +243,7 @@
                                                     }
                                                     <td style="display:none;"><input type="hidden" name="@genreid" value="@genre.GenreId" /></td>
                                                     <td style="width:350px;">@genre.GenreName</td>
-                                                    <td><span class="trash-icon link-danger" onclick="UnassignGenre('@genre.GenreId');"></span></td>
+                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>
                                             }
                                         }
@@ -257,6 +253,7 @@
                                     <select tabindex="17" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" onchange="AssignGenre();" style="width:200px;" class="form-control form-control-sm rounded">
                                         <option value=0>---</option>
                                     </select>
+                                    <button id="btnAssignGenre" onclick="setLeaving();" style="display:none" asp-page-handler="AssignGenre"></button>
                                 </td>
                             </tr>
                         </table>
@@ -279,7 +276,7 @@
                                 string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                                 string radioid = $"vol{vol}";
                                 <tr class="@rowStyle">
-                                    <td><input type="radio" id="@radioid" name="volume" value="@vol" /></td>
+                                    <td><input type="radio" id="@radioid" name="volume" value="@vol" style="cursor:pointer" /></td>
                                     <td>@volume.Title</td>
                                     <td>@volume.Published</td>
                                     <td>@string.Join("; ", @volume.Authors)</td>
@@ -295,7 +292,7 @@
                             }
                         }
                     </table>
-                    <button id="assignVolume" class="btn-primary" onclick="setAction('@Actions.AssignVolume');" title="Assign selected volume">Assign</button>
+                    <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
                 </div>
             }
         }

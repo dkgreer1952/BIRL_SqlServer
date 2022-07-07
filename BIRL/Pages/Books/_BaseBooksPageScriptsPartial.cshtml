@@ -7,17 +7,17 @@
 
     bcAuthorsRefresh.onmessage = function RefreshAuthors() {
         setLeaving();
-        $('#formBook').submit();
+        $('#btnRefresh').click();
     };
 
     bcBookListRefresh.onmessage = function RefreshBooklists() {
         setLeaving();
-        $('#formBook').submit();
+        $('#btnRefresh').click();
     };
 
     bcGenreRefresh.onmessage = function RefreshGenres() {
         setLeaving();
-        $('#formBook').submit();
+        $('#btnRefresh').click();
     };
 
     $(document).ready(function () {

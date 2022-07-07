@@ -39,14 +39,17 @@ public class BasePageModel : PageModel
     {
         string theMethod = context?.HandlerMethod?.MethodInfo?.Name;
 
-        if (theMethod.StartsWith("OnGet"))
+        if (theMethod != null)
         {
-            SetDataOwner();
-            LoadBannerMessage();
-        }
-        else if (theMethod.StartsWith("OnPost"))
-        {
-            SetDataOwner();
+            if (theMethod.StartsWith("OnGet"))
+            {
+                SetDataOwner();
+                LoadBannerMessage();
+            }
+            else if (theMethod.StartsWith("OnPost"))
+            {
+                SetDataOwner();
+            }
         }
 
         await base.OnPageHandlerExecutionAsync(context, next);

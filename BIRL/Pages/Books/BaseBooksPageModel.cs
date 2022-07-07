@@ -577,23 +577,10 @@ public class BaseBooksPageModel : BasePageModel
                 Book.ThumbnailUrl = volume.Thumbnail;
             }
 
-            string Authors = string.Empty;
-
             if (volume.Authors != null)
             {
-                int a = 0;
-
                 foreach (string author in volume.Authors)
                 {
-                    if (a == 0)
-                    {
-                        Authors = author;
-                    }
-                    else
-                    {
-                        Authors += ", " + author;
-                    }
-
                     //Try to locate this author in lstUnassignedAuthors, and assign it
 
                     string authorLast = string.Empty;
@@ -612,7 +599,7 @@ public class BaseBooksPageModel : BasePageModel
                             authorMI = splitted[1];
                         }
 
-                        string authorName = $"{authorLast}, {authorFirst} {authorMI}";
+                        string authorName = $"{authorLast}, {authorFirst} {authorMI}".Trim();
 
                         string authorSearch = authorName;
 
@@ -665,21 +652,18 @@ public class BaseBooksPageModel : BasePageModel
                             }
                             else
                             {
-                                if (a >= 1)
+                                if (string.IsNullOrEmpty(NewAuthors))
                                 {
-                                    NewAuthors += $";{authorName}";
+                                    NewAuthors = authorName;
                                 }
                                 else
                                 {
-                                    NewAuthors += authorName;
+                                    NewAuthors += $";{authorName}";
                                 }
 
                             }
                         }
                     }
-
-                    a++;
-
                 }
             }
 
@@ -729,6 +713,8 @@ public class BaseBooksPageModel : BasePageModel
                 isEBook = volume.IsEBook.ToString();
             }
 
+            string Authors = string.Join(", ", volume.Authors);
+
             msgInfo = $"Title: {volume.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 
             Volumes = null;
@@ -745,6 +731,13 @@ public class BaseBooksPageModel : BasePageModel
         ModelState["Book.Title"].AttemptedValue = Book.Title;
         ModelState["Book.Description"].AttemptedValue = Book.Description;
 
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostRefresh()
+    {
+        InitForm();
+        await LoadDropListsAsync();
         return Page();
     }
 

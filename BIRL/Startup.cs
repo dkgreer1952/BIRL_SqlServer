@@ -28,6 +28,7 @@ public class AppSettings
     public int DataOwnerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
+    public int SessionExpireMins { get; set; }
     public int AuthorsFetchSize { get; set; }
     public int ListsToReport { get; set; }
 }
@@ -54,7 +55,7 @@ public class Startup
         services.AddRazorPages();
 
         services.AddSession(options =>
-        options.IdleTimeout = TimeSpan.FromMinutes(30)
+        options.IdleTimeout = TimeSpan.FromMinutes(Configuration.GetSection("AppSettings").Get<AppSettings>().SessionExpireMins)
         );
         services.AddMemoryCache();
 

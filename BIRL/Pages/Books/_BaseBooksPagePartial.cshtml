@@ -9,7 +9,7 @@
         <div class="fixed-headers birl_background border-primary p-1" style="width: 100%;">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;" >Refresh</button>
+            <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
             <span class="hide-sm float-end">@Model.Message</span>
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
@@ -139,11 +139,12 @@
                                                         dAuthor["AuthorId"] = author.AuthorId.ToString();
                                                         dAuthor["OwnerId"] = author.OwnerId;
                                                     }
-
-                                                    <td style="display:none;"><input type="hidden" name="@authorid" value="@author.AuthorId" /></td>
-                                                    <td style="display:none;"><input type="hidden" name="@authorname" value="@author.AuthorName" /></td>
-                                                    <td style="width:350px;"><a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a></td>
-                                                   <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
+                                                    <td style="width:350px;">
+                                                        <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a>
+                                                        <input type="hidden" name="@authorid" value="@author.AuthorId" />
+                                                        <input type="hidden" name="@authorname" value="@author.AuthorName" />
+                                                    </td>
+                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
                                                 </tr>
                                             }
                                         }
@@ -202,11 +203,9 @@
                                                     <td style="width:200px;">
                                                         <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
                                                         <input type="hidden" name="@listid" value="@list.Listid" />
-                                                        @{
-                                                            if (list.Added)
-                                                            {
-                                                                <input type="hidden" name="@addedname" value="Added" />
-                                                            }
+                                                        @if (list.Added)
+                                                        {
+                                                            <input type="hidden" name="@addedname" value="Added" />
                                                         }
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
@@ -240,8 +239,10 @@
                                                     @{
                                                         string genreid = $"genre.id.{@genre.GenreId}";
                                                     }
-                                                    <td style="display:none;"><input type="hidden" name="@genreid" value="@genre.GenreId" /></td>
-                                                    <td style="width:350px;">@genre.GenreName</td>
+                                                    <td style="width:350px;">
+                                                        @genre.GenreName
+                                                        <input type="hidden" name="@genreid" value="@genre.GenreId" />
+                                                    </td>
                                                     <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>
                                             }

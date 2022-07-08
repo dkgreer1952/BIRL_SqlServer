@@ -1,4 +1,4 @@
-﻿@page "{iRow:int?}/{handler?}"
+﻿@page "{iRow:int=0}/{handler?}"
 @model BIRL.Pages.Configuration.IndexModel
 @{
     ViewData["Title"] = "Configuration";
@@ -152,7 +152,7 @@
                                 <td></td>
                                 <td></td>
                             </tr>
-
+                            if(Model.FilterList != null)
                             foreach (var filter in Model.FilterList)
                             {
                                 <tr>
@@ -204,7 +204,6 @@
                 </table>
             </div>
             <input type="hidden" asp-for="showOptions" value="@Model.showOptions" />
-
             @{
                 string optionsdisplay;
                 if (Model.showOptions.Equals("true"))
@@ -233,6 +232,7 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if (Model.SortList != null)
                         @foreach (var sort in Model.SortList)
                         {
                             string sortname = $"sort.name.{@sort.ColumnName}";

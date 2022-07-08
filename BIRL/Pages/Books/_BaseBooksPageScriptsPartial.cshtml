@@ -5,32 +5,33 @@
     var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
     var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
 
-    bcAuthorsRefresh.onmessage = function RefreshAuthors() {
+    function Refresh() {
         setLeaving();
         $('#btnRefresh').click();
+    }
+
+    bcAuthorsRefresh.onmessage = function() {
+        Refresh();
     };
 
-    bcBookListRefresh.onmessage = function RefreshBooklists() {
-        setLeaving();
-        $('#btnRefresh').click();
+    bcBookListRefresh.onmessage = function() {
+        Refresh();
     };
 
-    bcGenreRefresh.onmessage = function RefreshGenres() {
-        setLeaving();
-        $('#btnRefresh').click();
+    bcGenreRefresh.onmessage = function() {
+        Refresh();
     };
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.toast').toast('show');
         $('[data-bs-toggle="tooltip"]').tooltip();
 
-        if($('#Book_Isbn').val().trim() != '')
-        {
+        if ($('#Book_Isbn').val().trim() != '') {
             $('#btnSearchISBN').prop('disabled', false);
         }
     });
 
-    $(function () {
+    $(function() {
         $('[data-bs-toggle="popover"]').popover();
     });
 
@@ -38,8 +39,7 @@
 
         setDirty();
 
-        if($('#Book_Isbn').val().trim() != '')
-        {
+        if ($('#Book_Isbn').val().trim() != '') {
             $('#btnSearchISBN').prop('disabled', false);
         }
         else {
@@ -59,8 +59,7 @@
         //put a placeholder in the Title field to appease the Title Required client-side validation.
         //The search should return the proper Title and replace the placeholder.
 
-        if($('#Book_Title').val().trim() == '')
-        {
+        if ($('#Book_Title').val().trim() == '') {
             $('#Book_Title').val('Searching for Title');
         };
     };

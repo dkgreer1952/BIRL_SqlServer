@@ -330,10 +330,6 @@ public class BaseBooksPageModel : BasePageModel
                 }
             }
         }
-
-        //Here if a post was made which modified the form content
-        SetDirty();
-
     }
     #endregion
 
@@ -352,6 +348,8 @@ public class BaseBooksPageModel : BasePageModel
                 AssignedAuthors.Add(theAuthor);
 
                 AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
+
+                SetDirty();
             }
             else
             {
@@ -370,6 +368,8 @@ public class BaseBooksPageModel : BasePageModel
 
         AssignedAuthors.Remove(AssignedAuthors.Find(a => a.AuthorId.Equals(id)));
 
+        SetDirty();
+
         await LoadDropListsAsync();
 
         return Page();
@@ -385,6 +385,8 @@ public class BaseBooksPageModel : BasePageModel
             if (theList != null)
             {
                 AssignedLists.Add(new(theList, null, true));
+
+                SetDirty();
 
                 AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
             }
@@ -404,6 +406,8 @@ public class BaseBooksPageModel : BasePageModel
 
         AssignedLists.Remove(AssignedLists.Find(a => a.Listid.Equals(id)));
 
+        SetDirty();
+
         await LoadDropListsAsync();
 
         return Page();
@@ -420,6 +424,8 @@ public class BaseBooksPageModel : BasePageModel
             if (theGenre != null)
             {
                 AssignedGenres.Add(theGenre);
+
+                SetDirty();
 
                 AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
             }
@@ -438,6 +444,8 @@ public class BaseBooksPageModel : BasePageModel
         InitForm();
 
         AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(id)));
+
+        SetDirty();
 
         await LoadDropListsAsync();
 
@@ -464,6 +472,8 @@ public class BaseBooksPageModel : BasePageModel
         if (theAuthor != null)
         {
             AssignedAuthors.Add(theAuthor);
+
+            SetDirty();
 
             AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
         }
@@ -718,6 +728,8 @@ public class BaseBooksPageModel : BasePageModel
             msgInfo = $"Title: {volume.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 
             Volumes = null;
+
+            SetDirty();
         }
         else
         {
@@ -733,7 +745,6 @@ public class BaseBooksPageModel : BasePageModel
 
         return Page();
     }
-
     public async Task<IActionResult> OnPostRefresh()
     {
         InitForm();

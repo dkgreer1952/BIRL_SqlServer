@@ -150,8 +150,7 @@ public class IndexModel : BasePageModel
         return Page();
     }
 
-    //Button clicked
-    public async Task<IActionResult> OnPostAsync()
+    protected void InitForm()
     {
         FilterList = new List<Filter>();
         SortList = new List<ColumnSort>();
@@ -187,191 +186,189 @@ public class IndexModel : BasePageModel
                 });
             }
         }
+    }
 
-        //Data is loaded from the form.  Perform other processing as needed
+    #region Handlers
+    public async Task<IActionResult> OnPostSaveAsync()
+    {
+        InitForm();
 
-        string Action = Request.Form["action"];
+        //Make sure we don't have any duplicate filter descriptions before proceeding
 
-        if (!string.IsNullOrEmpty(Action))
+        TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
+
+        var dups = FilterList.GroupBy(d => textInfo.ToTitleCase(d.Description))
+                   .Where(d => d.Count() > 1)
+                   .Select(d => d.Key)
+                   .ToList();
+
+        if (dups.Count > 0)
         {
-            if (Action.Equals("Save"))
+            StringBuilder thedups = new();
+            foreach (var dup in dups)
             {
-                //Make sure we don't have any duplicate filter descriptions before proceeding
-
-                TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
-
-                var dups = FilterList.GroupBy(d => textInfo.ToTitleCase(d.Description))
-                           .Where(d => d.Count() > 1)
-                           .Select(d => d.Key)
-                           .ToList();
-
-                if(dups.Count > 0)
-                {
-                    StringBuilder thedups = new();
-                    foreach (var dup in dups)
-                    {
-                        thedups.Append($"{dup}, ");
-                    }
-                    ReportError("No duplicate descriptions allowed", thedups.ToString()[0..^2]);
-                    return Page();
-                }
-
-                try
-                {
-                    var qryDeleteFilters = from f in _context.Filters
-                                           where f.OwnerId.Equals(FormOwner)
-                                           select f;
-
-                    //Delete all the filters for this user...
-                    _context.Filters.RemoveRange(qryDeleteFilters);
-
-                    //Add the filters from the form
-
-                    foreach (var filter in FilterList)
-                    {
-                        _context.Filters.Add(new Filter
-                        {
-                            FilterId = filter.FilterId+1,
-                            Description = filter.Description,
-                            Query = filter.Query,
-                            OwnerId = FormOwner
-                        });
-                    }
-
-                    //Update the column sort values
-
-                    var qrySort = from s in _context.Birlconfigs
-                                  where s.OwnerId.Equals(FormOwner)
-                                  && s.Configcategory.Equals("SORT")
-                                  orderby s.ConfigKey
-                                  select s;
-
-
-                    foreach (var col in Cols)
-                    {
-                        var query = SortList.Find(a => a.ColumnName.Equals(col));
-
-                        var qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("ASC"));
-                        qryCol.First().ConfigValue = query.AscSort;
-
-                        qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("DESC"));
-                        qryCol.First().ConfigValue = query.DescSort;
-                    }
-
-                    //Save the options
-
-                    var qryToolTips = from o in _context.Birlconfigs
-                                      where o.Configcategory.Equals("OPTION")
-                                      && o.ConfigKey.Equals("TOOLTIPS")
-                                      && o.OwnerId.Equals(FormOwner)
-                                      select o;
-
-                    var ToolTips = qryToolTips.FirstOrDefault();
-
-                    if (ToolTips != null)
-                    {
-                        ToolTips.ConfigValue = chkDescriptions ? "X" : null;
-                    }
-
-                    var qryBanner = from o in _context.Birlconfigs
-                                    where o.Configcategory.Equals("OPTION")
-                                    && o.ConfigKey.Equals("BANNER")
-                                    select o;
-
-                    var BannerRec = qryBanner.FirstOrDefault();
-
-                    if (BannerRec != null)
-                    {
-                        BannerRec.ConfigValue = Banner;
-                    }
-
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateException ex)
-                {
-                    ReportError(ex.Message, ex.InnerException.Message);
-
-                    return Page();
-
-                }
-                catch (Exception ex)
-                {
-                    ReportError(ex.Message, ex.InnerException.Message);
-
-                    return Page();
-                }
-
-                return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Configuration", Action = "Updated" });
-
+                thedups.Append($"{dup}, ");
             }
-            else if (Action.Equals("AddRow"))
-            {
-                //Rows are zero-based.  Insert a row below this one
-                int iRow = int.Parse(RowNum);
-
-                if (iRow == -1)
-                {
-                    foreach (var filter in FilterList)
-                    {
-                        filter.FilterId += 1;
-                    }
-
-                    FilterList.Insert(0, new Filter
-                    {
-                        FilterId = 0
-                    });
-
-                }
-                else if (iRow == FilterList.Count-1)
-                {
-                    FilterList.Add(new Filter
-                    {
-                        FilterId = iRow + 1
-                    });
-                }
-                else
-                {
-                    FilterList.Insert(iRow + 1, new Filter());
-
-                    int i = 0;
-                    foreach (var filter in FilterList)
-                    {
-                        filter.FilterId = i++;
-                    }
-                }
-            }
-            else if (Action.Equals("DelRow"))
-            {
-                //Rows are zero-based.  Delete this row
-                int iRow = int.Parse(RowNum);
-
-                FilterList.RemoveAt(iRow);
-
-            }
-            else if (Action.Equals("MoveRowUp"))
-            {
-                //Rows are zero-based.  Move this row up
-                int iRow = int.Parse(RowNum);
-                FilterList[iRow].FilterId = iRow - 1;
-                FilterList[iRow - 1].FilterId = iRow;
-
-                FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
-
-            }
-            else if (Action.Equals("MoveRowDown"))
-            {
-                //Rows are zero-based.  Move this row down
-                int iRow = int.Parse(RowNum);
-
-                FilterList[iRow].FilterId = iRow + 1;
-                FilterList[iRow + 1].FilterId = iRow;
-
-                FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
-            }
-
+            ReportError("No duplicate descriptions allowed", thedups.ToString()[0..^2]);
+            return Page();
         }
 
-        return Page();
+        try
+        {
+            var qryDeleteFilters = from f in _context.Filters
+                                   where f.OwnerId.Equals(FormOwner)
+                                   select f;
+
+            //Delete all the filters for this user...
+            _context.Filters.RemoveRange(qryDeleteFilters);
+
+            //Add the filters from the form
+
+            foreach (var filter in FilterList)
+            {
+                _context.Filters.Add(new Filter
+                {
+                    FilterId = filter.FilterId + 1,
+                    Description = filter.Description,
+                    Query = filter.Query,
+                    OwnerId = FormOwner
+                });
+            }
+
+            //Update the column sort values
+
+            var qrySort = from s in _context.Birlconfigs
+                          where s.OwnerId.Equals(FormOwner)
+                          && s.Configcategory.Equals("SORT")
+                          orderby s.ConfigKey
+                          select s;
+
+
+            foreach (var col in Cols)
+            {
+                var query = SortList.Find(a => a.ColumnName.Equals(col));
+
+                var qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("ASC"));
+                qryCol.First().ConfigValue = query.AscSort;
+
+                qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("DESC"));
+                qryCol.First().ConfigValue = query.DescSort;
+            }
+
+            //Save the options
+
+            var qryToolTips = from o in _context.Birlconfigs
+                              where o.Configcategory.Equals("OPTION")
+                              && o.ConfigKey.Equals("TOOLTIPS")
+                              && o.OwnerId.Equals(FormOwner)
+                              select o;
+
+            var ToolTips = qryToolTips.FirstOrDefault();
+
+            if (ToolTips != null)
+            {
+                ToolTips.ConfigValue = chkDescriptions ? "X" : null;
+            }
+
+            var qryBanner = from o in _context.Birlconfigs
+                            where o.Configcategory.Equals("OPTION")
+                            && o.ConfigKey.Equals("BANNER")
+                            select o;
+
+            var BannerRec = qryBanner.FirstOrDefault();
+
+            if (BannerRec != null)
+            {
+                BannerRec.ConfigValue = Banner;
+            }
+
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex)
+        {
+            ReportError(ex.Message, ex.InnerException?.Message);
+
+            return Page();
+        }
+        catch (Exception ex)
+        {
+            ReportError(ex.Message, ex.InnerException.Message);
+
+            return Page();
+        }
+
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Configuration", Action = "Updated" });
     }
+    public void OnPostAddRow(int iRow)
+    {
+        InitForm();
+
+        //Rows are zero-based.  Insert a row below this one
+
+        if (iRow == -1)
+        {
+            foreach (var filter in FilterList)
+            {
+                filter.FilterId += 1;
+            }
+
+            FilterList.Insert(0, new Filter
+            {
+                FilterId = 0
+            });
+
+        }
+        else if (iRow == FilterList.Count - 1)
+        {
+            FilterList.Add(new Filter
+            {
+                FilterId = iRow + 1
+            });
+        }
+        else
+        {
+            FilterList.Insert(iRow + 1, new Filter());
+
+            int i = 0;
+            foreach (var filter in FilterList)
+            {
+                filter.FilterId = i++;
+            }
+        }
+    }
+    public void OnPostDelRow(int iRow)
+    {
+        InitForm();
+
+        //Rows are zero-based.  Delete this row
+        FilterList.RemoveAt(iRow);
+
+    }
+    public void OnPostRowUp(int iRow)
+    {
+        InitForm();
+
+        //Rows are zero-based.  Move this row up
+        FilterList[iRow].FilterId = iRow - 1;
+        FilterList[iRow - 1].FilterId = iRow;
+
+        FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
+    }
+    public void OnPostRowDown(int iRow)
+    {
+        InitForm();
+
+        //Rows are zero-based.  Move this row down
+        FilterList[iRow].FilterId = iRow + 1;
+        FilterList[iRow + 1].FilterId = iRow;
+
+        FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
+    }
+    public void OnPostToggleOptions()
+    {
+        InitForm();
+    }
+    #endregion
 }
+
 

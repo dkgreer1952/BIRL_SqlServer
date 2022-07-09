@@ -174,9 +174,4 @@ public class EditUserModel : PageModel
 
         return RedirectToPage("./Index");
     }
-
-    public RedirectToPageResult OnPostCancel()
-    {
-        return RedirectToPage("./Index");
-    }
 }

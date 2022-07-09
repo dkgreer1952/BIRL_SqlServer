@@ -137,16 +137,16 @@
 </div>
 @section Scripts {
 
-    <script type="text/javascript">
+    <script>
 
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        bcDataOwnerChanged.onmessage = function() {
             location.reload();
         };
 
-        bcBooksRefresh.onmessage = function Refresh(msg) {
+        bcBooksRefresh.onmessage = function() {
             location.reload();
         };
 

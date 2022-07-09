@@ -385,7 +385,7 @@
 @section Scripts {
     <partial name="_LookUpsPartial" />
 
-    <script type="text/javascript">
+    <script>
 
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
@@ -400,19 +400,19 @@
             $('[data-bs-toggle="popover"]').popover()
         });
 
-        bcBooksRefresh.onmessage = function Refresh(msg) {
+        bcBooksRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        bcAuthorsRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcGenreRefresh.onmessage = function Refresh(msg) {
+        bcGenreRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        bcDataOwnerChanged.onmessage = function() {
             location.reload();
         };
 

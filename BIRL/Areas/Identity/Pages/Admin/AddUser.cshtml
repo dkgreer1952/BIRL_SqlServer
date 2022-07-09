@@ -62,12 +62,12 @@
             </div>
         </div>
         <button type="submit" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-        <a href="#!" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</a>
+        <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
     </form>
 </div>
 @section Scripts {
 <partial name="_ValidationScriptsPartial" />
-<script type="text/javascript">
+<script>
     function Cancel() {
         window.location = './Index';
     };

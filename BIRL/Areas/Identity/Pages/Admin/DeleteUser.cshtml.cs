@@ -103,9 +103,4 @@ public class DeleteUserModel : PageModel
         return RedirectToPage("./Index");
     }
 
-    public RedirectToPageResult OnPostCancel()
-    {
-        return RedirectToPage("./Index");
-    }
-
 }

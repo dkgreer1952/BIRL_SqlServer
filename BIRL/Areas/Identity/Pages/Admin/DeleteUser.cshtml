@@ -32,10 +32,15 @@
             <input asp-for="@Model.Phone" disabled class="form-control text-muted" />
             <label asp-for="@Model.Phone" class="form-label"></label>
         </div>
-        <button type="submit" class="btn btn-danger">Delete</button>
-        <button class="btn btn-primary" asp-page-handler="Cancel">Cancel</button>
+        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+        <span onclick="Cancel();" class="btn btn-sm btn-primary btn-cancel" role="button">Cancel</span>
     </form>
 </div>
 @section Scripts {
+<script>
+    function Cancel() {
+        window.location = '../Index';
+    };
+</script>
 
 }

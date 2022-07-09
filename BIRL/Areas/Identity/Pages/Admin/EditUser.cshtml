@@ -58,9 +58,14 @@
             </div>
         </div>
         <button type="submit" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-        <button asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+        <span onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
     </form>
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+<script>
+    function Cancel() {
+        window.location = '../Index';
+    };
+</script>
 }

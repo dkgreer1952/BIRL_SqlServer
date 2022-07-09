@@ -241,16 +241,16 @@
 @section Scripts {
     <partial name="_LookUpsPartial" />
 
-    <script type="text/javascript">
+    <script>
 
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        bcAuthorsRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        bcDataOwnerChanged.onmessage = function() {
             location.reload();
         };
 

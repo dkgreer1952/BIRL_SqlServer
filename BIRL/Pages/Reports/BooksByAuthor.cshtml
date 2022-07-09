@@ -154,21 +154,21 @@
 
 @section Scripts {
 
-    <script type="text/javascript">
+    <script>
 
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        bcDataOwnerChanged.onmessage = function() {
             location.reload();
         };
 
-        bcAuthorsRefresh.onmessage = function Refresh(msg) {
+        bcAuthorsRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcBooksRefresh.onmessage = function Refresh(msg) {
+        bcBooksRefresh.onmessage = function(){
             location.reload();
         };
 

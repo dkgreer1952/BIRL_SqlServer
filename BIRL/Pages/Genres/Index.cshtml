@@ -136,15 +136,15 @@
     </table>
 </div>
 @section Scripts {
-    <script type="text/javascript">
+    <script>
         var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcGenreRefresh.onmessage = function Refresh(msg) {
+        bcGenreRefresh.onmessage = function() {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function Refresh(msg) {
+        bcDataOwnerChanged.onmessage = function() {
             location.reload();
         };
 

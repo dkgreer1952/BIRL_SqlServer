@@ -70,16 +70,16 @@ public class BaseBooksPageModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public int SelectedGenreId { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public List<Genre> AssignedGenres { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public List<Author> AssignedAuthors { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public List<Booklist> AssignedLists { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public string NewAuthors { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -251,94 +251,12 @@ public class BaseBooksPageModel : BasePageModel
         //await Task.WhenAll(AssignedAuthorsTask, AssignedListsTask, AssignedGenresTask);
     }
 
-    //This function is called at the beginning of any form post, and reloads the properties from the form UI elements
-    //that are dynamic.  i.e. UI elements added, edited, or deleted through user interactions.
-    //Static elements are handled by conventional binding to model properties.
-    protected void InitForm()
-    {
-        //Fetch form values for the dynamic fields (i.e. read the screen) from the POST
-        //and put them into the model variables for the screen to redraw
-
-        foreach (var key in Request.Form.Keys)
-        {
-            if (key.StartsWith("list.id") && int.TryParse(Request.Form[key], out int listid))
-            {
-                //Another page or process could have deleted this list out from under us since the last form load
-                //Verify it still exists before adding it to the AssignedLists
-
-                var theList = _context.Lists.Find(listid, Book.OwnerId);
-
-                if (theList != null)
-                {
-                    var rank = Request.Form[$"list.rank.{listid}"];
-
-                    int? nrank = null;
-
-                    if (!string.IsNullOrEmpty(rank))
-                    {
-                        //This parse should always succeed because the input is type number
-                        if (int.TryParse(rank, out int irank))
-                        {
-                            nrank = irank;
-                        }
-                        else
-                        {
-                            ReportError($"Rank for list id {listid} must be numeric");
-                        }
-                    }
-
-                    var IsAdded = Request.Form[$"list.added.{listid}"];
-
-                    AssignedLists.Add(new Booklist
-                    {
-                        Listid = theList.ListId,
-                        ListName = theList.ListName,
-                        Rank = nrank,
-                        Description = theList.Description,
-                        Ownerid = theList.OwnerId,
-                        Added = !string.IsNullOrEmpty(IsAdded)
-                    });
-                }
-            }
-            else if (key.StartsWith("author.id") && int.TryParse(Request.Form[key], out int authorid))
-            {
-                //Another page or process could have deleted this author out from under us since the last form load
-                //Verify it still exists before adding it to the AssignedAuthors
-
-                var theAuthor = _context.Authors.Find(authorid, Book.OwnerId);
-
-                if (theAuthor != null)
-                {
-                    AssignedAuthors.Add(new Author
-                    {
-                        AuthorName = theAuthor.AuthorName, //Author name may have been edited
-                        AuthorId = authorid,
-                        OwnerId = Book.OwnerId
-                    });
-                }
-            }
-            else if (key.StartsWith("genre.id") && int.TryParse(Request.Form[key], out int genreid))
-            {
-                //Another page or process could have deleted this genre out from under us since the last form load
-                //Verify it still exists before adding it to the AssignedGenres
-
-                var theGenre = _context.Genres.Find(genreid, Book.OwnerId);
-
-                if (theGenre != null)
-                {
-                    AssignedGenres.Add(theGenre);
-                }
-            }
-        }
-    }
     #endregion
 
     //Handlers for UI element interactions
     #region Handlers
     public async Task<IActionResult> OnPostAssignAuthorAsync()
     {
-        InitForm();
-
         if (SelectedAuthorId != 0)
         {
             var theAuthor = await _context.Authors.FindAsync(SelectedAuthorId, Book.OwnerId);
@@ -364,8 +282,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostUnassignAuthorAsync(int id)
     {
-        InitForm();
-
         AssignedAuthors.Remove(AssignedAuthors.Find(a => a.AuthorId.Equals(id)));
 
         SetDirty();
@@ -376,8 +292,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostAssignListAsync()
     {
-        InitForm();
-
         if (SelectedListId != 0)
         {
             var theList = await _context.Lists.FindAsync(SelectedListId, Book.OwnerId);
@@ -402,8 +316,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostUnassignListAsync(int id)
     {
-        InitForm();
-
         AssignedLists.Remove(AssignedLists.Find(a => a.Listid.Equals(id)));
 
         SetDirty();
@@ -415,8 +327,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostAssignGenreAsync()
     {
-        InitForm();
-
         if (SelectedGenreId != 0)
         {
             var theGenre = await _context.Genres.FindAsync(SelectedGenreId, Book.OwnerId);
@@ -441,8 +351,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostUnassignGenreAsync(int id)
     {
-        InitForm();
-
         AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(id)));
 
         SetDirty();
@@ -453,8 +361,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostNewAuthorAsync(string author)
     {
-        InitForm();
-
         _context.Authors.Add(new Author
         {
             AuthorName = author,
@@ -507,8 +413,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostSearchISBNAsync()
     {
-        InitForm();
-
         if (!string.IsNullOrWhiteSpace(Book.Isbn))
         {
             if (ISBN.IsValid(Book.Isbn, out string ISBNError))
@@ -747,7 +651,6 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostRefresh()
     {
-        InitForm();
         await LoadDropListsAsync();
         return Page();
     }

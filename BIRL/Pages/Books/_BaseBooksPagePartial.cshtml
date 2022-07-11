@@ -129,23 +129,22 @@
                                         {"AuthorId", ""},
                                         {"OwnerId", "" }
                                         };
-
+                                            int a = 0;
                                             foreach (var author in Model.AssignedAuthors)
                                             {
                                                 <tr>
                                                     @{
-                                                        string authorid = $"author.id.{author.AuthorId}";
-                                                        string authorname = $"author.name.{author.AuthorName}";
                                                         dAuthor["AuthorId"] = author.AuthorId.ToString();
                                                         dAuthor["OwnerId"] = author.OwnerId;
                                                     }
                                                     <td style="width:350px;">
                                                         <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@author.AuthorName</a>
-                                                        <input type="hidden" name="@authorid" value="@author.AuthorId" />
-                                                        <input type="hidden" name="@authorname" value="@author.AuthorName" />
+                                                        <input type="hidden" asp-for="AssignedAuthors[a].AuthorId" value="@author.AuthorId" />
+                                                        <input type="hidden" asp-for="AssignedAuthors[a].AuthorName" value="@author.AuthorName" />
                                                     </td>
                                                     <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
                                                 </tr>
+                                                a++;
                                             }
                                         }
                                     </table>
@@ -191,26 +190,23 @@
                                         </tr>
                                         @if (Model.AssignedLists != null)
                                         {
+                                            int l = 0;
                                             foreach (var list in Model.AssignedLists)
                                             {
                                                 <tr>
                                                     @{
-                                                        string listid = $"list.id.{list.Listid}";
-                                                        string rankname = $"list.rank.{list.Listid}";
-                                                        string addedname = $"list.added.{list.Listid}";
                                                         string placeholder = list.Added ? "Added" : string.Empty;
                                                     }
                                                     <td style="width:200px;">
                                                         <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
-                                                        <input type="hidden" name="@listid" value="@list.Listid" />
-                                                        @if (list.Added)
-                                                        {
-                                                            <input type="hidden" name="@addedname" value="Added" />
-                                                        }
+                                                        <input type="hidden" asp-for="AssignedLists[l].Listid" value="@list.Listid" />
+                                                        <input type="hidden" asp-for="AssignedLists[l].ListName" value="@list.ListName" />
+                                                        <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
-                                                    <td style="width:150px;"><input type="number" min="0" name="@rankname" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
+                                                    <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
                                                     <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
                                                 </tr>
+                                                l++;
                                             }
                                         }
                                     </table>
@@ -233,18 +229,18 @@
                                     <table id="tblGenres" style="width: 100%;">
                                         @if (Model.AssignedGenres != null)
                                         {
+                                            int g = 0;
                                             foreach (var genre in Model.AssignedGenres)
                                             {
                                                 <tr>
-                                                    @{
-                                                        string genreid = $"genre.id.{@genre.GenreId}";
-                                                    }
                                                     <td style="width:350px;">
                                                         @genre.GenreName
-                                                        <input type="hidden" name="@genreid" value="@genre.GenreId" />
+                                                        <input type="hidden" asp-for="AssignedGenres[g].GenreId" value="@genre.GenreId" />
+                                                        <input type="hidden" asp-for="AssignedGenres[g].GenreName" value="@genre.GenreName" />
                                                     </td>
                                                     <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>
+                                                g++;
                                             }
                                         }
                                     </table>

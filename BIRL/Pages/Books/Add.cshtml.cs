@@ -29,7 +29,6 @@ public class AddModel : BaseBooksPageModel
     {
         Book.OwnerId = ConfigOwner;
 
-        InitForm(); //This function is called after any list selection, or when a delete button is clicked.
         await LoadDropListsAsync();
 
         //All form fields have been validated by the UI and/or 

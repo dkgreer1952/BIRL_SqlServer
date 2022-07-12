@@ -98,6 +98,7 @@ public class BaseBooksPageModel : BasePageModel
     [Display(Name = "Read")]
     public string ReadStr { get; set; }
 
+    [BindProperty]
     public BookInfo[] Volumes { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -425,8 +426,6 @@ public class BaseBooksPageModel : BasePageModel
                 }
                 else if (Volumes != null)
                 {
-                    HttpContext.Session.SetString("BookVolumes", JsonSerializer.Serialize(Volumes));
-
                     if (Volumes.Length == 1)
                     {
                         SelectedVolume = 0;
@@ -448,15 +447,6 @@ public class BaseBooksPageModel : BasePageModel
         await LoadDropListsAsync();
 
         BookInfo volume = null;
-        string jsonString = HttpContext.Session.GetString("BookVolumes");
-        if (!string.IsNullOrWhiteSpace(jsonString))
-        {
-            Volumes = JsonSerializer.Deserialize<BookInfo[]>(jsonString);
-        }
-        else //the session storage disappeared.  Refetch the volumes from Google.
-        {
-            Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out _);
-        }
 
         if (Volumes != null && SelectedVolume != null && SelectedVolume < Volumes.Length)
         {
@@ -581,25 +571,11 @@ public class BaseBooksPageModel : BasePageModel
                 }
             }
 
-            string Genres = string.Empty;
-
             if (volume.Genres != null)
             {
-                int g = 0;
 
                 foreach (string genre in volume.Genres)
                 {
-                    if (g == 0)
-                    {
-                        Genres = genre;
-                    }
-                    else
-                    {
-                        Genres += ", " + genre;
-                    }
-
-                    g++;
-
                     //If this genre is not already assigned, see if we have it in the database
                     if (!AssignedGenres.Any(g => g.GenreName.Equals(genre, StringComparison.OrdinalIgnoreCase)))
                     {
@@ -627,7 +603,8 @@ public class BaseBooksPageModel : BasePageModel
                 isEBook = volume.IsEBook.ToString();
             }
 
-            string Authors = string.Join(", ", volume.Authors);
+            string Authors = volume.Authors != null ? string.Join(", ", volume.Authors) : string.Empty;
+            string Genres = volume.Genres != null ? string.Join(", ", volume.Genres) : string.Empty;
 
             msgInfo = $"Title: {volume.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 

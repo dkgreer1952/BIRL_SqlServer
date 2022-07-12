@@ -259,38 +259,71 @@
             </div>
         </div>
         @{
-            if (Model.Volumes != null && Model.Volumes.Length > 1)
+            if (Model.Volumes != null)
             {
-                <div class="border-thin">
-                    <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
-                    <p>Select one, and click the Assign button below</p>
-                    <table id="tblVolumes" class="table table-sm table-borderless text-dark birl_background">
-                        @{
-                            bool IsOdd = true;
-                            int vol = 0;
-                            foreach (var volume in Model.Volumes)
+                <div>
+                    @{
+                        int i = 0;
+                        foreach (var vol in Model.Volumes)
+                        {
+                            <input type="hidden" asp-for="Volumes[i].Title" value="@vol.Title">
+                            <input type="hidden" asp-for="Volumes[i].Published" value="@vol.Published">
+                            <input type="hidden" asp-for="Volumes[i].Description" value="@vol.Description">
+                            <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@vol.PreviewLink">
+                            <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@vol.Thumbnail">
+
+                            int j = 0;
+
+                            foreach (var author in Model.Volumes[i].Authors)
                             {
-                                string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                                string radioid = $"vol{vol}";
-                                <tr class="@rowStyle">
-                                    <td><input type="radio" id="@radioid" asp-for="SelectedVolume" value="@vol" style="cursor:pointer" /></td>
-                                    <td>@volume.Title</td>
-                                    <td>@volume.Published</td>
-                                    <td>@string.Join("; ", @volume.Authors)</td>
-                                    <td>@volume.Description</td>
-                                    <td>
-                                        <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-                                            <img src="@volume.Thumbnail" style="border-style:inset;" />
-                                        </a>
-                                    </td>
-                                </tr>
-                                IsOdd = !IsOdd;
-                                vol++;
+                                <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@vol.Authors[j]">
+                                j++;
                             }
+
+                            j = 0;
+
+                            foreach (var genre in Model.Volumes[i].Genres)
+                            {
+                                <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@vol.Genres[j]">
+                                j++;
+                            }
+                            i++;
                         }
-                    </table>
-                    <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
+                    }
+
                 </div>
+                if (Model.Volumes.Length > 1)
+                {
+                    <div class="border-thin">
+                        <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
+                        <p>Select one, and click the Assign button below</p>
+                        <table id="tblVolumes" class="table table-sm table-borderless text-dark birl_background">
+                            @{
+                                bool IsOdd = true;
+                                int vol = 0;
+                                foreach (var volume in Model.Volumes)
+                                {
+                                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
+                                    <tr class="@rowStyle">
+                                        <td><input type="radio" asp-for="SelectedVolume" value="@vol" style="cursor:pointer" /></td>
+                                        <td>@volume.Title</td>
+                                        <td>@volume.Published</td>
+                                        <td>@string.Join("; ", @volume.Authors)</td>
+                                        <td>@volume.Description</td>
+                                        <td>
+                                            <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
+                                                <img src="@volume.Thumbnail" style="border-style:outset;" />
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    IsOdd = !IsOdd;
+                                    vol++;
+                                }
+                            }
+                        </table>
+                        <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
+                    </div>
+                }
             }
         }
         <div class="border-thin" style="width:100%">

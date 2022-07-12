@@ -1,6 +1,5 @@
 global using BIRL.Models;
 global using Microsoft.EntityFrameworkCore;
-global using Microsoft.Extensions.Configuration;
 
 namespace BIRL;
 
@@ -28,7 +27,6 @@ public class AppSettings
     public int DataOwnerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
-    public int SessionExpireMins { get; set; }
     public int AuthorsFetchSize { get; set; }
     public int ListsToReport { get; set; }
 }
@@ -54,11 +52,6 @@ public class Startup
 
         services.AddRazorPages();
 
-        services.AddSession(options =>
-        options.IdleTimeout = TimeSpan.FromMinutes(Configuration.GetSection("AppSettings").Get<AppSettings>().SessionExpireMins)
-        );
-        services.AddMemoryCache();
-
     }
 
     // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -75,8 +68,6 @@ public class Startup
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
-
-        app.UseSession();
 
         //app.UseHttpsRedirection(); //TODO: Uncomment if site is secured
         app.UseStaticFiles();

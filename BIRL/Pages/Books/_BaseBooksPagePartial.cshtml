@@ -274,6 +274,7 @@
 
                             int j = 0;
 
+                            if(Model.Volumes[i].Authors != null)
                             foreach (var author in Model.Volumes[i].Authors)
                             {
                                 <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@vol.Authors[j]">
@@ -282,6 +283,7 @@
 
                             j = 0;
 
+                            if(Model.Volumes[i].Genres != null)
                             foreach (var genre in Model.Volumes[i].Genres)
                             {
                                 <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@vol.Genres[j]">

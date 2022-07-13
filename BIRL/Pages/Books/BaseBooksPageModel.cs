@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using BIRL_Lib;
 using System.ComponentModel.DataAnnotations;
-using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace BIRL.Pages.Books;
 
@@ -26,6 +26,7 @@ public class Booklist
     public bool Added { get; set; }
 }
 
+[BindProperties]
 public class BaseBooksPageModel : BasePageModel
 {
     public BaseBooksPageModel(BIRLContext context,
@@ -43,49 +44,23 @@ public class BaseBooksPageModel : BasePageModel
     }
 
     #region Properties
-    [BindProperty(SupportsGet = true)]
     public string msgInfo { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public Book Book { get; set; }
 
-    [BindProperty(SupportsGet = true)]
     public bool chkHardcover { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public bool chkPaperback { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public bool chkKindle { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public bool chkNook { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public int SelectedAuthorId { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public int SelectedListId { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public int SelectedGenreId { get; set; }
-
-    [BindProperty]
     public List<Genre> AssignedGenres { get; set; }
-
-    [BindProperty]
     public List<Author> AssignedAuthors { get; set; }
-
-    [BindProperty]
     public List<Booklist> AssignedLists { get; set; }
-
-    [BindProperty]
     public string NewAuthors { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public string Mode { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public string Message { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -98,18 +73,21 @@ public class BaseBooksPageModel : BasePageModel
     [Display(Name = "Read")]
     public string ReadStr { get; set; }
 
-    [BindProperty]
     public BookInfo[] Volumes { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public int? SelectedVolume { get; set; } = null;
+
+    [BindNever]
+    public SelectList UnassignedAuthors { get; set; }
+
+    [BindNever]
+    public SelectList UnassignedLists { get; set; }
+
+    [BindNever]
+    public SelectList UnassignedGenres { get; set; }
 
     #endregion
 
     #region Methods
-    public SelectList UnassignedAuthors { get; set; }
-    public SelectList UnassignedLists { get; set; }
-    public SelectList UnassignedGenres { get; set; }
     private class UnassignedAuthorsList { }
     private class UnassignedListsList { }
     private class UnassignedGenresList { }

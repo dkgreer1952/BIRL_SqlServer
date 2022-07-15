@@ -394,26 +394,19 @@ public class BaseBooksPageModel : BasePageModel
     {
         if (!string.IsNullOrWhiteSpace(Book.Isbn))
         {
-            if (ISBN.IsValid(Book.Isbn, out string ISBNError))
-            {
-                Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out ISBNError);
+            Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out string ISBNError);
 
-                if (!string.IsNullOrEmpty(ISBNError))
-                {
-                    ModelState.AddModelError("Book.Isbn", ISBNError);
-                }
-                else if (Volumes != null)
-                {
-                    if (Volumes.Length == 1)
-                    {
-                        SelectedVolume = 0;
-                        await OnPostAssignVolumeAsync();
-                    }
-                }
-            }
-            else
+            if (!string.IsNullOrEmpty(ISBNError))
             {
                 ModelState.AddModelError("Book.Isbn", ISBNError);
+            }
+            else if (Volumes != null)
+            {
+                if (Volumes.Length == 1)
+                {
+                    SelectedVolume = 0;
+                    await OnPostAssignVolumeAsync();
+                }
             }
         }
 

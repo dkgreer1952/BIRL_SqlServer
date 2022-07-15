@@ -3,8 +3,8 @@ using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 using BIRL.Pages.Reports;
-using BIRL_Lib;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BIRL.Pages.Books;
@@ -332,7 +332,7 @@ public class BooksModel : BasePageModel
         return qrySort.FirstOrDefault();
     }
 
-    private string FilterEnhance(string filter)
+    private string BuildFilter(string filter)
     {
         string result = filter;
 
@@ -348,18 +348,20 @@ public class BooksModel : BasePageModel
         //In each of these cases, an algorithm is applied to finally produce a BOOKID IN (id1, id2,...)
         //style SQL query that is passed to the dataset for display in the view.
 
-        int firstParen;
-        int lastParen;
-        int lenList;
+        Regex BooklistIntersect = new(@"\bbooklist\b\s+\bintersect\b\s+\(.+\)", RegexOptions.IgnoreCase);
+        Regex BooklistIn = new(@"\bbooklist\b\s+\bin\b\s+\(.+\)", RegexOptions.IgnoreCase);
+        Regex BooklistNotIn = new(@"\bbooklist\b\s+\bnot\b\s+\bin\b\s+\(.+\)", RegexOptions.IgnoreCase);
 
-        string uFilter = StringOps.CompactWhitespace(filter).ToUpper();
+        Regex GenreIntersect = new(@"\bgenre\b\s+\bintersect\b\s+\(.+\)", RegexOptions.IgnoreCase);
+        Regex GenreIn = new(@"\bgenre\b\s+\bin\b\s+\(.+\)", RegexOptions.IgnoreCase);
+        Regex GenreNotIn = new(@"\bgenre\b\s+\bnot\b\s+\bin\b\s+\(.+\)", RegexOptions.IgnoreCase);
 
-        if (uFilter.StartsWith("BOOKLIST INTERSECT"))
+        Regex searchParens = new(@"\([^\)]*\)");
+
+
+        if (BooklistIntersect.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Booklists = filter.Substring(firstParen, lenList);
+            string Booklists = searchParens.Match(filter).Value[1..^1];
 
             string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
 
@@ -380,12 +382,9 @@ public class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (uFilter.StartsWith("BOOKLIST IN"))
+        else if (BooklistIn.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Booklists = filter.Substring(firstParen, lenList);
+            string Booklists = searchParens.Match(filter).Value[1..^1];
 
             string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
 
@@ -405,12 +404,9 @@ public class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (uFilter.StartsWith("BOOKLIST NOT IN"))
+        else if (BooklistNotIn.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Booklists = filter.Substring(firstParen, lenList);
+            string Booklists = searchParens.Match(filter).Value[1..^1];
 
             string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
 
@@ -433,12 +429,9 @@ public class BooksModel : BasePageModel
             result = sbSelect.ToString();
 
         }
-        else if (uFilter.StartsWith("GENRE INTERSECT"))
+        else if (GenreIntersect.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Genres = filter.Substring(firstParen, lenList);
+            string Genres = searchParens.Match(filter).Value[1..^1];
 
             string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
 
@@ -459,12 +452,9 @@ public class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (uFilter.StartsWith("GENRE IN"))
+        else if (GenreIn.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Genres = filter.Substring(firstParen, lenList);
+            string Genres = searchParens.Match(filter).Value[1..^1];
 
             string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
 
@@ -484,12 +474,9 @@ public class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (uFilter.StartsWith("GENRE NOT IN"))
+        else if (GenreNotIn.IsMatch(filter))
         {
-            firstParen = filter.IndexOf('(') + 1;
-            lastParen = filter.LastIndexOf(')');
-            lenList = lastParen - firstParen;
-            string Genres = filter.Substring(firstParen, lenList);
+            string Genres = searchParens.Match(filter).Value[1..^1];
 
             string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
 
@@ -796,7 +783,7 @@ public class BooksModel : BasePageModel
                 Filter filter;
                 if ((filter = GetDefaultFilter()) != null)
                 {
-                    Filter = FilterEnhance(filter.Query);
+                    Filter = BuildFilter(filter.Query);
                 }
 
                 if (!DataOwner.Equals("All"))

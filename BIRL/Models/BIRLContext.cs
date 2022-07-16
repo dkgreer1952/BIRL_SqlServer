@@ -449,7 +449,7 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.GenreName)
                 .IsRequired()
-                .HasMaxLength(25)
+                .HasMaxLength(35)
                 .IsUnicode(false);
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");

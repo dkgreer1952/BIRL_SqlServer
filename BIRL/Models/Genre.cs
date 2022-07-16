@@ -12,7 +12,8 @@ public partial class Genre
     public int GenreId { get; set; }
 
     [Required]
-    [MaxLength(25)]
+    [MaxLength(35)]
+    [RegularExpression(@"^[a-zA-Z]['\-/&\s\d\w]+$", ErrorMessage = "Genre name must begin with a letter, followed by alphanumeric characters or ', -, /, &, or space")]
     [Display(Name = "Name")]
     public string GenreName { get; set; }
     public string OwnerId { get; set; }

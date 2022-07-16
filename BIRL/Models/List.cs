@@ -13,7 +13,7 @@ public partial class List
 
     [Required]
     [MaxLength(10)]
-    [RegularExpression(@"^[a-zA-Z][0-9a-zA-Z]+$", ErrorMessage = "List name must begin with a letter, followed by alphanumeric characters")]
+    [RegularExpression(@"^[a-zA-Z]['\-/&\s\d\w]+$", ErrorMessage = "List name must begin with a letter, followed by followed by alphanumeric characters or ', -, /, &, or space")]
     [Display(Name = "Name")]
     public string ListName { get; set; }
 

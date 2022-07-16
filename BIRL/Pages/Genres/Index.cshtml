@@ -21,7 +21,7 @@
             }
 
             .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
-                width: 250px;
+                width: 400px;
             }
 
             .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
@@ -75,7 +75,7 @@
 
     </style>
 }
-    <div class="fixed-headers birl_background border-primary" style="width: 300px; left: 50%; margin-left: -150px;">
+    <div class="fixed-headers birl_background border-primary" style="width: 450px; left: 50%; margin-left: -225px;">
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fab fa-readme"></i> Add Genre
         </a>
@@ -97,7 +97,7 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblGenres" style="width: 300px;" class="text-dark center table table-sm genre-table">
+        <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
             @{
             bool IsOdd = true;
             if (Model.genres != null)

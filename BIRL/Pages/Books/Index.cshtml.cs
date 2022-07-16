@@ -348,13 +348,15 @@ public class BooksModel : BasePageModel
         //In each of these cases, an algorithm is applied to finally produce a BOOKID IN (id1, id2,...)
         //style SQL query that is passed to the dataset for display in the view.
 
-        Regex BooklistIntersect = new(@"\bbooklist\b\s+\bintersect\b\s*\(\s*[\w]+(?:\s*,[\s\w]+)+?\)", RegexOptions.IgnoreCase);
-        Regex BooklistIn = new(@"\bbooklist\b\s+\bin\b\s*\(\s*[\w]+(?:\s*,[\s\w]+)*?\)", RegexOptions.IgnoreCase);
-        Regex BooklistNotIn = new(@"\bbooklist\b\s+\bnot\b\s+\bin\b\s*\(\s*[\w]+(?:\s*,[\s\w]+)*?\)", RegexOptions.IgnoreCase);
+        const string AllowedCharacters = @"'\-/&\s\d\w";
 
-        Regex GenreIntersect = new(@"\bgenre\b\s+\bintersect\b\s*\(\s*['\-/\w]+(?:\s*,['\-/\s\w]+)+?\)", RegexOptions.IgnoreCase);
-        Regex GenreIn = new(@"\bgenre\b\s+\bin\b\s*\(\s*['\-/\s\w]+(?:\s*,['\-/\s\w]+)*?\)", RegexOptions.IgnoreCase);
-        Regex GenreNotIn = new(@"\bgenre\b\s+\bnot\b\s+\bin\b\s*\(\s*['\-/\s\w]+(?:\s*,['\-/\s\w]+)*?\)", RegexOptions.IgnoreCase);
+        Regex BooklistIntersect = new(@$"\bbooklist\b\s+\bintersect\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)+?\)", RegexOptions.IgnoreCase);
+        Regex BooklistIn = new(@$"\bbooklist\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
+        Regex BooklistNotIn = new(@$"\bbooklist\b\s+\bnot\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
+
+        Regex GenreIntersect = new(@$"\bgenre\b\s+\bintersect\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)+?\)", RegexOptions.IgnoreCase);
+        Regex GenreIn = new(@$"\bgenre\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
+        Regex GenreNotIn = new(@$"\bgenre\b\s+\bnot\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
 
         Regex searchParens = new(@"\([^\)]*\)");
 

@@ -156,19 +156,14 @@
                             foreach (var filter in Model.FilterList)
                             {
                                 <tr>
-                                    @{
-                                        string filteridname = $"filter.filterid.{@id}";
-                                        string filterdescriptionname = $"filter.description.{@id}";
-                                        string filterqueryname = $"filter.query.{@id}";
-                                    }
                                     <td>
-                                        <input type="hidden" id="@filteridname" name="@filteridname" value="@id" />
+                                        <input type="hidden" asp-for="FilterList[id].FilterId" value="@id" />
                                     </td>
                                     <td>
-                                        <input id="@filterdescriptionname" name="@filterdescriptionname" value="@filter.Description" spellcheck="false" maxlength="50" oninput="setDirty();" class="form-control form-control-sm rounded" />
+                                        <input asp-for="FilterList[id].Description" value="@filter.Description" spellcheck="false" maxlength="50" oninput="setDirty();" class="form-control form-control-sm rounded" />
                                     </td>
                                     <td>
-                                        <textarea id="@filterqueryname" name="@filterqueryname" spellcheck="false" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded">@filter.Query</textarea>
+                                        <textarea asp-for="FilterList[id].Query" spellcheck="false" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded">@filter.Query</textarea>
                                     </td>
                                     <td><button asp-page-handler="AddRow" asp-route-iRow="@id" onclick="Clicked();" class="plus btn-link bg-transparent  p-0 m-0 border-0" title="Add row below"></button></td>
                                     <td><button asp-page-handler="DelRow" asp-route-iRow="@id" onclick="Clicked();" class="minus btn-link bg-transparent p-0 m-0 border-0" title="Delete this row"></button></td>
@@ -232,29 +227,29 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @{
+                            id = 0;
+                        }
                         @if (Model.SortList != null)
                         @foreach (var sort in Model.SortList)
                         {
-                            string sortname = $"sort.name.{@sort.ColumnName}";
-                            string ascname = $"sort.{sort.ColumnName}.asc";
-                            string descname = $"sort.{sort.ColumnName}.desc";
-
                             <tr>
                                 <td class="left-style">
                                     @sort.ColumnName:
-                                    <input type="hidden" id="@sortname" name="@sortname" value="@sort.ColumnName" />
+                                    <input type="hidden" asp-for="SortList[id].ColumnName" value="@sort.ColumnName" />
                                 </td>
                                 <td>
-                                    <textarea id="@ascname" name="@ascname" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
+                                    <textarea asp-for="SortList[id].AscSort" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
                                 </td>
                                 <td>
                                     @if (sort.ColumnName != "DEFAULT")
                                     {
-                                        <textarea id="@descname" name="@descname" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                                        <textarea asp-for="SortList[id].DescSort" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
                                     }
                                 </td>
-                            </tr>
-                        }
+                                </tr>
+                                id++;
+                            }
                         <tr>
                             <td></td>
                             <td><h5>Other Options</h5></td>

@@ -93,10 +93,10 @@
         </div>
         <table class="table table-sm the-table text-primary mb-0">
             <tr>
-                <th class=@Model.SortIndicator(Model.sortOrder, AcquiredByYearModel.ColSort.Year_Asc_Sort, AcquiredByYearModel.ColSort.Year_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AcquiredByYearModel.ColSort.Year_Asc_Sort, AcquiredByYearModel.ColSort.Year_Desc_Sort)>
                     <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.YearSort">Year</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, AcquiredByYearModel.ColSort.Books_Asc_Sort, AcquiredByYearModel.ColSort.Books_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AcquiredByYearModel.ColSort.Books_Asc_Sort, AcquiredByYearModel.ColSort.Books_Desc_Sort)>
                     <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.BooksSort">Books</a>
                 </th>
             </tr>

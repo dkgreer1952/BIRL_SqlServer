@@ -214,15 +214,44 @@ table a {
     text-decoration: none;
 }
 
-.colasc:after {
+/* Ascending / Descending indicators */
+.up:after {
+    content: "\f062";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    padding-left: 3px;
+}
+
+.down:after {
+    content: "\f063";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    padding-left: 3px;
+}
+
+.up-alpha:after {
     content: "\f15e";
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
-.coldesc:after {
+.down-alpha:after {
     content: "\f881";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    padding-left: 3px;
+}
+
+.up-numeric:after {
+    content: "\f163";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    padding-left: 3px;
+}
+
+.down-numeric:after {
+    content: "\f886";
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     padding-left: 3px;

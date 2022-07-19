@@ -108,19 +108,19 @@
                     @{
                         d1["sortOrder"] = @Model.TitleSort;
                     }
-                    <th class=@Model.SortIndicator(Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
                         <a asp-page="./TitleSearch" asp-all-route-data="d1">Title</a>
                     </th>
                     @{
                         d1["sortOrder"] = @Model.ISBNSort;
                     }
-                    <th class=@Model.SortIndicator(Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
                         <a asp-page="./TitleSearch" asp-all-route-data="d1">ISBN</a>
                     </th>
                     @{
                         d1["sortOrder"] = @Model.AuthorSort;
                     }
-                    <th class=@Model.SortIndicator(Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
                         <a asp-page="./TitleSearch" asp-all-route-data="d1">Author</a>
                     </th>
                     <th>Description</th>

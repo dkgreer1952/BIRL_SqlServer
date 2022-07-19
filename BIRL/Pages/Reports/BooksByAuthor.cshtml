@@ -103,16 +103,16 @@
         </div>
         <table class="table table-sm the-table text-primary mb-0">
             <tr>
-                <th class=@Model.SortIndicator(Model.sortOrder, BooksByAuthorModel.ColSort.Author_Asc_Sort, BooksByAuthorModel.ColSort.Author_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, BooksByAuthorModel.ColSort.Author_Asc_Sort, BooksByAuthorModel.ColSort.Author_Desc_Sort)>
                     <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.AuthorSort">Author</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, BooksByAuthorModel.ColSort.Books_Asc_Sort, BooksByAuthorModel.ColSort.Books_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Books_Asc_Sort, BooksByAuthorModel.ColSort.Books_Desc_Sort)>
                     <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.BooksSort">Books</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, BooksByAuthorModel.ColSort.Have_Asc_Sort, BooksByAuthorModel.ColSort.Have_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Have_Asc_Sort, BooksByAuthorModel.ColSort.Have_Desc_Sort)>
                     <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.HaveSort">Have</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, BooksByAuthorModel.ColSort.Read_Asc_Sort, BooksByAuthorModel.ColSort.Read_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Read_Asc_Sort, BooksByAuthorModel.ColSort.Read_Desc_Sort)>
                     <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
                 </th>
                 <th></th>

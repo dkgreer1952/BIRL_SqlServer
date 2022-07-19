@@ -114,16 +114,16 @@
             </a>
             <table ID="tblBookListHeader" class="text-primary center booklist">
                 <tr class="birl_background">
-                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
                     </th>
-                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.ListName_Asc_Sort, IndexModel.ColSort.ListName_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.ListName_Asc_Sort, IndexModel.ColSort.ListName_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
                     </th>
-                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
                     </th>
-                    <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
                     </th>
                     <th></th>

@@ -82,13 +82,13 @@
         <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
         <table class="text-primary genre-table">
             <tr>
-                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
                 </th>
-                <th class=@Model.SortIndicator(Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
                 </th>
                 <th></th>

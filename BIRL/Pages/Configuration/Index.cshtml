@@ -171,23 +171,23 @@
                                         if (id == 0)
                                         {
                                             <td>
-                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" disabled onclick="Clicked();" class="colasc text-muted btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
-                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" onclick="Clicked();" class="coldesc btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
+                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" disabled onclick="Clicked();" class="up text-muted btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
+                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" onclick="Clicked();" class="down btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
                                             </td>
 
                                         }
                                         else if (id == Model.FilterList.Count - 1)
                                         {
                                             <td>
-                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" onclick="Clicked();" class="colasc btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
-                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" disabled onclick="Clicked();" class="coldesc text-muted btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
+                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" onclick="Clicked();" class="up btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
+                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" disabled onclick="Clicked();" class="down text-muted btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
                                             </td>
                                         }
                                         else
                                         {
                                             <td>
-                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" onclick="Clicked();" class="colasc btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
-                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" onclick="Clicked();" class="coldesc btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
+                                                <button asp-page-handler="RowUp" asp-route-iRow="@id" onclick="Clicked();" class="up btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Up"></button>
+                                                <button asp-page-handler="RowDown" asp-route-iRow="@id" onclick="Clicked();" class="down btn-link bg-transparent p-0 m-0 border-0" style="display:block;" title="Move Down"></button>
                                             </td>
                                         }
                                     }

@@ -151,25 +151,23 @@ public class BasePageModel : PageModel
 
     public string SortIndicator(SortType type, string order, string asc, string desc)
     {
-        string style;
+        string style = string.Empty;
 
-        if (type == SortType.Alpha)
+        switch (type)
         {
-            if (order == asc) style = "up-alpha";
-            else if (order == desc) style = "down-alpha";
-            else style = string.Empty;
-        }
-        else if (type == SortType.Numeric)
-        {
-            if (order == asc) style = "up-numeric";
-            else if (order == desc) style = "down-numeric";
-            else style = string.Empty;
-        }
-        else
-        {
-            if (order == asc) style = "up";
-            else if (order == desc) style = "down";
-            else style = string.Empty;
+            case SortType.Alpha:
+                if (order == asc) style = "up-alpha";
+                else if (order == desc) style = "down-alpha";
+                break;
+            case SortType.Numeric:
+                if (order == asc) style = "up-numeric";
+                else if (order == desc) style = "down-numeric";
+                break;
+            case SortType.Generic:
+            default:
+                if (order == asc) style = "up";
+                else if (order == desc) style = "down";
+                break;
         }
         return style;
     }

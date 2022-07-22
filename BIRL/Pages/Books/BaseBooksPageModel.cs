@@ -59,7 +59,7 @@ public class BaseBooksPageModel : BasePageModel
     public List<Genre> AssignedGenres { get; set; }
     public List<Author> AssignedAuthors { get; set; }
     public List<Booklist> AssignedLists { get; set; }
-    public string NewAuthors { get; set; }
+    public List<string> NewAuthors { get; set; }
     public string Mode { get; set; }
     public string Message { get; set; }
 
@@ -348,7 +348,7 @@ public class BaseBooksPageModel : BasePageModel
 
         _context.SaveChanges();
 
-        var qryNewAuthor = from a in _context.Authors
+        var qryNewAuthor = from a in _context.Authors.AsNoTracking()
                            where a.AuthorName.Equals(author) && a.OwnerId.Equals(Book.OwnerId)
                            select a;
 
@@ -358,33 +358,12 @@ public class BaseBooksPageModel : BasePageModel
         {
             AssignedAuthors.Add(theAuthor);
 
+            NewAuthors.Remove(author);
+
             SetDirty();
 
             AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
         }
-
-        //Rebuild NewAuthors
-
-        string[] theAuthors = NewAuthors.Split(';', StringSplitOptions.TrimEntries);
-        NewAuthors = string.Empty;
-
-        int i = 0;
-        foreach (string name in theAuthors)
-        {
-            if (name != author)
-            {
-                if (i > 0)
-                {
-                    NewAuthors += $";{name}";
-                }
-                else
-                {
-                    NewAuthors = name;
-                }
-                i++;
-            }
-        }
-
 
         await LoadDropListsAsync();
 
@@ -484,11 +463,11 @@ public class BaseBooksPageModel : BasePageModel
                         {
                             //See if we have an author by this name in the database
 
-                            var qryExistingAuthor = from x in _context.Authors
+                            var qryExistingAuthor = from x in _context.Authors.AsNoTracking()
                                                     where x.OwnerId.Equals(Book.OwnerId)
                                                     select x;
 
-                            var ExistingAuthor = await qryExistingAuthor.Where(x => x.AuthorName.Equals(authorSearch)).AsNoTracking().FirstOrDefaultAsync();
+                            var ExistingAuthor = await qryExistingAuthor.Where(x => x.AuthorName.Equals(authorSearch)).FirstOrDefaultAsync();
 
                             if (ExistingAuthor == null)
                             {
@@ -527,15 +506,7 @@ public class BaseBooksPageModel : BasePageModel
                             }
                             else
                             {
-                                if (string.IsNullOrEmpty(NewAuthors))
-                                {
-                                    NewAuthors = authorName;
-                                }
-                                else
-                                {
-                                    NewAuthors += $";{authorName}";
-                                }
-
+                                NewAuthors.Add(authorName);
                             }
                         }
                     }

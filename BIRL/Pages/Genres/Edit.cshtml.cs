@@ -26,7 +26,7 @@ public class EditModel : BasePageModel
 
         var isAuthorized = await AuthorizationService.AuthorizeAsync(
                                         User, genre,
-                                        BIRLOperations.Delete);
+                                        BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
             return RedirectToPage("/Errors/Forbid");

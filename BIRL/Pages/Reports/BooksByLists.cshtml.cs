@@ -36,6 +36,9 @@ public class BooksByListsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public int NumLists { get; set; } = 1;
+
     public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
     public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
     public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
@@ -48,8 +51,6 @@ public class BooksByListsModel : BasePageModel
 
     public int numBooks { get; set; }
 
-    [BindProperty(SupportsGet = true)]
-    public int NumLists { get; set; } = 1;
 
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {

@@ -75,12 +75,7 @@ public class BooksByAuthorModel : BasePageModel
         return Page();
     }
 
-    public async Task<IActionResult> OnPost()
-    {
-        return await OnGetAsync();
-    }
-
-    public async Task<IActionResult> OnPostExport()
+    public async Task<IActionResult> OnPostExportAsync()
     {
         await OnGetAsync(); //Get the data
 

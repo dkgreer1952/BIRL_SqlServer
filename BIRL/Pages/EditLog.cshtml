@@ -24,6 +24,10 @@
                     </div>
                 </div>
             }
+            else
+            {
+                <input type="hidden" asp-for="TheEntry.LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-dd")" />
+            }
         </div>
         <div class="form-floating mb-1">
             <textarea style="height:200px;" class="@elementclass" autofocus asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>

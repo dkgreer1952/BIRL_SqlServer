@@ -2,6 +2,7 @@
 using BIRL_Lib;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Books;
 
@@ -228,6 +229,10 @@ public class BaseBooksPageModel : BasePageModel
         //Task<AssignedGenresList> AssignedGenresTask = GetAssignedGenresAsync();
 
         //await Task.WhenAll(AssignedAuthorsTask, AssignedListsTask, AssignedGenresTask);
+    }
+    protected string ProcessTitle(in string title)
+    {
+        return Regex.Replace(Regex.Replace(StringOps.CompactWhitespace(title), @"[`‘’]", "'"), @"[“”]", "\"");
     }
 
     #endregion

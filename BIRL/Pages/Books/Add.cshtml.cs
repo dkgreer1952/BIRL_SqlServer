@@ -45,9 +45,7 @@ public class AddModel : BaseBooksPageModel
             return Page();
         }
 
-        Book.Title = StringOps.CompactWhitespace(Book.Title);
-        Book.Title = Book.Title.Replace("’", "'");
-        Book.Title = Book.Title.Replace("‘", "'");
+        Book.Title = ProcessTitle(Book.Title);
 
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);

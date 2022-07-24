@@ -1,7 +1,7 @@
-﻿ @model AddEditBasePageModel
- @{
+﻿@model AddEditBasePageModel
+@{
     const string elementclass = "form-control form-control-sm rounded";
-    const string labelclass = "form-label col-form-label-sm label-bold text-dark";
+    const string labelclass = "form-label col-form-label-sm label-bold text-muted";
 }
 <div style="max-width:520px;" class="container-fluid center text-primary">
     <form method="post">
@@ -65,9 +65,9 @@
                 </div>
             </div>
         </div>
-        <div class="form-floating">
-            <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
-            <label asp-for="Author.Description" class="@labelclass"></label>
+        <div>
+            <label asp-for="Author.Description" style="background-color:white;" class="form-label col-form-label-sm label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
+            <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="form-control form-control-sm rounded-bottom w-100 mt-0 border-0"></textarea>
         </div>
         @{
             if (Model.DeleteFootnotesClicked)
@@ -75,10 +75,8 @@
                 if (Model.DescriptionChanged)
                 {
                     <div class="mt-2">
-                        <div class="form-floating">
-                            <textarea asp-for="OriginalDescription" readonly="readonly" style="height:200px;" class="@elementclass"></textarea>
-                            <label asp-for="OriginalDescription" class="@labelclass"></label>
-                        </div>
+                        <label asp-for="OriginalDescription" style="background-color:#eeeeee;" class="form-label col-form-label-sm label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
+                        <textarea asp-for="OriginalDescription" readonly="readonly" style="height:200px; " class="form-control form-control-sm rounded-bottom w-100 mt-0 border-0"></textarea>
                     </div>
                 }
                 else

@@ -8,8 +8,9 @@
 <partial name="_BasePagePartial" />
 <div style="max-width:600px; width: 100%" class="center py-4">
     <form method="post" id="theForm">
-        <div class="row row-cols-sm-2">
-            <div class="col-sm">
+        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <div class="row">
+            <div class="col">
                 <div class="form-floating mb-1">
                     <input asp-for="TheEntry.Id" readonly="readonly" style="width: 150px;" class="@elementclass text-muted" placeholder="EntryId" />
                     <label asp-for="TheEntry.Id" class="@labelclass"></label>
@@ -17,8 +18,8 @@
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
-                <div class="col-sm">
-                    <div class="form-floating mb-1">
+                <div class="col">
+                    <div class="form-floating mb-1 float-end">
                         <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-dd")" style="width: 150px;" />
                         <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
                     </div>
@@ -30,22 +31,20 @@
             }
         </div>
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" autofocus asp-for="TheEntry.Entry" placeholder="EntryText"></textarea>
+            <textarea asp-for="TheEntry.Entry" style="height:200px;" class="@elementclass" oninput="setDirty();" autofocus placeholder="EntryText"></textarea>
             <label asp-for="TheEntry.Entry" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
+            <textarea asp-for="TheEntry.Status" style="height:200px;" class="@elementclass" oninput="setDirty();" placeholder="StatusText"></textarea>
             <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <button asp-page-handler="Delete" tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">
+            <button asp-page-handler="Delete" tabindex="5" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">
                 Delete
             </button>
         }
-        <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">
-            <span class="btn-save">Save</span>
-        </button>
+        <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
         <button asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
     </form>
 

@@ -8,6 +8,7 @@
 <partial name="_BasePagePartial" />
 <div style="max-width:600px; width: 100%;" class="center py-4">
     <form method="post" id="theForm">
+        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
             <div class="form-floating mb-1">
@@ -16,11 +17,11 @@
             </div>
         }
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" autofocus placeholder="EntryText"></textarea>
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" oninput="setDirty();" autofocus placeholder="EntryText"></textarea>
             <label asp-for="TheEntry.Entry" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
+            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" oninput="setDirty();" placeholder="StatusText"></textarea>
             <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
         <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm rounded me-2">

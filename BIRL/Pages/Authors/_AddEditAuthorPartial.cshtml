@@ -66,7 +66,7 @@
             </div>
         </div>
         <div>
-            <label asp-for="Author.Description" style="background-color:white;" class="form-label col-form-label-sm label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
+            <label asp-for="Author.Description" style="background-color:white;" class="form-label label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
             <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="rounded-bottom w-100 px-1 mt-0 border-0"></textarea>
         </div>
         @{
@@ -75,7 +75,7 @@
                 if (Model.DescriptionChanged)
                 {
                     <div class="mt-2">
-                        <label asp-for="OriginalDescription" style="background-color:#eeeeee;" class="form-label col-form-label-sm label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
+                        <label asp-for="OriginalDescription" style="background-color:#eeeeee;" class="form-label label-bold text-muted rounded-top w-100 ps-1 mb-0"></label>
                         <textarea asp-for="OriginalDescription" readonly="readonly" style="height:200px; " class="rounded-bottom w-100 px-1 mt-0 border-0"></textarea>
                     </div>
                 }

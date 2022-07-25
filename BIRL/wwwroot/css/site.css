@@ -381,6 +381,7 @@ table caption {
 
 label.label-bold {
     font-weight: bolder;
+    font-size: smaller;
 }
 
 /* Styled checkbox */

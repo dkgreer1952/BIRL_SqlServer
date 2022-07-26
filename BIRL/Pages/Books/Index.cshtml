@@ -312,7 +312,7 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-primary text-dark" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true">@book.Title</span>
+                                        <span class="link-primary text-dark" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
                                     }
                                     else
                                     {

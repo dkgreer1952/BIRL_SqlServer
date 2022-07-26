@@ -7,13 +7,13 @@
 
     <environment include="Development">
         <link href="~/lib/fonts/css/all.css" rel="stylesheet" />
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css"  asp-append-version="true"/>
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.js"></script>
     </environment>
     <environment exclude="Development">
         <link href="~/lib/fonts/css/all.min.css" rel="stylesheet" />
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.min.js"></script>
     </environment>

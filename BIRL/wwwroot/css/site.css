@@ -477,28 +477,8 @@ input[type="search"].searchTerm {
 
 /* Tooltip color customizations */
 
-.tooltip > .tooltip-inner {
-    background-color: var(--thumb-pulse);
-    color: white;
-    border: 1px solid var(--thumb-hover-pulse);
-    padding: 5px;
-    white-space: pre-line;
-}
-
-.tooltip.bs-tooltip-top .tooltip-arrow::before {
-    border-top-color: var(--thumb-hover-pulse);
-}
-
-.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
-    border-bottom-color: var(--thumb-hover-pulse);
-}
-
-.tooltip.bs-tooltip-start .tooltip-arrow::before {
-    border-left-color: var(--thumb-hover-pulse);
-}
-
-.tooltip.bs-tooltip-end .tooltip-arrow::before {
-    border-right-color: var(--thumb-hover-pulse);
+.theme-tooltip {
+    --bs-tooltip-bg: var(--thumb-pulse);
 }
 
 .banner {

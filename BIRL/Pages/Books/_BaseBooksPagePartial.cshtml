@@ -143,7 +143,7 @@
                                                         <input type="hidden" asp-for="AssignedAuthors[a].AuthorName" value="@author.AuthorName" />
                                                         <input type="hidden" asp-for="AssignedAuthors[a].OwnerId" value="@author.OwnerId" />
                                                     </td>
-                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 a++;
                                             }
@@ -172,7 +172,7 @@
                                                 @author
                                                 <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
                                             </td>
-                                            <td><button onclick="setLeaving();" class="btn btn-sm text-primary bg-transparent" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fas fa-user-plus"></i></button></td>
+                                            <td><button onclick="setLeaving();" class="btn btn-link link-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fas fa-user-plus"></i></button></td>
                                         </tr>
 
                                         id++;
@@ -210,7 +210,7 @@
                                                         <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 l++;
                                             }
@@ -244,7 +244,7 @@
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreId" value="@genre.GenreId" />
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreName" value="@genre.GenreName" />
                                                     </td>
-                                                    <td><button class="bg-transparent border-0 trash-icon link-danger" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 g++;
                                             }

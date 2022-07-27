@@ -328,10 +328,9 @@
                                     {
                                         dAuthor["AuthorID"] = author.AuthorID.ToString();
                                         dAuthor["OwnerId"] = author.Owner;
-                                        <a class="search-icon" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="View books by this author"></a>
+                                        <a class="search-icon" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author"></a>
                                         <span class="link-primary text-dark" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
                                     }
-
                                 }
                             </td>
                             <td class="hide-sm">
@@ -341,7 +340,7 @@
                                     {
                                         dGenre["Genreid"] = genre.GenreID.ToString();
                                         dGenre["OwnerId"] = genre.Owner;
-                                        <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Filter by this genre">@genre.GenreName</a>
+                                        <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
                                     }
                                 }
                             </td>
@@ -372,7 +371,7 @@
                                     @book.Lists[0].Rank
                                 }
                             </td>
-                            <td><a class="trash-icon link-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                            <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
                         </tr>
                         IsOdd = !IsOdd;
                     }

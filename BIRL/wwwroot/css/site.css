@@ -274,22 +274,21 @@ table a {
         content: "\f00e";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        display: block;
     }
 
-    .search-icon:hover {
-        text-decoration: none;
+.trash-icon {
+    color: red;
+}
+
+    .trash-icon:hover {
+        color: red;
+        font-weight: bold;
     }
 
-.trash-icon:hover {
-    cursor: pointer;
-}
-
-.trash-icon::after {
-    content: "\f2ed";
-    font-family: "Font Awesome 5 Free";
-    font-weight: 400;
-}
+    .trash-icon::after {
+        content: "\f2ed";
+        font-family: "Font Awesome 5 Free";
+    }
 
 .border-thin {
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
@@ -567,15 +566,15 @@ input[type="search"].searchTerm {
         background-color: rgba(0,0,0,0.3);
     }
 
-    .loading {
-        font: 0/0 a;
-        color: transparent;
-        text-shadow: none;
-        background-color: transparent;
-        border: 0;
-    }
+.loading {
+    font: 0/0 a;
+    color: transparent;
+    text-shadow: none;
+    background-color: transparent;
+    border: 0;
+}
 
-        /* Plain gray spinning dots */
+/* Plain gray spinning dots */
 /*        .loading:after {
             content: '';
             display: block;

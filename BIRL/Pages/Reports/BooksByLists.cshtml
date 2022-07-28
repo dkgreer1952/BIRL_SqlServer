@@ -230,7 +230,7 @@
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
-                        <td><span class="link-primary text-dark" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
+                        <td><span class="link-span" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
                         <td>
                             @{
                                 if(item.AuthorName != null && item.AuthorName.Contains(';'))
@@ -239,12 +239,12 @@
 
                                     foreach(string author in arAuthors)
                                     {
-                                        <span class="link-primary text-dark" onclick="WikiName(`@author`);" title="Look up author on Wikipedia">@author</span>
+                                        <span class="link-span" onclick="WikiName(`@author`);" title="Look up author on Wikipedia">@author</span>
                                     }
                                 }
                                 else
                                 {
-                                    <span class="link-primary text-dark" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span>
+                                    <span class="link-span" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span>
                                 }
                             }
                         </td>

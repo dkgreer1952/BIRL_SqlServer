@@ -312,11 +312,11 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-primary text-dark" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
+                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
                                     }
                                     else
                                     {
-                                        <span class="link-primary text-dark" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
+                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
                                     }
                                 }
 
@@ -329,7 +329,7 @@
                                         dAuthor["AuthorID"] = author.AuthorID.ToString();
                                         dAuthor["OwnerId"] = author.Owner;
                                         <a class="search-icon" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author"></a>
-                                        <span class="link-primary text-dark" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
+                                        <span class="link-span" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
                                     }
                                 }
                             </td>

@@ -122,7 +122,7 @@
                             </tr>
                             <tr>
                                 <td style="width: 55%">
-                                    <table id="tblAuthors" style="width: 100%;">
+                                    <table id="tblAuthors">
                                         @if (Model.AssignedAuthors != null)
                                         {
                                             var dAuthor = new Dictionary<string, string> {
@@ -143,7 +143,7 @@
                                                         <input type="hidden" asp-for="AssignedAuthors[a].AuthorName" value="@author.AuthorName" />
                                                         <input type="hidden" asp-for="AssignedAuthors[a].OwnerId" value="@author.OwnerId" />
                                                     </td>
-                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
+                                                    <td><button class="trash-icon" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 a++;
                                             }
@@ -187,7 +187,7 @@
                             </tr>
                             <tr>
                                 <td style="width: 55%">
-                                    <table id="tblBookList" style="width: 100%;">
+                                    <table id="tblBookList">
                                         <tr>
                                             <th>Name</th>
                                             <th>Rank</th>
@@ -210,7 +210,7 @@
                                                         <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
+                                                    <td><button class="trash-icon" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 l++;
                                             }
@@ -232,7 +232,7 @@
                             </tr>
                             <tr>
                                 <td style="width: 55%">
-                                    <table id="tblGenres" style="width: 100%;">
+                                    <table id="tblGenres">
                                         @if (Model.AssignedGenres != null)
                                         {
                                             int g = 0;
@@ -244,7 +244,7 @@
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreId" value="@genre.GenreId" />
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreName" value="@genre.GenreName" />
                                                     </td>
-                                                    <td><button class="btn btn-link trash-icon" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
+                                                    <td><button class="trash-icon" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 g++;
                                             }

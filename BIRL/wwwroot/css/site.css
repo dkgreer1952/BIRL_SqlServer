@@ -124,7 +124,6 @@ span.link-span {
     word-wrap: break-word;
     text-align: left;
     vertical-align: top;
-    display: block;
 }
 
 span.link-span:hover {
@@ -270,8 +269,6 @@ table a {
 }
 
 .search-icon {
-    float: right;
-    margin-right: 5px;
     color: cornflowerblue;
 }
 

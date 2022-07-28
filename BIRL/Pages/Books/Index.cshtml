@@ -328,8 +328,10 @@
                                     {
                                         dAuthor["AuthorID"] = author.AuthorID.ToString();
                                         dAuthor["OwnerId"] = author.Owner;
-                                        <a class="search-icon" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author"></a>
-                                        <span class="link-span" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
+                                        <div class="clearfix">
+                                            <a class="search-icon float-end me-1" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author"></a>
+                                            <span class="link-span" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
+                                        </div>
                                     }
                                 }
                             </td>

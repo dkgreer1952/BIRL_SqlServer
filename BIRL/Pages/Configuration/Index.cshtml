@@ -204,12 +204,12 @@
                 if (Model.showOptions.Equals("true"))
                 {
                     optionsdisplay = "display:table;";
-                    <button asp-page-handler="ToggleOptions" onclick="ToggleOptions();" title="Less options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-up fa-2x text-primary"></i></button>
+                    <button class="btn bg-transparent border-0 ms-2" asp-page-handler="ToggleOptions" onclick="ToggleOptions();" title="Less options" ><i class="fas fa-chevron-circle-up fa-2x text-primary"></i></button>
                 }
                 else
                 {
                     optionsdisplay = "display:none;";
-                    <button asp-page-handler="ToggleOptions" onclick="ToggleOptions();" title="More options" class="btn bg-transparent ms-2"><i class="fas fa-chevron-circle-down fa-2x text-primary"></i></button>
+                    <button class="btn bg-transparent border-0 ms-2" asp-page-handler="ToggleOptions" onclick="ToggleOptions();" title="More options" ><i class="fas fa-chevron-circle-down fa-2x text-primary"></i></button>
                 }
             }
             <div id="editoptions" style="width:95%; @optionsdisplay" class="center">

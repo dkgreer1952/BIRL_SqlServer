@@ -261,16 +261,6 @@ table a {
     padding-left: 3px;
 }
 
-.search-icon {
-    color: cornflowerblue;
-}
-
-    .search-icon::after {
-        content: "\f00e";
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-    }
-
 .trash-icon {
     color: red;
     background: none;

@@ -323,8 +323,8 @@
                                         dAuthor["AuthorID"] = author.AuthorID.ToString();
                                         dAuthor["OwnerId"] = author.Owner;
                                         <div class="clearfix">
-                                            <a class="search-icon float-end me-1" asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author"></a>
-                                            <span class="link-span" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
+                                            <button class="btn bg-transparent border-0 float-end m-0 p-0 text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><i class="fab fa-wikipedia-w"></i></button>
+                                            <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author" >@author.AuthorName</a>
                                         </div>
                                     }
                                 }

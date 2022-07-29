@@ -1,6 +1,8 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+@import url(pulse.css);
+
 nav.navbar {
     z-index: 3;
     white-space: nowrap;
@@ -26,15 +28,6 @@ html {
 body {
     padding-top: 60px;
     padding-bottom: 20px;
-    --birl-bg-pulse: #e6ccff;
-    --birl-bg-spacelab: #cce6ff;
-    --birl-bg-cerulean: #cce6ff;
-    --thumb-cerulean: #2FA4E7;
-    --thumb-hover-cerulean: #1992d7;
-    --thumb-pulse: #593196;
-    --thumb-hover-pulse: #482879;
-    --thumb-spacelab: #446E9B;
-    --thumb-hover-spacelab: #385b80;
     font-family: Verdana, Arial, sans-serif !important;
 }
 
@@ -126,9 +119,9 @@ span.link-span {
     vertical-align: top;
 }
 
-span.link-span:hover {
-    color: cornflowerblue;
-}
+    span.link-span:hover {
+        color: var(--thumb-theme);
+    }
 
 .border-top {
     border-top: 1px solid #e5e5e5;
@@ -153,7 +146,7 @@ button.accept-policy {
 }
 
 .birl_background {
-    background: var(--birl-bg-pulse);
+    background: var(--birl-bg-theme);
 }
 
 /* Add a bottom border to each adjacent table within the bordered div, except the last table */
@@ -441,8 +434,7 @@ label.custom-checkbox {
     }*/
 
 .ExcelButton:hover {
-    border: dotted;
-    border-width: thin;
+    filter: brightness(80%);
 }
 
 
@@ -481,7 +473,7 @@ input[type="search"].searchTerm {
 /* Tooltip color customizations */
 
 .theme-tooltip {
-    --bs-tooltip-bg: var(--thumb-pulse);
+    --bs-tooltip-bg: var(--thumb-theme);
 }
 
 .banner {
@@ -703,18 +695,18 @@ input[type="search"].searchTerm {
 ::-webkit-scrollbar-track {
     box-shadow: inset 0 0 5px grey;
     border-radius: 10px;
-    background: var(--birl-bg-pulse);
+    background: var(--birl-bg-theme);
 }
 
 /* Handle */
 /* Colors from bootstrap btn-secondary background-color*/
 ::-webkit-scrollbar-thumb {
-    background: var(--thumb-pulse);
+    background: var(--thumb-theme);
     border-radius: 10px;
 }
 
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--thumb-hover-pulse);
+        background-color: var(--thumb-hover-theme);
     }
 /* End custom scroll bar styles*/

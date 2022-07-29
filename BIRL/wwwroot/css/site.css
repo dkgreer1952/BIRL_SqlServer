@@ -86,7 +86,7 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
 
 .btn-save::before {
     content: "\f1c0";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: larger;
     padding-right: 3px;
@@ -94,7 +94,7 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
 
 .btn-delete::before {
     content: "\f2ed";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: larger;
     padding-right: 3px;
@@ -102,7 +102,7 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
 
 .btn-cancel:before {
     content: "\f0e2";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     font-size: larger;
     padding-right: 3px;
@@ -221,42 +221,42 @@ table a {
 /* Ascending / Descending indicators */
 .up:after {
     content: "\f062";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
 .down:after {
     content: "\f063";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
 .up-alpha:after {
     content: "\f15e";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
 .down-alpha:after {
     content: "\f881";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
 .up-numeric:after {
     content: "\f163";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
 
 .down-numeric:after {
     content: "\f886";
-    font-family: "Font Awesome 5 Free";
+    font-family: "Font Awesome 6 Free";
     font-weight: 900;
     padding-left: 3px;
 }
@@ -267,7 +267,7 @@ table a {
 
     .search-icon::after {
         content: "\f00e";
-        font-family: "Font Awesome 5 Free";
+        font-family: "Font Awesome 6 Free";
         font-weight: 900;
     }
 
@@ -284,7 +284,7 @@ table a {
 
     .trash-icon::after {
         content: "\f2ed";
-        font-family: "Font Awesome 5 Free";
+        font-family: "Font Awesome 6 Free";
     }
 
 .border-thin {
@@ -414,7 +414,7 @@ label.custom-checkbox {
 
     /* Place a check in the box in the current text color*/
     label.custom-checkbox input[type="checkbox"]:checked + span::before {
-        font-family: "Font Awesome 5 Free";
+        font-family: "Font Awesome 6 Free";
         font-weight: 900;
         content: '\f00c';
     }

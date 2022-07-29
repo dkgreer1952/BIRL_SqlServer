@@ -122,12 +122,6 @@
                 width: 1.5em;
             }
 
-
-            /*Show multiple author and genre links on separate lines*/
-            .book_headers td > a {
-                display: block;
-            }
-
         .scroll-area {
             position: relative;
             top: 85px;
@@ -342,7 +336,9 @@
                                     {
                                         dGenre["Genreid"] = genre.GenreID.ToString();
                                         dGenre["OwnerId"] = genre.Owner;
-                                        <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
+                                        <div>
+                                            <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
+                                        </div>
                                     }
                                 }
                             </td>

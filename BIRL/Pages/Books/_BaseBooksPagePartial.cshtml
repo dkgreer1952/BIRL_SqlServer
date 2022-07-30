@@ -7,7 +7,7 @@
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="fixed-headers birl_background border-primary p-1" style="width: 100%;">
-            <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm rounded">Save</button>
+            <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
             <span class="hide-sm float-end">@Model.Message</span>
@@ -60,7 +60,7 @@
                                 lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
                             }
                         }
-                        <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fab fa-goodreads-g fa-2x"></i></span>
+                        <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', '@lastName');" role="button" title="Look up on Goodreads"><i class="fa-brands fa-goodreads-g fa-2x"></i></span>
                     </div>
                     <div class="px-1">
                         <span asp-validation-for="Book.Title" class="text-danger"></span>
@@ -107,7 +107,7 @@
                     </div>
                     <div class="search p-1">
                         <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                        <button id="btnSearchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fas fa-search"></i></button>
+                        <button id="btnSearchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
                     </div>
                     <div class="px-1">
                         <span asp-validation-for="Book.Isbn" class="text-danger"></span>
@@ -172,7 +172,7 @@
                                                                         @author
                                                                         <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
                                                                     </td>
-                                                                    <td><button onclick="setLeaving();" class="btn btn-link link-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fas fa-user-plus"></i></button></td>
+                                                                    <td><button onclick="setLeaving();" class="btn btn-link link-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
                                                                 </tr>
 
                                         id++;

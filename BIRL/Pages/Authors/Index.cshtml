@@ -108,12 +108,12 @@
         <form method="post" id="theForm" class="row row-cols-sm-auto mb-1 g-1 authors">
             <div class="col">
                 <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                    <i class="fas fa-user-edit me-1"></i>Add Author
+                    <i class="fa-solid fa-user-edit me-1"></i>Add Author
                 </a>
             </div>
             <div class="col hide-sm">
                 <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
-                    <i class="fas fas fa-book fa-1x me-1"></i>Add Book
+                    <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
                 </a>
             </div>
             <div class="col hide-md">
@@ -122,7 +122,7 @@
             <div class="col">
                 <div class="search">
                     <input asp-for="Search" placeholder="Author Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                    <button class="searchButton bg-primary" title="Find"><i class="fas fa-search"></i></button>
+                    <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
                     <input type="hidden" asp-for="sortOrder" />
                 </div>
             </div>
@@ -213,7 +213,10 @@
                                 <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
                             </td>
                             <td>
-                                <span class="link-span" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia">@author.AuthorName</span>
+                                <div class="clearfix">
+                                    <span class="btn-wiki float-end text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                    @author.AuthorName
+                                </div>
                             </td>
                             <td class="hide-sm">@author.Born</td>
                             <td class="hide-sm">@author.Died</td>

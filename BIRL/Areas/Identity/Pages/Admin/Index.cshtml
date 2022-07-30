@@ -91,7 +91,7 @@
                             <td>
                                 @if (user.UserName != User.Identity.Name) //Can't delete yourself
                                 {
-                                    <a class="trash-icon link-danger" asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"></a>
+                                    <a class="trash-icon" asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"></a>
                                 }
                             </td>
                         </tr>
@@ -102,7 +102,7 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td><a asp-page="./AddUser" title="Add User"><i class="fas fa-user-plus me-1"></i></a></td>
+                <td><a asp-page="./AddUser" title="Add User"><i class="fa-solid fa-user-plus me-1"></i></a></td>
             </tr>
         </tbody>
     </table>

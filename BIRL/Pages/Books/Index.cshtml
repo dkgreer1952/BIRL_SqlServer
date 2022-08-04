@@ -324,7 +324,7 @@
                                         dAuthor["OwnerId"] = author.Owner;
                                         <div class="clearfix">
                                             <span class="btn-wiki float-end text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
-                                            <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author" >@author.AuthorName</a>
+                                            <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author">@author.AuthorName</a>
                                         </div>
                                     }
                                 }
@@ -369,7 +369,11 @@
                                     @book.Lists[0].Rank
                                 }
                             </td>
-                            <td><a class="trash-icon" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                            <td>
+                                <div class="clearfix">
+                                    <a class="btn-trash float-end text-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a>
+                                </div>
+                            </td>
                         </tr>
                         IsOdd = !IsOdd;
                     }

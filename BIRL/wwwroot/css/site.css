@@ -280,19 +280,25 @@ table a {
         transform: scale(1.2);
     }
 
-.trash-icon {
-    color: red;
+.btn-trash {
+    cursor: pointer;
     background: none;
     border: none;
+    margin: 0;
+    padding: 0;
 }
 
-    .trash-icon::before {
+    .btn-trash::before {
         font: var(--fa-font-solid);
         content: "\f2ed";
     }
 
-    .trash-icon:hover {
-        color: darkred;
+    .btn-trash:hover {
+        -o-transform: scale(1.2);
+        -moz-transform: scale(1.2);
+        -webkit-transform: scale(1.2);
+        -ms-transform: scale(1.2);
+        transform: scale(1.2);
     }
 
 .border-thin {

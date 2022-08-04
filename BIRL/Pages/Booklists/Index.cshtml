@@ -171,7 +171,9 @@
                                 <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                             </td>
                             <td>
-                                <a class="trash-icon" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a>
+                                <div class="clearfix">
+                                    <a class="btn-trash float-end text-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a>
+                                </div>
                             </td>
                         </tr>
 

@@ -57,8 +57,11 @@
 
             .authors td:nth-child(7), .authors th:nth-child(7) {
                 width: 2.5em;
-                text-align: right;
             }
+
+                .authors td:nth-child(7) > a {
+                    float: right;
+                }
 
         #tblAuthors tr {
             border-style: solid;
@@ -234,11 +237,7 @@
                             <td>
                                 <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
                             </td>
-                            <td>
-                                <div class="clearfix">
-                                    <a class="btn-trash float-end text-danger" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a>
-                                </div>
-                            </td>
+                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
                         </tr>
                         IsOdd = !IsOdd;
                     }

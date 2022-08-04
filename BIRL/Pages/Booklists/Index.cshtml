@@ -68,6 +68,10 @@
                 width: 2em;
             }
 
+                .booklist td:nth-child(5) > a {
+                    float: right;
+                }
+
         #tblBookList tr {
             border-style: solid;
             border-width: 2px;
@@ -170,11 +174,7 @@
                             <td>
                                 <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                             </td>
-                            <td>
-                                <div class="clearfix">
-                                    <a class="btn-trash float-end text-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a>
-                                </div>
-                            </td>
+                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
                         </tr>
 
                         IsOdd = !IsOdd;

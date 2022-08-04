@@ -122,6 +122,10 @@
                 width: 1.5em;
             }
 
+                .book_headers td:nth-child(13) > a {
+                    float: right;
+                }
+
         .scroll-area {
             position: relative;
             top: 85px;
@@ -369,11 +373,7 @@
                                     @book.Lists[0].Rank
                                 }
                             </td>
-                            <td>
-                                <div class="clearfix">
-                                    <a class="btn-trash float-end text-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a>
-                                </div>
-                            </td>
+                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
                         </tr>
                         IsOdd = !IsOdd;
                     }

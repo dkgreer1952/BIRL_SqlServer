@@ -282,7 +282,6 @@ table a {
 
 .btn-trash {
     cursor: pointer;
-    color: var(--bs-danger);
     background: none;
     border: none;
     margin: 0;
@@ -293,10 +292,10 @@ table a {
     .btn-trash::before {
         font: var(--fa-font-solid);
         content: "\f2ed";
+        color: var(--bs-danger);
     }
 
     .btn-trash:hover {
-        color: var(--bs-danger);
         -o-transform: scale(1.2);
         -moz-transform: scale(1.2);
         -webkit-transform: scale(1.2);

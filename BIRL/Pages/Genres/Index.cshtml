@@ -35,12 +35,8 @@
 
             .genre-table td:nth-child(4), .genre-table th:nth-child(4) {
                 width: 5px;
+                text-align: right;
             }
-
-                .genre-table td:nth-child(4) > a {
-                    float: right; /* Inexplicably, this float enables the icon to translate when hovered over.  See btn-trash:hover in site.css */
-                }
-
 
             .genre-table th {
                 border-bottom: solid 2px;
@@ -131,12 +127,12 @@
                     dBook["OwnerId"] = genre.OwnerId;
 
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                    <tr class="@rowStyle">
-                        <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
-                        <td>@genre.GenreName</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
-                        <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
-                    </tr>
+                        <tr class="@rowStyle">
+                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
+                            <td>@genre.GenreName</td>
+                            <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
+                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
+                        </tr>
                     IsOdd = !IsOdd;
                 }
             }

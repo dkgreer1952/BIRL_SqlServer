@@ -120,11 +120,8 @@
 
             .book_headers td:nth-child(13), .book_headers th:nth-child(13) {
                 width: 1.5em;
+                text-align: right;
             }
-
-                .book_headers td:nth-child(13) > a {
-                    float: right;
-                }
 
         .scroll-area {
             position: relative;
@@ -159,16 +156,16 @@
             @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
-                <span class="badge badge-info rounded-pill mt-1 bg-info" Style="font-size: medium;">@Model.FilterDescription</span>
+                    <span class="badge badge-info rounded-pill mt-1 bg-info" Style="font-size: medium;">@Model.FilterDescription</span>
             }
             else
             {
-                <form method="post" id="formFilter" asp-page-handler="Filter">
-                    <span class="text-dark hide-sm">Filter: </span>
-                    <select asp-for="SelectedFilter" asp-items="Model.Filters" onchange="FilterSelected();" style="display:inline; width:300px;" class="form-control form-control-sm rounded">
-                        <option value="">None</option>
-                    </select>
-                </form>
+                    <form method="post" id="formFilter" asp-page-handler="Filter">
+                        <span class="text-dark hide-sm">Filter: </span>
+                        <select asp-for="SelectedFilter" asp-items="Model.Filters" onchange="FilterSelected();" style="display:inline; width:300px;" class="form-control form-control-sm rounded">
+                            <option value="">None</option>
+                        </select>
+                    </form>
             }
         }
     </div>
@@ -295,12 +292,12 @@
 
                         string rowStyle = IsOdd ? "table-primary" : "table-secondary";
 
-                        <tr class="@rowStyle">
-                            <td>
-                                <a asp-page="./Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@book.Bookid</a>
-                            </td>
-                            <td>
-                                @{
+                            <tr class="@rowStyle">
+                                <td>
+                                    <a asp-page="./Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@book.Bookid</a>
+                                </td>
+                                <td>
+                                    @{
                                     string lastName = string.Empty;
                                     if (book.Authors != null && book.Authors.Count > 0)
                                     {
@@ -310,71 +307,71 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
+                                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
                                     }
                                     else
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
+                                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
                                     }
-                                }
+                                    }
 
-                            </td>
-                            <td>
-                                @if (book.Authors != null)
+                                </td>
+                                <td>
+                                    @if (book.Authors != null)
                                 {
                                     foreach (var author in book.Authors)
                                     {
                                         dAuthor["AuthorID"] = author.AuthorID.ToString();
                                         dAuthor["OwnerId"] = author.Owner;
-                                        <div class="clearfix">
-                                            <span class="btn-wiki float-end text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
-                                            <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author">@author.AuthorName</a>
-                                        </div>
+                                            <div class="clearfix">
+                                                <span class="btn-wiki float-end text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                                <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                            </div>
                                     }
                                 }
-                            </td>
-                            <td class="hide-sm">
-                                @if (book.Genres != null)
+                                </td>
+                                <td class="hide-sm">
+                                    @if (book.Genres != null)
                                 {
                                     foreach (var genre in book.Genres)
                                     {
                                         dGenre["Genreid"] = genre.GenreID.ToString();
                                         dGenre["OwnerId"] = genre.Owner;
-                                        <div>
-                                            <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
-                                        </div>
+                                            <div>
+                                                <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
+                                            </div>
                                     }
                                 }
-                            </td>
-                            <td class="hide-md">
-                                @book.Firstpublished
-                            </td>
-                            <td class="hide-md">
-                                @book.Hardcover
-                            </td>
-                            <td class="hide-md">
-                                @book.Paperback
-                            </td>
-                            <td class="hide-md">
-                                @book.Kindle
-                            </td>
-                            <td class="hide-md">
-                                @book.Nook
-                            </td>
-                            <td class="hide-md">
-                                @Html.DisplayFor(item => book.Acquired)
-                            </td>
-                            <td class="hide-md">
-                                @Html.DisplayFor(item => book.Read)
-                            </td>
-                            <td class="@rankclass">
-                                @if (book.Lists.Count > 0 && book.Lists[0].Rank != 0)
+                                </td>
+                                <td class="hide-md">
+                                    @book.Firstpublished
+                                </td>
+                                <td class="hide-md">
+                                    @book.Hardcover
+                                </td>
+                                <td class="hide-md">
+                                    @book.Paperback
+                                </td>
+                                <td class="hide-md">
+                                    @book.Kindle
+                                </td>
+                                <td class="hide-md">
+                                    @book.Nook
+                                </td>
+                                <td class="hide-md">
+                                    @Html.DisplayFor(item => book.Acquired)
+                                </td>
+                                <td class="hide-md">
+                                    @Html.DisplayFor(item => book.Read)
+                                </td>
+                                <td class="@rankclass">
+                                    @if (book.Lists.Count > 0 && book.Lists[0].Rank != 0)
                                 {
-                                    @book.Lists[0].Rank
+                                        @book.Lists[0].Rank
                                 }
-                            </td>
-                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
-                        </tr>
+                                </td>
+                                <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                            </tr>
                         IsOdd = !IsOdd;
                     }
                 }

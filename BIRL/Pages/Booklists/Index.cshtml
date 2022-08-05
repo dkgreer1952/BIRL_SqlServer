@@ -66,11 +66,8 @@
 
             .booklist td:nth-child(5), .booklist th:nth-child(5) {
                 width: 2em;
+                text-align: right;
             }
-
-                .booklist td:nth-child(5) > a {
-                    float: right;
-                }
 
         #tblBookList tr {
             border-style: solid;
@@ -163,19 +160,19 @@
 
                         string rowStyle = IsOdd ? "table-primary" : "table-secondary";
 
-                        <tr class="@rowStyle">
-                            <td>
-                                <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
-                            </td>
-                            <td>@booklist.ListName</td>
-                            <td>
-                                <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                            </td>
-                            <td>
-                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                            </td>
-                            <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
-                        </tr>
+                            <tr class="@rowStyle">
+                                <td>
+                                    <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
+                                </td>
+                                <td>@booklist.ListName</td>
+                                <td>
+                                    <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                                </td>
+                                <td>
+                                    <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                                </td>
+                                <td><a class="btn-trash text-danger" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
+                            </tr>
 
                         IsOdd = !IsOdd;
                     }

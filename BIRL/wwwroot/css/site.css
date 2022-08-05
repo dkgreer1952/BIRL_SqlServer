@@ -447,10 +447,13 @@ label.custom-checkbox {
         margin-bottom: auto;
     }*/
 
-.ExcelButton:hover {
-    filter: brightness(80%);
+.ExcelButton {
+    filter: brightness(85%);
 }
 
+    .ExcelButton:hover {
+        filter: brightness(100%);
+    }
 
 /* Customized search box*/
 .search {

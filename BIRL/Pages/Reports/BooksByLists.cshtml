@@ -219,32 +219,22 @@
                     dBook["BookID"] = item.BookId.ToString();
                     dBook["OwnerId"] = item.OwnerId;
 
-                    string lastName = string.Empty;
-
-                    if (!string.IsNullOrEmpty(item.AuthorName))
-                    {
-                        int comma = item.AuthorName.IndexOf(',');
-                        lastName = comma != -1 ? item.AuthorName.Substring(0, comma) : item.AuthorName;
-
-                    }
                     string rowStyle = IsOdd ? "table-primary" : "table-secondary";
                     <tr class="@rowStyle">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
-                        <td><span class="link-span" onclick="GoodReads(`@item.Title`, `@lastName`);" title="Look up on Goodreads">@item.Title</span></td>
+                        <td>@item.Title</td>
                         <td>
                             @{
-                                if(item.AuthorName != null && item.AuthorName.Contains(';'))
+                                if (item.AuthorName != null)
                                 {
                                     string[] arAuthors = item.AuthorName.Split(';', StringSplitOptions.TrimEntries);
 
-                                    foreach(string author in arAuthors)
+                                    foreach (string author in arAuthors)
                                     {
-                                        <span class="link-span" onclick="WikiName(`@author`);" title="Look up author on Wikipedia">@author</span>
+                                        <div>
+                                            @author
+                                        </div>
                                     }
-                                }
-                                else
-                                {
-                                    <span class="link-span" onclick="WikiName(`@item.AuthorName`);" title="Look up author on Wikipedia">@item.AuthorName</span>
                                 }
                             }
                         </td>
@@ -261,8 +251,6 @@
     </table>
 </div>
 @section Scripts {
-    <partial name="_LookUpsPartial" />
-
     <script>
 
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');

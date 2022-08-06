@@ -136,7 +136,7 @@
         }
     </style>
 }
-    <div class="fixed-headers birl_background border-primary" style="width:100%;">
+    <div class="fixed-headers  border-primary" style="width:100%;">
         <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded"><i class="fa-solid fa-book fa-1x"></i> Add Book</a>
         <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm"><i class="fa-solid fa-user-edit"></i> Add Author</a>
         <div class="float-end">
@@ -169,7 +169,7 @@
             }
         }
     </div>
-    <table class="text-primary center book_headers birl_background">
+    <table class="text-primary center book_headers ">
         <thead>
             @{
                 var d1 = new Dictionary<string, string> {
@@ -261,7 +261,7 @@
 </div>
 <div class="scroll-area">
     <partial name="_BasePagePartial" />
-    <table class="table table-sm text-dark center book_headers birl_background">
+    <table class="table table-sm text-dark center book_headers ">
         <tbody>
             @{
                 bool IsOdd = true;

@@ -3,10 +3,10 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm label-bold text-dark";
 }
-<div class="text-primary birl_background">
+<div class="text-primary ">
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-        <div class="fixed-headers birl_background border-primary p-1" style="width: 100%;">
+        <div class="fixed-headers  border-primary p-1" style="width: 100%;">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
@@ -304,7 +304,7 @@
                                             <div class="border-thin">
                                                 <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
                                                 <p>Select one, and click the Assign button below</p>
-                                                <table id="tblVolumes" class="table table-sm table-borderless text-dark birl_background">
+                                                <table id="tblVolumes" class="table table-sm table-borderless text-dark ">
                                                     @{
                                 bool IsOdd = true;
                                 int vol = 0;

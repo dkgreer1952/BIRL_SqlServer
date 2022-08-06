@@ -35,7 +35,8 @@ html {
 body {
     padding-top: 60px;
     padding-bottom: 20px;
-    font-family: Verdana, Arial, sans-serif !important;
+    --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
+    --bs-body-bg: var(--birl-bg-theme);
 }
 
 /* Set some basic padding to keep content from hitting the edges */
@@ -124,7 +125,7 @@ span.link-span {
 }
 
     span.link-span:hover {
-        color: var(--thumb-theme);
+        color: var(--bs-link-hover-color);
     }
 
 .border-top {
@@ -147,10 +148,6 @@ button.accept-policy {
 .center {
     margin-left: auto;
     margin-right: auto;
-}
-
-.birl_background {
-    background: var(--birl-bg-theme);
 }
 
 /* Add a bottom border to each adjacent table within the bordered div, except the last table */
@@ -371,6 +368,7 @@ table caption {
     overflow: auto;
     padding: 5px;
     z-index: 2;
+    background: var(--birl-bg-theme);
 }
 
 @media (min-width: 768px) {

@@ -110,7 +110,7 @@
     <div class="text-primary">
         <form method="post" id="formConfig">
             <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-            <div class="fixed-headers birl_background" style="width: 100%;">
+            <div class="fixed-headers " style="width: 100%;">
                 <partial name="_BasePagePartial" />
                 <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
                 <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>

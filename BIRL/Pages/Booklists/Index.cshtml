@@ -108,13 +108,13 @@
     </style>
 }
     <div class="booklist">
-        <div class="fixed birl_background border-primary ">
+        <div class="fixed  border-primary ">
             <span class="badge badge-info rounded-pill bg-info float-end" style="font-size: medium;">@Model.NumLists Booklists</span>
             <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
                 <i class="fa-solid fa-clipboard-list"></i> Add Book List
             </a>
             <table ID="tblBookListHeader" class="text-primary center booklist">
-                <tr class="birl_background">
+                <tr class="">
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
                     </th>

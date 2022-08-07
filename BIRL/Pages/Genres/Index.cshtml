@@ -104,7 +104,6 @@
         <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
             @{
             int IsOdd = 0;
-            string[] rowStyle = { "table-primary", "table-secondary" };
             if (Model.genres != null)
             {
                 var dGenre = new Dictionary<string, string> {
@@ -127,7 +126,7 @@
                     dBook["Genreid"] = genre.GenreId.ToString();
                     dBook["OwnerId"] = genre.OwnerId;
 
-                    <tr class="@rowStyle[IsOdd]">
+                    <tr class="@BasePageModel.rowStyle[IsOdd]">
                         <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
                         <td>@genre.GenreName</td>
                         <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>

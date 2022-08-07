@@ -130,12 +130,11 @@
             <tbody>
                 @{
                     int IsOdd = 0;
-                    string[] rowStyle = { "table-primary", "table-secondary" };
                     if (Model.Items != null)
                     {
                         foreach (var item in Model.Items)
                         {
-                            <tr class="@rowStyle[IsOdd]">
+                            <tr class="@BasePageModel.rowStyle[IsOdd]">
                                 <td>@item.Title</td>
                                 <td>@item.ISBN</td>
                                 <td>@item.Author</td>

@@ -113,8 +113,7 @@
         <partial name="_BasePagePartial" />
         <table id="tblReport" class="table table-sm table-borderless the-table text-primary  mt-2">
             @{
-            string[] rowStyle = { "table-secondary", "table-primary" };
-            int isSame = 0;
+            int isSame = 1;
             StringBuilder lastTitle = new();
 
             if (Model.Items != null)
@@ -135,7 +134,7 @@
                         isSame ^= 1;
                     }
 
-                    <tr class="@rowStyle[isSame]">
+                    <tr class="@BasePageModel.rowStyle[isSame]">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                         <td>@item.Title</td>
                         <td>@item.Authorname</td>

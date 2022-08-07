@@ -155,12 +155,11 @@
                     <tbody>
                         @{
                             int IsOdd = 0;
-                            string[] rowStyle = { "table-primary", "table-secondary" };
                             if (Model.TheLog != null)
                             {
                                 foreach (var item in Model.TheLog)
                                 {
-                                    <tr class="@rowStyle[IsOdd]">
+                                    <tr class="@BasePageModel.rowStyle[IsOdd]">
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
                                         <td>@Html.DisplayFor(m => @item.LogDate)</td>
                                         <td>@item.Entry</td>

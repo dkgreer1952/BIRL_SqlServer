@@ -307,11 +307,10 @@
                         <table id="tblVolumes" class="table table-sm table-borderless text-dark ">
                             @{
                                 int IsOdd = 0;
-                                string[] rowStyle = { "table-primary", "table-secondary" };
                                 int vol = 0;
                                 foreach (var volume in Model.Volumes)
                                 {
-                                    <tr class="@rowStyle[IsOdd]">
+                                    <tr class="@BasePageModel.rowStyle[IsOdd]">
                                         <td><input type="radio" asp-for="SelectedVolume" value="@vol" style="cursor:pointer" /></td>
                                         <td>@volume.Title</td>
                                         <td>@volume.Published</td>

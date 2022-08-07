@@ -206,7 +206,6 @@
     <table id="tblReport" class="table table-sm the-table text-primary">
         @{
             int IsOdd = 0;
-            string[] rowStyle = { "table-primary", "table-secondary" };
             if (Model.Items != null)
             {
                 var dBook = new Dictionary<string, string>
@@ -220,7 +219,7 @@
                     dBook["BookID"] = item.BookId.ToString();
                     dBook["OwnerId"] = item.OwnerId;
 
-                    <tr class="@rowStyle[IsOdd]">
+                    <tr class="@BasePageModel.rowStyle[IsOdd]">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
                         <td>@item.Title</td>
                         <td>

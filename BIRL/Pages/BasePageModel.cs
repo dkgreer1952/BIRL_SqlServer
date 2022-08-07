@@ -25,6 +25,7 @@ public class BasePageModel : PageModel
     [BindProperty(SupportsGet = true)]
     public bool IsDirty { get; set; }
 
+    public static readonly string[] rowStyle = { "table-primary", "table-secondary" };
     public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
     {
         _context = context;

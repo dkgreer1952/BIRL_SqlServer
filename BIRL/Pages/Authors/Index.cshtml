@@ -193,7 +193,6 @@
         <tbody>
             @{
                 int IsOdd = 0;
-                string[] rowStyle = { "table-primary", "table-secondary" };
                 if (Model.authors != null)
                 {
                     var dAuthor = new Dictionary
@@ -208,7 +207,7 @@
                         dAuthor["AuthorId"] = author.AuthorId.ToString();
                         dAuthor["OwnerId"] = author.Ownerid;
 
-                            <tr class="@rowStyle[IsOdd]">
+                            <tr class="@BasePageModel.rowStyle[IsOdd]">
                                 <td>
                                     <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
                                 </td>

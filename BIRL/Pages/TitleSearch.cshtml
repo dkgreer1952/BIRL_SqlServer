@@ -129,13 +129,13 @@
             </thead>
             <tbody>
                 @{
-                    bool IsOdd = true;
+                    int IsOdd = 0;
+                    string[] rowStyle = { "table-primary", "table-secondary" };
                     if (Model.Items != null)
                     {
                         foreach (var item in Model.Items)
                         {
-                            string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                            <tr class="@rowStyle">
+                            <tr class="@rowStyle[IsOdd]">
                                 <td>@item.Title</td>
                                 <td>@item.ISBN</td>
                                 <td>@item.Author</td>
@@ -146,7 +146,7 @@
                                     </span>
                                 </td>
                             </tr>
-                            IsOdd = !IsOdd;
+                            IsOdd ^= 1;
                         }
                     }
                 }

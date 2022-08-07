@@ -154,20 +154,20 @@
                     </thead>
                     <tbody>
                         @{
-                            bool IsOdd = true;
+                            int IsOdd = 0;
+                            string[] rowStyle = { "table-primary", "table-secondary" };
                             if (Model.TheLog != null)
                             {
                                 foreach (var item in Model.TheLog)
                                 {
-                                    string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                                    <tr class="@rowStyle">
+                                    <tr class="@rowStyle[IsOdd]">
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
                                         <td>@Html.DisplayFor(m => @item.LogDate)</td>
                                         <td>@item.Entry</td>
                                         <td>@item.Status</td>
                                         <td>@Html.DisplayFor(m => @item.Moddate)</td>
                                     </tr>
-                                    IsOdd = !IsOdd;
+                                    IsOdd ^= 1;
                                 }
                             }
                         }

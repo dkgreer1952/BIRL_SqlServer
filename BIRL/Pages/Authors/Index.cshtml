@@ -192,7 +192,8 @@
     <table id="tblAuthors" class="table table-sm text-dark authors">
         <tbody>
             @{
-                bool IsOdd = true;
+                int IsOdd = 0;
+                string[] rowStyle = { "table-primary", "table-secondary" };
                 if (Model.authors != null)
                 {
                     var dAuthor = new Dictionary
@@ -207,14 +208,13 @@
                         dAuthor["AuthorId"] = author.AuthorId.ToString();
                         dAuthor["OwnerId"] = author.Ownerid;
 
-                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-                            <tr class="@rowStyle">
+                            <tr class="@rowStyle[IsOdd]">
                                 <td>
                                     <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
                                 </td>
                                 <td>
                                     <div class="clearfix">
-                                        <span class="btn-wiki float-end text-primary" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                        <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
                                         @author.AuthorName
                                     </div>
                                 </td>
@@ -236,7 +236,7 @@
                                 </td>
                                 <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
                             </tr>
-                        IsOdd = !IsOdd;
+                        IsOdd ^= 1;
                     }
                 }
             }

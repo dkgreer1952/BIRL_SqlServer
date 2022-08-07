@@ -1,4 +1,5 @@
 ﻿@page
+@using System.Text
 @model BIRL.Pages.Reports.DuplicateTitlesModel
 @{
     ViewData["Title"] = "Duplicate Titles";
@@ -112,8 +113,9 @@
         <partial name="_BasePagePartial" />
         <table id="tblReport" class="table table-sm table-borderless the-table text-primary  mt-2">
             @{
-            string rowStyle = "table-secondary";
-            string lastTitle = string.Empty;
+            string[] rowStyle = { "table-secondary", "table-primary" };
+            int isSame = 0;
+            StringBuilder lastTitle = new();
 
             if (Model.Items != null)
             {
@@ -128,12 +130,12 @@
                     dBook["BookID"] = item.Bookid.ToString();
                     dBook["OwnerId"] = item.Ownerid;
 
-                    if (!item.Title.Equals(lastTitle))
+                    if (item.Title != lastTitle.ToString())
                     {
-                        rowStyle = rowStyle.Equals("table-primary") ? "table-secondary" : "table-primary";
+                        isSame ^= 1;
                     }
 
-                    <tr class="@rowStyle">
+                    <tr class="@rowStyle[isSame]">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                         <td>@item.Title</td>
                         <td>@item.Authorname</td>
@@ -142,7 +144,8 @@
                         <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
                     </tr>
 
-                    lastTitle = item.Title;
+                    lastTitle.Clear();
+                    lastTitle.Append(item.Title);
                 }
             }
         }

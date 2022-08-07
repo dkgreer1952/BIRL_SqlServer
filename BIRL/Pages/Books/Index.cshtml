@@ -264,7 +264,8 @@
     <table class="table table-sm text-dark center book_headers ">
         <tbody>
             @{
-                bool IsOdd = true;
+                int IsOdd = 0;
+                string[] rowStyle = { "table-primary", "table-secondary" };
                 if (Model.books != null)
                 {
                     var dBook = new Dictionary<string, string>
@@ -290,9 +291,7 @@
                         dBook["BookID"] = book.Bookid.ToString();
                         dBook["OwnerId"] = book.Ownerid;
 
-                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-
-                            <tr class="@rowStyle">
+                            <tr class="@rowStyle[IsOdd]">
                                 <td>
                                     <a asp-page="./Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@book.Bookid</a>
                                 </td>
@@ -372,7 +371,7 @@
                                 </td>
                                 <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
                             </tr>
-                        IsOdd = !IsOdd;
+                        IsOdd ^= 1;
                     }
                 }
             }

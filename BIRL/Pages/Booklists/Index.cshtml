@@ -135,7 +135,8 @@
             <partial name="_BasePagePartial" />
             <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
                 @{
-                bool IsOdd = true;
+                int IsOdd = 0;
+                string[] rowStyle = { "table-primary", "table-secondary" };
                 if (Model.booklists != null)
                 {
                     var dBooklist = new Dictionary<string, string> {
@@ -158,9 +159,7 @@
                         dBook["OwnerId"] = booklist.OwnerId;
                         dBook["Listid"] = booklist.ListId.ToString();
 
-                        string rowStyle = IsOdd ? "table-primary" : "table-secondary";
-
-                            <tr class="@rowStyle">
+                            <tr class="@rowStyle[IsOdd]">
                                 <td>
                                     <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
                                 </td>
@@ -174,7 +173,7 @@
                                 <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
                             </tr>
 
-                        IsOdd = !IsOdd;
+                        IsOdd ^= 1;
                     }
                 }
             }

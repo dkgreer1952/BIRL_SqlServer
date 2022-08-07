@@ -1,4 +1,5 @@
 ﻿@page
+@using System.Text
 @model BIRL.Pages.Reports.DuplicateISBNsModel
 @{
     ViewData["Title"] = "Duplicate ISBNs";
@@ -102,8 +103,9 @@
         <partial name="_BasePagePartial" />
         <table id="tblReport" class="table table-sm the-table text-primary mt-2">
             @{
-            string rowStyle = "table-secondary";
-            string lastISBN = string.Empty;
+            string[] rowStyle = { "table-secondary", "table-primary" };
+            int isSame = 0;
+            StringBuilder lastISBN = new();
 
             if (Model.Items != null)
             {
@@ -118,19 +120,19 @@
                     dBook["BookID"] = item.Bookid.ToString();
                     dBook["OwnerId"] = item.Ownerid;
 
-                    if (!item.Isbn.Equals(lastISBN))
+                    if (item.Isbn != lastISBN.ToString())
                     {
-                        rowStyle = rowStyle.Equals("table-primary") ? "table-secondary" : "table-primary";
-
+                        isSame ^= 1;
                     }
-                    <tr class="@rowStyle">
+                    <tr class="@rowStyle[isSame]">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                         <td>@item.Title</td>
                         <td>@item.Authorname</td>
                         <td>@item.Isbn</td>
                     </tr>
 
-                    lastISBN = item.Isbn;
+                    lastISBN.Clear();
+                    lastISBN.Append(item.Isbn);
                 }
             }
         }

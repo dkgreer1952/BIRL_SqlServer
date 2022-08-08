@@ -7,29 +7,29 @@
 }
 <partial name="_BasePagePartial" />
 <div style="max-width:350px;" class="center ">
-    <div class="text-primary mx-1 hide-sm">
-        Created: @Model.genre?.CreateDate?.ToString("g") Last modified: @Model.genre?.Moddate?.ToString("g")
+    <div class="clearfix">
+        <span style="font-size: smaller; float: right;">Modified: @Model.genre?.Moddate?.ToString("g")<br />Created: @Model.genre?.CreateDate?.ToString("g")</span>
     </div>
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <div class="row">
+            @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+            {
+                <div class="col">
+                    <div class="form-floating mb-1">
+                        <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-muted" />
+                        <label asp-for="genre.OwnerId" class="@labelclass"></label>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="genre.OwnerId" />
+            }
             <div class="col">
                 <div class="form-floating mb-1">
                     <input asp-for="genre.GenreId" readonly="readonly" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                     <label asp-for="genre.GenreId" class="@labelclass"></label>
-                </div>
-            </div>
-            <div class="col">
-                <div class="form-floating mb-1">
-                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                    {
-                        <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-muted" />
-                        <label asp-for="genre.OwnerId" class="@labelclass"></label>
-                    }
-                    else
-                    {
-                        <input type="hidden" asp-for="genre.OwnerId" />
-                    }
                 </div>
             </div>
         </div>

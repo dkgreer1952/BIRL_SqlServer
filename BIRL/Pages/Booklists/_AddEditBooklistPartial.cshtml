@@ -8,37 +8,46 @@
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         @if (@Model.Mode == "Edit")
         {
-            <div class="text-primary hide-sm">
-                Created: @Model.booklist?.CreateDate?.ToString("g") Last modified: @Model.booklist?.Moddate?.ToString("g")
+            <div class="clearfix">
+                <span style="font-size: smaller; float: right;">Modified: @Model.booklist?.Moddate?.ToString("g")<br>Created: @Model.booklist?.CreateDate?.ToString("g")</span>
             </div>
             <div class="row">
+                @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                {
+                    <div class="col">
+                        <div class="form-floating">
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <label asp-for="booklist.OwnerId" class="@labelclass"></label>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <input type="hidden" asp-for="booklist.OwnerId" />
+                }
                 <div class="col">
                     <div class="form-floating">
                         <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
                         <label asp-for="booklist.ListId" class="@labelclass"></label>
                     </div>
                 </div>
-                <div class="col">
-                    <div class="form-floating">
-                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                        {
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
-                            <label asp-for="booklist.OwnerId" class="@labelclass"></label>
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="booklist.OwnerId" />
-                        }
-                    </div>
-                </div>
             </div>
         }
         else
         {
-            if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-            {
-                <h3 class="text-center text-primary">Adding Booklist for @Model.ConfigOwner</h3>
-            }
+            <div class="col">
+                <div class="form-floating">
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                        <label asp-for="booklist.OwnerId" class="@labelclass"></label>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="booklist.OwnerId" />
+                    }
+                </div>
+            </div>
         }
         <div class="form-floating">
             <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />

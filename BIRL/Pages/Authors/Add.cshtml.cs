@@ -9,10 +9,10 @@ public class AddModel : AddEditBasePageModel
 
     public void OnGet()
     {
+        Author.OwnerId = ConfigOwner;
     }
     public async Task<IActionResult> OnPostSave()
     {
-        Author.OwnerId = ConfigOwner;
 
         if (!ModelState.IsValid)
         {

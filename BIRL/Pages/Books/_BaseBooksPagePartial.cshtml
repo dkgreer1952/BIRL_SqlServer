@@ -10,14 +10,16 @@
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
-            <span class="hide-sm float-end">@Model.Message</span>
+            @if (Model.Mode.Equals("Edit"))
+            {
+                <span style="font-size:smaller; float: right;">Modified: @Model.Book.ModDate?.ToString("g")<br />Created: @Model.Book.CreateDate?.ToString("g")</span>
+            }
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
             <input type="hidden" asp-for="Mode" value="@Model.Mode" />
-            <input type="hidden" asp-for="Message" value="@Model.Message" />
         </div>
-        <div style="margin-top: 45px; width:99.3%;">
+        <div style="margin-top: 50px; width:99.3%;">
             <div class="row">
                 <partial name="_BasePagePartial" />
                 <div class="col-md border-thin py-1">

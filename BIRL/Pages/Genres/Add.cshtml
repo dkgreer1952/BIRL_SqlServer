@@ -7,15 +7,22 @@
 }
 <partial name="_BasePagePartial" />
 <div>
-    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-    {
-        <h3 class="text-center text-primary">Adding Genre for @Model.ConfigOwner</h3>
-    }
     <div style="max-width:350px;" class="center">
         <form method="post">
             <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
             <div class="form-floating mb-1">
-                <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" oninput="setDirty();"  class="@elementclass" />
+                @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                {
+                    <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-muted" />
+                    <label asp-for="genre.OwnerId" class="@labelclass"></label>
+                }
+                else
+                {
+                    <input type="hidden" asp-for="genre.OwnerId" />
+                }
+            </div>
+            <div class="form-floating mb-1">
+                <input asp-for="genre.GenreName" autofocus="autofocus" tabindex="1" oninput="setDirty();" class="@elementclass" />
                 <label asp-for="genre.GenreName" class="@labelclass"></label>
                 <span asp-validation-for="genre.GenreName" class="text-danger"></span>
             </div>
@@ -29,11 +36,11 @@
     </div>
 </div>
 @section Scripts {
-<script>
+    <script>
 
-    function Cancel() {
-        window.close();
-    };
-</script>
-<partial name="_ValidationScriptsPartial" />
+        function Cancel() {
+            window.close();
+        };
+    </script>
+    <partial name="_ValidationScriptsPartial" />
 }

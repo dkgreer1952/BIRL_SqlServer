@@ -13,11 +13,6 @@ public class AddModel : BaseBooksPageModel
     {
         Mode = "Add";
 
-        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-        {
-            Message = $"Adding book for {ConfigOwner}";
-        }
-
         Book.OwnerId = ConfigOwner;
 
         await LoadDropListsAsync();

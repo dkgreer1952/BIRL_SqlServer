@@ -74,14 +74,14 @@
 
         .scroll-area {
             position: relative;
-            top: 55px;
+            top: 62px;
             z-index: 1;
         }
 
         @@media (min-width: 576px) {
             .scroll-area {
                 position: relative;
-                top: 55px;
+                top: 60px;
                 z-index: 1;
             }
         }
@@ -89,15 +89,7 @@
         @@media (min-width: 768px) {
             .scroll-area {
                 position: relative;
-                top: 75px;
-                z-index: 1;
-            }
-        }
-
-        @@media (min-width: 992px) {
-            .scroll-area {
-                position: relative;
-                top: 70px;
+                top: 80px;
                 z-index: 1;
             }
         }
@@ -105,7 +97,7 @@
     </style>
 }
     <div class="fixed-headers ">
-        <form method="post" id="theForm" class="row row-cols-sm-auto mb-1 g-1 authors">
+        <form method="post" id="theForm" class="row row-cols-sm-auto my-1 g-2 authors">
             <div class="col">
                 <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
                     <i class="fa-solid fa-user-edit me-1"></i>Add Author

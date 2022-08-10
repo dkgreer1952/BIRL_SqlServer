@@ -6,7 +6,7 @@
 <div class="text-primary ">
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
-        <div class="fixed-headers  border-primary p-1" style="width: 100%;">
+        <div class="fixed-headers  border-primary w-100 mt-1">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>

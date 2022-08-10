@@ -10,6 +10,11 @@
         }
 
         .genre-table {
+            --thewidth: 300px;
+            width: 100%;
+            max-width: var(--thewidth);
+            margin-left: auto;
+            margin-right: auto;
         }
 
             .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
@@ -21,11 +26,11 @@
             }
 
             .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
-                width: 400px;
+                width: 195px;
             }
 
             .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
-                width: 90px;
+                width: 50px;
             }
 
             .genre-table td:nth-child(3) {
@@ -49,57 +54,35 @@
 
         .scroll-area {
             position: relative;
-            top: 50px;
+            top: 4rem;
             z-index: 1;
-        }
-
-        @@media (min-width: 576px) {
-            .scroll-area {
-                position: relative;
-                top: 48px;
-                z-index: 1;
-            }
-        }
-
-        @@media (min-width: 768px) {
-            .scroll-area {
-                position: relative;
-                top: 65px;
-                z-index: 1;
-            }
-        }
-
-        @@media (min-width: 992px) {
-            .scroll-area {
-                position: relative;
-                top: 65px;
-                z-index: 1;
-            }
         }
 
     </style>
 }
-    <div class="fixed-headers  border-primary" style="width: 450px; left: 50%; margin-left: -225px;">
-        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-            <i class="fa-brands fa-readme"></i> Add Genre
-        </a>
-        <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
-        <table class="text-primary genre-table">
-            <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
-                </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
-                </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
-                </th>
-                <th></th>
-            </tr>
-        </table>
+    <div class="genre-table">
+        <div class="fixed-headers genre-table mt-1">
+            <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
+            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                <i class="fa-brands fa-readme"></i> Add Genre
+            </a>
+            <table class="text-primary genre-table">
+                <tr>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
+                    </th>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
+                    </th>
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
+                    </th>
+                    <th></th>
+                </tr>
+            </table>
+        </div>
     </div>
-    <div class="scroll-area">
+    <div class="scroll-area genre-table">
         <partial name="_BasePagePartial" />
         <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
             @{
@@ -143,11 +126,11 @@
         var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcGenreRefresh.onmessage = function() {
+        bcGenreRefresh.onmessage = function () {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function() {
+        bcDataOwnerChanged.onmessage = function () {
             location.reload();
         };
 

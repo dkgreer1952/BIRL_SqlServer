@@ -148,7 +148,7 @@
             <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
         </div>
         <div class="clearfix text-center">
-            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumBooks Books</span>
+            <span class="badge bg-info rounded-pill mt-1 float-end hide-sm">@Model.NumBooks Books</span>
             @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {

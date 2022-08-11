@@ -9,6 +9,24 @@
             color: inherit;
         }
 
+        .fixed {
+            position: fixed;
+            top: 46px;
+            padding-top: 10px;
+            z-index: 2;
+            background: var(--birl-bg-theme);
+        }
+
+        @@media (min-width: 768px) {
+            .fixed {
+                position: fixed;
+                top: 56px;
+                padding-top: 10px;
+                z-index: 2;
+                background: var(--birl-bg-theme);
+            }
+        }
+
         .genre-table {
             --thewidth: 300px;
             width: 100%;
@@ -61,11 +79,9 @@
     </style>
 }
     <div class="genre-table">
-        <div class="fixed-headers genre-table mt-1">
-            <span class="badge badge-info rounded-pill bg-info float-end" style="margin: 0 auto; font-size: medium; display: table;">@Model.NumGenres Genres</span>
-            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                <i class="fa-brands fa-readme"></i> Add Genre
-            </a>
+        <div class="fixed">
+            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
+            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
             <table class="text-primary genre-table">
                 <tr>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
@@ -81,45 +97,45 @@
                 </tr>
             </table>
         </div>
-    </div>
-    <div class="scroll-area genre-table">
-        <partial name="_BasePagePartial" />
-        <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
-            @{
-            int IsOdd = 0;
-            if (Model.genres != null)
-            {
-                var dGenre = new Dictionary<string, string> {
-        {"Genre", ""},
-        {"OwnerId", "" }
-        };
-
-                var dBook = new Dictionary<string, string>
-        {
-        {"OwnerId", "" },
-        {"AuthorID", "" },
-        {"Genre", "" }
-        };
-
-                foreach (var genre in Model.genres)
+        <div class="scroll-area">
+            <partial name="_BasePagePartial" />
+            <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
+                @{
+                int IsOdd = 0;
+                if (Model.genres != null)
                 {
-                    dGenre["Genreid"] = genre.GenreId.ToString();
-                    dGenre["OwnerId"] = genre.OwnerId;
+                    var dGenre = new Dictionary<string, string> {
+            {"Genre", ""},
+            {"OwnerId", "" }
+            };
 
-                    dBook["Genreid"] = genre.GenreId.ToString();
-                    dBook["OwnerId"] = genre.OwnerId;
+                    var dBook = new Dictionary<string, string>
+            {
+            {"OwnerId", "" },
+            {"AuthorID", "" },
+            {"Genre", "" }
+            };
 
-                    <tr class="@BasePageModel.rowStyle[IsOdd]">
-                        <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
-                        <td>@genre.GenreName</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
-                        <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
-                    </tr>
-                    IsOdd ^= 1;
+                    foreach (var genre in Model.genres)
+                    {
+                        dGenre["Genreid"] = genre.GenreId.ToString();
+                        dGenre["OwnerId"] = genre.OwnerId;
+
+                        dBook["Genreid"] = genre.GenreId.ToString();
+                        dBook["OwnerId"] = genre.OwnerId;
+
+                        <tr class="@BasePageModel.rowStyle[IsOdd]">
+                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
+                            <td>@genre.GenreName</td>
+                            <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
+                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
+                        </tr>
+                        IsOdd ^= 1;
+                    }
                 }
             }
-        }
-    </table>
+        </table>
+    </div>
 </div>
 @section Scripts {
     <script>

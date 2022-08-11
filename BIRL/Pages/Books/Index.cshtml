@@ -148,11 +148,11 @@
             <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
         </div>
         <div class="clearfix text-center">
-            <span class="badge badge-info rounded-pill mt-1 bg-info float-end hide-sm" Style="font-size: medium;">@Model.NumBooks Books</span>
+            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumBooks Books</span>
             @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
-                <span class="badge badge-info rounded-pill mt-1 bg-info" Style="font-size: medium;">@Model.FilterDescription</span>
+                <span class="badge bg-info rounded-pill mt-1">@Model.FilterDescription</span>
             }
             else
             {

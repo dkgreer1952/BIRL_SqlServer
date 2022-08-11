@@ -9,6 +9,25 @@
             color: inherit;
         }
 
+        .fixed {
+            position: fixed;
+            top: 46px;
+            padding-top: 10px;
+            padding-right: 5px;
+            z-index: 2;
+            background: var(--birl-bg-theme);
+        }
+
+        @@media (min-width: 768px) {
+            .fixed {
+                position: fixed;
+                top: 56px;
+                padding-top: 10px;
+                z-index: 2;
+                background: var(--birl-bg-theme);
+            }
+        }
+
         .authors {
             --thewidth: 58em;
             width: 100%;
@@ -65,123 +84,107 @@
             border-width: 2px;
         }
 
-        .row {
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-        }
-
         .scroll-area {
             position: relative;
-            top: 5rem;
+            top: 4rem;
             z-index: 1;
         }
 
     </style>
 }
-    <div class="fixed-headers ">
-        <form method="post" id="theForm" class="row row-cols-sm-auto my-1 g-2 authors">
-            <div class="col">
-                <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                    <i class="fa-solid fa-user-edit me-1"></i>Add Author
-                </a>
-            </div>
-            <div class="col hide-sm">
-                <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
-                    <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
-                </a>
-            </div>
-            <div class="col hide-md">
-                <span class="badge badge-info rounded-pill bg-info" style="font-size:medium;">@Model.NumAuthors Authors</span>
-            </div>
-            <div class="col">
+    <div class="authors">
+        <div class="fixed">
+            <div class="float-end">
                 <div class="search">
                     <input asp-for="Search" placeholder="Author Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                     <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
-                    <input type="hidden" asp-for="sortOrder" />
+                    <span class="badge bg-info rounded-pill ms-2 mt-1 py-2 hide-sm">@Model.NumAuthors Authors</span>
                 </div>
             </div>
-            <div class="col hide-sm">
-                <label class='custom-checkbox' title="Do not limit records fetched">
+            <form method="post" id="theForm">
+                <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                    <i class="fa-solid fa-user-edit me-1"></i>Add Author
+                </a>
+                <a id="btnAddBook" class="btn btn-primary btn-sm rounded hide-sm" asp-page="/Books/Add" target="_blank">
+                    <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
+                </a>
+                <input type="hidden" asp-for="sortOrder" />
+                <label class='custom-checkbox hide-sm' title="Do not limit records fetched">
                     <input type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
                     <span>Show All</span>
                 </label>
-            </div>
-            <div class="col hide-md">
-                <label class='custom-checkbox' title="Show only authors with references in the description">
+                <label class='custom-checkbox hide-md' title="Show only authors with references in the description">
                     <input type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
                     <span>Refs Only</span>
                 </label>
-            </div>
-        </form>
-        <table id="tblAuthorsHeader" class="text-primary authors">
-            <thead>
-                @{
-                var d1 = new Dictionary<string, string>
-            {
-            {"sortOrder", ""},
-            {"Search", Model.Search},
-            {"chkAll", Model.chkAll.ToString()},
-            {"chkRefs", Model.chkRefs.ToString()}
-            };
-            }
-            <tr>
-                @{
-                    d1["sortOrder"] = @Model.AuthorIDSort;
-                }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AuthorsModel.ColSort.AuthorID_Asc_Sort, AuthorsModel.ColSort.AuthorID_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">ID</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.AuthorSort;
-                }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Author_Asc_Sort, AuthorsModel.ColSort.Author_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">Name</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.BornSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort) hide-sm">
-                    <a asp-page="./Index" asp-all-route-data="d1">Born</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.DiedSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort) hide-sm">
-                    <a asp-page="./Index" asp-all-route-data="d1">Died</a>
-                </th>
-                <th class="hide-md">Description</th>
-                @{
-                    d1["sortOrder"] = @Model.NumBooksSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AuthorsModel.ColSort.NumBooks_Asc_Sort, AuthorsModel.ColSort.NumBooks_Desc_Sort)">
-                    <a asp-page="./Index" asp-all-route-data="d1">Books</a>
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-    </table>
-</div>
-<div class="scroll-area">
-    <partial name="_BasePagePartial" />
-    <table id="tblAuthors" class="table table-sm text-dark authors">
-        <tbody>
-            @{
-                int IsOdd = 0;
-                if (Model.authors != null)
+            </form>
+            <table id="tblAuthorsHeader" class="text-primary authors">
+                <thead>
+                    @{
+                    var d1 = new Dictionary<string, string>
                 {
-                    var dAuthor = new Dictionary
-                    <string, string>
-            {
-            {"AuthorId", ""},
-            {"OwnerId", "" }
-            };
-
-                    foreach (var author in Model.authors)
+                {"sortOrder", ""},
+                {"Search", Model.Search},
+                {"chkAll", Model.chkAll.ToString()},
+                {"chkRefs", Model.chkRefs.ToString()}
+                };
+                }
+                <tr>
+                    @{
+                        d1["sortOrder"] = @Model.AuthorIDSort;
+                    }
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AuthorsModel.ColSort.AuthorID_Asc_Sort, AuthorsModel.ColSort.AuthorID_Desc_Sort)>
+                        <a asp-page="./Index" asp-all-route-data="d1">ID</a>
+                    </th>
+                    @{
+                        d1["sortOrder"] = @Model.AuthorSort;
+                    }
+                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Author_Asc_Sort, AuthorsModel.ColSort.Author_Desc_Sort)>
+                        <a asp-page="./Index" asp-all-route-data="d1">Name</a>
+                    </th>
+                    @{
+                        d1["sortOrder"] = @Model.BornSort;
+                    }
+                    <th class="@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort) hide-sm">
+                        <a asp-page="./Index" asp-all-route-data="d1">Born</a>
+                    </th>
+                    @{
+                        d1["sortOrder"] = @Model.DiedSort;
+                    }
+                    <th class="@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort) hide-sm">
+                        <a asp-page="./Index" asp-all-route-data="d1">Died</a>
+                    </th>
+                    <th class="hide-md">Description</th>
+                    @{
+                        d1["sortOrder"] = @Model.NumBooksSort;
+                    }
+                    <th class="@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, AuthorsModel.ColSort.NumBooks_Asc_Sort, AuthorsModel.ColSort.NumBooks_Desc_Sort)">
+                        <a asp-page="./Index" asp-all-route-data="d1">Books</a>
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table id="tblAuthors" class="table table-sm text-dark authors">
+            <tbody>
+                @{
+                    int IsOdd = 0;
+                    if (Model.authors != null)
                     {
-                        dAuthor["AuthorId"] = author.AuthorId.ToString();
-                        dAuthor["OwnerId"] = author.Ownerid;
+                        var dAuthor = new Dictionary
+                        <string, string>
+                {
+                {"AuthorId", ""},
+                {"OwnerId", "" }
+                };
+
+                        foreach (var author in Model.authors)
+                        {
+                            dAuthor["AuthorId"] = author.AuthorId.ToString();
+                            dAuthor["OwnerId"] = author.Ownerid;
 
                             <tr class="@BasePageModel.rowStyle[IsOdd]">
                                 <td>
@@ -197,13 +200,13 @@
                                 <td class="hide-sm">@author.Died</td>
                                 <td class="hide-md">
                                     @{
-                                    string description = string.Empty;
-                                    const int truncate = 255;
-                                    if (!string.IsNullOrEmpty(author.Description))
-                                    {
-                                        description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                                <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
-                                    }
+                                        string description = string.Empty;
+                                        const int truncate = 255;
+                                        if (!string.IsNullOrEmpty(author.Description))
+                                        {
+                                            description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
+                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
+                                        }
                                     }
                                 </td>
                                 <td>
@@ -211,14 +214,14 @@
                                 </td>
                                 <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
                             </tr>
-                        IsOdd ^= 1;
+                            IsOdd ^= 1;
+                        }
                     }
                 }
-            }
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </div>
 </div>
-
 @section Scripts {
     <partial name="_LookUpsPartial" />
 
@@ -227,11 +230,11 @@
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcAuthorsRefresh.onmessage = function() {
+        bcAuthorsRefresh.onmessage = function () {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function() {
+        bcDataOwnerChanged.onmessage = function () {
             location.reload();
         };
 

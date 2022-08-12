@@ -17,13 +17,19 @@
             background: var(--birl-bg-theme);
         }
 
+        .scroll-area {
+            position: relative;
+            top: 45px;
+            z-index: 1;
+        }
+
         @@media (min-width: 768px) {
             .fixed {
-                position: fixed;
                 top: 56px;
-                padding-top: 10px;
-                z-index: 2;
-                background: var(--birl-bg-theme);
+            }
+
+            .scroll-area {
+                top: 62px;
             }
         }
 
@@ -68,12 +74,6 @@
         #tblGenres tr {
             border-style: solid;
             border-width: 2px;
-        }
-
-        .scroll-area {
-            position: relative;
-            top: 4rem;
-            z-index: 1;
         }
 
     </style>

@@ -48,7 +48,7 @@ public class AddEditBasePageModel : BasePageModel
 
             //Strip out any quoted strings, and leave placeholders for them
 
-            foreach (Match quote in quotes)
+            foreach (var quote in quotes.Cast<Match>())
             {
                 description.Replace(quote.Value, $"{placeholder}{i:000}");
                 i++;
@@ -66,7 +66,7 @@ public class AddEditBasePageModel : BasePageModel
 
                 i = 1;
 
-                foreach (Match quote in quotes)
+                foreach (var quote in quotes.Cast<Match>())
                 {
                     description2.Replace($"{placeholder}{i:000}", quote.Value);
                     i++;

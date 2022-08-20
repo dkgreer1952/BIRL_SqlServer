@@ -6,8 +6,12 @@
 @section styles {
     <style>
 
+        #tblBooks th {
+            background: inherit;
+        }
+
         .the-table {
-            --table-width: 1250px; /* Sum of column widths*/
+            --table-width: 1365px; /* Sum of column widths*/
             --table-height: 500px;
             width: var(--table-width);
             height: var(--table-height);
@@ -47,7 +51,7 @@
             }
 
             .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 200px;
+                width: 300px;
             }
 
             .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
@@ -95,7 +99,7 @@
             </div>
         </form>
         <div style="overflow: hidden; margin-top: 1em;">
-            <table id="tblBooks" class="table table-sm table-borderless the-table fixed_headers text-dark ">
+            <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
                 @{
                 var d1 = new Dictionary<string, string> {
             {"sortOrder", ""},
@@ -104,7 +108,7 @@
             };
             }
             <thead>
-                <tr class="text-primary">
+                <tr>
                     @{
                         d1["sortOrder"] = @Model.TitleSort;
                     }
@@ -129,23 +133,21 @@
             </thead>
             <tbody>
                 @{
-                    int IsOdd = 0;
                     if (Model.Items != null)
                     {
                         foreach (var item in Model.Items)
                         {
-                            <tr class="@BasePageModel.rowStyle[IsOdd]">
+                            <tr>
                                 <td>@item.Title</td>
                                 <td>@item.ISBN</td>
                                 <td>@item.Author</td>
                                 <td>@item.Description</td>
                                 <td>
-                                    <span onclick="OpenPreview('@item.Preview_URL');"  title="Preview Book">
+                                    <span onclick="OpenPreview('@item.Preview_URL');" title="Preview Book" style="cursor: pointer;">
                                         <img src="@item.Thumbnail_URL" style="border-style:outset;" />
                                     </span>
                                 </td>
                             </tr>
-                            IsOdd ^= 1;
                         }
                     }
                 }

@@ -103,9 +103,8 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblReport" class="table table-sm table-borderless the-table text-primary ">
+        <table id="tblReport" class="table table-sm table-primary table-striped table-borderless the-table">
             @{
-            int IsOdd = 0;
             if (Model.Items != null)
             {
                 var dAuthor = new Dictionary<string, string>
@@ -119,13 +118,12 @@
                     dAuthor["AuthorID"] = item.AuthorId.ToString();
                     dAuthor["OwnerId"] = item.OwnerId;
 
-                    <tr class="@BasePageModel.rowStyle[IsOdd]">
+                    <tr>
                         <td>@item.AuthorName</td>
                         <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
                         <td>@item.NumAcquired</td>
                         <td>@item.NumRead</td>
                     </tr>
-                    IsOdd ^= 1;
                 }
             }
         }
@@ -140,15 +138,15 @@
         var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
 
-        bcDataOwnerChanged.onmessage = function() {
+        bcDataOwnerChanged.onmessage = function () {
             location.reload();
         };
 
-        bcAuthorsRefresh.onmessage = function() {
+        bcAuthorsRefresh.onmessage = function () {
             location.reload();
         };
 
-        bcBooksRefresh.onmessage = function(){
+        bcBooksRefresh.onmessage = function () {
             location.reload();
         };
 

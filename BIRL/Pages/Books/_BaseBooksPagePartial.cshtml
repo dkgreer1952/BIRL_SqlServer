@@ -306,13 +306,12 @@
                     <div class="border-thin">
                         <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
                         <p>Select one, and click the Assign button below</p>
-                        <table id="tblVolumes" class="table table-sm table-borderless text-dark ">
+                        <table id="tblVolumes" class="table table-sm table-primary table-striped table-borderless">
                             @{
-                                int IsOdd = 0;
                                 int vol = 0;
                                 foreach (var volume in Model.Volumes)
                                 {
-                                    <tr class="@BasePageModel.rowStyle[IsOdd]">
+                                    <tr>
                                         <td><input type="radio" asp-for="SelectedVolume" value="@vol" style="cursor:pointer" /></td>
                                         <td>@volume.Title</td>
                                         <td>@volume.Published</td>
@@ -324,7 +323,6 @@
                                             </a>
                                         </td>
                                     </tr>
-                                    IsOdd ^= 1;
                                     vol++;
                                 }
                             }

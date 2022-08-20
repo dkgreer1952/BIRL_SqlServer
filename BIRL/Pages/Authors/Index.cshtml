@@ -168,10 +168,9 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblAuthors" class="table table-sm text-dark authors">
+        <table id="tblAuthors" class="table table-sm table-primary table-striped authors">
             <tbody>
                 @{
-                    int IsOdd = 0;
                     if (Model.authors != null)
                     {
                         var dAuthor = new Dictionary
@@ -186,7 +185,7 @@
                             dAuthor["AuthorId"] = author.AuthorId.ToString();
                             dAuthor["OwnerId"] = author.Ownerid;
 
-                            <tr class="@BasePageModel.rowStyle[IsOdd]">
+                            <tr>
                                 <td>
                                     <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
                                 </td>
@@ -214,7 +213,6 @@
                                 </td>
                                 <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
                             </tr>
-                            IsOdd ^= 1;
                         }
                     }
                 }

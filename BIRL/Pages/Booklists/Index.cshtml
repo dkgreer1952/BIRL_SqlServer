@@ -86,7 +86,7 @@
 }
     <div class="booklist">
         <div class="fixed  border-primary ">
-            <span class="badge bg-info rounded-pill mt-1 float-end" style="font-size: medium;">@Model.NumLists Booklists</span>
+            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumLists Booklists</span>
             <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
                 <i class="fa-solid fa-clipboard-list"></i> Add Book List
             </a>
@@ -110,9 +110,8 @@
         </div>
         <div class="scroll-area">
             <partial name="_BasePagePartial" />
-            <table ID="tblBookList" class="text-dark center table table-sm booklist_row">
+            <table ID="tblBookList" class="table table-sm table-primary table-striped">
                 @{
-                int IsOdd = 0;
                 if (Model.booklists != null)
                 {
                     var dBooklist = new Dictionary<string, string> {
@@ -135,21 +134,19 @@
                         dBook["OwnerId"] = booklist.OwnerId;
                         dBook["Listid"] = booklist.ListId.ToString();
 
-                            <tr class="@BasePageModel.rowStyle[IsOdd]">
-                                <td>
-                                    <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
-                                </td>
-                                <td>@booklist.ListName</td>
-                                <td>
-                                    <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                                </td>
-                                <td>
-                                    <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                                </td>
-                                <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
-                            </tr>
-
-                        IsOdd ^= 1;
+                        <tr>
+                            <td>
+                                <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
+                            </td>
+                            <td>@booklist.ListName</td>
+                            <td>
+                                <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                            </td>
+                            <td>
+                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                            </td>
+                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
+                        </tr>
                     }
                 }
             }
@@ -162,15 +159,15 @@
         var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
         var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-        bcBookListRefresh.onmessage = function() {
+        bcBookListRefresh.onmessage = function () {
             location.reload();
         };
 
-        bcBooksRefresh.onmessage = function() {
+        bcBooksRefresh.onmessage = function () {
             location.reload();
         };
 
-        bcDataOwnerChanged.onmessage = function() {
+        bcDataOwnerChanged.onmessage = function () {
             location.reload();
         };
 

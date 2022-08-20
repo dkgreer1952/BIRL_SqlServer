@@ -99,9 +99,8 @@
         </div>
         <div class="scroll-area">
             <partial name="_BasePagePartial" />
-            <table id="tblGenres" style="width: 450px;" class="text-dark center table table-sm genre-table">
+            <table id="tblGenres" style="width: 450px;" class="table table-sm table-primary table-striped genre-table">
                 @{
-                int IsOdd = 0;
                 if (Model.genres != null)
                 {
                     var dGenre = new Dictionary<string, string> {
@@ -124,13 +123,12 @@
                         dBook["Genreid"] = genre.GenreId.ToString();
                         dBook["OwnerId"] = genre.OwnerId;
 
-                        <tr class="@BasePageModel.rowStyle[IsOdd]">
+                        <tr>
                             <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
                             <td>@genre.GenreName</td>
                             <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
                             <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
                         </tr>
-                        IsOdd ^= 1;
                     }
                 }
             }

@@ -4,122 +4,122 @@
     ViewData["Title"] = "BIRL";
 }
 @section styles {
-<style>
+    <style>
 
-    .the-table {
-        --table-width: 1110px; /* Sum of column widths*/
-        --table-height: 500px;
-        max-width: var(--table-width);
-        width: 100%;
-        height: var(--table-height);
-        margin-left: auto;
-        margin-right: auto;
-        border-collapse: collapse;
-        border: 1px solid black;
-    }
-
-    .fixed_headers {
-        margin-top: 10px;
-        width: 100%;
-        max-width: var(--table-width);
-        table-layout: fixed;
-        overflow: scroll;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-        .fixed_headers thead tr {
-            display: block;
+        .the-table {
+            --table-width: 1110px; /* Sum of column widths*/
+            --table-height: 500px;
             max-width: var(--table-width);
-            border-bottom: solid black 2px;
-        }
-
-        .fixed_headers tbody {
-            display: block;
-            overflow: auto;
-            height: var(--table-height);
             width: 100%;
-            vertical-align: text-top;
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            border: 1px solid black;
         }
 
-        /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-        .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-            width: 50px;
+        .fixed_headers {
+            margin-top: 10px;
+            width: 100%;
+            max-width: var(--table-width);
+            table-layout: fixed;
+            overflow: scroll;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-            .fixed_headers td:nth-child(1) a {
-                text-decoration: underline;
+            .fixed_headers thead tr {
+                display: block;
+                max-width: var(--table-width);
+                border-bottom: solid black 2px;
             }
 
-        .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-            width: 110px;
-        }
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                width: 100%;
+                vertical-align: text-top;
+            }
 
-        .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-            width: 420px;
-        }
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                width: 50px;
+            }
 
-        .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-            width: 420px;
-        }
+                .fixed_headers td:nth-child(1) a {
+                    text-decoration: underline;
+                }
 
-        .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-            width: 110px;
-        }
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 110px;
+            }
 
-        .fixed_headers td {
-            vertical-align: top;
-        }
+            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+                width: 420px;
+            }
 
-    thead th a, tbody td a {
-        color: inherit;
-    }
-</style>
+            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+                width: 420px;
+            }
+
+            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+                width: 110px;
+            }
+
+            .fixed_headers td {
+                vertical-align: top;
+            }
+
+        thead th a, tbody td a {
+            color: inherit;
+        }
+    </style>
 
 }
 
-<partial name="_BasePagePartial" />
-<div class="text-center">
-    <h1 class="text-primary">Book Inventory and Reading List</h1>
-    <h4 class="text-info">Environment: @Model.Environment</h4>
-    <h4 class="text-info">Version: @Model.Version</h4>
-    @*<p>Learn about <a href="https://docs.microsoft.com/aspnet/core" target="_blank">building Web apps with ASP.NET Core</a>.</p>*@
-</div>
-<div>
-    <h3 class="text-center text-primary">Database Statistics</h3>
-    <table class="center" style="width:20em; border:2px solid;">
-        <thead>
-            <tr style="border-bottom:2px solid;">
-                <th>Table</th>
-                <th>Rows</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>BOOKS</td>
-                <td>@Model.NumBooks</td>
-            </tr>
-            <tr>
-                <td>AUTHORS</td>
-                <td>@Model.NumAuthors</td>
-            </tr>
-            <tr>
-                <td>LISTS</td>
-                <td>@Model.NumLists</td>
-            </tr>
-            <tr>
-                <td>GENRES</td>
-                <td>@Model.NumGenres</td>
-            </tr>
+    <partial name="_BasePagePartial" />
+    <div class="text-center">
+        <h1 class="text-primary">Book Inventory and Reading List</h1>
+        <h4 class="text-info">Environment: @Model.Environment</h4>
+        <h4 class="text-info">Version: @Model.Version</h4>
+        @*<p>Learn about <a href="https://docs.microsoft.com/aspnet/core" target="_blank">building Web apps with ASP.NET Core</a>.</p>*@
+    </div>
+    <div>
+        <h3 class="text-center text-primary">Database Statistics</h3>
+        <table class="center" style="width:20em; border:2px solid;">
+            <thead>
+                <tr style="border-bottom:2px solid;">
+                    <th>Table</th>
+                    <th>Rows</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>BOOKS</td>
+                    <td>@Model.NumBooks</td>
+                </tr>
+                <tr>
+                    <td>AUTHORS</td>
+                    <td>@Model.NumAuthors</td>
+                </tr>
+                <tr>
+                    <td>LISTS</td>
+                    <td>@Model.NumLists</td>
+                </tr>
+                <tr>
+                    <td>GENRES</td>
+                    <td>@Model.NumGenres</td>
+                </tr>
                 <tr>
                     <td>Percent Read:</td>
                     <td>@Model.ReadPercentage</td>
                 </tr>
-        </tbody>
-    </table>
-</div>
-<div class="mt-3">
-    @{
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-3">
+        @{
         if (User.IsInRole(Constants.AdministratorsRole))
         {
             <div class="text-center">
@@ -141,10 +141,10 @@
                 </form>
             </div>
             <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
-                <table id="tblLog" class="table table-sm table-borderless the-table  fixed_headers text-dark ">
+                <table id="tblLog" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
                     <caption>Activity Log</caption>
                     <thead>
-                        <tr class="text-primary">
+                        <tr>
                             <th>ID</th>
                             <th>Date</th>
                             <th>Entry</th>
@@ -154,19 +154,17 @@
                     </thead>
                     <tbody>
                         @{
-                            int IsOdd = 0;
                             if (Model.TheLog != null)
                             {
                                 foreach (var item in Model.TheLog)
                                 {
-                                    <tr class="@BasePageModel.rowStyle[IsOdd]">
+                                    <tr>
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
                                         <td>@Html.DisplayFor(m => @item.LogDate)</td>
                                         <td>@item.Entry</td>
                                         <td>@item.Status</td>
                                         <td>@Html.DisplayFor(m => @item.Moddate)</td>
                                     </tr>
-                                    IsOdd ^= 1;
                                 }
                             }
                         }
@@ -183,16 +181,16 @@
 </footer>
 
 @section Scripts {
-<script>
-    var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+    <script>
+        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
 
-    function SubmitForm() {
-        $('#theForm').submit();
-    }
+        function SubmitForm() {
+            $('#theForm').submit();
+        }
 
-    $(document).ready(function () {
-        bcDataOwnerChanged.postMessage('Refresh');
-    });
+        $(document).ready(function () {
+            bcDataOwnerChanged.postMessage('Refresh');
+        });
 
-</script>
+    </script>
 }

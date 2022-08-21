@@ -34,6 +34,7 @@ public class TitleSearchModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
+
     public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
@@ -71,6 +72,7 @@ public class TitleSearchModel : BasePageModel
 
         Items = JsonConvert.DeserializeObject<List<SearchResult>>(TheItems);
 
+
         //default query
         var qryResults = from r in Items
                          orderby r.Title
@@ -87,12 +89,12 @@ public class TitleSearchModel : BasePageModel
 
             qryResults = sortOrder switch
             {
-                ColSort.Title_Asc_Sort => qryResults = qryResults.OrderBy(i => i.Title),
-                ColSort.Title_Desc_Sort => qryResults = qryResults.OrderByDescending(i => i.Title),
-                ColSort.Author_Asc_Sort => qryResults = qryResults.OrderBy(i => i.Author.ToLower()),
-                ColSort.Author_Desc_Sort => qryResults = qryResults.OrderByDescending(i => i.Author.ToLower()),
-                ColSort.ISBN_Asc_Sort => qryResults = qryResults.OrderBy(i => i.ISBN),
-                ColSort.ISBN_Desc_Sort => qryResults = qryResults.OrderByDescending(i => i.ISBN),
+                ColSort.Title_Asc_Sort => qryResults.OrderBy(i => i.Title),
+                ColSort.Title_Desc_Sort => qryResults.OrderByDescending(i => i.Title),
+                ColSort.Author_Asc_Sort => qryResults.OrderBy(i => i.Author.ToLower()),
+                ColSort.Author_Desc_Sort => qryResults.OrderByDescending(i => i.Author.ToLower()),
+                ColSort.ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN),
+                ColSort.ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN),
                 _ => null //Invalid sortOrder parameter
             };
         }
@@ -105,15 +107,15 @@ public class TitleSearchModel : BasePageModel
         Items = await Task.FromResult(qryResults.ToList());
 
         return Page();
-
     }
 
-    public async Task<IActionResult> OnPostTitleSearchAsync()
+    public void OnPost()
     {
+        Items = new();
+        sortOrder = string.Empty;
+
         if (!string.IsNullOrEmpty(Title) || !string.IsNullOrEmpty(Author))
         {
-            List<SearchResult> items = new();
-
             StringBuilder sbSearch = new();
 
             if (!string.IsNullOrEmpty(Title))
@@ -154,7 +156,7 @@ public class TitleSearchModel : BasePageModel
                         }
                     }
 
-                    items.Add(new SearchResult
+                    Items.Add(new SearchResult
                     {
                         Title = book.Title,
                         ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
@@ -164,22 +166,10 @@ public class TitleSearchModel : BasePageModel
                         Preview_URL = book.PreviewLink
                     });
                 }
-
-                TempData["TheItems"] = JsonConvert.SerializeObject(items);
-
             }
         }
-
-        return await OnGetAsync();
-
-    }
-
-    public async Task<IActionResult> OnPostISBNSearchAsync()
-    {
-        if (!string.IsNullOrEmpty(ISBN))
+        else if(!string.IsNullOrEmpty(ISBN))
         {
-            List<SearchResult> items = new();
-
             StringBuilder sbSearch = new();
 
             sbSearch.Append($"isbn:{ISBN}");
@@ -211,7 +201,7 @@ public class TitleSearchModel : BasePageModel
                         }
                     }
 
-                    items.Add(new SearchResult
+                    Items.Add(new SearchResult
                     {
                         Title = book.Title,
                         ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
@@ -221,14 +211,11 @@ public class TitleSearchModel : BasePageModel
                         Preview_URL = book.PreviewLink
                     });
                 }
-
-                TempData["TheItems"] = JsonConvert.SerializeObject(items);
-
             }
         }
 
-        return await OnGetAsync();
+        Items.Sort((a, b) => a.Title.CompareTo(b.Title));
+
+        TempData["TheItems"] = JsonConvert.SerializeObject(Items);
     }
-
-
 }

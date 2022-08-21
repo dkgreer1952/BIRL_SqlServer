@@ -1,4 +1,4 @@
-﻿@page "{sortOrder?}/{Title?}/{Author?}"
+﻿@page 
 @model BIRL.Pages.TitleSearchModel
 @{
     ViewData["Title"] = "Title Search";
@@ -82,29 +82,26 @@
         <form method="post" id="formTitleSearch">
             <div style="width: 400px;" class="center mt-2">
                 <div class="search mb-1">
-                    <input asp-for="Title" autofocus type="search" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
-                    <button id="btnSearch" class="searchButton bg-primary" title="Find" asp-page-handler="TitleSearch"><i class="fa-solid fa-search"></i></button>
+                    <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
+                    <button id="btnSearch" class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
-                    <input asp-for="Author" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
+                    <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
+                </div>
+                <div class="search mt-2">
+                    <input asp-for="ISBN" type="search" tabindex="3" onfocus="ISBNSearch();" placeholder="ISBN" style="width: 300px;" class="form-control form-control-sm  searchTerm" />
+                    <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>
         </form>
-        <form method="post" id="formISBNSearch">
-            <div style="width: 400px;" class="center mt-2">
-                <div class="search mb-1">
-                    <input asp-for="ISBN" type="search" tabindex="3" placeholder="ISBN" style="width: 300px;" class="form-control form-control-sm  searchTerm" />
-                    <button class="searchButton bg-primary" title="Find" asp-page-handler="ISBNSearch"><i class="fa-solid fa-search"></i></button>
-                </div>
-            </div>
-        </form>
-        <div style="overflow: hidden; margin-top: 1em;">
+        <div style="overflow: hidden;">
             <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
                 @{
                 var d1 = new Dictionary<string, string> {
             {"sortOrder", ""},
-            {"Title", @Model.Title},
-            {"Author", Model.Author }
+            {"Title", Model.Title},
+            {"Author", Model.Author},
+            {"ISBN", Model.ISBN}
             };
             }
             <thead>
@@ -170,6 +167,15 @@
             }
 
             return false;
+        };
+
+        function TitleSearch() {
+            $('#ISBN').val('');
+        };
+
+        function ISBNSearch() {
+            $('#Title').val('');
+            $('#Author').val('');
         };
 
     </script>

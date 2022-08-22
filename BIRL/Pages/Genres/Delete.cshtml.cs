@@ -58,7 +58,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Genre", Action = "Deleted" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Genre, Action = "Deleted" });
     }
 
 }

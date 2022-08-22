@@ -182,14 +182,14 @@
 
 @section Scripts {
     <script>
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         function SubmitForm() {
             $('#theForm').submit();
         }
 
         $(document).ready(function () {
-            bcDataOwnerChanged.postMessage('Refresh');
+            bcDataChanged.postMessage({ type: '@DataItems.DataOwner' });
         });
 
     </script>

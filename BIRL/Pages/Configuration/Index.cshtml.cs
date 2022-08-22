@@ -245,7 +245,7 @@ public class IndexModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Configuration", Action = "Updated" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Configuration, Action = "Updated" });
     }
     public void OnPostAddRow(int iRow)
     {

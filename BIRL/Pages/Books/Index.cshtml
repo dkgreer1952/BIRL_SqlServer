@@ -376,39 +376,29 @@
     <partial name="_LookUpsPartial" />
 
     <script>
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
-
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();
         });
 
-        $(function() {
+        $(function () {
             $('[data-bs-toggle="popover"]').popover()
         });
 
-        bcBooksRefresh.onmessage = function() {
-            location.reload();
-        };
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.type) {
+                case '@DataItems.DataOwner':
+                case '@DataItems.Book':
+                case '@DataItems.Author':
+                case '@DataItems.Genre': location.reload(); break;
+                default:
+            }
 
-        bcAuthorsRefresh.onmessage = function() {
-            location.reload();
-        };
-
-        bcGenreRefresh.onmessage = function() {
-            location.reload();
-        };
-
-        bcDataOwnerChanged.onmessage = function() {
-            location.reload();
-        };
-
-        function FilterSelected() {
-            $('#formFilter').submit();
-        };
+            function FilterSelected() {
+                $('#formFilter').submit();
+            };
 
     </script>
 }

@@ -64,7 +64,7 @@ public class EditModel : AddEditBasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Author", Action = "Updated" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Author, Action = "Updated" });
 
     }
 }

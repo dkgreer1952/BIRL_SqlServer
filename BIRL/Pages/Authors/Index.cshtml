@@ -225,15 +225,15 @@
 
     <script>
 
-        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-        bcAuthorsRefresh.onmessage = function () {
-            location.reload();
-        };
-
-        bcDataOwnerChanged.onmessage = function () {
-            location.reload();
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.type) {
+                case '@DataItems.DataOwner':
+                case '@DataItems.Author': location.reload(); break;
+                default:
+            }
         };
 
         function CheckBoxClicked() {

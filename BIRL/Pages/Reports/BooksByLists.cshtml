@@ -240,20 +240,16 @@
 @section Scripts {
     <script>
 
-        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-        var bcDataOwnerChanged = new BroadcastChannel('DataOwnerChanged');
-        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-        bcBooksRefresh.onmessage = function () {
-            location.reload();
-        };
-
-        bcDataOwnerChanged.onmessage = function () {
-            location.reload();
-        };
-
-        bcBookListRefresh.onmessage = function () {
-            location.reload();
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.type) {
+                case '@DataItems.DataOwner':
+                case '@DataItems.Booklist':
+                case '@DataItems.Book': location.reload(); break;
+                default:
+            }
         };
 
     </script>

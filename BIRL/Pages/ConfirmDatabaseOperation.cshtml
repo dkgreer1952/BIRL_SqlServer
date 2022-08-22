@@ -10,25 +10,14 @@
 </div>
 @section Scripts {
     <script>
-        var bcBooksRefresh = new BroadcastChannel('Books_Refresh');
-        var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-        var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
-        var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         $(document).ready(function () {
-            switch ($('#item_name').val()) {
-                case 'Configuration' :
-                case 'Book'     : bcBooksRefresh.postMessage('Refresh_Books'); break;
-                case 'Author'   : bcAuthorsRefresh.postMessage('Refresh_Authors'); break;
-                case 'Booklist' : bcBookListRefresh.postMessage('Refresh_BookLists'); break;
-                case 'Genre'    : bcGenreRefresh.postMessage('Refresh_GenreList'); break;
-                default :
-            }
+            var item = $('#item_name').val();
+            bcDataChanged.postMessage({ type: item });
 
             setTimeout(function () { window.close(); }, 1000);
         });
-
-
 
     </script>
 }

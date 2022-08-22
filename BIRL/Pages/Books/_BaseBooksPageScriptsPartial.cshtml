@@ -1,25 +1,21 @@
 ﻿<script>
     var GoodReadsWindow;
 
-    var bcAuthorsRefresh = new BroadcastChannel('Authors_Refresh');
-    var bcBookListRefresh = new BroadcastChannel('BookList_Refresh');
-    var bcGenreRefresh = new BroadcastChannel('GenreList_Refresh');
+    var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
     function Refresh() {
         setLeaving();
         $('#btnRefresh').click();
     }
 
-    bcAuthorsRefresh.onmessage = function() {
-        Refresh();
-    };
-
-    bcBookListRefresh.onmessage = function() {
-        Refresh();
-    };
-
-    bcGenreRefresh.onmessage = function() {
-        Refresh();
+    bcDataChanged.onmessage = (messageEvent) => {
+        const data = messageEvent.data
+        switch (data.type) {
+            case '@DataItems.Author':
+            case '@DataItems.Booklist':
+            case '@DataItems.Genre': Refresh(); break;
+            default:
+        }
     };
 
     $(document).ready(function() {

@@ -5,6 +5,16 @@ using System.Data.Common;
 
 namespace BIRL.Pages;
 
+public static class DataItems
+{
+    public const string DataOwner = "DataOwner";
+    public const string Book = "Book";
+    public const string Author = "Author";
+    public const string Booklist = "Booklist";
+    public const string Genre = "Genre";
+    public const string Configuration = "Configuration";
+}
+
 public class BasePageModel : PageModel
 {
     protected readonly BIRLContext _context;
@@ -26,6 +36,8 @@ public class BasePageModel : PageModel
     public bool IsDirty { get; set; }
 
     public static readonly string[] rowStyle = { "table-primary", "table-secondary" };
+    public static readonly string bc = "DataChanged"; //Broadcast Channel name
+
     public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
     {
         _context = context;

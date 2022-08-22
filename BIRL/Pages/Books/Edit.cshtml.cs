@@ -233,7 +233,7 @@ public class EditModel : BaseBooksPageModel
 
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = "Book", Action = "Updated" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = "Updated" });
 
     }
 }

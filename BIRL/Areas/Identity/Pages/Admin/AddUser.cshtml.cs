@@ -172,6 +172,6 @@ public class AddUserModel : PageModel
             return Page();
         }
 
-        return RedirectToPage("./Index");
+        return LocalRedirect("~/Identity/Admin");
     }
 }

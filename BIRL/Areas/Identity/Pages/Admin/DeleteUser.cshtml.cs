@@ -100,7 +100,7 @@ public class DeleteUserModel : PageModel
             }
         }
 
-        return RedirectToPage("./Index");
+        return LocalRedirect("~/Identity/Admin");
     }
 
 }

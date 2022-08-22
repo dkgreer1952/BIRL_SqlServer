@@ -36,12 +36,12 @@ public class AddLogModel : BasePageModel
         }
 
 
-        return RedirectToPage("/Index");
+        return LocalRedirect("~/");
     }
 
-    public RedirectToPageResult OnPostCancel()
+    public LocalRedirectResult OnPostCancel()
     {
-        return RedirectToPage("/Index");
+        return LocalRedirect("~/");
     }
 
 }

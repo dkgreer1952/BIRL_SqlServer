@@ -5,7 +5,6 @@
     var Action = RouteData.Values["Action"];
 }
 <div>
-    <input type="hidden" name="item_name" id="item_name" value="@Item" />
     <h2 class="text-center">@Item @Action</h2>
 </div>
 @section Scripts {
@@ -13,8 +12,7 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         $(document).ready(function () {
-            var item = $('#item_name').val();
-            bcDataChanged.postMessage({ type: item });
+            bcDataChanged.postMessage({ type: '@Item' });
 
             setTimeout(function () { window.close(); }, 1000);
         });

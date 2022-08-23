@@ -208,29 +208,29 @@
                     dBook["BookID"] = item.BookId.ToString();
                     dBook["OwnerId"] = item.OwnerId;
 
-                    <tr>
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
-                        <td>@item.Title</td>
-                        <td>
-                            @{
+                            <tr>
+                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                                <td>@item.Title</td>
+                                <td>
+                                    @{
                                 if (item.AuthorName != null)
                                 {
                                     string[] arAuthors = item.AuthorName.Split(';', StringSplitOptions.TrimEntries);
 
                                     foreach (string author in arAuthors)
                                     {
-                                        <div>
-                                            @author
-                                        </div>
+                                                        <div>
+                                                            @author
+                                                        </div>
                                     }
                                 }
-                            }
-                        </td>
-                        <td class="hide-sm">@item.FirstPublished</td>
-                        <td>@item.NumLists</td>
-                        <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>
-                        <td class="hide-md">@Html.DisplayFor(m =>@item.Read)</td>
-                    </tr>
+                                    }
+                                </td>
+                                <td class="hide-sm">@item.FirstPublished</td>
+                                <td>@item.NumLists</td>
+                                <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>
+                                <td class="hide-md">@Html.DisplayFor(m =>@item.Read)</td>
+                            </tr>
 
                 }
             }
@@ -243,13 +243,14 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
                 case '@DataItems.Booklist':
-                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.Book':
+                case '@DataItems.Author': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

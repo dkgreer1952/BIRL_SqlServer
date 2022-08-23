@@ -105,12 +105,12 @@
                     {
                         isSame ^= 1;
                     }
-                    <tr class="@BasePageModel.rowStyle[isSame]">
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                        <td>@item.Title</td>
-                        <td>@item.Authorname</td>
-                        <td>@item.Isbn</td>
-                    </tr>
+                            <tr class="@BasePageModel.rowStyle[isSame]">
+                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                                <td>@item.Title</td>
+                                <td>@item.Authorname</td>
+                                <td>@item.Isbn</td>
+                            </tr>
 
                     lastISBN.Clear();
                     lastISBN.Append(item.Isbn);
@@ -126,12 +126,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case 'DataOwner':
-                case 'Book': location.reload(); break;
+                case 'Book':
+                case '@DataItems.Author': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

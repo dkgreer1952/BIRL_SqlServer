@@ -122,14 +122,14 @@
                         isSame ^= 1;
                     }
 
-                    <tr class="@BasePageModel.rowStyle[isSame]">
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                        <td>@item.Title</td>
-                        <td>@item.Authorname</td>
-                        <td class="hide-sm">@item.Edition</td>
-                        <td class="hide-sm">@item.Firstpublished</td>
-                        <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
-                    </tr>
+                            <tr class="@BasePageModel.rowStyle[isSame]">
+                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                                <td>@item.Title</td>
+                                <td>@item.Authorname</td>
+                                <td class="hide-sm">@item.Edition</td>
+                                <td class="hide-sm">@item.Firstpublished</td>
+                                <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
+                            </tr>
 
                     lastTitle.Clear();
                     lastTitle.Append(item.Title);
@@ -146,12 +146,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
-                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.Book':
+                case '@DataItems.Author': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

@@ -134,19 +134,19 @@
                         dBook["OwnerId"] = booklist.OwnerId;
                         dBook["Listid"] = booklist.ListId.ToString();
 
-                        <tr>
-                            <td>
-                                <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
-                            </td>
-                            <td>@booklist.ListName</td>
-                            <td>
-                                <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                            </td>
-                            <td>
-                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                            </td>
-                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
-                        </tr>
+                                <tr>
+                                    <td>
+                                        <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
+                                    </td>
+                                    <td>@booklist.ListName</td>
+                                    <td>
+                                        <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                                    </td>
+                                    <td>
+                                        <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                                    </td>
+                                    <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
+                                </tr>
                     }
                 }
             }
@@ -158,13 +158,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
                 case '@DataItems.Book':
                 case '@DataItems.Booklist': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

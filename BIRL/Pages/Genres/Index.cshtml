@@ -123,12 +123,12 @@
                         dBook["Genreid"] = genre.GenreId.ToString();
                         dBook["OwnerId"] = genre.OwnerId;
 
-                        <tr>
-                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
-                            <td>@genre.GenreName</td>
-                            <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
-                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
-                        </tr>
+                                <tr>
+                                    <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
+                                    <td>@genre.GenreName</td>
+                                    <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
+                                    <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
+                                </tr>
                     }
                 }
             }
@@ -140,12 +140,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
+                case '@DataItems.Book':
                 case '@DataItems.Genre': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

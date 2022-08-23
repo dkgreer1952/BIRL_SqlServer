@@ -118,12 +118,12 @@
                     dAuthor["AuthorID"] = item.AuthorId.ToString();
                     dAuthor["OwnerId"] = item.OwnerId;
 
-                    <tr>
-                        <td>@item.AuthorName</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
-                        <td>@item.NumAcquired</td>
-                        <td>@item.NumRead</td>
-                    </tr>
+                            <tr>
+                                <td>@item.AuthorName</td>
+                                <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
+                                <td>@item.NumAcquired</td>
+                                <td>@item.NumRead</td>
+                            </tr>
                 }
             }
         }
@@ -137,13 +137,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
                 case '@DataItems.Author':
                 case '@DataItems.Book': location.reload(); break;
                 default:
-            }
+            };
         };
 
     </script>

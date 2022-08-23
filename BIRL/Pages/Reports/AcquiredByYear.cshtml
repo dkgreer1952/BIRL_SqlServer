@@ -103,10 +103,10 @@
                     dAcquired["Physical"] = Model.chkPhysical.ToString();
                     dAcquired["OwnerId"] = item.Ownerid;
 
-                    <tr>
-                        <td>@item.Year</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dAcquired" target="_blank" title="View these books">@item.Numbooks</a></td>
-                    </tr>
+                            <tr>
+                                <td>@item.Year</td>
+                                <td><a asp-page="/Books/Index" asp-all-route-data="dAcquired" target="_blank" title="View these books">@item.Numbooks</a></td>
+                            </tr>
                 }
             }
         }
@@ -120,12 +120,12 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
                 case '@DataItems.Book': location.reload(); break;
                 default:
-            }
+            };
         };
 
         function SubmitForm() {

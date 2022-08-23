@@ -185,34 +185,34 @@
                             dAuthor["AuthorId"] = author.AuthorId.ToString();
                             dAuthor["OwnerId"] = author.Ownerid;
 
-                            <tr>
-                                <td>
-                                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
-                                </td>
-                                <td>
-                                    <div class="clearfix">
-                                        <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
-                                        @author.AuthorName
-                                    </div>
-                                </td>
-                                <td class="hide-sm">@author.Born</td>
-                                <td class="hide-sm">@author.Died</td>
-                                <td class="hide-md">
-                                    @{
+                                    <tr>
+                                        <td>
+                                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
+                                        </td>
+                                        <td>
+                                            <div class="clearfix">
+                                                <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                                @author.AuthorName
+                                            </div>
+                                        </td>
+                                        <td class="hide-sm">@author.Born</td>
+                                        <td class="hide-sm">@author.Died</td>
+                                        <td class="hide-md">
+                                            @{
                                         string description = string.Empty;
                                         const int truncate = 255;
                                         if (!string.IsNullOrEmpty(author.Description))
                                         {
                                             description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
+                                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
                                         }
-                                    }
-                                </td>
-                                <td>
-                                    <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
-                                </td>
-                                <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
-                            </tr>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
+                                        </td>
+                                        <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
+                                    </tr>
                         }
                     }
                 }
@@ -228,12 +228,13 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
+            const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
+                case '@DataItems.Book':
                 case '@DataItems.Author': location.reload(); break;
                 default:
-            }
+            };
         };
 
         function CheckBoxClicked() {

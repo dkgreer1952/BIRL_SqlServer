@@ -209,6 +209,7 @@
                                                         <input type="hidden" asp-for="AssignedLists[l].Listid" value="@list.Listid" />
                                                         <input type="hidden" asp-for="AssignedLists[l].ListName" value="@list.ListName" />
                                                         <input type="hidden" asp-for="AssignedLists[l].Description" value="@list.Description">
+                                                        <input type="hidden" asp-for="AssignedLists[l].Ownerid" value="@list.Ownerid">
                                                         <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
@@ -245,6 +246,7 @@
                                                         @genre.GenreName
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreId" value="@genre.GenreId" />
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreName" value="@genre.GenreName" />
+                                                        <input type="hidden" asp-for="AssignedGenres[g].OwnerId" value="@genre.OwnerId" />
                                                     </td>
                                                     <td><button class="btn-trash" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
                                                 </tr>

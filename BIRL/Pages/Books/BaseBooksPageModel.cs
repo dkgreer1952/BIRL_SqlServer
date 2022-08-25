@@ -212,7 +212,7 @@ public class BaseBooksPageModel : BasePageModel
 
         return new AssignedGenresList();
     }
-    protected async Task GetAssignments()
+    protected async Task GetAssignmentsAsync()
     {
         await GetAssignedAuthorsAsync();
         await GetAssignedListsAsync();
@@ -229,7 +229,7 @@ public class BaseBooksPageModel : BasePageModel
 
         //await Task.WhenAll(AssignedAuthorsTask, AssignedListsTask, AssignedGenresTask);
     }
-    private async Task RefreshAssignments()
+    private async Task RefreshAssignmentsAsync()
     {
         for (int i = 0; i < AssignedAuthors.Count; i++)
         {
@@ -605,7 +605,7 @@ public class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostRefresh()
     {
-        await RefreshAssignments();
+        await RefreshAssignmentsAsync();
         await LoadDropListsAsync();
         return Page();
     }

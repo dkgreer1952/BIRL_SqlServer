@@ -40,7 +40,7 @@ public class EditModel : BaseBooksPageModel
         ReadStr = Book?.Read == null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");
 
         //Must load the assignments first...
-        await GetAssignments();
+        await GetAssignmentsAsync();
         //Followed by the drop lists
         await LoadDropListsAsync();
 

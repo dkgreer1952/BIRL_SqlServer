@@ -231,31 +231,49 @@ public class BaseBooksPageModel : BasePageModel
     }
     private async Task RefreshAssignmentsAsync()
     {
+        Author refAuthor;
+
         for (int i = 0; i < AssignedAuthors.Count; i++)
         {
-            var refAuthor = await _context.Authors.FindAsync(AssignedAuthors[i].AuthorId, AssignedAuthors[i].OwnerId);
+            refAuthor = await _context.Authors.FindAsync(AssignedAuthors[i].AuthorId, AssignedAuthors[i].OwnerId);
             if (refAuthor != null)
             {
                 AssignedAuthors[i].AuthorName = refAuthor.AuthorName;
             }
+            else
+            {
+                AssignedAuthors.RemoveAt(i);
+            }
         }
+
+        List refList;
 
         for (int i = 0; i < AssignedLists.Count; i++)
         {
-            var refList = await _context.Lists.FindAsync(AssignedLists[i].Listid, AssignedLists[i].Ownerid);
+            refList = await _context.Lists.FindAsync(AssignedLists[i].Listid, AssignedLists[i].Ownerid);
             if (refList != null)
             {
                 AssignedLists[i].ListName = refList.ListName;
                 AssignedLists[i].Description = refList.Description;
             }
+            else
+            {
+                AssignedLists.RemoveAt(i);
+            }
         }
+
+        Genre refGenre;
 
         for (int i = 0; i < AssignedGenres.Count; i++)
         {
-            var refGenre = await _context.Genres.FindAsync(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId);
+            refGenre = await _context.Genres.FindAsync(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId);
             if (refGenre != null)
             {
                 AssignedGenres[i].GenreName = refGenre.GenreName;
+            }
+            else
+            {
+                AssignedGenres.RemoveAt(i);
             }
         }
 

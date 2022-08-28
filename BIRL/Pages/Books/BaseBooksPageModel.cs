@@ -99,7 +99,7 @@ public class BaseBooksPageModel : BasePageModel
         // Refresh authors dropist
         IQueryable<Author> qryUnassignedAuthors = from a in _context.Authors.AsNoTracking()
                                                   where a.OwnerId.Equals(Book.OwnerId)
-                                                  orderby a.AuthorName.ToLower()
+                                                  orderby a.AuthorName
                                                   select a;
 
         if (AssignedAuthors != null)

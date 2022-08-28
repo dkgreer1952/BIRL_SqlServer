@@ -60,7 +60,7 @@ public class BooksByListsModel : BasePageModel
     {
         IQueryable<BirlBooks> qryReport =
             from b in _context.BirlBooks
-            orderby b.NumLists descending, b.AuthorName.ToLower(), b.Title.ToLower()
+            orderby b.NumLists descending, b.AuthorName, b.Title
             select b;
 
 
@@ -107,14 +107,14 @@ public class BooksByListsModel : BasePageModel
             {
                 ColSort.BookID_Asc_Sort => qryReport.OrderBy(i => i.BookId),
                 ColSort.BookID_Desc_Sort => qryReport.OrderByDescending(i => i.BookId),
-                ColSort.Title_Asc_Sort => qryReport.OrderBy(i => i.Title.ToLower()),
-                ColSort.Title_Desc_Sort => qryReport.OrderByDescending(i => i.Title.ToLower()),
-                ColSort.Author_Asc_Sort => qryReport.OrderBy(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower()),
-                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(i => i.AuthorName.ToLower()).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title.ToLower()),
-                ColSort.Published_Asc_Sort => qryReport.OrderBy(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower()),
-                ColSort.Published_Desc_Sort => qryReport.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower()),
-                ColSort.NumLists_Asc_Sort => qryReport.OrderBy(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower()),
-                ColSort.NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.NumLists).ThenBy(i => i.AuthorName.ToLower()).ThenBy(i => i.Title.ToLower()),
+                ColSort.Title_Asc_Sort => qryReport.OrderBy(i => i.Title),
+                ColSort.Title_Desc_Sort => qryReport.OrderByDescending(i => i.Title),
+                ColSort.Author_Asc_Sort => qryReport.OrderBy(i => i.AuthorName).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title),
+                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(i => i.AuthorName).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title),
+                ColSort.Published_Asc_Sort => qryReport.OrderBy(i => i.FirstPublished).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
+                ColSort.Published_Desc_Sort => qryReport.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
+                ColSort.NumLists_Asc_Sort => qryReport.OrderBy(i => i.NumLists).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
+                ColSort.NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.NumLists).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
                 ColSort.Acquired_Asc_Sort => qryReport.OrderBy(i => i.Acquired).ThenByDescending(i => i.NumLists),
                 ColSort.Acquired_Desc_Sort => qryReport.OrderByDescending(i => i.Acquired).ThenByDescending(i => i.NumLists),
                 ColSort.Read_Asc_Sort => qryReport.OrderBy(i => i.Read).ThenByDescending(i => i.NumLists),

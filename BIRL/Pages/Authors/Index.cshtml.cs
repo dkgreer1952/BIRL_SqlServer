@@ -87,7 +87,7 @@ public class AuthorsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            qryAuthors = qryAuthors.Where(s => s.AuthorName.ToLower().Contains(Search.ToLower()));
+            qryAuthors = qryAuthors.Where(s => s.AuthorName.Contains(Search));
         }
 
         NumAuthors = qryAuthors.Count();
@@ -106,8 +106,8 @@ public class AuthorsModel : BasePageModel
             {
                 ColSort.AuthorID_Asc_Sort => qryAuthors.OrderBy(i => i.AuthorId),
                 ColSort.AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
-                ColSort.Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName.ToLower()),
-                ColSort.Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName.ToLower()),
+                ColSort.Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName),
+                ColSort.Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName),
                 ColSort.Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born),
                 ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born),
                 ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died),

@@ -698,7 +698,7 @@ public class BooksModel : BasePageModel
                     searchBuilder.Replace("'", "''");
                     searchBuilder.Replace("%", "\\%");
 
-                    sbFilter.Append($"lower(title) like '%{searchBuilder.ToString().Trim().ToLower()}%' or lower(authorname) like '%{searchBuilder.ToString().Trim().ToLower()}%'");
+                    sbFilter.Append($"title like '%{searchBuilder.ToString().Trim()}%' or authorname like '%{searchBuilder.ToString().Trim()}%'");
                     i++;
                 }
 

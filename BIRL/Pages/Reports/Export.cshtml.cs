@@ -1191,7 +1191,7 @@ public class ExportModel : BasePageModel
             }
 
             var qrySortBooks = from b in BooksExList
-                               orderby b.AuthorsConcat.ToLower(), b.Title.ToLower()
+                               orderby b.AuthorsConcat, b.Title
                                select b;
 
             return File(Export.ExportXML(qrySortBooks.ToList()), Export.MIMETypes.XMLFile, "Booklist.xml");

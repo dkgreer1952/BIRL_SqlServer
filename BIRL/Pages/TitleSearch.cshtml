@@ -1,4 +1,4 @@
-﻿@page 
+﻿@page
 @model BIRL.Pages.TitleSearchModel
 @{
     ViewData["Title"] = "Title Search";
@@ -71,8 +71,11 @@
                 vertical-align: top;
             }
 
-        thead th a, tbody td a {
+        th button {
             color: inherit;
+            font: inherit;
+            background: transparent;
+            border: none;
         }
     </style>
 
@@ -83,74 +86,76 @@
             <div style="width: 400px;" class="center mt-2">
                 <div class="search mb-1">
                     <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
-                    <button id="btnSearch" class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
+                    <button id="btnSearch" class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
                     <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
                 </div>
                 <div class="search mt-2">
                     <input asp-for="ISBN" type="search" tabindex="3" onfocus="ISBNSearch();" placeholder="ISBN" style="width: 300px;" class="form-control form-control-sm  searchTerm" />
-                    <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
+                    <button class="searchButton bg-primary" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>
-        </form>
-        <div style="overflow: hidden;">
-            <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
-                @{
-                var d1 = new Dictionary<string, string> {
-            {"sortOrder", ""},
-            {"Title", Model.Title},
-            {"Author", Model.Author},
-            {"ISBN", Model.ISBN}
-            };
-            }
-            <thead>
-                <tr>
+            <div style="overflow: hidden;">
+                <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
                     @{
-                        d1["sortOrder"] = @Model.TitleSort;
-                    }
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
-                        <a asp-page="./TitleSearch" asp-all-route-data="d1">Title</a>
-                    </th>
+                    var d1 = new Dictionary<string, string> {
+                {"sortOrder", ""},
+                {"Title", Model.Title},
+                {"Author", Model.Author},
+                {"ISBN", Model.ISBN}
+                };
+                }
+                <thead>
+                    <tr>
+                        @{
+                            d1["sortOrder"] = @Model.TitleSort;
+                        }
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
+                            <button asp-all-route-data="d1">Title</button>
+                        </th>
+                        @{
+                            d1["sortOrder"] = @Model.ISBNSort;
+                        }
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
+                            <button asp-all-route-data="d1">ISBN</button>
+                        </th>
+                        @{
+                            d1["sortOrder"] = @Model.AuthorSort;
+                        }
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
+                            <button asp-all-route-data="d1">Author</button>
+                        </th>
+                        <th>Description</th>
+                        <th>Cover</th>
+                    </tr>
+                </thead>
+                <tbody>
                     @{
-                        d1["sortOrder"] = @Model.ISBNSort;
-                    }
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
-                        <a asp-page="./TitleSearch" asp-all-route-data="d1">ISBN</a>
-                    </th>
-                    @{
-                        d1["sortOrder"] = @Model.AuthorSort;
-                    }
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
-                        <a asp-page="./TitleSearch" asp-all-route-data="d1">Author</a>
-                    </th>
-                    <th>Description</th>
-                    <th>Cover</th>
-                </tr>
-            </thead>
-            <tbody>
-                @{
-                    if (Model.Items != null)
-                    {
-                        foreach (var item in Model.Items)
+                        if (Model.Items != null)
                         {
-                            <tr>
-                                <td>@item.Title</td>
-                                <td>@item.ISBN</td>
-                                <td>@item.Author</td>
-                                <td>@item.Description</td>
-                                <td>
-                                    <span onclick="OpenPreview('@item.Preview_URL');" title="Preview Book" style="cursor: pointer;">
-                                        <img src="@item.Thumbnail_URL" style="border-style:outset;" />
-                                    </span>
-                                </td>
-                            </tr>
+                            for (int i = 0; i < Model.Items.Count; i++)
+                            {
+                                <tr>
+                                    <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" /></td>
+                                    <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" /></td>
+                                    <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" /></td>
+                                    <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" /></td>
+                                    <td>
+                                        <span onclick="OpenPreview('@Model.Items[i].Preview_URL');" title="Preview Book" style="cursor: pointer;">
+                                            <img src="@Model.Items[i].Thumbnail_URL" style="border-style:outset;" />
+                                        </span>
+                                        <input type="hidden" asp-for="Items[i].Preview_URL" />
+                                        <input type="hidden" asp-for="Items[i].Thumbnail_URL" />
+                                    </td>
+                                </tr>
+                            }
                         }
                     }
-                }
-            </tbody>
-        </table>
-    </div>
+                </tbody>
+            </table>
+        </div>
+    </form>
 </div>
 @section Scripts {
     <script>

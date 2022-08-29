@@ -82,16 +82,19 @@
     <partial name="_BasePagePartial" />
     <div>
         <form method="post" id="formTitleSearch">
-            <div style="width: 400px;" class="center mt-2">
-                <div class="search mb-1">
-                    <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" style="width: 300px;" class="form-control form-control-sm searchTerm" />
-                    <button id="btnSearch" class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
+            <div style="width: 300px;" class="center mt-2">
+                <div class="border-thin p-2 rounded">
+                    <div class="search mb-1">
+                        <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control form-control-sm searchTerm" />
+                        <button class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
+                    </div>
+                    <div>
+                        <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
+                    </div>
                 </div>
-                <div>
-                    <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" style="width: 300px;" class="form-control form-control-sm rounded" />
-                </div>
-                <div class="search mt-2">
-                    <input asp-for="ISBN" type="search" tabindex="3" onfocus="ISBNSearch();" placeholder="ISBN" style="width: 300px;" class="form-control form-control-sm  searchTerm" />
+                <hr />
+                <div class="search mt-2 border-thin rounded p-2">
+                    <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control form-control-sm  searchTerm" />
                     <button class="searchButton bg-primary" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>
@@ -136,16 +139,16 @@
                             for (int i = 0; i < Model.Items.Count; i++)
                             {
                                 <tr>
-                                    <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" /></td>
-                                    <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" /></td>
-                                    <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" /></td>
-                                    <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" /></td>
+                                    <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" value="@Model.Items[i].Title" /></td>
+                                    <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" value="@Model.Items[i].ISBN" /></td>
+                                    <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" value="@Model.Items[i].Author" /></td>
+                                    <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" value="@Model.Items[i].Description" /></td>
                                     <td>
                                         <span onclick="OpenPreview('@Model.Items[i].Preview_URL');" title="Preview Book" style="cursor: pointer;">
                                             <img src="@Model.Items[i].Thumbnail_URL" style="border-style:outset;" />
                                         </span>
-                                        <input type="hidden" asp-for="Items[i].Preview_URL" />
-                                        <input type="hidden" asp-for="Items[i].Thumbnail_URL" />
+                                        <input type="hidden" asp-for="Items[i].Preview_URL" value="@Model.Items[i].Preview_URL" />
+                                        <input type="hidden" asp-for="Items[i].Thumbnail_URL" value="@Model.Items[i].Thumbnail_URL" />
                                     </td>
                                 </tr>
                             }

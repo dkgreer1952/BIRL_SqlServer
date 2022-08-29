@@ -59,59 +59,48 @@ public class TitleSearchModel : BasePageModel
     //lccn: Returns results where the text following this keyword is the Library of Congress Control Number.
     //oclc: Returns results where the text following this keyword is the Online Computer Library Center number.
 
-    public async Task<IActionResult> OnGetAsync()
-    {
-        if (Items == null)
-        {
-            return Page();
-        }
-
-        //default query
-        var qryResults = from r in Items
-                         orderby r.Title
-                         select r;
-
-
-        if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
-        {
-            //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
-
-            TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
-            ISBNSort = sortOrder == ColSort.ISBN_Asc_Sort ? ColSort.ISBN_Desc_Sort : ColSort.ISBN_Asc_Sort;
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-
-            qryResults = sortOrder switch
-            {
-                ColSort.Title_Asc_Sort => qryResults.OrderBy(i => i.Title, StringComparer.OrdinalIgnoreCase),
-                ColSort.Title_Desc_Sort => qryResults.OrderByDescending(i => i.Title, StringComparer.OrdinalIgnoreCase),
-                ColSort.Author_Asc_Sort => qryResults.OrderBy(i => i.Author, StringComparer.OrdinalIgnoreCase),
-                ColSort.Author_Desc_Sort => qryResults.OrderByDescending(i => i.Author, StringComparer.OrdinalIgnoreCase),
-                ColSort.ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN),
-                ColSort.ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN),
-                _ => null //Invalid sortOrder parameter
-            };
-        }
-
-        if (qryResults is null)
-        {
-            return NotFound();
-        }
-
-        Items = await Task.FromResult(qryResults.ToList());
-
-        return Page();
-    }
-
-    public async Task<IActionResult> OnPostAsync()
+    public void OnPost()
     {
         //Here if sort column header clicked.
-        return await OnGetAsync();
+
+        if (Items != null)
+        {
+
+            //default query
+            var qryResults = from r in Items
+                             orderby r.Title
+                             select r;
+
+
+            if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
+            {
+                //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
+
+                TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
+                ISBNSort = sortOrder == ColSort.ISBN_Asc_Sort ? ColSort.ISBN_Desc_Sort : ColSort.ISBN_Asc_Sort;
+                AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
+
+                qryResults = sortOrder switch
+                {
+                    ColSort.Title_Asc_Sort => qryResults.OrderBy(i => i.Title, StringComparer.OrdinalIgnoreCase),
+                    ColSort.Title_Desc_Sort => qryResults.OrderByDescending(i => i.Title, StringComparer.OrdinalIgnoreCase),
+                    ColSort.Author_Asc_Sort => qryResults.OrderBy(i => i.Author, StringComparer.OrdinalIgnoreCase),
+                    ColSort.Author_Desc_Sort => qryResults.OrderByDescending(i => i.Author, StringComparer.OrdinalIgnoreCase),
+                    ColSort.ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN),
+                    ColSort.ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN),
+                    _ => qryResults
+                };
+            }
+
+            Items = qryResults.ToList();
+        }
     }
 
 
     public void OnPostTitle()
     {
-        Items = new();
+        Items.Clear();
+
         StringBuilder sbSearch = new();
 
         if (!string.IsNullOrEmpty(Title))
@@ -125,94 +114,97 @@ public class TitleSearchModel : BasePageModel
             sbSearch.Append($"inauthor:{Author.Trim()}");
         }
 
-        BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, sbSearch.ToString(), out string Error);
-
-        if (Error == string.Empty)
+        if (sbSearch.Length > 0)
         {
-            foreach (BookInfo book in Books)
+            BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, sbSearch.ToString(), out string Error);
+
+            if (Error == string.Empty)
             {
-                string Authors = string.Empty;
-
-                if (book.Authors != null)
+                foreach (BookInfo book in Books)
                 {
-                    int a = 0;
+                    string Authors = string.Empty;
 
-                    foreach (string author in book.Authors)
+                    if (book.Authors != null)
                     {
-                        if (a == 0)
-                        {
-                            Authors = author;
-                        }
-                        else
-                        {
-                            Authors += ", " + author;
-                        }
+                        int a = 0;
 
-                        a++;
+                        foreach (string author in book.Authors)
+                        {
+                            if (a == 0)
+                            {
+                                Authors = author;
+                            }
+                            else
+                            {
+                                Authors += ", " + author;
+                            }
+
+                            a++;
+                        }
                     }
+
+                    Items.Add(new SearchResult
+                    {
+                        Title = book.Title,
+                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
+                        Author = Authors,
+                        Description = book.Description,
+                        Thumbnail_URL = book.Thumbnail,
+                        Preview_URL = book.PreviewLink
+                    });
                 }
 
-                Items.Add(new SearchResult
-                {
-                    Title = book.Title,
-                    ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                    Author = Authors,
-                    Description = book.Description,
-                    Thumbnail_URL = book.Thumbnail,
-                    Preview_URL = book.PreviewLink
-                });
+                Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
             }
-
-            Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
         }
     }
 
     public void OnPostISBN()
     {
-        Items = new();
-        StringBuilder sbSearch = new();
+        Items.Clear();
 
-        sbSearch.Append($"isbn:{ISBN}");
-
-        BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, sbSearch.ToString(), out string Error);
-
-        if (Error == string.Empty)
+        if (!string.IsNullOrEmpty(ISBN))
         {
-            foreach (BookInfo book in Books)
+            BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, $"isbn:{ISBN}", out string Error);
+
+            if (Error == string.Empty)
             {
-                string Authors = string.Empty;
-
-                if (book.Authors != null)
+                foreach (BookInfo book in Books)
                 {
-                    int a = 0;
+                    string Authors = string.Empty;
 
-                    foreach (string author in book.Authors)
+                    if (book.Authors != null)
                     {
-                        if (a == 0)
-                        {
-                            Authors = author;
-                        }
-                        else
-                        {
-                            Authors += ", " + author;
-                        }
+                        int a = 0;
 
-                        a++;
+                        foreach (string author in book.Authors)
+                        {
+                            if (a == 0)
+                            {
+                                Authors = author;
+                            }
+                            else
+                            {
+                                Authors += ", " + author;
+                            }
+
+                            a++;
+                        }
                     }
+
+                    Items.Add(new SearchResult
+                    {
+                        Title = book.Title,
+                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
+                        Author = Authors,
+                        Description = book.Description,
+                        Thumbnail_URL = book.Thumbnail,
+                        Preview_URL = book.PreviewLink
+                    });
                 }
 
-                Items.Add(new SearchResult
-                {
-                    Title = book.Title,
-                    ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                    Author = Authors,
-                    Description = book.Description,
-                    Thumbnail_URL = book.Thumbnail,
-                    Preview_URL = book.PreviewLink
-                });
+                Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
             }
-
-            Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

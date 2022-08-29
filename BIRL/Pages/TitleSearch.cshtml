@@ -111,19 +111,19 @@
                 <thead>
                     <tr>
                         @{
-                            d1["sortOrder"] = @Model.TitleSort;
+                            d1["sortOrder"] = Model.TitleSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">Title</button>
                         </th>
                         @{
-                            d1["sortOrder"] = @Model.ISBNSort;
+                            d1["sortOrder"] = Model.ISBNSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">ISBN</button>
                         </th>
                         @{
-                            d1["sortOrder"] = @Model.AuthorSort;
+                            d1["sortOrder"] = Model.AuthorSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">Author</button>
@@ -133,25 +133,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @{
-                        if (Model.Items != null)
+                    @if (Model.Items != null)
+                    {
+                        for (int i = 0; i < Model.Items.Count; i++)
                         {
-                            for (int i = 0; i < Model.Items.Count; i++)
-                            {
-                                <tr>
-                                    <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" value="@Model.Items[i].Title" /></td>
-                                    <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" value="@Model.Items[i].ISBN" /></td>
-                                    <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" value="@Model.Items[i].Author" /></td>
-                                    <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" value="@Model.Items[i].Description" /></td>
-                                    <td>
-                                        <span onclick="OpenPreview('@Model.Items[i].Preview_URL');" title="Preview Book" style="cursor: pointer;">
-                                            <img src="@Model.Items[i].Thumbnail_URL" style="border-style:outset;" />
-                                        </span>
-                                        <input type="hidden" asp-for="Items[i].Preview_URL" value="@Model.Items[i].Preview_URL" />
-                                        <input type="hidden" asp-for="Items[i].Thumbnail_URL" value="@Model.Items[i].Thumbnail_URL" />
-                                    </td>
-                                </tr>
-                            }
+                            <tr>
+                                <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" value="@Model.Items[i].Title" /></td>
+                                <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" value="@Model.Items[i].ISBN" /></td>
+                                <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" value="@Model.Items[i].Author" /></td>
+                                <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" value="@Model.Items[i].Description" /></td>
+                                <td>
+                                    <span onclick="OpenPreview('@Model.Items[i].Preview_URL');" title="Preview Book" style="cursor: pointer;">
+                                        <img src="@Model.Items[i].Thumbnail_URL" style="border-style:outset;" />
+                                    </span>
+                                    <input type="hidden" asp-for="Items[i].Preview_URL" value="@Model.Items[i].Preview_URL" />
+                                    <input type="hidden" asp-for="Items[i].Thumbnail_URL" value="@Model.Items[i].Thumbnail_URL" />
+                                </td>
+                            </tr>
                         }
                     }
                 </tbody>

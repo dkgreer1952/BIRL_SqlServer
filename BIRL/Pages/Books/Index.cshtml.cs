@@ -674,6 +674,10 @@ public class BooksModel : BasePageModel
             //If we have some text in the search box...
             if (!string.IsNullOrEmpty(Search))
             {
+                //In case a search was originated on a page previously used to display the books on a book list,
+                //force the list id back to 0 to remove the Rank column and preclude subsequent errors.
+
+                Listid = 0;
                 StringBuilder sbFilter = new();
 
                 char[] separators = new char[] { '|', ';' };

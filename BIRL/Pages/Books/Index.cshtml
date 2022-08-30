@@ -135,24 +135,21 @@
             <div class="float-end">
                 <form method="post" id="formSearch">
                     <div class="me-3 float-start">
-                    @if (Model.Listid == 0)
-                    {
                         <div class="search mt-2 mb-1">
                             <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                             <button class="searchButton bg-primary" asp-page-handler="Search" title="Find"><i class="fa-solid fa-search"></i></button>
                         </div>
-                    }
-                </div>
-                <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
-                <input type="hidden" asp-for="sortOrder" />
-            </form>
+                    </div>
+                    <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
+                    <input type="hidden" asp-for="sortOrder" />
+                </form>
+            </div>
+            <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded my-1"><i class="fa-solid fa-book me-1"></i>Add Book</a>
+            <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
         </div>
-        <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded my-1"><i class="fa-solid fa-book me-1"></i>Add Book</a>
-        <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
-    </div>
-    <div class="clearfix text-center">
-        <span class="badge bg-info rounded-pill mt-1 float-end hide-sm">@Model.NumBooks Books</span>
-        @{
+        <div class="clearfix text-center">
+            <span class="badge bg-info rounded-pill mt-1 float-end hide-sm">@Model.NumBooks Books</span>
+            @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
                 <span class="badge bg-info rounded-pill mt-1">@Model.FilterDescription</span>

@@ -1,0 +1,101 @@
+﻿@page
+@model BIRL.Pages.Reports.BooksWithoutAuthorsModel
+@{
+    ViewData["Title"] = "Books Without Authors";
+}
+@section styles {
+    <style>
+
+        #tblAuthors th {
+            background: inherit;
+        }
+
+        .the-table {
+            --table-width: 500px; /* Sum of column widths*/
+            --table-height: 500px;
+            width: var(--table-width);
+            height: var(--table-height);
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+        .fixed_headers {
+            margin-top: 20px;
+            width: 100%;
+            max-width: var(--table-width);
+            table-layout: fixed;
+            overflow: scroll;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+            .fixed_headers thead tr {
+                display: block;
+                max-width: var(--table-width);
+                border-bottom: solid black 2px;
+            }
+
+            .fixed_headers tbody {
+                display: block;
+                overflow: auto;
+                height: var(--table-height);
+                width: 100%;
+                vertical-align: text-top;
+            }
+
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+                width: 200px;
+            }
+
+            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+                width: 300px;
+            }
+
+
+            .fixed_headers td {
+                vertical-align: top;
+            }
+
+    </style>
+}
+
+    <div>
+        <h1 class="text-center">Books Without Authors</h1>
+
+        <table id="tblAuthors" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
+            <thead>
+                <tr>
+                    <th>BookID</th>
+                    <th>Title</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td>@book.BookId</td>
+                    <td>@book.Title</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+
+    <script>
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data;
+            switch (data.type) {
+                case '@DataItems.Book':
+                case '@DataItems.DataOwner': location.reload(); break;
+                default:
+            };
+        };
+
+    </script>
+}

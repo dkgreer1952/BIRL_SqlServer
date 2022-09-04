@@ -122,32 +122,11 @@ public class TitleSearchModel : BasePageModel
             {
                 foreach (BookInfo book in Books)
                 {
-                    string Authors = string.Empty;
-
-                    if (book.Authors != null)
-                    {
-                        int a = 0;
-
-                        foreach (string author in book.Authors)
-                        {
-                            if (a == 0)
-                            {
-                                Authors = author;
-                            }
-                            else
-                            {
-                                Authors += ", " + author;
-                            }
-
-                            a++;
-                        }
-                    }
-
                     Items.Add(new SearchResult
                     {
                         Title = book.Title,
-                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                        Author = Authors,
+                        ISBN = book.Isbns != null ? string.Join(", ", book.Isbns) : string.Empty,
+                        Author = book.Authors != null ? string.Join(", ", book.Authors) : string.Empty,
                         Description = book.Description,
                         Thumbnail_URL = book.Thumbnail,
                         Preview_URL = book.PreviewLink
@@ -165,38 +144,17 @@ public class TitleSearchModel : BasePageModel
 
         if (!string.IsNullOrEmpty(ISBN))
         {
-            BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, $"isbn:{ISBN}", out string Error);
+            BookInfo[] Books = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, BIRL_Lib.ISBN.StripISBN(ISBN), out string Error);
 
             if (Error == string.Empty)
             {
                 foreach (BookInfo book in Books)
                 {
-                    string Authors = string.Empty;
-
-                    if (book.Authors != null)
-                    {
-                        int a = 0;
-
-                        foreach (string author in book.Authors)
-                        {
-                            if (a == 0)
-                            {
-                                Authors = author;
-                            }
-                            else
-                            {
-                                Authors += ", " + author;
-                            }
-
-                            a++;
-                        }
-                    }
-
                     Items.Add(new SearchResult
                     {
                         Title = book.Title,
-                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                        Author = Authors,
+                        ISBN = book.Isbns != null ? string.Join(", ", book.Isbns) : string.Empty,
+                        Author = book.Authors != null ? string.Join(", ", book.Authors) : string.Empty,
                         Description = book.Description,
                         Thumbnail_URL = book.Thumbnail,
                         Preview_URL = book.PreviewLink

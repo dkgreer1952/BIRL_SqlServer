@@ -99,7 +99,6 @@
                     <div class="search">
                         <input asp-for="Search" placeholder="Author Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                         <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
-                        <span class="badge bg-info rounded-pill ms-2 mt-1 py-2 hide-sm">@Model.NumAuthors Authors</span>
                     </div>
                 </div>
                 <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
@@ -117,6 +116,7 @@
                     <input type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
                     <span>Refs Only</span>
                 </label>
+                <span class="badge bg-info rounded-pill hide-md">@Model.NumAuthors Authors</span>
             </form>
             <table id="tblAuthorsHeader" class="text-primary authors">
                 <thead>

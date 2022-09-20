@@ -6,9 +6,9 @@
     const string labelclass = "form-label col-form-label-sm label-bold text-dark";
 }
 <partial name="_BasePagePartial" />
-<div style="max-width:350px;" class="center ">
+<div style="max-width:600px;" class="center ">
     <div class="clearfix">
-        <span style="font-size: smaller; float: right;">Modified: @Model.genre?.Moddate?.ToString("g")<br />Created: @Model.genre?.CreateDate?.ToString("g")</span>
+        <vc:date-time-info create-date="@Model.genre?.CreateDate" mod-date="@Model.genre?.Moddate"></vc:date-time-info>
     </div>
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />

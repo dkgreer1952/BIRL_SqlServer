@@ -9,7 +9,7 @@
         @if (@Model.Mode == "Edit")
         {
             <div class="clearfix">
-                <span style="font-size: smaller; float: right;">Modified: @Model.booklist?.Moddate?.ToString("g")<br>Created: @Model.booklist?.CreateDate?.ToString("g")</span>
+                <vc:date-time-info create-date="@Model.booklist?.CreateDate" mod-date="@Model.booklist?.Moddate"></vc:date-time-info>
             </div>
             <div class="row">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

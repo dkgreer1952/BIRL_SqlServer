@@ -60,10 +60,8 @@
 	<ItemGroup>
 		<Folder Include="Areas\Identity\Data\Migrations\" />
 		<Folder Include="Database\" />
-		<Folder Include="ViewComponents\" />
 		<Folder Include="Pages\Configuration\" />
 		<Folder Include="Pages\Genres\" />
-		<Folder Include="Views\Shared\Components\DateTimeInfo\" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -12,7 +12,7 @@
             <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
             @if (Model.Mode.Equals("Edit"))
             {
-                <vc:date-time-info create-date="@Model.Book?.CreateDate" mod-date="@Model.Book?.ModDate"></vc:date-time-info>
+                <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">Modified: @Model.Book.ModDate?.ToString("g")<br />Created: @Model.Book.CreateDate?.ToString("g")</span>
             }
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />

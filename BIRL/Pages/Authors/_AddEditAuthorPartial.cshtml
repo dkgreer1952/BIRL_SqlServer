@@ -3,10 +3,6 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm label-bold text-muted";
 }
-@if (@Model.Mode == "Edit")
-{
-    <vc:date-time-info create-date="@Model.Author?.CreateDate" mod-date="@Model.Author?.Moddate"></vc:date-time-info>
-}
 <div style="max-width:520px;" class="container-fluid center text-primary">
     <form method="post">
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
@@ -14,6 +10,11 @@
         {
             <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
             <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
+            <div class="clearfix">
+                <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
+                    Modified: @Model.Author?.Moddate?.ToString("g")<br>Created: @Model.Author?.CreateDate?.ToString("g")
+                </span>
+            </div>
             <div class="row">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {

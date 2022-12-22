@@ -14,7 +14,7 @@ public class AuthorItem
     public int NumBooks { get; set; }
 }
 
-public class AuthorsModel : BasePageModel
+public partial class AuthorsModel : BasePageModel
 {
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
@@ -64,6 +64,10 @@ public class AuthorsModel : BasePageModel
     {
         return await OnGetAsync();
     }
+
+    [GeneratedRegex("\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]")]
+    private static partial Regex RegexReferences();
+
     public async Task<IActionResult> OnGetAsync()
     {
         //Define default query
@@ -133,12 +137,10 @@ public class AuthorsModel : BasePageModel
             * so fetch all records having a Description first and convert to a List,
             * then filter the List using a regular expression.
             */
-            Regex search = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
+            Regex search = RegexReferences();
 
             AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
                 .FindAll(a => search.Matches(a.Description).Count > 0);
-
-            //AuthorList = AuthorList.FindAll(a => search.Matches(a.Description).Count > 0);
 
             NumAuthors = AuthorList.Count;
         }
@@ -155,4 +157,5 @@ public class AuthorsModel : BasePageModel
 
         return Page();
     }
+
 }

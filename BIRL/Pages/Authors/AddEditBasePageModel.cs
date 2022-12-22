@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BIRL.Pages.Authors;
 
-public class AddEditBasePageModel : BasePageModel
+public partial class AddEditBasePageModel : BasePageModel
 {
 
     [BindProperty(SupportsGet = true)]
@@ -16,6 +16,13 @@ public class AddEditBasePageModel : BasePageModel
     public bool DescriptionChanged { get; set; }
 
     public string Mode;
+
+    [GeneratedRegex("\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]")]
+    private static partial Regex RegexReferences();
+
+    [GeneratedRegex("\"[^\"]+\"")]
+    private static partial Regex RegexQuotes();
+
 
     public AddEditBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
@@ -32,8 +39,8 @@ public class AddEditBasePageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        Regex searchReferences = new(@"\[(\d)+\]|\[[a-z]\]|\[citation needed\]");
-        Regex searchQuotes = new("\"[^\"]+\""); //Everything between quotes
+        Regex searchReferences = RegexReferences();
+        Regex searchQuotes = RegexQuotes(); //Everything between quotes
 
         var quotes = searchQuotes.Matches(Author.Description); //Get the quotes
 

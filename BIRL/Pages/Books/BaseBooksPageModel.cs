@@ -28,7 +28,7 @@ public class Booklist
 }
 
 [BindProperties]
-public class BaseBooksPageModel : BasePageModel
+public partial class BaseBooksPageModel : BasePageModel
 {
     public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
@@ -88,6 +88,13 @@ public class BaseBooksPageModel : BasePageModel
     #endregion
 
     #region Methods
+
+    [GeneratedRegex("[“”]")]
+    private static partial Regex MyRegex();
+
+    [GeneratedRegex("[`‘’]")]
+    private static partial Regex MyRegex1();
+
     private class UnassignedAuthorsList { }
     private class UnassignedListsList { }
     private class UnassignedGenresList { }
@@ -280,7 +287,7 @@ public class BaseBooksPageModel : BasePageModel
     }
     protected string ProcessTitle(in string title)
     {
-        return Regex.Replace(Regex.Replace(StringOps.CompactWhitespace(title), @"[`‘’]", "'"), @"[“”]", "\"");
+        return MyRegex().Replace(MyRegex1().Replace(StringOps.CompactWhitespace(title), "'"), "\"");
     }
 
     #endregion
@@ -627,6 +634,7 @@ public class BaseBooksPageModel : BasePageModel
         await LoadDropListsAsync();
         return Page();
     }
+
 
     #endregion
 

@@ -39,10 +39,7 @@ public partial class AddEditBasePageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        Regex searchReferences = RegexReferences();
-        Regex searchQuotes = RegexQuotes(); //Everything between quotes
-
-        var quotes = searchQuotes.Matches(Author.Description); //Get the quotes
+        var quotes = RegexQuotes().Matches(Author.Description); //Get the quotes
 
         if (quotes.Count > 0) //We got some
         {
@@ -63,11 +60,11 @@ public partial class AddEditBasePageModel : BasePageModel
 
             string NoQuotes = description.ToString();
 
-            if (searchReferences.Matches(NoQuotes).Count > 0)
+            if (RegexReferences().Matches(NoQuotes).Count > 0)
             {
                 //Delete references from what remains
 
-                StringBuilder description2 = new(searchReferences.Replace(NoQuotes, string.Empty));
+                StringBuilder description2 = new(RegexReferences().Replace(NoQuotes, string.Empty));
 
                 //Now put the quoted strings back in
 
@@ -86,9 +83,9 @@ public partial class AddEditBasePageModel : BasePageModel
                 SetDirty();
             }
         }
-        else if (searchReferences.Matches(Author.Description).Count > 0) //No quoted strings, but there are references
+        else if (RegexReferences().Matches(Author.Description).Count > 0) //No quoted strings, but there are references
         {
-            Author.Description = searchReferences.Replace(Author.Description, string.Empty);
+            Author.Description = RegexReferences().Replace(Author.Description, string.Empty);
 
             DescriptionChanged = true;
 

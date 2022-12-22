@@ -231,6 +231,26 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
 
+    // AllowedCharacters = @"'\-/&\s\d\w" in the pattern strings below
+
+    [GeneratedRegex("\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistIntersect();
+
+    [GeneratedRegex("\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistIn();
+
+    [GeneratedRegex("\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistNotIn();
+
+    [GeneratedRegex("\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreIntersect();
+
+    [GeneratedRegex("\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreIn();
+
+    [GeneratedRegex("\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreNotIn();
+
     static public class ColSort
     {
         public const string BookID_Asc_Sort = "BookID_Asc_Sort";
@@ -351,20 +371,9 @@ public partial class BooksModel : BasePageModel
         //In each of these cases, an algorithm is applied to finally produce a BOOKID IN (id1, id2,...)
         //style SQL query that is passed to the dataset for display in the view.
 
-        const string AllowedCharacters = @"'\-/&\s\d\w";
-
-        Regex BooklistIntersect = new(@$"\bbooklist\b\s+\bintersect\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)+?\)", RegexOptions.IgnoreCase);
-        Regex BooklistIn = new(@$"\bbooklist\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
-        Regex BooklistNotIn = new(@$"\bbooklist\b\s+\bnot\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
-
-        Regex GenreIntersect = new(@$"\bgenre\b\s+\bintersect\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)+?\)", RegexOptions.IgnoreCase);
-        Regex GenreIn = new(@$"\bgenre\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
-        Regex GenreNotIn = new(@$"\bgenre\b\s+\bnot\b\s+\bin\b\s*\(\s*[{AllowedCharacters}]+(?:\s*,\s*[{AllowedCharacters}]+)*?\)", RegexOptions.IgnoreCase);
-
         Regex searchParens = RegexSearchParens();
 
-
-        if (BooklistIntersect.IsMatch(filter))
+        if (RegexBooklistIntersect().IsMatch(filter))
         {
             string Booklists = searchParens.Match(filter).Value[1..^1];
 
@@ -387,7 +396,7 @@ public partial class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (BooklistIn.IsMatch(filter))
+        else if (RegexBooklistIn().IsMatch(filter))
         {
             string Booklists = searchParens.Match(filter).Value[1..^1];
 
@@ -409,7 +418,7 @@ public partial class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (BooklistNotIn.IsMatch(filter))
+        else if (RegexBooklistNotIn().IsMatch(filter))
         {
             string Booklists = searchParens.Match(filter).Value[1..^1];
 
@@ -434,7 +443,7 @@ public partial class BooksModel : BasePageModel
             result = sbSelect.ToString();
 
         }
-        else if (GenreIntersect.IsMatch(filter))
+        else if (RegexGenreIntersect().IsMatch(filter))
         {
             string Genres = searchParens.Match(filter).Value[1..^1];
 
@@ -457,7 +466,7 @@ public partial class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (GenreIn.IsMatch(filter))
+        else if (RegexGenreIn().IsMatch(filter))
         {
             string Genres = searchParens.Match(filter).Value[1..^1];
 
@@ -479,7 +488,7 @@ public partial class BooksModel : BasePageModel
 
             result = sbSelect.ToString();
         }
-        else if (GenreNotIn.IsMatch(filter))
+        else if (RegexGenreNotIn().IsMatch(filter))
         {
             string Genres = searchParens.Match(filter).Value[1..^1];
 

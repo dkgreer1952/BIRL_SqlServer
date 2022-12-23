@@ -231,24 +231,24 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
 
-    // AllowedCharacters = @"'\-/&\s\d\w" in the pattern strings below
+    const string AllowedCharacters = @"'\-/&\s\d\w"; // in the pattern strings below
 
-    [GeneratedRegex("\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIntersect();
 
-    [GeneratedRegex("\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIn();
 
-    [GeneratedRegex("\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistNotIn();
 
-    [GeneratedRegex("\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreIntersect();
 
-    [GeneratedRegex("\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreIn();
 
-    [GeneratedRegex("\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*['\\-/&\\s\\d\\w]+(?:\\s*,\\s*['\\-/&\\s\\d\\w]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
     static public class ColSort

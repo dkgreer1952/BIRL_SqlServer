@@ -622,7 +622,7 @@ public partial class BooksModel : BasePageModel
 
         await _context.SaveChangesAsync();
 
-        return await OnGetAsync();
+        return LocalRedirect("~/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }
     public async Task<IActionResult> OnGetAsync()
     {

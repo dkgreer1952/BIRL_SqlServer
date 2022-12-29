@@ -263,6 +263,8 @@ public partial class BooksModel : BasePageModel
         public const string Genre_Desc_Sort = "Genre_Desc_Sort";
         public const string Published_Asc_Sort = "Published_Asc_Sort";
         public const string Published_Desc_Sort = "Published_Desc_Sort";
+        public const string Lists_Asc_Sort = "Lists_Asc_Sort";
+        public const string Lists_Desc_Sort = "Lists_Desc_Sort";
         public const string Hardcover_Asc_Sort = "Hardcover_Asc_Sort";
         public const string Hardcover_Desc_Sort = "Hardcover_Desc_Sort";
         public const string Paperback_Asc_Sort = "Paperback_Asc_Sort";
@@ -284,6 +286,7 @@ public partial class BooksModel : BasePageModel
     public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
     public string GenreSort { get; set; } = ColSort.Genre_Asc_Sort;
     public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
+    public string ListsSort { get; set; } = ColSort.Lists_Desc_Sort;
     public string HardcoverSort { get; set; } = ColSort.Hardcover_Asc_Sort;
     public string PaperbackSort { get; set; } = ColSort.Paperback_Asc_Sort;
     public string KindleSort { get; set; } = ColSort.Kindle_Asc_Sort;
@@ -846,6 +849,7 @@ public partial class BooksModel : BasePageModel
                 AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
                 GenreSort = sortOrder == ColSort.Genre_Asc_Sort ? ColSort.Genre_Desc_Sort : ColSort.Genre_Asc_Sort;
                 PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
+                ListsSort = sortOrder == ColSort.Lists_Asc_Sort ? ColSort.Lists_Desc_Sort : ColSort.Lists_Asc_Sort;
                 HardcoverSort = sortOrder == ColSort.Hardcover_Asc_Sort ? ColSort.Hardcover_Desc_Sort : ColSort.Hardcover_Asc_Sort;
                 PaperbackSort = sortOrder == ColSort.Paperback_Asc_Sort ? ColSort.Paperback_Desc_Sort : ColSort.Paperback_Asc_Sort;
                 KindleSort = sortOrder == ColSort.Kindle_Asc_Sort ? ColSort.Kindle_Desc_Sort : ColSort.Kindle_Asc_Sort;
@@ -876,6 +880,10 @@ public partial class BooksModel : BasePageModel
                         Sort = GetSort("PUBLISHED", "ASC"); break;
                     case ColSort.Published_Desc_Sort:
                         Sort = GetSort("PUBLISHED", "DESC"); break;
+                    case ColSort.Lists_Asc_Sort:
+                        Sort = GetSort("LISTS", "ASC"); break;
+                    case ColSort.Lists_Desc_Sort:
+                        Sort = GetSort("LISTS", "DESC"); break;
                     case ColSort.Hardcover_Asc_Sort:
                         Sort = GetSort("HARDCOVER", "ASC"); break;
                     case ColSort.Hardcover_Desc_Sort:

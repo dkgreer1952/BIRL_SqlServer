@@ -125,6 +125,22 @@ public static class SeedData
                 new Birlconfig
                 {
                     Configcategory = SortCat,
+                    ConfigKey = "LISTS",
+                    ConfigValue = "NUMLISTS, AUTHORNAME, TITLE",
+                    OwnerId = TemplateOwner,
+                    Sortdir = Asc
+                },
+                new Birlconfig
+                {
+                    Configcategory = SortCat,
+                    ConfigKey = "LISTS",
+                    ConfigValue = "NUMLISTS desc, AUTHORNAME, TITLE",
+                    OwnerId = TemplateOwner,
+                    Sortdir = Desc
+                },
+                new Birlconfig
+                {
+                    Configcategory = SortCat,
                     ConfigKey = "HARDCOVER",
                     ConfigValue = "HARDCOVER desc, PAPERBACK desc, KINDLE desc, NOOK DESC, AUTHORNAME, ACQUIRED",
                     OwnerId = TemplateOwner,

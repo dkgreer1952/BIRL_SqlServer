@@ -14,7 +14,7 @@ namespace BIRL.Pages.Reports
         public void OnGet()
         {
             var qryAuthorsWithoutBooks = from a in _context.Authors
-                                         .Where(a => a.OwnerId == DataOwner).OrderBy(a => a.AuthorName)
+                                         .Where(a => a.OwnerId == DataOwner).OrderByDescending(a => a.AuthorId)
                                          .Include(l => l.BooksAuthorsLinks)
                                          .Where(l => l.BooksAuthorsLinks.Count == 0)
                                          select a;

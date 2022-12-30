@@ -110,28 +110,28 @@
     </style>
 
 }
-    <partial name="_BasePagePartial" />
-    <div>
-        <form method="post" id="formTitleSearch">
-            <div style="width: 300px;" class="center mt-2">
-                <div class="border-thin p-2 rounded">
-                    <div class="search mb-1">
-                        <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control form-control-sm searchTerm" />
-                        <button class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
-                    </div>
-                    <div>
-                        <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
-                    </div>
+<partial name="_BasePagePartial" />
+<div>
+    <form method="post" id="formTitleSearch">
+        <div style="width: 300px;" class="center mt-2">
+            <div class="border-thin p-2 rounded">
+                <div class="search mb-1">
+                    <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control form-control-sm searchTerm" />
+                    <button class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
-                <h5>or</h5>
-                <div class="search mt-2 border-thin rounded p-2">
-                    <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control form-control-sm  searchTerm" />
-                    <button class="searchButton bg-primary" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
+                <div>
+                    <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
                 </div>
             </div>
-            <div style="overflow: hidden;">
-                <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
-                    @{
+            <h5>or</h5>
+            <div class="search mt-2 border-thin rounded p-2">
+                <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control form-control-sm  searchTerm" />
+                <button class="searchButton bg-primary" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
+            </div>
+        </div>
+        <div style="overflow: hidden;">
+            <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
+                @{
                     var d1 = new Dictionary<string, string> {
                 {"sortOrder", ""},
                 {"Title", Model.Title},
@@ -144,19 +144,19 @@
                         @{
                             d1["sortOrder"] = Model.TitleSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">Title</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.ISBNSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">ISBN</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.AuthorSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
+                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
                             <button asp-all-route-data="d1" title="Toggle Sort">Author</button>
                         </th>
                         <th>Description</th>

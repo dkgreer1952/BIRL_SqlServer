@@ -78,29 +78,29 @@
 
     </style>
 }
-    <div class="genre-table">
-        <div class="fixed">
-            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
-            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
-            <table class="text-primary genre-table">
-                <tr>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
-                    </th>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
-                    </th>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
-                    </th>
-                    <th></th>
-                </tr>
-            </table>
-        </div>
-        <div class="scroll-area">
-            <partial name="_BasePagePartial" />
-            <table id="tblGenres" style="width: 450px;" class="table table-sm table-primary table-striped genre-table">
-                @{
+<div class="genre-table">
+    <div class="fixed">
+        <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
+        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
+        <table class="text-primary genre-table">
+            <tr>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
+                </th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table id="tblGenres" style="width: 450px;" class="table table-sm table-primary table-striped genre-table">
+            @{
                 if (Model.genres != null)
                 {
                     var dGenre = new Dictionary<string, string> {
@@ -123,12 +123,12 @@
                         dBook["Genreid"] = genre.GenreId.ToString();
                         dBook["OwnerId"] = genre.OwnerId;
 
-                                <tr>
-                                    <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
-                                    <td>@genre.GenreName</td>
-                                    <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
-                                    <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
-                                </tr>
+                        <tr>
+                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
+                            <td>@genre.GenreName</td>
+                            <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
+                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>
+                        </tr>
                     }
                 }
             }

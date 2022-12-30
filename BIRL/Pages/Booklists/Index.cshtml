@@ -84,34 +84,34 @@
 
     </style>
 }
-    <div class="booklist">
-        <div class="fixed  border-primary ">
-            <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumLists Booklists</span>
-            <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                <i class="fa-solid fa-clipboard-list"></i> Add Book List
-            </a>
-            <table ID="tblBookListHeader" class="text-primary center booklist">
-                <tr class="">
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
-                    </th>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.ListName_Asc_Sort, IndexModel.ColSort.ListName_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
-                    </th>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
-                    </th>
-                    <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
-                    </th>
-                    <th></th>
-                </tr>
-            </table>
-        </div>
-        <div class="scroll-area">
-            <partial name="_BasePagePartial" />
-            <table ID="tblBookList" class="table table-sm table-primary table-striped">
-                @{
+<div class="booklist">
+    <div class="fixed  border-primary ">
+        <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumLists Booklists</span>
+        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+            <i class="fa-solid fa-clipboard-list"></i> Add Book List
+        </a>
+        <table ID="tblBookListHeader" class="text-primary center booklist">
+            <tr class="">
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.ListName_Asc_Sort, IndexModel.ColSort.ListName_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
+                </th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <partial name="_BasePagePartial" />
+        <table ID="tblBookList" class="table table-sm table-primary table-striped">
+            @{
                 if (Model.booklists != null)
                 {
                     var dBooklist = new Dictionary<string, string> {
@@ -134,19 +134,19 @@
                         dBook["OwnerId"] = booklist.OwnerId;
                         dBook["Listid"] = booklist.ListId.ToString();
 
-                                <tr>
-                                    <td>
-                                        <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
-                                    </td>
-                                    <td>@booklist.ListName</td>
-                                    <td>
-                                        <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                                    </td>
-                                    <td>
-                                        <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                                    </td>
-                                    <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
-                                </tr>
+                        <tr>
+                            <td>
+                                <a asp-page="./Edit" asp-all-route-data="dBooklist" target="_blank" title="Edit">@booklist.ListId</a>
+                            </td>
+                            <td>@booklist.ListName</td>
+                            <td>
+                                <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                            </td>
+                            <td>
+                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                            </td>
+                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
+                        </tr>
                     }
                 }
             }

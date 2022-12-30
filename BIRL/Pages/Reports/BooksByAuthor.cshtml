@@ -73,38 +73,38 @@
     </style>
 
 }
-    <div class="fixed-headers  border-primary">
-        <div class="the-table">
-            <form method="post" id="theForm" class="float-end">
-                <input type="image" asp-page-handler="Export" class="ExcelButton hide-sm" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
-            </form>
-            <h3 class="text-center text-primary">Books by Author Report</h3>
-            <div class="text-center">
-                <span id="lblNumAuthors" class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
-            </div>
+<div class="fixed-headers  border-primary">
+    <div class="the-table">
+        <form method="post" id="theForm" class="float-end">
+            <input type="image" asp-page-handler="Export" class="ExcelButton hide-sm" src="~/images/Excel.ico" style="height:32px;" title="Export to Excel" />
+        </form>
+        <h3 class="text-center text-primary">Books by Author Report</h3>
+        <div class="text-center">
+            <span id="lblNumAuthors" class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
         </div>
-        <table class="table table-sm the-table text-primary mb-0">
-            <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Alpha, Model.sortOrder, BooksByAuthorModel.ColSort.Author_Asc_Sort, BooksByAuthorModel.ColSort.Author_Desc_Sort)>
-                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.AuthorSort">Author</a>
-                </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Books_Asc_Sort, BooksByAuthorModel.ColSort.Books_Desc_Sort)>
-                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.BooksSort">Books</a>
-                </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Have_Asc_Sort, BooksByAuthorModel.ColSort.Have_Desc_Sort)>
-                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.HaveSort">Have</a>
-                </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Numeric, Model.sortOrder, BooksByAuthorModel.ColSort.Read_Asc_Sort, BooksByAuthorModel.ColSort.Read_Desc_Sort)>
-                    <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
-                </th>
-                <th></th>
-            </tr>
-        </table>
     </div>
-    <div class="scroll-area">
-        <partial name="_BasePagePartial" />
-        <table id="tblReport" class="table table-sm table-primary table-striped table-borderless the-table">
-            @{
+    <table class="table table-sm the-table text-primary mb-0">
+        <tr>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.ColSort.Author_Asc_Sort, BooksByAuthorModel.ColSort.Author_Desc_Sort)>
+                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.AuthorSort">Author</a>
+            </th>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.ColSort.Books_Asc_Sort, BooksByAuthorModel.ColSort.Books_Desc_Sort)>
+                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.BooksSort">Books</a>
+            </th>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.ColSort.Have_Asc_Sort, BooksByAuthorModel.ColSort.Have_Desc_Sort)>
+                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.HaveSort">Have</a>
+            </th>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.ColSort.Read_Asc_Sort, BooksByAuthorModel.ColSort.Read_Desc_Sort)>
+                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
+            </th>
+            <th></th>
+        </tr>
+    </table>
+</div>
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
+    <table id="tblReport" class="table table-sm table-primary table-striped table-borderless the-table">
+        @{
             if (Model.Items != null)
             {
                 var dAuthor = new Dictionary<string, string>
@@ -118,12 +118,12 @@
                     dAuthor["AuthorID"] = item.AuthorId.ToString();
                     dAuthor["OwnerId"] = item.OwnerId;
 
-                            <tr>
-                                <td>@item.AuthorName</td>
-                                <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
-                                <td>@item.NumAcquired</td>
-                                <td>@item.NumRead</td>
-                            </tr>
+                    <tr>
+                        <td>@item.AuthorName</td>
+                        <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
+                        <td>@item.NumAcquired</td>
+                        <td>@item.NumRead</td>
+                    </tr>
                 }
             }
         }

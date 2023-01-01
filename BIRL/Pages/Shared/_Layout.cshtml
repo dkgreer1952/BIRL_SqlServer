@@ -12,25 +12,21 @@
         <script defer src="~/lib/fonts/js/all.js"></script>
     </environment>
     <environment include="Staging">
-        <link rel="stylesheet" href="~/lib/fonts/css/all.min.css" asp-append-version="true" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.2.3/dist/pulse/bootstrap.min.css" asp-append-version="true"
               integrity="sha256-KBf9OtYoavKgz0wjyNVHEPdKWpAFlcFS++z+BGGTW+0="
               crossorigin="anonymous"
               asp-fallback-href="~/lib/bootstrap/dist/css/bootstrap.min.css"
               asp-fallback-test-class="sr-only" asp-fallback-test-property="position" asp-fallback-test-value="absolute" />
-
-        <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
-        <script defer src="~/lib/fonts/js/all.min.js"></script>
     </environment>
     <environment include="Production">
-        <link href="~/lib/fonts/css/all.min.css" rel="stylesheet" asp-append-version="true" />
-
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.2.3/dist/spacelab/bootstrap.min.css" asp-append-version="true"
               integrity="sha256-OSaKKgxp4MKyV04Q0kjXJ/T84VSrmEY6tFtQeM7NRH8="
               crossorigin="anonymous"
               asp-fallback-href="~/lib/bootstrap/dist/css/bootstrap.min.css"
               asp-fallback-test-class="sr-only" asp-fallback-test-property="position" asp-fallback-test-value="absolute" />
-
+    </environment>
+    <environment exclude="Development">
+        <link href="~/lib/fonts/css/all.min.css" rel="stylesheet" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.min.js"></script>
     </environment>

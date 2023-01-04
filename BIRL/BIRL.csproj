@@ -31,6 +31,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Content Remove="wwwroot\css\cerulean.css" />
+	  <Content Remove="wwwroot\css\pulse.css" />
+	  <Content Remove="wwwroot\css\spacelab.css" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Content Include="Book-Stack.ico" />
 	</ItemGroup>
 
@@ -58,6 +64,12 @@
 		<Folder Include="Database\" />
 		<Folder Include="Pages\Configuration\" />
 		<Folder Include="Pages\Genres\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\css\cerulean.css" />
+	  <None Include="wwwroot\css\pulse.css" />
+	  <None Include="wwwroot\css\spacelab.css" />
 	</ItemGroup>
 
 	<ItemGroup>

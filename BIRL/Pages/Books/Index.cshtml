@@ -280,22 +280,12 @@
             {"OwnerId", "" }
             };
 
-                    var dAuthor = new Dictionary<string, string>
-            {
-            {"AuthorID", "" },
-            {"OwnerId", "" }
-            };
-
-                    var dGenre = new Dictionary<string, string>
-            {
-            {"Genreid", "" },
-            {"OwnerId", "" }
-            };
-
                     foreach (var book in Model.books)
                     {
                         dBook["BookID"] = book.Bookid.ToString();
                         dBook["OwnerId"] = book.Ownerid;
+                        dBook["AuthorID"] = "";
+                        dBook["Genreid"] = "";
 
                         <tr>
                             <td>
@@ -326,11 +316,12 @@
                                 {
                                     foreach (var author in book.Authors)
                                     {
-                                        dAuthor["AuthorID"] = author.AuthorID.ToString();
-                                        dAuthor["OwnerId"] = author.Owner;
+                                        dBook["BookID"] = "";
+                                        dBook["AuthorID"] = author.AuthorID.ToString();
+                                        dBook["Genreid"] = "";
                                         <div class="clearfix">
                                             <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
-                                            <a asp-page="./Index" asp-all-route-data="dAuthor" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
                                         </div>
                                     }
                                 }
@@ -340,10 +331,11 @@
                                 {
                                     foreach (var genre in book.Genres)
                                     {
-                                        dGenre["Genreid"] = genre.GenreID.ToString();
-                                        dGenre["OwnerId"] = genre.Owner;
+                                        dBook["BookID"] = "";
+                                        dBook["AuthorID"] = "";
+                                        dBook["Genreid"] = genre.GenreID.ToString();
                                         <div>
-                                            <a asp-page="./Index" asp-all-route-data="dGenre" target="_blank" title="Books with this genre">@genre.GenreName</a>
+                                            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
                                         </div>
                                     }
                                 }
@@ -378,6 +370,11 @@
                                     @book.Lists[0].Rank
                                 }
                             </td>
+                            @{
+                                dBook["BookID"] = book.Bookid.ToString();
+                                dBook["AuthorID"] = "";
+                                dBook["Genreid"] = "";
+                            }
                             <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
                         </tr>
                     }

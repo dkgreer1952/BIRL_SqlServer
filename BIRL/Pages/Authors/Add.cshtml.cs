@@ -1,6 +1,6 @@
 namespace BIRL.Pages.Authors;
 
-public class AddModel : AddEditBasePageModel
+public class AddModel : BaseAuthorsPageModel
 {
     public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {

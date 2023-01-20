@@ -4,7 +4,7 @@ using System.Text;
 
 namespace BIRL.Pages.Authors;
 
-public partial class AddEditBasePageModel : BasePageModel
+public partial class BaseAuthorsPageModel : BasePageModel
 {
 
     [BindProperty(SupportsGet = true)]
@@ -24,7 +24,7 @@ public partial class AddEditBasePageModel : BasePageModel
     private static partial Regex RegexQuotes();
 
 
-    public AddEditBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
     }
 

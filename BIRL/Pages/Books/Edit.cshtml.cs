@@ -76,7 +76,10 @@ public class EditModel : BaseBooksPageModel
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
 
-        Book.Isbn = Book.Isbn.Trim();
+        if (Book.Isbn != null)
+        {
+            Book.Isbn = Book.Isbn.Trim();
+        }
 
         try
         {

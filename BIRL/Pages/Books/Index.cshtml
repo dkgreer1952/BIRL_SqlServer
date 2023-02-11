@@ -5,6 +5,25 @@
 }
 @section styles {
     <style>
+        .offcanvas {
+            --bs-offcanvas-bg: var(--birl-bg-theme);
+        }
+
+        .btn-group {
+            display: block;
+        }
+
+            .btn-group .btn:before {
+                content: "· ";
+                font-size: large;
+            }
+
+            .btn-group .btn {
+                display: block;
+                text-align: left;
+                text-indent: -1em;
+            }
+
         /* Rank column is hidden by default.  It is shown only when Booklist is passed */
         th.rank, td.rank {
             display: none;
@@ -131,7 +150,7 @@
 
         .scroll-area {
             position: relative;
-            top: 7rem;
+            top: 6.0rem;
         }
 
     </style>
@@ -142,7 +161,7 @@
                 <form method="post" id="formSearch">
                     <div class="me-3 float-start">
                         <div class="search mt-2 mb-1">
-                            <input type="search" asp-for="Search" placeholder="Book Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
+                            <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
                             <button class="searchButton bg-primary" asp-page-handler="Search" title="Find"><i class="fa-solid fa-search"></i></button>
                         </div>
                     </div>
@@ -154,6 +173,7 @@
             <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
         </div>
         <div class="clearfix text-center">
+        <a style="text-decoration:none; float:left;" data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
             <span class="badge bg-info rounded-pill mt-1 float-end hide-sm">@Model.NumBooks Books</span>
             @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
@@ -162,12 +182,7 @@
             }
             else
             {
-                <form method="post" id="formFilter" asp-page-handler="Filter">
-                    <span class="text-dark hide-sm">Filter: </span>
-                    <select asp-for="SelectedFilter" asp-items="Model.Filters" onchange="FilterSelected();" style="display:inline; width:300px;" class="form-control form-control-sm rounded">
-                        <option value="">None</option>
-                    </select>
-                </form>
+                <span class="text-dark hide-sm">Filter: @Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
             }
         }
     </div>
@@ -383,7 +398,57 @@
         </tbody>
     </table>
 </div>
+<div class="offcanvas offcanvas-start" tabindex="-1" id="filterMenu" aria-labelledby="filterMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasExampleLabel">Filters</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <form method="post">
+            @{
+                var dFilter = new Dictionary<string, string>
+            {
+            {"GroupId", "0"},
+            {"FilterId", "0"}
+            };
+            }
+            <div class="accordion" id="accordionPanelsStayOpen">
+                @foreach (var group in Model.groupsFilters)
+                {
+                    string idHeading = "heading" + group.GroupId.ToString();
+                    string idCollapse = "collapse" + group.GroupId.ToString();
+                    string collapseTarget = "#" + idCollapse;
 
+                    dFilter["GroupId"] = group.GroupId.ToString();
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id=@idHeading>
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
+                                @group.Name
+                            </button>
+                        </h2>
+                        <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
+                            <div class="accordion-body">
+                                <div class="btn-group">
+                                    @if (group.GroupId == 1)
+                                    {
+                                        dFilter["FilterId"] = "0";
+                                        <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">None</button>
+                                    }
+                                    @foreach (var filter in group.Filters)
+                                    {
+                                        dFilter["FilterId"] = filter.FilterId.ToString();
+                                        <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </form>
+    </div>
+</div>
 @section Scripts {
     <partial name="_LookUpsPartial" />
 
@@ -404,13 +469,10 @@
                 case '@DataItems.DataOwner':
                 case '@DataItems.Book':
                 case '@DataItems.Author':
-                case '@DataItems.Genre': location.reload(); break;
+                case '@DataItems.Genre': 
+                case '@DataItems.Configuration': location.reload(); break;
                 default:
             };
-        };
-
-        function FilterSelected() {
-            $('#formFilter').submit();
         };
 
     </script>

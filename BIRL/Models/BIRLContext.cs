@@ -55,7 +55,8 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
     public virtual DbSet<BooksGenreLink> BooksGenreLinks { get; set; }
     public virtual DbSet<BooksListsLink> BooksListsLinks { get; set; }
-    public virtual DbSet<Filter> Filters { get; set; }
+    public virtual DbSet<FilterGroups> FilterGroups { get; set; }
+    public virtual DbSet<Filters> Filters { get; set; }
     public virtual DbSet<Genre> Genres { get; set; }
     public virtual DbSet<List> Lists { get; set; }
 
@@ -449,29 +450,37 @@ public partial class BIRLContext : DbContext
                 .HasConstraintName("FK_Book_List");
         });
 
-        modelBuilder.Entity<Filter>(entity =>
+        modelBuilder.Entity<FilterGroups>(entity =>
         {
-            entity.HasKey(e => new { e.FilterId, e.OwnerId });
+            entity.HasKey(e => new { e.GroupId, e.OwnerId });
 
-            entity.ToTable("FILTERS");
-
-            entity.Property(e => e.OwnerId)
-                .HasMaxLength(256)
-                .IsUnicode(false);
-
+            entity.Property(e => e.OwnerId).HasMaxLength(256);
             entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.GroupName)
+                .IsRequired()
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
+        });
 
+        modelBuilder.Entity<Filters>(entity =>
+        {
+            entity.HasKey(e => new { e.FilterId, e.GroupId, e.OwnerId });
+
+            entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.CreateDate).HasColumnType("datetime");
             entity.Property(e => e.Description)
                 .IsRequired()
                 .HasMaxLength(50)
                 .IsUnicode(false);
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
-
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
             entity.Property(e => e.Query)
                 .IsRequired()
-                .HasMaxLength(2048)
                 .IsUnicode(false);
+
+            entity.HasOne(d => d.FilterGroups).WithMany(p => p.Filters)
+                .HasForeignKey(d => new { d.GroupId, d.OwnerId })
+                .HasConstraintName("FK_Filters_FilterGroups");
         });
 
         modelBuilder.Entity<Genre>(entity =>

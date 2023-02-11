@@ -1,0 +1,28 @@
+﻿@page "{OwnerId}/{GroupId:int}"
+@model BIRL.Pages.Configuration.DeleteGroupModel
+@{
+    ViewData["Title"] = "Delete Group";
+}
+<div class="text-center">
+    <h3>About to delete filter group: @Model.Group?.GroupName</h3>
+    <h4>Any filters in this group will also be deleted and placed in the FILTERS_RECYCLE table.</h4>
+    <h5>Proceed?</h5>
+    <form method="post">
+        <input type="hidden" asp-for="@Model.Ownerid" value="@Model.Ownerid">
+        <input type="hidden" asp-for="@Model.Groupid" value="@Model.Groupid">
+        <div class="mt-2">
+            <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2">
+                Delete
+            </button>
+            <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script>
+
+        function Cancel() {
+            window.close();
+        };
+    </script>
+}

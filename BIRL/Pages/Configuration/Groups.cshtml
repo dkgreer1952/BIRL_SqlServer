@@ -1,0 +1,94 @@
+﻿@page
+@model BIRL.Pages.Configuration.GroupsModel
+@{
+    ViewData["Title"] = "Filter Groups";
+}
+@section styles {
+    <style>
+    </style>
+}
+
+<div>
+    <form method="post">
+        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <div class="fixed-headers mt-1">
+            <partial name="_BasePagePartial" />
+            <a asp-page="./GroupHelp" target="_blank" style="cursor:help;" title="Group help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
+            <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Done</span>
+            <input asp-for="FormOwner" type="hidden" />
+        </div>
+        <div style="max-width:450px; width:100%; position: relative; top: 3rem;" class="center">
+            <h1>Filter Groups for @Model.FormOwner</h1>
+            <table style="width:100%;" class="rounded-table border-shadow">
+                <tr>
+                    <th style="width:20%">Sort Order</th>
+                    <th>Name</th>
+                    <th style="width:3rem"></th>
+                    <th style ="width:2rem"><button class="plus" asp-page-handler="AddGroup" title="Add Group" onclick="setLeaving();"></button></th>
+                </tr>
+                @{
+                    int i = 0;
+                    var dGroup = new Dictionary<string, string>
+                {
+                {"Ownerid", ""},
+                {"GroupId", "0"}
+                };
+                }
+                @foreach (FilterGroups group in Model.Groups)
+                {
+                    dGroup["Ownerid"] = group.OwnerId;
+                    dGroup["GroupId"] = group.GroupId.ToString();
+                    <tr>
+                        <input type="hidden" asp-for="@Model.Groups[i].GroupId" value="@Model.Groups[i].GroupId">
+                        <input type="hidden" asp-for="@Model.Groups[i].OwnerId" value="@Model.Groups[i].OwnerId">
+                        @if (i == 0)
+                        {
+                            <td></td>
+                            <td>
+                                @Model.Groups[i].GroupName
+                                <input type="hidden" asp-for="@Model.Groups[i].SortOrder" value="@Model.Groups[i].SortOrder">
+                                <input type="hidden" asp-for="@Model.Groups[i].GroupName" value="@Model.Groups[i].GroupName">
+                            </td>
+                            <td><a class="pencil ms-2" asp-page="./EditGroup" asp-all-route-data=dGroup target="_blank" title="Edit filters"></a></td>
+                            <td></td>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="@Model.Groups[i].CreateDate" , value="@Model.Groups[i].CreateDate">
+                            bool isSaved = Model.Groups[i].CreateDate != null;
+                            <td><input style="width:4rem;" oninput="setDirty();" asp-for="@Model.Groups[i].SortOrder" value="@Model.Groups[i].SortOrder" class="form-control form-control-sm rounded" /></td>
+                            <td><input oninput="setDirty();" asp-for="@Model.Groups[i].GroupName" value="@Model.Groups[i].GroupName" class="form-control form-control-sm rounded" /></td>
+                            <span asp-validation-for="@Model.Groups[i].GroupName" class="text-danger"></span>
+                            if (isSaved)
+                            {
+                                <td><a class="pencil ms-2" asp-page="./EditGroup" asp-all-route-data=dGroup target="_blank" title="Edit filters"></a></td>
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            <td><a class="btn-trash" asp-page="./DeleteGroup" asp-all-route-data="dGroup" title="Delete group"></a></td>
+                        }
+                    </tr>
+                    i++;
+                }
+            </table>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script>
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+
+        function Cancel() {
+            window.close();
+        };
+
+        $(document).ready(function () {
+            bcDataChanged.postMessage({ type: '@DataItems.Configuration' });
+        });
+
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}

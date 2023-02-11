@@ -12,7 +12,7 @@ Update-Database
 
 To scaffold the application tables & views:
 
-Scaffold-DbContext -context BIRLContext "Server=localhost\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -tables ACTIVITY_LOG,AUTHORS,BOOKS,LISTS,GENRES,BOOKSAUTHORSLINK,BOOKSGENRELINK,BOOKSLISTSLINK,BIRLCONFIG,FILTERS,BIRL_TITLESANDAUTHORS -Force 
+Scaffold-DbContext -context BIRLContext "Server=localhost\SQLEXPRESS;Database=BIRL; TrustServerCertificate=true; Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -tables ACTIVITY_LOG,AUTHORS,BOOKS,LISTS,GENRES,BOOKSAUTHORSLINK,BOOKSGENRELINK,BOOKSLISTSLINK,BIRLCONFIG,FILTERS,FILTERGROUPS,BIRL_TITLESANDAUTHORS -Force 
 Scaffold-DbContext -context LogContext "Server=localhost\SQLEXPRESS;Database=BIRL;Trusted_Connection=True;" Microsoft.EntityFrameworkCore.SqlServer -NoPluralize -OutputDir Models -tables ERR_LOG  -Force 
 optional: -DataAnnotations -NoPluralize
 

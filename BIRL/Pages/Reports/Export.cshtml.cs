@@ -32,7 +32,7 @@ public static class Export
         public static readonly string Read = "Read";
         public static readonly string ISBN = "ISBN";
         public static readonly string ModDate = "ModDate";
-        public static readonly string NumLists = "NumLists";
+        public static readonly string NumLists = "Lists";
     }
 
     public static class MIMETypes
@@ -133,6 +133,7 @@ public static class Export
         HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Read]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Acquired]).CellStyle = centerStyle;
+        HeaderRow.GetCell((int)ColHash[ColumnNames.NumLists]).CellStyle = rightStyle;
 
         const int MediaWidth = 3 * 256;
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Hardcover], MediaWidth);
@@ -268,7 +269,7 @@ public static class Export
             cell.SetCellValue((DateTime)book.Moddate);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.NumLists]);
-            cell.CellStyle = VertStyle;
+            cell.CellStyle = rightStyle;
             cell.SetCellValue((int)book.Numlists);
 
             //Populate the booklists

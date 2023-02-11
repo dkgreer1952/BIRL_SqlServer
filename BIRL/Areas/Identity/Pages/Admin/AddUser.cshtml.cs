@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Data.Common;
+using BIRL.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -92,6 +93,14 @@ public class AddUserModel : PageModel
                         OwnerId = user.NormalizedUserName
                     });
                 }
+
+                _context.FilterGroups.Add(new FilterGroups
+                {
+                    GroupId = 1,
+                    SortOrder = 1,
+                    GroupName = "Default",
+                    OwnerId = user.NormalizedUserName
+                });
 
                 //Add a set of genres to kick start the user
 

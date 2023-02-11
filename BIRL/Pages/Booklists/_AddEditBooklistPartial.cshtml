@@ -9,7 +9,9 @@
         @if (@Model.Mode == "Edit")
         {
             <div class="clearfix">
-                <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">Modified: @Model.booklist?.Moddate?.ToString("g")<br>Created: @Model.booklist?.CreateDate?.ToString("g")</span>
+                <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
+                    Created: @Model.booklist?.CreateDate?.ToString("g")<br>Modified: @Model.booklist?.Moddate?.ToString("g")
+                </span>
             </div>
             <div class="row">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

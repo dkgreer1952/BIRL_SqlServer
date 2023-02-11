@@ -1,9 +1,4 @@
-using System.Data;
-using System.Globalization;
-using System.Text;
-
 namespace BIRL.Pages.Configuration;
-
 public class ColumnSort
 {
     public string ColumnName { get; set; }
@@ -12,14 +7,9 @@ public class ColumnSort
 }
 
 [BindProperties]
-public class IndexModel : BasePageModel
+public class SortingModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService)
-    {
-    }
-
-    public readonly string[] Cols =
+    private readonly string[] Cols =
     {
         "DEFAULT",
         "BOOKID",
@@ -36,19 +26,15 @@ public class IndexModel : BasePageModel
         "READ"
     };
 
-    #region Properties
+    public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService)
+    {
+    }
     public List<ColumnSort> SortList { get; set; }
-    public List<Filter> FilterList { get; set; }
-    public bool chkDescriptions { get; set; }
-    public string showOptions { get; set; }
-    public string showFilterExamples { get; set; }
-    public string Banner { get; set; }
-    public string RowNum { get; set; }
-    public string ScrollPos { get; set; }
     public string FormOwner { get; set; }
-    #endregion
+    public bool chkDescriptions { get; set; }
+    public string Banner { get; set; }
 
-    //Initial load
     public async Task<IActionResult> OnGetAsync()
     {
         FormOwner = ConfigOwner;
@@ -90,25 +76,6 @@ public class IndexModel : BasePageModel
             });
         }
 
-        //Filters
-
-        var qryFilters = from f in _context.Filters
-                         where f.OwnerId.Equals(FormOwner)
-                         orderby f.FilterId
-                         select f;
-
-        FilterList = new List<Filter>();
-
-        foreach (var filter in qryFilters)
-        {
-            FilterList.Add(new Filter
-            {
-                FilterId = filter.FilterId,
-                Description = filter.Description,
-                Query = filter.Query
-            });
-        }
-
         //Options
         var qryDescriptions = from o in _context.Birlconfigs
                               where o.Configcategory.Equals("OPTION")
@@ -131,59 +98,17 @@ public class IndexModel : BasePageModel
                         && o.ConfigKey.Equals("BANNER")
                         select o.ConfigValue;
 
-        showOptions = "false";
-        showFilterExamples = "false";
-
         Banner = qryBanner.FirstOrDefault();
 
+
         return Page();
+
     }
 
-    #region Handlers
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        //Make sure we don't have any duplicate filter descriptions before proceeding
-
-        TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
-
-        var dups = FilterList.GroupBy(d => textInfo.ToTitleCase(d.Description))
-                   .Where(d => d.Count() > 1)
-                   .Select(d => d.Key)
-                   .ToList();
-
-        if (dups.Count > 0)
-        {
-            StringBuilder thedups = new();
-            foreach (var dup in dups)
-            {
-                thedups.Append($"{dup}, ");
-            }
-            ReportError("No duplicate descriptions allowed", thedups.ToString()[0..^2]);
-            return Page();
-        }
-
         try
         {
-            var qryDeleteFilters = from f in _context.Filters
-                                   where f.OwnerId.Equals(FormOwner)
-                                   select f;
-
-            //Delete all the filters for this user...
-            _context.Filters.RemoveRange(qryDeleteFilters);
-
-            //Add the filters from the form
-
-            foreach (var filter in FilterList)
-            {
-                _context.Filters.Add(new Filter
-                {
-                    FilterId = filter.FilterId + 1,  //Entity Framework will not tolerate an id value of 0
-                    Description = filter.Description,
-                    Query = filter.Query,
-                    OwnerId = FormOwner
-                });
-            }
-
             //Update the column sort values
 
             var qrySort = from s in _context.Birlconfigs
@@ -235,8 +160,7 @@ public class IndexModel : BasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException?.Message);
-
+            ReportError(ex.Message, ex.InnerException.Message);
             return Page();
         }
         catch (Exception ex)
@@ -248,75 +172,5 @@ public class IndexModel : BasePageModel
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Configuration, Action = "Updated" });
     }
-    public void OnPostAddRow(int iRow)
-    {
-        //Rows are zero-based.  Insert a row below this one
 
-        if (iRow == -1)
-        {
-            foreach (var filter in FilterList)
-            {
-                filter.FilterId += 1;
-            }
-
-            FilterList.Insert(0, new Filter
-            {
-                FilterId = 0
-            });
-
-        }
-        else if (iRow == FilterList.Count - 1)
-        {
-            FilterList.Add(new Filter
-            {
-                FilterId = iRow + 1
-            });
-        }
-        else
-        {
-            FilterList.Insert(iRow + 1, new Filter());
-
-            int i = 0;
-            foreach (var filter in FilterList)
-            {
-                filter.FilterId = i++;
-            }
-        }
-
-        ModelState.Clear();
-    }
-    public void OnPostDelRow(int iRow)
-    {
-        //Rows are zero-based.  Delete this row
-        FilterList.RemoveAt(iRow);
-
-        ModelState.Clear();
-    }
-    public void OnPostRowUp(int iRow)
-    {
-        //Rows are zero-based.  Move this row up
-        FilterList[iRow].FilterId = iRow - 1;
-        FilterList[iRow - 1].FilterId = iRow;
-
-        FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
-
-        ModelState.Clear();
-    }
-    public void OnPostRowDown(int iRow)
-    {
-        //Rows are zero-based.  Move this row down
-        FilterList[iRow].FilterId = iRow + 1;
-        FilterList[iRow + 1].FilterId = iRow;
-
-        FilterList.Sort((a, b) => a.FilterId.CompareTo(b.FilterId));
-
-        ModelState.Clear();
-    }
-    public void OnPostToggleOptions()
-    {
-        ModelState.Clear();
-    }
-    #endregion
 }
-
-

@@ -4,10 +4,19 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using BIRL.Models;
 using BIRL.Pages.Reports;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BIRL.Pages.Books;
+public class GroupsFilters
+{
+    public int GroupId { get; set; }
+    public int SortOrder { get; set; }
+    public string Name { get; set; }
+    public string OwnerId { get; set; }
+    public List<Filters> Filters { get; set; }
+}
 
 public class AuthorBooks
 {
@@ -224,33 +233,6 @@ public static class BIRLBooksView
 }
 public partial class BooksModel : BasePageModel
 {
-    private string Sort;
-    private string Filter;
-    public string PageTitle = "Books";
-
-    [GeneratedRegex(@"\([^\)]*\)")]
-    private static partial Regex RegexSearchParens();
-
-    const string AllowedCharacters = @"'\-/&\s\d\w"; // in the pattern strings below
-
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexBooklistIntersect();
-
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexBooklistIn();
-
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexBooklistNotIn();
-
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexGenreIntersect();
-
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexGenreIn();
-
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexGenreNotIn();
-
     static public class ColSort
     {
         public const string BookID_Asc_Sort = "BookID_Asc_Sort";
@@ -281,6 +263,34 @@ public partial class BooksModel : BasePageModel
         public const string Rank_Desc_Sort = "Rank_Desc_Sort";
     }
 
+    #region Properties
+    private string Sort;
+    private string Filter;
+    public string PageTitle = "Books";
+
+    [GeneratedRegex(@"\([^\)]*\)")]
+    private static partial Regex RegexSearchParens();
+
+    const string AllowedCharacters = @"'\-/&\s\d\w"; // in the pattern strings below
+
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistIntersect();
+
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistIn();
+
+    [GeneratedRegex($"\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBooklistNotIn();
+
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreIntersect();
+
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreIn();
+
+    [GeneratedRegex($"\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexGenreNotIn();
+
     public string BookIDSort { get; set; } = ColSort.BookID_Desc_Sort;
     public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
     public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
@@ -297,8 +307,6 @@ public partial class BooksModel : BasePageModel
     public int NumBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string SelectedFilter { get; set; }
-    public SelectList Filters { get; set; }
     public string FilterDescription { get; set; }
 
     public BookEx[] books;
@@ -328,21 +336,73 @@ public partial class BooksModel : BasePageModel
     public string Search { get; set; }
 
     public bool chkDescriptions { get; set; }
+    public List<GroupsFilters> groupsFilters { get; set; }
+    private string ConfigFilter
+    {
+        get
+        {
+            var f = _context.Birlconfigs.Where(c => c.OwnerId == ConfigOwner && c.Configcategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
+
+            return f?.ConfigValue;
+        }
+
+        set
+        {
+            var f = _context.Birlconfigs.Where(c => c.OwnerId == ConfigOwner && c.Configcategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
+
+            if (f != null)
+            {
+                f.ConfigValue = value;
+            }
+            else
+            {
+                _context.Birlconfigs.Add(new()
+                {
+                    Configcategory = "FILTER",
+                    ConfigKey = "BOOKS",
+                    OwnerId = ConfigOwner,
+                    ConfigValue = value
+                });
+            }
+
+            _context.SaveChanges();
+        }
+    }
+    public (string GroupName, string FilterName, string Query) CurrentFilter
+    {
+        get
+        {
+            string groupName = "Default";
+            string filterName = "None";
+            string filterQuery = string.Empty;
+
+            if (ConfigFilter != null)
+            {
+                string[] configValues = ConfigFilter.Split('/', StringSplitOptions.TrimEntries);
+
+                if (configValues != null && configValues.Length == 2 && int.TryParse(configValues[0], out int groupId) && int.TryParse(configValues[1], out int filterId))
+                {
+                    var group = _context.FilterGroups.Where(g => g.GroupId == groupId && g.OwnerId == OwnerId).FirstOrDefault();
+                    if (group != null)
+                    {
+                        groupName = group.GroupName;
+                    }
+                    var filter = _context.Filters.Where(f => f.FilterId == filterId && f.GroupId == groupId && f.OwnerId == OwnerId).FirstOrDefault();
+                    if (filter != null)
+                    {
+                        filterName = filter.Description;
+                        filterQuery = filter.Query;
+                    }
+
+                }
+            }
+            return (groupName, filterName, filterQuery);
+        }
+    }
+
+    #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-    }
-    private Filter GetDefaultFilter()
-    {
-
-        var qryDesc = from c in _context.Birlconfigs
-                      from f in _context.Filters
-                      where f.Description.Equals(c.ConfigValue)
-                      && f.OwnerId.Equals(ConfigOwner)
-                      && c.OwnerId.Equals(ConfigOwner)
-                      && c.Configcategory.Equals("FILTER") && c.ConfigKey.Equals("BOOKS")
-                      select f;
-
-        return qryDesc.AsNoTracking().FirstOrDefault();
     }
 
     private string GetSort(string Column, string SortDir)
@@ -518,11 +578,6 @@ public partial class BooksModel : BasePageModel
 
         return result;
     }
-
-    public async Task<IActionResult> OnPostAsync()
-    {
-        return await OnGetAsync();
-    }
     public async Task<IActionResult> OnPostExportAsync()
     {
         //Build and return an Excel spreadsheet
@@ -574,10 +629,7 @@ public partial class BooksModel : BasePageModel
             {
                 header = FilterDescription;
             }
-            else if (!string.IsNullOrEmpty(SelectedFilter))
-            {
-                header = SelectedFilter;
-            }
+            else header = CurrentFilter.FilterName;
 
             if (Listid == 0)
             {
@@ -598,32 +650,9 @@ public partial class BooksModel : BasePageModel
     {
         return await OnGetAsync();
     }
-    public async Task<IActionResult> OnPostFilterAsync()
+    public async Task<IActionResult> OnPostFilterAsync(int GroupId, int FilterId)
     {
-        var filter = _context.Birlconfigs
-            .Where(c => c.Configcategory.Equals("FILTER") &&
-            c.OwnerId.Equals(ConfigOwner) &&
-            c.ConfigKey.Equals("BOOKS"))
-            .FirstOrDefault();
-
-        filter.ConfigValue = SelectedFilter;
-
-        if (filter == null)
-        {
-            _context.Birlconfigs.Add(new()
-            {
-                Configcategory = "FILTER",
-                ConfigKey = "BOOKS",
-                OwnerId = ConfigOwner,
-                ConfigValue = SelectedFilter
-            });
-        }
-        else
-        {
-            filter.ConfigValue = SelectedFilter;
-        }
-
-        await _context.SaveChangesAsync();
+        await Task.Run(() => ConfigFilter = FilterId == 0 ? null : $"{GroupId}/{FilterId}");
 
         return LocalRedirect("~/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }
@@ -667,24 +696,29 @@ public partial class BooksModel : BasePageModel
                 }
             }
 
-            var qryFilters = from f in _context.Filters
-                             where f.OwnerId.Equals(ConfigOwner)
-                             orderby f.FilterId
-                             select f.Description;
-
-            Filters = new SelectList(await qryFilters.AsNoTracking().ToListAsync());
-
-            //Locate the currently active filter
-
-            var qryFilter = from f in _context.Birlconfigs
-                            where f.Configcategory.Equals("FILTER") && f.ConfigKey.Equals("BOOKS")
-                            && f.OwnerId.Equals(ConfigOwner)
-                            select f.ConfigValue;
-
-            //And set it as selected
-            SelectedFilter = qryFilter.AsNoTracking().FirstOrDefault();
-
             //Handle filtering
+            IQueryable<GroupsFilters> qryGroups = from g in _context.FilterGroups
+                                                  where g.OwnerId == OwnerId
+                                                  orderby g.SortOrder, g.GroupName
+                                                  select new GroupsFilters
+                                                  {
+                                                      GroupId = g.GroupId,
+                                                      SortOrder = g.SortOrder,
+                                                      Name = g.GroupName,
+                                                      OwnerId = g.OwnerId
+                                                  };
+
+            groupsFilters = qryGroups.ToList();
+
+            IQueryable<Filters> qryFilters = from f in _context.Filters
+                                            where f.OwnerId == OwnerId
+                                            orderby f.SortOrder, f.Description
+                                            select f;
+
+            foreach (var group in groupsFilters)
+            {
+                group.Filters = qryFilters.Where(f => f.GroupId == group.GroupId).ToList();
+            }
 
             //If we have some text in the search box...
             if (!string.IsNullOrEmpty(Search))
@@ -812,15 +846,9 @@ public partial class BooksModel : BasePageModel
                     FilterDescription = PageTitle;
                 }
             }
-            else //No filter parameter passed.  Look up the default from the config table
+            else //No filter parameter passed.  Apply the user-selected filter
             {
-                FilterDescription = "";
-
-                Filter filter;
-                if ((filter = GetDefaultFilter()) != null)
-                {
-                    Filter = BuildFilter(filter.Query);
-                }
+                Filter = BuildFilter(CurrentFilter.Query);
 
                 if (!DataOwner.Equals("All"))
                 {
@@ -997,5 +1025,10 @@ public partial class BooksModel : BasePageModel
 
         //bookList = qryBooks.ToList();
     }
+    public async Task<IActionResult> OnPostAsync()
+    {
+        return await OnGetAsync();
+    }
+
 }
 

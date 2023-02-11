@@ -4,19 +4,6 @@
 }
 @section styles {
     <style>
-        .border-shadow {
-            box-shadow: 10px 10px 5px #888;
-        }
-
-        .rounded-table {
-            border-collapse: separate;
-            border-spacing: 0;
-            border: 2px solid;
-            border-radius: 10px;
-            -moz-border-radius: 10px;
-            padding: 5px;
-        }
-
         code {
             white-space: pre-line;
         }
@@ -27,6 +14,15 @@
     </style>
 }
 <div class="center text-primary" id="filterhelp" style="width:95%;">
+    <h4>Filters Overview</h4>
+    <p>Filters will be presented for selection on the Books page by clicking the Filters&gt; link.  A slide-out accordian menu will appear
+        showing the Default group, followed by any other user-defined groups.  Each group may be clicked to expand it, revealing its filters.
+        Another click closes the group.
+    </p>
+    <p>Click the "X" at the upper right of the slide-out to close it, or just click anywhere outside the slide-out.</p>
+    <p>As with the groups themselves, the filters within a group may be ordered as desired. The order is determined by first sorting by the
+        sort order values, then within those filter sets having the same sort order values, the filter descriptions are sorted alphabetically.
+    </p>
     <h4>Query Syntax Guide</h4>
     <p>Queries must follow Oracle syntax rules, except the 6 "special cases" called out below.</p>
     <p>Simple queries involving only columns from the following table may be used directly.</p>
@@ -67,7 +63,7 @@
     <code>
         bookid in
         (select distinct(g.bookid) from booksgenrelink g where g.ownerid='theowner' --All books having at least one genre
-                except
+                minus
                 --Take away any books in any of these genres
                 select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid='theowner' and g2.genreid in (
                 select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (

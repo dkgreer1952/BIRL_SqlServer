@@ -2,6 +2,7 @@
 using System.Data.Common;
 using System.Text;
 using System.Text.Encodings.Web;
+using BIRL.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -93,6 +94,13 @@ public class RegisterModel : PageModel
                         OwnerId = user.NormalizedUserName
                     });
                 }
+                _context.FilterGroups.Add(new FilterGroups
+                {
+                    GroupId = 1,
+                    SortOrder = 1,
+                    GroupName = "Default",
+                    OwnerId = user.NormalizedUserName
+                });
 
                 //Add a set of genres to kick start the user
 

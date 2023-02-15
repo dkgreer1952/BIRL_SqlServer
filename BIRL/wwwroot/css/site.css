@@ -459,57 +459,16 @@ label.label-bold {
 }
 
 /* Styled checkbox */
-label.custom-checkbox {
-    cursor: pointer;
-    margin-right: 5px;
-    margin-top: 5px;
-    white-space: nowrap;
+.checkbox-lg .form-check-input {
+    top: .8rem;
+    transform: scale(1.4);
+    margin-right: 0.7rem;
 }
 
-    label.custom-checkbox input[type="checkbox"] {
-        position: absolute; /* Remove the default checkbox */
-        opacity: 0;
-        cursor: pointer;
-        height: 0;
-        width: 0;
-    }
-
-    label.custom-checkbox span {
-        line-height: 20px;
-    }
-
-        /* Display a grey box */
-        label.custom-checkbox span::before {
-            margin-right: 4px;
-            padding-left: 1px;
-            width: 18px;
-            height: 18px;
-            border: 2px solid grey; /*2px solid grey;*/
-            border-radius: 5px;
-            line-height: 15px;
-            content: '';
-            float: left;
-        }
-
-    /* Place a check in the box in the current text color*/
-    label.custom-checkbox input[type="checkbox"]:checked + span::before {
-        font: var(--fa-font-solid);
-        content: '\f00c';
-    }
-
-/* Old styles for standard check box */
-/*input[type=checkbox] {
+.checkbox-lg .form-check-label {
     cursor: pointer;
-    margin-top:auto;
-    margin-bottom:auto;
 }
-    input[type=checkbox] + label {
-        cursor: pointer;
-        margin-left: 2px;
-        margin-right: 10px;
-        margin-top: auto;
-        margin-bottom: auto;
-    }*/
+
 
 .ExcelButton {
     filter: brightness(85%);

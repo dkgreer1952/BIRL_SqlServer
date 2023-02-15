@@ -84,22 +84,22 @@
                         <label asp-for="Book.Edition" class="@labelclass"></label>
                     </div>
                     <div class="p-1">
-                        <label class='custom-checkbox me-2'>
-                            <input type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
-                            <span>Hardcover</span>
-                        </label>
-                        <label class='custom-checkbox me-2'>
-                            <input type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
-                            <span>Paperback</span>
-                        </label>
-                        <label class='custom-checkbox me-2'>
-                            <input type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
-                            <span>Kindle</span>
-                        </label>
-                        <label class='custom-checkbox'>
-                            <input type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" tabindex="8" />
-                            <span>Nook</span>
-                        </label>
+                        <div class='form-check form-check-inline checkbox-lg'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkHardcover" onfocus="setCheckBorder('chkHardcover');" onblur="setCheckNoBorder('chkHardcover');" onclick="setDirty();" tabindex="5" />
+                            <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
+                        </div>
+                        <div class='form-check form-check-inline checkbox-lg'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkPaperback" onfocus="setCheckBorder('chkPaperback');" onblur="setCheckNoBorder('chkPaperback');" onclick="setDirty();" tabindex="6" />
+                            <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
+                        </div>
+                        <div class='form-check form-check-inline checkbox-lg'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkKindle" onfocus="setCheckBorder('chkKindle');" onblur="setCheckNoBorder('chkKindle');" onclick="setDirty();" tabindex="7" />
+                            <label class="form-check-label" asp-for="chkKindle">Kindle</label>
+                        </div>
+                        <div class='form-check form-check-inline checkbox-lg'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkNook" onfocus="setCheckBorder('chkNook');" onblur="setCheckNoBorder('chkNook');" onclick="setDirty();" tabindex="8" />
+                            <label class="form-check-label" asp-for="chkNook">Nook</label>
+                        </div>
                     </div>
                     <div class="form-floating float-start">
                         <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />

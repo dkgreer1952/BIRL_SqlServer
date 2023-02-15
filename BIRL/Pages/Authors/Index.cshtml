@@ -92,35 +92,37 @@
 
     </style>
 }
-    <div class="authors">
-        <div class="fixed">
-            <form method="post" id="theForm">
-                <div class="float-end">
-                    <div class="search">
-                        <input asp-for="Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                        <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
-                    </div>
+<div class="authors">
+    <div class="fixed">
+        <form method="post" id="theForm">
+            <div class="float-end">
+                <div class="search">
+                    <input asp-for="Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
+                    <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
-                <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                    <i class="fa-solid fa-user-edit me-1"></i>Add Author
-                </a>
-                <a id="btnAddBook" class="btn btn-primary btn-sm rounded hide-sm" asp-page="/Books/Add" target="_blank">
-                    <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
-                </a>
-                <input type="hidden" asp-for="sortOrder" />
-                <label class='custom-checkbox hide-sm' title="Do not limit records fetched">
-                    <input type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
-                    <span>Show All</span>
-                </label>
-                <label class='custom-checkbox hide-md' title="Show only authors with references in the description">
-                    <input type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
-                    <span>Refs Only</span>
-                </label>
-                <span class="badge bg-info rounded-pill hide-md">@Model.NumAuthors Authors</span>
-            </form>
-            <table id="tblAuthorsHeader" class="text-primary authors">
-                <thead>
-                    @{
+            </div>
+            <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                <i class="fa-solid fa-user-edit me-1"></i>Add Author
+            </a>
+            <a id="btnAddBook" class="btn btn-primary btn-sm rounded hide-sm" asp-page="/Books/Add" target="_blank">
+                <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
+            </a>
+            <input type="hidden" asp-for="sortOrder" />
+            <div class="text-center hide-sm">
+                <div class='form-check form-check-inline checkbox-lg' title="Do not limit records fetched">
+                    <input class="form-check-input" type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
+                    <label class="form-check-label" asp-for="chkAll">Show All</label>
+                </div>
+                <div class='form-check form-check-inline checkbox-lg' title="Show only authors with references in the description">
+                    <input class="form-check-input" type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
+                    <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
+                </div>
+                <span class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
+            </div>
+        </form>
+        <table id="tblAuthorsHeader" class="text-primary authors">
+            <thead>
+                @{
                     var d1 = new Dictionary<string, string>
                 {
                 {"sortOrder", ""},
@@ -185,34 +187,34 @@
                             dAuthor["AuthorId"] = author.AuthorId.ToString();
                             dAuthor["OwnerId"] = author.Ownerid;
 
-                                    <tr>
-                                        <td>
-                                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
-                                        </td>
-                                        <td>
-                                            <div class="clearfix">
-                                                <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
-                                                @author.AuthorName
-                                            </div>
-                                        </td>
-                                        <td class="hide-sm">@author.Born</td>
-                                        <td class="hide-sm">@author.Died</td>
-                                        <td class="hide-md">
-                                            @{
+                            <tr>
+                                <td>
+                                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit">@author.AuthorId</a>
+                                </td>
+                                <td>
+                                    <div class="clearfix">
+                                        <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                        @author.AuthorName
+                                    </div>
+                                </td>
+                                <td class="hide-sm">@author.Born</td>
+                                <td class="hide-sm">@author.Died</td>
+                                <td class="hide-md">
+                                    @{
                                         string description = string.Empty;
                                         const int truncate = 255;
                                         if (!string.IsNullOrEmpty(author.Description))
                                         {
                                             description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
+                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
                                         }
-                                            }
-                                        </td>
-                                        <td>
-                                            <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
-                                        </td>
-                                        <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
-                                    </tr>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
+                                </td>
+                                <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
+                            </tr>
                         }
                     }
                 }

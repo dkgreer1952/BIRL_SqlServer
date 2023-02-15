@@ -24,10 +24,10 @@
                     <span asp-validation-for="Input.Password" class="text-danger"></span>
                 </div>
                 <div>
-                    <label class="custom-checkbox" asp-for="Input.RememberMe">
-                        <input asp-for="Input.RememberMe" checked="checked" />
-                        <span>@Html.DisplayNameFor(m => m.Input.RememberMe)</span>
-                    </label>
+                    <div class='form-check checkbox-lg'>
+                        <input class="form-check-input" asp-for="Input.RememberMe" checked="checked" />
+                        <label class="form-check-label" asp-for="Input.RememberMe">@Html.DisplayNameFor(m => m.Input.RememberMe)</label>
+                    </div>
                 </div>
                 <div>
                     <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>

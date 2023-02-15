@@ -67,10 +67,10 @@
     <div class="the-table">
         <h3 class="text-center text-primary">Acquired by Year</h3>
         <form method="post" id="theForm" class="text-center">
-            <label class='custom-checkbox'>
-                <input type="checkbox" asp-for="chkPhysical" onclick="SubmitForm();" />
-                <span>Physical</span>
-            </label>
+            <div class='form-check form-check-inline checkbox-lg'>
+                <input class="form-check-input" type="checkbox" asp-for="chkPhysical" onclick="SubmitForm();" />
+                <label class="form-check-label" asp-for="chkPhysical">Physical</label>
+            </div>
         </form>
     </div>
     <table class="table table-sm the-table text-primary mb-0">

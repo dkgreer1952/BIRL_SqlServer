@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
 
@@ -11,8 +10,12 @@ public partial class Filters
 
     public int SortOrder { get; set; }
 
+    [Required]
+    [MaxLength(50)]
     public string Description { get; set; }
 
+    [Required]
+    [MaxLength(2048)]
     public string Query { get; set; }
 
     public string OwnerId { get; set; }

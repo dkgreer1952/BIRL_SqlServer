@@ -692,7 +692,7 @@ public partial class BooksModel : BasePageModel
 
             //Fetch all the filters for this user to display in the slide-out menu
             groupsFilters = _context.FilterGroups.AsNoTracking()
-                .Include(f => f.Filters.OrderBy(f => f.SortOrder).ThenBy(f => f.Description))
+                .Include(g => g.Filters.OrderBy(f => f.SortOrder).ThenBy(f => f.Description))
                 .Where(g => g.OwnerId == OwnerId)
                 .OrderBy(g => g.SortOrder).ThenBy(g => g.GroupName)
                 .ToList();

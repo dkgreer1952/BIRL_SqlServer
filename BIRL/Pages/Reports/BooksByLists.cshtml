@@ -115,12 +115,12 @@
                     <div class="text-primary">
                         <label style="white-space: nowrap;">
                             <span>Have</span>
-                            <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
+                        <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
                             </select>
                         </label>
                         <label style="white-space: nowrap;">
                             <span>Read</span>
-                            <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-control form-control-sm rounded" style="width:4em; display:inline;">
+                        <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
                             </select>
                         </label>
                         <label style="white-space: nowrap;" title="Only books on at least this many lists">

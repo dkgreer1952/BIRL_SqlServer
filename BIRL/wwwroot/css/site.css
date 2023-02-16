@@ -467,6 +467,7 @@ label.label-bold {
 
 .checkbox-lg .form-check-label {
     cursor: pointer;
+    white-space: nowrap;
 }
 
 

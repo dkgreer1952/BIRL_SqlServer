@@ -59,6 +59,15 @@ th {
     color: var(--bs-dark);
 }
 
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    margin: calc(1rem - 3px) calc(0.75rem - 2px);
+    padding: 0rem 0rem;
+    height: auto;
+    width: inherit;
+    background-color: white;
+    opacity: 1;
+}
+
 /* Set widths on the form inputs since otherwise they're 100% wide */
 input[type="text"],
 input[type="password"],

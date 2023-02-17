@@ -73,13 +73,12 @@ th {
     color: var(--bs-dark);
 }
 
-.form-label {
+.form-floating .form-label {
     font-weight: bolder;
-    font-size: smaller;
-    color: var(--bs-dark);
+    color: var(--bs-black);
 }
 
-.form-floating textarea:not(:placeholder-shown) ~ label {
+.form-floating .form-control:not(:placeholder-shown) ~ label {
     margin: calc(1rem - 2px) calc(0.75rem - 2px);
     padding: 0rem 0rem;
     height: auto;
@@ -89,7 +88,7 @@ th {
 }
 
 @media (max-width: 767.98px) {
-    .form-floating textarea:not(:placeholder-shown) ~ label {
+    .form-floating .form-control:not(:placeholder-shown) ~ label {
         margin: calc(1rem - 1px) calc(0.75rem - 2px);
         padding: 0rem 0rem;
         height: auto;

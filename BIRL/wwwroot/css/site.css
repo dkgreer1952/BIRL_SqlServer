@@ -73,13 +73,30 @@ th {
     color: var(--bs-dark);
 }
 
+.form-label {
+    font-weight: bolder;
+    font-size: smaller;
+    color: var(--bs-dark);
+}
+
 .form-floating textarea:not(:placeholder-shown) ~ label {
-    margin: calc(1rem - 3px) calc(0.75rem - 2px);
+    margin: calc(1rem - 2px) calc(0.75rem - 2px);
     padding: 0rem 0rem;
     height: auto;
-    width: inherit;
+    width: auto !important;
     background-color: white;
     opacity: 1 !important;
+}
+
+@media (max-width: 767.98px) {
+    .form-floating textarea:not(:placeholder-shown) ~ label {
+        margin: calc(1rem - 1px) calc(0.75rem - 2px);
+        padding: 0rem 0rem;
+        height: auto;
+        width: auto !important;
+        background-color: white;
+        opacity: 1 !important;
+    }
 }
 
 /* Set widths on the form inputs since otherwise they're 100% wide */
@@ -474,11 +491,6 @@ table caption {
 .form-floating {
     overflow: hidden;
     padding: 5px;
-}
-
-label.label-bold {
-    font-weight: bolder;
-    font-size: smaller;
 }
 
 /* Styled checkbox */

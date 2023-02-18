@@ -1,5 +1,6 @@
 ﻿:root {
-    --birl-bg-theme: #cce6ff;
-    --thumb-theme: #446E9B;
-    --thumb-hover-theme: #385b80;
+    /* Base color using HSL, Calculate from --bs-primary using https://www.w3schools.com/colors/colors_picker.asp */
+    --hue: 211;
+    --saturation: 39%;
+    --light: 44%;
 }

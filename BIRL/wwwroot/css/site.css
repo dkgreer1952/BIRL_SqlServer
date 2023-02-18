@@ -74,15 +74,16 @@ th {
 }
 
 .form-floating .form-label {
-    font-weight: bolder;
-    color: var(--bs-black);
+    color: var(--bs-dark);
 }
 
+/* Keep textareas with floating labels from scrolling text over the label */
 .form-floating .form-control:not(:placeholder-shown) ~ label {
     margin: calc(1rem - 2px) calc(0.75rem - 2px);
     padding: 0rem 0rem;
     height: auto;
     width: auto !important;
+    font-weight: bolder !important;
     background-color: white;
     opacity: 1 !important;
 }
@@ -90,11 +91,6 @@ th {
 @media (max-width: 767.98px) {
     .form-floating .form-control:not(:placeholder-shown) ~ label {
         margin: calc(1rem - 1px) calc(0.75rem - 2px);
-        padding: 0rem 0rem;
-        height: auto;
-        width: auto !important;
-        background-color: white;
-        opacity: 1 !important;
     }
 }
 

@@ -1,0 +1,5 @@
+﻿:root {
+    --birl-bg-theme: #dae6f1;
+    --thumb-theme: var(--bs-btn-bg);
+    --thumb-hover-theme: var(--bs-btn-hover-bg);
+}

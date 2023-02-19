@@ -6,6 +6,41 @@
 @section styles {
     <style>
 
+        .filters {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            table-layout: fixed;
+        }
+
+            .filters td:nth-child(1), .filters th:nth-child(1) {
+                width: 9%;
+            }
+
+            .filters th:nth-child(1) {
+                overflow: hidden;
+            }
+
+            .filters td:nth-child(2), .filters th:nth-child(2) {
+                width: 6%;
+            }
+
+            .filters th:nth-child(2) {
+                overflow: hidden;
+            }
+
+            .filters td:nth-child(3), .filters th:nth-child(3) {
+                width: 25%;
+            }
+
+            .filters td:nth-child(4), .filters th:nth-child(4) {
+                width: 55%;
+            }
+
+            .filters td:nth-child(5), .filters th:nth-child(5) {
+                /*width: 4%;*/
+            }
+
     </style>
 }
 
@@ -15,7 +50,7 @@
         <input type="hidden" asp-for="@Model.PageTitle" />
         <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
         <input type="hidden" asp-for="@Model.GroupId2" />
-        <input type="hidden" asp-for="@Model.Ownerid2"  />
+        <input type="hidden" asp-for="@Model.Ownerid2" />
         <input type="hidden" asp-for="@Model.GroupName" />
         <div class="fixed-headers mt-1">
             <partial name="_BasePagePartial" />
@@ -28,11 +63,22 @@
             <div class="py-2">
                 <span class="me-1">Editing group:</span><h5 class="d-inline">@Model.GroupName</h5>
             </div>
-            <table style="width:100%;" class="rounded-table border-shadow">
+            <div>
+                @{
+                    int g = 0;
+                    foreach (var group in Model.Groups)
+                    {
+                        <input type="hidden" asp-for="@Model.Groups[g].GroupId">
+                        <input type="hidden" asp-for="@Model.Groups[g].GroupName">
+                        g++;
+                    }
+                }
+            </div>
+            <table class="filters rounded-table border-shadow">
                 <tr>
                     <th>Sort Order</th>
-                    <th style = "width:30%">Description</th>
-                    <th style = "width:60%">Query</th>
+                    <th>Description</th>
+                    <th>Query</th>
                     <th><button style="width:2rem" class="plus" asp-page-handler="AddFilter" title="Add Filter" onclick="setLeaving();"></button></th>
                 </tr>
                 @{
@@ -50,11 +96,11 @@
                         <tr style="vertical-align:top">
                             <input type="hidden" asp-for="@Model.Filters[i].OwnerId" value="@Model.Filters[i].OwnerId">
                             <input type="hidden" asp-for="@Model.Filters[i].FilterId" value="@Model.Filters[i].FilterId">
-                            <input type="hidden" asp-for="@Model.Filters[i].GroupId" value="@Model.Filters[i].GroupId">
+                            <td><select asp-for="@Model.Filters[i].GroupId" asp-items="@Model.Filters[i].GroupSelect" class="form-select form-select-sm"></select></td>
                             <td><input oninput="setDirty();" asp-for="@Model.Filters[i].SortOrder" value="@Model.Filters[i].SortOrder" class="form-control form-control-sm rounded"></td>
-                            <td><input oninput="setDirty();"  asp-for="@Model.Filters[i].Description" value="@Model.Filters[i].Description" class="form-control form-control-sm rounded" /></td>
+                            <td><input oninput="setDirty();" asp-for="@Model.Filters[i].Description" value="@Model.Filters[i].Description" class="form-control form-control-sm rounded" /></td>
                             <span asp-validation-for="@Model.Filters[i].Description" class="text-danger"></span>
-                            <td><textarea oninput="setDirty();"  asp-for="@Model.Filters[i].Query" value="@Model.Filters[i].Query" spellcheck="false" class="form-control form-control-sm rounded"></textarea></td>
+                            <td><textarea oninput="setDirty();" asp-for="@Model.Filters[i].Query" value="@Model.Filters[i].Query" spellcheck="false" class="form-control form-control-sm rounded"></textarea></td>
                             <span asp-validation-for="@Model.Filters[i].Query" class="text-danger"></span>
                             <td><button class="btn-trash ms-2" asp-page-handler="DeleteFilter" asp-route-id="@Model.Filters[i].FilterId" title="Delete Filter" onclick="setLeaving();"></button></td>
                         </tr>

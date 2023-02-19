@@ -438,7 +438,7 @@
                                     @foreach (var filter in group.Filters)
                                     {
                                         dFilter["FilterId"] = filter.FilterId.ToString();
-                                        <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                        <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@filter.Description</button>
                                     }
                                 </div>
                             </div>

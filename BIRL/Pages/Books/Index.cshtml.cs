@@ -322,7 +322,7 @@ public partial class BooksModel : BasePageModel
     public int YearAcquired { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public bool Physical { get; set; }
+    public string Media { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
@@ -810,11 +810,18 @@ public partial class BooksModel : BasePageModel
             }
             else if (YearAcquired != 0)
             {
-                if (Physical)
+                if (Media == "Physical")
                 {
                     Filter = $"DATEPART(YEAR, acquired) ={YearAcquired} and (Hardcover is not null or Paperback is not null) and OwnerId='{OwnerId}'";
                     PageTitle = $"Year acquired: {YearAcquired}";
                     FilterDescription = PageTitle + " (Physical)";
+                }
+                else if (Media == "Digital")
+                {
+                    Filter = $"DATEPART(YEAR, acquired) ={YearAcquired} and (Kindle is not null or Nook is not null) and OwnerId='{OwnerId}'";
+                    PageTitle = $"Year acquired: {YearAcquired}";
+                    FilterDescription = PageTitle + " (Digital)";
+
                 }
                 else
                 {

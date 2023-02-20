@@ -24,6 +24,11 @@ public class FilterEx : Filters
     }
     public SelectList GroupSelect { get; set; }
 }
+internal class MaxFilterId
+{
+    public int GroupId { get; set; }
+    public int FilterId { get; set; }
+}
 
 [BindProperties]
 public class EditGroupModel : BasePageModel
@@ -67,12 +72,12 @@ public class EditGroupModel : BasePageModel
 
         Filters = new();
 
-        FilterEx filterEx;
         foreach (var filter in qryFilters)
         {
-            filterEx = new(filter);
-            filterEx.GroupSelect = new(Groups, nameof(FilterGroups.GroupId), nameof(FilterGroups.GroupName));
-            Filters.Add(filterEx);
+            Filters.Add(new(filter)
+            {
+                GroupSelect = new(Groups, nameof(FilterGroups.GroupId), nameof(FilterGroups.GroupName))
+            });
         }
 
         return Page();
@@ -80,8 +85,27 @@ public class EditGroupModel : BasePageModel
 
     public async Task<IActionResult> OnPostSaveAsync()
     {
+        //Get the next available FilterId for each group
+        IQueryable<Filters> qryFilterIds = from f in _context.Filters
+                                          where f.OwnerId == Ownerid2
+                                          select f;
+
+        List<MaxFilterId> MaxIds = new();
+
         try
         {
+            foreach (var group in Groups)
+            {
+                var qryFilters = qryFilterIds.Where(f => f.GroupId == group.GroupId);
+
+                MaxIds.Add(new()
+                {
+                    FilterId = qryFilters.Any() ? qryFilters.Select(f => f.FilterId).Max() + 1 : 1,
+                    GroupId = group.GroupId
+                });
+
+            }
+
             foreach (var filter in Filters)
             {
                 var dbFilter = _context.Filters.Where(
@@ -99,12 +123,7 @@ public class EditGroupModel : BasePageModel
                 {
                     //Add it
 
-                    var qryFilters = from f in Filters
-                                     where f.OwnerId == filter.OwnerId && f.GroupId == filter.GroupId
-                                     select f.FilterId;
-
-                    int id = qryFilters.Max() + 1;
-                    filter.FilterId = id;
+                    filter.FilterId = MaxIds.Find(f => f.GroupId == filter.GroupId).FilterId++; ;
 
                     _context.Filters.Add(filter);
 

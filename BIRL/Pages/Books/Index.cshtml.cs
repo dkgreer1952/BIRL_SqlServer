@@ -4,9 +4,7 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
-using BIRL.Models;
 using BIRL.Pages.Reports;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BIRL.Pages.Books;
 

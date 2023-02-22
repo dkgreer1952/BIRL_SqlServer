@@ -1,8 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Data.Common;
 using System.Text;
 using System.Text.Encodings.Web;
-using BIRL.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -81,63 +79,6 @@ public class RegisterModel : PageModel
             {
                 _logger.LogInformation("User created a new account with password.");
 
-                //Create a set of templated configuration records in BIRLCONFIG for this user
-
-                foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Birlconfigs.Add(new Birlconfig
-                    {
-                        Configcategory = config.Configcategory,
-                        ConfigKey = config.ConfigKey,
-                        ConfigValue = config.ConfigValue,
-                        Sortdir = config.Sortdir,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-                _context.FilterGroups.Add(new FilterGroups
-                {
-                    GroupId = 1,
-                    SortOrder = 1,
-                    GroupName = "Default",
-                    OwnerId = user.NormalizedUserName
-                });
-
-                //Add a set of genres to kick start the user
-
-                foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Genres.Add(new Genre
-                    {
-                        GenreId = genre.GenreId,
-                        GenreName = genre.GenreName,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-
-                //Add a set of booklists
-
-                foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Lists.Add(new List
-                    {
-                        ListId = list.ListId,
-                        ListName = list.ListName,
-                        Description = list.Description,
-                        ListUrl = list.ListUrl,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-
-                try
-                {
-                    _context.SaveChanges();
-                }
-                catch (DbException ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    return Page();
-                }
-
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
                 code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
                 var callbackUrl = Url.Page(
@@ -156,6 +97,94 @@ public class RegisterModel : PageModel
                 else
                 {
                     await _signInManager.SignInAsync(user, isPersistent: false);
+
+                    //Here if user successsfully created. 
+
+                    //Attempt to add user reference data from template records.  Ignore errors from collisions
+                    //with any pre-existing data.
+
+                    foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Birlconfigs.Add(new Birlconfig
+                        {
+                            Configcategory = config.Configcategory,
+                            ConfigKey = config.ConfigKey,
+                            ConfigValue = config.ConfigValue,
+                            Sortdir = config.Sortdir,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    try
+                    {
+                        _context.SaveChanges();
+                    }
+                    catch (Exception)
+                    {
+                        ModelState.Clear();
+                    }
+
+                    _context.FilterGroups.Add(new FilterGroups
+                    {
+                        GroupId = 1,
+                        SortOrder = 1,
+                        GroupName = "Default",
+                        OwnerId = user.NormalizedUserName
+                    });
+
+                    try
+                    {
+                        _context.SaveChanges();
+                    }
+                    catch (Exception)
+                    {
+                        ModelState.Clear();
+                    }
+
+                    //Add a set of genres to kick start the user
+
+                    foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Genres.Add(new Genre
+                        {
+                            GenreId = genre.GenreId,
+                            GenreName = genre.GenreName,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    try
+                    {
+                        _context.SaveChanges();
+                    }
+                    catch (Exception)
+                    {
+                        ModelState.Clear();
+                    }
+
+                    //Add a set of booklists
+
+                    foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
+                    {
+                        _context.Lists.Add(new List
+                        {
+                            ListId = list.ListId,
+                            ListName = list.ListName,
+                            Description = list.Description,
+                            ListUrl = list.ListUrl,
+                            OwnerId = user.NormalizedUserName
+                        });
+                    }
+
+                    try
+                    {
+                        _context.SaveChanges();
+                    }
+                    catch (Exception)
+                    {
+                        ModelState.Clear();
+                    }
+
                     return LocalRedirect(returnUrl);
                 }
             }

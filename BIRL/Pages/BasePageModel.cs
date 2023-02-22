@@ -13,6 +13,7 @@ public static class DataItems
     public const string Booklist = "Booklist";
     public const string Genre = "Genre";
     public const string Configuration = "Configuration";
+    public const string FilterGroup = "FilterGroup";
 }
 
 public class BasePageModel : PageModel

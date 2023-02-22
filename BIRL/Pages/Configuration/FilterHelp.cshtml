@@ -14,13 +14,50 @@
     </style>
 }
 <div class="center text-primary" id="filterhelp" style="width:95%;">
-    <h4>Filters Overview</h4>
-    <p>Filters will be presented for selection on the Books page by clicking the Filters&gt; link.  A slide-out accordian menu will appear
+    <h4>Filter Groups</h4>
+    <div>
+        <p>
+            Filters to query books are defined within a "bucket" called a group. One default group always exists and may not be deleted or renamed, but
+            may be edited to contain any number of filters.
+        </p>
+        <p>
+            Additional groups may be created to contain any related filters fitting a similar purpose.  For example, querys of books on certain booklists,
+            or in certain genres, or any other group of characteristics.
+        </p>
+        <p>
+            Individual filters in any group may be added, edited, or deleted at will.  <span class="text-bg-danger">
+                Be aware that if a user-defined
+                group is deleted, all its filters will also be deleted.
+            </span> If you wish to preserve any of them, you will need to manually recreate them in a different group before deleting the group.
+        </p>
+        <p>
+            To create a group, click the "Add Group" button at the top of the Filters screen.  A blank row will be inserted below the existing groups.
+            Enter a name for the group that describes the purpose of the filters you plan to add to it.  You may also change the sort order value from its default
+            value of 50.  This is any numeric value and is used to help determine the order in which groups appear in both this editing form, and in the
+            Filter selection slide-out menu on the Books page.  The order is determined by first using the sort order value, then within values that are
+            the same the group names are alphabetically arranged.
+        </p>
+        <p>
+            Click the Save button at the top left to save the new group to the database.  The list will be reordered as described previously.
+
+        </p>
+
+    </div>
+    <h4>Filters</h4>
+    <p>
+        To add a new filter to a group, click the "Add Filter" button at the top of the screen. A blank filter
+        row will be inserted initially into the Default group.  Now you can optionally change the group
+        to which the new filter will be assigned.  You must also enter values for the Description and Query
+        before you can proceed.  Additional filters may optionally be entered in the same manner before saving.
+    </p>
+    <p>
+        Filters will be presented for selection on the Books page by clicking the Filters&gt; link.  A slide-out accordian menu will appear
         showing the Default group, followed by any other user-defined groups.  Each group may be clicked to expand it, revealing its filters.
         Another click closes the group.
     </p>
     <p>Click the "X" at the upper right of the slide-out to close it, or just click anywhere outside the slide-out.</p>
-    <p>As with the groups themselves, the filters within a group may be ordered as desired. The order is determined by first sorting by the
+    <p>
+        As with the groups themselves, the filters within a group may be ordered as desired. The order is determined by first sorting by the
         sort order values, then within those filter sets having the same sort order values, the filter descriptions are sorted alphabetically.
     </p>
     <h4>Query Syntax Guide</h4>
@@ -48,34 +85,34 @@
     <code>
         bookid in
         (
-            --Select all the books on any one of the modern library lists
-            select distinct(a.bookid) from bookslistslink a where a.ownerid='theowner'
-            and a.listid in (select l.listid from lists l where l.ownerid='theowner' and
-            l.listname in (
-            'MLNB', 'MLNR', 'MLB', 'MLR'))
-            intersect
-            --and intersect them with the books on BOTC
-            select distinct(ll.bookid) from bookslistslink ll where ll.ownerid='theowner'
-            and ll.listid = (select l.listid from lists l where l.ownerid='theowner' and l.listname='BOTC')
+        --Select all the books on any one of the modern library lists
+        select distinct(a.bookid) from bookslistslink a where a.ownerid='theowner'
+        and a.listid in (select l.listid from lists l where l.ownerid='theowner' and
+        l.listname in (
+        'MLNB', 'MLNR', 'MLB', 'MLR'))
+        intersect
+        --and intersect them with the books on BOTC
+        select distinct(ll.bookid) from bookslistslink ll where ll.ownerid='theowner'
+        and ll.listid = (select l.listid from lists l where l.ownerid='theowner' and l.listname='BOTC')
         )
     </code>
     <h6 class="mb-0">Example 2: Nonfiction</h6>
     <code>
         bookid in
         (select distinct(g.bookid) from booksgenrelink g where g.ownerid='theowner' --All books having at least one genre
-                minus
-                --Take away any books in any of these genres
-                select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid='theowner' and g2.genreid in (
-                select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (
-                'Fiction',
-                'Historical Fiction',
-                'Science Fiction',
-                'Literary Fiction',
-                'Gothic Fiction',
-                'Children''s Fiction',
-                'Mythology',
-                'Fantasy')
-                ))    
+        minus
+        --Take away any books in any of these genres
+        select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid='theowner' and g2.genreid in (
+        select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (
+        'Fiction',
+        'Historical Fiction',
+        'Science Fiction',
+        'Literary Fiction',
+        'Gothic Fiction',
+        'Children''s Fiction',
+        'Mythology',
+        'Fantasy')
+        ))
     </code>
     <h5 class="mt-3">Available filter and sort columns</h5>
     <div class="center border-shadow rounded-table border-secondary FilterCol">
@@ -199,10 +236,8 @@
             <div class="col-sm-4">
                 <div class="row">
                     <div class="col-6 FilterCol">
-
                     </div>
                     <div class="col-6 FilterCol">
-
                     </div>
                 </div>
             </div>

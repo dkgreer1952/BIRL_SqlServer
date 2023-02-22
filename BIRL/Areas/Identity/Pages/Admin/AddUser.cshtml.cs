@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Data.Common;
-using BIRL.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -80,68 +78,6 @@ public class AddUserModel : PageModel
 
             if (result.Succeeded)
             {
-                //Create a set of templated configuration records in BIRLCONFIG for this user
-
-                foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Birlconfigs.Add(new Birlconfig
-                    {
-                        Configcategory = config.Configcategory,
-                        ConfigKey = config.ConfigKey,
-                        ConfigValue = config.ConfigValue,
-                        Sortdir = config.Sortdir,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-
-                _context.FilterGroups.Add(new FilterGroups
-                {
-                    GroupId = 1,
-                    SortOrder = 1,
-                    GroupName = "Default",
-                    OwnerId = user.NormalizedUserName
-                });
-
-                //Add a set of genres to kick start the user
-
-                foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Genres.Add(new Genre
-                    {
-                        GenreId = genre.GenreId,
-                        GenreName = genre.GenreName,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-
-                //Add a set of booklists
-
-                foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
-                {
-                    _context.Lists.Add(new List
-                    {
-                        ListId = list.ListId,
-                        ListName = list.ListName,
-                        Description = list.Description,
-                        ListUrl = list.ListUrl,
-                        OwnerId = user.NormalizedUserName
-                    });
-                }
-
-                try
-                {
-                    _context.SaveChanges();
-                }
-                catch (DbException ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    return Page();
-                }
-
-            }
-
-            if (result.Succeeded)
-            {
                 var emailcode = await _userManager.GenerateChangeEmailTokenAsync(user, Email);
                 result = await _userManager.ChangeEmailAsync(user, Email, emailcode);
             }
@@ -173,6 +109,93 @@ public class AddUserModel : PageModel
                 }
 
                 return Page();
+            }
+
+            //Here if user successsfully created. 
+
+            //Attempt to add user reference data from template records.  Ignore errors from collisions
+            //with any pre-existing data.
+
+            foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
+            {
+                _context.Birlconfigs.Add(new Birlconfig
+                {
+                    Configcategory = config.Configcategory,
+                    ConfigKey = config.ConfigKey,
+                    ConfigValue = config.ConfigValue,
+                    Sortdir = config.Sortdir,
+                    OwnerId = user.NormalizedUserName
+                });
+            }
+
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (Exception)
+            {
+                ModelState.Clear();
+            }
+
+            _context.FilterGroups.Add(new FilterGroups
+            {
+                GroupId = 1,
+                SortOrder = 1,
+                GroupName = "Default",
+                OwnerId = user.NormalizedUserName
+            });
+
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (Exception)
+            {
+                ModelState.Clear();
+            }
+
+            //Add a set of genres to kick start the user
+
+            foreach (var genre in _context.Genres.Where(g => g.OwnerId.Equals("TEMPLATE")))
+            {
+                _context.Genres.Add(new Genre
+                {
+                    GenreId = genre.GenreId,
+                    GenreName = genre.GenreName,
+                    OwnerId = user.NormalizedUserName
+                });
+            }
+
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (Exception)
+            {
+                ModelState.Clear();
+            }
+
+            //Add a set of booklists
+
+            foreach (var list in _context.Lists.Where(l => l.OwnerId.Equals("TEMPLATE")))
+            {
+                _context.Lists.Add(new List
+                {
+                    ListId = list.ListId,
+                    ListName = list.ListName,
+                    Description = list.Description,
+                    ListUrl = list.ListUrl,
+                    OwnerId = user.NormalizedUserName
+                });
+            }
+
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (Exception)
+            {
+                ModelState.Clear();
             }
         }
         else

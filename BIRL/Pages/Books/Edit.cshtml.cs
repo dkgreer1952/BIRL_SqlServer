@@ -1,5 +1,3 @@
-using BIRL_Lib;
-
 namespace BIRL.Pages.Books;
 
 public class EditModel : BaseBooksPageModel

@@ -62,7 +62,6 @@
 	<ItemGroup>
 		<Folder Include="Areas\Identity\Data\Migrations\" />
 		<Folder Include="Database\" />
-		<Folder Include="Pages\Configuration\" />
 		<Folder Include="Pages\Genres\" />
 	</ItemGroup>
 

@@ -37,9 +37,9 @@ public class FilterEx : Filters
 }
 
 [BindProperties]
-public class GroupsModel : BasePageModel
+public class FiltersModel : BasePageModel
 {
-    public GroupsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
     : base(context, configuration, authorizationService)
     {
     }
@@ -73,11 +73,11 @@ public class GroupsModel : BasePageModel
 
         Groups = new();
 
-        var groups = await _context.FilterGroups.Where(g => g.OwnerId == FormOwner)
+        var groups = await _context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == FormOwner)
             .OrderBy(g => g.SortOrder)
             .ThenBy(g => g.GroupName).ToListAsync();
 
-        IQueryable<Filters> qryFilters = from f in _context.Filters
+        IQueryable<Filters> qryFilters = from f in _context.Filters.AsNoTracking()
                                         where f.OwnerId == FormOwner
                                         select f;
 
@@ -209,7 +209,7 @@ public class GroupsModel : BasePageModel
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, ex.InnerException?.Message);
 
             return Page();
         }
@@ -235,7 +235,6 @@ public class GroupsModel : BasePageModel
         ModelState.Clear();
 
     }
-
     private void RebuildGroupSelects()
     {
         foreach (var group in Groups)
@@ -292,7 +291,6 @@ public class GroupsModel : BasePageModel
 
         ModelState.Clear();
     }
-
     public void OnPostAddFilter(int groupId)
     {
         //groupId will always be 1 as filters are always initially inserted into the default group

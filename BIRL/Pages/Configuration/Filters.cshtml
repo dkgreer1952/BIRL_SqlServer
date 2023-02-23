@@ -94,22 +94,29 @@
                                     {
                                         <input type="hidden" asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder">
                                     }
-                                    <div class="input-group w-50 p-1">
+                                    <div>
                                         <input type="hidden" asp-for="@Model.Groups[g].GroupId" value="@Model.Groups[g].GroupId">
                                         <input type="hidden" asp-for="@Model.Groups[g].OwnerId" value="@Model.Groups[g].OwnerId">
                                         <input type="hidden" asp-for="@Model.Groups[g].NextFilterId" value="@Model.Groups[g].NextFilterId">
-                                        @if (Model.Groups[g].GroupId != 1)
+                                        @if (Model.Groups[g].GroupId == 1)
                                         {
-                                            <div class="input-group w-25">
+                                            <div class="input-group w-25 mb-2">
+                                                <label asp-for="@Model.Groups[g].GroupName">Group Name</label>
+                                                <input asp-for="@Model.Groups[g].GroupName" value="@Model.Groups[g].GroupName" class="form-control form-control-sm rounded">
+                                                <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
+                                            </div>
+
+                                        }
+                                        else
+                                        {
+                                            <div class="input-group mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">Sort Order</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder" class="form-control form-control-sm rounded">
+                                                <label asp-for="@Model.Groups[g].GroupName">Group Name</label>
+                                                <input asp-for="@Model.Groups[g].GroupName" value="@Model.Groups[g].GroupName" class="form-control form-control-sm rounded">
+                                                <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
                                             </div>
                                         }
-                                        <div class="input-group w-75">
-                                            <label asp-for="@Model.Groups[g].GroupName">Group Name</label>
-                                            <input asp-for="@Model.Groups[g].GroupName" value="@Model.Groups[g].GroupName" class="form-control form-control-sm rounded">
-                                            <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
-                                        </div>
                                     </div>
                                     <div>
                                         <table class="filters rounded-table border-shadow mb-2">

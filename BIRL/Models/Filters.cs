@@ -8,6 +8,7 @@ public partial class Filters
 
     public int GroupId { get; set; }
 
+    [Display(Name = "Order")]
     public int SortOrder { get; set; }
 
     [Required]

@@ -36,6 +36,12 @@ nav.navbar {
 
 .accordion {
     --bs-accordion-bg: hsl(var(--hue), var(--saturation), calc(var(--light) + 40%));
+    --bs-accordion-color: var(--bs-dark);
+    --bs-accordion-active-color: var(--bs-dark);
+}
+
+.accordion-body button {
+    color: var(--bs-dark);
 }
 
 html {

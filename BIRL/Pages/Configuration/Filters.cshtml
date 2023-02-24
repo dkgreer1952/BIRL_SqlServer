@@ -62,8 +62,8 @@
             <input asp-for="FormOwner" type="hidden" />
         </div>
         <div style="top:2rem; position:relative; margin:10px;">
-            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddGroup" onclick="setLeaving();">Add Group</button>
-            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddFilter" asp-route-groupId="1" onclick="setLeaving();">Add Filter</button>
+            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddGroup" onclick="setLeaving();"><span style="white-space:nowrap;">Add Group</span></button>
+            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddFilter" asp-route-groupId="1" onclick="setLeaving();">><span style="white-space:nowrap;">Add Filter</span></button>
             @{
                 var dGroup = new Dictionary<string, string>
             {
@@ -81,7 +81,7 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header" id=@idHeading>
                                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
-                                    @Model.Groups[g].GroupName
+                                    <span style="white-space:nowrap;">@Model.Groups[g].GroupName</span>
                                 </button>
                             </h2>
                             <div id=@idCollapse class="accordion-collapse show " aria-labelledby=@idHeading>
@@ -100,8 +100,8 @@
                                         <input type="hidden" asp-for="@Model.Groups[g].NextFilterId" value="@Model.Groups[g].NextFilterId">
                                         @if (Model.Groups[g].GroupId == 1)
                                         {
-                                            <div class="input-group w-25 mb-2">
-                                                <label asp-for="@Model.Groups[g].GroupName">Group Name</label>
+                                            <div class="input-group w-50 mb-2">
+                                                <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 <input asp-for="@Model.Groups[g].GroupName" value="@Model.Groups[g].GroupName" class="form-control form-control-sm rounded">
                                                 <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
                                             </div>
@@ -110,9 +110,9 @@
                                         else
                                         {
                                             <div class="input-group mb-2">
-                                                <label asp-for="@Model.Groups[g].SortOrder">Sort Order</label>
+                                                <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder" class="form-control form-control-sm rounded">
-                                                <label asp-for="@Model.Groups[g].GroupName">Group Name</label>
+                                                <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 <input asp-for="@Model.Groups[g].GroupName" value="@Model.Groups[g].GroupName" class="form-control form-control-sm rounded">
                                                 <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
                                             </div>
@@ -122,7 +122,7 @@
                                         <table class="filters rounded-table border-shadow mb-2">
                                             <tr>
                                                 <th>Group</th>
-                                                <th>Sort Order</th>
+                                                <th>@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</th>
                                                 <th>Description</th>
                                                 <th>Query</th>
                                             </tr>

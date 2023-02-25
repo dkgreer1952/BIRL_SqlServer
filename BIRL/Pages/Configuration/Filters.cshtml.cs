@@ -79,25 +79,24 @@ public class FiltersModel : BasePageModel
 
         IQueryable<Filters> qryFilters = from f in _context.Filters.AsNoTracking()
                                         where f.OwnerId == FormOwner
+                                        orderby f.SortOrder, f.Description
                                         select f;
 
         foreach (var group in groups)
         {
-            GroupEx groupEx = new(group);
+            var qry = qryFilters.Where(f => f.GroupId == group.GroupId);
+
+            GroupEx groupEx = new(group)
+            {
+                NextFilterId = qry.Any() ? qry.Select(f => f.FilterId).Max() + 1 : 1,
+                LstFilterEx = new()
+            };
 
             Groups.Add(groupEx);
 
-            var qry = qryFilters.Where(f => f.GroupId == group.GroupId);
-
-            groupEx.NextFilterId = qry.Any() ? qry.Select(f => f.FilterId).Max() + 1 : 1;
-
             //Load the Filters for this group
 
-            var lstFilters = qry.OrderBy(f => f.SortOrder).ThenBy(f => f.Description).ToList();
-
-            groupEx.LstFilterEx = new();
-
-            foreach (var filter in lstFilters)
+            foreach (var filter in qry)
             {
                 FilterEx filterEx = new(filter)
                 {

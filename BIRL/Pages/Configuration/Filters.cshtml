@@ -86,11 +86,7 @@
                             </h2>
                             <div id=@idCollapse class="accordion-collapse show " aria-labelledby=@idHeading>
                                 <div class="accordion-body">
-                                    @if (Model.Groups[g].GroupId != 1)
-                                    {
-                                        <a class="btn-trash float-end" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"></a>
-                                    }
-                                    else
+                                    @if (Model.Groups[g].GroupId == 1)
                                     {
                                         <input type="hidden" asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder">
                                     }
@@ -109,7 +105,8 @@
                                         }
                                         else
                                         {
-                                            <div class="input-group mb-2">
+                                            <a class="btn-trash float-end" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"></a>
+                                            <div class="input-group w-75 mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder" oninput="setDirty();" class="form-control form-control-sm rounded" style="flex:0 60px;">
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>

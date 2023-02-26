@@ -115,18 +115,18 @@
     <form method="post" id="formTitleSearch">
         <div style="width: 300px;" class="center mt-2">
             <div class="border-thin p-2 rounded">
-                <div class="search mb-1">
-                    <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control form-control-sm searchTerm" />
-                    <button class="searchButton bg-primary" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
+                <div class="input-group input-group-sm flex-nowrap mb-1">
+                    <input asp-for="Title" type="search" onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control" />
+                    <button class="btn searchButton" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
                     <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
                 </div>
             </div>
             <h5>or</h5>
-            <div class="search mt-2 border-thin rounded p-2">
-                <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control form-control-sm  searchTerm" />
-                <button class="searchButton bg-primary" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
+            <div class="input-group input-group-sm flex-nowrap mt-2 border-thin rounded p-2">
+                <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control" />
+                <button class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
             </div>
         </div>
         <div style="overflow: hidden;">

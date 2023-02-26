@@ -527,36 +527,21 @@ table caption {
         filter: brightness(100%);
     }
 
-/* Customized search box*/
-.search {
-    width: 100%;
-    position: relative;
-    display: flex;
-}
-
-/* Use increased specificity to override Bootstrap's border-radius in the form-control class
-    and avoid the need for !important */
-input[type="search"].searchTerm {
-    border-radius: 5px 0 0 5px;
-}
-
 .searchButton {
     text-align: center;
     color: wheat;
-    border-radius: 0 5px 5px 0;
-    cursor: pointer;
-    font-size: 15px;
+    background-color: var(--bs-primary);
     padding: 2px;
 }
 
     .searchButton:hover {
         color: white;
+        background-color: var(--bs-primary);
     }
 
     .searchButton:disabled {
         color: grey;
-        background-color: lightgrey !important;
-        cursor: default;
+        background-color: lightgrey;
     }
 
 /* Tooltip color customizations */

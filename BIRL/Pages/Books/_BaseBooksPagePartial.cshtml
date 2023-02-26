@@ -111,9 +111,9 @@
                         <label asp-for="ReadStr" class="@labelclass"></label>
                         <span asp-validation-for="ReadStr" class="text-danger"></span>
                     </div>
-                    <div class="search p-1">
-                        <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="display: inline; width:18em;" tabindex="11" class="form-control form-control-sm searchTerm" />
-                        <button id="btnSearchISBN" class="searchButton bg-primary" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
+                    <div class="input-group input-group-sm flex-nowrap p-1">
+                        <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
+                        <button id="btnSearchISBN" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
                     </div>
                     <div class="px-1">
                         <span asp-validation-for="Book.Isbn" class="text-danger"></span>

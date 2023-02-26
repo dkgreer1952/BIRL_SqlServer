@@ -96,9 +96,9 @@
     <div class="fixed">
         <form method="post" id="theForm">
             <div class="float-end">
-                <div class="search">
-                    <input asp-for="Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="width: 200px; display: inline;" />
-                    <button class="searchButton bg-primary" title="Find"><i class="fa-solid fa-search"></i></button>
+                <div class="input-group input-group-sm flex-nowrap">
+                    <input asp-for="Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="flex:0 200px;" />
+                    <button class="btn searchButton" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>
             <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">

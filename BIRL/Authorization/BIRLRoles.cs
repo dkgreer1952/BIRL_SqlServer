@@ -40,13 +40,7 @@ public static class BIRLRoles
     private static async Task<IdentityResult> EnsureRole(IServiceProvider serviceProvider, string role)
     {
         IdentityResult IR = null;
-        var roleManager = serviceProvider.GetService<RoleManager<IdentityRole>>();
-
-        if (roleManager == null)
-        {
-            throw new Exception("roleManager null");
-        }
-
+        var roleManager = serviceProvider.GetService<RoleManager<IdentityRole>>() ?? throw new Exception("roleManager null");
         if (!await roleManager.RoleExistsAsync(role))
         {
             IR = await roleManager.CreateAsync(new IdentityRole(role));
@@ -58,13 +52,7 @@ public static class BIRLRoles
     private static async Task<IdentityResult> EnsureRole(IServiceProvider serviceProvider,
                                                           string uid, string role)
     {
-        var roleManager = serviceProvider.GetService<RoleManager<IdentityRole>>();
-
-        if (roleManager == null)
-        {
-            throw new Exception("roleManager null");
-        }
-
+        var roleManager = serviceProvider.GetService<RoleManager<IdentityRole>>() ?? throw new Exception("roleManager null");
         if (!await roleManager.RoleExistsAsync(role))
         {
             await roleManager.CreateAsync(new IdentityRole(role));
@@ -72,13 +60,7 @@ public static class BIRLRoles
 
         var userManager = serviceProvider.GetService<UserManager<IdentityUser>>();
 
-        var user = await userManager.FindByIdAsync(uid);
-
-        if (user == null)
-        {
-            throw new Exception("The testUserPw password was probably not strong enough!");
-        }
-
+        var user = await userManager.FindByIdAsync(uid) ?? throw new Exception("The testUserPw password was probably not strong enough!");
         if (!await userManager.IsInRoleAsync(user, role))
         {
             return await userManager.AddToRoleAsync(user, role);

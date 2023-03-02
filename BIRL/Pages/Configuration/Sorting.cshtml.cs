@@ -5,25 +5,47 @@ public class ColumnSort
     public string AscSort { get; set; }
     public string DescSort { get; set; }
 }
+public static class SortCol
+{
+    public static readonly string Default = "DEFAULT";
+    public static readonly string BookId = "BOOKID";
+    public static readonly string Author = "AUTHOR";
+    public static readonly string Genre = "GENRE";
+    public static readonly string Title = "TITLE";
+    public static readonly string Published = "PUBLISHED";
+    public static readonly string Lists = "LISTS";
+    public static readonly string Hardcover = "HARDCOVER";
+    public static readonly string Paperback = "PAPERBACK";
+    public static readonly string Kindle = "KINDLE";
+    public static readonly string Nook = "NOOK";
+    public static readonly string Acquired = "ACQUIRED";
+    public static readonly string Read = "READ";
+}
+
+public static class SortDir
+{
+    public static readonly string Asc = "ASC";
+    public static readonly string Desc = "DESC";
+}
 
 [BindProperties]
 public class SortingModel : BasePageModel
 {
     private readonly string[] Cols =
     {
-        "DEFAULT",
-        "BOOKID",
-        "AUTHOR",
-        "GENRE",
-        "TITLE",
-        "PUBLISHED",
-        "LISTS",
-        "HARDCOVER",
-        "PAPERBACK",
-        "KINDLE",
-        "NOOK",
-        "ACQUIRED",
-        "READ"
+        SortCol.Default,
+        SortCol.BookId,
+        SortCol.Author,
+        SortCol.Genre,
+        SortCol.Title,
+        SortCol.Published,
+        SortCol.Lists,
+        SortCol.Hardcover,
+        SortCol.Paperback,
+        SortCol.Kindle,
+        SortCol.Nook,
+        SortCol.Acquired,
+        SortCol.Read
     };
 
     public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
@@ -50,8 +72,8 @@ public class SortingModel : BasePageModel
 
         foreach (var col in Cols)
         {
-            var qryAsc = qrySort.Where(s => s.Sortdir.Equals("ASC") && s.ConfigKey.Equals(col));
-            var qryDesc = qrySort.Where(s => s.Sortdir.Equals("DESC") && s.ConfigKey.Equals(col));
+            var qryAsc = qrySort.Where(s => s.Sortdir.Equals(SortDir.Asc) && s.ConfigKey.Equals(col));
+            var qryDesc = qrySort.Where(s => s.Sortdir.Equals(SortDir.Desc) && s.ConfigKey.Equals(col));
 
             SortList.Add(new ColumnSort
             {

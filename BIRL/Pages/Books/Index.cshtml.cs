@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using BIRL.Pages.Configuration;
 using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Books;
@@ -871,59 +872,59 @@ public partial class BooksModel : BasePageModel
                 switch (sortOrder)
                 {
                     case ColSort.BookID_Asc_Sort:
-                        Sort = GetSort("BOOKID", "ASC"); break;
+                        Sort = GetSort(SortCol.BookId, SortDir.Asc); break;
                     case ColSort.BookID_Desc_Sort:
-                        Sort = GetSort("BOOKID", "DESC"); break;
+                        Sort = GetSort(SortCol.BookId, SortDir.Desc); break;
                     case ColSort.Title_Asc_Sort:
-                        Sort = GetSort("TITLE", "ASC"); break;
+                        Sort = GetSort(SortCol.Title, SortDir.Asc); break;
                     case ColSort.Title_Desc_Sort:
-                        Sort = GetSort("TITLE", "DESC"); break;
+                        Sort = GetSort(SortCol.Title, SortDir.Desc); break;
                     case ColSort.Author_Asc_Sort:
-                        Sort = GetSort("AUTHOR", "ASC"); break;
+                        Sort = GetSort(SortCol.Author, SortDir.Asc); break;
                     case ColSort.Author_Desc_Sort:
-                        Sort = GetSort("AUTHOR", "DESC"); break;
+                        Sort = GetSort(SortCol.Author, SortDir.Desc); break;
                     case ColSort.Genre_Asc_Sort:
-                        Sort = GetSort("GENRE", "ASC"); break;
+                        Sort = GetSort(SortCol.Genre, SortDir.Asc); break;
                     case ColSort.Genre_Desc_Sort:
-                        Sort = GetSort("GENRE", "DESC"); break;
+                        Sort = GetSort(SortCol.Genre, SortDir.Desc); break;
                     case ColSort.Published_Asc_Sort:
-                        Sort = GetSort("PUBLISHED", "ASC"); break;
+                        Sort = GetSort(SortCol.Published, SortDir.Asc); break;
                     case ColSort.Published_Desc_Sort:
-                        Sort = GetSort("PUBLISHED", "DESC"); break;
+                        Sort = GetSort(SortCol.Published, SortDir.Desc); break;
                     case ColSort.Lists_Asc_Sort:
-                        Sort = GetSort("LISTS", "ASC"); break;
+                        Sort = GetSort(SortCol.Lists, SortDir.Asc); break;
                     case ColSort.Lists_Desc_Sort:
-                        Sort = GetSort("LISTS", "DESC"); break;
+                        Sort = GetSort(SortCol.Lists, SortDir.Desc); break;
                     case ColSort.Hardcover_Asc_Sort:
-                        Sort = GetSort("HARDCOVER", "ASC"); break;
+                        Sort = GetSort(SortCol.Hardcover, SortDir.Asc); break;
                     case ColSort.Hardcover_Desc_Sort:
-                        Sort = GetSort("HARDCOVER", "DESC"); break;
+                        Sort = GetSort(SortCol.Hardcover, SortDir.Desc); break;
                     case ColSort.Paperback_Asc_Sort:
-                        Sort = GetSort("PAPERBACK", "ASC"); break;
+                        Sort = GetSort(SortCol.Paperback, SortDir.Asc); break;
                     case ColSort.Paperback_Desc_Sort:
-                        Sort = GetSort("PAPERBACK", "DESC"); break;
+                        Sort = GetSort(SortCol.Paperback, SortDir.Desc); break;
                     case ColSort.Kindle_Asc_Sort:
-                        Sort = GetSort("KINDLE", "ASC"); break;
+                        Sort = GetSort(SortCol.Kindle, SortDir.Asc); break;
                     case ColSort.Kindle_Desc_Sort:
-                        Sort = GetSort("KINDLE", "DESC"); break;
+                        Sort = GetSort(SortCol.Kindle, SortDir.Desc); break;
                     case ColSort.Nook_Asc_Sort:
-                        Sort = GetSort("NOOK", "ASC"); break;
+                        Sort = GetSort(SortCol.Nook, SortDir.Asc); break;
                     case ColSort.Nook_Desc_Sort:
-                        Sort = GetSort("NOOK", "DESC"); break;
+                        Sort = GetSort(SortCol.Nook, SortDir.Desc); break;
                     case ColSort.Acquired_Asc_Sort:
-                        Sort = GetSort("ACQUIRED", "ASC"); break;
+                        Sort = GetSort(SortCol.Acquired, SortDir.Asc); break;
                     case ColSort.Acquired_Desc_Sort:
-                        Sort = GetSort("ACQUIRED", "DESC"); break;
+                        Sort = GetSort(SortCol.Acquired, SortDir.Desc); break;
                     case ColSort.Read_Asc_Sort:
-                        Sort = GetSort("READ", "ASC"); break;
+                        Sort = GetSort(SortCol.Read, SortDir.Asc); break;
                     case ColSort.Read_Desc_Sort:
-                        Sort = GetSort("READ", "DESC"); break;
+                        Sort = GetSort(SortCol.Read, SortDir.Desc); break;
                     default: break;
                 }
             }
             else //Initial load.  Get the default sort
             {
-                Sort = GetSort("DEFAULT", "ASC");
+                Sort = GetSort(SortCol.Default, SortDir.Asc);
             }
 
             //end sorting

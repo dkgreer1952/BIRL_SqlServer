@@ -57,8 +57,14 @@
         <div class="fixed-headers">
             <partial name="_BasePagePartial" />
             <a asp-page="./FilterHelp" target="_blank" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
-            <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-            <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+            <div class="float-start">
+                <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+                <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+            </div>
+            @if (User.IsInRole(Constants.AdministratorsRole))
+            {
+                <h4 class="text-center">Filters for @Model.FormOwner</h4>
+            }
             <input asp-for="FormOwner" type="hidden" />
         </div>
         <div style="top:2rem; position:relative; margin:10px;">

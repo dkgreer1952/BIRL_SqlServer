@@ -49,27 +49,8 @@ public class FiltersModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        FormOwner = ConfigOwner;
-
-        var qryFilter = from s in _context.Birlconfigs
-                        where s.OwnerId.Equals(FormOwner)
-                        && s.Configcategory.Equals("FILTER")
-                        orderby s.ConfigKey
-                        select s;
-
-        var configRec = qryFilter.AsNoTracking().FirstOrDefault();
-
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
-                                        User, configRec,
-                                        BIRLOperations.Update);
-        if (!isAuthorized.Succeeded)
-        {
-            return RedirectToPage("/Errors/Forbid",
-                new
-                {
-                    Message = "Set Data Owner to your ID before attempting to access Configuration"
-                });
-        }
+        //If you're not an Administrator, you can only edit your own filters
+        FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
         Groups = new();
 

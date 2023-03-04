@@ -60,6 +60,8 @@
             <div class="float-start">
                 <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
                 <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+                <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddGroup" onclick="setLeaving();"><span style="white-space:nowrap;">Add Group</span></button>
+                <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddFilter" asp-route-groupId="1" onclick="setLeaving();">><span style="white-space:nowrap;">Add Filter</span></button>
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
@@ -68,8 +70,6 @@
             <input asp-for="FormOwner" type="hidden" />
         </div>
         <div style="top:2rem; position:relative; margin:10px;">
-            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddGroup" onclick="setLeaving();"><span style="white-space:nowrap;">Add Group</span></button>
-            <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddFilter" asp-route-groupId="1" onclick="setLeaving();">><span style="white-space:nowrap;">Add Filter</span></button>
             @{
                 var dGroup = new Dictionary<string, string>
             {

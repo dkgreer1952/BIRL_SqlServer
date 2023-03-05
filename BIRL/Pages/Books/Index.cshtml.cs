@@ -952,13 +952,13 @@ public partial class BooksModel : BasePageModel
 
         try
         {
-            DateTime beginLoad = DateTime.Now;
+            var stopWatch = Stopwatch.StartNew();
 
             books = await BIRLBooksView.GetBooks(Filter, Sort, _context, Listid);
 
-            var ElaspedLoad = DateTime.Now - beginLoad;
+            stopWatch.Stop();
 
-            Debug.WriteLine($"Data load time (ms): {ElaspedLoad.Milliseconds}");
+            Debug.WriteLine($"Data load time (ms): {stopWatch.Elapsed.Milliseconds}");
 
             if (!Listid.Equals(0))
             {

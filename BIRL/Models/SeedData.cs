@@ -16,16 +16,7 @@ public static class SeedData
         //If no template records are present, populate.
         if (!context.Birlconfigs.Any(c => c.OwnerId.Equals("TEMPLATE")))
         {
-
             context.Birlconfigs.AddRange(
-                new Birlconfig
-                {
-                    Configcategory = "OPTION",
-                    ConfigKey = "TOOLTIPS",
-                    ConfigValue = "X",
-                    OwnerId = TemplateOwner,
-                    Sortdir = "NA"
-                },
                 new Birlconfig
                 {
                     Configcategory = SortCat,

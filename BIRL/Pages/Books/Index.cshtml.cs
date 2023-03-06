@@ -937,7 +937,7 @@ public partial class BooksModel : BasePageModel
                                    && o.Configcategory.Equals("OPTION")
                                    select o;
 
-            var ToolTipOption = await qryOption.Where(o => o.ConfigKey == "TOOLTIPS").FirstOrDefaultAsync();
+            var ToolTipOption = await qryOption.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefaultAsync();
 
             chkDescriptions = ToolTipOption?.ConfigValue != null && ToolTipOption.ConfigValue.Equals("X");
 

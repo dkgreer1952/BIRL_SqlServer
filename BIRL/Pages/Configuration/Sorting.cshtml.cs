@@ -54,9 +54,6 @@ public class SortingModel : BasePageModel
     }
     public List<ColumnSort> SortList { get; set; }
     public string FormOwner { get; set; }
-    public bool chkDescriptions { get; set; }
-    public string Banner { get; set; }
-
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own sorting values
@@ -82,31 +79,6 @@ public class SortingModel : BasePageModel
                 DescSort = (await qryDesc.FirstAsync()).ConfigValue
             });
         }
-
-        //Options
-        var qryDescriptions = from o in _context.Birlconfigs
-                              where o.Configcategory.Equals("OPTION")
-                              && o.OwnerId.Equals(FormOwner)
-                              && o.ConfigKey.Equals("TOOLTIPS")
-                              select o.ConfigValue;
-
-        chkDescriptions = false;
-
-        string Options = await qryDescriptions.FirstOrDefaultAsync();
-
-        if (!string.IsNullOrEmpty(Options))
-        {
-            chkDescriptions = Options.Equals("X");
-        }
-
-        var qryBanner = from o in _context.Birlconfigs
-                        where o.Configcategory.Equals("OPTION")
-                        && o.OwnerId.Equals("ALL")
-                        && o.ConfigKey.Equals("BANNER")
-                        select o.ConfigValue;
-
-        Banner = await qryBanner.FirstOrDefaultAsync();
-
 
         return Page();
 
@@ -134,33 +106,6 @@ public class SortingModel : BasePageModel
 
                 qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("DESC"));
                 qryCol.First().ConfigValue = query.DescSort;
-            }
-
-            //Save the options
-
-            var qryToolTips = from o in _context.Birlconfigs
-                              where o.Configcategory.Equals("OPTION")
-                              && o.ConfigKey.Equals("TOOLTIPS")
-                              && o.OwnerId.Equals(FormOwner)
-                              select o;
-
-            var ToolTips = qryToolTips.FirstOrDefault();
-
-            if (ToolTips != null)
-            {
-                ToolTips.ConfigValue = chkDescriptions ? "X" : null;
-            }
-
-            var qryBanner = from o in _context.Birlconfigs
-                            where o.Configcategory.Equals("OPTION")
-                            && o.ConfigKey.Equals("BANNER")
-                            select o;
-
-            var BannerRec = qryBanner.FirstOrDefault();
-
-            if (BannerRec != null)
-            {
-                BannerRec.ConfigValue = Banner;
             }
 
             await _context.SaveChangesAsync();

@@ -327,6 +327,7 @@ public partial class BooksModel : BasePageModel
     public string Search { get; set; }
 
     public bool chkDescriptions { get; set; }
+    public bool chkQueries { get; set; }
     public List<FilterGroups> groupsFilters { get; set; }
     private string ConfigFilter
     {
@@ -931,16 +932,18 @@ public partial class BooksModel : BasePageModel
 
             //Set any options
 
-            var qryToolTipOption = from o in _context.Birlconfigs
+            IQueryable<Birlconfig> qryOption = from o in _context.Birlconfigs
                                    where o.OwnerId.Equals(ConfigOwner)
                                    && o.Configcategory.Equals("OPTION")
-                                   && o.ConfigKey.Equals("TOOLTIPS")
                                    select o;
 
-            var ToolTipOption = await qryToolTipOption.FirstOrDefaultAsync();
+            var ToolTipOption = await qryOption.Where(o => o.ConfigKey == "TOOLTIPS").FirstOrDefaultAsync();
 
             chkDescriptions = ToolTipOption?.ConfigValue != null && ToolTipOption.ConfigValue.Equals("X");
 
+            var QueryPopupOption = await qryOption.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefaultAsync();
+
+            chkQueries = QueryPopupOption?.ConfigValue != null && QueryPopupOption.ConfigValue.Equals("X");
         }
         catch (DbException ex)
         {

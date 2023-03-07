@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v5 rel. 4 U (http://www.xmlspy.com) by Keith Greer (American Electric Power) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="ArrayOfBooks">
+		<xs:complexType>
+			<xs:sequence minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Book" type="Book"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="BookList">
+		<xs:sequence>
+			<xs:element name="ListID" type="xs:string"/>
+			<xs:element name="Rank" type="xs:int" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Book">
+		<xs:sequence>
+			<xs:element name="Title" type="xs:string"/>
+			<xs:sequence minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Author" type="xs:string"/>
+			</xs:sequence>
+			<xs:element name="Edition" type="xs:string" minOccurs="0"/>
+			<xs:element name="FirstPublished" type="xs:string" minOccurs="0"/>
+			<xs:element name="Published" type="xs:string" minOccurs="0"/>
+			<xs:element name="Hardcover" type="xs:boolean" nillable="true" minOccurs="0"/>
+			<xs:element name="Paperback" type="xs:boolean" nillable="true" minOccurs="0"/>
+			<xs:element name="Kindle" type="xs:boolean" nillable="true" minOccurs="0"/>
+			<xs:element name="Nook" type="xs:boolean" nillable="true" minOccurs="0"/>
+			<xs:element name="Acquired" type="xs:date" nillable="true" minOccurs="0"/>
+			<xs:element name="Read" type="xs:date" nillable="true" minOccurs="0"/>
+			<xs:element name="ISBN" minOccurs="0">
+				<xs:simpleType name="ISBNType">
+					<xs:restriction base="xs:string">
+						<xs:pattern value="(978|979)-[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9]"/>
+						<xs:pattern value="(ISBN-13|ISBN-13:|ISBN) (978|979)-[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9]"/>
+						<xs:pattern value="(978|979) [0-9]{1,5} [0-9]{1,7} [0-9]{1,7} [0-9]"/>
+						<xs:pattern value="(ISBN-13|ISBN-13:|ISBN) (978|979) [0-9]{1,5} [0-9]{1,7} [0-9]{1,7} [0-9]"/>
+						<xs:pattern value="[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9X]"/>
+						<xs:pattern value="(ISBN-10|ISBN-10:|ISBN) [0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9X]"/>
+						<xs:pattern value="[0-9]{1,5} [0-9]{1,7} [0-9]{1,7} [0-9X]"/>
+						<xs:pattern value="(ISBN-10|ISBN-10:|ISBN) [0-9]{1,5} [0-9]{1,7} [0-9]{1,7} [0-9X]"/>
+						<xs:pattern value="[0-9]{13}"/>
+						<xs:pattern value="[0-9]{10}"/>
+						<xs:pattern value="[0-9]{9}[X]"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Description" type="xs:string" minOccurs="0"/>
+			<xs:element name="Comments" type="xs:string" minOccurs="0"/>
+			<xs:sequence minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="BookList" type="BookList"/>
+			</xs:sequence>
+			<xs:sequence minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Genre" type="xs:string"/>
+			</xs:sequence>
+			<xs:element name="Thumbnail" type="xs:anyURI" minOccurs="0"/>
+			<xs:element name="Preview" type="xs:anyURI" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

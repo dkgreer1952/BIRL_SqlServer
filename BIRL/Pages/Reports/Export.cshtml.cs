@@ -950,6 +950,20 @@ public static class Export
                 genreNode.InnerText = genre.Genrename;
                 newBook.AppendChild(genreNode);
             }
+
+            if (!string.IsNullOrEmpty(book.ThumbnailUrl))
+            {
+                XmlNode thumbnail = returnXml.CreateNode("element", "Thumbnail", "");
+                thumbnail.InnerText = book.ThumbnailUrl;
+                newBook.AppendChild(thumbnail);
+            }
+
+            if (!string.IsNullOrEmpty(book.PreviewUrl))
+            {
+                XmlNode preview = returnXml.CreateNode("element", "Preview", "");
+                preview.InnerText = book.PreviewUrl;
+                newBook.AppendChild(preview);
+            }
         }
 
         MemoryStream memory = new(Encoding.Unicode.GetBytes(returnXml.InnerXml));

@@ -24,16 +24,14 @@ namespace BIRL.Pages.Reports
                                    orderby b.Title
                                    select b;
 
-            switch (refDataType)
+            qry = refDataType switch
             {
-                case RefDataType.Authors:
-                    qry = qry.Where(a => a.BooksAuthorsLinks.Count == 0); break;
-                case RefDataType.Genres:
-                    qry = qry.Where(g => g.BooksGenreLinks.Count == 0); break;
-                case RefDataType.Lists:
-                    qry = qry.Where(l => l.BooksListsLinks.Count == 0); break;
-                default: break;
-            }
+                RefDataType.Authors => qry.Where(a => a.BooksAuthorsLinks.Count == 0),
+                RefDataType.Genres => qry.Where(g => g.BooksGenreLinks.Count == 0),
+                RefDataType.Lists => qry.Where(l => l.BooksListsLinks.Count == 0),
+                _ => throw new Exception("Invalid type")
+            };
+
 
             Books = qry.ToList();
 

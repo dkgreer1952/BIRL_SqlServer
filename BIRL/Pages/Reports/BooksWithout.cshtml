@@ -1,7 +1,7 @@
 ﻿@page
-@model BIRL.Pages.Reports.BooksWithoutAuthorsModel
+@model BIRL.Pages.Reports.BooksWithoutModel
 @{
-    ViewData["Title"] = "Books Without Authors";
+    ViewData["Title"] = "Books Without...";
 }
 @section styles {
     <style>
@@ -59,24 +59,45 @@
                 vertical-align: top;
             }
 
+        th a, td a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
     </style>
 }
 
-    <div>
-        <h1 class="text-center">Books Without Authors</h1>
+<div>
+    <div class="w-100 text-center">
+        <form method="get" id="theForm">
+            <label asp-for="refDataType">Books Without...</label>
+            <select onchange="SubmitForm();" asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Have" style="width:8em; display:inline;">
+            </select>
+        </form>
+    </div>
 
-        <table id="tblAuthors" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
-            <thead>
-                <tr>
-                    <th>BookID</th>
-                    <th>Title</th>
-                </tr>
-            </thead>
-            <tbody>
+
+    <table id="tblAuthors" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
+        <thead>
+            <tr>
+                <th>BookID</th>
+                <th>Title</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var dBook = new Dictionary<string, string>
+            {
+            {"BookID", ""},
+            {"OwnerId", Model.DataOwner }
+            };
+
+            }
             @foreach (var book in Model.Books)
             {
+                dBook["BookID"] = @book.BookId.ToString();
                 <tr>
-                    <td>@book.BookId</td>
+                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@book.BookId</a></td>
                     <td>@book.Title</td>
                 </tr>
             }
@@ -96,6 +117,10 @@
                 default:
             };
         };
+
+        function SubmitForm() {
+            $('#theForm').submit();
+        }
 
     </script>
 }

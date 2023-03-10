@@ -29,7 +29,7 @@ namespace BIRL.Pages.Reports
                 RefDataType.Authors => qry.Where(a => a.BooksAuthorsLinks.Count == 0),
                 RefDataType.Genres => qry.Where(g => g.BooksGenreLinks.Count == 0),
                 RefDataType.Lists => qry.Where(l => l.BooksListsLinks.Count == 0),
-                _ => throw new Exception("Invalid type")
+                _ => throw new ArgumentException("Invalid type", nameof(refDataType))
             };
 
 

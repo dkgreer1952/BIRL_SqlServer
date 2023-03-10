@@ -870,58 +870,34 @@ public partial class BooksModel : BasePageModel
                 ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
                 RankSort = sortOrder == ColSort.Rank_Desc_Sort ? ColSort.Rank_Asc_Sort : ColSort.Rank_Desc_Sort;
 
-                switch (sortOrder)
+                Sort = sortOrder switch
                 {
-                    case ColSort.BookID_Asc_Sort:
-                        Sort = GetSort(SortCol.BookId, SortDir.Asc); break;
-                    case ColSort.BookID_Desc_Sort:
-                        Sort = GetSort(SortCol.BookId, SortDir.Desc); break;
-                    case ColSort.Title_Asc_Sort:
-                        Sort = GetSort(SortCol.Title, SortDir.Asc); break;
-                    case ColSort.Title_Desc_Sort:
-                        Sort = GetSort(SortCol.Title, SortDir.Desc); break;
-                    case ColSort.Author_Asc_Sort:
-                        Sort = GetSort(SortCol.Author, SortDir.Asc); break;
-                    case ColSort.Author_Desc_Sort:
-                        Sort = GetSort(SortCol.Author, SortDir.Desc); break;
-                    case ColSort.Genre_Asc_Sort:
-                        Sort = GetSort(SortCol.Genre, SortDir.Asc); break;
-                    case ColSort.Genre_Desc_Sort:
-                        Sort = GetSort(SortCol.Genre, SortDir.Desc); break;
-                    case ColSort.Published_Asc_Sort:
-                        Sort = GetSort(SortCol.Published, SortDir.Asc); break;
-                    case ColSort.Published_Desc_Sort:
-                        Sort = GetSort(SortCol.Published, SortDir.Desc); break;
-                    case ColSort.Lists_Asc_Sort:
-                        Sort = GetSort(SortCol.Lists, SortDir.Asc); break;
-                    case ColSort.Lists_Desc_Sort:
-                        Sort = GetSort(SortCol.Lists, SortDir.Desc); break;
-                    case ColSort.Hardcover_Asc_Sort:
-                        Sort = GetSort(SortCol.Hardcover, SortDir.Asc); break;
-                    case ColSort.Hardcover_Desc_Sort:
-                        Sort = GetSort(SortCol.Hardcover, SortDir.Desc); break;
-                    case ColSort.Paperback_Asc_Sort:
-                        Sort = GetSort(SortCol.Paperback, SortDir.Asc); break;
-                    case ColSort.Paperback_Desc_Sort:
-                        Sort = GetSort(SortCol.Paperback, SortDir.Desc); break;
-                    case ColSort.Kindle_Asc_Sort:
-                        Sort = GetSort(SortCol.Kindle, SortDir.Asc); break;
-                    case ColSort.Kindle_Desc_Sort:
-                        Sort = GetSort(SortCol.Kindle, SortDir.Desc); break;
-                    case ColSort.Nook_Asc_Sort:
-                        Sort = GetSort(SortCol.Nook, SortDir.Asc); break;
-                    case ColSort.Nook_Desc_Sort:
-                        Sort = GetSort(SortCol.Nook, SortDir.Desc); break;
-                    case ColSort.Acquired_Asc_Sort:
-                        Sort = GetSort(SortCol.Acquired, SortDir.Asc); break;
-                    case ColSort.Acquired_Desc_Sort:
-                        Sort = GetSort(SortCol.Acquired, SortDir.Desc); break;
-                    case ColSort.Read_Asc_Sort:
-                        Sort = GetSort(SortCol.Read, SortDir.Asc); break;
-                    case ColSort.Read_Desc_Sort:
-                        Sort = GetSort(SortCol.Read, SortDir.Desc); break;
-                    default: break;
-                }
+                    ColSort.BookID_Asc_Sort => GetSort(SortCol.BookId, SortDir.Asc),
+                    ColSort.BookID_Desc_Sort => GetSort(SortCol.BookId, SortDir.Desc),
+                    ColSort.Title_Asc_Sort => GetSort(SortCol.Title, SortDir.Asc),
+                    ColSort.Title_Desc_Sort => GetSort(SortCol.Title, SortDir.Desc),
+                    ColSort.Author_Asc_Sort => GetSort(SortCol.Author, SortDir.Asc),
+                    ColSort.Author_Desc_Sort => GetSort(SortCol.Author, SortDir.Desc),
+                    ColSort.Genre_Asc_Sort => GetSort(SortCol.Genre, SortDir.Asc),
+                    ColSort.Genre_Desc_Sort => GetSort(SortCol.Genre, SortDir.Desc),
+                    ColSort.Published_Asc_Sort => GetSort(SortCol.Published, SortDir.Asc),
+                    ColSort.Published_Desc_Sort => GetSort(SortCol.Published, SortDir.Desc),
+                    ColSort.Lists_Asc_Sort => GetSort(SortCol.Lists, SortDir.Asc),
+                    ColSort.Lists_Desc_Sort => GetSort(SortCol.Lists, SortDir.Desc),
+                    ColSort.Hardcover_Asc_Sort => GetSort(SortCol.Hardcover, SortDir.Asc),
+                    ColSort.Hardcover_Desc_Sort => GetSort(SortCol.Hardcover, SortDir.Desc),
+                    ColSort.Paperback_Asc_Sort => GetSort(SortCol.Paperback, SortDir.Asc),
+                    ColSort.Paperback_Desc_Sort => GetSort(SortCol.Paperback, SortDir.Desc),
+                    ColSort.Kindle_Asc_Sort => GetSort(SortCol.Kindle, SortDir.Asc),
+                    ColSort.Kindle_Desc_Sort => GetSort(SortCol.Kindle, SortDir.Desc),
+                    ColSort.Nook_Asc_Sort => GetSort(SortCol.Nook, SortDir.Asc),
+                    ColSort.Nook_Desc_Sort => GetSort(SortCol.Nook, SortDir.Desc),
+                    ColSort.Acquired_Asc_Sort => GetSort(SortCol.Acquired, SortDir.Asc),
+                    ColSort.Acquired_Desc_Sort => GetSort(SortCol.Acquired, SortDir.Desc),
+                    ColSort.Read_Asc_Sort => GetSort(SortCol.Read, SortDir.Asc),
+                    ColSort.Read_Desc_Sort => GetSort(SortCol.Read, SortDir.Desc),
+                    _ => GetSort(SortCol.Default, SortDir.Asc)
+                };
             }
             else //Initial load.  Get the default sort
             {
@@ -967,17 +943,12 @@ public partial class BooksModel : BasePageModel
             {
                 if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
                 {
-                    switch (sortOrder) //If it was the Rank column header...
+                    books = sortOrder switch //If it was the Rank column header...
                     {
-                        case ColSort.Rank_Asc_Sort:
-                            books = books.OrderBy(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray();
-                            break;
-                        case ColSort.Rank_Desc_Sort:
-                            books = books.OrderByDescending(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray();
-                            break;
-                        default: //Other column sorting handled earlier
-                            break;
-                    }
+                        ColSort.Rank_Asc_Sort => books.OrderBy(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
+                        ColSort.Rank_Desc_Sort => books.OrderByDescending(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
+                        _ => books //Other column sorting handled earlier
+                    };
                 }
             }
         }

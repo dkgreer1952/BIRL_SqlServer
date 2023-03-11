@@ -71,8 +71,7 @@ public class FiltersModel : BasePageModel
 
             GroupEx groupEx = new(group)
             {
-                NextFilterId = groupFilters.Any() ? groupFilters.Select(f => f.FilterId).Max() + 1 : 1,
-                LstFilterEx = new()
+                NextFilterId = groupFilters.Any() ? groupFilters.Select(f => f.FilterId).Max() + 1 : 1
             };
 
             Groups.Add(groupEx);
@@ -85,6 +84,8 @@ public class FiltersModel : BasePageModel
                 {
                     GroupSelect = new(Groups, nameof(FilterGroups.GroupId), nameof(FilterGroups.GroupName))
                 };
+
+                groupEx.LstFilterEx ??= new();
 
                 groupEx.LstFilterEx.Add(filterEx);
             }
@@ -207,8 +208,7 @@ public class FiltersModel : BasePageModel
         {
             GroupId = nextId,
             OwnerId = FormOwner,
-            SortOrder = 50,
-            LstFilterEx = new()
+            SortOrder = 50
         });
 
         SetDirty();
@@ -274,11 +274,9 @@ public class FiltersModel : BasePageModel
 
         ModelState.Clear();
     }
-    public void OnPostAddFilter(int groupId)
+    public void OnPostAddFilter()
     {
-        //groupId will always be 1 as filters are always initially inserted into the default group
-
-        var theGroup = Groups.Find(g => g.GroupId == groupId);
+        var theGroup = Groups.Find(g => g.GroupId == 1);
 
         if (theGroup != null)
         {
@@ -286,7 +284,7 @@ public class FiltersModel : BasePageModel
 
             theGroup.LstFilterEx.Insert(0, new()
             {
-                GroupId = groupId,
+                GroupId = 1,
                 OwnerId = FormOwner,
                 SortOrder = 50
             });

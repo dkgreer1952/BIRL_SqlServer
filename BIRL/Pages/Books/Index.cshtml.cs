@@ -399,13 +399,13 @@ public partial class BooksModel : BasePageModel
 
     private string GetSort(string Column, string SortDir)
     {
-        //Look up the sort query for this column from the BIRLCONFIG table
-        var qrySort = from c in _context.Birlconfigs
+        //Look up the sort query for this column from the SORT table
+        var qrySort = from c in _context.Sort
                       where c.OwnerId.Equals(ConfigOwner)
-                      && c.Configcategory.Equals("SORT")
-                      && c.Sortdir.Equals(SortDir)
-                      && c.ConfigKey.Equals(Column)
-                      select c.ConfigValue;
+                      && c.SortDir.Equals(SortDir)
+                      && c.SortCol.Equals(Column)
+                      select c.OrderBy;
+
 
         return qrySort.FirstOrDefault();
     }

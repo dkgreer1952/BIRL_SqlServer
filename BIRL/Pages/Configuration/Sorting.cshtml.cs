@@ -59,24 +59,22 @@ public class SortingModel : BasePageModel
         //If you're not an Administrator, you can only edit your own sorting values
         FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
-        var qrySort = from s in _context.Birlconfigs
+        var qrySort = from s in _context.Sort
                       where s.OwnerId.Equals(FormOwner)
-                      && s.Configcategory.Equals("SORT")
-                      orderby s.ConfigKey
+                      orderby s.SortCol, s.SortDir
                       select s;
 
-        SortList = new List<ColumnSort>();
+        var sorts = await qrySort.ToListAsync();
+
+        SortList = new();
 
         foreach (var col in Cols)
         {
-            var qryAsc = qrySort.Where(s => s.Sortdir.Equals(SortDir.Asc) && s.ConfigKey.Equals(col));
-            var qryDesc = qrySort.Where(s => s.Sortdir.Equals(SortDir.Desc) && s.ConfigKey.Equals(col));
-
             SortList.Add(new ColumnSort
             {
                 ColumnName = col,
-                AscSort = (await qryAsc.FirstAsync()).ConfigValue,
-                DescSort = (await qryDesc.FirstAsync()).ConfigValue
+                AscSort = sorts.Where(s => s.SortDir.Equals(SortDir.Asc) && s.SortCol.Equals(col)).First().OrderBy,
+                DescSort = sorts.Where(s => s.SortDir.Equals(SortDir.Desc) && s.SortCol.Equals(col)).First().OrderBy,
             });
         }
 
@@ -90,10 +88,9 @@ public class SortingModel : BasePageModel
         {
             //Update the column sort values
 
-            var qrySort = from s in _context.Birlconfigs
+            var qrySort = from s in _context.Sort
                           where s.OwnerId.Equals(FormOwner)
-                          && s.Configcategory.Equals("SORT")
-                          orderby s.ConfigKey
+                          orderby s.SortCol, s.SortDir
                           select s;
 
 
@@ -101,11 +98,11 @@ public class SortingModel : BasePageModel
             {
                 var query = SortList.Find(a => a.ColumnName.Equals(col));
 
-                var qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("ASC"));
-                qryCol.First().ConfigValue = query.AscSort;
+                var qryCol = qrySort.Where(c => c.SortCol.Equals(col) && c.SortDir.Equals(SortDir.Asc));
+                qryCol.First().OrderBy = query.AscSort;
 
-                qryCol = qrySort.Where(c => c.ConfigKey.Equals(col) && c.Sortdir.Equals("DESC"));
-                qryCol.First().ConfigValue = query.DescSort;
+                qryCol = qrySort.Where(c => c.SortCol.Equals(col) && c.SortDir.Equals(SortDir.Desc));
+                qryCol.First().OrderBy = query.DescSort;
             }
 
             await _context.SaveChangesAsync();

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using BIRL.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -116,25 +117,15 @@ public class AddUserModel : PageModel
             //Attempt to add user reference data from template records.  Ignore errors from collisions
             //with any pre-existing data.
 
-            foreach (var config in _context.Birlconfigs.Where(c => c.OwnerId.Equals("TEMPLATE")))
+            foreach (var sort in _context.Sort.Where(c => c.OwnerId.Equals("TEMPLATE")))
             {
-                _context.Birlconfigs.Add(new Birlconfig
+                _context.Sort.Add(new Sort
                 {
-                    Configcategory = config.Configcategory,
-                    ConfigKey = config.ConfigKey,
-                    ConfigValue = config.ConfigValue,
-                    Sortdir = config.Sortdir,
+                    SortCol = sort.SortCol,
+                    OrderBy = sort.OrderBy,
+                    SortDir = sort.SortDir,
                     OwnerId = user.NormalizedUserName
                 });
-            }
-
-            try
-            {
-                _context.SaveChanges();
-            }
-            catch (Exception)
-            {
-                ModelState.Clear();
             }
 
             _context.FilterGroups.Add(new FilterGroups
@@ -143,6 +134,14 @@ public class AddUserModel : PageModel
                 SortOrder = 1,
                 GroupName = "Default",
                 OwnerId = user.NormalizedUserName
+            });
+
+            _context.Birlconfigs.Add(new Birlconfig
+            {
+                Configcategory = "FILTER",
+                ConfigKey = "BOOKS",
+                OwnerId = user.NormalizedUserName,
+                Sortdir = "NA"
             });
 
             try

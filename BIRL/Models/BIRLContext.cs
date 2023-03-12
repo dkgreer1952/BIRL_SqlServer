@@ -59,6 +59,8 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<Filters> Filters { get; set; }
     public virtual DbSet<Genre> Genres { get; set; }
     public virtual DbSet<List> Lists { get; set; }
+    public virtual DbSet<Sort> Sort { get; set; }
+
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -523,6 +525,32 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");
         });
+
+        modelBuilder.Entity<Sort>(entity =>
+        {
+            entity.HasKey(e => new { e.SortCol, e.SortDir, e.OwnerId });
+
+            entity.ToTable(tb =>
+            {
+                tb.HasTrigger("TrgEditSort");
+                tb.HasTrigger("TrgInsertSort");
+            });
+
+            entity.Property(e => e.SortCol)
+                .HasMaxLength(25)
+                .IsUnicode(false);
+            entity.Property(e => e.SortDir)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
+            entity.Property(e => e.OrderBy)
+                .IsRequired()
+                .HasMaxLength(2048)
+                .IsUnicode(false);
+        });
+
 
         OnModelCreatingPartial(modelBuilder);
     }

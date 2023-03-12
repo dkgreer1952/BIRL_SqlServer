@@ -12,218 +12,193 @@ public static class SeedData
     {
         using var context = new BIRLContext(serviceProvider.GetRequiredService<DbContextOptions<BIRLContext>>());
 
-        #region BIRLConfig
+        #region Sorting
         //If no template records are present, populate.
-        if (!context.Birlconfigs.Any(c => c.OwnerId.Equals("TEMPLATE")))
+        if (!context.Sort.Any(c => c.OwnerId.Equals("TEMPLATE")))
         {
-            context.Birlconfigs.AddRange(
-                new Birlconfig
+
+            context.Sort.AddRange(
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "DEFAULT",
-                    ConfigValue = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
-                    OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortCol = "DEFAULT",
+                    SortDir = Asc,
+                    OrderBy = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
+                    OwnerId = TemplateOwner
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "DEFAULT",
-                    ConfigValue = string.Empty,
-                    OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortCol = "DEFAULT",
+                    SortDir = Desc,
+                    OrderBy = "N/A",
+                    OwnerId = TemplateOwner
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "BOOKID",
-                    ConfigValue = "BOOKID",
+                    SortCol = "BOOKID",
+                    OrderBy = "BOOKID",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "BOOKID",
-                    ConfigValue = "BOOKID desc",
+                    SortCol = "BOOKID",
+                    OrderBy = "BOOKID desc",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "TITLE",
-                    ConfigValue = "TITLE, AUTHORNAME",
+                    SortCol = "TITLE",
+                    OrderBy = "TITLE, AUTHORNAME",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "TITLE",
-                    ConfigValue = "TITLE desc, AUTHORNAME",
+                    SortCol = "TITLE",
+                    OrderBy = "TITLE desc, AUTHORNAME",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "AUTHOR",
-                    ConfigValue = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
+                    SortCol = "AUTHOR",
+                    OrderBy = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "AUTHOR",
-                    ConfigValue = "AUTHORNAME desc, TITLE, FIRSTPUBLISHED",
+                    SortCol = "AUTHOR",
+                    OrderBy = "AUTHORNAME desc, TITLE, FIRSTPUBLISHED",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "GENRE",
-                    ConfigValue = "GENRE, TITLE",
+                    SortCol = "GENRE",
+                    OrderBy = "GENRE, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "GENRE",
-                    ConfigValue = "GENRE desc, TITLE",
+                    SortCol = "GENRE",
+                    OrderBy = "GENRE desc, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "PUBLISHED",
-                    ConfigValue = "FIRSTPUBLISHED desc, AUTHORNAME, TITLE",
+                    SortCol = "PUBLISHED",
+                    OrderBy = "FIRSTPUBLISHED desc, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "PUBLISHED",
-                    ConfigValue = "FIRSTPUBLISHED, AUTHORNAME, TITLE",
+                    SortCol = "PUBLISHED",
+                    OrderBy = "FIRSTPUBLISHED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "LISTS",
-                    ConfigValue = "NUMLISTS, AUTHORNAME, TITLE",
+                    SortCol = "LISTS",
+                    OrderBy = "NUMLISTS, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "LISTS",
-                    ConfigValue = "NUMLISTS desc, AUTHORNAME, TITLE",
+                    SortCol = "LISTS",
+                    OrderBy = "NUMLISTS desc, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "HARDCOVER",
-                    ConfigValue = "HARDCOVER desc, PAPERBACK desc, KINDLE desc, NOOK DESC, AUTHORNAME, ACQUIRED",
+                    SortCol = "HARDCOVER",
+                    OrderBy = "HARDCOVER desc, PAPERBACK desc, KINDLE desc, NOOK DESC, AUTHORNAME, ACQUIRED",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "HARDCOVER",
-                    ConfigValue = "HARDCOVER, PAPERBACK, KINDLE, NOOK, AUTHORNAME, ACQUIRED",
+                    SortCol = "HARDCOVER",
+                    OrderBy = "HARDCOVER, PAPERBACK, KINDLE, NOOK, AUTHORNAME, ACQUIRED",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "PAPERBACK",
-                    ConfigValue = "PAPERBACK desc, AUTHORNAME, TITLE",
+                    SortCol = "PAPERBACK",
+                    OrderBy = "PAPERBACK desc, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "PAPERBACK",
-                    ConfigValue = "PAPERBACK, AUTHORNAME, TITLE",
+                    SortCol = "PAPERBACK",
+                    OrderBy = "PAPERBACK, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "KINDLE",
-                    ConfigValue = "KINDLE desc, ACQUIRED, AUTHORNAME, TITLE",
+                    SortCol = "KINDLE",
+                    OrderBy = "KINDLE desc, ACQUIRED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "KINDLE",
-                    ConfigValue = "KINDLE, ACQUIRED, AUTHORNAME, TITLE",
+                    SortCol = "KINDLE",
+                    OrderBy = "KINDLE, ACQUIRED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "NOOK",
-                    ConfigValue = "NOOK desc, ACQUIRED, AUTHORNAME, TITLE",
+                    SortCol = "NOOK",
+                    OrderBy = "NOOK desc, ACQUIRED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "NOOK",
-                    ConfigValue = "NOOK, ACQUIRED, AUTHORNAME, TITLE",
+                    SortCol = "NOOK",
+                    OrderBy = "NOOK, ACQUIRED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "ACQUIRED",
-                    ConfigValue = "ACQUIRED, AUTHORNAME, TITLE",
+                    SortCol = "ACQUIRED",
+                    OrderBy = "ACQUIRED, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "ACQUIRED",
-                    ConfigValue = "ACQUIRED desc, AUTHORNAME, TITLE",
+                    SortCol = "ACQUIRED",
+                    OrderBy = "ACQUIRED desc, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "READ",
-                    ConfigValue = "[READ], TITLE",
+                    SortCol = "READ",
+                    OrderBy = "READ, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Asc
+                    SortDir = Asc
                 },
-                new Birlconfig
+                new Sort
                 {
-                    Configcategory = SortCat,
-                    ConfigKey = "READ",
-                    ConfigValue = "[READ] desc, AUTHORNAME, TITLE",
+                    SortCol = "READ",
+                    OrderBy = "READ desc, AUTHORNAME, TITLE",
                     OwnerId = TemplateOwner,
-                    Sortdir = Desc
+                    SortDir = Desc
                 }
               );
         }

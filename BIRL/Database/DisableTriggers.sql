@@ -15,6 +15,8 @@ disable trigger TrgInsertFilter on [BIRL].[dbo].FILTERS;
 disable trigger TrgDeleteFilter on [BIRL].[dbo].FILTERS;
 disable trigger TrgInsertFilterGroup on [BIRL].[dbo].[FilterGroups];
 disable trigger TrgEditFilterGroup on [BIRL].[dbo].[FilterGroups];
+disable trigger TrgInsertSort on [BIRL].[dbo].[Sort];
+disable trigger TrgEditSort on [BIRL].[dbo].[Sort];
 disable trigger TrgInsertGenre on [BIRL].[dbo].Genres;
 disable trigger TrgEditGenre on [BIRL].[dbo].Genres;
 disable trigger TrgInsertList on [BIRL].[dbo].Lists;

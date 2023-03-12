@@ -53,6 +53,10 @@
                                 {
                                     <textarea asp-for="SortList[id].DescSort" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
                                 }
+                                else
+                                {
+                                    <input type="hidden" asp-for="SortList[id].DescSort" value="@Model.SortList[id].DescSort">
+                                }
                             </td>
                         </tr>
                         id++;

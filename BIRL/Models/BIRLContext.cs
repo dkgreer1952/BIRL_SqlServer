@@ -528,27 +528,24 @@ public partial class BIRLContext : DbContext
 
         modelBuilder.Entity<Sort>(entity =>
         {
-            entity.HasKey(e => new { e.SortCol, e.SortDir, e.OwnerId });
-
-            entity.ToTable(tb =>
-            {
-                tb.HasTrigger("TrgEditSort");
-                tb.HasTrigger("TrgInsertSort");
-            });
+            entity.HasKey(e => new { e.SortCol, e.OwnerId });
 
             entity.Property(e => e.SortCol)
                 .HasMaxLength(25)
                 .IsUnicode(false);
-            entity.Property(e => e.SortDir)
-                .HasMaxLength(5)
-                .IsUnicode(false);
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
-            entity.Property(e => e.OrderBy)
+            entity.Property(e => e.AscOrder)
                 .IsRequired()
                 .HasMaxLength(2048)
-                .IsUnicode(false);
+                .IsUnicode(false)
+                .HasColumnName("Asc_Order");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.DescOrder)
+                .IsRequired()
+                .HasMaxLength(2048)
+                .IsUnicode(false)
+                .HasColumnName("Desc_Order");
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
         });
 
 

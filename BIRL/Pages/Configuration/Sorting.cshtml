@@ -42,20 +42,20 @@
                     {
                         <tr>
                             <td class="left-style">
-                                @sort.ColumnName:
-                                <input type="hidden" asp-for="SortList[id].ColumnName" value="@sort.ColumnName" />
+                                @sort.SortCol:
+                                <input type="hidden" asp-for="SortList[id].SortCol" value="@sort.SortCol" />
                             </td>
                             <td>
-                                <textarea asp-for="SortList[id].AscSort" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscSort</textarea>
+                                <textarea asp-for="SortList[id].AscOrder" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscOrder</textarea>
                             </td>
                             <td>
-                                @if (sort.ColumnName != "DEFAULT")
+                                @if (sort.SortCol != "DEFAULT")
                                 {
-                                    <textarea asp-for="SortList[id].DescSort" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescSort</textarea>
+                                    <textarea asp-for="SortList[id].DescOrder" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescOrder</textarea>
                                 }
                                 else
                                 {
-                                    <input type="hidden" asp-for="SortList[id].DescSort" value="@Model.SortList[id].DescSort">
+                                    <input type="hidden" asp-for="SortList[id].DescOrder" value="@Model.SortList[id].DescOrder">
                                 }
                             </td>
                         </tr>

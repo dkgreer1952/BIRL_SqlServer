@@ -5,9 +5,6 @@ namespace BIRL.Models;
 public static class SeedData
 {
     const string TemplateOwner = "TEMPLATE";
-    const string SortCat = "SORT";
-    const string Asc = "ASC";
-    const string Desc = "DESC";
     public static async Task Initialize(IServiceProvider serviceProvider)
     {
         using var context = new BIRLContext(serviceProvider.GetRequiredService<DbContextOptions<BIRLContext>>());
@@ -21,184 +18,106 @@ public static class SeedData
                 new Sort
                 {
                     SortCol = "DEFAULT",
-                    SortDir = Asc,
-                    OrderBy = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
-                    OwnerId = TemplateOwner
-                },
-                new Sort
-                {
-                    SortCol = "DEFAULT",
-                    SortDir = Desc,
-                    OrderBy = "N/A",
+                    AscOrder = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
+                    DescOrder = "N/A",
+                    ColOrder = 1,
                     OwnerId = TemplateOwner
                 },
                 new Sort
                 {
                     SortCol = "BOOKID",
-                    OrderBy = "BOOKID",
+                    AscOrder = "BOOKID",
+                    DescOrder = "BOOKID desc",
+                    ColOrder = 2,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "BOOKID",
-                    OrderBy = "BOOKID desc",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "TITLE",
-                    OrderBy = "TITLE, AUTHORNAME",
+                    AscOrder = "TITLE, AUTHORNAME",
+                    DescOrder = "TITLE desc, AUTHORNAME",
+                    ColOrder = 3,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "TITLE",
-                    OrderBy = "TITLE desc, AUTHORNAME",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "AUTHOR",
-                    OrderBy = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
+                    AscOrder = "AUTHORNAME, TITLE, FIRSTPUBLISHED",
+                    DescOrder = "AUTHORNAME desc, TITLE, FIRSTPUBLISHED",
+                    ColOrder = 4,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "AUTHOR",
-                    OrderBy = "AUTHORNAME desc, TITLE, FIRSTPUBLISHED",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "GENRE",
-                    OrderBy = "GENRE, TITLE",
+                    AscOrder = "GENRE, TITLE",
+                    DescOrder = "GENRE desc, TITLE",
+                    ColOrder = 5,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "GENRE",
-                    OrderBy = "GENRE desc, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "PUBLISHED",
-                    OrderBy = "FIRSTPUBLISHED desc, AUTHORNAME, TITLE",
+                    AscOrder = "FIRSTPUBLISHED desc, AUTHORNAME, TITLE",
+                    DescOrder = "FIRSTPUBLISHED, AUTHORNAME, TITLE",
+                    ColOrder = 6,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "PUBLISHED",
-                    OrderBy = "FIRSTPUBLISHED, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "LISTS",
-                    OrderBy = "NUMLISTS, AUTHORNAME, TITLE",
+                    AscOrder = "NUMLISTS, AUTHORNAME, TITLE",
+                    DescOrder = "NUMLISTS desc, AUTHORNAME, TITLE",
+                    ColOrder = 7,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "LISTS",
-                    OrderBy = "NUMLISTS desc, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "HARDCOVER",
-                    OrderBy = "HARDCOVER desc, PAPERBACK desc, KINDLE desc, NOOK DESC, AUTHORNAME, ACQUIRED",
+                    AscOrder = "HARDCOVER desc, PAPERBACK desc, KINDLE desc, NOOK DESC, AUTHORNAME, ACQUIRED",
+                    DescOrder = "HARDCOVER, PAPERBACK, KINDLE, NOOK, AUTHORNAME, ACQUIRED",
+                    ColOrder = 8,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "HARDCOVER",
-                    OrderBy = "HARDCOVER, PAPERBACK, KINDLE, NOOK, AUTHORNAME, ACQUIRED",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "PAPERBACK",
-                    OrderBy = "PAPERBACK desc, AUTHORNAME, TITLE",
+                    AscOrder = "PAPERBACK desc, AUTHORNAME, TITLE",
+                    DescOrder = "PAPERBACK, AUTHORNAME, TITLE",
+                    ColOrder = 9,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "PAPERBACK",
-                    OrderBy = "PAPERBACK, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "KINDLE",
-                    OrderBy = "KINDLE desc, ACQUIRED, AUTHORNAME, TITLE",
+                    AscOrder = "KINDLE desc, ACQUIRED, AUTHORNAME, TITLE",
+                    DescOrder = "KINDLE, ACQUIRED, AUTHORNAME, TITLE",
+                    ColOrder = 10,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "KINDLE",
-                    OrderBy = "KINDLE, ACQUIRED, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "NOOK",
-                    OrderBy = "NOOK desc, ACQUIRED, AUTHORNAME, TITLE",
+                    AscOrder = "NOOK desc, ACQUIRED, AUTHORNAME, TITLE",
+                    DescOrder = "NOOK, ACQUIRED, AUTHORNAME, TITLE",
+                    ColOrder = 11,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "NOOK",
-                    OrderBy = "NOOK, ACQUIRED, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "ACQUIRED",
-                    OrderBy = "ACQUIRED, AUTHORNAME, TITLE",
+                    AscOrder = "ACQUIRED, AUTHORNAME, TITLE",
+                    DescOrder = "ACQUIRED desc, AUTHORNAME, TITLE",
+                    ColOrder = 12,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "ACQUIRED",
-                    OrderBy = "ACQUIRED desc, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 },
                 new Sort
                 {
                     SortCol = "READ",
-                    OrderBy = "READ, TITLE",
+                    AscOrder = "READ, TITLE",
+                    DescOrder = "READ desc, AUTHORNAME, TITLE",
+                    ColOrder = 13,
                     OwnerId = TemplateOwner,
-                    SortDir = Asc
-                },
-                new Sort
-                {
-                    SortCol = "READ",
-                    OrderBy = "READ desc, AUTHORNAME, TITLE",
-                    OwnerId = TemplateOwner,
-                    SortDir = Desc
                 }
               );
         }

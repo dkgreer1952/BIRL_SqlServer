@@ -122,8 +122,9 @@ public class AddUserModel : PageModel
                 _context.Sort.Add(new Sort
                 {
                     SortCol = sort.SortCol,
-                    OrderBy = sort.OrderBy,
-                    SortDir = sort.SortDir,
+                    AscOrder = sort.AscOrder,
+                    DescOrder = sort.DescOrder,
+                    ColOrder = sort.ColOrder,
                     OwnerId = user.NormalizedUserName
                 });
             }

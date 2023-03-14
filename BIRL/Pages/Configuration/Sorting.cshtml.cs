@@ -1,26 +1,4 @@
 namespace BIRL.Pages.Configuration;
-public static class SortCol
-{
-    public static readonly string Default = "DEFAULT";
-    public static readonly string BookId = "BOOKID";
-    public static readonly string Author = "AUTHOR";
-    public static readonly string Genre = "GENRE";
-    public static readonly string Title = "TITLE";
-    public static readonly string Published = "PUBLISHED";
-    public static readonly string Lists = "LISTS";
-    public static readonly string Hardcover = "HARDCOVER";
-    public static readonly string Paperback = "PAPERBACK";
-    public static readonly string Kindle = "KINDLE";
-    public static readonly string Nook = "NOOK";
-    public static readonly string Acquired = "ACQUIRED";
-    public static readonly string Read = "READ";
-}
-
-public static class SortDir
-{
-    public static readonly string Asc = "ASC";
-    public static readonly string Desc = "DESC";
-}
 
 [BindProperties]
 public class SortingModel : BasePageModel

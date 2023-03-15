@@ -2,8 +2,8 @@ use BIRL;
 go
 enable trigger TrgEditAuthor on [BIRL].[dbo].Authors;
 enable trigger TrgInsertAuthor on [BIRL].[dbo].Authors;
-enable trigger TrgEditBirlConfig on [BIRL].[dbo].BIRLCONFIG;
-enable trigger TrgInsertBirlConfig on [BIRL].[dbo].BIRLCONFIG;
+enable trigger TrgEditOption on [BIRL].[dbo].Options;
+enable trigger TrgInsertOption on [BIRL].[dbo].Options;
 enable trigger TrgEditBook on [BIRL].[dbo].[Books];
 enable trigger TrgInsertBook on [BIRL].[dbo].[Books];
 enable trigger TrgBooksAuthorsLink on [BIRL].[dbo].BooksAuthorsLink;

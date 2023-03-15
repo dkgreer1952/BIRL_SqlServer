@@ -357,14 +357,14 @@ public partial class BooksModel : BasePageModel
     {
         get
         {
-            var f = _context.Birlconfigs.AsNoTracking().Where(c => c.OwnerId == ConfigOwner && c.Configcategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
+            var f = _context.Options.AsNoTracking().Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
 
             return f?.ConfigValue;
         }
 
         set
         {
-            var f = _context.Birlconfigs.Where(c => c.OwnerId == ConfigOwner && c.Configcategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
+            var f = _context.Options.Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
 
             if (f != null)
             {
@@ -372,9 +372,9 @@ public partial class BooksModel : BasePageModel
             }
             else
             {
-                _context.Birlconfigs.Add(new()
+                _context.Options.Add(new Options
                 {
-                    Configcategory = "FILTER",
+                    ConfigCategory = "FILTER",
                     ConfigKey = "BOOKS",
                     OwnerId = ConfigOwner,
                     ConfigValue = value
@@ -685,7 +685,7 @@ public partial class BooksModel : BasePageModel
         }
 
         //Verify that this is a valid registered user
-        var qryDataOwner = from o in _context.Birlconfigs
+        var qryDataOwner = from o in _context.Options
                            where o.OwnerId.Equals(OwnerId)
                            select o;
 
@@ -937,9 +937,9 @@ public partial class BooksModel : BasePageModel
 
             //Set any options
 
-            IQueryable<Birlconfig> qryOption = from o in _context.Birlconfigs
+            IQueryable<Options> qryOption = from o in _context.Options
                                    where o.OwnerId.Equals(ConfigOwner)
-                                   && o.Configcategory.Equals("OPTION")
+                                   && o.ConfigCategory.Equals("OPTION")
                                    select o;
 
             var ToolTipOption = await qryOption.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefaultAsync();

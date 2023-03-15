@@ -2,7 +2,7 @@
 
 namespace BIRL.Authorization;
 
-public class ConfigOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Birlconfig>
+public class ConfigOwnerAuthorizationHandler : AuthorizationHandler<OperationAuthorizationRequirement, Options>
 {
     public ConfigOwnerAuthorizationHandler() : base()
     {
@@ -11,7 +11,7 @@ public class ConfigOwnerAuthorizationHandler : AuthorizationHandler<OperationAut
     protected override Task
     HandleRequirementAsync(AuthorizationHandlerContext context,
                            OperationAuthorizationRequirement requirement,
-                           Birlconfig resource)
+                           Options resource)
     {
         if (context.User == null || resource == null)
         {

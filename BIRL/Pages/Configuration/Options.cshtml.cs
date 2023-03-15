@@ -20,8 +20,8 @@ public class OptionsModel : BasePageModel
         FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
         //Options
-        IQueryable<Birlconfig> qryOptions = from o in _context.Birlconfigs
-                              where o.Configcategory.Equals("OPTION")
+        IQueryable<Options> qryOptions = from o in _context.Options
+                              where o.ConfigCategory.Equals("OPTION")
                               && o.OwnerId.Equals(FormOwner)
                               select o;
 
@@ -33,8 +33,8 @@ public class OptionsModel : BasePageModel
 
         chkQueries = ShowQueries != null && ShowQueries.ConfigValue == "X";
 
-        var qryBanner = from o in _context.Birlconfigs
-                        where o.Configcategory.Equals("OPTION")
+        var qryBanner = from o in _context.Options
+                        where o.ConfigCategory.Equals("OPTION")
                         && o.OwnerId.Equals("ALL")
                         && o.ConfigKey.Equals("BANNER")
                         select o.ConfigValue;
@@ -51,8 +51,8 @@ public class OptionsModel : BasePageModel
         {
             //Save the options
 
-            IQueryable<Birlconfig> qryOptions = from o in _context.Birlconfigs
-                              where o.Configcategory.Equals("OPTION")
+            IQueryable<Options> qryOptions = from o in _context.Options
+                              where o.ConfigCategory.Equals("OPTION")
                               && o.OwnerId.Equals(FormOwner)
                               select o;
 
@@ -64,13 +64,12 @@ public class OptionsModel : BasePageModel
             }
             else
             {
-                _context.Birlconfigs.Add(new()
+                _context.Options.Add(new Options
                 {
-                    Configcategory = "OPTION",
+                    ConfigCategory = "OPTION",
                     ConfigKey = "DESCPOPUP",
                     ConfigValue = chkDescriptions ? "X" : null,
-                    OwnerId = FormOwner,
-                    Sortdir = "NA"
+                    OwnerId = FormOwner
                 });
             }
 
@@ -82,18 +81,17 @@ public class OptionsModel : BasePageModel
             }
             else
             {
-                _context.Birlconfigs.Add(new()
+                _context.Options.Add(new Options
                 {
-                    Configcategory = "OPTION",
+                    ConfigCategory = "OPTION",
                     ConfigKey = "QUERYPOPUP",
                     ConfigValue = chkQueries ? "X" : null,
-                    OwnerId = FormOwner,
-                    Sortdir = "NA"
+                    OwnerId = FormOwner
                 });
             }
 
-            var qryBanner = from o in _context.Birlconfigs
-                            where o.Configcategory.Equals("OPTION")
+            var qryBanner = from o in _context.Options
+                            where o.ConfigCategory.Equals("OPTION")
                             && o.ConfigKey.Equals("BANNER")
                             select o;
 

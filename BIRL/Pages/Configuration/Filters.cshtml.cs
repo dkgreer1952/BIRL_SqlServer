@@ -233,7 +233,7 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        var config = _context.Birlconfigs.Where(f => f.Configcategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == FormOwner).FirstOrDefault();
+        var config = _context.Options.Where(f => f.ConfigCategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == FormOwner).FirstOrDefault();
 
         var configFilter = config?.ConfigValue;
 

@@ -50,7 +50,6 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
-    public virtual DbSet<Birlconfig> Birlconfigs { get; set; }
     public virtual DbSet<Book> Books { get; set; }
     public virtual DbSet<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
     public virtual DbSet<BooksGenreLink> BooksGenreLinks { get; set; }
@@ -60,7 +59,7 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<Genre> Genres { get; set; }
     public virtual DbSet<List> Lists { get; set; }
     public virtual DbSet<Sort> Sort { get; set; }
-
+    public virtual DbSet<Options> Options { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -277,42 +276,6 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Title)
                 .IsRequired()
                 .HasMaxLength(255);
-        });
-
-        modelBuilder.Entity<Birlconfig>(entity =>
-        {
-            entity.HasKey(e => new { e.Configcategory, e.ConfigKey, e.OwnerId, e.Sortdir });
-
-            entity.ToTable("BIRLCONFIG");
-
-            entity.Property(e => e.Configcategory)
-                .HasMaxLength(25)
-                .IsUnicode(false)
-                .HasColumnName("CONFIGCATEGORY");
-
-            entity.Property(e => e.ConfigKey)
-                .HasMaxLength(25)
-                .IsUnicode(false)
-                .HasColumnName("CONFIG_KEY");
-
-            entity.Property(e => e.OwnerId)
-                .HasMaxLength(256)
-                .IsUnicode(false);
-
-            entity.Property(e => e.Sortdir)
-                .HasMaxLength(4)
-                .IsUnicode(false)
-                .HasColumnName("SORTDIR")
-                .HasDefaultValueSql("('NA')");
-
-            entity.Property(e => e.ConfigValue)
-                .HasMaxLength(2048)
-                .IsUnicode(false)
-                .HasColumnName("CONFIG_VALUE");
-
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Book>(entity =>
@@ -548,6 +511,29 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.ModDate).HasColumnType("datetime");
         });
 
+        modelBuilder.Entity<Options>(entity =>
+        {
+            entity.HasKey(e => new { e.ConfigCategory, e.ConfigKey, e.OwnerId });
+
+            entity.ToTable(tb =>
+            {
+                tb.HasTrigger("TrgEditOption");
+                tb.HasTrigger("TrgInsertOption");
+            });
+
+            entity.Property(e => e.ConfigCategory)
+                .HasMaxLength(25)
+                .IsUnicode(false);
+            entity.Property(e => e.ConfigKey)
+                .HasMaxLength(25)
+                .IsUnicode(false);
+            entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.ConfigValue)
+                .HasMaxLength(2048)
+                .IsUnicode(false);
+            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
+        });
 
         OnModelCreatingPartial(modelBuilder);
     }

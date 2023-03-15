@@ -2,8 +2,8 @@ use BIRL;
 go
 disable trigger TrgEditAuthor on [BIRL].[dbo].Authors;
 disable trigger TrgInsertAuthor on [BIRL].[dbo].Authors;
-disable trigger TrgEditBirlConfig on [BIRL].[dbo].BIRLCONFIG;
-disable trigger TrgInsertBirlConfig on [BIRL].[dbo].BIRLCONFIG;
+disable trigger TrgEditOption on [BIRL].[dbo].Options;
+disable trigger TrgInsertOption on [BIRL].[dbo].Options;
 disable trigger TrgEditBook on [BIRL].[dbo].[Books];
 disable trigger TrgInsertBook on [BIRL].[dbo].[Books];
 disable trigger TrgBooksAuthorsLink on [BIRL].[dbo].BooksAuthorsLink;

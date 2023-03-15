@@ -1119,15 +1119,13 @@ public class ExportModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string ExportType { get; set; }
 
-    private string GetSort(string Column, string SortDir, string User)
+    private string GetSort(string Column, string User)
     {
-        //Look up the sort query for this column from the BIRLCONFIG table
-        var qrySort = from c in _context.Birlconfigs
-                      where c.OwnerId.Equals(User)
-                      && c.Configcategory.Equals("SORT")
-                      && c.Sortdir.Equals(SortDir)
-                      && c.ConfigKey.Equals(Column)
-                      select c.ConfigValue;
+        //Look up the sort query for this column from the Sort table
+        var qrySort = from s in _context.Sort
+                      where s.OwnerId.Equals(User)
+                      && s.SortCol.Equals(Column)
+                      select s.AscOrder;
 
         return qrySort.FirstOrDefault();
     }
@@ -1151,7 +1149,7 @@ public class ExportModel : BasePageModel
             //Fetch data
             //No filter, default sort for user
 
-            string Sort = GetSort("DEFAULT", "ASC", DataOwner);
+            string Sort = GetSort("DEFAULT", DataOwner);
 
             string ErrorDetails = string.Empty;
 

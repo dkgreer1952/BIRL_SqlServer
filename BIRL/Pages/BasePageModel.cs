@@ -137,8 +137,8 @@ public class BasePageModel : PageModel
     {
         //Set the banner message, if present
 
-        IQueryable<string> qryBanner = from b in _context.Birlconfigs
-                                       where b.Configcategory.Equals("OPTION") &&
+        IQueryable<string> qryBanner = from b in _context.Options
+                                       where b.ConfigCategory.Equals("OPTION") &&
                                        b.ConfigKey.Equals("BANNER")
                                        select b.ConfigValue;
 

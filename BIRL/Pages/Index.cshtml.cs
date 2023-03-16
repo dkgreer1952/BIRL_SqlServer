@@ -64,10 +64,11 @@ public class IndexModel : BasePageModel
         }
 
         var qryDataOwner = from o in _context.Options
-                           where !o.OwnerId.Equals("ALL") && !o.OwnerId.Equals("TEMPLATE")
+                           where o.ConfigCategory.Equals("FILTER") && o.ConfigKey.Equals("BOOKS")
+                           orderby o.OwnerId
                            select o.OwnerId;
 
-        DataOwners = new SelectList(qryDataOwner.Distinct().ToList());
+        DataOwners = new SelectList(qryDataOwner.ToList());
 
         TheLog = _context.ActivityLogs.OrderByDescending(l => l.Id).ToList();
 

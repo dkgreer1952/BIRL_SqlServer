@@ -103,9 +103,7 @@ public class FiltersModel : BasePageModel
         {
             foreach (var thegroup in Groups)
             {
-                var dbGroup = qryGroup.Where(g => g.GroupId == thegroup.GroupId).FirstOrDefault();
-
-                if (dbGroup != null)
+                if (qryGroup.Where(g => g.GroupId == thegroup.GroupId).FirstOrDefault() is FilterGroups dbGroup)
                 {
                     dbGroup.SortOrder = thegroup.SortOrder;
                     dbGroup.GroupName = thegroup.GroupName;
@@ -120,7 +118,7 @@ public class FiltersModel : BasePageModel
                                                where f.OwnerId == FormOwner
                                                select f;
 
-                if (thegroup.LstFilterEx != null)
+                if (thegroup.LstFilterEx is not null)
                 {
                     foreach (var filter in thegroup.LstFilterEx)
                     {
@@ -128,11 +126,9 @@ public class FiltersModel : BasePageModel
                         {
                             //Filter is being updated or added to the current group
 
-                            var dbFilter = qryFilter.Where(f =>
+                            if (qryFilter.Where(f =>
                                 f.GroupId == thegroup.GroupId &&
-                                f.FilterId == filter.FilterId).FirstOrDefault();
-
-                            if (dbFilter != null) //Found it.  Update fields
+                                f.FilterId == filter.FilterId).FirstOrDefault() is Filters dbFilter)
                             {
                                 dbFilter.SortOrder = filter.SortOrder;
                                 dbFilter.Description = filter.Description;
@@ -160,7 +156,7 @@ public class FiltersModel : BasePageModel
                 //Updates and Adds complete.  Now check if there are any filters in the database
                 //that are NOT in the filters list for this group, and delete them.
 
-                if (thegroup.LstFilterEx != null)
+                if (thegroup.LstFilterEx is not null)
                 {
                     var qryIds = from f in thegroup.LstFilterEx
                                  where f.GroupId == thegroup.GroupId

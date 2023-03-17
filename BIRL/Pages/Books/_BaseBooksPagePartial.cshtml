@@ -323,7 +323,7 @@
                                         <td>@volume.Title</td>
                                         <td>@volume.Published</td>
                                         @{
-                                            authors = volume.Authors == null ? "" : string.Join("; ", volume.Authors);
+                                            authors = volume.Authors is null ? "" : string.Join("; ", volume.Authors);
                                         }
                                         <td>@authors</td>
                                         <td>@volume.Description</td>

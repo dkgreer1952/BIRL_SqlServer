@@ -63,7 +63,7 @@ public static class Export
                 ColumnNames.NumLists
         };
 
-        if (books == null || books.Length == 0)
+        if (books is null || books.Length == 0)
         {
             //Nothing to export
             return null;
@@ -330,7 +330,7 @@ public static class Export
                 ColumnNames.ModDate,
         };
 
-        if (books == null || books.Length == 0)
+        if (books is null || books.Length == 0)
         {
             //Nothing to export
             return null;
@@ -547,7 +547,7 @@ public static class Export
                 ColumnNames.NumLists
         };
 
-        if (books == null || books.Length == 0)
+        if (books is null || books.Length == 0)
         {
             //Nothing to export
             return null;
@@ -723,7 +723,7 @@ public static class Export
     }
     public static MemoryStream ExportExcel(BirlBooksByAuthor[] Items, string Header, string user = "BIRL")
     {
-        if (Items == null || Items.Length == 0)
+        if (Items is null || Items.Length == 0)
         {
             //Nothing to export
             return null;
@@ -823,7 +823,7 @@ public static class Export
     }
     public static MemoryStream ExportXML(IList<BooksExport> books)
     {
-        if (books == null || books.Count == 0)
+        if (books is null || books.Count == 0)
         {
             //Nothing to export
             return null;

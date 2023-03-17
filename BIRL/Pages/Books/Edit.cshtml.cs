@@ -1,3 +1,5 @@
+using BIRL.Models;
+
 namespace BIRL.Pages.Books;
 
 public class EditModel : BaseBooksPageModel
@@ -31,8 +33,8 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        AcquiredStr = Book?.Acquired == null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
-        ReadStr = Book?.Read == null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");
+        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
+        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");
 
         //Must load the assignments first...
         await GetAssignmentsAsync();
@@ -97,9 +99,7 @@ public class EditModel : BaseBooksPageModel
 
             foreach (var author in AssignedAuthors)
             {
-                var FindAuthor = OriginalAuthors.Find(a => a.AuthorId.Equals(author.AuthorId));
-
-                if (FindAuthor == null)
+                if (OriginalAuthors.Find(a => a.AuthorId.Equals(author.AuthorId)) is null)
                 {
                     _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
                     {
@@ -136,9 +136,11 @@ public class EditModel : BaseBooksPageModel
 
             foreach (var list in AssignedLists)
             {
-                var FindList = OrigLists.Find(l => l.ListId.Equals(list.Listid));
-
-                if (FindList == null)
+                if (OrigLists.Find(l => l.ListId.Equals(list.Listid)) is BooksListsLink FindList)
+                {
+                    FindList.Rank = list.Rank;
+                }
+                else
                 {
                     _context.BooksListsLinks.Add(new BooksListsLink
                     {
@@ -147,10 +149,6 @@ public class EditModel : BaseBooksPageModel
                         Rank = list.Rank,
                         OwnerId = Book.OwnerId
                     });
-                }
-                else if (FindList.Rank != list.Rank) //Found an existing list link.  Check the Rank to see if it's changed
-                {
-                    FindList.Rank = list.Rank;
                 }
             }
 
@@ -180,9 +178,7 @@ public class EditModel : BaseBooksPageModel
 
             foreach (var assignedgenre in AssignedGenres)
             {
-                var FindGenre = OrigGenres.Find(g => g.GenreId.Equals(assignedgenre.GenreId));
-
-                if (FindGenre == null)
+                if (OrigGenres.Find(g => g.GenreId.Equals(assignedgenre.GenreId)) is null)
                 {
                     _context.BooksGenreLinks.Add(new BooksGenreLink
                     {

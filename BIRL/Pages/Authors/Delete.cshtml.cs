@@ -10,9 +10,7 @@ public class DeleteModel : BasePageModel
     public Author Author { get; set; }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
-        Author = await _context.Authors.FindAsync(AuthorId, OwnerId);
-
-        if (Author == null)
+        if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) == null)
         {
             ReportError($"Author with ID: {AuthorId} was deleted by another process.");
             return Page();

@@ -39,7 +39,7 @@ public class ListBooks
     {
         BookId = inBookId;
         ListId = inListId;
-        Rank = inRank == null ? 0 : (int)inRank;
+        Rank = inRank is null ? 0 : (int)inRank;
         ListName = inListName;
         Owner = inOwner;
     }

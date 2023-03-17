@@ -62,7 +62,7 @@ public class TitleSearchModel : BasePageModel
     {
         //Here if sort column header clicked.
 
-        if (Items != null)
+        if (Items is not null)
         {
 
             //default query
@@ -124,8 +124,8 @@ public class TitleSearchModel : BasePageModel
                     Items.Add(new SearchResult
                     {
                         Title = book.Title,
-                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                        Author = book.Authors != null ? string.Join("; ", book.Authors) : string.Empty,
+                        ISBN = book.Isbns is not null ? string.Join("; ", book.Isbns) : string.Empty,
+                        Author = book.Authors is not null ? string.Join("; ", book.Authors) : string.Empty,
                         Description = book.Description,
                         Thumbnail_URL = book.Thumbnail,
                         Preview_URL = book.PreviewLink
@@ -152,8 +152,8 @@ public class TitleSearchModel : BasePageModel
                     Items.Add(new SearchResult
                     {
                         Title = book.Title,
-                        ISBN = book.Isbns != null ? string.Join("; ", book.Isbns) : string.Empty,
-                        Author = book.Authors != null ? string.Join("; ", book.Authors) : string.Empty,
+                        ISBN = book.Isbns is not null ? string.Join("; ", book.Isbns) : string.Empty,
+                        Author = book.Authors is not null ? string.Join("; ", book.Authors) : string.Empty,
                         Description = book.Description,
                         Thumbnail_URL = book.Thumbnail,
                         Preview_URL = book.PreviewLink

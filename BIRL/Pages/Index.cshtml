@@ -154,7 +154,7 @@
                     </thead>
                     <tbody>
                         @{
-                            if (Model.TheLog != null)
+                            if (Model.TheLog is not null)
                             {
                                 foreach (var item in Model.TheLog)
                                 {

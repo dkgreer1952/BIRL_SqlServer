@@ -70,6 +70,7 @@
             <input asp-for="FormOwner" type="hidden" />
         </div>
         <div style="top:2rem; position:relative; margin:10px;">
+            <input type="hidden" asp-for="@Model.nextGroupId" value="@Model.nextGroupId" />
             @{
                 var dGroup = new Dictionary<string, string>
             {

@@ -9,9 +9,7 @@ public class EditModel : BaseAuthorsPageModel
 
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
-        Author = await _context.Authors.FindAsync(AuthorId, OwnerId);
-
-        if (Author == null)
+        if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) is null)
         {
             ReportError($"Author with id: {AuthorId} was not found!");
             return Page();

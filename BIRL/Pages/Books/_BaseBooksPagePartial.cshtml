@@ -27,7 +27,7 @@
             <div class="row">
                 <partial name="_BasePagePartial" />
                 <div class="col-md border-thin p-3">
-                    @if (@Model.Book?.PreviewUrl != null)
+                    @if (@Model.Book?.PreviewUrl is not null)
                     {
                         <div class="hide-sm float-end">
                             <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
@@ -60,7 +60,7 @@
                         <label asp-for="Book.Title" class="@labelclass"></label>
                         @{
                             string lastName = string.Empty;
-                            if (Model.AssignedAuthors != null && Model.AssignedAuthors.Count > 0)
+                            if (Model.AssignedAuthors is not null && Model.AssignedAuthors.Count > 0)
                             {
                                 int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
                                 lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
@@ -164,7 +164,7 @@
                                 </td>
                             </tr>
                         </table>
-                        @if (Model.NewAuthors != null && Model.NewAuthors.Count > 0)
+                        @if (Model.NewAuthors is not null && Model.NewAuthors.Count > 0)
                         {
                             int id = 0;
 
@@ -199,7 +199,7 @@
                                             <th>Rank</th>
                                             <th></th>
                                         </tr>
-                                        @if (Model.AssignedLists != null)
+                                        @if (Model.AssignedLists is not null)
                                         {
                                             int l = 0;
                                             foreach (var list in Model.AssignedLists)
@@ -240,7 +240,7 @@
                             <tr>
                                 <td style="width: 55%">
                                     <table id="tblGenres">
-                                        @if (Model.AssignedGenres != null)
+                                        @if (Model.AssignedGenres is not null)
                                         {
                                             int g = 0;
                                             foreach (var genre in Model.AssignedGenres)
@@ -272,7 +272,7 @@
             </div>
         </div>
         @{
-            if (Model.Volumes != null)
+            if (Model.Volumes is not null)
             {
                 <div>
                     @{
@@ -287,7 +287,7 @@
 
                             int j = 0;
 
-                            if (Model.Volumes[i].Authors != null)
+                            if (Model.Volumes[i].Authors is not null)
                                 foreach (var author in Model.Volumes[i].Authors)
                                 {
                                     <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@vol.Authors[j]">
@@ -296,7 +296,7 @@
 
                             j = 0;
 
-                            if (Model.Volumes[i].Genres != null)
+                            if (Model.Volumes[i].Genres is not null)
                                 foreach (var genre in Model.Volumes[i].Genres)
                                 {
                                     <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@vol.Genres[j]">

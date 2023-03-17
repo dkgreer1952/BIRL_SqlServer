@@ -30,7 +30,7 @@ public class IndexModel : BasePageModel
         if (!string.IsNullOrEmpty(ErrorMsg))
             return;
 
-        if (DataOwner != null)
+        if (DataOwner is not null)
         {
             if (!DataOwner.Equals("All"))
             {

@@ -173,7 +173,7 @@
         <table id="tblAuthors" class="table table-sm table-primary table-striped authors">
             <tbody>
                 @{
-                    if (Model.authors != null)
+                    if (Model.authors is not null)
                     {
                         var dAuthor = new Dictionary
                         <string, string>

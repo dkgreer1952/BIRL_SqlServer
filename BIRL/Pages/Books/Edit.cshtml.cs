@@ -11,10 +11,7 @@ public class EditModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
-        //Note: We await here because the Book must be loaded before the asynchronous operations below can work
-        Book = await _context.Books.FindAsync(BookID, OwnerId);
-
-        if (Book == null)
+        if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
         {
             ReportError($"Book with id: {BookID} was not found!");
             return Page();
@@ -74,10 +71,7 @@ public class EditModel : BaseBooksPageModel
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
 
-        if (Book.Isbn != null)
-        {
-            Book.Isbn = Book.Isbn.Trim();
-        }
+        Book.Isbn = Book.Isbn?.Trim();
 
         try
         {

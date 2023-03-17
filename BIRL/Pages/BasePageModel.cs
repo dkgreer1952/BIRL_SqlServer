@@ -53,7 +53,7 @@ public class BasePageModel : PageModel
     {
         string theMethod = context?.HandlerMethod?.MethodInfo?.Name;
 
-        if (theMethod != null)
+        if (theMethod is not null)
         {
             if (theMethod.StartsWith("OnGet"))
             {

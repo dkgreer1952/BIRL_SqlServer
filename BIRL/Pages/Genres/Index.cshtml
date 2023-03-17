@@ -101,7 +101,7 @@
         <partial name="_BasePagePartial" />
         <table id="tblGenres" style="width: 450px;" class="table table-sm table-primary table-striped genre-table">
             @{
-                if (Model.genres != null)
+                if (Model.genres is not null)
                 {
                     var dGenre = new Dictionary<string, string> {
             {"Genre", ""},

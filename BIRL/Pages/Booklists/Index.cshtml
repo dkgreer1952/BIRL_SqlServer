@@ -112,7 +112,7 @@
         <partial name="_BasePagePartial" />
         <table ID="tblBookList" class="table table-sm table-primary table-striped">
             @{
-                if (Model.booklists != null)
+                if (Model.booklists is not null)
                 {
                     var dBooklist = new Dictionary<string, string> {
             {"OwnerId", "" },

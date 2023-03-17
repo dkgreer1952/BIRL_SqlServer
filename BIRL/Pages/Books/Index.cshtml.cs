@@ -85,7 +85,7 @@ public class BookEx
         Published = inBook.Published;
         Isbn = inBook.Isbn;
         Comments = inBook.Comments;
-        Description = inBook.Description != null && inBook.Description.Length > 400 ? inBook.Description[0..400] + "…" : inBook.Description;
+        Description = inBook.Description is not null && inBook.Description.Length > 400 ? inBook.Description[0..400] + "…" : inBook.Description;
         ThumbnailUrl = inBook.ThumbnailUrl;
         PreviewUrl = inBook.PreviewUrl;
         Moddate = inBook.Moddate;
@@ -357,16 +357,12 @@ public partial class BooksModel : BasePageModel
     {
         get
         {
-            var f = _context.Options.AsNoTracking().Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
-
-            return f?.ConfigValue;
+            return _context.Options.AsNoTracking().Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault()?.ConfigValue;
         }
 
         set
         {
-            var f = _context.Options.Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault();
-
-            if (f != null)
+            if (_context.Options.Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault() is Options f)
             {
                 f.ConfigValue = value;
             }
@@ -392,19 +388,17 @@ public partial class BooksModel : BasePageModel
             string filterName = "None";
             string filterQuery = string.Empty;
 
-            if (ConfigFilter != null)
+            if (ConfigFilter is not null)
             {
                 string[] configValues = ConfigFilter.Split('/', StringSplitOptions.TrimEntries);
 
-                if (configValues != null && configValues.Length == 2 && int.TryParse(configValues[0], out int groupId) && int.TryParse(configValues[1], out int filterId))
+                if (configValues is not null && configValues.Length == 2 && int.TryParse(configValues[0], out int groupId) && int.TryParse(configValues[1], out int filterId))
                 {
-                    var group = _context.FilterGroups.AsNoTracking().Where(g => g.GroupId == groupId && g.OwnerId == OwnerId).FirstOrDefault();
-                    if (group != null)
+                    if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == groupId && g.OwnerId == OwnerId).FirstOrDefault() is FilterGroups group)
                     {
                         groupName = group.GroupName;
                     }
-                    var filter = _context.Filters.AsNoTracking().Where(f => f.FilterId == filterId && f.GroupId == groupId && f.OwnerId == OwnerId).FirstOrDefault();
-                    if (filter != null)
+                    if (_context.Filters.AsNoTracking().Where(f => f.FilterId == filterId && f.GroupId == groupId && f.OwnerId == OwnerId).FirstOrDefault() is Filters filter)
                     {
                         filterName = filter.Description;
                         filterQuery = filter.Query;
@@ -703,9 +697,7 @@ public partial class BooksModel : BasePageModel
                           where b.OwnerId.Equals(OwnerId)
                           select b;
 
-            var theBook = qryBook.FirstOrDefault();
-
-            if (theBook != null)
+            if (qryBook.FirstOrDefault() is Book theBook)
             {
                 var isAuthorized = await AuthorizationService.AuthorizeAsync(
                                     User, theBook,
@@ -778,9 +770,7 @@ public partial class BooksModel : BasePageModel
             {
                 //Verify that this author id is still in the AUTHORS table
 
-                var theAuthor = _context.Authors.Find(AuthorID, OwnerId);
-
-                if (theAuthor != null)
+                if (_context.Authors.Find(AuthorID, OwnerId) is Author theAuthor)
                 {
                     Filter = $"BOOKID IN ( select a.bookid from booksauthorslink a where a.authorid = {AuthorID} and a.OwnerId = '{OwnerId}') and OwnerId = '{OwnerId}'";
 
@@ -799,9 +789,7 @@ public partial class BooksModel : BasePageModel
             {
                 //Verify that this Genre is still in the GENRES table
 
-                var theGenre = _context.Genres.Find(Genreid, OwnerId);
-
-                if (theGenre != null)
+                if (_context.Genres.Find(Genreid, OwnerId) is Genre theGenre)
                 {
                     Filter = $"BOOKID IN ( select l.bookid from booksgenrelink l where l.genreid = {Genreid} and l.ownerid='{OwnerId}') and ownerid='{OwnerId}'";
 
@@ -821,9 +809,7 @@ public partial class BooksModel : BasePageModel
             {
                 //Verify that this booklist is still in the LISTS table
 
-                var theList = _context.Lists.Find(Listid, OwnerId);
-
-                if (theList != null)
+                if (_context.Lists.Find(Listid, OwnerId) is List theList)
                 {
                     Filter = $"BOOKID IN (select l.bookid from bookslistslink l where l.listid = {Listid} and l.OwnerId = '{OwnerId}') and ownerid='{OwnerId}'";
 
@@ -944,11 +930,11 @@ public partial class BooksModel : BasePageModel
 
             var ToolTipOption = await qryOption.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefaultAsync();
 
-            chkDescriptions = ToolTipOption?.ConfigValue != null && ToolTipOption.ConfigValue.Equals("X");
+            chkDescriptions = ToolTipOption?.ConfigValue is not null && ToolTipOption.ConfigValue.Equals("X");
 
             var QueryPopupOption = await qryOption.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefaultAsync();
 
-            chkQueries = QueryPopupOption?.ConfigValue != null && QueryPopupOption.ConfigValue.Equals("X");
+            chkQueries = QueryPopupOption?.ConfigValue is not null && QueryPopupOption.ConfigValue.Equals("X");
         }
         catch (DbException ex)
         {

@@ -10,9 +10,7 @@ public class DeleteModel : BasePageModel
     public Book book { get; set; }
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
-        book = await _context.Books.FindAsync(BookID, OwnerId);
-
-        if (book == null)
+        if ((book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
         {
             ReportError($"Book with ID: {BookID} was not found.");
             return Page();
@@ -32,9 +30,7 @@ public class DeleteModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        book = await _context.Books.FindAsync(book.BookId, book.OwnerId);
-
-        if (book != null)
+        if ((book = await _context.Books.FindAsync(book.BookId, book.OwnerId)) is not null)
         {
             _context.Books.Remove(book);
             await _context.SaveChangesAsync();

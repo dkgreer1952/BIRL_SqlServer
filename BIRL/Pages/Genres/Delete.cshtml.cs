@@ -16,9 +16,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        genre = await _context.Genres.FindAsync(Genreid, OwnerId);
-
-        if (genre == null)
+        if ((genre = await _context.Genres.FindAsync(Genreid, OwnerId)) is null)
         {
             ReportError($"Genre with id: {Genreid} was deleted by another process.");
             return Page();
@@ -45,9 +43,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        genre = await _context.Genres.FindAsync(genre.GenreId, genre.OwnerId);
-
-        if (genre != null)
+        if ((genre = await _context.Genres.FindAsync(genre.GenreId, genre.OwnerId)) is not null)
         {
             _context.Genres.Remove(genre);
             await _context.SaveChangesAsync();

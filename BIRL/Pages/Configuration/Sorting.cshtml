@@ -37,7 +37,7 @@
                 @{
                     int id = 0;
                 }
-                @if (Model.SortList != null)
+                @if (Model.SortList is not null)
                     @foreach (var sort in Model.SortList)
                     {
                         <tr>

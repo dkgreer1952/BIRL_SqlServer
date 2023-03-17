@@ -195,7 +195,7 @@
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-primary table-striped the-table">
         @{
-            if (Model.Items != null)
+            if (Model.Items is not null)
             {
                 var dBook = new Dictionary<string, string>
         {
@@ -213,7 +213,7 @@
                                 <td>@item.Title</td>
                                 <td>
                                     @{
-                                if (item.AuthorName != null)
+                                if (item.AuthorName is not null)
                                 {
                                     string[] arAuthors = item.AuthorName.Split(';', StringSplitOptions.TrimEntries);
 

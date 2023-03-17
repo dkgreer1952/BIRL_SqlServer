@@ -109,7 +109,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                                   orderby a.AuthorName
                                                   select a;
 
-        if (AssignedAuthors != null)
+        if (AssignedAuthors is not null)
         {
             var AssignedAuthorIds = from a in AssignedAuthors
                                     select a.AuthorId;
@@ -131,7 +131,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                               select l;
 
 
-        if (AssignedLists != null)
+        if (AssignedLists is not null)
         {
             var AssignedListIds = from l in AssignedLists
                                   select l.Listid;
@@ -153,7 +153,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                                 orderby g.GenreName
                                                 select g;
 
-        if (AssignedGenres != null)
+        if (AssignedGenres is not null)
         {
             var AssignedGenreIds = from g in AssignedGenres
                                    select g.GenreId;
@@ -238,12 +238,9 @@ public partial class BaseBooksPageModel : BasePageModel
     }
     private async Task RefreshAssignmentsAsync()
     {
-        Author refAuthor;
-
         for (int i = 0; i < AssignedAuthors.Count; i++)
         {
-            refAuthor = await _context.Authors.FindAsync(AssignedAuthors[i].AuthorId, AssignedAuthors[i].OwnerId);
-            if (refAuthor != null)
+            if (await _context.Authors.FindAsync(AssignedAuthors[i].AuthorId, AssignedAuthors[i].OwnerId) is Author refAuthor)
             {
                 AssignedAuthors[i].AuthorName = refAuthor.AuthorName;
             }
@@ -253,12 +250,10 @@ public partial class BaseBooksPageModel : BasePageModel
             }
         }
 
-        List refList;
 
         for (int i = 0; i < AssignedLists.Count; i++)
         {
-            refList = await _context.Lists.FindAsync(AssignedLists[i].Listid, AssignedLists[i].Ownerid);
-            if (refList != null)
+            if (await _context.Lists.FindAsync(AssignedLists[i].Listid, AssignedLists[i].Ownerid) is List refList)
             {
                 AssignedLists[i].ListName = refList.ListName;
                 AssignedLists[i].Description = refList.Description;
@@ -269,12 +264,9 @@ public partial class BaseBooksPageModel : BasePageModel
             }
         }
 
-        Genre refGenre;
-
         for (int i = 0; i < AssignedGenres.Count; i++)
         {
-            refGenre = await _context.Genres.FindAsync(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId);
-            if (refGenre != null)
+            if (await _context.Genres.FindAsync(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId) is Genre refGenre)
             {
                 AssignedGenres[i].GenreName = refGenre.GenreName;
             }
@@ -298,9 +290,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         if (SelectedAuthorId != 0)
         {
-            var theAuthor = await _context.Authors.FindAsync(SelectedAuthorId, Book.OwnerId);
-
-            if (theAuthor != null)
+            if (await _context.Authors.FindAsync(SelectedAuthorId, Book.OwnerId) is Author theAuthor)
             {
                 AssignedAuthors.Add(theAuthor);
 
@@ -333,9 +323,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         if (SelectedListId != 0)
         {
-            var theList = await _context.Lists.FindAsync(SelectedListId, Book.OwnerId);
-
-            if (theList != null)
+            if (await _context.Lists.FindAsync(SelectedListId, Book.OwnerId) is List theList)
             {
                 AssignedLists.Add(new(theList, null, true));
 
@@ -368,9 +356,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         if (SelectedGenreId != 0)
         {
-            var theGenre = await _context.Genres.FindAsync(SelectedGenreId, Book.OwnerId);
-
-            if (theGenre != null)
+            if (await _context.Genres.FindAsync(SelectedGenreId, Book.OwnerId) is Genre theGenre)
             {
                 AssignedGenres.Add(theGenre);
 
@@ -412,9 +398,7 @@ public partial class BaseBooksPageModel : BasePageModel
                            where a.AuthorName.Equals(author) && a.OwnerId.Equals(Book.OwnerId)
                            select a;
 
-        var theAuthor = await qryNewAuthor.FirstOrDefaultAsync();
-
-        if (theAuthor != null)
+        if (await qryNewAuthor.FirstOrDefaultAsync() is Author theAuthor)
         {
             AssignedAuthors.Add(theAuthor);
 
@@ -439,7 +423,7 @@ public partial class BaseBooksPageModel : BasePageModel
             {
                 ModelState.AddModelError("Book.Isbn", ISBNError);
             }
-            else if (Volumes != null)
+            else if (Volumes is not null)
             {
                 if (Volumes.Length == 1)
                 {
@@ -458,7 +442,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
         BookInfo volume = null;
 
-        if (Volumes != null && SelectedVolume != null && SelectedVolume < Volumes.Length)
+        if (Volumes is not null && SelectedVolume is not null && SelectedVolume < Volumes.Length)
         {
             volume = Volumes[(int)SelectedVolume];
 
@@ -491,7 +475,7 @@ public partial class BaseBooksPageModel : BasePageModel
                 Book.ThumbnailUrl = volume.Thumbnail;
             }
 
-            if (volume.Authors != null)
+            if (volume.Authors is not null)
             {
                 foreach (string author in volume.Authors)
                 {
@@ -503,7 +487,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
                     //Put the author name in the form "last, first [MI]"
                     string[] splitted = author.Split(' ', StringSplitOptions.TrimEntries);
-                    if (splitted != null)
+                    if (splitted is not null)
                     {
                         authorLast = splitted[^1];
                         authorFirst = splitted[0];
@@ -548,7 +532,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                 }
                             }
 
-                            if (ExistingAuthor != null) //Found a matching author in the database.
+                            if (ExistingAuthor is not null) //Found a matching author in the database.
                             {
                                 //Verify that the author just found is not already in AssignedAuthors
                                 //before we add them.
@@ -573,7 +557,7 @@ public partial class BaseBooksPageModel : BasePageModel
                 }
             }
 
-            if (volume.Genres != null)
+            if (volume.Genres is not null)
             {
 
                 foreach (string genre in volume.Genres)
@@ -587,7 +571,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
                         var ExistingGenre = await qryGenre.FirstOrDefaultAsync();
 
-                        if (ExistingGenre != null) //Found it.  Assign it
+                        if (ExistingGenre is not null) //Found it.  Assign it
                         {
                             AssignedGenres.Add(ExistingGenre);
                         }
@@ -598,15 +582,10 @@ public partial class BaseBooksPageModel : BasePageModel
 
             //Display a toast message.
 
-            string isEBook = string.Empty;
+            string isEBook = volume.IsEBook?.ToString();
 
-            if (volume.IsEBook != null)
-            {
-                isEBook = volume.IsEBook.ToString();
-            }
-
-            string Authors = volume.Authors != null ? string.Join(", ", volume.Authors) : string.Empty;
-            string Genres = volume.Genres != null ? string.Join(", ", volume.Genres) : string.Empty;
+            string Authors = volume.Authors is not null ? string.Join(", ", volume.Authors) : string.Empty;
+            string Genres = volume.Genres is not null ? string.Join(", ", volume.Genres) : string.Empty;
 
             msgInfo = $"Title: {volume.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
 

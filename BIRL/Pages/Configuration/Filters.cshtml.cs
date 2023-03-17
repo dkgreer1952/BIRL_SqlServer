@@ -45,6 +45,7 @@ public class FiltersModel : BasePageModel
     }
 
     public List<GroupEx> Groups { get; set; }
+    public int nextGroupId { get; set; }
     public string FormOwner { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
@@ -53,6 +54,8 @@ public class FiltersModel : BasePageModel
         FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
         Groups = new();
+
+        nextGroupId = _context.FilterGroups.Where(g => g.OwnerId == FormOwner).Select(g => g.GroupId).Max() + 1;
 
         var groups = await _context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == FormOwner)
             .OrderBy(g => g.SortOrder)
@@ -198,11 +201,9 @@ public class FiltersModel : BasePageModel
 
     public void OnPostAddGroup()
     {
-        int nextId = _context.FilterGroups.Where(g => g.OwnerId == FormOwner).Select(g => g.GroupId).Max() + 1;
-
         Groups.Insert(0, new()
         {
-            GroupId = nextId,
+            GroupId = nextGroupId++,
             OwnerId = FormOwner,
             SortOrder = 50
         });
@@ -218,7 +219,7 @@ public class FiltersModel : BasePageModel
     {
         foreach (var group in Groups)
         {
-            if (group.LstFilterEx != null)
+            if (group.LstFilterEx is not null)
             {
                 foreach (var filter in group.LstFilterEx)
                 {
@@ -251,13 +252,9 @@ public class FiltersModel : BasePageModel
             }
         }
 
-        var group = Groups.Find(g => g.GroupId == GroupId);
-
-        if (group != null)
+        if (Groups.Find(g => g.GroupId == GroupId) is GroupEx group)
         {
-            var filter = group.LstFilterEx.Find(f => f.FilterId == FilterId);
-
-            if (filter != null)
+            if (group.LstFilterEx.Find(f => f.FilterId == FilterId) is FilterEx filter)
             {
                 group.LstFilterEx.Remove(filter);
             }
@@ -272,9 +269,7 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostAddFilter()
     {
-        var theGroup = Groups.Find(g => g.GroupId == 1);
-
-        if (theGroup != null)
+        if (Groups.Find(g => g.GroupId == 1) is GroupEx theGroup)
         {
             theGroup.LstFilterEx ??= new();
 

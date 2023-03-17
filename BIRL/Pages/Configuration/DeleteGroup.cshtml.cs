@@ -22,9 +22,7 @@ namespace BIRL.Pages.Configuration
 
         public async Task<IActionResult> OnPostAsync()
         {
-            Group = await _context.FilterGroups.Where(g => g.OwnerId == Ownerid && g.GroupId == Groupid).FirstOrDefaultAsync();
-
-            if (Group != null )
+            if ((Group = await _context.FilterGroups.Where(g => g.OwnerId == Ownerid && g.GroupId == Groupid).FirstOrDefaultAsync()) is not null)
             {
                 _context.FilterGroups.Remove(Group);
 

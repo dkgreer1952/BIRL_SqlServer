@@ -105,7 +105,7 @@
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-primary table-striped table-borderless the-table">
         @{
-            if (Model.Items != null)
+            if (Model.Items is not null)
             {
                 var dAuthor = new Dictionary<string, string>
         {

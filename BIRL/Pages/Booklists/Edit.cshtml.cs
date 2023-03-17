@@ -9,9 +9,7 @@ public class EditModel : BooklistBasePageModel
 
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)
     {
-        booklist = await _context.Lists.FindAsync(Listid, OwnerId);
-
-        if (booklist == null)
+        if ((booklist = await _context.Lists.FindAsync(Listid, OwnerId)) is null)
         {
             ReportError($"Booklist with Listid {Listid} not found.");
             return Page();

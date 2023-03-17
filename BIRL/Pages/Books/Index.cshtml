@@ -287,7 +287,7 @@
     <table class="table table-sm table-primary table-striped book_headers ">
         <tbody>
             @{
-                if (Model.books != null)
+                if (Model.books is not null)
                 {
                     var dBook = new Dictionary<string, string>
             {
@@ -309,7 +309,7 @@
                             <td>
                                 @{
                                     string lastName = string.Empty;
-                                    if (book.Authors != null && book.Authors.Count > 0)
+                                    if (book.Authors is not null && book.Authors.Count > 0)
                                     {
                                         int comma = book.Authors[0].AuthorName.IndexOf(',');
                                         lastName = comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName;
@@ -327,7 +327,7 @@
 
                             </td>
                             <td>
-                                @if (book.Authors != null)
+                                @if (book.Authors is not null)
                                 {
                                     foreach (var author in book.Authors)
                                     {
@@ -342,7 +342,7 @@
                                 }
                             </td>
                             <td class="hide-md">
-                                @if (book.Genres != null)
+                                @if (book.Genres is not null)
                                 {
                                     foreach (var genre in book.Genres)
                                     {
@@ -444,7 +444,7 @@
                                         }
                                         else
                                         {
-                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" >@filter.Description</button>                                           
+                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>

@@ -1,5 +1,5 @@
 
-using BIRL.Models;
+using Microsoft.CodeAnalysis.Options;
 
 namespace BIRL.Pages.Configuration;
 
@@ -27,16 +27,16 @@ public class OptionsModel : BasePageModel
 
         var ShowDescriptions = await qryOptions.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefaultAsync();
 
-        chkDescriptions = ShowDescriptions != null && ShowDescriptions.ConfigValue == "X";
+        chkDescriptions = ShowDescriptions is not null && ShowDescriptions.ConfigValue == "X";
 
         var ShowQueries = await qryOptions.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefaultAsync();
 
-        chkQueries = ShowQueries != null && ShowQueries.ConfigValue == "X";
+        chkQueries = ShowQueries is not null && ShowQueries.ConfigValue == "X";
 
         var qryBanner = from o in _context.Options
                         where o.ConfigCategory.Equals("OPTION")
-                        && o.OwnerId.Equals("ALL")
                         && o.ConfigKey.Equals("BANNER")
+                        && o.OwnerId.Equals("ALL")
                         select o.ConfigValue;
 
         Banner = await qryBanner.FirstOrDefaultAsync();
@@ -56,9 +56,7 @@ public class OptionsModel : BasePageModel
                               && o.OwnerId.Equals(FormOwner)
                               select o;
 
-            var ShowDescriptions = qryOptions.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefault();
-
-            if (ShowDescriptions != null)
+            if (qryOptions.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefault() is Options ShowDescriptions)
             {
                 ShowDescriptions.ConfigValue = chkDescriptions ? "X" : null;
             }
@@ -73,9 +71,7 @@ public class OptionsModel : BasePageModel
                 });
             }
 
-            var ShowQueries = qryOptions.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefault();
-
-            if (ShowQueries != null)
+            if (qryOptions.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefault() is Options ShowQueries)
             {
                 ShowQueries.ConfigValue = chkQueries ? "X" : null;
             }
@@ -93,13 +89,22 @@ public class OptionsModel : BasePageModel
             var qryBanner = from o in _context.Options
                             where o.ConfigCategory.Equals("OPTION")
                             && o.ConfigKey.Equals("BANNER")
+                            && o.OwnerId.Equals("ALL")
                             select o;
 
-            var BannerRec = qryBanner.FirstOrDefault();
-
-            if (BannerRec != null)
+            if (qryBanner.FirstOrDefault() is Options BannerRec)
             {
                 BannerRec.ConfigValue = Banner;
+            }
+            else
+            {
+                _context.Options.Add(new Options
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "BANNER",
+                    ConfigValue = Banner,
+                    OwnerId = "ALL"
+                });
             }
 
             await _context.SaveChangesAsync();

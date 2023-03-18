@@ -182,7 +182,7 @@
             }
             else
             {
-                <span class="text-dark hide-sm">Filter: @Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
+                <span class="text-dark hide-sm">Filter: @Model.CurrentFilter.GroupName@Model.CurrentFilter.FilterName</span>
             }
         }
     </div>
@@ -412,6 +412,9 @@
             {"FilterId", "0"}
             };
             }
+            <div>
+                <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">None</button>
+            </div>
             <div class="accordion" id="accordionPanelsStayOpen">
                 @foreach (var group in Model.groupsFilters)
                 {
@@ -430,11 +433,6 @@
                         <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
                             <div class="accordion-body">
                                 <div class="btn-group">
-                                    @if (group.GroupId == 1)
-                                    {
-                                        dFilter["FilterId"] = "0";
-                                        <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">None</button>
-                                    }
                                     @foreach (var filter in group.Filters)
                                     {
                                         dFilter["FilterId"] = filter.FilterId.ToString();

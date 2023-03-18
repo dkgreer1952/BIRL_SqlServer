@@ -1,4 +1,6 @@
+using BIRL.Pages.Books;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Text.Json;
 
 namespace BIRL.Pages.Configuration;
 
@@ -230,17 +232,13 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        var config = _context.Options.Where(f => f.ConfigCategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == FormOwner).FirstOrDefault();
-
-        var configFilter = config?.ConfigValue;
+        var configFilter = _context.Options.Where(f => f.ConfigCategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == FormOwner).FirstOrDefault()?.ConfigValue;
 
         if (!string.IsNullOrEmpty(configFilter))
         {
-            string[] configValues = configFilter.Split('/', StringSplitOptions.TrimEntries);
-
-            if (configValues.Length == 2 && int.TryParse(configValues[0], out int groupId) && int.TryParse(configValues[1], out int filterId))
+            if (JsonSerializer.Deserialize<OptionBookFilter>(configFilter) is OptionBookFilter bookFilter)
             {
-                if (groupId == GroupId && filterId == FilterId)
+                if (bookFilter.GroupId == GroupId && bookFilter.FilterId == FilterId)
                 {
                     //This is the active filter.  Warn the user and abort.
                     ReportError("Cannot delete the currently active filter.");
@@ -249,6 +247,7 @@ public class FiltersModel : BasePageModel
 
                     return;
                 }
+
             }
         }
 

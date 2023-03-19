@@ -17,7 +17,7 @@
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <h4 class="text-center">Options for @Model.FormOwner</h4>
+            <h4 class="text-center hide-sm">Options for @Model.FormOwner</h4>
         }
         <input asp-for="FormOwner" type="hidden" />
     </div>

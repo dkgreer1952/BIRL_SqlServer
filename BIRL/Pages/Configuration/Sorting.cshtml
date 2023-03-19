@@ -19,7 +19,7 @@
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <h4 class="text-center">Sort values for @Model.FormOwner</h4>
+            <h4 class="text-center hide-sm">Sort values for @Model.FormOwner</h4>
         }
         <input asp-for="FormOwner" type="hidden" />
     </div>

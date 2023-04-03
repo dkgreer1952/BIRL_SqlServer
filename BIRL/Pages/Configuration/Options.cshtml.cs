@@ -1,3 +1,5 @@
+using Microsoft.CodeAnalysis.Options;
+
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
@@ -9,6 +11,7 @@ public class OptionsModel : BasePageModel
     public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
+    public bool chkBookCover { get; set; }
     public string Banner { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
@@ -29,6 +32,10 @@ public class OptionsModel : BasePageModel
         var ShowQueries = await qryOptions.Where(o => o.ConfigKey == "QUERYPOPUP").FirstOrDefaultAsync();
 
         chkQueries = ShowQueries is not null && ShowQueries.ConfigValue == "X";
+
+        var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();
+
+        chkBookCover = ShowBookCover is not null && ShowBookCover.ConfigValue == "X";
 
         var qryBanner = from o in _context.Options
                         where o.ConfigCategory.Equals("OPTION")
@@ -79,6 +86,21 @@ public class OptionsModel : BasePageModel
                     ConfigCategory = "OPTION",
                     ConfigKey = "QUERYPOPUP",
                     ConfigValue = chkQueries ? "X" : null,
+                    OwnerId = FormOwner
+                });
+            }
+
+            if (qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefault() is Options ShowBookCover)
+            {
+                ShowBookCover.ConfigValue = chkBookCover ? "X" : null;
+            }
+            else
+            {
+                _context.Options.Add(new Options
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "BOOKCOVER",
+                    ConfigValue = chkBookCover ? "X" : null,
                     OwnerId = FormOwner
                 });
             }

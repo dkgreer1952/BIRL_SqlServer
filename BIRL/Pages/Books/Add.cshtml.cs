@@ -1,3 +1,5 @@
+using Microsoft.CodeAnalysis.Options;
+
 namespace BIRL.Pages.Books;
 
 public class AddModel : BaseBooksPageModel
@@ -14,6 +16,14 @@ public class AddModel : BaseBooksPageModel
         Book.OwnerId = ConfigOwner;
 
         await LoadDropListsAsync();
+
+        IQueryable<Options> qryOptions = from o in _context.Options
+                                        where o.ConfigCategory.Equals("OPTION")
+                                        && o.OwnerId.Equals(DataOwner)
+                                        select o;
+
+        var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();
+        chkBookCover = ShowBookCover is not null && ShowBookCover.ConfigValue == "X";
 
         return Page();
 

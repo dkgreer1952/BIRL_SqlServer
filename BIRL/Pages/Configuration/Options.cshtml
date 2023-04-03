@@ -44,6 +44,16 @@
                 </td>
                 <td></td>
             </tr>
+            <tr>
+                <td class="left-style"></td>
+                <td>
+                    <div class='form-check checkbox-lg'>
+                        <input class="form-check-input" type="checkbox" asp-for="chkBookCover" onclick="setDirty();" />
+                        <label class="form-check-label" asp-for="chkBookCover">Show book covers</label>
+                    </div>
+                </td>
+                <td></td>
+            </tr>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
                 <tr>

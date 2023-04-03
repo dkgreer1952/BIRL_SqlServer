@@ -54,6 +54,7 @@ public partial class BaseBooksPageModel : BasePageModel
     public bool chkPaperback { get; set; }
     public bool chkKindle { get; set; }
     public bool chkNook { get; set; }
+    public bool chkBookCover { get; set; }
     public int SelectedAuthorId { get; set; }
     public int SelectedListId { get; set; }
     public int SelectedGenreId { get; set; }

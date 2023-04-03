@@ -27,7 +27,7 @@
             <div class="row">
                 <partial name="_BasePagePartial" />
                 <div class="col-md border-thin p-3">
-                    @if (@Model.Book?.PreviewUrl is not null)
+                    @if (Model.chkBookCover && Model.Book?.PreviewUrl is not null)
                     {
                         <div class="hide-sm float-end">
                             <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"

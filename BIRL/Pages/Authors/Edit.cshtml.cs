@@ -62,7 +62,7 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Author, Action = "Updated" });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Author, Action = DataActions.Updated });
 
     }
 }

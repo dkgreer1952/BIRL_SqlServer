@@ -29,7 +29,7 @@ namespace BIRL.Pages.Configuration
                 await _context.SaveChangesAsync();
             }
 
-            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = "Deleted" });
+            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = DataActions.Deleted });
 
         }
     }

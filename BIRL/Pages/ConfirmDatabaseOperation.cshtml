@@ -12,7 +12,7 @@
         var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         $(document).ready(function () {
-            bcDataChanged.postMessage({ type: '@Item' });
+            bcDataChanged.postMessage({ type: '@Item', action: '@Action' });
 
             setTimeout(function () { window.close(); }, 1000);
         });

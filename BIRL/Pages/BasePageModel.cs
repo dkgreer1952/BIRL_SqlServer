@@ -15,6 +15,12 @@ public static class DataItems
     public const string Configuration = "Configuration";
     public const string FilterGroup = "FilterGroup";
 }
+public static class DataActions
+{
+    public const string Added = "Added";
+    public const string Updated = "Updated";
+    public const string Deleted = "Deleted";
+}
 
 public class BasePageModel : PageModel
 {

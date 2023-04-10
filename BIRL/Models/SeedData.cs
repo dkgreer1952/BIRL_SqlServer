@@ -127,9 +127,12 @@ public static class SeedData
         //If no template records are present, populate.
         if (!context.Lists.Any(l => l.OwnerId.Equals("TEMPLATE")))
         {
+            int ListId = 1;
+
             context.Lists.AddRange(
             new List
             {
+                ListId = ListId++,
                 ListName = "ABRL",
                 Description = "Amazon's 100 Books to Read in a Lifetime",
                 ListUrl = @"https://www.listchallenges.com/print-list/7423",
@@ -137,6 +140,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "B4UDIE",
                 Description = "1001 Books to Read Before You Die",
                 ListUrl = @"http://www.goodreads.com/shelf/show/1001-books-to-read-before-you-die",
@@ -144,6 +148,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BAN",
                 Description = "BN Published",
                 ListUrl = null,
@@ -151,6 +156,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BBC",
                 Description = "British Broadcasting Company The Big Read",
                 ListUrl = @"http://www.bbc.com/culture/tags/books",
@@ -158,6 +164,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BGB",
                 Description = "Book of Great Books",
                 ListUrl = @"http://www.goodreads.com/book/show/1010658.The_Book_of_Great_Books",
@@ -165,6 +172,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BMM",
                 Description = "BookMarks Magazine",
                 ListUrl = @"http://www.bookmarksmagazine.com",
@@ -172,6 +180,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BN",
                 Description = "Barnes & Noble Essential Reading",
                 ListUrl = @"http://www.goodreads.com/list/show/9055.Barnes_and_Noble_Library_of_Essential_Reading_Series",
@@ -179,6 +188,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BOTC",
                 Description = "The Books of the Century: 1900-1999",
                 ListUrl = @"https://www.ocf.berkeley.edu/~immer/booksall",
@@ -186,6 +196,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "BTCTW",
                 Description = "Books that Changed the World",
                 ListUrl = @"https://www.listchallenges.com/50-books-that-changed-the-world",
@@ -193,6 +204,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "ELP",
                 Description = "Everyman's Library Published (EML copy)",
                 ListUrl = @"http://www.randomhouse.com/knopf/classics/",
@@ -200,6 +212,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "EML",
                 Description = "Everyman's Library",
                 ListUrl = @"http://www.randomhouse.com/knopf/classics/",
@@ -207,6 +220,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "HC",
                 Description = "Harvard Classics",
                 ListUrl = @"https://en.wikipedia.org/wiki/Harvard_Classics",
@@ -214,6 +228,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "HPB",
                 Description = "Half Price Books",
                 ListUrl = @"https://www.hpb.com/home",
@@ -221,6 +236,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "LJMI",
                 Description = "Library Journal's Most Influential Fiction of the 20th Century",
                 ListUrl = @"https://www.sldirectory.com/libsf/booksf/hundredbest.html",
@@ -228,6 +244,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "LOA",
                 Description = "Library of America",
                 ListUrl = @"https://loa.org/books",
@@ -235,6 +252,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "LOF",
                 Description = "Lifetime of Fiction",
                 ListUrl = null,
@@ -242,6 +260,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MBP",
                 Description = "Man Booker Prize",
                 ListUrl = @"http://themanbookerprize.com/",
@@ -249,6 +268,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLB",
                 Description = "Modern Library Board's List",
                 ListUrl = @"http://www.modernlibrary.com/top-100/100-best-novels/",
@@ -256,6 +276,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLBNiE",
                 Description = "Modern Library: The 200 Best Novels in English Since 1950",
                 ListUrl = null,
@@ -263,6 +284,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLNB",
                 Description = "Modern Library NonFiction Board's List",
                 ListUrl = @"https://www.librarything.com/bookaward/The+Modern+Library%27s+100+Best+Nonfiction%3A+The+Board%27s+List",
@@ -270,6 +292,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLNR",
                 Description = "Modern Library NonFiction Reader's List",
                 ListUrl = @"https://www.librarything.com/bookaward/The+Modern+Library%27s+100+Best+Nonfiction%3A+The+Reader%27s+List",
@@ -277,6 +300,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLP",
                 Description = "Modern Library Published",
                 ListUrl = null,
@@ -284,6 +308,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "MLR",
                 Description = "Modern Library Readers' List",
                 ListUrl = @"http://www.goodreads.com/list/show/9366.Modern_Library_100_Best_Novels_The_Readers_List",
@@ -291,6 +316,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NBA",
                 Description = "National Book Award",
                 ListUrl = @"http://www.nationalbook.org/",
@@ -298,6 +324,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NM",
                 Description = "Newbery Medal",
                 ListUrl = @"http://www.ala.org/alsc/awardsgrants/bookmedia/newberymedal/newberywinners/medalwinners",
@@ -305,6 +332,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NP",
                 Description = "Nobel Prize",
                 ListUrl = @"https://www.goodreads.com/shelf/show/nobel-prize",
@@ -312,6 +340,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NPR",
                 Description = "NPR Favorites",
                 ListUrl = null,
@@ -319,6 +348,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NRBN",
                 Description = "National Review's The 100 Best Non-Fiction Books of the Century",
                 ListUrl = @"https://www.nationalreview.com/1999/05/non-fiction-100/",
@@ -326,6 +356,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "NYT",
                 Description = "New York Times Notable Books",
                 ListUrl = @"https://www.nytimes.com/interactive/2019/books/notable-books.html",
@@ -333,6 +364,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "OBCL",
                 Description = "Oprah's Book Club List",
                 ListUrl = @"https://static.oprah.com/images/o2/201608/201608-obc-complete-list-01a.pdf",
@@ -340,6 +372,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "OLCB",
                 Description = "100 Life-Changing Books",
                 ListUrl = @"https://thegreatestbooks.org/lists/142",
@@ -347,6 +380,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "ONETH",
                 Description = "1000 Novels Everyone Must Read",
                 ListUrl = @"https://www.theguardian.com/books/2009/jan/23/bestbooks-fiction",
@@ -354,6 +388,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "PP",
                 Description = "Pulitzer Prize",
                 ListUrl = @"http://www.pulitzer.org/prize-winners-categories",
@@ -361,6 +396,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "RPH",
                 Description = "Radcliff Publishing House List",
                 ListUrl = @"http://www.modernlibrary.com/top-100/radcliffes-rival-100-best-novels-list/",
@@ -368,6 +404,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "TG",
                 Description = "The Guardian (Best novels in English)",
                 ListUrl = @"http://www.goodreads.com/list/tag/guardian",
@@ -375,6 +412,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "TGAR",
                 Description = "The Great American Read",
                 ListUrl = @"http://www.pbs.org/the-great-american-read/home/",
@@ -382,6 +420,7 @@ public static class SeedData
             },
             new List
             {
+                ListId = ListId++,
                 ListName = "WOB",
                 Description = "Waterstone's 100 Books",
                 ListUrl = @"https://www.bookadvice.co/waterstones-books-of-the-century.html",
@@ -395,324 +434,389 @@ public static class SeedData
         //If no template records are present, populate.
         if (!context.Genres.Any(g => g.OwnerId.Equals("TEMPLATE")))
         {
+            int GenreId = 1;
             context.Genres.AddRange(
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Anthology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Anthropology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Art History",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Autobiography",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Biography",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Biology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Business",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Children's Fiction",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Classic",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Comedy",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Cooking",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Crime",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Culture",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Drama",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Economics",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Education",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Environment",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Essays",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Fable",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Fairy Tale",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Fantasy",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Fiction",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Finance",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Folklore",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Geography",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Health",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "History",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Horror",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Humor",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Legal",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Letters",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Literature",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Mathematics",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Memoir",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Mystery",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Mythology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Nonfiction",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Novella",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Philosophy",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Physics",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Poetry",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Political Science",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Politics",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Psychology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Recreation",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Reference",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Religion",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Romance",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Satire",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Science",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Science Fiction",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Self Help",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Short Story",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Social Science",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Sociology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Spiritual",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Sports",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Technology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Theology",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Thriller",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Tragedy",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Travel",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Western",
                 OwnerId = TemplateOwner
             },
             new Genre
             {
+                GenreId = GenreId++,
                 GenreName = "Young Adult",
                 OwnerId = TemplateOwner
             }

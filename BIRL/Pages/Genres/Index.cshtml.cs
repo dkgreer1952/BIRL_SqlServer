@@ -49,10 +49,6 @@ public class IndexModel : BasePageModel
         {
             qryGenreReport = qryGenreReport.Where(g => g.OwnerId.Equals(DataOwner));
         }
-        else
-        {
-            qryGenreReport = qryGenreReport.Where(g => !g.OwnerId.Equals("TEMPLATE"));
-        }
 
         if (!string.IsNullOrEmpty(sortOrder))
         {

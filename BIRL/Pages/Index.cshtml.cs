@@ -54,8 +54,8 @@ public class IndexModel : BasePageModel
             {
                 NumBooks = _context.Books.Count();
                 NumAuthors = _context.Authors.Count();
-                NumLists = _context.Lists.Count(o => !o.OwnerId.Equals("TEMPLATE"));
-                NumGenres = _context.Genres.Count(o => !o.OwnerId.Equals("TEMPLATE"));
+                NumLists = _context.Lists.Count();
+                NumGenres = _context.Genres.Count();
             }
         }
         else

@@ -11,7 +11,7 @@
 
         .fixed {
             position: fixed;
-            top: 46px;
+            top: 3.7rem;
             padding-top: 10px;
             padding-right: 5px;
             z-index: 2;
@@ -20,17 +20,21 @@
 
         .scroll-area {
             position: relative;
-            top: 4rem;
+            top: 3.3rem;
             z-index: 1;
         }
 
-        @@media (min-width: 768px) {
-            .fixed {
-                top: 56px;
-            }
-
+        @@media (min-width: 576px) {
             .scroll-area {
-                top: 4.5rem;
+                position: relative;
+                top: 3.5rem;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 4rem;
             }
         }
 
@@ -97,16 +101,18 @@
         <form method="post" id="theForm">
             <div class="float-end">
                 <div class="input-group input-group-sm flex-nowrap">
-                    <input asp-for="Search" type="search" autofocus class="form-control form-control-sm searchTerm" style="flex:0 200px;" />
+                    <input asp-for="Search" type="search" autofocus class="form-control" style="flex:0 200px;" />
                     <button class="btn searchButton" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>
-            <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-                <i class="fa-solid fa-user-edit me-1"></i>Add Author
-            </a>
-            <a id="btnAddBook" class="btn btn-primary btn-sm rounded hide-sm" asp-page="/Books/Add" target="_blank">
-                <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
-            </a>
+            <div class="float-start">
+                <a id="btnAddAuthor" class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
+                    <i class="fa-solid fa-user-edit me-1"></i>Add Author
+                </a>
+                <a id="btnAddBook" class="btn btn-primary btn-sm rounded hide-sm" asp-page="/Books/Add" target="_blank">
+                    <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
+                </a>
+            </div>
             <input type="hidden" asp-for="sortOrder" />
             <div class="text-center hide-sm">
                 <div class='form-check form-check-inline checkbox-lg' title="Do not limit records fetched">

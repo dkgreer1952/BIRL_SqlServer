@@ -46,11 +46,15 @@ nav.navbar {
 
 html {
     font-size: 12px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
     html {
         font-size: 14px;
+        position: relative;
+        min-height: 100%;
     }
 }
 
@@ -240,7 +244,7 @@ button.accept-policy {
     }
 }
 
-/* Hide specified elements for tablets and smaller */
+/* Hide specified elements for tablets in portrait and smaller */
 @media (max-width: 991.98px) {
     .hide-lg {
         display: none;
@@ -517,7 +521,6 @@ table caption {
     cursor: pointer;
     white-space: nowrap;
 }
-
 
 .ExcelButton {
     filter: brightness(85%);

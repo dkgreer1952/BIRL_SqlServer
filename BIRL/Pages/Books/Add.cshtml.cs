@@ -19,7 +19,7 @@ public class AddModel : BaseBooksPageModel
 
         IQueryable<Options> qryOptions = from o in _context.Options
                                         where o.ConfigCategory.Equals("OPTION")
-                                        && o.OwnerId.Equals(DataOwner)
+                                        && o.OwnerId.Equals(ConfigOwner)
                                         select o;
 
         var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();

@@ -7,8 +7,6 @@ public class EditModel : BaseBooksPageModel
     {
         Mode = "Edit";
     }
-
-
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
@@ -33,7 +31,7 @@ public class EditModel : BaseBooksPageModel
 
         IQueryable<Options> qryOptions = from o in _context.Options
                                          where o.ConfigCategory.Equals("OPTION")
-                                         && o.OwnerId.Equals(DataOwner)
+                                         && o.OwnerId.Equals(ConfigOwner)
                                          select o;
 
         var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();
@@ -49,13 +47,10 @@ public class EditModel : BaseBooksPageModel
 
         return Page();
     }
-
     private bool BookExists(int BookID, string ownerId)
     {
         return _context.Books.Any(b => b.BookId.Equals(BookID) && b.OwnerId.Equals(ownerId));
     }
-
-
     public async Task<IActionResult> OnPostSaveAsync()
     {
         await LoadDropListsAsync();

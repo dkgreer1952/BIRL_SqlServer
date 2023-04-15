@@ -125,11 +125,11 @@ public class BasePageModel : PageModel
             Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
 
         }
-        else if (cDataOwner != null && DataOwner != cDataOwner && DataOwner != null)
+        else if (cDataOwner is not null && DataOwner != cDataOwner && DataOwner is not null)
         {
             Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
         }
-        else if (DataOwner == null) //User logged out.  Expire the cookie.
+        else if (DataOwner is null) //User logged out.  Expire the cookie.
         {
             Response.Cookies.Append(_cookie, "LoggedOut", new CookieOptions { Expires = DateTime.Now.AddMinutes(-1) });
         }

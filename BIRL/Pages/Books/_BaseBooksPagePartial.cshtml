@@ -22,6 +22,7 @@
             <input type="hidden" asp-for="Mode" value="@Model.Mode" />
             <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
             <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
+            <input type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" style="display:none;" />
         </div>
         <div style="margin-top: 3.1rem; width:99.3%;">
             <div class="row">

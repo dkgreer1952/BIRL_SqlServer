@@ -5,7 +5,7 @@
 }
 <div style="max-width:520px;" class="container-fluid center text-primary">
     <form method="post">
-        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         @if (@Model.Mode == "Edit")
         {
             <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">

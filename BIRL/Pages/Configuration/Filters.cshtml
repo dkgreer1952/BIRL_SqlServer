@@ -53,7 +53,7 @@
 
 <div>
     <form method="post">
-        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         <div class="fixed-headers">
             <partial name="_BasePagePartial" />
             <a asp-page="./FilterHelp" target="_blank" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>

@@ -9,7 +9,7 @@
 <div>
     <div style="max-width:400px;" class="center">
         <form method="post">
-            <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+            <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
             <div class="form-floating mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {

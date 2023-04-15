@@ -13,7 +13,7 @@
         </span>
     </div>
     <form method="post">
-        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         <div class="row">
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {

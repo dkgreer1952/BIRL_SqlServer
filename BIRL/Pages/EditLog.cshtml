@@ -8,7 +8,7 @@
 <partial name="_BasePagePartial" />
 <div style="max-width:600px; width: 100%" class="center py-4">
     <form method="post" id="theForm">
-        <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         <div class="row">
             <div class="col">
                 <div class="form-floating mb-1">

@@ -8,7 +8,7 @@
     </style>
 }
 <form method="post">
-    <input type="checkbox" asp-for="@Model.IsDirty" checked="@Model.IsDirty" style="display:none;" />
+    <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">

@@ -115,12 +115,12 @@
             </div>
             <input type="hidden" asp-for="sortOrder" />
             <div class="text-center hide-sm">
-                <div class='form-check form-check-inline checkbox-lg' title="Do not limit records fetched">
-                    <input class="form-check-input" type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
+                <div class='form-check form-switch form-check-inline checkbox-lg' title="Do not limit records fetched">
+                    <input class="form-check-input" role="switch" type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
                     <label class="form-check-label" asp-for="chkAll">Show All</label>
                 </div>
-                <div class='form-check form-check-inline checkbox-lg' title="Show only authors with references in the description">
-                    <input class="form-check-input" type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
+                <div class='form-check form-switch form-check-inline checkbox-lg' title="Show only authors with references in the description">
+                    <input class="form-check-input" role="switch" type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
                     <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
                 </div>
                 <span class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>

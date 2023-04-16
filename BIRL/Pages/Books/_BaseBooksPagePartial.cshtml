@@ -9,7 +9,7 @@
         <div class="fixed-headers  border-primary w-100 mt-1 py-1">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            <button id="btnRefresh" asp-page-handler="Refresh" style="display:none;">Refresh</button>
+            <button hidden id="btnRefresh" asp-page-handler="Refresh">Refresh</button>
             @if (Model.Mode.Equals("Edit"))
             {
                 <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
@@ -161,7 +161,7 @@
                                     <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="13" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select author">
                                         <option value=0>---</option>
                                     </select>
-                                    <button id="btnAssignAuthor" onclick="setLeaving();" style="display:none" asp-page-handler="AssignAuthor"></button>
+                                    <button hidden id="btnAssignAuthor" asp-page-handler="AssignAuthor"></button>
                                 </td>
                             </tr>
                         </table>
@@ -229,7 +229,7 @@
                                     <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onchange="AssignList();" tabindex="15" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select list">
                                         <option value=0>---</option>
                                     </select>
-                                    <button id="btnAssignList" onclick="setLeaving();" style="display:none" asp-page-handler="AssignList"></button>
+                                    <button hidden id="btnAssignList" asp-page-handler="AssignList"></button>
                                 </td>
                             </tr>
                         </table>
@@ -264,7 +264,7 @@
                                     <select tabindex="17" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" onchange="AssignGenre();" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select genre">
                                         <option value=0>---</option>
                                     </select>
-                                    <button id="btnAssignGenre" onclick="setLeaving();" style="display:none" asp-page-handler="AssignGenre"></button>
+                                    <button hidden id="btnAssignGenre" asp-page-handler="AssignGenre"></button>
                                 </td>
                             </tr>
                         </table>

@@ -61,18 +61,21 @@
     };
 
     function AssignAuthor() {
+        setLeaving();
         if ($('#SelectedAuthorId').val() != '0') {
             $('#btnAssignAuthor').click();
         }
     };
 
     function AssignList() {
+        setLeaving();
         if ($('#SelectedListId').val() != '0') {
             $('#btnAssignList').click();
         }
     };
 
     function AssignGenre() {
+        setLeaving();
         if ($('#SelectedGenreId').val() != '0') {
             $('#btnAssignGenre').click();
         }

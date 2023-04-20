@@ -67,6 +67,7 @@
     <div class="the-table">
         <h3 class="text-center text-primary">Acquired by Year</h3>
         <form method="post" id="theForm" class="text-center">
+            <input type="hidden" asp-for="msgBanner" />
             <div>
                 <label asp-for="Media"></label>
                 <select asp-for="Media" asp-items="Html.GetEnumSelectList<MediaType>()" onchange="SubmitForm();" style="width:7rem;" class="form-select form-select-sm d-inline" aria-label="Media"></select>

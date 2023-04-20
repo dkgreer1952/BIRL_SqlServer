@@ -70,6 +70,7 @@
 <div>
     <div class="w-100 text-center">
         <form method="get" id="theForm">
+            <input type="hidden" asp-for="msgBanner" />
             <label asp-for="refDataType">Books Without...</label>
             <select onchange="SubmitForm();" asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Have" style="width:8em; display:inline;">
             </select>

@@ -10,6 +10,7 @@
 
 <form method="post">
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+    <input type="hidden" asp-for="msgBanner" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <a asp-page="./SortHelp" target="_blank" style="cursor:help;" title="Sorting help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>

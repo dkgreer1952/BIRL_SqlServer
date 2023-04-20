@@ -31,7 +31,7 @@ public class BasePageModel : PageModel
 
     private readonly string _cookie;
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public string msgBanner { get; set; }
 
     [BindProperty(SupportsGet = true)]

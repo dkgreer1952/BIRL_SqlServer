@@ -105,26 +105,7 @@ public class OptionsModel : BasePageModel
                 });
             }
 
-            var qryBanner = from o in _context.Options
-                            where o.ConfigCategory.Equals("OPTION")
-                            && o.ConfigKey.Equals("BANNER")
-                            && o.OwnerId.Equals("ALL")
-                            select o;
-
-            if (qryBanner.FirstOrDefault() is Options BannerRec)
-            {
-                BannerRec.ConfigValue = Banner;
-            }
-            else
-            {
-                _context.Options.Add(new Options
-                {
-                    ConfigCategory = "OPTION",
-                    ConfigKey = "BANNER",
-                    ConfigValue = Banner,
-                    OwnerId = "ALL"
-                });
-            }
+            msgBanner = Banner;
 
             await _context.SaveChangesAsync();
         }

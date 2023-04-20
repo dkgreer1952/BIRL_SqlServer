@@ -6,7 +6,6 @@
 <div style="max-width:600px;" class="container-fluid center">
     <form method="post">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
-        <input type="hidden" asp-for="msgBanner" />
         @if (@Model.Mode == "Edit")
         {
             <div class="clearfix">

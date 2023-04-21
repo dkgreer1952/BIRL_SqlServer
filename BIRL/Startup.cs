@@ -25,6 +25,7 @@ public class AppSettings
     public string Environment { get; set; }
     public string Version { get; set; }
     public int DataOwnerExpiration { get; set; }
+    public int BannerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
     public int AuthorsFetchSize { get; set; }

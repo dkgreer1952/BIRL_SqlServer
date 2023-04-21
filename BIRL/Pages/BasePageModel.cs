@@ -44,7 +44,7 @@ public class BasePageModel : PageModel
 
             var cookieOptions = new CookieOptions
             {
-                Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
+                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
             };
 
             IQueryable<string> qryBanner = from b in _context.Options
@@ -52,16 +52,12 @@ public class BasePageModel : PageModel
                                            b.ConfigKey.Equals("BANNER")
                                            select b.ConfigValue;
 
-            if (qryBanner.First() is string banner)
-            {
-                Response.Cookies.Append(_cookieBanner, banner, cookieOptions);
-                return banner;
-            }
-            else
-            {
-                Response.Cookies.Append(_cookieBanner, "", new CookieOptions { Expires = DateTime.Now.AddMinutes(-1) });
-                return null;
-            }
+            var banner = qryBanner.FirstOrDefault();
+
+            banner ??= string.Empty;
+
+            Response.Cookies.Append(_cookieBanner, banner, cookieOptions);
+            return banner;
         }
         set
         {
@@ -69,7 +65,7 @@ public class BasePageModel : PageModel
             {
                 var cookieOptions = new CookieOptions
                 {
-                    Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
+                    Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
                 };
 
                 Response.Cookies.Append(_cookieBanner, value, cookieOptions);

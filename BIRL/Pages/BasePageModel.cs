@@ -72,7 +72,7 @@ public class BasePageModel : PageModel
             }
             else
             {
-                Response.Cookies.Append(_cookieBanner, "", new CookieOptions { Expires = DateTime.Now.AddMinutes(-1) });
+                Response.Cookies.Delete(_cookieBanner);
             }
 
             var qryBanner = from b in _context.Options
@@ -199,7 +199,7 @@ public class BasePageModel : PageModel
         }
         else if (DataOwner is null) //User logged out.  Expire the cookie.
         {
-            Response.Cookies.Append(_cookie, "LoggedOut", new CookieOptions { Expires = DateTime.Now.AddMinutes(-1) });
+            Response.Cookies.Delete(_cookie);
         }
 
         if (!string.IsNullOrEmpty(DataOwner))

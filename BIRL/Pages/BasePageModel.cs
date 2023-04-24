@@ -192,12 +192,15 @@ public class BasePageModel : PageModel
 
         DataOwner ??= cDataOwner;
 
-        //Update the cookie
-        var cookieOptions = new CookieOptions
+        if (cDataOwner != DataOwner)
         {
-            Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
-        };
-        Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
+            //Update the cookie
+            var cookieOptions = new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
+            };
+            Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
+        }
 
         ConfigOwner = DataOwner.Equals("All") ? User.Identity.Name.ToUpper() : DataOwner;
     }

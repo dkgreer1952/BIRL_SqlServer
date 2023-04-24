@@ -180,32 +180,26 @@ public class BasePageModel : PageModel
 
     private void SetDataOwner()
     {
+        if (User.Identity.Name is null) //User logged out. Expire the cookie
+        {
+            Response.Cookies.Delete(_cookie);
+            return;
+        }
+
+        var cDataOwner = Request.Cookies[_cookie];
+
+        cDataOwner ??= User.Identity.Name.ToUpper();
+
+        DataOwner ??= cDataOwner;
+
+        //Update the cookie
         var cookieOptions = new CookieOptions
         {
             Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
         };
+        Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
 
-        var cDataOwner = Request.Cookies[_cookie];
-
-        if (string.IsNullOrEmpty(DataOwner) && !string.IsNullOrEmpty(User.Identity.Name))
-        {
-            DataOwner = string.IsNullOrEmpty(cDataOwner) ? User.Identity.Name.ToUpper() : cDataOwner;
-            Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
-
-        }
-        else if (cDataOwner is not null && DataOwner != cDataOwner && DataOwner is not null)
-        {
-            Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
-        }
-        else if (DataOwner is null) //User logged out.  Expire the cookie.
-        {
-            Response.Cookies.Delete(_cookie);
-        }
-
-        if (!string.IsNullOrEmpty(DataOwner))
-        {
-            ConfigOwner = DataOwner.Equals("All") ? User.Identity.Name.ToUpper() : DataOwner;
-        }
+        ConfigOwner = DataOwner.Equals("All") ? User.Identity.Name.ToUpper() : DataOwner;
     }
     protected void SetDirty()
     {

@@ -420,7 +420,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         if (!string.IsNullOrWhiteSpace(Book.Isbn))
         {
-            Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN.StripISBN(Book.Isbn), out string ISBNError);
+            Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, Book.Isbn, out string ISBNError);
 
             if (!string.IsNullOrEmpty(ISBNError))
             {

@@ -128,6 +128,9 @@
                 <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control" />
                 <button class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
             </div>
+            <div>
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
         </div>
         <div style="overflow: hidden;">
             <table id="tblBooks" class="table table-sm table-primary table-striped table-borderless the-table fixed_headers">
@@ -215,4 +218,7 @@
         };
 
     </script>
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

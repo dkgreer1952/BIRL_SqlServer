@@ -143,7 +143,7 @@ public class TitleSearchModel : BasePageModel
 
         if (!string.IsNullOrEmpty(ISBN))
         {
-            BookInfo[] Books = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, BIRL_Lib.ISBN.StripISBN(ISBN), out string Error);
+            BookInfo[] Books = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN, out string Error);
 
             if (string.IsNullOrEmpty(Error))
             {
@@ -161,6 +161,10 @@ public class TitleSearchModel : BasePageModel
                 }
 
                 Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
+            }
+            else
+            {
+                ModelState.AddModelError("ISBN", Error);
             }
         }
     }

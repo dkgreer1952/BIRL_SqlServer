@@ -18,6 +18,7 @@ public class SearchResult
 [BindProperties]
 public class TitleSearchModel : BasePageModel
 {
+    private readonly BookService _bookService;
     static public class ColSort
     {
         public const string Title_Asc_Sort = "Title_Asc_Sort";
@@ -28,11 +29,12 @@ public class TitleSearchModel : BasePageModel
         public const string Author_Desc_Sort = "Author_Desc_Sort";
     }
 
-    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IBookServiceFactory bookServiceFactory) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
         ISBNSort = ColSort.ISBN_Asc_Sort;
         AuthorSort = ColSort.Author_Asc_Sort;
+        _bookService = bookServiceFactory.GetBookService();
     }
 
     [BindNever]
@@ -100,22 +102,9 @@ public class TitleSearchModel : BasePageModel
     {
         Items.Clear();
 
-        StringBuilder sbSearch = new();
-
-        if (!string.IsNullOrEmpty(Title))
-            sbSearch.Append($"intitle:{Title.Trim()}");
-
-        if (!string.IsNullOrEmpty(Author))
+        if (!(string.IsNullOrEmpty(Title) && string.IsNullOrEmpty(Author)))
         {
-            if (sbSearch.Length > 0)
-                sbSearch.Append('+');
-
-            sbSearch.Append($"inauthor:{Author.Trim()}");
-        }
-
-        if (sbSearch.Length > 0)
-        {
-            BookInfo[] Books = BookService.SearchTitles(_settings.Google.ApplicationName, _settings.Google.APIKey, sbSearch.ToString(), out string Error);
+            BookInfo[] Books = _bookService.SearchTitles(Title, Author, out string Error);
 
             if (string.IsNullOrEmpty(Error))
             {
@@ -134,6 +123,10 @@ public class TitleSearchModel : BasePageModel
 
                 Items.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
             }
+            else
+            {
+                ModelState.AddModelError("Title", Error);
+            }
         }
     }
 
@@ -143,7 +136,7 @@ public class TitleSearchModel : BasePageModel
 
         if (!string.IsNullOrEmpty(ISBN))
         {
-            BookInfo[] Books = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, ISBN, out string Error);
+            BookInfo[] Books = _bookService.SearchISBN(ISBN, out string Error);
 
             if (string.IsNullOrEmpty(Error))
             {

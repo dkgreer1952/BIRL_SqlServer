@@ -30,11 +30,13 @@ public class Booklist
 [BindProperties]
 public partial class BaseBooksPageModel : BasePageModel
 {
+    private readonly BookService _bookService;
     public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
-        IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+        IAuthorizationService authorizationService,
+        IBookServiceFactory bookServiceFactory) : base(context, configuration, authorizationService)
     {
-
+        _bookService = bookServiceFactory.GetBookService();
     }
     public class DateValidator : ValidationAttribute
     {
@@ -420,7 +422,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         if (!string.IsNullOrWhiteSpace(Book.Isbn))
         {
-            Volumes = BookService.SearchISBN(_settings.Google.ApplicationName, _settings.Google.APIKey, Book.Isbn, out string ISBNError);
+            Volumes = _bookService.SearchISBN(Book.Isbn, out string ISBNError);
 
             if (!string.IsNullOrEmpty(ISBNError))
             {

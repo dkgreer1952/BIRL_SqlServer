@@ -120,8 +120,11 @@
                     <button class="btn searchButton" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
-                    <input asp-for="Author" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
+                    <input asp-for="Author" type="search" onfocus="TitleSearch();" placeholder="Optional author last name" tabindex="2" class="form-control form-control-sm rounded" />
                 </div>
+            </div>
+            <div>
+                <span asp-validation-for="Title" class="text-danger"></span>
             </div>
             <h5>or</h5>
             <div class="input-group input-group-sm flex-nowrap mt-2 border-thin rounded p-2">

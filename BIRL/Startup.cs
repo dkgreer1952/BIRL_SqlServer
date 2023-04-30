@@ -1,5 +1,6 @@
 global using BIRL.Models;
 global using Microsoft.EntityFrameworkCore;
+using BIRL_Lib;
 
 namespace BIRL;
 
@@ -48,9 +49,14 @@ public class Startup
         services.AddDbContext<BIRLContext>(options =>
             options.UseSqlServer(Configuration.GetConnectionString("BIRLContext")));
 
+        var appSettings = Configuration.GetSection("AppSettings").Get<AppSettings>();
+
+        services.AddSingleton<IBookServiceFactory>(o =>
+            new BookServiceFactory(appSettings.Google.ApplicationName, appSettings.Google.APIKey));
+
         services.AddMvc().AddSessionStateTempDataProvider();
         services.AddSession(options =>
-            options.IdleTimeout = TimeSpan.FromMinutes(Configuration.GetSection("AppSettings").Get<AppSettings>().SessionCacheTimeoutMins)
+            options.IdleTimeout = TimeSpan.FromMinutes(appSettings.SessionCacheTimeoutMins)
         );
 
 #if DEBUG

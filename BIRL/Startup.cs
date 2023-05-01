@@ -51,8 +51,8 @@ public class Startup
 
         var appSettings = Configuration.GetSection("AppSettings").Get<AppSettings>();
 
-        services.AddSingleton<IBookServiceFactory>(o =>
-            new BookServiceFactory(appSettings.Google.ApplicationName, appSettings.Google.APIKey));
+        services.AddSingleton(o =>
+            new BookService(appSettings.Google.ApplicationName, appSettings.Google.APIKey));
 
         services.AddMvc().AddSessionStateTempDataProvider();
         services.AddSession(options =>

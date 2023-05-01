@@ -29,12 +29,12 @@ public class TitleSearchModel : BasePageModel
         public const string Author_Desc_Sort = "Author_Desc_Sort";
     }
 
-    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IBookServiceFactory bookServiceFactory) : base(context, configuration, authorizationService)
+    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, BookService bookService) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
         ISBNSort = ColSort.ISBN_Asc_Sort;
         AuthorSort = ColSort.Author_Asc_Sort;
-        _bookService = bookServiceFactory.GetBookService();
+        _bookService = bookService;
     }
 
     [BindNever]

@@ -34,9 +34,9 @@ public partial class BaseBooksPageModel : BasePageModel
     public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
         IAuthorizationService authorizationService,
-        IBookServiceFactory bookServiceFactory) : base(context, configuration, authorizationService)
+        BookService bookService) : base(context, configuration, authorizationService)
     {
-        _bookService = bookServiceFactory.GetBookService();
+        _bookService = bookService;
     }
     public class DateValidator : ValidationAttribute
     {

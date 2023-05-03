@@ -27,7 +27,8 @@ public class Program
 
                 BIRLRoles.Initialize(services, adminUserPw).Wait();
 
-                SeedData.Initialize(services).Wait();
+                //If SeedData.cs contains data, uncomment the line below
+                //SeedData.Initialize(services).Wait();
             }
             catch (Exception ex)
             {

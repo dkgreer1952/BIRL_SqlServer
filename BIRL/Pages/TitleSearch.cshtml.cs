@@ -18,7 +18,7 @@ public class SearchResult
 [BindProperties]
 public class TitleSearchModel : BasePageModel
 {
-    private readonly BookService _bookService;
+    private readonly IBookService _bookService;
     static public class ColSort
     {
         public const string Title_Asc_Sort = "Title_Asc_Sort";
@@ -29,7 +29,10 @@ public class TitleSearchModel : BasePageModel
         public const string Author_Desc_Sort = "Author_Desc_Sort";
     }
 
-    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, BookService bookService) : base(context, configuration, authorizationService)
+    public TitleSearchModel(BIRLContext context, 
+        IConfiguration configuration, 
+        IAuthorizationService authorizationService, 
+        IBookService bookService) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
         ISBNSort = ColSort.ISBN_Asc_Sort;

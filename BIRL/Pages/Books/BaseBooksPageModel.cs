@@ -30,11 +30,11 @@ public class Booklist
 [BindProperties]
 public partial class BaseBooksPageModel : BasePageModel
 {
-    private readonly BookService _bookService;
+    private readonly IBookService _bookService;
     public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
         IAuthorizationService authorizationService,
-        BookService bookService) : base(context, configuration, authorizationService)
+        IBookService bookService) : base(context, configuration, authorizationService)
     {
         _bookService = bookService;
     }

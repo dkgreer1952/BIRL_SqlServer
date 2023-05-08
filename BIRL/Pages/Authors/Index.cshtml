@@ -1,4 +1,4 @@
-﻿@page "{sortOrder?}/{chkAll:bool?}/{chkRefs:bool?}"
+﻿@page "{sortOrder?}/{chkAll:bool?}/{chkRefs:bool?}/{Search?}"
 @model BIRL.Pages.Authors.AuthorsModel
 @{
     ViewData["Title"] = "Authors";
@@ -101,7 +101,7 @@
         <form method="post" id="theForm">
             <div class="float-end">
                 <div class="input-group input-group-sm flex-nowrap">
-                    <input asp-for="Search" type="search" autofocus class="form-control" style="flex:0 200px;" />
+                    <input asp-for="Search" type="search" autofocus spellcheck="false" class="form-control" style="flex:0 200px;" />
                     <button class="btn searchButton" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
             </div>

@@ -60,7 +60,7 @@ public partial class AuthorsModel : BasePageModel
 
     public AuthorItem[] authors;
 
-    public async Task<IActionResult> OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         return await OnGetAsync();
     }
@@ -93,8 +93,6 @@ public partial class AuthorsModel : BasePageModel
         {
             qryAuthors = qryAuthors.Where(s => s.AuthorName.Contains(Search));
         }
-
-        NumAuthors = qryAuthors.Count();
 
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
         {
@@ -141,8 +139,6 @@ public partial class AuthorsModel : BasePageModel
 
             AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
                 .FindAll(a => search.Matches(a.Description).Count > 0);
-
-            NumAuthors = AuthorList.Count;
         }
         else if (chkAll)
         {
@@ -154,6 +150,8 @@ public partial class AuthorsModel : BasePageModel
         }
 
         authors = AuthorList.ToArray();
+
+        NumAuthors = authors.Length;
 
         return Page();
     }

@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using BIRL_Lib;
 
 namespace BIRL.Pages.Authors;
 
@@ -38,6 +39,8 @@ public partial class BaseAuthorsPageModel : BasePageModel
         }
 
         OriginalDescription = Author.Description;
+
+        Author.Description = StringOps.Process(Author.Description); //Clean up apostrophes and quotes
 
         var quotes = RegexQuotes().Matches(Author.Description); //Get the quotes
 

@@ -93,13 +93,6 @@ public partial class BaseBooksPageModel : BasePageModel
     #endregion
 
     #region Methods
-
-    [GeneratedRegex("[“”]")]
-    private static partial Regex MyRegex();
-
-    [GeneratedRegex("[`‘’]")]
-    private static partial Regex MyRegex1();
-
     private class UnassignedAuthorsList { }
     private class UnassignedListsList { }
     private class UnassignedGenresList { }
@@ -282,11 +275,6 @@ public partial class BaseBooksPageModel : BasePageModel
         }
 
     }
-    protected string ProcessTitle(in string title)
-    {
-        return MyRegex().Replace(MyRegex1().Replace(StringOps.CompactWhitespace(title), "'"), "\"");
-    }
-
     #endregion
 
     //Handlers for UI element interactions

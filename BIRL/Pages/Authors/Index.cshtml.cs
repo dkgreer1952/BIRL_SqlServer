@@ -65,7 +65,9 @@ public partial class AuthorsModel : BasePageModel
         return await OnGetAsync();
     }
 
-    [GeneratedRegex("\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]")]
+    //Find all references that are NOT inside quoted strings
+    [GeneratedRegex("(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\])(?=(?:[^\"]*\"[^\"]*\")*[^\"]*\\Z)",
+        RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexReferences();
 
     public async Task<IActionResult> OnGetAsync()
@@ -135,10 +137,9 @@ public partial class AuthorsModel : BasePageModel
             * so fetch all records having a Description first and convert to a List,
             * then filter the List using a regular expression.
             */
-            Regex search = RegexReferences();
 
             AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
-                .FindAll(a => search.Matches(a.Description).Count > 0);
+                .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
         }
         else if (chkAll)
         {

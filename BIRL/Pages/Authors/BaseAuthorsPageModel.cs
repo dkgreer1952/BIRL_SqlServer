@@ -18,7 +18,9 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
     public string Mode;
 
-    [GeneratedRegex("\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]")]
+    //Find all references that are NOT inside quoted strings
+    [GeneratedRegex("(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\])(?=(?:[^\"]*\"[^\"]*\")*[^\"]*\\Z)",
+        RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexReferences();
 
     [GeneratedRegex("\"[^\"]+\"")]
@@ -40,58 +42,12 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        Author.Description = StringOps.Process(Author.Description); //Clean up apostrophes and quotes
+        //Clean up apostrophes and quotes, and delete references outside of quoted strings
 
-        var quotes = RegexQuotes().Matches(Author.Description); //Get the quotes
+        Author.Description = RegexReferences().Replace(StringOps.Process(Author.Description), string.Empty);
 
-        if (quotes.Count > 0) //We got some
+        if (DescriptionChanged = Author.Description != OriginalDescription)
         {
-            //Do not delete references inside of any quoted strings.
-
-            StringBuilder description = new(Author.Description);
-
-            const string placeholder = "Quote";
-            int i = 1;
-
-            //Strip out any quoted strings, and leave placeholders for them
-
-            foreach (var quote in quotes.Cast<Match>())
-            {
-                description.Replace(quote.Value, $"{placeholder}{i:000}");
-                i++;
-            }
-
-            string NoQuotes = description.ToString();
-
-            if (RegexReferences().Matches(NoQuotes).Count > 0)
-            {
-                //Delete references from what remains
-
-                StringBuilder description2 = new(RegexReferences().Replace(NoQuotes, string.Empty));
-
-                //Now put the quoted strings back in
-
-                i = 1;
-
-                foreach (var quote in quotes.Cast<Match>())
-                {
-                    description2.Replace($"{placeholder}{i:000}", quote.Value);
-                    i++;
-                }
-
-                Author.Description = description2.ToString();
-
-                DescriptionChanged = true;
-
-                SetDirty();
-            }
-        }
-        else if (RegexReferences().Matches(Author.Description).Count > 0) //No quoted strings, but there are references
-        {
-            Author.Description = RegexReferences().Replace(Author.Description, string.Empty);
-
-            DescriptionChanged = true;
-
             SetDirty();
         }
     }

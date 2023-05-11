@@ -65,9 +65,14 @@ public partial class AuthorsModel : BasePageModel
         return await OnGetAsync();
     }
 
-    //Find all references that are NOT inside quoted strings
-    [GeneratedRegex("(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\])(?=(?:[^\"]*\"[^\"]*\")*[^\"]*\\Z)",
-        RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(
+    @"^(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]) # Find all references
+        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
+        |                                               # or:
+        [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes
+        ",
+        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
+    )]
     private static partial Regex RegexReferences();
 
     public async Task<IActionResult> OnGetAsync()

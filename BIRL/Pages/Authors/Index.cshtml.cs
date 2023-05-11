@@ -66,7 +66,7 @@ public partial class AuthorsModel : BasePageModel
     }
 
     [GeneratedRegex(
-    @"^(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\]) # Find all references
+    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\])         # Find all references
         (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
         |                                               # or:
         [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes

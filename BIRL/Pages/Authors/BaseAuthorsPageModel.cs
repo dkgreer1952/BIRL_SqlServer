@@ -18,9 +18,12 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
     public string Mode;
 
-    //Find all references that are NOT inside quoted strings
-    [GeneratedRegex("(\\[(\\d)+\\]|\\[[a-z]\\]|\\[citation needed\\])(?=(?:[^\"]*\"[^\"]*\")*[^\"]*\\Z)",
-        RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(
+        @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]) # Find all references
+        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)           # that are NOT inside quoted strings
+        ",
+        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
+    )]
     private static partial Regex RegexReferences();
 
     [GeneratedRegex("\"[^\"]+\"")]

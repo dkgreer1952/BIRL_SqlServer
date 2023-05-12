@@ -1,4 +1,4 @@
-﻿@page "{sortOrder?}/{chkAll:bool?}/{chkRefs:bool?}/{Search?}"
+﻿@page "{sortOrder?}/{chkAll:bool?}/{chkRefs:bool?}/{MinBooks:int?}/{MaxBooks:int?}/{Search?}"
 @model BIRL.Pages.Authors.AuthorsModel
 @{
     ViewData["Title"] = "Authors";
@@ -39,7 +39,7 @@
         }
 
         .authors {
-            --thewidth: 58em;
+            --thewidth: 65em;
             width: 100%;
             max-width: var(--thewidth);
             margin-left: auto;
@@ -72,7 +72,7 @@
             }
 
             .authors td:nth-child(5), .authors th:nth-child(5) {
-                width: 25em;
+                width: 29em;
             }
 
             .authors td:nth-child(6), .authors th:nth-child(6) {
@@ -94,11 +94,16 @@
             border-width: 2px;
         }
 
+        textarea {
+            width: inherit;
+        }
+
     </style>
 }
 <div class="authors">
     <div class="fixed">
         <form method="post" id="theForm">
+            <input type="hidden" asp-for="sortOrder" />
             <div class="float-end">
                 <div class="input-group input-group-sm flex-nowrap">
                     <input asp-for="Search" type="search" autofocus spellcheck="false" class="form-control" style="flex:0 200px;" />
@@ -113,7 +118,6 @@
                     <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
                 </a>
             </div>
-            <input type="hidden" asp-for="sortOrder" />
             <div class="text-center hide-sm">
                 <div class='form-check form-switch form-check-inline checkbox-lg' title="Do not limit records fetched">
                     <input class="form-check-input" role="switch" type="checkbox" asp-for="chkAll" onclick="CheckBoxClicked();" />
@@ -123,6 +127,8 @@
                     <input class="form-check-input" role="switch" type="checkbox" asp-for="chkRefs" onclick="CheckBoxClicked();" />
                     <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
                 </div>
+                <input asp-for="MinBooks" class="form-control form-control-sm d-inline rounded" min="0" style="width:50px;" title="Min Books" />
+                <input asp-for="MaxBooks" class="form-control form-control-sm d-inline rounded" min="0" style="width:50px;" title="Max Books" />
                 <span class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
             </div>
         </form>
@@ -132,9 +138,11 @@
                     var d1 = new Dictionary<string, string>
                 {
                 {"sortOrder", ""},
-                {"Search", Model.Search},
                 {"chkAll", Model.chkAll.ToString()},
-                {"chkRefs", Model.chkRefs.ToString()}
+                {"chkRefs", Model.chkRefs.ToString()},
+                {"MinBooks", Model.MinBooks.ToString()},
+                {"MaxBooks", Model.MaxBooks.ToString()},
+                {"Search", Model.Search}
                 };
                 }
                 <tr>
@@ -212,7 +220,7 @@
                                         if (!string.IsNullOrEmpty(author.Description))
                                         {
                                             description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                            <textarea style="width:24em;" rows="4" readonly="readonly">@description</textarea>
+                                            <textarea rows="4" readonly="readonly">@description</textarea>
                                         }
                                     }
                                 </td>

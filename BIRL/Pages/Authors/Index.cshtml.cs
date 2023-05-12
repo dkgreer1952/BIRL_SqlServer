@@ -58,6 +58,12 @@ public partial class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public bool chkRefs { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public int MinBooks { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public int MaxBooks { get; set; }
+
     public AuthorItem[] authors;
 
     public async Task<IActionResult> OnPostAsync()
@@ -99,6 +105,16 @@ public partial class AuthorsModel : BasePageModel
         if (!string.IsNullOrEmpty(Search))
         {
             qryAuthors = qryAuthors.Where(s => s.AuthorName.Contains(Search));
+        }
+
+        if (MinBooks > 0)
+        {
+            qryAuthors = qryAuthors.Where(a => a.NumBooks >= MinBooks);
+        }
+
+        if (MaxBooks > 0)
+        {
+            qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }
 
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked

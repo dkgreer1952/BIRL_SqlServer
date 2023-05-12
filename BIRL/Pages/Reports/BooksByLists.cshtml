@@ -1,4 +1,4 @@
-﻿@page "{HaveType?}/{ReadType?}/{NumLists:int?}/{sortOrder?}"
+﻿@page "{HaveType?}/{ReadType?}/{MinLists:int?}/{MaxLists:int?}/{sortOrder?}"
 @model BIRL.Pages.Reports.BooksByListsModel
 @{
     ViewData["Title"] = "Books by Lists";
@@ -102,46 +102,45 @@
     </style>
 
 }
-    <div class="fixed-headers">
-        <div class="row mb-1 mt-1 the-table">
-            <div class="col-sm py-1">
-                <h3 class="text-center text-primary">Books By Lists Report</h3>
-                <div class="text-center">
-                    <span class="badge bg-info rounded-pill">@Model.numBooks Books </span>
-                </div>
-            </div>
-            <div class="col-sm">
-                <form method="post" id="theForm">
-                    <div class="text-primary">
-                        <label style="white-space: nowrap;">
-                            <span>Have</span>
-                        <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
-                            </select>
-                        </label>
-                        <label style="white-space: nowrap;">
-                            <span>Read</span>
-                        <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
-                            </select>
-                        </label>
-                        <label style="white-space: nowrap;" title="Only books on at least this many lists">
-                            <span>Lists:</span>
-                            <input asp-for="NumLists" tabindex="1" autofocus min="0" class="form-control form-control-sm rounded" style="width:4em; display:inline;" />
-                        </label>
-                        <button type="submit" class="btn btn-primary btn-sm rounded ms-1"
-                            title="Search">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-                        <input type="image" asp-page-handler="Export" tabindex="4" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
-                    </div>
-                </form>
+<div class="fixed-headers">
+    <div class="row mb-1 mt-1 the-table">
+        <div class="col-sm py-1">
+            <h3 class="text-center text-primary">Books By Lists Report</h3>
+            <div class="text-center">
+                <span class="badge bg-info rounded-pill">@Model.numBooks Books </span>
             </div>
         </div>
-        <table class="table table-sm the-table text-primary mb-0">
-            @{
+        <div class="col-sm">
+            <form method="post" id="theForm">
+                <div class="text-primary">
+                    <label style="white-space: nowrap;">
+                        <span>Have</span>
+                        <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
+                        </select>
+                    </label>
+                    <label style="white-space: nowrap;">
+                        <span>Read</span>
+                        <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
+                        </select>
+                    </label>
+                    <input asp-for="MinLists" tabindex="1" autofocus min="0" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MinLists"/>
+                    <input asp-for="MaxLists" tabindex="2" autofocus min="0" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MaxLists" />
+                    <button type="submit" class="btn btn-primary btn-sm rounded ms-1"
+                            title="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input type="image" asp-page-handler="Export" tabindex="4" class="ExcelButton float-end hide-sm" src="~/images/Excel.ico" style="height:32px; vertical-align:middle;" title="Export to Excel" />
+                </div>
+            </form>
+        </div>
+    </div>
+    <table class="table table-sm the-table text-primary mb-0">
+        @{
             var d1 = new Dictionary<string, string> {
         {"HaveType", Model.HaveType.ToString() },
         {"ReadType", Model.ReadType.ToString() },
-        {"NumLists", Model.NumLists.ToString() },
+        {"MinLists", Model.MinLists.ToString() },
+        {"MaxLists", Model.MaxLists.ToString() },
         {"sortOrder", "" }
         };
         }
@@ -208,29 +207,29 @@
                     dBook["BookID"] = item.BookId.ToString();
                     dBook["OwnerId"] = item.OwnerId;
 
-                            <tr>
-                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
-                                <td>@item.Title</td>
-                                <td>
-                                    @{
+                    <tr>
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.BookId</a></td>
+                        <td>@item.Title</td>
+                        <td>
+                            @{
                                 if (item.AuthorName is not null)
                                 {
                                     string[] arAuthors = item.AuthorName.Split(';', StringSplitOptions.TrimEntries);
 
                                     foreach (string author in arAuthors)
                                     {
-                                                        <div>
-                                                            @author
-                                                        </div>
+                                        <div>
+                                            @author
+                                        </div>
                                     }
                                 }
-                                    }
-                                </td>
-                                <td class="hide-sm">@item.FirstPublished</td>
-                                <td>@item.NumLists</td>
-                                <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>
-                                <td class="hide-md">@Html.DisplayFor(m =>@item.Read)</td>
-                            </tr>
+                            }
+                        </td>
+                        <td class="hide-sm">@item.FirstPublished</td>
+                        <td>@item.NumLists</td>
+                        <td class="hide-md">@Html.DisplayFor(m => @item.Acquired)</td>
+                        <td class="hide-md">@Html.DisplayFor(m =>@item.Read)</td>
+                    </tr>
 
                 }
             }

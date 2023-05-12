@@ -37,7 +37,10 @@ public class BooksByListsModel : BasePageModel
     public string sortOrder { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public int NumLists { get; set; } = 1;
+    public int MinLists { get; set; } = 1;
+
+    [BindProperty(SupportsGet = true)]
+    public int MaxLists { get; set; }
 
     public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
     public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
@@ -54,7 +57,7 @@ public class BooksByListsModel : BasePageModel
 
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        NumLists = _settings.ListsToReport;
+        MinLists = _settings.ListsToReport;
     }
     public async Task<IActionResult> OnGetAsync()
     {
@@ -70,7 +73,12 @@ public class BooksByListsModel : BasePageModel
         }
 
         //Filtering
-        qryReport = qryReport.Where(i => i.NumLists >= NumLists);
+        qryReport = qryReport.Where(i => i.NumLists >= MinLists);
+
+        if (MaxLists > 0 && MaxLists >= MinLists)
+        {
+            qryReport = qryReport.Where(i => i.NumLists <= MaxLists);
+        }
 
         if (HaveType == HaveReadType.No)
         {

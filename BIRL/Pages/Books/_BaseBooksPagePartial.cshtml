@@ -217,7 +217,7 @@
                                                         <input type="hidden" asp-for="AssignedLists[l].Ownerid" value="@list.Ownerid">
                                                         <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
-                                                    <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
+                                                    <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded nospinner" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
                                                     <td><button class="btn-trash" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
                                                 </tr>
                                                 l++;

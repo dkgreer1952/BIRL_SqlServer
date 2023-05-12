@@ -133,12 +133,12 @@ public partial class AuthorsModel : BasePageModel
                 ColSort.AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
                 ColSort.Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName),
                 ColSort.Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName),
-                ColSort.Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born),
-                ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born),
-                ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died),
-                ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died),
-                ColSort.NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks),
-                ColSort.NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks),
+                ColSort.Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
+                ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
+                ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
+                ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
+                ColSort.NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                ColSort.NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
                 _ => null //Invalid sortOrder parameter
             };
         }

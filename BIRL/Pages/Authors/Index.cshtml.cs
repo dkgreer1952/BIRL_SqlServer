@@ -112,7 +112,7 @@ public partial class AuthorsModel : BasePageModel
             qryAuthors = qryAuthors.Where(a => a.NumBooks >= MinBooks);
         }
 
-        if (MaxBooks > 0)
+        if (MaxBooks > 0 && MaxBooks >= MinBooks)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }

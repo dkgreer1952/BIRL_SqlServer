@@ -89,7 +89,7 @@
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
         @{
-            if (Model.DeleteFootnotesClicked)
+            if (Model.DeleteReferencesClicked)
             {
                 if (Model.DescriptionChanged)
                 {
@@ -111,7 +111,7 @@
                 Save
             </button>
             <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            <button asp-page-handler="DeleteFootnotes" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove footnotes">
+            <button asp-page-handler="DeleteReferences" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
                 [X]
             </button>
         </div>

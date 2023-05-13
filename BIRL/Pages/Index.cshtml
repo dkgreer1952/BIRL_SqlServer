@@ -161,8 +161,8 @@
                                     <tr>
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
                                         <td>@Html.DisplayFor(m => @item.LogDate)</td>
-                                        <td>@item.Entry</td>
-                                        <td>@item.Status</td>
+                                        <td style ="white-space: pre-line">@item.Entry</td>
+                                        <td style="white-space: pre-line">@item.Status</td>
                                         <td>@Html.DisplayFor(m => @item.Moddate)</td>
                                     </tr>
                                 }

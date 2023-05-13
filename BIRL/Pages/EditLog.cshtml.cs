@@ -5,7 +5,7 @@ public class EditLogModel : BasePageModel
     public EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     { }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public ActivityLog TheEntry { get; set; }
 
     public async Task<IActionResult> OnGetAsync(int Id)
@@ -15,7 +15,7 @@ public class EditLogModel : BasePageModel
             return Forbid();
         }
 
-        if(await _context.ActivityLogs.FindAsync(Id) is null)
+        if((TheEntry = await _context.ActivityLogs.FindAsync(Id)) is null)
         {
             ReportError($"Entry with id: {Id} was not found!");
             return Page();

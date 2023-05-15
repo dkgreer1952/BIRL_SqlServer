@@ -168,16 +168,16 @@
                     @{
                         d1["sortOrder"] = @Model.BornSort;
                     }
-                    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort) hide-sm">
+                    <th class=" hide-md @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Born</a>
                     </th>
                     @{
                         d1["sortOrder"] = @Model.DiedSort;
                     }
-                    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort) hide-sm">
+                    <th class="hide-md @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Died</a>
                     </th>
-                    <th class="hide-md">Description</th>
+                    <th class="hide-sm">Description</th>
                     @{
                         d1["sortOrder"] = @Model.NumBooksSort;
                     }
@@ -218,9 +218,9 @@
                                         @author.AuthorName
                                     </div>
                                 </td>
-                                <td class="hide-sm">@author.Born</td>
-                                <td class="hide-sm">@author.Died</td>
-                                <td class="hide-md">
+                                <td class="hide-md">@author.Born</td>
+                                <td class="hide-md">@author.Died</td>
+                                <td class="hide-sm">
                                     @{
                                         string description = string.Empty;
                                         const int truncate = 255;

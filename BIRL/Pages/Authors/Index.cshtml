@@ -119,24 +119,22 @@
                         <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
                     </a>
                 </div>
-                <div class="col hide-sm">
-                    <div class='form-check form-switch form-check-inline checkbox-lg' title="Do not limit records fetched">
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkAll" />
-                        <label class="form-check-label" asp-for="chkAll">Show All</label>
-                    </div>
-                    <div class='form-check form-switch form-check-inline checkbox-lg hide-md' title="Show only authors with references in the description">
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkRefs" />
-                        <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
-                    </div>
-                    <div class="d-inline">
-                        @{
-                            const string intclass = "form-control form-control-sm d-inline rounded nospinner";
-                        }
-                        <input asp-for="MinBooks" class=@intclass min="0" style="width:40px;" title="Min Books" />
-                        <input asp-for="MaxBooks" class=@intclass min="0" style="width:40px;" title="Max Books" />
-                    </div>
+                <div class='col hide-sm form-check form-switch form-check-inline checkbox-lg' title="Do not limit records fetched">
+                    <input class="form-check-input" role="switch" type="checkbox" asp-for="chkAll" />
+                    <label class="form-check-label" asp-for="chkAll">Show All</label>
                 </div>
-                <div class="col text-center hide-md">
+                <div class='col hide-md form-check form-switch form-check-inline checkbox-lg' title="Show only authors with references in the description">
+                    <input class="form-check-input" role="switch" type="checkbox" asp-for="chkRefs" />
+                    <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
+                </div>
+                <div class="col hide-sm">
+                    @{
+                        const string intclass = "form-control form-control-sm d-inline rounded nospinner";
+                    }
+                    <input asp-for="MinBooks" class=@intclass min="0" style="width:40px;" title="Min Books" />
+                    <input asp-for="MaxBooks" class=@intclass min="0" style="width:40px;" title="Max Books" />
+                </div>
+                <div class="col hide-md text-center">
                     <span class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
                 </div>
             </div>

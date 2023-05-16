@@ -10,6 +10,8 @@
         }
 
         .fixed {
+            max-width: 65em;
+            width: 100%;
             position: fixed;
             top: 3.7rem;
             padding-top: 10px;
@@ -39,11 +41,7 @@
         }
 
         .authors {
-            --thewidth: 65em;
             width: 100%;
-            max-width: var(--thewidth);
-            margin-left: auto;
-            margin-right: auto;
             table-layout: fixed;
         }
 
@@ -100,7 +98,7 @@
 
     </style>
 }
-<div class="authors">
+<div style="max-width:65em; width:100%; margin-left:auto; margin-right:auto;">
     <div class="fixed">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
@@ -168,16 +166,16 @@
                     @{
                         d1["sortOrder"] = @Model.BornSort;
                     }
-                    <th class=" hide-md @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort)">
+                    <th class=" hide-sm @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Born_Asc_Sort, AuthorsModel.ColSort.Born_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Born</a>
                     </th>
                     @{
                         d1["sortOrder"] = @Model.DiedSort;
                     }
-                    <th class="hide-md @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort)">
+                    <th class="hide-sm @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.ColSort.Died_Asc_Sort, AuthorsModel.ColSort.Died_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Died</a>
                     </th>
-                    <th class="hide-sm">Description</th>
+                    <th class="hide-md">Description</th>
                     @{
                         d1["sortOrder"] = @Model.NumBooksSort;
                     }
@@ -218,9 +216,9 @@
                                         @author.AuthorName
                                     </div>
                                 </td>
-                                <td class="hide-md">@author.Born</td>
-                                <td class="hide-md">@author.Died</td>
-                                <td class="hide-sm">
+                                <td class="hide-sm">@author.Born</td>
+                                <td class="hide-sm">@author.Died</td>
+                                <td class="hide-md">
                                     @{
                                         string description = string.Empty;
                                         const int truncate = 255;

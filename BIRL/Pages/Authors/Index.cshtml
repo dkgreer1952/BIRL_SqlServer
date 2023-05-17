@@ -9,9 +9,17 @@
             color: inherit;
         }
 
-        .fixed {
-            max-width: 65em;
+        .authors-container {
+            --thewidth: 65em;
+            max-width: var(--thewidth);
             width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fixed {
+            width: 100%;
+            max-width: var(--thewidth);
             position: fixed;
             top: 3.7rem;
             padding-top: 10px;
@@ -50,7 +58,7 @@
             }
 
                 .authors td:nth-child(1), .authors th:nth-child(1) {
-                    width: 4em;
+                    width: 5%;
                 }
 
             .authors td:nth-child(1) {
@@ -58,23 +66,23 @@
             }
 
             .authors td:nth-child(2), .authors th:nth-child(2) {
-                width: 14em;
+                width: 20%;
             }
 
             .authors td:nth-child(3), .authors th:nth-child(3) {
-                width: 5em;
+                width: 8%;
             }
 
             .authors td:nth-child(4), .authors th:nth-child(4) {
-                width: 5em;
+                width: 8%;
             }
 
             .authors td:nth-child(5), .authors th:nth-child(5) {
-                width: 29em;
+                width: 48%;
             }
 
             .authors td:nth-child(6), .authors th:nth-child(6) {
-                width: 5em;
+                width: 8%;
                 text-align: right;
             }
 
@@ -83,7 +91,7 @@
             }
 
             .authors td:nth-child(7), .authors th:nth-child(7) {
-                width: 2.5em;
+                width: 3%;
                 text-align: right;
             }
 
@@ -92,13 +100,9 @@
             border-width: 2px;
         }
 
-        textarea {
-            width: inherit;
-        }
-
     </style>
 }
-<div style="max-width:65em; width:100%; margin-left:auto; margin-right:auto;">
+<div class="authors-container">
     <div class="fixed">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
@@ -194,6 +198,7 @@
                 @{
                     if (Model.authors is not null)
                     {
+                        const int truncate = 255;
                         var dAuthor = new Dictionary
                         <string, string>
                 {
@@ -220,12 +225,10 @@
                                 <td class="hide-sm">@author.Died</td>
                                 <td class="hide-md">
                                     @{
-                                        string description = string.Empty;
-                                        const int truncate = 255;
                                         if (!string.IsNullOrEmpty(author.Description))
                                         {
-                                            description = (author.Description.Length < truncate) ? @author.Description : author.Description[0..truncate] + "…";
-                                            <textarea rows="4" readonly="readonly">@description</textarea>
+                                            @(author.Description.Length < truncate ? author.Description : author.Description[0..truncate] + "…")
+                                            ;
                                         }
                                     }
                                 </td>

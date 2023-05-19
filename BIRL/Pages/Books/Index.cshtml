@@ -174,7 +174,7 @@
     </div>
     <div class="clearfix text-center">
         <a style="text-decoration:none; float:left;" data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
-        <span class="badge bg-info rounded-pill mt-1 float-end hide-sm">@Model.NumBooks Books</span>
+        <span id="btnSql" class="badge bg-info rounded-pill float-end hide-sm" role="button" title="Show SQL">@Model.NumBooks Books</span>
         @{
             if (!string.IsNullOrEmpty(Model.FilterDescription))
             {
@@ -186,6 +186,8 @@
             }
         }
     </div>
+    <div id="sqlinfoPlaceholder"></div>
+    <partial name="_BasePagePartial" />
     <table class="text-primary center book_headers ">
         <thead>
             @{
@@ -283,7 +285,6 @@
     </table>
 </div>
 <div class="scroll-area">
-    <partial name="_BasePagePartial" />
     <table class="table table-sm table-primary table-striped book_headers ">
         <tbody>
             @{
@@ -479,6 +480,26 @@
                 default:
             };
         };
+
+        const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
+        const appendAlert = (message, type) => {
+            const wrapper = document.createElement('div')
+            wrapper.innerHTML = [
+                `<div class="alert alert-${type} alert-dismissible" role="alert">`,
+                `   <div>${message}</div>`,
+                '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+                '</div>'
+            ].join('')
+
+            alertPlaceholder.append(wrapper)
+        }
+
+        const alertTrigger = document.getElementById('btnSql')
+        if (alertTrigger) {
+            alertTrigger.addEventListener('click', () => {
+                appendAlert(`@Model.Sql.Replace("\\", "\\\\")`, 'info')
+            })
+        }
 
     </script>
 }

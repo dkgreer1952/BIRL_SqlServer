@@ -126,10 +126,8 @@ public class BookEx
 }
 public static class BIRLBooksView
 {
-    public static async Task<BookEx[]> GetBooks(string Filter, string Sort, BIRLContext context, int Listid = 0)
+    public static string GetSql(string Filter, string Sort)
     {
-        BookEx[] books = null;
-
         string sql;
 
         if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
@@ -149,9 +147,15 @@ public static class BIRLBooksView
             sql = $"select * from BIRL_TITLESANDAUTHORS";
         }
 
+        return sql ;
+    }
+    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, int Listid = 0)
+    {
+        BookEx[] books = null;
+
         try
         {
-            var tempBooks = await context.BirlTitlesAndAuthors.FromSqlRaw(sql).AsNoTracking().ToArrayAsync();
+            var tempBooks = await context.BirlTitlesAndAuthors.FromSqlRaw(Sql).AsNoTracking().ToArrayAsync();
 
             //We're going to hit the database once for the links,
             //then query the resulting in-memory lists within the loop
@@ -216,7 +220,7 @@ public static class BIRLBooksView
         }
         catch (DbException ex)
         {
-            throw new InvalidOperationException($"Error while executing: {sql}", ex);
+            throw new InvalidOperationException($"Error while executing: {Sql}", ex);
         }
 
         return books;
@@ -288,6 +292,7 @@ public partial class BooksModel : BasePageModel
     private string Sort;
     private string Filter;
     public string PageTitle = "Books";
+    public string Sql;
 
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
@@ -979,9 +984,11 @@ public partial class BooksModel : BasePageModel
 
         try
         {
+            Sql = BIRLBooksView.GetSql(Filter, Sort);
+
             var stopWatch = Stopwatch.StartNew();
 
-            books = await BIRLBooksView.GetBooks(Filter, Sort, _context, Listid);
+            books = await BIRLBooksView.GetBooks(Sql, _context, Listid);
 
             stopWatch.Stop();
 

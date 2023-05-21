@@ -297,24 +297,22 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
 
-    const string AllowedCharacters = @"'\-/&\s\d\w"; // in the pattern strings below
-
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*booklist\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIntersect();
 
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*booklist\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIn();
 
-    [GeneratedRegex($"\\bbooklist\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*booklist\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistNotIn();
 
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bintersect\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)+?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*genre\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreIntersect();
 
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*genre\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreIn();
 
-    [GeneratedRegex($"\\bgenre\\b\\s+\\bnot\\b\\s+\\bin\\b\\s*\\(\\s*[{AllowedCharacters}]+(?:\\s*,\\s*[{AllowedCharacters}]+)*?\\)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
     public string BookIDSort { get; set; } = ColSort.BookID_Desc_Sort;
@@ -482,7 +480,7 @@ public partial class BooksModel : BasePageModel
 
     private string BuildFilter(string filter)
     {
-        string result = filter;
+        StringBuilder result = new(filter);
 
         //See if filter is a "special case", defined as requiring an algorithm to produce a viable SQL query,
         //as opposed to filter being a SQL query itself.
@@ -519,7 +517,7 @@ public partial class BooksModel : BasePageModel
 
             sbSelect.Append(')');
 
-            result = sbSelect.ToString();
+            result = sbSelect;
         }
         else if (RegexBooklistIn().IsMatch(filter))
         {
@@ -541,7 +539,7 @@ public partial class BooksModel : BasePageModel
 
             sbSelect.Append($") and l2.OwnerId='{OwnerId}') and l.ownerid='{OwnerId}'))");
 
-            result = sbSelect.ToString();
+            result = sbSelect;
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {
@@ -565,7 +563,7 @@ public partial class BooksModel : BasePageModel
 
             sbSelect.Append($")))");
 
-            result = sbSelect.ToString();
+            result = sbSelect;
 
         }
         else if (RegexGenreIntersect().IsMatch(filter))
@@ -589,7 +587,7 @@ public partial class BooksModel : BasePageModel
 
             sbSelect.Append(')');
 
-            result = sbSelect.ToString();
+            result = sbSelect;
         }
         else if (RegexGenreIn().IsMatch(filter))
         {
@@ -611,7 +609,7 @@ public partial class BooksModel : BasePageModel
             }
             sbSelect.Append($") and g.OwnerId = '{OwnerId}') and gl.OwnerId='{OwnerId}'))");
 
-            result = sbSelect.ToString();
+            result = sbSelect;
         }
         else if (RegexGenreNotIn().IsMatch(filter))
         {
@@ -635,10 +633,10 @@ public partial class BooksModel : BasePageModel
             }
             sbSelect.Append($")))");
 
-            result = sbSelect.ToString();
+            result = sbSelect;
         }
 
-        return result;
+        return result.ToString();
     }
     public async Task<IActionResult> OnPostExportAsync()
     {

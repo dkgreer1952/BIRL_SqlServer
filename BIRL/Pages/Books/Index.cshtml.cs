@@ -511,7 +511,7 @@ public partial class BooksModel : BasePageModel
             {
                 result.Append($"(select l.bookid from BOOKSLISTSLINK l where " +
                     $"l.listid=(select l2.listid from lists l2 where " +
-                    $"l2.listname='{booklist.Trim()}' and l2.ownerid='{OwnerId}') and l.ownerid='{OwnerId}')");
+                    $"l2.listname='{booklist}' and l2.ownerid='{OwnerId}') and l.ownerid='{OwnerId}')");
                 i++;
                 if (i < arBooklists.Length)
                     result.Append(" intersect ");
@@ -536,7 +536,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList.Trim()}'");
+                result.Append($"'{bookList}'");
                 i++;
             }
 
@@ -561,7 +561,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList.Trim()}'");
+                result.Append($"'{bookList}'");
                 i++;
             }
 
@@ -583,7 +583,7 @@ public partial class BooksModel : BasePageModel
             {
                 result.Append($"select distinct(gl.bookid) from BOOKSGENRELINK gl " +
                     $"where gl.genreid=(select g.genreid from genres g " +
-                    $"where g.genrename='{genre.Replace("'", "''").Trim()}' and g.ownerid='{OwnerId}')");
+                    $"where g.genrename='{genre.Replace("'", "''")}' and g.ownerid='{OwnerId}')");
                 i++;
                 if (i < arGenres.Length)
                     result.Append(" intersect ");
@@ -609,7 +609,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.Trim().Replace("'", "''")}'");
+                result.Append($"'{genre.Replace("'", "''")}'");
                 i++;
             }
             result.Append($") and g.OwnerId = '{OwnerId}') and gl.OwnerId='{OwnerId}'))");
@@ -634,7 +634,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.Trim().Replace("'", "''")}'");
+                result.Append($"'{genre.Replace("'", "''")}'");
                 i++;
             }
             result.Append($")))");

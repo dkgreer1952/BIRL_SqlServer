@@ -297,7 +297,7 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
 
-    [GeneratedRegex(@"(['\-/&\d\w]|(\b\s+\b))+(?=[,\s\)]+)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"[a-zA-Z]['\-/&\s\d\w]+(?=[,\s\)]+)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexDelimited();
 
     [GeneratedRegex(@"^\s*booklist\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]

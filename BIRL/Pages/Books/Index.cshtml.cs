@@ -297,6 +297,9 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"\([^\)]*\)")]
     private static partial Regex RegexSearchParens();
 
+    [GeneratedRegex(@"(['\-/&\d\w]|(\b\s+\b))+(?=[,\s\)]+)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexDelimited();
+
     [GeneratedRegex(@"^\s*booklist\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIntersect();
 
@@ -498,143 +501,130 @@ public partial class BooksModel : BasePageModel
 
         if (RegexBooklistIntersect().IsMatch(filter))
         {
-            string Booklists = searchParens.Match(filter).Value[1..^1];
-
-            string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
+            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
-            result.Append("bookid in (");
+            result.Append("bookid in\n(\n");
 
             int i = 0;
-            foreach (string booklist in arBooklists)
+            foreach (var booklist in arBooklists)
             {
-                result.Append($"(select l.bookid from BOOKSLISTSLINK l where " +
+                result.Append($"(\nselect l.bookid from BOOKSLISTSLINK l\nwhere " +
                     $"l.listid=(select l2.listid from lists l2 where " +
-                    $"l2.listname='{booklist}' and l2.ownerid='{OwnerId}') and l.ownerid='{OwnerId}')");
+                    $"l2.listname='{booklist.ToString()}' and l2.ownerid='{OwnerId}')\n and l.ownerid='{OwnerId}'\n)");
                 i++;
-                if (i < arBooklists.Length)
-                    result.Append(" intersect ");
+                if (i < arBooklists.Count)
+                    result.Append("\nintersect\n");
             }
 
-            result.Append(')');
-
+            result.Append("\n)");
         }
         else if (RegexBooklistIn().IsMatch(filter))
         {
-            string Booklists = searchParens.Match(filter).Value[1..^1];
-
-            string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
+            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
-            result.Append("bookid in ((select distinct (l.bookid) from BOOKSLISTSLINK l " +
-                "where l.listid in (select l2.listid from lists l2 where l2.listname in (");
+            result.Append("bookid in\n(\nselect distinct (l.bookid) from BOOKSLISTSLINK l\n" +
+                "\twhere l.listid in\n(\nselect l2.listid from lists l2 where l2.listname in\n(");
 
             int i = 0;
-            foreach (string bookList in arBooklists)
+            foreach (var bookList in arBooklists)
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList}'");
+                result.Append($"'{bookList.ToString()}'");
                 i++;
             }
 
-            result.Append($") and l2.OwnerId='{OwnerId}') and l.ownerid='{OwnerId}'))");
-
+            result.Append($") and l2.OwnerId='{OwnerId}') and l.ownerid='{OwnerId}'\n)");
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {
-            string Booklists = searchParens.Match(filter).Value[1..^1];
-
-            string[] arBooklists = Booklists.Split(',', StringSplitOptions.TrimEntries);
+            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
-            result.Append($"bookid in (select b.bookid from BOOKS b where b.ownerid='{OwnerId}' " +
-                $"except select distinct(l.bookid) from bookslistslink l where l.ownerid='{OwnerId}' " +
-                $"and l.listid in (select l2.listid from lists l2 where l2.ownerid='{OwnerId}' " +
+            result.Append($"bookid in\n(\nselect b.bookid from BOOKS b where b.ownerid='{OwnerId}'\n" +
+                $"minus\nselect distinct(l.bookid) from bookslistslink l\nwhere l.ownerid='{OwnerId}' " +
+                $"and l.listid in\n(\nselect l2.listid from lists l2\nwhere l2.ownerid='{OwnerId}'\n" +
                 $"and l2.listname in (");
 
             int i = 0;
-            foreach (string bookList in arBooklists)
+            foreach (var bookList in arBooklists)
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList}'");
+                result.Append($"'{bookList.ToString()}'");
                 i++;
             }
 
-            result.Append($")))");
+            result.Append($")\n)\n)");
 
         }
         else if (RegexGenreIntersect().IsMatch(filter))
         {
-            string Genres = searchParens.Match(filter).Value[1..^1];
-
-            string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
+            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
-            result.Append("bookid in (");
+            result.Append("bookid in \n(\n");
 
             int i = 0;
-            foreach (string genre in arGenres)
+            foreach (var genre in arGenres)
             {
-                result.Append($"select distinct(gl.bookid) from BOOKSGENRELINK gl " +
+                result.Append($"select distinct(gl.bookid) from BOOKSGENRELINK gl\n" +
                     $"where gl.genreid=(select g.genreid from genres g " +
-                    $"where g.genrename='{genre.Replace("'", "''")}' and g.ownerid='{OwnerId}')");
+                    $"where g.genrename='{genre.ToString().Replace("'", "''")}' and g.ownerid='{OwnerId}')");
                 i++;
-                if (i < arGenres.Length)
-                    result.Append(" intersect ");
+                if (i < arGenres.Count)
+                    result.Append("\nintersect\n");
             }
 
-            result.Append(')');
+            result.Append("\n)");
 
         }
         else if (RegexGenreIn().IsMatch(filter))
         {
-            string Genres = searchParens.Match(filter).Value[1..^1];
-
-            string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
+            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
             result.Append(
-                "bookid in ((select distinct(gl.bookid) from booksgenrelink gl where gl.genreid in (" +
+                "bookid in\n(\nselect distinct(gl.bookid) from booksgenrelink gl\nwhere gl.genreid in\n(\n" +
                 "select g.genreid from genres g where g.genrename in (");
 
             int i = 0;
-            foreach (string genre in arGenres)
+            foreach (var genre in arGenres)
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.Replace("'", "''")}'");
+                result.Append($"'{genre.ToString().Replace("'", "''")}'");
                 i++;
             }
-            result.Append($") and g.OwnerId = '{OwnerId}') and gl.OwnerId='{OwnerId}'))");
+
+            result.Append($") and g.OwnerId = '{OwnerId}'\n) and gl.Ownerid='{OwnerId}'\n)");
 
         }
         else if (RegexGenreNotIn().IsMatch(filter))
         {
-            string Genres = searchParens.Match(filter).Value[1..^1];
-
-            string[] arGenres = Genres.Split(',', StringSplitOptions.TrimEntries);
+            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
 
             result.Clear();
 
             result.Append(
-                $"bookid in (select b.bookid from books b where b.ownerid='{OwnerId}' except " +
-                $"select distinct(gl.bookid) from booksgenrelink gl where gl.ownerid='{OwnerId}' " +
-                $"and gl.genreid in (select g.genreid from genres g where g.ownerid='{OwnerId}' " +
+                $"bookid in\n(select b.bookid from books b where b.ownerid='{OwnerId}'\nminus\n" +
+                $"select distinct(gl.bookid) from booksgenrelink gl\rwhere gl.ownerid='{OwnerId}' " +
+                $"and gl.genreid in\n(select g.genreid from genres g where g.ownerid='{OwnerId}' " +
                 $"and g.genrename in (");
 
             int i = 0;
-            foreach (string genre in arGenres)
+            foreach (var genre in arGenres)
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.Replace("'", "''")}'");
+                result.Append($"'{genre.ToString().Replace("'", "''")}'");
                 i++;
             }
             result.Append($")))");

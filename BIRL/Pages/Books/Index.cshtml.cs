@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using BIRL.Pages.Reports;
 using System.Text.Json;
 using BIRL.Models;
+using BIRL_Lib;
 
 namespace BIRL.Pages.Books;
 
@@ -294,12 +295,6 @@ public partial class BooksModel : BasePageModel
     public string PageTitle = "Books";
     public string Sql;
 
-    [GeneratedRegex(@"\([^\)]*\)")]
-    private static partial Regex RegexSearchParens();
-
-    [GeneratedRegex(@"[a-zA-Z]['\-/&\s\d\w]+(?=[,\s\)]+)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexDelimited();
-
     [GeneratedRegex(@"^\s*booklist\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\)\s*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIntersect();
 
@@ -497,11 +492,9 @@ public partial class BooksModel : BasePageModel
         //In each of these cases, an algorithm is applied to finally produce a BOOKID IN (id1, id2,...)
         //style SQL query that is passed to the dataset for display in the view.
 
-        Regex searchParens = RegexSearchParens();
-
         if (RegexBooklistIntersect().IsMatch(filter))
         {
-            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arBooklists = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -512,9 +505,9 @@ public partial class BooksModel : BasePageModel
             {
                 result.Append($"(\nselect l.bookid from BOOKSLISTSLINK l\nwhere " +
                     $"l.listid=(select l2.listid from lists l2 where " +
-                    $"l2.listname='{booklist.ToString()}' and l2.ownerid='{OwnerId}')\n and l.ownerid='{OwnerId}'\n)");
+                    $"l2.listname='{booklist}' and l2.ownerid='{OwnerId}')\n and l.ownerid='{OwnerId}'\n)");
                 i++;
-                if (i < arBooklists.Count)
+                if (i < arBooklists.Length)
                     result.Append("\nintersect\n");
             }
 
@@ -522,7 +515,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexBooklistIn().IsMatch(filter))
         {
-            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arBooklists = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -534,7 +527,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList.ToString()}'");
+                result.Append($"'{bookList}'");
                 i++;
             }
 
@@ -542,7 +535,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {
-            var arBooklists = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arBooklists = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -556,7 +549,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{bookList.ToString()}'");
+                result.Append($"'{bookList}'");
                 i++;
             }
 
@@ -565,7 +558,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreIntersect().IsMatch(filter))
         {
-            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arGenres = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -576,9 +569,9 @@ public partial class BooksModel : BasePageModel
             {
                 result.Append($"select distinct(gl.bookid) from BOOKSGENRELINK gl\n" +
                     $"where gl.genreid=(select g.genreid from genres g " +
-                    $"where g.genrename='{genre.ToString().Replace("'", "''")}' and g.ownerid='{OwnerId}')");
+                    $"where g.genrename='{genre.Replace("'", "''")}' and g.ownerid='{OwnerId}')");
                 i++;
-                if (i < arGenres.Count)
+                if (i < arGenres.Length)
                     result.Append("\nintersect\n");
             }
 
@@ -587,7 +580,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreIn().IsMatch(filter))
         {
-            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arGenres = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -600,7 +593,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.ToString().Replace("'", "''")}'");
+                result.Append($"'{genre.Replace("'", "''")}'");
                 i++;
             }
 
@@ -609,7 +602,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreNotIn().IsMatch(filter))
         {
-            var arGenres = RegexDelimited().Matches(searchParens.Match(filter).Value);
+            var arGenres = StringOps.ParseDelimited(filter);
 
             result.Clear();
 
@@ -624,7 +617,7 @@ public partial class BooksModel : BasePageModel
             {
                 if (i > 0)
                     result.Append(',');
-                result.Append($"'{genre.ToString().Replace("'", "''")}'");
+                result.Append($"'{genre.Replace("'", "''")}'");
                 i++;
             }
             result.Append($")))");

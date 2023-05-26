@@ -520,7 +520,8 @@ public partial class BooksModel : BasePageModel
             result.Clear();
 
             result.Append("bookid in\n(\nselect distinct (l.bookid) from BOOKSLISTSLINK l\n" +
-                "\twhere l.listid in\n(\nselect l2.listid from lists l2 where l2.listname in\n(");
+                "where l.listid in\n(\nselect l2.listid from lists l2\n" +
+                "where l2.listname in\n(");
 
             int i = 0;
             foreach (var bookList in arBooklists)
@@ -531,7 +532,7 @@ public partial class BooksModel : BasePageModel
                 i++;
             }
 
-            result.Append($") and l2.OwnerId='{OwnerId}') and l.ownerid='{OwnerId}'\n)");
+            result.Append($") and l2.OwnerId='{OwnerId}'\n) and l.ownerid='{OwnerId}'\n)");
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {

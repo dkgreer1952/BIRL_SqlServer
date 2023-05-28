@@ -27,6 +27,7 @@ public class BooksByListsModel : BasePageModel
         public const string Read_Desc_Sort = "Read_Desc_Sort";
     }
 
+    #region Properties
     [BindProperty(SupportsGet = true)]
     public HaveReadType HaveType { get; set; }
 
@@ -37,10 +38,10 @@ public class BooksByListsModel : BasePageModel
     public string sortOrder { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public int MinLists { get; set; } = 1;
+    public int? MinLists { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public int MaxLists { get; set; }
+    public int? MaxLists { get; set; }
 
     public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
     public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
@@ -54,7 +55,7 @@ public class BooksByListsModel : BasePageModel
 
     public int numBooks { get; set; }
 
-
+    #endregion
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
         MinLists = _settings.ListsToReport;
@@ -62,7 +63,7 @@ public class BooksByListsModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<BirlBooks> qryReport =
-            from b in _context.BirlBooks
+            from b in _context.BirlBooks.AsNoTracking()
             orderby b.NumLists descending, b.AuthorName, b.Title
             select b;
 
@@ -73,9 +74,16 @@ public class BooksByListsModel : BasePageModel
         }
 
         //Filtering
-        qryReport = qryReport.Where(i => i.NumLists >= MinLists);
+        if (MinLists.HasValue)
+        {
+            qryReport = qryReport.Where(i => i.NumLists >= MinLists);
 
-        if (MaxLists > 0 && MaxLists >= MinLists)
+            if (MaxLists.HasValue && MaxLists >= MinLists)
+            {
+                qryReport = qryReport.Where(i => i.NumLists <= MaxLists);
+            }
+        }
+        else if (MaxLists.HasValue)
         {
             qryReport = qryReport.Where(i => i.NumLists <= MaxLists);
         }
@@ -98,6 +106,9 @@ public class BooksByListsModel : BasePageModel
             qryReport = qryReport.Where(i => i.Read != null);
         }
 
+        //end filtering
+
+        //Sorting
 
         if (!string.IsNullOrEmpty(sortOrder))
         {
@@ -131,12 +142,14 @@ public class BooksByListsModel : BasePageModel
             };
         }
 
+        //end sorting
+
         if (qryReport is null)
         {
             return NotFound();
         }
 
-        Items = await qryReport.AsNoTracking().ToArrayAsync();
+        Items = await qryReport.ToArrayAsync(); //Fetch the records
         numBooks = Items.Length;
 
         return Page();

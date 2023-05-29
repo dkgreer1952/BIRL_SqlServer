@@ -76,7 +76,10 @@
     </ul>
     <p>
         The sql neccessary to execute these cases is computed by code,
-        so they must be used alone; not in combination with each other, or other sql.  Note that these do not follow normal Oracle syntax rules.
+        so they must not be used in combination with each other or other sql with one exception.
+        You may append an optional sql clause at the end, so long as it references only columns
+        from the available filter columns listed below.
+        Note that these do not follow normal Oracle syntax rules.
         Examples are in the table below.
     </p>
     <h5>Complex Queries</h5>
@@ -163,6 +166,10 @@
             <td>booklist in (MLNB, MLNR, MLP, MLR)</td>
         </tr>
         <tr>
+            <td>Books on any of the lists in parentheses having numlists >= 4</td>
+            <td>booklist in (MLNB, MLNR, MLP, MLR) and numlists >= 4</td>
+        </tr>
+        <tr>
             <td>Books NOT on any of the lists in parentheses</td>
             <td>booklist not in (MLNB, MLNR, MLP, MLR)</td>
         </tr>
@@ -177,6 +184,10 @@
         <tr>
             <td>Books NOT in any of the genres in parentheses</td>
             <td>genre not in (Fiction, Nonfiction)</td>
+        </tr>
+        <tr>
+            <td>Books in any of the genres in parentheses having firstpublished <= 1960</td>
+            <td>genre in (Fiction, Nonfiction) and firstpublished <= '1960'</td>
         </tr>
         <tr>
             <td>Children's Fiction and Classic</td>

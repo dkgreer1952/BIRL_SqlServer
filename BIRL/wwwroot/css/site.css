@@ -32,7 +32,7 @@ input[type=number].nospinner {
 }
 
 nav.navbar {
-    z-index: 5;
+    z-index: 6;
     white-space: nowrap;
     word-break: break-word;
 }

@@ -4,8 +4,12 @@
 }
 @section styles {
     <style>
-        code {
-            white-space: pre-line;
+        pre {
+            font-family: Consolas,"courier new";
+            color: crimson;
+            background-color: #f1f1f1;
+            padding: 2px;
+            font-size: 105%;
         }
 
         .FilterCol {
@@ -17,8 +21,8 @@
     <h4>Filter Groups</h4>
     <div>
         <p>
-            Filters to query books are defined within a "bucket" called a group. One default group always exists and may not be deleted or renamed, but
-            may be edited to contain any number of filters.
+            Filters to query books are defined within a "bucket" called a group. One default group always exists and may not be deleted, but
+            may be renamed and edited to contain any number of filters.
         </p>
         <p>
             Additional groups may be created to contain any related filters fitting a similar purpose.  For example, querys of books on certain booklists,
@@ -87,7 +91,7 @@
     <p>
         In the singular case of the BOOKLIST IN special case, you may optionally include the clause "AND RANK = number"
         after the special case, and before any trailing sql to further filter based on book columns. You may
-        specify "<=" or ">=" in lieu of "=".  Only one RANK clause is allowed.  That is, you may NOT specify
+        specify "&lt;=" or "&gt;=" in lieu of "=".  Only one RANK clause is allowed.  That is, you may NOT specify
         something like "AND RANK &gt;= min and RANK &lt;= max".
     </p>
     <p>
@@ -101,38 +105,45 @@
     </p>
     <p>In these examples, note that SQL Server syntax must be used, and that the "--" comment indicator may be included.</p>
     <h6 class="mb-0">Example 1: Intersection of two book list sets</h6>
-    <code>
+    <pre>
         bookid in
         (
-        --Select all the books on any one of the modern library lists
-        select distinct(a.bookid) from bookslistslink a where a.ownerid=BIRL_TITLESANDAUTHORS.OwnerId
-        and a.listid in (select l.listid from lists l where l.ownerid=BIRL_TITLESANDAUTHORS.OwnerId and
-        l.listname in (
-        'MLNB', 'MLNR', 'MLB', 'MLR'))
-        intersect
-        --and intersect them with the books on BOTC
-        select distinct(ll.bookid) from bookslistslink ll where ll.ownerid=BIRL_TITLESANDAUTHORS.OwnerId
-        and ll.listid = (select l.listid from lists l where l.ownerid=BIRL_TITLESANDAUTHORS.OwnerId and l.listname='BOTC')
+            --Select all the books on any one of the modern library lists
+            select distinct(bookid) from bookslistslink where ownerid=BIRL_TITLESANDAUTHORS.OwnerId
+            and listid in (select listid from lists where ownerid=BIRL_TITLESANDAUTHORS.OwnerId and
+            listname in (
+            'MLNB', 'MLNR', 'MLB', 'MLR'))
+            intersect
+            --and intersect them with the books on BOTC
+            select distinct(bookid) from bookslistslink where ownerid=BIRL_TITLESANDAUTHORS.OwnerId
+            and listid = (select listid from lists where ownerid=BIRL_TITLESANDAUTHORS.OwnerId and listname='BOTC')
         )
-    </code>
+    </pre>
     <h6 class="mb-0">Example 2: Nonfiction</h6>
-    <code>
+    <pre>
         bookid in
-        (select distinct(g.bookid) from booksgenrelink g where g.ownerid=BIRL_TITLESANDAUTHORS.OwnerId --All books having at least one genre
-        minus
-        --Take away any books in any of these genres
-        select distinct(g2.bookid) from booksgenrelink g2 where g2.ownerid=BIRL_TITLESANDAUTHORS.OwnerId and g2.genreid in (
-        select g3.genreid from genres g3 where g3.ownerid='theowner' and g3.genrename in (
-        'Fiction',
-        'Historical Fiction',
-        'Science Fiction',
-        'Literary Fiction',
-        'Gothic Fiction',
-        'Children''s Fiction',
-        'Mythology',
-        'Fantasy')
-        ))
-    </code>
+        (
+            select distinct(bookid) from booksgenrelink where ownerid=BIRL_TITLESANDAUTHORS.OwnerId --All books having at least one genre
+            minus
+            --Take away any books in any of these genres
+            select distinct(bookid) from booksgenrelink where ownerid=BIRL_TITLESANDAUTHORS.OwnerId
+            and genreid in
+            (
+                select genreid from genres where ownerid=BIRL_TITLESANDAUTHORS.OwnerId
+                and genrename in
+                (
+                'Fiction',
+                'Historical Fiction',
+                'Science Fiction',
+                'Literary Fiction',
+                'Gothic Fiction',
+                'Children''s Fiction',
+                'Mythology',
+                'Fantasy'
+                )
+            )
+        )
+    </pre>
     <h5 class="mt-3">Sample Filters</h5>
     <table class="border-shadow rounded-table border-secondary" style="width: 100%;">
         <tr>

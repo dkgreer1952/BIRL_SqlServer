@@ -834,7 +834,10 @@ public partial class BooksModel : BasePageModel
 
                 if (_context.Authors.Find(AuthorID, OwnerId) is Author theAuthor)
                 {
-                    Filter = $"BOOKID IN ( select a.bookid from booksauthorslink a where a.authorid = {AuthorID} and a.OwnerId = '{OwnerId}') and OwnerId = '{OwnerId}'";
+                    Filter = "BOOKID IN\n" +
+                        "(\n" +
+                        $"\tselect bookid from booksauthorslink where authorid = {AuthorID}\n" +
+                        $"\tand OwnerId = BIRL_TITLESANDAUTHORS.OwnerId\n)\nand OwnerId = '{OwnerId}'";
 
                     PageTitle = $"Author: {theAuthor.AuthorName}";
 
@@ -853,7 +856,10 @@ public partial class BooksModel : BasePageModel
 
                 if (_context.Genres.Find(Genreid, OwnerId) is Genre theGenre)
                 {
-                    Filter = $"BOOKID IN ( select l.bookid from booksgenrelink l where l.genreid = {Genreid} and l.ownerid='{OwnerId}') and ownerid='{OwnerId}'";
+                    Filter = $"BOOKID IN\n" +
+                        "(\n" +
+                        $"\tselect bookid from booksgenrelink where genreid = {Genreid} and ownerid=BIRL_TITLESANDAUTHORS.OwnerId\n" +
+                        $") and ownerid='{OwnerId}'";
 
 
                     PageTitle = $"Genre: {theGenre.GenreName}";
@@ -873,7 +879,11 @@ public partial class BooksModel : BasePageModel
 
                 if (_context.Lists.Find(Listid, OwnerId) is List theList)
                 {
-                    Filter = $"BOOKID IN (select l.bookid from bookslistslink l where l.listid = {Listid} and l.OwnerId = '{OwnerId}') and ownerid='{OwnerId}'";
+                    Filter = "BOOKID IN\n" +
+                        "(\n" +
+                        $"\tselect bookid from bookslistslink where listid = {Listid} " +
+                        "and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId\n)" +
+                        $" and ownerid='{OwnerId}'";
 
                     PageTitle = $"Booklist: {theList.ListName}";
                     FilterDescription = $"Booklist: {theList.Description}";

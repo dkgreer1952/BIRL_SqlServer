@@ -11,10 +11,10 @@
             <tr>
                 <td class="left-style" style="width:30%;">BookID:</td>
                 <td>
-                    <input asp-for="book.BookId" readonly="readonly" class="text-muted form-control rounded" style="width:100px; display:inline;" />
+                    <input asp-for="book.BookId" readonly="readonly" class="text-body-secondary form-control rounded" style="width:100px; display:inline;" />
                     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                     {
-                        <input asp-for="book.OwnerId" readonly="readonly" class="text-muted form-control rounded" style="width:200px;  display:inline;" />
+                        <input asp-for="book.OwnerId" readonly="readonly" class="text-body-secondary form-control rounded" style="width:200px;  display:inline;" />
                     }
                     else
                     {

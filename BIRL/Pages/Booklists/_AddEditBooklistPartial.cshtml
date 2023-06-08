@@ -18,7 +18,7 @@
                 {
                     <div class="col">
                         <div class="form-floating">
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:200px;" />
                             <label asp-for="booklist.OwnerId" class="@labelclass"></label>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                 }
                 <div class="col">
                     <div class="form-floating">
-                        <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-muted" style="width:100px;" />
+                        <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-body-secondary" style="width:100px;" />
                         <label asp-for="booklist.ListId" class="@labelclass"></label>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                 <div class="form-floating">
                     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                     {
-                        <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                        <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:200px;" />
                         <label asp-for="booklist.OwnerId" class="@labelclass"></label>
                     }
                     else

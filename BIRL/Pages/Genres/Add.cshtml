@@ -13,7 +13,7 @@
             <div class="form-floating mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
-                    <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-muted" />
+                    <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-body-secondary" />
                     <label asp-for="genre.OwnerId" class="@labelclass"></label>
                 }
                 else

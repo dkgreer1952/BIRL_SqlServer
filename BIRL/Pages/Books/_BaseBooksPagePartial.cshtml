@@ -40,14 +40,14 @@
                     @if (Model.Mode.Equals("Edit"))
                     {
                         <div class="form-floating float-start">
-                            <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-muted" />
+                            <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-body-secondary" />
                             <label asp-for="Book.BookId" class="@labelclass"></label>
                         </div>
                     }
                     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                     {
                         <div class="form-floating">
-                            <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-muted" style="width:200px;" />
+                            <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:200px;" />
                             <label asp-for="Book.OwnerId" class="@labelclass"></label>
                         </div>
                     }

@@ -1,4 +1,4 @@
-﻿@page "{HaveType?}/{ReadType?}/{MinLists:int?}/{MaxLists:int?}/{sortOrder?}"
+﻿@page 
 @model BIRL.Pages.Reports.BooksByListsModel
 @{
     ViewData["Title"] = "Books by Lists";
@@ -20,6 +20,7 @@
 
             .the-table th {
                 border-bottom: solid 2px;
+                background: inherit;
             }
 
                 /*Use fixed widths for both the column headers, and the data (tbody) columns*/
@@ -111,7 +112,7 @@
             </div>
         </div>
         <div class="col-sm">
-            <form method="post" id="theForm">
+            <form method="get" id="theForm">
                 <div class="text-primary">
                     <label style="white-space: nowrap;">
                         <span>Have</span>

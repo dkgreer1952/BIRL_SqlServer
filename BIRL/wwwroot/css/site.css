@@ -498,11 +498,11 @@ table caption {
     overflow: auto;
     padding: 5px;
     z-index: 5;
-    background: var(--bs-dark);
+    background: var(--birl-bg-theme);
 }
 
-[data-bs-theme=light] .fixed-headers {
-    background: var(--birl-bg-theme);
+[data-bs-theme=dark] .fixed-headers {
+    background: var(--bs-dark);
 }
 
 @media (min-width: 768px) {

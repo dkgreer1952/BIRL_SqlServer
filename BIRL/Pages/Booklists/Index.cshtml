@@ -14,9 +14,12 @@
             top: 48px;
             z-index: 2;
             padding-top: 5px;
-            background: var(--birl-bg-theme);
+            background: var(--bs-dark);
         }
 
+        [data-bs-theme=light] .fixed {
+            background: var(--birl-bg-theme);
+        }
 
         .scroll-area {
             position: relative;
@@ -110,7 +113,7 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table ID="tblBookList" class="table table-sm table-primary table-striped">
+        <table ID="tblBookList" class="table table-sm table-striped">
             @{
                 if (Model.booklists is not null)
                 {

@@ -25,6 +25,10 @@
             padding-top: 10px;
             padding-right: 5px;
             z-index: 2;
+            background: var(--bs-dark);
+        }
+
+        [data-bs-theme=light] .fixed {
             background: var(--birl-bg-theme);
         }
 
@@ -193,7 +197,7 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblAuthors" class="table table-sm table-primary table-striped authors">
+        <table id="tblAuthors" class="table table-sm table-striped authors">
             <tbody>
                 @{
                     if (Model.authors is not null)

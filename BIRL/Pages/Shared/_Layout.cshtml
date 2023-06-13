@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,6 +34,30 @@
                 </button>
                 <div class="navbar-collapse collapse d-md-inline-flex flex-md-row-reverse">
                     <partial name="_LoginPartial" />
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown" data-bs-theme="light">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="theme-menu" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" onclick="saveTheme('light');" aria-pressed="false">
+                                        <i class="fa-regular fa-sun"></i><span class="ms-2">Light</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" onclick="saveTheme('dark');" aria-pressed="true">
+                                        <i class="fa-solid fa-moon"></i><span class="ms-2">Dark</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" onclick="saveTheme('system');" aria-pressed="true">
+                                        <span class="ms-2">System</span>
+                                    </button>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link" href="/Books" target="_blank"><i class="fa-solid fa-book me-1"></i>Books</a>
@@ -130,6 +154,35 @@
             $('.loading').hide();
         }
 
+        function getTheme() {
+            var theme = localStorage.getItem("Theme");
+            if (theme == null) {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            return theme;
+        };
+
+        function setTheme(theme) {
+            if (theme == 'light' || theme == 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            }
+        };
+
+        function saveTheme(theme) {
+            if (theme == 'light' || theme == 'dark') {
+                localStorage.setItem("Theme", theme);
+            }
+            else if (theme == 'system') {
+                localStorage.removeItem("Theme");
+            }
+
+            setTheme(getTheme());
+        };
+
+        $(document).ready(function () {
+            setTheme(getTheme());
+        });
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)

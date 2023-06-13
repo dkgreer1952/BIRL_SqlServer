@@ -14,6 +14,10 @@
             top: 46px;
             padding-top: 10px;
             z-index: 2;
+            background: var(--bs-dark);
+        }
+
+        [data-bs-theme=light] .fixed {
             background: var(--birl-bg-theme);
         }
 
@@ -99,7 +103,7 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblGenres" style="width: 450px;" class="table table-sm table-primary table-striped genre-table">
+        <table id="tblGenres" style="width: 450px;" class="table table-sm table-striped genre-table">
             @{
                 if (Model.genres is not null)
                 {

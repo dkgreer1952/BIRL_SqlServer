@@ -5,7 +5,7 @@
 }
 @section styles {
     <style>
-        .offcanvas {
+        [data-bs-theme=light] .offcanvas {
             --bs-offcanvas-bg: var(--birl-bg-theme);
         }
 
@@ -285,7 +285,7 @@
     </table>
 </div>
 <div class="scroll-area">
-    <table class="table table-sm table-primary table-striped book_headers ">
+    <table class="table table-sm table-striped book_headers ">
         <tbody>
             @{
                 if (Model.books is not null)

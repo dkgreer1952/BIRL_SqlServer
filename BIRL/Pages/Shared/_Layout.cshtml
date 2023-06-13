@@ -183,6 +183,13 @@
         $(document).ready(function () {
             setTheme(getTheme());
         });
+
+        window.addEventListener('storage', (event) => {
+            if (event.storageArea != localStorage) return;
+            if (event.key === 'Theme') {
+                location.reload();
+            }
+        });
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)

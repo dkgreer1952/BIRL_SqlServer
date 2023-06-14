@@ -46,7 +46,7 @@
                 </button>
                 <div class="navbar-collapse collapse d-md-inline-flex flex-md-row-reverse">
                     <partial name="_LoginPartial" />
-                    <ul class="navbar-nav border-end border-light">
+                    <ul class="navbar-nav vertical-separator">
                         <li class="nav-item dropdown" data-bs-theme="light">
                             <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="theme-menu" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme">
                                 <i class="fa-solid fa-circle-half-stroke"></i>
@@ -173,6 +173,7 @@
         };
 
         function saveTheme(theme) {
+
             if (theme == 'light' || theme == 'dark') {
                 localStorage.setItem("Theme", theme);
             }
@@ -186,7 +187,7 @@
         window.addEventListener('storage', (event) => {
             if (event.storageArea != localStorage) return;
             if (event.key === 'Theme') {
-                location.reload();
+                setTheme(getTheme());
             }
         });
     </script>

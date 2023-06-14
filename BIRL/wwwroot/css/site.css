@@ -2,10 +2,19 @@
 for details on configuring this project to bundle and minify static web assets. */
 
 @import url(theme.css?v=JMXvN9mTeh2SYGf_fywxF7a-beX6f5riFcUOKLhDS08);
+
 :root {
     --thumb-theme: hsl(var(--hue), var(--saturation), var(--light));
     --birl-bg-theme: hsl(var(--hue), var(--saturation), calc(var(--light) + 45%));
     --thumb-hover-theme: hsl(var(--hue), var(--saturation), calc(var(--light) - 10%));
+}
+
+/* Show menu separator on tablets and larger */
+@media (min-width: 768px) {
+    .navbar .vertical-separator {
+        border-right: solid 2px;
+        border-right-color: var(--bs-light);
+    }
 }
 
 /* Remove the up/down spinner buttons from number inputs */

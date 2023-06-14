@@ -24,6 +24,18 @@
     @RenderSection("styles", false)
 </head>
 <body class="" onload="hideBusyIndicator();" onbeforeunload="return BeforeWeGo();">
+    <script>
+        function getTheme() {
+            var theme = localStorage.getItem("Theme");
+            if (theme == null) {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            return theme;
+        };
+
+        document.documentElement.setAttribute('data-bs-theme', getTheme());
+    </script>
     <header>
         <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary" data-bs-theme="dark">
             <div class="container">
@@ -154,15 +166,6 @@
             $('.loading').hide();
         }
 
-        function getTheme() {
-            var theme = localStorage.getItem("Theme");
-            if (theme == null) {
-                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-
-            return theme;
-        };
-
         function setTheme(theme) {
             if (theme == 'light' || theme == 'dark') {
                 document.documentElement.setAttribute('data-bs-theme', theme);
@@ -179,10 +182,6 @@
 
             setTheme(getTheme());
         };
-
-        $(document).ready(function () {
-            setTheme(getTheme());
-        });
 
         window.addEventListener('storage', (event) => {
             if (event.storageArea != localStorage) return;

@@ -17,6 +17,16 @@ for details on configuring this project to bundle and minify static web assets. 
     }
 }
 
+textarea::-webkit-resizer {
+    background-image: url(../images/grip-lines.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+[data-bs-theme=dark] textarea::-webkit-resizer {
+    background-color: var(--bs-dark);
+}
+
 /* Override browser auto-fill colors for dark theme */
 
 [data-bs-theme=dark] input:-webkit-autofill {

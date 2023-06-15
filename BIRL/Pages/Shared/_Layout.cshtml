@@ -26,7 +26,7 @@
 <body class="" onload="hideBusyIndicator();" onbeforeunload="return BeforeWeGo();">
     <script>
         function getTheme() {
-            var theme = localStorage.getItem("Theme");
+            var theme = localStorage.getItem('Theme');
             if (theme == null) {
                 theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
@@ -54,7 +54,7 @@
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>
                                     <button type="button" class="dropdown-item d-flex align-items-center" onclick="saveTheme('light');" aria-pressed="false">
-                                        <i class="fa-regular fa-sun"></i><span class="ms-2">Light</span>
+                                        <i class="fa-solid fa-sun"></i><span class="ms-2">Light</span>
                                     </button>
                                 </li>
                                 <li>
@@ -175,10 +175,10 @@
         function saveTheme(theme) {
 
             if (theme == 'light' || theme == 'dark') {
-                localStorage.setItem("Theme", theme);
+                localStorage.setItem('Theme', theme);
             }
             else if (theme == 'system') {
-                localStorage.removeItem("Theme");
+                localStorage.removeItem('Theme');
             }
 
             setTheme(getTheme());
@@ -186,7 +186,7 @@
 
         window.addEventListener('storage', (event) => {
             if (event.storageArea != localStorage) return;
-            if (event.key === 'Theme') {
+            if (event.key == 'Theme') {
                 setTheme(getTheme());
             }
         });

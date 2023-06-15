@@ -9,12 +9,19 @@ for details on configuring this project to bundle and minify static web assets. 
     --thumb-hover-theme: hsl(var(--hue), var(--saturation), calc(var(--light) - 10%));
 }
 
-/* Show menu separator on tablets and larger */
+/* Show menu separator on tablets in landscape and larger */
 @media (min-width: 768px) {
     .navbar .vertical-separator {
         border-right: solid 2px;
         border-right-color: var(--bs-light);
     }
+}
+
+/* Override browser auto-fill colors for dark theme */
+
+[data-bs-theme=dark] input:-webkit-autofill {
+    -webkit-text-fill-color: var(--bs-light);
+    -webkit-box-shadow: 0 0 0 50px var(--bs-dark) inset;
 }
 
 /* Remove the up/down spinner buttons from number inputs */

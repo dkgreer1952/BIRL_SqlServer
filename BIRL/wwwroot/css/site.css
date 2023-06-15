@@ -132,27 +132,6 @@ th {
     white-space: nowrap;
 }
 
-/* Keep textareas with floating labels from scrolling text over the label */
-.form-floating .form-control:not(:placeholder-shown) ~ label {
-    margin: calc(1rem - 2px) calc(0.75rem - 2px);
-    padding: 0rem 0rem;
-    height: auto;
-    width: auto !important;
-    font-weight: bolder !important;
-    background-color: var(--bs-dark);
-    opacity: 1 !important;
-}
-
-[data-bs-theme=light] .form-floating .form-control:not(:placeholder-shown) ~ label {
-    background-color: white;
-}
-
-@media (max-width: 767.98px) {
-    .form-floating .form-control:not(:placeholder-shown) ~ label {
-        margin: calc(1rem - 1px) calc(0.75rem - 2px);
-    }
-}
-
 .border-shadow {
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
@@ -168,18 +147,6 @@ th {
     -moz-border-radius: 10px;
     padding: 5px;
 }
-
-textarea {
-    cursor: auto;
-}
-
-    textarea:read-only {
-        background-color: #eeeeee !important;
-    }
-
-    textarea:focus {
-        outline: none;
-    }
 
 input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:active {
     -o-transform: scale(1.1);

@@ -6,9 +6,6 @@
 
 @section styles {
     <style>
-        th, td {
-            background-color: inherit !important;
-        }
 
         .the-table {
             --table-width: 59em; /* Sum of column widths*/
@@ -65,13 +62,18 @@
                 text-align: center;
             }
 
+            .the-table th, .the-table td {
+                background-color: inherit;
+                color: inherit;
+            }
+
+                .the-table th a, .the-table td a {
+                    color: inherit;
+                }
+
         th {
             white-space: nowrap;
         }
-
-            th a, td a {
-                color: inherit;
-            }
 
         .row {
             width: 100%;

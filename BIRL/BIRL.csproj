@@ -63,7 +63,6 @@
 		<Folder Include="Areas\Identity\Data\Migrations\" />
 		<Folder Include="Database\" />
 		<Folder Include="Pages\Genres\" />
-		<Folder Include="wwwroot\lib\fonts\" />
 	</ItemGroup>
 
 	<ItemGroup>

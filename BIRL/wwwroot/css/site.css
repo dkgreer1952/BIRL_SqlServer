@@ -411,7 +411,7 @@ table caption {
     overflow: auto;
     padding: 5px;
     z-index: 5;
-    background: var(--birl-bg-theme);
+    background: var(--bg-theme);
 }
 
 [data-bs-theme=dark] .fixed-headers {

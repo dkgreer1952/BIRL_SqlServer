@@ -1,8 +1,6 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
-@import url(theme.css?v=JMXvN9mTeh2SYGf_fywxF7a-beX6f5riFcUOKLhDS08);
-
 /* Show menu separator on tablets in landscape and larger */
 @media (min-width: 768px) {
     .navbar .vertical-separator {
@@ -43,6 +41,7 @@ input[type=number].nospinner {
 }
 
 /* End spinner customization */
+
 
 /* This is to ensure proper rendering of Font Awesome icons */
 .icon::before {
@@ -194,6 +193,7 @@ span.link-span {
         color: var(--bs-link-hover-color);
     }
 
+
 .box-shadow {
     box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
 }
@@ -273,25 +273,25 @@ table a {
 }
 
 /* Ascending / Descending indicators */
-.up:after {
+.up::after {
     font: var(--fa-font-solid);
     content: "\f062";
     padding-left: 3px;
 }
 
-.down:after {
+.down::after {
     font: var(--fa-font-solid);
     content: "\f063";
     padding-left: 3px;
 }
 
-.up-alpha:after {
+.up-alpha::after {
     font: var(--fa-font-solid);
     content: "\f15e";
     padding-left: 3px;
 }
 
-.down-alpha:after {
+.down-alpha::after {
     font: var(--fa-font-solid);
     content: "\f881";
     padding-left: 3px;
@@ -303,7 +303,7 @@ table a {
     padding-left: 3px;
 }
 
-.down-numeric:after {
+.down-numeric::after {
     font: var(--fa-font-solid);
     content: "\f886";
     padding-left: 3px;
@@ -354,6 +354,7 @@ table a {
         transform: scale(1.2);
     }
 
+
 .border-thin {
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
@@ -394,6 +395,7 @@ div.center {
     border-right-width: 2px;
     border-right-style: solid;
 }
+
 
 table caption {
     caption-side: top;
@@ -467,7 +469,7 @@ table caption {
 
     .searchButton:disabled {
         color: grey;
-        background-color: lightgrey;
+        background-color: lightgray;
     }
 
 /* Tooltip color customizations */
@@ -542,12 +544,16 @@ table caption {
     z-index: 1031;
     height: 2em;
     width: 2em;
-    overflow: show;
     margin: auto;
     top: 0;
     left: 0;
     bottom: 0;
     right: 0;
+    font: 0/0 a;
+    color: transparent;
+    text-shadow: none;
+    background-color: transparent;
+    border: 0;
 }
 
     /* Transparent Overlay */
@@ -561,14 +567,6 @@ table caption {
         height: 100%;
         background-color: rgba(0,0,0,0.3);
     }
-
-.loading {
-    font: 0/0 a;
-    color: transparent;
-    text-shadow: none;
-    background-color: transparent;
-    border: 0;
-}
 
 /* Plain gray spinning dots */
 /*        .loading:after {

@@ -11,9 +11,9 @@
         var firstName;
         var fullName;
 
-        var AuthorName = $('#' + id).val(); // or: document.getElementById(id).value;
+        var AuthorName = $('#' + id).val(); @* or: document.getElementById(id).value; *@
 
-        //Do the work of converting the name to Wiki-speak (first_last)
+        @* Do the work of converting the name to Wiki-speak (first_last) *@
 
         if (AuthorName.length > 0) {
 
@@ -28,7 +28,7 @@
                 fullName = AuthorName;
             }
 
-            //Reuse an existing window on Wiki if open
+            @* Reuse an existing window on Wiki if open *@
             if (WikiWindow == null || WikiWindow.closed) {
                 WikiWindow = window.open(url + fullName);
             }

@@ -51,10 +51,11 @@
     function SearchISBN() {
         setLeaving();
 
-        //If no Title has yet been entered,
-        //put a placeholder in the Title field to appease the Title Required client-side validation.
-        //The search should return the proper Title and replace the placeholder.
-
+        @*
+        If no Title has yet been entered,
+        put a placeholder in the Title field to appease the Title Required client-side validation.
+        The search should return the proper Title and replace the placeholder.
+        *@
         if ($('#Book_Title').val().trim() == '') {
             $('#Book_Title').val('Searching for Title');
         };
@@ -94,7 +95,7 @@
             query = Title;
         }
 
-        //Reuse an existing window on GoodReads if open
+        @* Reuse an existing window on GoodReads if open *@
         if (GoodReadsWindow == null || GoodReadsWindow.closed) {
             GoodReadsWindow = window.open(url + query);
         }

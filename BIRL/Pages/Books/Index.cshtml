@@ -5,12 +5,9 @@
 }
 @section styles {
     <style>
-        th, td {
-            background-color: inherit !important;
-        }
 
         [data-bs-theme=light] .offcanvas {
-            --bs-offcanvas-bg: var(--birl-bg-theme);
+            --bs-offcanvas-bg: var(--bg-theme);
         }
 
         .btn-group {
@@ -145,6 +142,10 @@
             .book_headers td:nth-child(14), .book_headers th:nth-child(14) {
                 width: 1.5em;
                 text-align: right;
+            }
+
+            .book_headers th, .book_headers td {
+                background-color: inherit;
             }
 
         .scroll-area {

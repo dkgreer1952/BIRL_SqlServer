@@ -5,24 +5,20 @@
 }
 @section styles {
     <style>
-        th a, td a {
-            color: inherit;
-        }
-
-        th, td {
-            background-color: inherit !important;
-        }
 
         .fixed {
             position: fixed;
             top: 46px;
             padding-top: 10px;
             z-index: 2;
-            background: var(--birl-bg-theme);
         }
 
         [data-bs-theme=dark] .fixed {
             background: var(--bs-dark);
+        }
+
+        [data-bs-theme=light] .fixed {
+            background: var(--bg-theme);
         }
 
         .scroll-area {
@@ -78,6 +74,14 @@
             .genre-table th {
                 border-bottom: solid 2px;
             }
+
+            .genre-table th, .genre-table td {
+                background-color: inherit;
+            }
+
+                .genre-table th a, .genre-table td a {
+                    color: inherit;
+                }
 
         #tblGenres tr {
             border-style: solid;

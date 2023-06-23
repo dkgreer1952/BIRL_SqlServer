@@ -12,7 +12,7 @@
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
-        <a asp-page="./SortHelp" target="_blank" style="cursor:help;" title="Sorting help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
+        <a asp-page="./Help/SortHelp" target="SortHelp" style="cursor:help;" title="Sorting help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
         <div class="float-start">
             <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>

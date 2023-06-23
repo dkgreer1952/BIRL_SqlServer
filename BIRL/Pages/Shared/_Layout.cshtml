@@ -5,24 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
 
+    <partial name="_Theme" />
+
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/fonts/css/all.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/css/cerulean.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.js"></script>
     </environment>
     <environment include="Staging">
         <link rel="stylesheet" href="~/lib/fonts/css/all.min.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/css/pulse.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.min.js"></script>
     </environment>
     <environment include="Production">
         <link rel="stylesheet" href="~/lib/fonts/css/all.min.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/css/spacelab.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
         <script defer src="~/lib/fonts/js/all.min.js"></script>
     </environment>

@@ -3,7 +3,7 @@
     --hue: 202;
     --saturation: 79%;
     --light: 55%;
-    --thumb-theme: hsl(var(--hue), var(--saturation), var(--light));
+    --thumb-theme: hsl(var(--hue), var(--saturation), calc(var(--light) - 10%));
     --bg-theme: hsl(var(--hue), var(--saturation), calc(var(--light) + 45%));
-    --thumb-hover-theme: hsl(var(--hue), var(--saturation), calc(var(--light) - 10%));
+    --thumb-hover-theme: hsl(var(--hue), var(--saturation), calc(var(--light) - 15%));
 }

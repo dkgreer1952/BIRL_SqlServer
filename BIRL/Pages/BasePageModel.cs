@@ -109,7 +109,7 @@ public class BasePageModel : PageModel
     [BindProperty(SupportsGet = true)]
     public bool IsDirty { get; set; }
 
-    public static readonly string[] rowStyle = { "table-primary", "table-secondary" };
+    public static readonly string[] rowStyle = { "row0", "row1" };
     public static readonly string bc = "DataChanged"; //Broadcast Channel name
 
     public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()

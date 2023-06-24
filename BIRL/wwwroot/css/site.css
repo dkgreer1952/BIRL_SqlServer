@@ -127,6 +127,28 @@ th {
     white-space: nowrap;
 }
 
+[data-bs-theme=light] .row0 {
+    --bs-table-color: var(--bs-white);
+    --bs-table-bg: var(--bs-primary);
+    color: inherit;
+}
+
+[data-bs-theme=light] .row1 {
+    --bs-table-color: var(--bs-dark);
+    --bs-table-bg: var(--bs-secondary);
+    color: inherit;
+}
+
+[data-bs-theme=dark] .row0 {
+    --bs-table-color: #000;
+    --bs-table-bg: #f8f9fa;
+}
+
+[data-bs-theme=dark] .row1 {
+    --bs-table-color: #fff;
+    --bs-table-bg: #343a40;
+}
+
 /* Set some basic padding to keep content from hitting the edges */
 .body-content {
     padding-left: 15px;

@@ -25,7 +25,7 @@
         }
 
         [data-bs-theme=dark] .fixed {
-            background: var(--bs-dark);
+            background: var(--bs-body-bg);
         }
 
         [data-bs-theme=light] .fixed {
@@ -34,21 +34,21 @@
 
         .scroll-area {
             position: relative;
-            top: 3.3rem;
+            top: 4rem;
             z-index: 1;
         }
 
         @@media (min-width: 576px) {
             .scroll-area {
                 position: relative;
-                top: 3.5rem;
+                top: 4rem;
                 z-index: 1;
             }
         }
 
         @@media (min-width: 768px) {
             .scroll-area {
-                top: 4rem;
+                top: 4.5rem;
             }
         }
 
@@ -99,19 +99,6 @@
                 text-align: right;
             }
 
-            .authors th, .authors td {
-                background-color: inherit;
-            }
-
-                .authors th a, .authors td a {
-                    color: inherit;
-                }
-
-        #tblAuthors tr {
-            border-style: solid;
-            border-width: 2px;
-        }
-
     </style>
 }
 <div class="authors-container">
@@ -153,7 +140,7 @@
                 </div>
             </div>
         </form>
-        <table id="tblAuthorsHeader" class="text-primary authors">
+        <table id="tblAuthorsHeader" class="table table-sm authors mb-0">
             <thead>
                 @{
                     var d1 = new Dictionary<string, string>

@@ -6,10 +6,6 @@
 @section styles {
     <style>
 
-        #tblAuthors th {
-            background: inherit;
-        }
-
         .the-table {
             --table-width: 500px; /* Sum of column widths*/
             --table-height: 500px;
@@ -18,7 +14,6 @@
             margin-left: auto;
             margin-right: auto;
             border-collapse: collapse;
-            border: 1px solid black;
         }
 
         .fixed_headers {
@@ -34,7 +29,7 @@
             .fixed_headers thead tr {
                 display: block;
                 max-width: var(--table-width);
-                border-bottom: solid black 2px;
+                border-bottom: solid 2px;
             }
 
             .fixed_headers tbody {
@@ -56,10 +51,6 @@
 
             .fixed_headers td {
                 vertical-align: top;
-            }
-
-            .fixed_headers th, .fixed_headers td {
-                background-color: inherit;
             }
 
     </style>

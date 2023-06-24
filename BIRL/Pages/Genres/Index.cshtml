@@ -8,13 +8,13 @@
 
         .fixed {
             position: fixed;
-            top: 46px;
+            top: 3.5rem;
             padding-top: 10px;
             z-index: 2;
         }
 
         [data-bs-theme=dark] .fixed {
-            background: var(--bs-dark);
+            background: var(--bs-body-bg);
         }
 
         [data-bs-theme=light] .fixed {
@@ -29,7 +29,7 @@
 
         @@media (min-width: 768px) {
             .fixed {
-                top: 56px;
+                top: 3.5rem;
             }
 
             .scroll-area {
@@ -75,26 +75,13 @@
                 border-bottom: solid 2px;
             }
 
-            .genre-table th, .genre-table td {
-                background-color: inherit;
-            }
-
-                .genre-table th a, .genre-table td a {
-                    color: inherit;
-                }
-
-        #tblGenres tr {
-            border-style: solid;
-            border-width: 2px;
-        }
-
     </style>
 }
 <div class="genre-table">
     <div class="fixed">
         <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
-        <table class="text-primary genre-table">
+        <table class="table table-sm genre-table mb-0">
             <tr>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>

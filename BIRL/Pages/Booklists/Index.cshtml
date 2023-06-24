@@ -8,13 +8,13 @@
 
         .fixed {
             position: fixed;
-            top: 48px;
+            top: 3.6rem;
             z-index: 2;
             padding-top: 5px;
         }
 
         [data-bs-theme=dark] .fixed {
-            background: var(--bs-dark);
+            background: var(--bs-body-bg);
         }
 
         [data-bs-theme=light] .fixed {
@@ -29,11 +29,11 @@
 
         @@media (min-width: 768px) {
             .fixed {
-                top: 58px;
+                top: 3.5rem;
             }
 
             .scroll-area {
-                top: 4.2rem;
+                top: 4.0rem;
             }
         }
 
@@ -79,20 +79,6 @@
                 text-align: right;
             }
 
-            .booklist th, .booklist td {
-                background-color: inherit;
-            }
-
-                .booklist th a, .booklist td a {
-                    color: inherit;
-                }
-
-        #tblBookList tr {
-            border-style: solid;
-            border-width: 2px;
-            vertical-align: top;
-        }
-
     </style>
 }
 <div class="booklist">
@@ -101,7 +87,7 @@
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fa-solid fa-clipboard-list"></i> Add Book List
         </a>
-        <table ID="tblBookListHeader" class="text-primary center booklist">
+        <table ID="tblBookListHeader" class="table table-sm center booklist mb-0">
             <tr class="">
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>

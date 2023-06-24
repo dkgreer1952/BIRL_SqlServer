@@ -20,7 +20,6 @@
 
             .the-table th {
                 border-bottom: solid 2px;
-                background: inherit;
             }
 
                 /*Use fixed widths for both the column headers, and the data (tbody) columns*/
@@ -62,18 +61,6 @@
                 text-align: center;
             }
 
-            .the-table th, .the-table td {
-                background-color: inherit;
-                color: inherit;
-            }
-
-                .the-table th a, .the-table td a {
-                    color: inherit;
-                }
-
-        th {
-            white-space: nowrap;
-        }
 
         .row {
             width: 100%;
@@ -140,7 +127,7 @@
             </form>
         </div>
     </div>
-    <table class="table table-sm the-table text-primary mb-0">
+    <table class="table table-sm the-table mb-0">
         @{
             var d1 = new Dictionary<string, string> {
         {"HaveType", Model.HaveType.ToString() },

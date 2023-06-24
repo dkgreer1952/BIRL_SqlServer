@@ -38,10 +38,6 @@
             vertical-align: bottom;
         }
 
-            thead th a, tbody td a {
-                color: inherit;
-            }
-
         .book_headers {
             width: 100%;
             table-layout: fixed;
@@ -144,13 +140,24 @@
                 text-align: right;
             }
 
-            .book_headers th, .book_headers td {
-                background-color: inherit;
-            }
 
         .scroll-area {
             position: relative;
             top: 6.0rem;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                position: relative;
+                top: 6.3rem;
+                z-index: 1;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 6.5rem;
+            }
         }
 
     </style>
@@ -188,7 +195,7 @@
     </div>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
-    <table class="text-primary center book_headers ">
+    <table class="table table-sm center book_headers mb-0">
         <thead>
             @{
                 var d1 = new Dictionary<string, string> {

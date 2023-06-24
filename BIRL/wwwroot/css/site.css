@@ -103,10 +103,28 @@ body {
     padding-top: 60px;
     padding-bottom: 20px;
     --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
+    color: var(--bs-primary);
 }
 
 [data-bs-theme=light] body {
     background: var(--bg-theme);
+}
+
+.table {
+    --bs-table-color: var(--bs-primary);
+    --bs-table-striped-color: var(--bs-primary);
+}
+
+[data-bs-theme=light] .table {
+    --bs-table-bg: var(--bg-theme);
+}
+
+th a, td a {
+    color: inherit;
+}
+
+th {
+    white-space: nowrap;
 }
 
 /* Set some basic padding to keep content from hitting the edges */
@@ -119,10 +137,6 @@ body {
 .diag-borders, .diag-borders {
     border-style: solid;
     border-width: thin;
-}
-
-th {
-    white-space: nowrap;
 }
 
 .border-shadow {
@@ -413,11 +427,14 @@ table caption {
     overflow: auto;
     padding: 5px;
     z-index: 5;
-    background: var(--bg-theme);
 }
 
 [data-bs-theme=dark] .fixed-headers {
-    background: var(--bs-dark);
+    background: var(--bs-body-bg);
+}
+
+[data-bs-theme=light] .fixed-headers {
+    background: var(--bg-theme);
 }
 
 @media (min-width: 768px) {

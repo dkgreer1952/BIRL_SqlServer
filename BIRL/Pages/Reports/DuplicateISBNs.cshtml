@@ -18,15 +18,11 @@
             overflow: hidden;
         }
 
-            .the-table th {
-                border-bottom: solid 2px;
-                background: inherit;
-            }
 
-                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-                .the-table td:nth-child(1), .the-table th:nth-child(1) {
-                    width: 10%;
-                }
+            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+            .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                width: 10%;
+            }
 
             .the-table td:nth-child(1) {
                 text-decoration: underline;
@@ -44,18 +40,6 @@
                 width: 30%;
             }
 
-        th {
-            white-space: nowrap;
-        }
-
-            th a, td a {
-                color: inherit;
-            }
-
-        #tblReport tr {
-            border-style: solid;
-            border-width: 2px;
-        }
 
         .scroll-area {
             position: relative;
@@ -71,21 +55,21 @@
 
     </style>
 }
-    <div class="fixed-headers ">
-        <h3 class="text-center text-primary">Duplicate ISBN Report</h3>
-        <table class="table table-sm the-table text-primary mb-0">
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Author</th>
-                <th>ISBN</th>
-            </tr>
-        </table>
-    </div>
-    <div class="scroll-area">
-        <partial name="_BasePagePartial" />
-        <table id="tblReport" class="table table-sm the-table text-primary mt-2">
-            @{
+<div class="fixed-headers ">
+    <h3 class="text-center">Duplicate ISBN Report</h3>
+    <table class="table table-sm the-table mb-0">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+        </tr>
+    </table>
+</div>
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
+    <table id="tblReport" class="table table-sm the-table">
+        @{
             int isSame = 1;
             StringBuilder lastISBN = new();
 
@@ -106,12 +90,12 @@
                     {
                         isSame ^= 1;
                     }
-                            <tr class="@BasePageModel.rowStyle[isSame]">
-                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                                <td>@item.Title</td>
-                                <td>@item.Authorname</td>
-                                <td>@item.Isbn</td>
-                            </tr>
+                    <tr class="@BasePageModel.rowStyle[isSame]">
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                        <td>@item.Title</td>
+                        <td>@item.Authorname</td>
+                        <td>@item.Isbn</td>
+                    </tr>
 
                     lastISBN.Clear();
                     lastISBN.Append(item.Isbn);

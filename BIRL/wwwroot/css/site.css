@@ -71,12 +71,12 @@ nav.navbar {
 
 [data-bs-theme=light] .accordion {
     --bs-accordion-bg: hsl(var(--hue), var(--saturation), calc(var(--light) + 40%));
-    --bs-accordion-color: var(--bs-dark);
-    --bs-accordion-active-color: var(--bs-dark);
+    --bs-accordion-color: var(--bs-primary);
+    --bs-accordion-active-color: var(--bs-primary);
 }
 
 [data-bs-theme=light] .accordion-body button {
-    color: var(--bs-dark);
+    color: inherit;
 }
 
 html {

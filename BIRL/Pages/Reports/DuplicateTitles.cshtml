@@ -52,6 +52,11 @@
                 width: 15%;
             }
 
+            .the-table td:nth-child(7), .the-table th:nth-child(7) {
+                width: 1.5em;
+                text-align: right;
+            }
+
         .scroll-area {
             position: relative;
             top: 3.4rem;
@@ -72,23 +77,24 @@
 
     </style>
 }
-    <div class="fixed-headers">
-        <h3 class="text-center text-primary">Possible Duplicate Titles Report</h3>
-        <table class="table table-sm table-borderless the-table  mb-0">
-            <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>Author</th>
-                <th class="hide-sm">Edition</th>
-                <th class="hide-sm">Published</th>
-                <th class="hide-md">Acquired</th>
-            </tr>
-        </table>
-    </div>
-    <div class="scroll-area">
-        <partial name="_BasePagePartial" />
-        <table id="tblReport" class="table table-sm table-borderless the-table text-primary  mt-2">
-            @{
+<div class="fixed-headers">
+    <h3 class="text-center text-primary">Possible Duplicate Titles Report</h3>
+    <table class="table table-sm table-borderless the-table  mb-0">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th class="hide-sm">Edition</th>
+            <th class="hide-sm">Published</th>
+            <th class="hide-md">Acquired</th>
+            <th></th>
+        </tr>
+    </table>
+</div>
+<div class="scroll-area">
+    <partial name="_BasePagePartial" />
+    <table id="tblReport" class="table table-sm table-borderless the-table text-primary  mt-2">
+        @{
             int isSame = 1;
             StringBuilder lastTitle = new();
 
@@ -110,14 +116,15 @@
                         isSame ^= 1;
                     }
 
-                            <tr class="@BasePageModel.rowStyle[isSame]">
-                                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                                <td>@item.Title</td>
-                                <td>@item.Authorname</td>
-                                <td class="hide-sm">@item.Edition</td>
-                                <td class="hide-sm">@item.Firstpublished</td>
-                                <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
-                            </tr>
+                    <tr class="@BasePageModel.rowStyle[isSame]">
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                        <td>@item.Title</td>
+                        <td>@item.Authorname</td>
+                        <td class="hide-sm">@item.Edition</td>
+                        <td class="hide-sm">@item.Firstpublished</td>
+                        <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
+                        <td><a class="btn-trash" asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                    </tr>
 
                     lastTitle.Clear();
                     lastTitle.Append(item.Title);

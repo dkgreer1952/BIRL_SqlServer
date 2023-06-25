@@ -4,10 +4,9 @@ namespace BIRL.Pages.Reports;
 
 public class DuplicateTitleItem
 {
-    private string _authorname;
     public int Bookid { get; set; }
     public string Title { get; set; }
-    public string Authorname => _authorname;
+    public string Authorname { get; set; }
     public string Edition { get; set; }
     public string Firstpublished { get; set; }
 
@@ -15,13 +14,6 @@ public class DuplicateTitleItem
     public DateTime? Acquired { get; set; }
     public string Isbn { get; set; }
     public string Ownerid { get; set; }
-    public ICollection<BooksAuthorsLink> Authors
-    {
-        set
-        {
-            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName));
-        }
-    }
 
 }
 
@@ -33,18 +25,17 @@ public class DuplicateTitlesModel : BasePageModel
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<DuplicateTitleItem> qryItems = _context.Books
-                                                  .GroupBy(x => new { x.Title, x.OwnerId })
+        IQueryable<DuplicateTitleItem> qryItems = _context.BirlTitlesAndAuthors
+                                                  .GroupBy(x => new { x.Title, x.OwnerId, x.AuthorName })
                                                   .Where(x => x.Count() > 1)
                                                   .Select(x => new
                                                   {
                                                       x.Key.Title,
-                                                      x.Key.OwnerId
-                                                  }).Join(_context.Books
-                                                    .Include(a => a.BooksAuthorsLinks)
-                                                    .ThenInclude(a => a.Author),
+                                                      x.Key.OwnerId,
+                                                      x.Key.AuthorName,
+                                                  }).Join(_context.BirlTitlesAndAuthors,
                                                        x => x,
-                                                       b => new { b.Title, b.OwnerId },
+                                                       b => new { b.Title, b.OwnerId, b.AuthorName },
                                                       (x, b) => new DuplicateTitleItem
                                                       {
                                                           Bookid = b.BookId,
@@ -54,7 +45,7 @@ public class DuplicateTitlesModel : BasePageModel
                                                           Firstpublished = b.FirstPublished,
                                                           Acquired = b.Acquired,
                                                           Isbn = b.Isbn,
-                                                          Authors = b.BooksAuthorsLinks
+                                                          Authorname = b.AuthorName
                                                       }).OrderBy(b => b.Title); ;
 
         if (!DataOwner.Equals("All"))

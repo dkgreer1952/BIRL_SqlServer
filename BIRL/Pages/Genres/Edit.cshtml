@@ -41,7 +41,7 @@
             <span asp-validation-for="genre.GenreName" class="text-danger"></span>
         </div>
         <div class="mt-2">
-            <button asp-page-handler="Save" tabindex="5" onclick="setLeaving();" class="btn btn-primary btn-save btn-sm rounded me-2">
+            <button asp-page-handler="Save" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2">
                 Save
             </button>
             <span tabindex="1" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
@@ -51,9 +51,6 @@
 @section Scripts {
     <script>
 
-        function Cancel() {
-            window.close();
-        };
     </script>
     <partial name="_ValidationScriptsPartial" />
 }

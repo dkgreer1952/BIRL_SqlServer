@@ -25,6 +25,14 @@ function displayBusyIndicator() {
 function hideBusyIndicator() {
     $('.loading').hide();
 }
+function Cancel() {
+    window.close();
+};
+
+function Save() {
+    setLeaving();
+    displayBusyIndicator();
+};
 
 function setTheme(theme) {
     if (theme == 'light' || theme == 'dark') {

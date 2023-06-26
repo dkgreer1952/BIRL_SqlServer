@@ -6,7 +6,7 @@ using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections;
 using NPOI.HSSF.UserModel;
-
+using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Reports;
 
@@ -1155,7 +1155,12 @@ public class ExportModel : BasePageModel
 
             try
             {
-                books = await BIRLBooksView.GetBooks($"OwnerId = '{DataOwner}' order by {Sort}", _context);
+                SqlParameter[] theParam = {
+                    new("@OwnerId", $"{DataOwner}"),
+                    new("@Sort", $"{Sort}")
+                };
+
+                books = await BIRLBooksView.GetBooks("select * from birl_titlesandauthors where OwnerId = @OwnerId order by @Sort", _context, theParam);
 
                 IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
                     .Include(lists => lists.List)

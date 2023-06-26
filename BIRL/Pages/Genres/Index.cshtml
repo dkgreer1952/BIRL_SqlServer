@@ -1,4 +1,5 @@
 ﻿@page "{sortOrder?}"
+@using System.Text;
 @model BIRL.Pages.Genres.IndexModel
 @{
     ViewData["Title"] = "Genres";
@@ -113,6 +114,7 @@
             {"AuthorID", "" },
             {"Genre", "" }
             };
+                    StringBuilder EditTarget = new();
 
                     foreach (var genre in Model.genres)
                     {
@@ -122,8 +124,11 @@
                         dBook["Genreid"] = genre.GenreId.ToString();
                         dBook["OwnerId"] = genre.OwnerId;
 
+                        EditTarget.Clear();
+                        EditTarget.Append($"EditGenreTab{genre.GenreId.ToString()}");
+
                         <tr>
-                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target="_blank" title="Edit">@genre.GenreId</a></td>
+                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@EditTarget.ToString() title="Edit">@genre.GenreId</a></td>
                             <td>@genre.GenreName</td>
                             <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
                             <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"></a></td>

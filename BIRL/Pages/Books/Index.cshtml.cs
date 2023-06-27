@@ -10,6 +10,7 @@ using BIRL.Models;
 using BIRL_Lib;
 using Microsoft.Data.SqlClient;
 using NPOI.POIFS.Storage;
+using NPOI.OpenXmlFormats.Dml.Diagram;
 
 namespace BIRL.Pages.Books;
 
@@ -89,7 +90,7 @@ public class BookEx
         Published = inBook.Published;
         Isbn = inBook.Isbn;
         Comments = inBook.Comments;
-        Description = inBook.Description is not null && inBook.Description.Length > 400 ? inBook.Description[0..400] + "…" : inBook.Description;
+        Description = inBook.Description;
         ThumbnailUrl = inBook.ThumbnailUrl;
         PreviewUrl = inBook.PreviewUrl;
         Moddate = inBook.Moddate;
@@ -97,6 +98,10 @@ public class BookEx
         Age = inBook.Age;
         Ownerid = inBook.OwnerId;
     }
+
+    private string _description;
+    private readonly int _truncLength = 400;
+
     public int Bookid { get; set; }
     public string Title { get; set; }
     public string AuthorsConcat { get; set; }
@@ -119,7 +124,13 @@ public class BookEx
     public string Published { get; set; }
     public string Isbn { get; set; }
     public string Comments { get; set; }
-    public string Description { get; set; }
+    public string Description
+    {
+        get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
+
+        set => _description = value is null ? null : value.Length >= _truncLength ? value[0.._truncLength] : value;
+    }
+
     public string ThumbnailUrl { get; set; }
     public string PreviewUrl { get; set; }
     public DateTime? Moddate { get; set; }

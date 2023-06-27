@@ -818,7 +818,7 @@ public partial class BooksModel : BasePageModel
 
                     if (i > 0)
                     {
-                        sbFilter.Append(" or ");
+                        sbFilter.Append("\n\tor");
                     }
 
                     searchBuilder.Clear();
@@ -828,7 +828,7 @@ public partial class BooksModel : BasePageModel
 
                     Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
 
-                    sbFilter.Append($"charindex(@search_{i}, title) > 0 or charindex(@search_{i}, authorname) > 0");
+                    sbFilter.Append($"\n\tcharindex(@search_{i}, title) > 0 or charindex(@search_{i}, authorname) > 0");
                     i++;
                 }
 
@@ -836,7 +836,7 @@ public partial class BooksModel : BasePageModel
 
                 if (!DataOwner.Equals("All"))
                 {
-                    Query.cmd = $"({sbFilter}) and OwnerId = @OwnerId";
+                    Query.cmd = $"\n({sbFilter}\n)\nand OwnerId = @OwnerId";
                 }
                 else
                 {

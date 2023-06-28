@@ -89,13 +89,9 @@ public class BookEx
         Firstpublished = inBook.FirstPublished;
         Published = inBook.Published;
         Isbn = inBook.Isbn;
-        Comments = inBook.Comments;
         Description = inBook.Description;
-        ThumbnailUrl = inBook.ThumbnailUrl;
-        PreviewUrl = inBook.PreviewUrl;
         Moddate = inBook.Moddate;
         Numlists = inBook.NumLists;
-        Age = inBook.Age;
         Ownerid = inBook.OwnerId;
     }
 
@@ -123,19 +119,14 @@ public class BookEx
     public string Firstpublished { get; set; }
     public string Published { get; set; }
     public string Isbn { get; set; }
-    public string Comments { get; set; }
     public string Description
     {
         get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
 
-        set => _description = value is null ? null : value.Length >= _truncLength ? value[0.._truncLength] : value;
+        set => _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
     }
-
-    public string ThumbnailUrl { get; set; }
-    public string PreviewUrl { get; set; }
     public DateTime? Moddate { get; set; }
     public decimal? Numlists { get; set; }
-    public decimal? Age { get; set; }
     public string Ownerid { get; set; }
 }
 public static class BIRLBooksView

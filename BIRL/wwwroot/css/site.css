@@ -103,20 +103,24 @@ body {
     padding-top: 60px;
     padding-bottom: 20px;
     --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
-    color: var(--bs-primary);
 }
 
 [data-bs-theme=light] body {
     background: var(--bg-theme);
+    color: var(--bs-black);
 }
 
-.table {
-    --bs-table-color: var(--bs-primary);
-    --bs-table-striped-color: var(--bs-primary);
+[data-bs-theme=light] .form-floating textarea,
+[data-bs-theme=light] .form-floating input,
+[data-bs-theme=light] .input-group > .form-control,
+[data-bs-theme=light] .form-control {
+    color: var(--bs-dark);
 }
 
 [data-bs-theme=light] .table {
     --bs-table-bg: var(--bg-theme);
+    --bs-table-striped-color: var(--bs-black);
+    --bs-table-color: var(--bs-black);
 }
 
 th a, td a {

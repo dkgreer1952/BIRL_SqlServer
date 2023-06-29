@@ -1,6 +1,10 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+:root {
+    --birl-font-color: var(--bs-black);
+}
+
 /* Show menu separator on tablets in landscape and larger */
 @media (min-width: 768px) {
     .navbar .vertical-separator {
@@ -107,20 +111,20 @@ body {
 
 [data-bs-theme=light] body {
     background: var(--bg-theme);
-    color: var(--bs-black);
+    color: var(--birl-font-color);
 }
 
 [data-bs-theme=light] .form-floating textarea,
 [data-bs-theme=light] .form-floating input,
 [data-bs-theme=light] .input-group > .form-control,
 [data-bs-theme=light] .form-control {
-    color: var(--bs-dark);
+    color: var(--birl-font-color);
 }
 
 [data-bs-theme=light] .table {
     --bs-table-bg: var(--bg-theme);
-    --bs-table-striped-color: var(--bs-black);
-    --bs-table-color: var(--bs-black);
+    --bs-table-striped-color: var(--birl-font-color);
+    --bs-table-color: var(--birl-font-color);
 }
 
 th a, td a {

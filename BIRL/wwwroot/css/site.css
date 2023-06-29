@@ -125,11 +125,21 @@ body {
     --bs-table-bg: var(--bg-theme);
     --bs-table-striped-color: var(--birl-font-color);
     --bs-table-color: var(--birl-font-color);
+    --bs-table-border-color: var(--birl-font-color);
+}
+
+[data-bs-theme=dark] .table {
+    --bs-table-border-color: var(--bs-gray-600);
+    --bs-table-color: var(--bs-gray-600);
 }
 
 th a, td a {
     color: inherit;
 }
+
+    td a:hover {
+        color: var(--bs-link-hover-color);
+    }
 
 th {
     white-space: nowrap;

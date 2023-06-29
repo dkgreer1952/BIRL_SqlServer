@@ -48,10 +48,6 @@
                 border-bottom: solid 2px;
             }
 
-            .book_headers td {
-                border-bottom: solid 1px;
-            }
-
                 .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
                     width: 3em;
                 }
@@ -200,7 +196,7 @@
     </div>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
-    <table class="table table-sm table-borderless center book_headers mb-0">
+    <table class="table table-sm center book_headers mb-0">
         <thead>
             @{
                 var d1 = new Dictionary<string, string> {
@@ -297,7 +293,7 @@
     </table>
 </div>
 <div class="scroll-area">
-    <table class="table table-sm table-striped table-borderless book_headers">
+    <table class="table table-sm table-striped book_headers">
         <tbody>
             @{
                 if (Model.books is not null)

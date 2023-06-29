@@ -135,6 +135,7 @@ body {
 
 th a, td a {
     color: inherit;
+    text-decoration: none; /* No underlines on links within tables */
 }
 
     td a:hover {
@@ -322,11 +323,6 @@ span.link-span {
     z-index: 6; /*Overlay the navbar*/
 }
 
-/* No underlines on links within tables */
-table a {
-    text-decoration: none;
-}
-
 /* Ascending / Descending indicators */
 .up::after {
     font: var(--fa-font-solid);
@@ -379,11 +375,6 @@ table a {
 
     .btn-wiki:hover {
         color: var(--bs-link-hover-color);
-        -o-transform: scale(1.2);
-        -moz-transform: scale(1.2);
-        -webkit-transform: scale(1.2);
-        -ms-transform: scale(1.2);
-        transform: scale(1.2);
     }
 
 .btn-trash {

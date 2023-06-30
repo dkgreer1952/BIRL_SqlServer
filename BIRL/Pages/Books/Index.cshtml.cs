@@ -11,6 +11,7 @@ using BIRL_Lib;
 using Microsoft.Data.SqlClient;
 using NPOI.POIFS.Storage;
 using NPOI.OpenXmlFormats.Dml.Diagram;
+using System.Linq;
 
 namespace BIRL.Pages.Books;
 
@@ -103,8 +104,9 @@ public class BookEx
     public string AuthorsConcat { get; set; }
     public string GenresConcat { get; set; }
     public IList<AuthorBooks> Authors { get; set; }
-    public IList<ListBooks> Lists { get; set; }
     public IList<GenreBooks> Genres { get; set; }
+    public IList<ListBooks> Lists { get; set; }
+    public ListBooks List { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Read { get; set; }
@@ -137,7 +139,7 @@ public static class BIRLBooksView
 
         if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select * from BIRL_TITLESANDAUTHORS where {Filter}\r\norder by {Sort}";
+            sql = $"select * from BIRL_TITLESANDAUTHORS where {Filter}\r\norder by {Sort} offset 0 rows";
         }
         else if (!string.IsNullOrEmpty(Filter) && string.IsNullOrEmpty(Sort))
         {
@@ -145,7 +147,7 @@ public static class BIRLBooksView
         }
         else if (string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select * from BIRL_TITLESANDAUTHORS\r\norder by {Sort}";
+            sql = $"select * from BIRL_TITLESANDAUTHORS\r\norder by {Sort} offset 0 rows";
         }
         else
         {
@@ -160,26 +162,23 @@ public static class BIRLBooksView
 
         try
         {
-            var tempBooks = await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).AsNoTracking().ToArrayAsync();
+            books = await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).AsNoTracking().Select(b => new BookEx(b)).ToArrayAsync();
 
             //We're going to hit the database once for the links,
             //then query the resulting in-memory lists within the loop
 
-            if (tempBooks.Length > 0)
+            if (books.Length > 0)
             {
-                books = new BookEx[tempBooks.Length];
-
                 var qryAuthorsAndBooks = from a in context.BooksAuthorsLinks
                                          .Include(authors => authors.Author)
-                                         .Where(link => link.OwnerId.Equals(tempBooks[0].OwnerId))
                                          select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
 
                 var qryGenresAndBooks = from g in context.BooksGenreLinks
                                         .Include(genres => genres.Genre)
-                                        .Where(g => g.OwnerId.Equals(tempBooks[0].OwnerId))
                                         select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
 
                 var AuthorsAndBooksList = await qryAuthorsAndBooks.AsNoTracking().ToListAsync();
+
                 var GenresAndBooksList = await qryGenresAndBooks.AsNoTracking().ToListAsync();
 
                 //We only need to load the Lists member if Listid is other than 0, indicating this is
@@ -195,31 +194,24 @@ public static class BIRLBooksView
                 else
                 {
                     //We have a list specified.  Load the Lists member.
+
                     var qryListsAndBooks = from l in context.BooksListsLinks
                                             .Include(lists => lists.List)
-                                            .Where(l => l.OwnerId.Equals(tempBooks[0].OwnerId) && l.ListId.Equals(Listid))
+                                            .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
                                            select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
 
                     ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
                 }
 
-                int b = 0;
-
-                foreach (var book in tempBooks)
+                for (int i = 0; i < books.Length; i++)
                 {
-                    var newBook = new BookEx(book)
-                    {
-                        Authors = AuthorsAndBooksList.Where(b => b.BookId.Equals(book.BookId) && b.Owner.Equals(book.OwnerId))
-                                        .OrderBy(a => a.AuthorName).ToList(),
+                    books[i].Authors = AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid))
+                                        .OrderBy(a => a.AuthorName).ToList();
 
-                        Lists = ListsAndBooksList.Where(l => l.BookId.Equals(book.BookId))
-                                        .ToList(),
+                    books[i].Genres = GenresAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid))
+                                     .OrderBy(g => g.GenreName).ToList();
 
-                        Genres = GenresAndBooksList.Where(b => b.BookId.Equals(book.BookId) && b.Owner.Equals(book.OwnerId))
-                                        .OrderBy(g => g.GenreName).ToList()
-                    };
-
-                    books[b++] = newBook;
+                    books[i].List = ListsAndBooksList.Where(l => l.BookId.Equals(books[i].Bookid)).FirstOrDefault();
                 }
             }
         }
@@ -712,8 +704,6 @@ public partial class BooksModel : BasePageModel
 
                 foreach (var book in books)
                 {
-                    book.Lists.Clear();
-
                     book.Lists = theLists.Where(l => l.BookId.Equals(book.Bookid)).ToList();
                 }
             }
@@ -1060,8 +1050,8 @@ public partial class BooksModel : BasePageModel
                 {
                     books = sortOrder switch //If it was the Rank column header...
                     {
-                        ColSort.Rank_Asc_Sort => books.OrderBy(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
-                        ColSort.Rank_Desc_Sort => books.OrderByDescending(r => r.Lists[0].Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
+                        ColSort.Rank_Asc_Sort => books.OrderBy(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
+                        ColSort.Rank_Desc_Sort => books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished).ToArray(),
                         _ => books //Other column sorting handled earlier
                     };
                 }

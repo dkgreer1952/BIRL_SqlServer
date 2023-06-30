@@ -120,6 +120,11 @@ body {
     color: var(--birl-font-color);
 }
 
+.form-floating textarea,
+.form-floating input {
+    font-size: inherit;
+}
+
 [data-bs-theme=light] .table {
     --bs-table-bg: var(--bg-theme);
     --bs-table-striped-color: var(--birl-font-color);

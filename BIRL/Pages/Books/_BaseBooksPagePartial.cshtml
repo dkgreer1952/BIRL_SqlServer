@@ -40,7 +40,7 @@
                     @if (Model.Mode.Equals("Edit"))
                     {
                         <div class="form-floating float-start">
-                            <input style="width:80px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-body-secondary" />
+                            <input style="width:100px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-body-secondary" />
                             <label asp-for="Book.BookId" class="@labelclass"></label>
                         </div>
                     }

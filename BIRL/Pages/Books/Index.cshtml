@@ -387,9 +387,9 @@
                                 @Html.DisplayFor(item => book.Read)
                             </td>
                             <td class="@rankclass">
-                                @if (book.Lists.Count > 0 && book.Lists[0].Rank != 0)
+                                @if (book.List is not null && book.List.Rank != 0)
                                 {
-                                    @book.Lists[0].Rank
+                                    @book.List.Rank
                                 }
                             </td>
                             @{

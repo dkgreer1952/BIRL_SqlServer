@@ -116,7 +116,6 @@ body {
 
 [data-bs-theme=light] .form-floating textarea,
 [data-bs-theme=light] .form-floating input,
-[data-bs-theme=light] .input-group > .form-control,
 [data-bs-theme=light] .form-control {
     color: var(--birl-font-color);
 }
@@ -135,6 +134,11 @@ body {
 
 th a {
     color: inherit;
+    text-decoration: none;
+}
+
+/* Comment out if link underlines are desired in table bodies */
+td a {
     text-decoration: none;
 }
 
@@ -258,6 +262,8 @@ span.link-span {
         color: var(--bs-link-hover-color);
     }
 
+/* Uncomment if simulated link underlines are desired */
+/*
 [data-bs-theme=light] span.link-span {
     border-bottom: solid 1px rgba(52, 58, 64, 0.4);
 }
@@ -265,6 +271,7 @@ span.link-span {
 [data-bs-theme=dark] span.link-span {
     border-bottom: solid 1px var(--bs-gray-600);
 }
+*/
 
 .box-shadow {
     box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
@@ -673,6 +680,7 @@ table caption {
         }
 */
 /* Animation */
+/*
 @-webkit-keyframes spinner {
     0% {
         -webkit-transform: rotate(0deg);
@@ -744,7 +752,7 @@ table caption {
         transform: rotate(360deg);
     }
 }
-
+*/
 /* End Wait Spinner*/
 
 /* Customize the scroll bar */

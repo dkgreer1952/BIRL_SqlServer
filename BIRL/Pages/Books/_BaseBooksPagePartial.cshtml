@@ -6,7 +6,7 @@
 <div>
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
-        <div class="fixed-headers  border-primary w-100 mt-1 py-1">
+        <div class="fixed-headers">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button hidden id="btnRefresh" asp-page-handler="Refresh">Refresh</button>
@@ -24,10 +24,10 @@
             <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
             <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" />
         </div>
-        <div style="margin-top: 3.1rem; width:99.3%;">
+        <div class="scroll">
             <div class="row">
                 <partial name="_BasePagePartial" />
-                <div class="col-md border-thin p-3">
+                <div class="col-md border-thin p-2">
                     @if (Model.chkBookCover && Model.Book?.PreviewUrl is not null)
                     {
                         <div class="hide-sm float-end">
@@ -120,7 +120,7 @@
                         <span asp-validation-for="Book.Isbn" class="text-danger"></span>
                     </div>
                 </div>
-                <div class="col-md border-thin py-3">
+                <div class="col-md border-thin py-2">
                     <div style="border: solid thin;">
                         <table cellpadding="3" class="book-info center">
                             <tr>

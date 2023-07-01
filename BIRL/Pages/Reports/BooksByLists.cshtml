@@ -88,7 +88,7 @@
 }
 <div class="fixed-headers">
     <div class="row mb-1 mt-1 the-table">
-        <div class="col-sm py-1">
+        <div class="col-sm">
             <h3 class="text-center text-primary">Books By Lists Report</h3>
             <div class="text-center">
                 <span class="badge bg-info rounded-pill">@Model.numBooks Books </span>
@@ -96,7 +96,7 @@
         </div>
         <div class="col-sm">
             <form method="get" id="theForm">
-                <div class="text-primary">
+                <div class="text-primary py-1">
                     <label style="white-space: nowrap;">
                         <span>Have</span>
                         <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
@@ -107,8 +107,8 @@
                         <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
                         </select>
                     </label>
-                    <input asp-for="MinLists" tabindex="1" autofocus min="0" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MinLists"/>
-                    <input asp-for="MaxLists" tabindex="2" autofocus min="0" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MaxLists" />
+                    <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MinLists" />
+                    <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MaxLists" />
                     <button type="submit" onclick="displayBusyIndicator();" class="btn btn-primary btn-sm rounded ms-1"
                             title="Search">
                         <i class="fa-solid fa-magnifying-glass"></i>

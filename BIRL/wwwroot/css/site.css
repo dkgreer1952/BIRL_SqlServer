@@ -97,6 +97,16 @@ html {
     }
 }
 
+form {
+    font-size: 11px;
+}
+
+@media (min-width: 768px) {
+    form {
+        font-size: 12px;
+    }
+}
+
 /*Override bootstrap padding*/
 .container-fluid {
     padding-right: 0 !important;
@@ -118,11 +128,6 @@ body {
 [data-bs-theme=light] .form-floating input,
 [data-bs-theme=light] .form-control {
     color: var(--birl-font-color);
-}
-
-.form-floating textarea,
-.form-floating input {
-    font-size: inherit;
 }
 
 [data-bs-theme=light] .table {

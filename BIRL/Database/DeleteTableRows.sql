@@ -7,8 +7,8 @@ delete authors;
 delete books;
 delete Lists;
 delete Genres;
-delete options;
-delete sort;
-delete filters;
-delete filtergroups;
+--delete options;
+--delete sort;
+--delete filters;
+--delete filtergroups;
 

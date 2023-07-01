@@ -27,97 +27,99 @@
         <div class="scroll">
             <div class="row">
                 <partial name="_BasePagePartial" />
-                <div class="col-md border-thin p-2">
-                    @if (Model.chkBookCover && Model.Book?.PreviewUrl is not null)
-                    {
-                        <div class="hide-sm float-end">
-                            <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
-                           rel="noreferrer nofollow noopener external">
-                                <img style="border-style:outset; height:200px;" src="@Model.Book.ThumbnailUrl" />
-                            </a>
-                        </div>
-                    }
-                    @if (Model.Mode.Equals("Edit"))
-                    {
-                        <div class="form-floating float-start">
-                            <input style="width:100px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-body-secondary" />
-                            <label asp-for="Book.BookId" class="@labelclass"></label>
-                        </div>
-                    }
-                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                    {
-                        <div class="form-floating">
-                            <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:200px;" />
-                            <label asp-for="Book.OwnerId" class="@labelclass"></label>
-                        </div>
-                    }
-                    else
-                    {
-                        <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
-                    }
-
-                    <div class="form-floating">
-                        <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
-                        <label asp-for="Book.Title" class="@labelclass"></label>
-                        @{
-                            string lastName = string.Empty;
-                            if (Model.AssignedAuthors is not null && Model.AssignedAuthors.Count > 0)
-                            {
-                                int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
-                                lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
-                            }
-                        }
-                        <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', `@lastName`);" role="button" title="Look up on Goodreads"><i class="fa-brands fa-goodreads-g fa-2x"></i></span>
-                    </div>
-                    <div class="px-1">
-                        <span asp-validation-for="Book.Title" class="text-danger"></span>
-                    </div>
-                    <div class="form-floating float-start" style="max-width:120px;">
-                        <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
-                        <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
-                    </div>
-                    <div class="form-floating float-start" style="max-width:120px;">
-                        <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
-                        <label asp-for="Book.Published" class="@labelclass"></label>
-                    </div>
-                    <div class="form-floating" style="max-width:170px;">
-                        <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
-                        <label asp-for="Book.Edition" class="@labelclass"></label>
-                    </div>
+                <div class="col-md border-thin">
                     <div class="p-1">
-                        <div class='form-check form-check-inline'>
-                            <input class="form-check-input" type="checkbox" asp-for="chkHardcover" onclick="setDirty();" tabindex="5" />
-                            <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
+                        @if (Model.chkBookCover && Model.Book?.PreviewUrl is not null)
+                        {
+                            <div class="hide-sm float-end">
+                                <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
+                                   rel="noreferrer nofollow noopener external">
+                                    <img style="border-style:outset; height:200px;" src="@Model.Book.ThumbnailUrl" />
+                                </a>
+                            </div>
+                        }
+                        @if (Model.Mode.Equals("Edit"))
+                        {
+                            <div class="form-floating float-start">
+                                <input style="width:100px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="@elementclass text-body-secondary" />
+                                <label asp-for="Book.BookId" class="@labelclass"></label>
+                            </div>
+                        }
+                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <div class="form-floating">
+                                <input asp-for="Book.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:200px;" />
+                                <label asp-for="Book.OwnerId" class="@labelclass"></label>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
+                        }
+
+                        <div class="form-floating">
+                            <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
+                            <label asp-for="Book.Title" class="@labelclass"></label>
+                            @{
+                                string lastName = string.Empty;
+                                if (Model.AssignedAuthors is not null && Model.AssignedAuthors.Count > 0)
+                                {
+                                    int comma = Model.AssignedAuthors[0].AuthorName.IndexOf(',');
+                                    lastName = comma != -1 ? Model.AssignedAuthors[0].AuthorName.Substring(0, comma) : Model.AssignedAuthors[0].AuthorName;
+                                }
+                            }
+                            <span class="btn btn-primary btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', `@lastName`);" role="button" title="Look up on Goodreads"><i class="fa-brands fa-goodreads-g fa-2x"></i></span>
                         </div>
-                        <div class='form-check form-check-inline'>
-                            <input class="form-check-input" type="checkbox" asp-for="chkPaperback" onclick="setDirty();" tabindex="6" />
-                            <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
+                        <div class="px-1">
+                            <span asp-validation-for="Book.Title" class="text-danger"></span>
                         </div>
-                        <div class='form-check form-check-inline'>
-                            <input class="form-check-input" type="checkbox" asp-for="chkKindle" onclick="setDirty();" tabindex="7" />
-                            <label class="form-check-label" asp-for="chkKindle">Kindle</label>
+                        <div class="form-floating float-start" style="max-width:120px;">
+                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
+                            <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>
-                        <div class='form-check form-check-inline'>
-                            <input class="form-check-input" type="checkbox" asp-for="chkNook" onclick="setDirty();" tabindex="8" />
-                            <label class="form-check-label" asp-for="chkNook">Nook</label>
+                        <div class="form-floating float-start" style="max-width:120px;">
+                            <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
+                            <label asp-for="Book.Published" class="@labelclass"></label>
                         </div>
-                    </div>
-                    <div class="form-floating float-start">
-                        <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />
-                        <label asp-for="AcquiredStr" class="@labelclass"></label>
-                        <span asp-validation-for="AcquiredStr" class="text-danger"></span>
-                    </div>
-                    <div class="form-floating p-1">
-                        <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:130px;" class="@elementclass" />
-                        <label asp-for="ReadStr" class="@labelclass"></label>
-                        <span asp-validation-for="ReadStr" class="text-danger"></span>
-                    </div>
-                    <div class="input-group input-group-sm flex-nowrap p-1">
-                        <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
-                        <button id="btnSearchISBN" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
-                    </div>
-                    <div class="px-1">
-                        <span asp-validation-for="Book.Isbn" class="text-danger"></span>
+                        <div class="form-floating" style="max-width:170px;">
+                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
+                            <label asp-for="Book.Edition" class="@labelclass"></label>
+                        </div>
+                        <div class="p-1">
+                            <div class='form-check form-check-inline'>
+                                <input class="form-check-input" type="checkbox" asp-for="chkHardcover" onclick="setDirty();" tabindex="5" />
+                                <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
+                            </div>
+                            <div class='form-check form-check-inline'>
+                                <input class="form-check-input" type="checkbox" asp-for="chkPaperback" onclick="setDirty();" tabindex="6" />
+                                <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
+                            </div>
+                            <div class='form-check form-check-inline'>
+                                <input class="form-check-input" type="checkbox" asp-for="chkKindle" onclick="setDirty();" tabindex="7" />
+                                <label class="form-check-label" asp-for="chkKindle">Kindle</label>
+                            </div>
+                            <div class='form-check form-check-inline'>
+                                <input class="form-check-input" type="checkbox" asp-for="chkNook" onclick="setDirty();" tabindex="8" />
+                                <label class="form-check-label" asp-for="chkNook">Nook</label>
+                            </div>
+                        </div>
+                        <div class="form-floating float-start">
+                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />
+                            <label asp-for="AcquiredStr" class="@labelclass"></label>
+                            <span asp-validation-for="AcquiredStr" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating p-1">
+                            <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:130px;" class="@elementclass" />
+                            <label asp-for="ReadStr" class="@labelclass"></label>
+                            <span asp-validation-for="ReadStr" class="text-danger"></span>
+                        </div>
+                        <div class="input-group input-group-sm flex-nowrap p-1">
+                            <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
+                            <button id="btnSearchISBN" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
+                        </div>
+                        <div class="px-1">
+                            <span asp-validation-for="Book.Isbn" class="text-danger"></span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md border-thin py-2">

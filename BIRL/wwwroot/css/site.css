@@ -292,16 +292,6 @@ span.link-span {
     margin-right: auto;
 }
 
-/* Add a bottom border to each adjacent table within the bordered div, except the last table */
-.book-info {
-    width: 100%;
-    border-bottom: solid thin;
-}
-
-    .book-info:last-child {
-        border-bottom: none;
-    }
-
 /* Hide specified elements for anything smaller than desktop */
 @media (max-width: 1199.98px) {
     .hide-xl {
@@ -435,9 +425,6 @@ span.link-span {
 
 
 .border-thin {
-    /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
-    /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
-    /*box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;*/
     border: solid;
     border-width: thin;
     margin-left: -1px;

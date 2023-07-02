@@ -6,56 +6,37 @@
 }
 @section styles {
     <style>
-
-        .fixed {
-            position: fixed;
-            top: 3.5rem;
-            padding-top: 10px;
-            z-index: 2;
-        }
-
-        [data-bs-theme=dark] .fixed {
-            background: var(--bs-body-bg);
-        }
-
-        [data-bs-theme=light] .fixed {
-            background: var(--bg-theme);
-        }
-
-        .scroll-area {
-            position: relative;
-            top: 3.6rem;
-            z-index: 1;
-        }
-
-        @@media (min-width: 768px) {
-            .fixed {
-                top: 3.5rem;
-            }
-
-            .scroll-area {
-                top: 4.2rem;
-            }
-        }
-
-        .genre-table {
-            --thewidth: 300px;
+        .genre-container {
+            --thewidth: 30em;
             width: 100%;
             max-width: var(--thewidth);
             margin-left: auto;
             margin-right: auto;
         }
 
+        .fixed-headers {
+            max-width: var(--thewidth);
+        }
+
+        .genre-table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .genre-table th {
+                border-bottom: solid 2px;
+            }
+
             .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
-                width: 50px;
+                width: 10%;
             }
 
             .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
-                width: 195px;
+                width: 75%;
             }
 
             .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
-                width: 50px;
+                width: 10%;
             }
 
             .genre-table td:nth-child(3) {
@@ -63,18 +44,33 @@
             }
 
             .genre-table td:nth-child(4), .genre-table th:nth-child(4) {
-                width: 5px;
+                width: 5%;
                 text-align: right;
             }
 
-            .genre-table th {
-                border-bottom: solid 2px;
+
+        .scroll-area {
+            position: relative;
+            top: 3.8rem;
+            z-index: 1;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                top: 3.9rem;
             }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 4.2rem;
+            }
+        }
 
     </style>
 }
-<div class="genre-table">
-    <div class="fixed">
+<div class="genre-container">
+    <div class="fixed-headers">
         <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
         <table class="table table-sm genre-table mb-0">
@@ -94,7 +90,7 @@
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table id="tblGenres" style="width: 450px;" class="table table-sm table-striped genre-table">
+        <table id="tblGenres" class="table table-sm table-striped genre-table">
             @{
                 if (Model.genres is not null)
                 {

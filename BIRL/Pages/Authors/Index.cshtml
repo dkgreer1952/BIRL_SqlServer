@@ -15,22 +15,8 @@
             margin-right: auto;
         }
 
-        .fixed {
-            width: 100%;
+        .fixed-headers {
             max-width: var(--thewidth);
-            position: fixed;
-            top: 3.5rem;
-            padding-top: 10px;
-            padding-right: 5px;
-            z-index: 2;
-        }
-
-        [data-bs-theme=dark] .fixed {
-            background: var(--bs-body-bg);
-        }
-
-        [data-bs-theme=light] .fixed {
-            background: var(--bg-theme);
         }
 
         .scroll-area {
@@ -95,7 +81,7 @@
     </style>
 }
 <div class="authors-container">
-    <div class="fixed">
+    <div class="fixed-headers">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
             <div class="float-end">

@@ -7,53 +7,21 @@
 @section styles {
     <style>
 
-        .fixed {
-            position: fixed;
-            top: 3.6rem;
-            z-index: 2;
-            padding-top: 5px;
-        }
-
-        [data-bs-theme=dark] .fixed {
-            background: var(--bs-body-bg);
-        }
-
-        [data-bs-theme=light] .fixed {
-            background: var(--bg-theme);
-        }
-
-        .scroll-area {
-            position: relative;
-            top: 3.6rem;
-            z-index: 1;
-        }
-
-        @@media (min-width: 576px) {
-            .fixed {
-                top: 3.5rem;
-            }
-
-            .scroll-area {
-                top: 3.5rem;
-            }
-        }
-
-        @@media (min-width: 768px) {
-            .fixed {
-                top: 3.5rem;
-            }
-
-            .scroll-area {
-                top: 4.2rem;
-            }
-        }
-
-        .booklist {
-            --thewidth: 53em;
+        .booklist-container {
+            --thewidth: 50em;
             width: 100%;
             max-width: var(--thewidth);
             margin-left: auto;
             margin-right: auto;
+        }
+
+        .fixed-headers {
+            max-width: var(--thewidth);
+        }
+
+        .booklist {
+            width: 100%;
+            table-layout: fixed;
         }
 
             .booklist th {
@@ -61,31 +29,49 @@
             }
 
                 .booklist td:nth-child(1), .booklist th:nth-child(1) {
-                    width: 5em;
+                    width: 5%;
                 }
 
             .booklist td:nth-child(2), .booklist th:nth-child(2) {
-                width: 12em;
+                width: 15%;
             }
 
             .booklist td:nth-child(3), .booklist th:nth-child(3) {
-                width: 25em;
+                width: 65%;
             }
 
             .booklist td:nth-child(4), .booklist th:nth-child(4) {
-                width: 9em;
+                width: 10%;
                 text-align: right;
             }
 
             .booklist td:nth-child(5), .booklist th:nth-child(5) {
-                width: 2em;
+                width: 5%;
                 text-align: right;
             }
 
+        .scroll-area {
+            position: relative;
+            top: 3.8rem;
+            z-index: 1;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                top: 3.7rem;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 4.2rem;
+            }
+        }
+
     </style>
 }
-<div class="booklist">
-    <div class="fixed  border-primary ">
+<div class="booklist-container">
+    <div class="fixed-headers">
         <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumLists Booklists</span>
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fa-solid fa-clipboard-list"></i> Add Book List

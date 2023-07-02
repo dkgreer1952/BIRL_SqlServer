@@ -176,7 +176,7 @@
                 <div class="col">
                     <a style="text-decoration:none;" data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
                 </div>
-                <div class="col-auto">
+                <div class="col text-center">
                     @{
                         if (!string.IsNullOrEmpty(Model.FilterDescription))
                         {
@@ -188,8 +188,8 @@
                         }
                     }
                 </div>
-                <div class="col">
-                    <span id="btnSql" class="badge bg-info rounded-pill float-end" role="button" title="Show SQL">@Model.NumBooks Books</span>
+                <div class="col text-end">
+                    <span id="btnSql" class="badge bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks Books</span>
                 </div>
             </div>
         </div>

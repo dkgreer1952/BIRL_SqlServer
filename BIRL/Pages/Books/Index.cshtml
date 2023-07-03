@@ -155,46 +155,37 @@
     </style>
 }
 <div class="fixed-headers">
-    <form method="post" id="formSearch">
-        <div class="container-fluid fs-6">
-            <div class="row">
-                <div class="col">
-                    <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded my-1"><i class="fa-solid fa-book me-1"></i>Add Book</a>
-                    <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
-                </div>
-                <div class="col">
-                    <div class="row">
-                        <div class="col justify-content-end input-group input-group-sm flex-nowrap mt-2 mb-1">
-                            <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" />
-                            <button class="btn searchButton" asp-page-handler="Search" onclick="displayBusyIndicator();" title="Find"><i class="fa-solid fa-search"></i></button>
-                        </div>
-                        <input asp-page-handler="Export" type="image" class="col-auto ExcelButton hide-sm mt-2" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
+    <div class="clearfix">
+        <div class="float-end">
+            <form method="post" id="formSearch">
+                <div class="me-3 float-start">
+                    <div class="input-group input-group-sm flex-nowrap mt-2 mb-1">
+                        <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" />
+                        <button class="btn searchButton" asp-page-handler="Search" onclick="displayBusyIndicator();" title="Find"><i class="fa-solid fa-search"></i></button>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <a style="text-decoration:none;" data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
-                </div>
-                <div class="col text-center">
-                    @{
-                        if (!string.IsNullOrEmpty(Model.FilterDescription))
-                        {
-                            <span class="badge bg-info rounded-pill mt-1">@Model.FilterDescription</span>
-                        }
-                        else
-                        {
-                            <span class="hide-sm">Filter: @Model.CurrentFilter.GroupName@Model.CurrentFilter.FilterName</span>
-                        }
-                    }
-                </div>
-                <div class="col text-end">
-                    <span id="btnSql" class="badge bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks Books</span>
-                </div>
-            </div>
+                <input asp-page-handler="Export" type="image" class="ExcelButton hide-sm mt-2" ID="btnExcelExport" src="~/images/Excel.ico" style="height:32px; margin-left:10px;" title="Export to Excel" />
+                <input type="hidden" asp-for="sortOrder" />
+            </form>
         </div>
-        <input type="hidden" asp-for="sortOrder" />
-    </form>
+        <a asp-page="./Add" target="_blank" class="btn btn-primary btn-sm rounded my-1"><i class="fa-solid fa-book me-1"></i>Add Book</a>
+        <a asp-page="/Authors/Add" target="_blank" class="btn btn-primary btn-sm rounded hide-sm my-1"><i class="fa-solid fa-user-edit me-1"></i>Add Author</a>
+    </div>
+
+    <div class="clearfix text-center">
+        <a style="text-decoration:none; float:left;" data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
+        <span id="btnSql" class="badge bg-info rounded-pill float-end" role="button" title="Show SQL">@Model.NumBooks Books</span>
+        @{
+            if (!string.IsNullOrEmpty(Model.FilterDescription))
+            {
+                <span class="badge bg-info rounded-pill mt-1">@Model.FilterDescription</span>
+            }
+            else
+            {
+                <span class="hide-sm">Filter: @Model.CurrentFilter.GroupName@Model.CurrentFilter.FilterName</span>
+            }
+        }
+    </div>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
     <table class="table table-sm center book_headers mb-0">

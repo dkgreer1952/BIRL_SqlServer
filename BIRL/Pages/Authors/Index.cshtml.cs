@@ -5,11 +5,17 @@ namespace BIRL.Pages.Authors;
 
 public class AuthorItem
 {
+    private readonly int _truncLength = 400;
+    private string _description;
     public int AuthorId { get; set; }
     public string AuthorName { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }
-    public string Description { get; set; }
+    public string Description {
+        get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
+
+        set => _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
+    }
     public string Ownerid { get; set; }
     public int NumBooks { get; set; }
 }

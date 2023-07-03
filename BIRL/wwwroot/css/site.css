@@ -520,12 +520,19 @@ table caption {
 }
 
 .ExcelButton {
+    height: 24px;
     filter: brightness(85%);
 }
 
     .ExcelButton:hover {
         filter: brightness(100%);
     }
+
+@media (min-width: 768px) {
+    .ExcelButton {
+        height: 32px;
+    }
+}
 
 .searchButton {
     text-align: center;

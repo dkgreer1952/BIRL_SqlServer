@@ -1,0 +1,132 @@
+﻿@page
+@using System.Text;
+@model BIRL.Pages.Reports.BooksAndListsModel
+@{
+    ViewData["Title"] = "Books and Lists";
+}
+@section styles {
+    <style>
+        .books-lists-container {
+            --thewidth: 60em;
+            max-width: var(--thewidth);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fixed-headers {
+            max-width: var(--thewidth);
+        }
+
+        .scroll-area {
+            position: relative;
+            top: 4rem;
+            z-index: 1;
+        }
+
+        @@media (min-width: 576px) {
+            .scroll-area {
+                top: 4.8rem;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 5rem;
+            }
+        }
+
+        .books-lists {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .books-lists th {
+                border-bottom: solid 2px;
+            }
+
+                .books-lists td:nth-child(1), .books-lists th:nth-child(1) {
+                    width: 2%;
+                }
+
+                .books-lists td:nth-child(2), .books-lists th:nth-child(2) {
+                    width: 8%;
+                }
+
+                .books-lists td:nth-child(3), .books-lists th:nth-child(3) {
+                    width: 5%;
+                }
+
+                .books-lists td:nth-child(4), .books-lists th:nth-child(4) {
+                    width: 4%;
+                }
+
+                .books-lists td:nth-child(5), .books-lists th:nth-child(5) {
+                    width: 4%;
+                }
+
+                .books-lists td:nth-child(6), .books-lists th:nth-child(6) {
+                    width: 7%;
+                }
+
+    </style>
+}
+
+<div class="books-lists-container">
+    <div class="fixed-headers">
+        <h3 class="text-center text-primary">Books and Recently Added Lists<sup class="text-info" role="tooltip" style="cursor:help;" 
+            title="Lists shown were added either at book creation or most recent edit">?</sup></h3>
+
+        @{
+            var dBook = new Dictionary<string, string>
+        {
+        {"BookID", ""},
+        {"OwnerId", "" },
+        {"AuthorID", ""},
+        {"Genreid", ""}
+        };
+
+            StringBuilder EditTarget = new();
+        }
+        <table class="table table-sm books-lists mb-0">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th class="hide-sm">Author(s)</th>
+                <th class="hide-sm">CreateDate</th>
+                <th class="hide-sm">ModDate</th>
+                <th class="text-center">Lists</th>
+            </tr>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <table class="table table-sm table-striped books-lists">
+            @foreach (var book in Model.books)
+            {
+                dBook["BookID"] = book.BookId.ToString();
+                dBook["OwnerId"] = book.OwnerId;
+                dBook["AuthorID"] = "";
+                dBook["Genreid"] = "";
+
+                EditTarget.Clear();
+                EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
+
+                <tr>
+                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
+                    <td>@book.Title</td>
+                    <td class="hide-sm">@book.AuthorName</td>
+                    <td class="hide-sm">@Html.DisplayFor(item => book.Book_CreateDate)</td>
+                    <td class="hide-sm">@Html.DisplayFor(item => book.Book_Moddate)</td>
+                    <td>
+                        @foreach (var list in book.Book_List)
+                        {
+                            <div>
+                                @list.ListName<span class="float-end">@Html.DisplayFor(item => list.CreateDate)</span>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>

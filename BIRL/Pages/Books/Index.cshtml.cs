@@ -6,12 +6,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using BIRL.Pages.Reports;
 using System.Text.Json;
-using BIRL.Models;
 using BIRL_Lib;
 using Microsoft.Data.SqlClient;
-using NPOI.POIFS.Storage;
-using NPOI.OpenXmlFormats.Dml.Diagram;
-using System.Linq;
 
 namespace BIRL.Pages.Books;
 

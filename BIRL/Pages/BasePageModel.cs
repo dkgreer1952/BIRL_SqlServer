@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.CodeAnalysis.Options;
 using System.ComponentModel.DataAnnotations;
-using System.Data.Common;
 
 namespace BIRL.Pages;
 

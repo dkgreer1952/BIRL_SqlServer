@@ -1,7 +1,4 @@
-﻿using BIRL.Models;
-using Microsoft.CodeAnalysis.Options;
-
-namespace BIRL.Areas.Identity.Pages
+﻿namespace BIRL.Areas.Identity.Pages
 {
     public static class SeedUserData
     {

@@ -58,7 +58,7 @@ public class BooksByListsModel : BasePageModel
     #endregion
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        MinLists = _settings.ListsToReport;
+        //MinLists = _settings.ListsToReport;
     }
     public async Task<IActionResult> OnGetAsync()
     {

@@ -1,3 +1,6 @@
+using BIRL.Models;
+using BIRL.Pages.Reports;
+
 namespace BIRL.Pages.Booklists;
 
 public class ListReport
@@ -91,6 +94,27 @@ public class IndexModel : BasePageModel
         NumLists = booklists.Length;
 
         return Page();
+    }
+    public async Task<IActionResult> OnPostExportAsync()
+    {
+        //Build and return an Excel spreadsheet
+
+        if (DataOwner.Equals("All"))
+        {
+            ReportError("Select a specific user before exporting.");
+            return Page();
+        }
+        else
+        {
+            await OnGetAsync();
+
+            string header = "Booklists";
+
+            return File(Export.ExportExcel(booklists, header, User.Identity.Name),
+                Export.MIMETypes.Spreadsheet,
+                $"{header}.xlsx");
+
+        }
     }
 }
 

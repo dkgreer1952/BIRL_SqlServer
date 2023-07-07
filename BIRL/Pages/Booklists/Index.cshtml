@@ -72,7 +72,10 @@
 }
 <div class="booklist-container">
     <div class="fixed-headers">
-        <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumLists Booklists</span>
+        <form method="post">
+            <input asp-page-handler="Export" type="image" class="ExcelButton float-end hide-lg" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
+        </form>
+        <span class="badge bg-info rounded-pill float-end mt-2 me-2" style="">@Model.NumLists Booklists</span>
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fa-solid fa-clipboard-list"></i> Add Book List
         </a>

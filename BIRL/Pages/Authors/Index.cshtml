@@ -8,7 +8,7 @@
     <style>
 
         .authors-container {
-            --thewidth: 65em;
+            --thewidth: 70em;
             max-width: var(--thewidth);
             width: 100%;
             margin-left: auto;
@@ -27,13 +27,13 @@
 
         @@media (min-width: 576px) {
             .scroll-area {
-                top: 4rem;
+                top: 3.8rem;
             }
         }
 
         @@media (min-width: 768px) {
             .scroll-area {
-                top: 4.5rem;
+                top: 5.1rem;
             }
         }
 
@@ -122,11 +122,14 @@
                     <td class="hide-md">
                         <span class="badge bg-info rounded-pill">@Model.NumAuthors Authors</span>
                     </td>
-                    <td class="float-end">
+                    <td class="float-end mt-1 me-1">
                         <div class="input-group input-group-sm flex-nowrap">
                             <input asp-for="Search" type="search" autofocus spellcheck="false" class="form-control" style="flex:0 200px;" />
                             <button class="btn searchButton" onclick="displayBusyIndicator();" title="Find"><i class="fa-solid fa-search"></i></button>
                         </div>
+                    </td>
+                    <td>
+                        <input asp-page-handler="Export" type="image" class="ExcelButton hide-lg my-1" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
                     </td>
                 </tr>
             </table>

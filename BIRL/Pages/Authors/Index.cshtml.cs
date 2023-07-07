@@ -1,3 +1,4 @@
+using BIRL.Pages.Reports;
 using System.Data;
 using System.Text.RegularExpressions;
 
@@ -11,7 +12,8 @@ public class AuthorItem
     public string AuthorName { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }
-    public string Description {
+    public string Description 
+    {
         get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
 
         set => _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
@@ -182,6 +184,27 @@ public partial class AuthorsModel : BasePageModel
         NumAuthors = authors.Length;
 
         return Page();
+    }
+    public async Task<IActionResult> OnPostExportAsync()
+    {
+        //Build and return an Excel spreadsheet
+
+        if (DataOwner.Equals("All"))
+        {
+            ReportError("Select a specific user before exporting.");
+            return Page();
+        }
+        else
+        {
+            await OnGetAsync();
+
+            string header = "Authors";
+
+            return File(Export.ExportExcel(authors, header, User.Identity.Name),
+                Export.MIMETypes.Spreadsheet,
+                $"{header}.xlsx");
+
+        }
     }
 
 }

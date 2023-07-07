@@ -96,8 +96,9 @@
         </div>
         <div class="col-md text-center">
             <form method="post" id="theForm">
+                <input type="checkbox" asp-for="FetchAll" class="d-none" />
+                <input type="hidden" asp-for="sortOrder" />
                 <div class="text-primary py-1">
-                    <input type="checkbox" asp-for="FetchAll" class="d-none" />
                     <label style="white-space: nowrap;">
                         <span>Have</span>
                         <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">

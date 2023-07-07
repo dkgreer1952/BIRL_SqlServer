@@ -176,7 +176,7 @@ public partial class AuthorsModel : BasePageModel
         }
         else
         {
-            AuthorList = await qryAuthors.Take(_settings.AuthorsFetchSize).ToListAsync();
+            AuthorList = await qryAuthors.Take(_settings.FetchSize).ToListAsync();
         }
 
         authors = AuthorList.ToArray();

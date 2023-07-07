@@ -29,8 +29,7 @@ public class AppSettings
     public int BannerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
-    public int AuthorsFetchSize { get; set; }
-    public int ListsToReport { get; set; }
+    public int FetchSize { get; set; }
     public int SessionCacheTimeoutMins { get; set; }
 }
 

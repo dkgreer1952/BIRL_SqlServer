@@ -9,6 +9,7 @@ using NPOI.HSSF.UserModel;
 using Microsoft.Data.SqlClient;
 using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
+using BIRL.Pages.Genres;
 
 namespace BIRL.Pages.Reports;
 
@@ -1210,6 +1211,106 @@ public static class Export
         return outstream;
 
     }
+    public static MemoryStream ExportExcel(GenreReport[] genres, string Header, string user = "BIRL")
+    {
+        if (genres is null || genres.Length == 0)
+        {
+            //Nothing to export
+            return null;
+        }
+
+        //Build and return an Excel spreadsheet
+        XSSFWorkbook workbook = new();
+        var xmlProps = workbook.GetProperties();
+        var underlyingProps = xmlProps.ExtendedProperties.GetUnderlyingProperties();
+        underlyingProps.Application = "BIRL";
+        var coreProps = xmlProps.CoreProperties;
+        coreProps.Creator = user;
+
+        ISheet excelSheet = workbook.CreateSheet("Book Lists");
+
+        ICellStyle VertStyle = workbook.CreateCellStyle();
+        VertStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle rightStyle = workbook.CreateCellStyle();
+        rightStyle.Alignment = HorizontalAlignment.Right;
+        rightStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        ICellStyle WrapStyle = workbook.CreateCellStyle();
+        WrapStyle.WrapText = true;
+        WrapStyle.VerticalAlignment = VerticalAlignment.Top;
+
+        excelSheet.SetColumnWidth(0, 10 * 256);
+        excelSheet.SetColumnWidth(1, 20 * 256);
+        excelSheet.SetColumnWidth(2, 10 * 256);
+
+        ICell cell;
+
+        IRow HeaderRow = excelSheet.CreateRow(0);
+
+        cell = HeaderRow.CreateCell(0);
+        cell.SetCellValue("ID");
+        cell.CellStyle = rightStyle;
+
+        cell = HeaderRow.CreateCell(1);
+        cell.SetCellValue("Name");
+
+        cell = HeaderRow.CreateCell(2);
+        cell.SetCellValue("Books");
+        cell.CellStyle = rightStyle;
+
+        excelSheet.CreateFreezePane(1, 1);
+
+        int r = 1;
+
+        foreach (var item in genres)
+        {
+            IRow row = excelSheet.CreateRow(r);
+
+            ICell IDCell = row.CreateCell(0);
+            IDCell.SetCellValue(item.GenreId);
+            IDCell.CellStyle = rightStyle;
+
+            ICell NameCell = row.CreateCell(1);
+            NameCell.SetCellValue(item.GenreName);
+            NameCell.CellStyle = VertStyle;
+
+            ICell BooksCell = row.CreateCell(2);
+            BooksCell.SetCellValue(item.NumBooks);
+            BooksCell.CellStyle = rightStyle;
+
+            r++;
+        }
+
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
+        excelSheet.Footer.Right = DateTime.Now.ToString("g");
+
+        excelSheet.PrintSetup.Landscape = false; //Must be set before RepeatingRows
+        excelSheet.RepeatingRows = new NPOI.SS.Util.CellRangeAddress(0, 0, 0, 3);
+
+        excelSheet.SetMargin(MarginType.LeftMargin, 0.25);
+        excelSheet.SetMargin(MarginType.RightMargin, 0.25);
+        excelSheet.SetMargin(MarginType.TopMargin, 0.75);
+        excelSheet.SetMargin(MarginType.BottomMargin, 0.75);
+
+        var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
+        printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
+
+        workbook.SetPrintArea(0, 0, 2, 0, r);
+
+        MemoryStream memory = new();
+
+        workbook.Write(memory);  //memory stream is closed by the Write
+
+        //So, we must create a new stream for output or else an exception will be thrown
+        MemoryStream outstream = new(memory.ToArray());
+        memory.Dispose();
+
+        return outstream;
+
+    }
+
 }
 
 public class AuthorsExport

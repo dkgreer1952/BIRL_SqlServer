@@ -71,7 +71,10 @@
 }
 <div class="genre-container">
     <div class="fixed-headers">
-        <span class="badge bg-info rounded-pill mt-1 float-end">@Model.NumGenres Genres</span>
+        <form method="post">
+            <input asp-page-handler="Export" type="image" class="ExcelButton float-end hide-lg" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
+        </form>
+        <span class="badge bg-info rounded-pill float-end mt-2 me-2">@Model.NumGenres Genres</span>
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme me-1"></i>Add Genre</a>
         <table class="table table-sm genre-table mb-0">
             <tr>

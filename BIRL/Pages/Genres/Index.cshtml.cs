@@ -1,3 +1,5 @@
+using BIRL.Pages.Reports;
+
 namespace BIRL.Pages.Genres;
 
 public class GenreReport
@@ -83,4 +85,26 @@ public class IndexModel : BasePageModel
 
         return Page();
     }
+    public async Task<IActionResult> OnPostExportAsync()
+    {
+        //Build and return an Excel spreadsheet
+
+        if (DataOwner.Equals("All"))
+        {
+            ReportError("Select a specific user before exporting.");
+            return Page();
+        }
+        else
+        {
+            await OnGetAsync();
+
+            string header = "Genres";
+
+            return File(Export.ExportExcel(genres, header, User.Identity.Name),
+                Export.MIMETypes.Spreadsheet,
+                $"{header}.xlsx");
+
+        }
+    }
+
 }

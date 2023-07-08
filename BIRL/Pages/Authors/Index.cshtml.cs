@@ -12,7 +12,7 @@ public class AuthorItem
     public string AuthorName { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }
-    public string Description 
+    public string Description
     {
         get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
 
@@ -67,17 +67,12 @@ public partial class AuthorsModel : BasePageModel
     public bool chkRefs { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public int MinBooks { get; set; }
+    public int? MinBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public int MaxBooks { get; set; }
+    public int? MaxBooks { get; set; }
 
     public AuthorItem[] authors;
-
-    public async Task<IActionResult> OnPostAsync()
-    {
-        return await OnGetAsync();
-    }
 
     [GeneratedRegex(
     @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\])         # Find all references
@@ -93,7 +88,7 @@ public partial class AuthorsModel : BasePageModel
     {
         //Define default query
         IQueryable<AuthorItem> qryAuthors = from a in _context.Authors.AsNoTracking()
-                                                orderby a.Moddate descending
+                                            orderby a.Moddate descending
                                             select new AuthorItem
                                             {
                                                 AuthorId = a.AuthorId,
@@ -115,12 +110,12 @@ public partial class AuthorsModel : BasePageModel
             qryAuthors = qryAuthors.Where(s => s.AuthorName.Contains(Search));
         }
 
-        if (MinBooks > 0)
+        if (MinBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks >= MinBooks);
         }
 
-        if (MaxBooks > 0 && MaxBooks >= MinBooks)
+        if (MaxBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }
@@ -185,6 +180,11 @@ public partial class AuthorsModel : BasePageModel
 
         return Page();
     }
+    public async Task<IActionResult> OnPostAsync()
+    {
+        chkAll = true;
+        return await OnGetAsync();
+    }
     public async Task<IActionResult> OnPostExportAsync()
     {
         //Build and return an Excel spreadsheet
@@ -196,6 +196,8 @@ public partial class AuthorsModel : BasePageModel
         }
         else
         {
+            chkAll = true;
+
             await OnGetAsync();
 
             string header = "Authors";

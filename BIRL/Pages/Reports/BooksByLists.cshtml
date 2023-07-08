@@ -1,4 +1,4 @@
-﻿@page 
+﻿@page
 @model BIRL.Pages.Reports.BooksByListsModel
 @{
     ViewData["Title"] = "Books by Lists";
@@ -8,7 +8,7 @@
     <style>
 
         .the-table {
-            --table-width: 59em; /* Sum of column widths*/
+            --table-width: 65em; /* Sum of column widths*/
             max-width: var(--table-width);
             width: 100%;
             margin-left: auto;
@@ -27,35 +27,35 @@
                     width: 3em;
                 }
 
-            .the-table td:nth-child(2), .the-table th:nth-child(2) {
-                width: 10em;
-            }
+                .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                    width: 10em;
+                }
 
-            .the-table td:nth-child(3), .the-table th:nth-child(3) {
-                width: 8em;
-            }
+                .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                    width: 8em;
+                }
 
-            .the-table td:nth-child(4), .the-table th:nth-child(4) {
-                width: 5em;
-                text-align: center;
-            }
+                .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                    width: 5em;
+                    text-align: center;
+                }
 
-            .the-table td:nth-child(5), .the-table th:nth-child(5) {
-                width: 4em;
-                text-align: right;
-                padding-right: 2em;
-            }
+                .the-table td:nth-child(5), .the-table th:nth-child(5) {
+                    width: 4em;
+                    text-align: right;
+                    padding-right: 2em;
+                }
 
 
-            .the-table td:nth-child(6), .the-table th:nth-child(6) {
-                width: 5em;
-                text-align: center;
-            }
+                .the-table td:nth-child(6), .the-table th:nth-child(6) {
+                    width: 5em;
+                    text-align: center;
+                }
 
-            .the-table td:nth-child(7), .the-table th:nth-child(7) {
-                width: 5em;
-                text-align: center;
-            }
+                .the-table td:nth-child(7), .the-table th:nth-child(7) {
+                    width: 5em;
+                    text-align: center;
+                }
 
 
         .row {
@@ -99,18 +99,19 @@
                 <input type="checkbox" asp-for="FetchAll" class="d-none" />
                 <input type="hidden" asp-for="sortOrder" />
                 <div class="text-primary py-1">
-                    <label style="white-space: nowrap;">
+                    <label class="hide-sm" style="white-space: nowrap;">
                         <span>Have</span>
                         <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
                         </select>
                     </label>
-                    <label style="white-space: nowrap;">
+                    <label class="hide-sm" style="white-space: nowrap;">
                         <span>Read</span>
                         <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
                         </select>
                     </label>
-                    <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MinLists" />
-                    <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded nospinner" style="width:4em; display:inline;" title="MaxLists" />
+                    <span>Lists </span>
+                    <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded nospinner d-inline" style="width:4em;" placeholder="Min"/>
+                    <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded nospinner d-inline" style="width:4em;" placeholder="Max" />
                     <button type="submit" onclick="displayBusyIndicator();" class="btn btn-primary btn-sm rounded ms-1"
                             title="Search">
                         <i class="fa-solid fa-magnifying-glass"></i>

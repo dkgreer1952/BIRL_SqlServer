@@ -86,7 +86,7 @@
     <div class="fixed-headers">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
-            <input type="checkbox" class="d-none" asp-for="chkAll" />
+            <input type="checkbox" class="d-none" asp-for="FetchAll" />
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner";
             }
@@ -136,7 +136,7 @@
                     var d1 = new Dictionary<string, string>
                 {
                 {"sortOrder", ""},
-                {"chkAll", Model.chkAll.ToString()},
+                {"FetchAll", Model.FetchAll.ToString()},
                 {"chkRefs", Model.chkRefs.ToString()},
                 {"MinBooks", Model.MinBooks.ToString()},
                 {"MaxBooks", Model.MaxBooks.ToString()},

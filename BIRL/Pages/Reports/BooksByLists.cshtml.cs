@@ -9,6 +9,7 @@ public enum HaveReadType
 
 public class BooksByListsModel : BasePageModel
 {
+    #region Properties
     static public class ColSort
     {
         public const string BookID_Asc_Sort = "BookID_Asc_Sort";
@@ -27,7 +28,6 @@ public class BooksByListsModel : BasePageModel
         public const string Read_Desc_Sort = "Read_Desc_Sort";
     }
 
-    #region Properties
     [BindProperty(SupportsGet = true)]
     public HaveReadType HaveType { get; set; }
 

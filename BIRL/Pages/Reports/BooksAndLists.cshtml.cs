@@ -1,3 +1,4 @@
+using BIRL.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages.Reports
@@ -39,11 +40,14 @@ namespace BIRL.Pages.Reports
 
         public List<BooksAndLists> books;
 
-        [BindProperty (SupportsGet = true)]
+        [BindProperty(SupportsGet = true)]
         public DateTime? CreateDate { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public DateTime? ModDate { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public bool chkAllLists { get; set; }
 
         public void OnGet()
         {
@@ -61,11 +65,11 @@ namespace BIRL.Pages.Reports
                                                      Book_Moddate = b.Moddate
                                                  };
 
-            if(CreateDate.HasValue)
+            if (CreateDate.HasValue)
             {
                 qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date == CreateDate.Value.Date);
             }
-            else if(ModDate.HasValue)
+            else if (ModDate.HasValue)
             {
                 qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate.Value.Date);
             }
@@ -88,9 +92,24 @@ namespace BIRL.Pages.Reports
 
             foreach (var book in books)
             {
-                foreach (var list in lists
-                    .Where(l => l.BookId == book.BookId &&  (l.CreateDate == book.Book_CreateDate || l.CreateDate == book.Book_Moddate))
-                    .OrderBy(l => l.CreateDate).ToList())
+                List<BooksListsLink> BookLists;
+
+                if (!chkAllLists)
+                {
+                    BookLists = lists
+                        .Where(l => l.BookId == book.BookId && (l.CreateDate == book.Book_CreateDate || l.CreateDate == book.Book_Moddate))
+                        .OrderBy(l => l.CreateDate)
+                        .ToList();
+                }
+                else
+                {
+                    BookLists = lists
+                        .Where(l => l.BookId == book.BookId)
+                        .OrderBy(l => l.CreateDate)
+                        .ToList();
+                }
+
+                foreach (var list in BookLists)
                 {
                     book.Book_List.Add(new BookList
                     {
@@ -101,6 +120,10 @@ namespace BIRL.Pages.Reports
                     });
                 }
             }
+        }
+        public void OnPost()
+        {
+            OnGet();
         }
     }
 }

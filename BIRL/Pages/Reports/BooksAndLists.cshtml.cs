@@ -97,7 +97,7 @@ namespace BIRL.Pages.Reports
                 if (!chkAllLists)
                 {
                     BookLists = lists
-                        .Where(l => l.BookId == book.BookId && (l.CreateDate == book.Book_CreateDate || l.CreateDate == book.Book_Moddate))
+                        .Where(l => l.BookId == book.BookId && (book.Book_Moddate - l.CreateDate).Value.Days <= 30)
                         .OrderBy(l => l.CreateDate)
                         .ToList();
                 }

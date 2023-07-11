@@ -583,7 +583,7 @@ public partial class BooksModel : BasePageModel
             int i = 0;
             foreach (var genre in DelimitedItems)
             {
-                Query.cmdParams.Add(new($"@genreName_{i}", genre.Replace("'", "''")));
+                Query.cmdParams.Add(new($"@genreName_{i}", genre));
 
                 result.Append("\tselect bookid from BOOKSGENRELINK\n" +
                     $"\twhere genreid=(select genreid from genres " +
@@ -616,7 +616,7 @@ public partial class BooksModel : BasePageModel
             int i = 0;
             foreach (var genre in DelimitedItems)
             {
-                Query.cmdParams.Add(new($"@genreName_{i}", genre.Replace("'", "''")));
+                Query.cmdParams.Add(new($"@genreName_{i}", genre));
 
                 if (i > 0)
                     result.Append(',');
@@ -646,7 +646,7 @@ public partial class BooksModel : BasePageModel
             int i = 0;
             foreach (var genre in DelimitedItems)
             {
-                Query.cmdParams.Add(new($"@genreName_{i}", genre.Replace("'", "''")));
+                Query.cmdParams.Add(new($"@genreName_{i}", genre));
 
                 if (i > 0)
                     result.Append(',');
@@ -811,8 +811,6 @@ public partial class BooksModel : BasePageModel
 
                     searchBuilder.Clear();
                     searchBuilder.Append(search);
-
-                    searchBuilder.Replace("'", "''");
 
                     Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
 

@@ -128,7 +128,7 @@
                         @foreach (var list in book.Book_List)
                         {
                             <div>
-                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@list.ListName</span>
+                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true" data-bs-custom-class="theme-tooltip">@list.ListName</span>
                                 <a class="float-end" asp-page="./BooksAndLists" asp-route-ModDate="@list.CreateDate" target="_blank" title="Books modified on this day">@Html.DisplayFor(item => list.CreateDate)</a>
                             </div>
                         }

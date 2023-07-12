@@ -128,7 +128,8 @@
                         @foreach (var list in book.Book_List)
                         {
                             <div>
-                                @list.ListName<span class="float-end">@Html.DisplayFor(item => list.CreateDate)</span>
+                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@list.ListName</span>
+                                <a class="float-end" asp-page="./BooksAndLists" asp-route-ModDate="@list.CreateDate" target="_blank" title="Books modified on this day">@Html.DisplayFor(item => list.CreateDate)</a>
                             </div>
                         }
                     </td>
@@ -138,10 +139,30 @@
     </div>
 </div>
 @section Scripts {
+
     <script>
+
+        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+
         function Submit() {
             //alert('clicked');
             $('#theForm').submit();
         }
+
+        $(document).ready(function () {
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        });
+
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data;
+            switch (data.type) {
+                case '@DataItems.DataOwner':
+                case '@DataItems.Author':
+                case '@DataItems.Booklist':
+                case '@DataItems.Book': location.reload(); break;
+                default:
+            };
+        };
+
     </script>
 }

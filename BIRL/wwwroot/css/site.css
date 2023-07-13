@@ -556,7 +556,7 @@ table caption {
 
 /* Tooltip color customizations */
 
-[data-bs-theme=light] .theme-tooltip {
+[data-bs-theme=light] .tooltip {
     --bs-tooltip-bg: var(--thumb-theme);
 }
 

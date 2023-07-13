@@ -74,7 +74,8 @@
 
 <div class="books-lists-container">
     <div class="fixed-headers">
-        <h3 class="text-center text-primary">Books and Recently Added Lists<sup class="text-info" role="tooltip" style="cursor:help;"
+        <h3 class="text-center text-primary">
+            Books and Recently Added Lists<sup class="text-info" role="tooltip" style="cursor:help;"
                                                title="Lists shown were added in the 30 days since the last book edit, unless All Lists is turned on">?</sup>
         </h3>
         <form method="post" id="theForm">
@@ -128,7 +129,7 @@
                         @foreach (var list in book.Book_List)
                         {
                             <div>
-                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true" data-bs-custom-class="theme-tooltip">@list.ListName</span>
+                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true" data-bs-container="td">@list.ListName</span>
                                 <a class="float-end" asp-page="./BooksAndLists" asp-route-ModDate="@list.CreateDate" target="_blank" title="Books modified on this day">@Html.DisplayFor(item => list.CreateDate)</a>
                             </div>
                         }

@@ -324,7 +324,7 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@book.Title</span>
+                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" >@book.Title</span>
                                     }
                                     else
                                     {
@@ -445,7 +445,7 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         if (Model.chkQueries)
                                         {
-                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-custom-class="theme-tooltip">@filter.Description</button>
+                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right" >@filter.Description</button>
                                         }
                                         else
                                         {

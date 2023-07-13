@@ -221,7 +221,7 @@
                                                         string placeholder = list.Added ? "Added" : string.Empty;
                                                     }
                                                     <td style="width:200px;">
-                                                        <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true">@list.ListName</span>
+                                                        <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" >@list.ListName</span>
                                                         <input type="hidden" asp-for="AssignedLists[l].Listid" value="@list.Listid" />
                                                         <input type="hidden" asp-for="AssignedLists[l].ListName" value="@list.ListName" />
                                                         <input type="hidden" asp-for="AssignedLists[l].Description" value="@list.Description">

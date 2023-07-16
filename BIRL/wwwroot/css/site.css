@@ -47,7 +47,14 @@ input[type=number].nospinner {
 /* End spinner customization */
 
 .form-floating > .form-label {
-    overflow: unset;
+    overflow: unset; /* Prevent floating labels from truncating and displaying ellipses */
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-control-plaintext ~ label,
+.form-floating > .form-select ~ label {
+    color: rgba(var(--bs-body-color-rgb), 0.85); /* Override Bootstrap to make floating labels just a shade darker */
 }
 
 /* This is to ensure proper rendering of Font Awesome icons */

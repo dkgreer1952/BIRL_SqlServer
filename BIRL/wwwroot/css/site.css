@@ -46,6 +46,9 @@ input[type=number].nospinner {
 
 /* End spinner customization */
 
+.form-floating > .form-label {
+    overflow: unset;
+}
 
 /* This is to ensure proper rendering of Font Awesome icons */
 .icon::before {

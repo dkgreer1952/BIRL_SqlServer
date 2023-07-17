@@ -4,39 +4,29 @@
     ViewData["Title"] = "Delete Book";
 }
 <partial name="_BasePagePartial" />
-<div>
+<div style="width: 400px; margin-left: auto; margin-right: auto;">
     <h2 style="text-align:center;">Confirm delete book</h2>
     <form method="post">
-        <table align="center" style="width:500px">
-            <tr>
-                <td class="left-style" style="width:30%;">BookID:</td>
-                <td>
-                    <input asp-for="book.BookId" readonly="readonly" class="form-control rounded" style="width:100px; display:inline;" />
-                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                    {
-                        <input asp-for="book.OwnerId" readonly="readonly" class="text-body-secondary form-control rounded" style="width:200px;  display:inline;" />
-                    }
-                    else
-                    {
-                        <input type="hidden" asp-for="book.OwnerId" />
-                    }
-                </td>
-            </tr>
-            <tr>
-                <td class="left-style">Title:</td>
-                <td>
-                    <textarea class="form-control form-control-sm rounded" tabindex="1" readonly="readonly" asp-for="book.Title" rows="2" style="width:300px;"></textarea>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" style="text-align: center;">
-                    <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
-                        <span class="btn-delete">Delete</span>
-                    </button>
-                    <span tabindex="6"  onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-                </td>
-            </tr>
-        </table>
+        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+        {
+            <span>Ownerid: </span>
+            <input asp-for="book.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
+        }
+        else
+        {
+            <input type="hidden" asp-for="book.OwnerId" />
+        }
+        <span>Bookid: </span>
+        <input asp-for="book.BookId" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px; display:inline;" />
+        <div>
+            Title:
+            <p style="white-space:pre-line">@Model.book.Title</p>
+        </div>
+
+        <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
+            <span class="btn-delete">Delete</span>
+        </button>
+        <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
     </form>
 </div>
 @section Scripts {

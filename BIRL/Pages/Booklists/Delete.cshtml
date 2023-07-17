@@ -8,21 +8,15 @@
 <partial name="_BasePagePartial" />
 <div>
     <h2 class="text-center">Confirm Delete Booklist</h2>
-    <div style="max-width:400px;" class="center">
+    <div style="max-width:450px;" class="center">
         <form method="post">
             <div class="row">
                 <div class="col">
-                    <div class="form-floating mb-1">
-                        <input asp-for="booklist.ListId" readonly="readonly" class="@elementclass text-body-secondary" style="width:100px;" />
-                        <label asp-for="booklist.ListId" class="@labelclass"></label>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="form-floating mb-1">
+                    <div class="mb-1">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
-                            <input asp-for="booklist.OwnerId" readonly="readonly" class="@elementclass" style="width:150px;" />
-                            <label asp-for="booklist.OwnerId" class="@labelclass"></label>
+                            <label asp-for="booklist.OwnerId" class="@labelclass me-1"></label>
+                            <input asp-for="booklist.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
                         }
                         else
                         {
@@ -30,18 +24,24 @@
                         }
                     </div>
                 </div>
+                <div class="col">
+                    <div class="mb-1">
+                        <label asp-for="booklist.ListId" class="@labelclass me-1"></label>
+                        <input asp-for="booklist.ListId" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px;" />
+                    </div>
+                </div>
             </div>
-            <div class="form-floating mb-1">
-                <input asp-for="booklist.ListName" readonly="readonly" class="@elementclass" style="width:100px;" />
-                <label asp-for="booklist.ListName" class="@labelclass"></label>
+            <div class="mb-1">
+                <label asp-for="booklist.ListName" class="@labelclass me-1"></label>
+                <input asp-for="booklist.ListName" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px;" />
             </div>
-            <div class="form-floating mb-1">
-                <input readonly="readonly" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="max-width:400px;" class="@elementclass" />
-                <label asp-for="booklist.Description" class="@labelclass"></label>
+            <div class="mb-1">
+                <label asp-for="booklist.Description" class="@labelclass me-1"></label>
+                <input readonly="readonly" oninput="setDirty();" asp-for="booklist.Description" maxlength="255" style="max-width:400px;" class="d-inline form-control-plaintext" />
             </div>
             <div class="mt-2">
-                <button tabindex="4" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
-                    <span class="btn-delete">Delete</span>
+                <button tabindex="4" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2">
+                    Delete
                 </button>
                 <span tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             </div>

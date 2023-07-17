@@ -8,32 +8,28 @@
 <partial name="_BasePagePartial" />
 <div>
     <h2 class="text-center">Confirm Delete Genre</h2>
-    <div style="max-width:350px;" class="center">
+    <div style="max-width:550px;" class="center">
         <form method="post">
-            <div class="row">
+            <div class="row row-cols-auto">
                 <div class="col">
-                    <div class="form-floating mb-1">
-                        <input asp-for="genre.GenreId" readonly="readonly oninput="setDirty();" maxlength="25" style="width:100px;" class="@elementclass" />
-                        <label asp-for="genre.GenreId" class="@labelclass"></label>
-                    </div>
+                    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                    {
+                        <label asp-for="genre.OwnerId" class="@labelclass me-1"></label>
+                        <input asp-for="genre.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="genre.OwnerId" />
+                    }
                 </div>
                 <div class="col">
-                    <div class="form-floating mb-1">
-                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                        {
-                            <input asp-for="genre.OwnerId" readonly="readonly" class="@elementclass text-body-secondary" style="width:150px;" />
-                            <label asp-for="genre.OwnerId" class="@labelclass"></label>
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="genre.OwnerId" />
-                        }
-                    </div>
+                    <label asp-for="genre.GenreId" class="@labelclass me-1"></label>
+                    <input asp-for="genre.GenreId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
                 </div>
             </div>
-            <div class="form-floating mb-1">
-                <input asp-for="genre.GenreName" readonly="readonly oninput="setDirty();" maxlength="25" style="max-width:220px;" class="@elementclass" />
-                <label asp-for="genre.GenreName" class="@labelclass"></label>
+            <div class="mb-1">
+                <label asp-for="genre.GenreName" class="@labelclass me-1"></label>
+                <input asp-for="genre.GenreName" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
             </div>
             <div class="mt-2">
                 <button tabindex="2" onclick="Save();" class="btn btn-danger btn-sm btn-delete rounded me-2">

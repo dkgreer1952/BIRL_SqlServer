@@ -10,11 +10,11 @@
     <div style="max-width:400px;" class="center">
         <form method="post">
             <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
-            <div class="form-floating mb-1">
+            <div class="mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
-                    <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="@elementclass text-body-secondary" />
-                    <label asp-for="genre.OwnerId" class="@labelclass"></label>
+                    <label asp-for="genre.OwnerId" class="@labelclass me-1"></label>
+                    <input asp-for="genre.OwnerId" readonly="readonly" style="width:200px;" class="d-inline form-control-plaintext" />
                 }
                 else
                 {

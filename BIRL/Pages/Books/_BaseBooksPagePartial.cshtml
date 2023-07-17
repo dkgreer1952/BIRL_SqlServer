@@ -50,7 +50,7 @@
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
                             <label asp-for="Book.OwnerId" class="@labelclass me-1"></label>
-                            <input asp-for="Book.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:200px;" />
+                            <input asp-for="Book.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
                         }
                         else
                         {
@@ -59,7 +59,7 @@
                         @if (Model.Mode.Equals("Edit"))
                         {
                             <label asp-for="Book.BookId" class="@labelclass me-1"></label>
-                            <input style="width:100px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="d-inline form-control-plaintext" />
+                            <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="d-inline form-control-plaintext" />
                         }
 
                         <div class="form-floating">

@@ -267,7 +267,7 @@ input[type="submit"]:hover, input[type="submit"]:focus, input[type="submit"]:act
 
 .btn-cancel:before {
     font: var(--fa-font-solid);
-    content: "\f0e2";
+    content: "\f057";
     font-size: larger;
     padding-right: 3px;
 }

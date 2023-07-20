@@ -50,6 +50,9 @@
 
     </style>
 }
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+</div>
 
 <div>
     <form method="post">
@@ -123,7 +126,7 @@
                                         }
                                         else
                                         {
-                                            <a class="btn-trash float-end" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"></a>
+                                            <a class="float-end" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon"><use href="#trash"></use></svg></a>
                                             <div class="input-group input-group-sm flex-nowrap w-75 mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" value="@Model.Groups[g].SortOrder" min="1" oninput="setDirty();" class="form-control rounded" style="flex:0 60px;">
@@ -184,7 +187,7 @@
                                                             }
                                                             <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query" class="text-danger"></span>
                                                         </td>
-                                                        <td><button class="btn-trash ms-2" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="setLeaving();"></button></td>
+                                                        <td><button class="btn-trash ms-2" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button></td>
                                                     </tr>
                                                 }
                                             }

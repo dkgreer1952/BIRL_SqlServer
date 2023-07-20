@@ -70,6 +70,11 @@
 
     </style>
 }
+
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+</div>
+
 <div class="booklist-container">
     <div class="fixed-headers">
         <form method="post">
@@ -138,7 +143,7 @@
                             <td>
                                 <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                             </td>
-                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"></a></td>
+                            <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
                         </tr>
                     }
                 }

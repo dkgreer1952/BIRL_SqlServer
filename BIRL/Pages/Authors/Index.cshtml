@@ -86,6 +86,12 @@
 
     </style>
 }
+
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+    <i id="wiki" class="fa-brands fa-wikipedia-w fa-fw"></i>
+</div>
+
 <div class="authors-container">
     <div class="fixed-headers">
         <form method="post" id="theForm">
@@ -220,7 +226,7 @@
                                 </td>
                                 <td>
                                     <div class="clearfix">
-                                        <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                        <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="btn-wiki"><use href="#wiki"></use></svg></span>
                                         @author.AuthorName
                                     </div>
                                 </td>
@@ -230,7 +236,7 @@
                                 <td>
                                     <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
                                 </td>
-                                <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"></a></td>
+                                <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
                             </tr>
                         }
                     }

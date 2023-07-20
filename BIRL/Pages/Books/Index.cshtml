@@ -164,7 +164,7 @@
                         <button class="btn searchButton" asp-page-handler="Search" onclick="displayBusyIndicator();" title="Find"><i class="fa-solid fa-search"></i></button>
                     </div>
                 </div>
-                <input asp-page-handler="Export" type="image" class="ExcelButton hide-lg my-1" ID="btnExcelExport" src="~/images/Excel.ico"  title="Export to Excel" />
+                <input asp-page-handler="Export" type="image" class="ExcelButton hide-lg my-1" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
                 <input type="hidden" asp-for="sortOrder" />
             </form>
         </div>
@@ -188,6 +188,10 @@
     </div>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
+    <div class="d-none">
+        <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+        <i id="wiki" class="fa-brands fa-wikipedia-w fa-fw"></i>
+    </div>
     <table class="table table-sm center book_headers mb-0">
         <thead>
             @{
@@ -324,7 +328,7 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right" >@book.Title</span>
+                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right">@book.Title</span>
                                     }
                                     else
                                     {
@@ -342,7 +346,7 @@
                                         dBook["AuthorID"] = author.AuthorID.ToString();
                                         dBook["Genreid"] = "";
                                         <div class="clearfix">
-                                            <span class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"></span>
+                                            <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="btn-wiki"><use href="#wiki"></use></svg></span>
                                             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
                                         </div>
                                     }
@@ -397,7 +401,7 @@
                                 dBook["AuthorID"] = "";
                                 dBook["Genreid"] = "";
                             }
-                            <td><a class="btn-trash" asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                            <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
                         </tr>
                     }
                 }
@@ -445,7 +449,7 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         if (Model.chkQueries)
                                         {
-                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right" >@filter.Description</button>
+                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {

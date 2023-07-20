@@ -59,13 +59,13 @@
                 width: 25px;
             }
 
-
-        /*        thead th a, tbody td a {
-                            color: inherit;
-                        }
-                */
     </style>
 }
+
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+</div>
+
     <div class="text-center">
         <h2>User Administration</h2>
 
@@ -91,7 +91,7 @@
                             <td>
                                 @if (user.UserName != User.Identity.Name) //Can't delete yourself
                                 {
-                                    <a class="btn-trash" asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"></a>
+                                    <a asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"><svg class="icon"><use href="#trash"></use></svg></a>
                                 }
                             </td>
                         </tr>

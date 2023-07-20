@@ -77,6 +77,10 @@
 
     </style>
 }
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+</div>
+
 <div class="fixed-headers">
     <h3 class="text-center text-primary">Possible Duplicate Titles Report</h3>
     <table class="table table-sm table-borderless the-table  mb-0">
@@ -123,7 +127,7 @@
                         <td class="hide-sm">@item.Edition</td>
                         <td class="hide-sm">@item.Firstpublished</td>
                         <td class="hide-md">@Html.DisplayFor(d => @item.Acquired)</td>
-                        <td><a class="btn-trash" asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"></a></td>
+                        <td><a asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
                     </tr>
 
                     lastTitle.Clear();

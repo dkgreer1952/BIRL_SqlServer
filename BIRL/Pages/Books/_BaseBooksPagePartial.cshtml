@@ -3,6 +3,10 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
 }
+<div class="d-none">
+    <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
+</div>
+
 <div>
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
@@ -157,7 +161,7 @@
                                                         <input type="hidden" asp-for="AssignedAuthors[a].AuthorName" value="@author.AuthorName" />
                                                         <input type="hidden" asp-for="AssignedAuthors[a].OwnerId" value="@author.OwnerId" />
                                                     </td>
-                                                    <td><button class="btn-trash" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn-trash" asp-page-handler="UnassignAuthor" asp-route-id="@author.AuthorId" title="Unassign this author" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button></td>
                                                 </tr>
                                                 a++;
                                             }
@@ -225,7 +229,7 @@
                                                         <input type="hidden" asp-for="AssignedLists[l].Added" value="@list.Added" />
                                                     </td>
                                                     <td style="width:150px;"><input type="number" min="0" asp-for="AssignedLists[l].Rank" class="form-control form-control-sm rounded nospinner" style="width:75px;" placeholder="@placeholder" oninput="setDirty();" value="@list.Rank" /></td>
-                                                    <td><button class="btn-trash" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn-trash" asp-page-handler="UnassignList" asp-route-id="@list.Listid" title="Unassign this list" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button></td>
                                                 </tr>
                                                 l++;
                                             }
@@ -260,7 +264,7 @@
                                                         <input type="hidden" asp-for="AssignedGenres[g].GenreName" value="@genre.GenreName" />
                                                         <input type="hidden" asp-for="AssignedGenres[g].OwnerId" value="@genre.OwnerId" />
                                                     </td>
-                                                    <td><button class="btn-trash" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"></button></td>
+                                                    <td><button class="btn-trash" asp-page-handler="UnassignGenre" asp-route-id="@genre.GenreId" title="Unassign this genre" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button></td>
                                                 </tr>
                                                 g++;
                                             }

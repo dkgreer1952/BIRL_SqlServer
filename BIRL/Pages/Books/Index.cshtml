@@ -189,8 +189,12 @@
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
     <div class="d-none">
-        <i id="trash" class="fa-solid fa-trash-can fa-fw text-danger"></i>
-        <i id="wiki" class="fa-brands fa-wikipedia-w fa-fw"></i>
+        <svg id="trash" fill=var(--bs-danger)>
+            <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
+        </svg>
+        <svg id="wiki">
+            <use href="/lib/fonts/sprites/brands.svg#wikipedia-w"></use>
+        </svg>
     </div>
     <table class="table table-sm center book_headers mb-0">
         <thead>
@@ -346,7 +350,7 @@
                                         dBook["AuthorID"] = author.AuthorID.ToString();
                                         dBook["Genreid"] = "";
                                         <div class="clearfix">
-                                            <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="btn-wiki"><use href="#wiki"></use></svg></span>
+                                            <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon btn-wiki"><use href="#wiki"></use></svg></span>
                                             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
                                         </div>
                                     }

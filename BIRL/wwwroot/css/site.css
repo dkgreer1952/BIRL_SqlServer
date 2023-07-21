@@ -412,7 +412,6 @@ span.link-span {
 }
 
 .btn-wiki {
-    cursor: pointer;
     width: 1.2em;
     height: 1.2em;
     line-height: 100%;
@@ -421,30 +420,15 @@ span.link-span {
 
     .btn-wiki:hover {
         color: var(--bs-link-hover-color);
-        -o-transform: scale(1.2);
-        -moz-transform: scale(1.2);
-        -webkit-transform: scale(1.2);
-        -ms-transform: scale(1.2);
-        transform: scale(1.2);
+        fill: var(--bs-link-hover-color);
     }
 
-.btn-trash {
-    cursor: pointer;
+button.btn-trash {
     background: none;
     border: none;
     margin: 0;
     padding: 0;
-    display: inline-block; /* Enable the animation in hover since this class is used in an <a> element */
 }
-
-    .btn-trash:hover {
-        -o-transform: scale(1.2);
-        -moz-transform: scale(1.2);
-        -webkit-transform: scale(1.2);
-        -ms-transform: scale(1.2);
-        transform: scale(1.2);
-    }
-
 
 .border-thin {
     border: solid;

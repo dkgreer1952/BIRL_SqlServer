@@ -416,13 +416,8 @@ span.link-span {
     height: 1.2em;
     line-height: 100%;
     vertical-align: middle;
-    color: var(--bs-body-color);
-    fill: var(--bs-body-color);
-}
-
-[data-bs-theme=light] .btn-wiki {
-    color: var(--birl-font-color);
-    fill: var(--birl-font-color);
+    color: inherit;
+    fill: currentColor;
 }
 
     .btn-wiki:hover {

@@ -38,6 +38,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Content Remove="libman.json" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Content Include="Book-Stack.ico" />
 	</ItemGroup>
 
@@ -64,6 +68,10 @@
 		<Folder Include="Areas\Identity\Data\Migrations\" />
 		<Folder Include="Database\" />
 		<Folder Include="Pages\Genres\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="libman.json" />
 	</ItemGroup>
 
 	<ItemGroup>

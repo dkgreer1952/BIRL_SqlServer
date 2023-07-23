@@ -39,9 +39,24 @@ public partial class BaseBooksPageModel : BasePageModel
     }
     public class DateValidator : ValidationAttribute
     {
-        public override bool IsValid(object value)
+        protected override ValidationResult IsValid(object value, ValidationContext validationContext)
         {
-            return string.IsNullOrWhiteSpace((string)value) || DateTime.TryParse((string)value, out _);
+            if (!string.IsNullOrEmpty(value?.ToString()))
+            {
+                if (DateTime.TryParse(value.ToString(), out DateTime theDate))
+                {
+                    if (theDate > DateTime.Now)
+                    {
+                        return new ValidationResult("No future date");
+                    }
+                }
+                else
+                {
+                    return new ValidationResult("Invalid date");
+                }
+            }
+
+            return ValidationResult.Success;
         }
     }
 
@@ -68,12 +83,12 @@ public partial class BaseBooksPageModel : BasePageModel
     public string Mode { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    [DateValidator(ErrorMessage = "Invalid date")]
+    [DateValidator]
     [Display(Name = "Acquired")]
     public string AcquiredStr { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    [DateValidator(ErrorMessage = "Invalid date")]
+    [DateValidator]
     [Display(Name = "Read")]
     public string ReadStr { get; set; }
 

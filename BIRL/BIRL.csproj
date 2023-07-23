@@ -40,6 +40,10 @@
 	<ItemGroup>
 	  <Content Remove="bundleconfig.json" />
 	  <Content Remove="libman.json" />
+	  <Content Remove="wwwroot\css\cerulean.css" />
+	  <Content Remove="wwwroot\css\pulse.css" />
+	  <Content Remove="wwwroot\css\sandstone.css" />
+	  <Content Remove="wwwroot\css\spacelab.css" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -76,6 +80,10 @@
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
 	  <None Include="libman.json" />
+	  <None Include="wwwroot\css\cerulean.css" />
+	  <None Include="wwwroot\css\pulse.css" />
+	  <None Include="wwwroot\css\sandstone.css" />
+	  <None Include="wwwroot\css\spacelab.css" />
 	</ItemGroup>
 
 	<ItemGroup>

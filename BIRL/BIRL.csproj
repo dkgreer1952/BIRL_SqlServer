@@ -44,7 +44,29 @@
 	  <Content Remove="wwwroot\css\pulse.css" />
 	  <Content Remove="wwwroot\css\sandstone.css" />
 	  <Content Remove="wwwroot\css\spacelab.css" />
-	</ItemGroup>
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.rtl.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.rtl.min.css.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.js.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.min.js.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.esm.js.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.esm.min.js.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.js.map" />
+    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.min.js.map" />
+  </ItemGroup>
 
 	<ItemGroup>
 	  <Content Include="Book-Stack.ico" />
@@ -83,6 +105,13 @@
 	  <None Include="wwwroot\css\pulse.css" />
 	  <None Include="wwwroot\css\sandstone.css" />
 	  <None Include="wwwroot\css\spacelab.css" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.min.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.min.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.min.css.map" />
+	  <None Include="wwwroot\lib\bootstrap\css\bootstrap.rtl.min.css.map" />
 	</ItemGroup>
 
 	<ItemGroup>

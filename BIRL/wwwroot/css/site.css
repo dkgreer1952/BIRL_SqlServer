@@ -148,6 +148,12 @@ body {
     color: var(--birl-font-color);
 }
 
+.footer {
+    position: relative;
+    width: 99%;
+    white-space: pre-line;
+}
+
 [data-bs-theme=light] .form-floating textarea,
 [data-bs-theme=light] .form-floating input,
 [data-bs-theme=light] .form-control {
@@ -498,6 +504,20 @@ table caption {
 
 [data-bs-theme=light] .fixed-headers {
     background: var(--bg-theme);
+}
+
+@media print {
+    .fixed-headers {
+        display: none;
+        height: 0;
+        opacity: 0;
+        visibility: collapse;
+    }
+
+    .scroll-area {
+        position: absolute !important;
+        top: 0 !important;
+    }
 }
 
 @media (min-width: 768px) {

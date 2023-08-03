@@ -1,4 +1,6 @@
-﻿var Leaving = true;
+﻿///<reference path="../lib/jquery/jquery.js" />
+
+var Leaving = true;
 
 function setDirty() {
     $("#IsDirty").prop("checked", true);

@@ -45,7 +45,7 @@
         document.documentElement.setAttribute('data-bs-theme', getTheme());
     </script>
     <header>
-        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary d-print-none" data-bs-theme="dark">
+        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary d-print-none" data-bs-theme="dark" >
             <div class="container">
                 <a class="navbar-brand" style="padding-right: 1em; text-shadow: 2px 2px 2px black;" asp-area="" asp-page="/Index">BIRL</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -111,6 +111,10 @@
         <main role="main">
             @RenderBody()
         </main>
+        <footer class="border-top text-body-secondary footer ms-1 d-print-none">
+            &copy; @DateTime.Now.Year - by Keith Greer
+            Built on .NET 7 / Razor
+        </footer>
     </div>
 
     <environment include="Development">
@@ -124,6 +128,12 @@
         <script src="~/js/site.min.js" asp-append-version="true"></script>
     </environment>
 
+    <script>
+        $(document).ready(function () {
+            var pos = ($('.fixed-headers').height());
+            $('.footer').css("bottom", -pos);
+        });
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

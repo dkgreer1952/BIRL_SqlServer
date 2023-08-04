@@ -18,17 +18,12 @@
         };
     };
 
-    $(document).ready(function() {
-        $('.toast').toast('show');
+    $(function() {
         $('[data-bs-toggle="tooltip"]').tooltip();
 
         if ($('#Book_Isbn').val().trim() != '') {
             $('#btnSearchISBN').prop('disabled', false);
         }
-    });
-
-    $(function() {
-        $('[data-bs-toggle="popover"]').popover();
     });
 
     function ISBNChanged() {

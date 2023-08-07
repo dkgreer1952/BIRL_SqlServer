@@ -1,7 +1,6 @@
 ﻿<script>
-    var GoodReadsWindow;
-
-    var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+    let GoodReadsWindow,
+        bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
     function Refresh() {
         setLeaving();
@@ -18,7 +17,7 @@
         };
     };
 
-    $(function() {
+    $(function () {
         $('[data-bs-toggle="tooltip"]').tooltip();
 
         if ($('#Book_Isbn').val().trim() != '') {
@@ -46,12 +45,12 @@
     function SearchISBN() {
         setLeaving();
 
-        @*
-        If no Title has yet been entered,
-        put a placeholder in the Title field to appease the Title Required client-side validation.
-        The search should return the proper Title and replace the placeholder.
-        *@
-        if ($('#Book_Title').val().trim() == '') {
+    @*
+            If no Title has yet been entered,
+            put a placeholder in the Title field to appease the Title Required client-side validation.
+            The search should return the proper Title and replace the placeholder.
+            *@
+                    if ($('#Book_Title').val().trim() == '') {
             $('#Book_Title').val('Searching for Title');
         };
     };
@@ -78,10 +77,9 @@
     };
 
     function GoodReads(id, lastName) {
-        var url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
-        var Title = encodeURIComponent($('#' + id).val());
-
-        var query;
+        const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
+        let Title = encodeURIComponent($('#' + id).val().replace('\n', ' ')),
+            query;
 
         if (lastName != null && lastName.length > 0) {
             query = Title + ` ` + lastName;
@@ -90,7 +88,7 @@
             query = Title;
         }
 
-        @* Reuse an existing window on GoodReads if open *@
+    @* Reuse an existing window on GoodReads if open *@
         if (GoodReadsWindow == null || GoodReadsWindow.closed) {
             GoodReadsWindow = window.open(url + query);
         }

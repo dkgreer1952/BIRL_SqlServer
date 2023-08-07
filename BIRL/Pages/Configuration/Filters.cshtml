@@ -206,7 +206,7 @@
 </div>
 @section Scripts {
     <script>
-        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         function Cancel() {
             setLeaving(true);

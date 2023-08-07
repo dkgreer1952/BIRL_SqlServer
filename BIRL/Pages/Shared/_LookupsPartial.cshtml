@@ -1,18 +1,15 @@
 ﻿<script>
-    var WikiWindow;
-    var GoodReadsWindow;
+    let WikiWindow, GoodReadsWindow;
 
     function WikiName(AuthorName) {
-        var url = 'https:////en.wikipedia.org/wiki/';
-        var lastName;
-        var firstName;
-        var fullName;
+        const url = 'https:////en.wikipedia.org/wiki/';
+        let lastName, firstName, fullName;
 
         @* Do the work of converting the name to Wiki-speak (first_last) *@
 
         if (AuthorName.length > 0) {
 
-            var comma = AuthorName.indexOf(`,`);
+            let comma = AuthorName.indexOf(`,`);
 
             if (comma != -1) {
                 lastName = AuthorName.substring(0, comma);
@@ -37,10 +34,9 @@
     };
 
     function GoodReads(title, lastName) {
-        var url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
-        var Title = encodeURIComponent(title);
-
-        var query;
+        const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
+        let Title = encodeURIComponent(title.replace('\n', ' ')),
+            query;
 
         if (lastName != null && lastName.length > 0) {
             query = Title + ` ` + lastName;

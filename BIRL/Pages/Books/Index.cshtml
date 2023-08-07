@@ -473,7 +473,7 @@
     <partial name="_LookUpsPartial" />
 
     <script>
-        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();

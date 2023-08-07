@@ -1,19 +1,17 @@
 ﻿<script>
-    var WikiWindow;
+    let WikiWindow;
 
     function WikiName(id) {
-        var url = 'https:////en.wikipedia.org/wiki/';
-        var lastName;
-        var firstName;
-        var fullName;
+        const url = 'https:////en.wikipedia.org/wiki/';
+        let lastName, firstName, fullName,
 
-        var AuthorName = $('#' + id).val(); @* or: document.getElementById(id).value; *@
+        AuthorName = $('#' + id).val(); @* or: document.getElementById(id).value; *@
 
         @* Do the work of converting the name to Wiki-speak (first_last) *@
 
         if (AuthorName.length > 0) {
 
-            var comma = AuthorName.indexOf(`,`);
+            let comma = AuthorName.indexOf(`,`);
 
             if (comma != -1) {
                 lastName = AuthorName.substring(0, comma);

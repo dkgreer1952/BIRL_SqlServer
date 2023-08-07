@@ -144,7 +144,7 @@
 
     <script>
 
-        var bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;

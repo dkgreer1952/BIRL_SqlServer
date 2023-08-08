@@ -76,7 +76,7 @@
 <body>
     <script>
         function getTheme() {
-            var theme = localStorage.getItem('Theme');
+            let theme = localStorage.getItem('Theme');
             if (theme == null) {
                 theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }

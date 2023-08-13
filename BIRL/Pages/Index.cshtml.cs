@@ -13,6 +13,8 @@ public class IndexModel : BasePageModel
 
     public string ReadPercentage;
 
+    public DateTime dtRecentActivity;
+
     public string Environment { get; set; }
     public string Version { get; set; }
     public SelectList DataOwners { get; set; }
@@ -49,6 +51,13 @@ public class IndexModel : BasePageModel
                     percent = readBooks / ownedBooks * 100.0;
                 }
                 ReadPercentage = $"{percent:F1}%";
+
+                if (_context.Books.Where(b => b.OwnerId.Equals(DataOwner))
+                    .OrderByDescending(b => b.ModDate)
+                    .FirstOrDefault() is Book book)
+                {
+                    dtRecentActivity = book.ModDate.Value;
+                }
             }
             else
             {

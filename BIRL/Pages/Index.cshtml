@@ -112,7 +112,7 @@
             {
                 <tr>
                     <td>Last activity:</td>
-                    <td>@Model.dtRecentActivity.ToString()</td>
+                    <td>@Model.dtRecentActivity?.ToString("MM/dd/yyyy hh:mm tt")</td>
                 </tr>
             }
         </tbody>

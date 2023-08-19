@@ -1,6 +1,6 @@
-using System.Text.RegularExpressions;
-using System.ComponentModel.DataAnnotations;
 using BIRL_Lib;
+using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
 
@@ -18,8 +18,15 @@ public partial class BaseAuthorsPageModel : BasePageModel
     public string Mode;
 
     [GeneratedRegex(
-        @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]) # Find all references
-        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)           # that are NOT inside quoted strings
+        @"
+        (                                               # begin group
+        \[(\d)+\]                                       # Find all references of the form [d] (d is any number)
+        |                                               # or...
+        \[[a-z]\]                                       # Find all references of the form [c] (c is a single letter)
+        |                                               # or...
+        \[\s*\bcitation\s+\bneeded\b\s*\]               # Find [citation needed]
+        )                                               # end group
+        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
         ",
         RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
     )]

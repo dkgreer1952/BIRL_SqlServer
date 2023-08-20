@@ -1,13 +1,13 @@
+using BIRL.Pages.Reports;
+using BIRL_Lib;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
-using System.Text.RegularExpressions;
-using BIRL.Pages.Reports;
 using System.Text.Json;
-using BIRL_Lib;
-using Microsoft.Data.SqlClient;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Books;
 
@@ -150,7 +150,7 @@ public static class BIRLBooksView
             sql = $"select * from BIRL_TITLESANDAUTHORS";
         }
 
-        return sql ;
+        return sql;
     }
     public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, SqlParameter[] p, int Listid = 0)
     {
@@ -814,7 +814,12 @@ public partial class BooksModel : BasePageModel
 
                     Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
 
-                    sbFilter.Append($"\n\tcharindex(@search_{i}, title) > 0 or charindex(@search_{i}, authorname) > 0");
+                    sbFilter.Append($"\n\tcharindex(@search_{i}, title) > 0" +
+                        $"\n\tor instr(authorname, :search_{i}) > 0" +
+                        $"\n\tor instr(bookid, :search_{i}) > 0" +
+                        $"\n\tor instr(genre, :search_{i}) > 0" +
+                        $"\n\tor instr(acquired, :search_{i}) > 0" +
+                        $"\n\tor instr(firstpublished, :search_{i}) > 0");
                     i++;
                 }
 

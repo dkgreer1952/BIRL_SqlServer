@@ -76,10 +76,6 @@
                 </div>
             </div>
         </div>
-        <div class="form-floating">
-            <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
-            <label asp-for="Author.Description" class="@labelclass"></label>
-        </div>
         @{
             if (Model.DeleteReferencesClicked)
             {
@@ -98,6 +94,10 @@
                 }
             }
         }
+        <div class="form-floating">
+            <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
+            <label asp-for="Author.Description" class="@labelclass"></label>
+        </div>
         <div class="mt-2">
             <button asp-page-handler="Save" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
                 Save

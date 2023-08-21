@@ -815,11 +815,11 @@ public partial class BooksModel : BasePageModel
                     Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
 
                     sbFilter.Append($"\n\tcharindex(@search_{i}, title) > 0" +
-                        $"\n\tor instr(authorname, :search_{i}) > 0" +
-                        $"\n\tor instr(bookid, :search_{i}) > 0" +
-                        $"\n\tor instr(genre, :search_{i}) > 0" +
-                        $"\n\tor instr(acquired, :search_{i}) > 0" +
-                        $"\n\tor instr(firstpublished, :search_{i}) > 0");
+                        $"\n\tor charindex(@search_{i}, authorname) > 0" +
+                        $"\n\tor charindex(@search_{i}, bookid) > 0" +
+                        $"\n\tor charindex(@search_{i}, genre) > 0" +
+                        $"\n\tor charindex(@search_{i}, acquired) > 0" +
+                        $"\n\tor charindex(@search_{i}, firstpublished) > 0");
                     i++;
                 }
 

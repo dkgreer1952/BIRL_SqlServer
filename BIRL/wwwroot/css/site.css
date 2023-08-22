@@ -97,6 +97,15 @@ nav.navbar {
         color: var(--bs-primary);
     }
 
+button.dropdown-item, a.dropdown-item {
+    color: var(--bs-light);
+}
+
+    button.dropdown-item:hover, a.dropdown-item:hover {
+        background-color: var(--bs-light);
+        color: var(--bs-primary);
+    }
+
 [data-bs-theme=light] .accordion {
     --bs-accordion-bg: hsl(var(--hue), var(--saturation), calc(var(--light) + 40%));
     --bs-accordion-color: var(--bs-primary);
@@ -490,7 +499,6 @@ table caption {
     top: 3.3rem;
     width: 100%;
     height: auto;
-    overflow: hidden;
     padding-left: 5px;
     padding-right: 5px;
     padding-top: 12px;

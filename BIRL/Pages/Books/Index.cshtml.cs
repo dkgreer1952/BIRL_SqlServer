@@ -280,6 +280,15 @@ public partial class BooksModel : BasePageModel
         public const string Rank_Asc_Sort = "Rank_Asc_Sort";
         public const string Rank_Desc_Sort = "Rank_Desc_Sort";
     }
+    static public class SearchCol
+    {
+        public const string BookID = "BookID";
+        public const string Title = "Title";
+        public const string Author = "Author";
+        public const string Genre = "Genre";
+        public const string FirstPublished = "FirstPublished";
+        public const string Acquired = "Acquired";
+    }
 
     #region Properties
     private string Sort;
@@ -348,6 +357,9 @@ public partial class BooksModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string SearchIn { get; set; }
     private bool ShowDescriptions
     {
 
@@ -721,8 +733,9 @@ public partial class BooksModel : BasePageModel
         }
 
     }
-    public async Task<IActionResult> OnPostSearchAsync()
+    public async Task<IActionResult> OnPostSearchAsync(string SearchIn)
     {
+        this.SearchIn = SearchIn;
         return await OnGetAsync();
     }
     public IActionResult OnPostFilter(int GroupId, int FilterId)
@@ -802,7 +815,6 @@ public partial class BooksModel : BasePageModel
                 StringBuilder searchBuilder = new();
                 foreach (string search in arFilters)
                 {
-                    //Prepare search filter for special characters
 
                     if (i > 0)
                     {
@@ -814,12 +826,21 @@ public partial class BooksModel : BasePageModel
 
                     Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
 
-                    sbFilter.Append($"\n\tcharindex(@search_{i}, title) > 0" +
-                        $"\n\tor charindex(@search_{i}, authorname) > 0" +
-                        $"\n\tor charindex(@search_{i}, bookid) > 0" +
-                        $"\n\tor charindex(@search_{i}, genre) > 0" +
-                        $"\n\tor charindex(@search_{i}, acquired) > 0" +
-                        $"\n\tor charindex(@search_{i}, firstpublished) > 0");
+                    string SearchQry = SearchIn switch
+                    {
+                        SearchCol.BookID => $"\n\tcharindex(@search_{i}, bookid) > 0 ",
+                        SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
+                        SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
+                        SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
+                        SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
+                        SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
+                        _ => $"\n\tcharindex(@search_{i}, authorname) > 0 " +
+                                $"\n\tor charindex(@search_{i}, title) > 0"
+                    };
+
+                    sbFilter.Append(SearchQry);
+
+                    SearchIn ??= "Author or Title";
                     i++;
                 }
 
@@ -835,7 +856,7 @@ public partial class BooksModel : BasePageModel
                 }
 
                 PageTitle = $"Search: {Search}";
-                FilterDescription = $"Title or Author contains: {Search}";
+                FilterDescription = $"{SearchIn} contains: {Search}";
 
             }
             else if (AuthorID != 0) //Default routing parameter value

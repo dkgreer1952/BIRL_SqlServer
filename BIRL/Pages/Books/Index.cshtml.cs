@@ -804,44 +804,66 @@ public partial class BooksModel : BasePageModel
                 //force the list id back to 0 to remove the Rank column and preclude subsequent errors.
 
                 Listid = 0;
-                StringBuilder sbFilter = new();
 
                 char[] separators = new char[] { '|', ';' };
                 string[] arFilters = Search.Split(separators, StringSplitOptions.TrimEntries);
 
                 //Build the filter syntax.
+                StringBuilder sbFilter;
 
                 int i = 0;
-                StringBuilder searchBuilder = new();
-                foreach (string search in arFilters)
-                {
 
-                    if (i > 0)
+                if (SearchIn == SearchCol.BookID)
+                {
+                    sbFilter = new("\n\tbookid in (");
+
+                    foreach (string id in arFilters)
                     {
-                        sbFilter.Append("\n\tor");
+                        if (int.TryParse(id, out int BookID))
+                        {
+                            Query.cmdParams.Add(new($"@search_{i}", BookID));
+
+                            if (i > 0)
+                            {
+                                sbFilter.Append(", ");
+                            }
+
+                            sbFilter.Append($"@search_{i}");
+                        }
+
+                        i++;
                     }
 
-                    searchBuilder.Clear();
-                    searchBuilder.Append(search);
+                    sbFilter.Append(')');
+                }
+                else
+                {
+                    sbFilter = new();
 
-                    Query.cmdParams.Add(new($"@search_{i}", searchBuilder.ToString().Trim()));
-
-                    string SearchQry = SearchIn switch
+                    foreach (string search in arFilters)
                     {
-                        SearchCol.BookID => $"\n\tcharindex(@search_{i}, bookid) > 0 ",
-                        SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
-                        SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
-                        SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
-                        SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
-                        SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
-                        _ => $"\n\tcharindex(@search_{i}, authorname) > 0 " +
-                                $"\n\tor charindex(@search_{i}, title) > 0"
-                    };
+                        if (i > 0)
+                        {
+                            sbFilter.Append("\n\tor");
+                        }
 
-                    sbFilter.Append(SearchQry);
+                        Query.cmdParams.Add(new($"@search_{i}", search));
 
-                    SearchIn ??= "Author or Title";
-                    i++;
+                        string SearchQry = SearchIn switch
+                        {
+                            SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
+                            SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
+                            SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
+                            SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
+                            SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
+                            _ => $"\n\tcharindex(@search_{i}, authorname) > 0 " +
+                                    $"\n\tor charindex(@search_{i}, title) > 0"
+                        };
+
+                        sbFilter.Append(SearchQry);
+
+                        i++;
+                    }
                 }
 
                 Query.cmdParams.Add(new("@OwnerId", DataOwner));
@@ -856,6 +878,7 @@ public partial class BooksModel : BasePageModel
                 }
 
                 PageTitle = $"Search: {Search}";
+                SearchIn ??= "Author or Title";
                 FilterDescription = $"{SearchIn} contains: {Search}";
 
             }

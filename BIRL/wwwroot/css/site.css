@@ -577,7 +577,6 @@ table caption {
     text-align: center;
     color: wheat;
     background-color: var(--bs-primary);
-    padding: 2px;
 }
 
     .searchButton:hover {

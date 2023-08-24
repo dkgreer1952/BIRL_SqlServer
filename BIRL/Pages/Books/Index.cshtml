@@ -161,7 +161,7 @@
                 <div class="float-start me-2">
                     <div class="input-group input-group-sm flex-nowrap my-1">
                         <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" />
-                        <button class="btn searchButton btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                        <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                         <ul class="dropdown-menu">
                             <li><button class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">Search</button></li>
                             <li><button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@BooksModel.SearchCol.BookID onclick="displayBusyIndicator();">BookID</button></li>

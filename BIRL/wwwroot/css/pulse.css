@@ -1,5 +1,6 @@
 ﻿:root {
     /* Base color using HSL, Calculate from --bs-primary using https://www.w3schools.com/colors/colors_picker.asp */
+    /* Theme: pulse */
     --hue: 264;
     --saturation: 51%;
     --light: 39%;

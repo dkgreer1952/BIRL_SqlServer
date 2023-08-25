@@ -54,6 +54,7 @@
                 </button>
                 <div class="navbar-collapse collapse d-md-inline-flex flex-md-row-reverse">
                     <partial name="_LoginPartial" />
+                    <div class="vr d-none d-md-block"></div>
                     <partial name="_LightDarkPartial" />
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
@@ -111,7 +112,8 @@
         <main role="main">
             @RenderBody()
         </main>
-        <footer class="border-top text-body-secondary footer ms-1 d-print-none">
+        <footer class="text-body-secondary footer ms-1 d-print-none">
+            <hr />
             &copy; @DateTime.Now.Year - by Keith Greer
             Built on .NET 7 / Razor
         </footer>

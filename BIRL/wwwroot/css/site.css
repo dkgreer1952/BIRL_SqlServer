@@ -149,6 +149,10 @@ body {
     color: var(--birl-font-color);
 }
 
+hr {
+    margin:0 0;
+}
+
 .footer {
     position: relative;
     width: 99%;

@@ -76,24 +76,24 @@ nav.navbar {
     word-break: break-word;
 }
 
-.dropdown-menu {
+[data-bs-theme=light] .dropdown-menu {
     background-color: var(--bs-primary);
 }
 
-.dropdown-item {
-    color: var(--bs-navbar-color);
+[data-bs-theme=light] .dropdown-item {
+    color: var(--bs-light);
 }
 
-    .dropdown-item:hover {
+    [data-bs-theme=light] .dropdown-item:hover {
         background-color: var(--bs-navbar-active-color);
         color: var(--bs-primary);
     }
 
-button.dropdown-item, a.dropdown-item {
+[data-bs-theme=light] button.dropdown-item {
     color: var(--bs-light);
 }
 
-    button.dropdown-item:hover, a.dropdown-item:hover {
+    [data-bs-theme=light] button.dropdown-item:hover {
         background-color: var(--bs-light);
         color: var(--bs-primary);
     }

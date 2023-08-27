@@ -80,22 +80,14 @@ nav.navbar {
     background-color: var(--bs-primary);
 }
 
-[data-bs-theme=light] .dropdown-item {
+[data-bs-theme=light] .dropdown-item, [data-bs-theme=light] button.dropdown-item {
     color: var(--bs-light);
+    background-color: RGBA(var(--bs-primary-rgb), var(--bs-bg-opacity, 1));
 }
 
-    [data-bs-theme=light] .dropdown-item:hover {
-        background-color: var(--bs-navbar-active-color);
+    [data-bs-theme=light] .dropdown-item:hover, [data-bs-theme=light] button.dropdown-item:hover {
         color: var(--bs-primary);
-    }
-
-[data-bs-theme=light] button.dropdown-item {
-    color: var(--bs-light);
-}
-
-    [data-bs-theme=light] button.dropdown-item:hover {
-        background-color: var(--bs-light);
-        color: var(--bs-primary);
+        background-color: RGBA(var(--bs-light-rgb), var(--bs-bg-opacity, 1));
     }
 
 [data-bs-theme=light] .accordion {

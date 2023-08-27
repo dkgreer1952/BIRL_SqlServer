@@ -155,8 +155,9 @@ hr {
 
 .footer {
     position: relative;
-    width: 99%;
     white-space: pre-line;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 
 [data-bs-theme=light] .form-floating textarea,

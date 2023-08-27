@@ -106,12 +106,12 @@
         <main role="main">
             @RenderBody()
         </main>
-        <footer class="text-body-secondary footer ms-1 d-print-none">
-            <hr />
-            &copy; @DateTime.Now.Year - by Keith Greer
-            Built on .NET 7 / Razor
-        </footer>
     </div>
+    <footer class="text-body-secondary footer d-print-none">
+        <hr />
+        &copy; @DateTime.Now.Year - by Keith Greer
+        Built on .NET 7 / Razor
+    </footer>
 
     <environment include="Development">
         <script src="~/lib/jquery/jquery.js"></script>

@@ -40,8 +40,10 @@
     </script>
     <header>
         <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary d-print-none" data-bs-theme="dark" >
-            <div class="container">
-                <a class="navbar-brand" style="padding-right: 1em; text-shadow: 2px 2px 2px black;" asp-area="" asp-page="/Index">BIRL</a>
+            <div class="container-fluid mx-2">
+                <a class="navbar-brand" style="padding-right: 1em; text-shadow: 2px 2px 2px black;" asp-area="" asp-page="/Index">
+                    <img src="~/images/Book-Stack.svg" alt="Book Stack Logo" height="32px;" class="me-1" />BIRL
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -50,23 +52,13 @@
                     <partial name="_LoginPartial" />
                     <div class="vr d-none d-md-block"></div>
                     <partial name="_LightDarkPartial" />
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" href="/Books" target="_blank"><i class="fa-solid fa-book me-1"></i>Books</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/Authors" target="_blank"><i class="fa-solid fa-user-edit me-1"></i>Authors</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/Booklists" target="_blank"><i class="fa-solid fa-clipboard-list me-1"></i>Book Lists</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/Genres" target="_blank"><i class="fa-brands fa-readme me-1"></i>Genres</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/TitleSearch" target="_blank"><i class="fa-solid fa-search me-1"></i>Title Search</a>
-                        </li>
-                        <li class="nav-item dropdown">
+                    <div class="navbar-nav flex-grow-1">
+                        <a class="nav-link" href="/Books" target="_blank"><i class="fa-solid fa-book me-1"></i>Books</a>
+                        <a class="nav-link" href="/Authors" target="_blank"><i class="fa-solid fa-user-edit me-1"></i>Authors</a>
+                        <a class="nav-link" href="/Booklists" target="_blank"><i class="fa-solid fa-clipboard-list me-1"></i>Book Lists</a>
+                        <a class="nav-link" href="/Genres" target="_blank"><i class="fa-brands fa-readme me-1"></i>Genres</a>
+                        <a class="nav-link" href="/TitleSearch" target="_blank"><i class="fa-solid fa-search me-1"></i>Title Search</a>
+                        <div class="dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-lines me-1"></i>Reports</a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                 @{
@@ -86,16 +78,16 @@
                                 <a class="dropdown-item" href="/Reports/BooksWithout" target="_blank"><i class="fa-regular fa-file-lines fa-fw me-1"></i>Books Without...</a>
                                 <a class="dropdown-item" href="/Reports/BooksAndLists" target="_blank"><i class="fa-regular fa-file-lines fa-fw me-1"></i>Books and Lists</a>
                             </div>
-                        </li>
-                        <li class="nav-item dropdown">
+                        </div>
+                        <div class="dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-user-cog me-1"></i>Configuration</a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                 <a class="dropdown-item" href="/Configuration/Filters" target="_blank"><i class="fa-solid fa-filter fa-fw me-1"></i>Filters</a>
                                 <a class="dropdown-item" href="/Configuration/Sorting" target="_blank"><i class="fa-solid fa-arrow-up-a-z fa-fw me-1"></i>Sorting</a>
                                 <a class="dropdown-item" href="/Configuration/Options" target="_blank"><i class="fa-solid fa-toggle-off fa-fw me-1"></i>Options</a>
                             </div>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>

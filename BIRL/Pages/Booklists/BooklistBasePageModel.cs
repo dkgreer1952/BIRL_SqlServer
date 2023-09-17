@@ -11,6 +11,5 @@
         [BindProperty(SupportsGet = true)]
         public List booklist { get; set; }
 
-        public string Mode;
     }
 }

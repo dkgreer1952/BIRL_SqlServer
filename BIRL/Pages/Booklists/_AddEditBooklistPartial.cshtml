@@ -6,7 +6,7 @@
 <div style="max-width:600px;" class="container-fluid center">
     <form method="post">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
-        @if (@Model.Mode == "Edit")
+        @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">
                 <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">

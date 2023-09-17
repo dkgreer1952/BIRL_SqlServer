@@ -15,8 +15,6 @@ public partial class BaseAuthorsPageModel : BasePageModel
     public bool DeleteReferencesClicked { get; set; }
     public bool DescriptionChanged { get; set; }
 
-    public string Mode;
-
     [GeneratedRegex(
         @"
         (                                               # begin group

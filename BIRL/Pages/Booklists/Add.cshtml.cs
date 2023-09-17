@@ -4,7 +4,6 @@ public class AddModel : BooklistBasePageModel
 {
     public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        Mode = "Add";
     }
 
     public void OnGet()

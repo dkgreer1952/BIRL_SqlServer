@@ -4,7 +4,6 @@ public class EditModel : BooklistBasePageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
-        Mode = "Edit";
     }
 
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)

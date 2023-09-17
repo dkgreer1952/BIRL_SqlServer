@@ -16,7 +16,7 @@
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
             <button hidden id="btnRefresh" asp-page-handler="Refresh">Refresh</button>
-            @if (Model.Mode.Equals("Edit"))
+            @if ((string)ViewData["Mode"] == "Edit")
             {
                 <div style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
                     <table>
@@ -34,7 +34,6 @@
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
-            <input type="hidden" asp-for="Mode" value="@Model.Mode" />
             <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
             <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
             <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" />
@@ -62,7 +61,7 @@
                         {
                             <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
                         }
-                        @if (Model.Mode.Equals("Edit"))
+                        @if ((string)ViewData["Mode"] == "Edit")
                         {
                             <label asp-for="Book.BookId" class="@labelclass me-1"></label>
                             <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="d-inline form-control-plaintext" />

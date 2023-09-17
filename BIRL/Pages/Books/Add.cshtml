@@ -2,11 +2,12 @@
 @model BIRL.Pages.Books.AddModel
 @{
     ViewData["Title"] = "Add Book";
+    ViewData["Mode"] = "Add";
 }
 @section styles {
     <partial name="_BaseBooksPageStylesPartial" />
 }
-    <partial name="_BaseBooksPagePartial" />
+<partial name="_BaseBooksPagePartial" />
     @section Scripts {
     <partial name="_BaseBooksPageScriptsPartial" />
     <partial name="_ValidationScriptsPartial" />

@@ -4,9 +4,9 @@ namespace BIRL.Pages.Books;
 
 public class AddModel : BaseBooksPageModel
 {
-    public AddModel(BIRLContext context, 
-        IConfiguration configuration, 
-        IAuthorizationService authorizationService, 
+    public AddModel(BIRLContext context,
+        IConfiguration configuration,
+        IAuthorizationService authorizationService,
         IBookService bookService)
         : base(context, configuration, authorizationService, bookService)
     {
@@ -14,16 +14,14 @@ public class AddModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        Mode = "Add";
-
         Book.OwnerId = ConfigOwner;
 
         await LoadDropListsAsync();
 
         IQueryable<Options> qryOptions = from o in _context.Options
-                                        where o.ConfigCategory.Equals("OPTION")
-                                        && o.OwnerId.Equals(ConfigOwner)
-                                        select o;
+                                         where o.ConfigCategory.Equals("OPTION")
+                                         && o.OwnerId.Equals(ConfigOwner)
+                                         select o;
 
         var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();
         chkBookCover = ShowBookCover is not null && ShowBookCover.ConfigValue == "X";

@@ -43,7 +43,7 @@
                         <tr>
                             <td class="left-style">
                                 @sort.SortCol:
-                                <input type="hidden" asp-for="SortList[id].SortCol" value="@sort.SortCol" />
+                                <input type="hidden" asp-for="SortList[id].SortCol" />
                             </td>
                             <td>
                                 <textarea asp-for="SortList[id].AscOrder" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscOrder</textarea>
@@ -55,7 +55,7 @@
                                 }
                                 else
                                 {
-                                    <input type="hidden" asp-for="SortList[id].DescOrder" value="@Model.SortList[id].DescOrder">
+                                    <input type="hidden" asp-for="SortList[id].DescOrder" >
                                 }
                             </td>
                         </tr>

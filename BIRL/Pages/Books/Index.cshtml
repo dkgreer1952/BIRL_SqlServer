@@ -437,9 +437,6 @@
             {"FilterId", "0"}
             };
             }
-            <div>
-                <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">None</button>
-            </div>
             <div class="accordion" id="accordionPanelsStayOpen">
                 @foreach (var group in Model.groupsFilters)
                 {
@@ -476,6 +473,12 @@
                     </div>
                 }
             </div>
+            @{
+                dFilter["GroupId"] = "0";
+                dFilter["FilterId"] = "0";
+            }
+            <span id="clearfilter" class=" btn text-danger fw-bold" role="button" onclick="ConfirmClear();">Clear Filter</span>
+            <button id="btnClear" class="d-none" asp-page-handler="Filter" asp-all-route-data="dFilter"></button>
         </form>
     </div>
 </div>
@@ -484,6 +487,7 @@
 
     <script>
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        const confirm = 'Confirm: Clear Filter?';
 
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();
@@ -519,6 +523,16 @@
             alertTrigger.addEventListener('click', () => {
                 appendAlert(`@Model.Sql.Replace("\\", "\\\\")`, 'info')
             })
+        }
+
+        function ConfirmClear() {
+            if ($('#clearfilter').text() == confirm) {
+                $('#btnClear').click();
+            }
+            else {
+                $('#clearfilter').text(confirm);
+                setTimeout(function () { $('#clearfilter').text('Clear Filter'); }, 3000);
+            }
         }
 
     </script>

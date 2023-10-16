@@ -473,12 +473,8 @@
                     </div>
                 }
             </div>
-            @{
-                dFilter["GroupId"] = "0";
-                dFilter["FilterId"] = "0";
-            }
             <span id="clearfilter" class=" btn text-danger fw-bold" role="button" onclick="ConfirmClear();">Clear Filter</span>
-            <button id="btnClear" class="d-none" asp-page-handler="Filter" asp-all-route-data="dFilter"></button>
+            <button id="btnClear" class="d-none" asp-page-handler="Filter"></button>
         </form>
     </div>
 </div>

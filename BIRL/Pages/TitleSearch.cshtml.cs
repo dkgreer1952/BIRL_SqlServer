@@ -28,9 +28,9 @@ public class TitleSearchModel : BasePageModel
         public const string Author_Desc_Sort = "Author_Desc_Sort";
     }
 
-    public TitleSearchModel(BIRLContext context, 
-        IConfiguration configuration, 
-        IAuthorizationService authorizationService, 
+    public TitleSearchModel(BIRLContext context,
+        IConfiguration configuration,
+        IAuthorizationService authorizationService,
         IBookService bookService) : base(context, configuration, authorizationService)
     {
         TitleSort = ColSort.Title_Asc_Sort;
@@ -53,15 +53,6 @@ public class TitleSearchModel : BasePageModel
     public string Author { get; set; }
     public string ISBN { get; set; }
     public List<SearchResult> Items { get; set; }
-
-    //intitle: Returns results where the text following this keyword is found in the title.
-    //inauthor: Returns results where the text following this keyword is found in the author.
-    //inpublisher: Returns results where the text following this keyword is found in the publisher.
-    //subject: Returns results where the text following this keyword is listed in the category list of the volume.
-    //isbn: Returns results where the text following this keyword is the ISBN number.
-    //lccn: Returns results where the text following this keyword is the Library of Congress Control Number.
-    //oclc: Returns results where the text following this keyword is the Online Computer Library Center number.
-
     public void OnPost()
     {
         //Here if sort column header clicked.

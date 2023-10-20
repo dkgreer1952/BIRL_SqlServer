@@ -33,7 +33,7 @@ function Cancel() {
 
 function Save() {
     setLeaving();
-    displayBusyIndicator();
+    //displayBusyIndicator();
 };
 
 function setTheme(theme) {

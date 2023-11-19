@@ -1,12 +1,8 @@
 
 namespace BIRL.Pages.Reports
 {
-    public class AuthorsWithoutBooksModel : BasePageModel
+    public class AuthorsWithoutBooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
     {
-        public AuthorsWithoutBooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-        {
-        }
-
         public List<Author> Authors;
 
         public void OnGet()
@@ -17,7 +13,7 @@ namespace BIRL.Pages.Reports
                                          .Where(l => l.BooksAuthorsLinks.Count == 0)
                                          select a;
 
-            Authors = qryAuthorsWithoutBooks.ToList();
+            Authors = [.. qryAuthorsWithoutBooks];
         }
     }
 }

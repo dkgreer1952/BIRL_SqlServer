@@ -8,15 +8,13 @@ namespace BIRL.Pages.Reports
         Lists
     }
 
-    public class BooksWithoutModel : BasePageModel
+    public class BooksWithoutModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
     {
         [BindProperty(SupportsGet = true)]
         public RefDataType refDataType { get; set; }
 
         public List<Book> Books;
-        public BooksWithoutModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-        {
-        }
+
         public async Task<IActionResult> OnGetAsync()
         {
             IQueryable<Book> qry = from b in _context.Books.AsNoTracking()

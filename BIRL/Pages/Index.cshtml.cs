@@ -3,7 +3,7 @@
 namespace BIRL.Pages;
 
 [AllowAnonymous]
-public class IndexModel : BasePageModel
+public class IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
 
     public int NumBooks;
@@ -19,10 +19,6 @@ public class IndexModel : BasePageModel
     public string Version { get; set; }
     public SelectList DataOwners { get; set; }
     public IList<ActivityLog> TheLog { get; set; }
-
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
 
     public void OnGet()
     {

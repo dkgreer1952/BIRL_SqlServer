@@ -8,7 +8,7 @@ public enum MediaType
     Digital
 }
 
-public class AcquiredByYearModel : BasePageModel
+public class AcquiredByYearModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     static public class ColSort
     {
@@ -35,9 +35,7 @@ public class AcquiredByYearModel : BasePageModel
     public string sortOrder { get; set; }
 
     public AcquiredByYearModelItems[] Items;
-    public AcquiredByYearModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
+
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<Book> qry = from b in _context.Books

@@ -17,12 +17,10 @@ public class DuplicateIsbnItem
     }
 }
 
-public class DuplicateISBNsModel : BasePageModel
+public class DuplicateISBNsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     public List<DuplicateIsbnItem> Items;
-    public DuplicateISBNsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
+
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<DuplicateIsbnItem> qryItems = _context.Books.Where(b => !string.IsNullOrEmpty(b.Isbn))

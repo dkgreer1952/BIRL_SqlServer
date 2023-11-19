@@ -8,18 +8,12 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace BIRL.Areas.Identity.Pages.Account.Manage;
 
-public partial class EmailModel : PageModel
+public partial class EmailModel(
+    UserManager<IdentityUser> userManager,
+    IEmailSender emailSender) : PageModel
 {
-    private readonly UserManager<IdentityUser> _userManager;
-    private readonly IEmailSender _emailSender;
-
-    public EmailModel(
-        UserManager<IdentityUser> userManager,
-        IEmailSender emailSender)
-    {
-        _userManager = userManager;
-        _emailSender = emailSender;
-    }
+    private readonly UserManager<IdentityUser> _userManager = userManager;
+    private readonly IEmailSender _emailSender = emailSender;
 
     public string Username { get; set; }
 

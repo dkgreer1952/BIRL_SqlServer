@@ -1,11 +1,8 @@
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
-public class OptionsModel : BasePageModel
+public class OptionsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
-    public OptionsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
-
     public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }

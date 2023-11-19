@@ -3,13 +3,8 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace BIRL.Data;
 
-public class BIRLSecurityContext : IdentityDbContext<IdentityUser>
+public class BIRLSecurityContext(DbContextOptions<BIRLSecurityContext> options) : IdentityDbContext<IdentityUser>(options)
 {
-    public BIRLSecurityContext(DbContextOptions<BIRLSecurityContext> options)
-        : base(options)
-    {
-    }
-
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         base.OnConfiguring(optionsBuilder);

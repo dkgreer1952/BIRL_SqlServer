@@ -1,6 +1,6 @@
 namespace BIRL.Pages.Reports;
 
-public class BooksByAuthorModel : BasePageModel
+public class BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     static public class ColSort
     {
@@ -26,9 +26,6 @@ public class BooksByAuthorModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<BirlBooksByAuthor> qryReport = from a in _context.BirlBooksByAuthor

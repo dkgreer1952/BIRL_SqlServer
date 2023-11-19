@@ -10,7 +10,7 @@ public class GenreReport
     public string OwnerId { get; set; }
 }
 
-public class IndexModel : BasePageModel
+public class IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     static public class ColSort
     {
@@ -23,9 +23,7 @@ public class IndexModel : BasePageModel
     }
 
     public int NumGenres;
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
+
     public string GenreIdSort { get; set; } = ColSort.GenreId_Asc_Sort;
     public string GenreNameSort { get; set; } = ColSort.GenreName_Asc_Sort;
     public string NumBooksSort { get; set; } = ColSort.NumBooks_Asc_Sort;

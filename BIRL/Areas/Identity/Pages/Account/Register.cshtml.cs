@@ -10,27 +10,18 @@ using Microsoft.AspNetCore.WebUtilities;
 namespace BIRL.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
-public class RegisterModel : PageModel
+public class RegisterModel(
+    UserManager<IdentityUser> userManager,
+    SignInManager<IdentityUser> signInManager,
+    ILogger<RegisterModel> logger,
+    IEmailSender emailSender,
+    BIRLContext context) : PageModel
 {
-    private readonly SignInManager<IdentityUser> _signInManager;
-    private readonly UserManager<IdentityUser> _userManager;
-    private readonly ILogger<RegisterModel> _logger;
-    private readonly IEmailSender _emailSender;
-    protected readonly BIRLContext _context;
-
-    public RegisterModel(
-        UserManager<IdentityUser> userManager,
-        SignInManager<IdentityUser> signInManager,
-        ILogger<RegisterModel> logger,
-        IEmailSender emailSender,
-        BIRLContext context)
-    {
-        _userManager = userManager;
-        _signInManager = signInManager;
-        _logger = logger;
-        _emailSender = emailSender;
-        _context = context;
-    }
+    private readonly SignInManager<IdentityUser> _signInManager = signInManager;
+    private readonly UserManager<IdentityUser> _userManager = userManager;
+    private readonly ILogger<RegisterModel> _logger = logger;
+    private readonly IEmailSender _emailSender = emailSender;
+    protected readonly BIRLContext _context = context;
 
     [BindProperty]
     public InputModel Input { get; set; }

@@ -13,7 +13,7 @@ public class ListReport
     public string OwnerId { get; set; }
 }
 
-public class IndexModel : BasePageModel
+public class IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     static public class ColSort
     {
@@ -25,10 +25,6 @@ public class IndexModel : BasePageModel
         public const string Description_Desc_Sort = "Description_Desc_Sort";
         public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
         public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
-    }
-
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
     }
 
     public int NumLists;

@@ -114,7 +114,7 @@ public static class Export
         ISheet excelSheet = workbook.CreateSheet("Booklist");
 
         //This hash table is used to look up the column numbers by column name
-        Hashtable ColHash = new();
+        Hashtable ColHash = [];
         IRow HeaderRow = excelSheet.CreateRow(0);
 
         for (int c = 0; c < Columns.Length; c++)
@@ -381,7 +381,7 @@ public static class Export
         ISheet excelSheet = workbook.CreateSheet("Booklist");
 
         //This hash table is used to look up the column numbers by column name
-        Hashtable ColHash = new();
+        Hashtable ColHash = [];
         IRow HeaderRow = excelSheet.CreateRow(0);
 
         for (int c = 0; c < Columns.Length; c++)
@@ -590,7 +590,7 @@ public static class Export
         dateStyle.VerticalAlignment = VerticalAlignment.Top;
 
         //This hash table is used to look up the column numbers by column name
-        Hashtable ColHash = new();
+        Hashtable ColHash = [];
         IRow HeaderRow = excelSheet.CreateRow(0);
 
         for (int c = 0; c < Columns.Length; c++)
@@ -1399,7 +1399,7 @@ public class BooksExport
         ThumbnailUrl = book.ThumbnailUrl;
         PreviewUrl = book.PreviewUrl;
 
-        Authors = new();
+        Authors = [];
 
         foreach (var author in book.BooksAuthorsLinks)
         {
@@ -1410,7 +1410,7 @@ public class BooksExport
             });
         }
 
-        Booklists = new();
+        Booklists = [];
 
         foreach (var list in book.BooksListsLinks)
         {
@@ -1422,7 +1422,7 @@ public class BooksExport
             });
         }
 
-        Genres = new();
+        Genres = [];
 
         foreach (var genre in book.BooksGenreLinks)
         {
@@ -1448,14 +1448,11 @@ public class BooksExport
     }
 }
 
-public class ExportModel : BasePageModel
+public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     public List<BooksExport> BooksExList { get; set; }
 
     private BookEx[] books;
-    public ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
 
     [BindProperty(SupportsGet = true)]
     public string ExportType { get; set; }
@@ -1496,9 +1493,9 @@ public class ExportModel : BasePageModel
 
             try
             {
-                SqlParameter[] theParam = {
+                SqlParameter[] theParam = [
                     new("@OwnerId", $"{DataOwner}")
-                };
+                ];
 
                 books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, theParam);
 
@@ -1539,7 +1536,7 @@ public class ExportModel : BasePageModel
 
             var theBooks = qryBooks.ToList();
 
-            BooksExList = new List<BooksExport>();
+            BooksExList = [];
 
             foreach (var book in await qryBooks.ToListAsync())
             {

@@ -27,16 +27,13 @@ public class Booklist
 }
 
 [BindProperties]
-public partial class BaseBooksPageModel : BasePageModel
+public partial class BaseBooksPageModel(BIRLContext context,
+    IConfiguration configuration,
+    IAuthorizationService authorizationService,
+    IBookService bookService) : BasePageModel(context, configuration, authorizationService)
 {
-    private readonly IBookService _bookService;
-    public BaseBooksPageModel(BIRLContext context,
-        IConfiguration configuration,
-        IAuthorizationService authorizationService,
-        IBookService bookService) : base(context, configuration, authorizationService)
-    {
-        _bookService = bookService;
-    }
+    private readonly IBookService _bookService = bookService;
+
     public class DateValidator : ValidationAttribute
     {
         protected override ValidationResult IsValid(object value, ValidationContext validationContext)

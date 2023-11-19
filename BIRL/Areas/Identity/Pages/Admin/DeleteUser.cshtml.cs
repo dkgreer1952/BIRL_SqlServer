@@ -6,7 +6,7 @@ using System.Data.Common;
 namespace BIRL.Areas.Identity.Pages.Admin;
 
 [Authorize(Roles = Constants.AdministratorsRole)]
-public class DeleteUserModel : PageModel
+public class DeleteUserModel(UserManager<IdentityUser> userManager, BIRLContext context) : PageModel
 {
     [Required]
     [Display(Name = "UserName")]
@@ -23,13 +23,9 @@ public class DeleteUserModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string UserId { get; set; }
 
-    private readonly UserManager<IdentityUser> _userManager;
-    private readonly BIRLContext _context;
-    public DeleteUserModel(UserManager<IdentityUser> userManager, BIRLContext context)
-    {
-        _userManager = userManager;
-        _context = context;
-    }
+    private readonly UserManager<IdentityUser> _userManager = userManager;
+    private readonly BIRLContext _context = context;
+
     public IActionResult OnGet(string UserId)
     {
         var DeleteUser = _userManager.FindByIdAsync(UserId).Result;

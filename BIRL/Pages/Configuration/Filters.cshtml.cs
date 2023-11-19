@@ -40,13 +40,8 @@ public class FilterEx : Filters
 
 [BindProperties]
 [RequestFormLimits(ValueCountLimit = 5000)]
-public class FiltersModel : BasePageModel
+public class FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
-    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-    : base(context, configuration, authorizationService)
-    {
-    }
-
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
     public string FormOwner { get; set; }
@@ -56,7 +51,7 @@ public class FiltersModel : BasePageModel
         //If you're not an Administrator, you can only edit your own filters
         FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
-        Groups = new();
+        Groups = [];
 
         nextGroupId = _context.FilterGroups.Where(g => g.OwnerId == FormOwner).Select(g => g.GroupId).Max() + 1;
 
@@ -91,7 +86,7 @@ public class FiltersModel : BasePageModel
                     GroupSelect = new(Groups, nameof(FilterGroups.GroupId), nameof(FilterGroups.GroupName))
                 };
 
-                groupEx.LstFilterEx ??= new();
+                groupEx.LstFilterEx ??= [];
 
                 groupEx.LstFilterEx.Add(filterEx);
             }
@@ -271,7 +266,7 @@ public class FiltersModel : BasePageModel
     {
         if (Groups.Find(g => g.GroupId == 1) is GroupEx theGroup)
         {
-            theGroup.LstFilterEx ??= new();
+            theGroup.LstFilterEx ??= [];
 
             theGroup.LstFilterEx.Insert(0, new()
             {

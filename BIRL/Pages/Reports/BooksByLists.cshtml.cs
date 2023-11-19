@@ -7,7 +7,7 @@ public enum HaveReadType
     No
 }
 
-public class BooksByListsModel : BasePageModel
+public class BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     #region Properties
     static public class ColSort
@@ -59,10 +59,6 @@ public class BooksByListsModel : BasePageModel
     public int numBooks { get; set; }
 
     #endregion
-    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-        //MinLists = _settings.ListsToReport;
-    }
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<BirlBooks> qryReport =

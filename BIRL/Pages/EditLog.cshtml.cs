@@ -1,10 +1,7 @@
 namespace BIRL.Pages;
 
-public class EditLogModel : BasePageModel
+public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
-    public EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    { }
-
     [BindProperty]
     public ActivityLog TheEntry { get; set; }
 

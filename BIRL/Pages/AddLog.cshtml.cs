@@ -1,9 +1,6 @@
 namespace BIRL.Pages;
-public class AddLogModel : BasePageModel
+public class AddLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
-    public AddLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    { }
-
     [BindProperty(SupportsGet = true)]
     public ActivityLog TheEntry { get; set; }
 

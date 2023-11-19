@@ -17,12 +17,10 @@ public class DuplicateTitleItem
 
 }
 
-public class DuplicateTitlesModel : BasePageModel
+public class DuplicateTitlesModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     public List<DuplicateTitleItem> Items;
-    public DuplicateTitlesModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-    {
-    }
+
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<DuplicateTitleItem> qryItems = _context.BirlTitlesAndAuthors

@@ -15,9 +15,12 @@ public class SearchResult
 
 [AllowAnonymous]
 [BindProperties]
-public class TitleSearchModel : BasePageModel
+public class TitleSearchModel(BIRLContext context,
+    IConfiguration configuration,
+    IAuthorizationService authorizationService,
+    IBookService bookService) : BasePageModel(context, configuration, authorizationService)
 {
-    private readonly IBookService _bookService;
+    private readonly IBookService _bookService = bookService;
     static public class ColSort
     {
         public const string Title_Asc_Sort = "Title_Asc_Sort";
@@ -28,25 +31,14 @@ public class TitleSearchModel : BasePageModel
         public const string Author_Desc_Sort = "Author_Desc_Sort";
     }
 
-    public TitleSearchModel(BIRLContext context,
-        IConfiguration configuration,
-        IAuthorizationService authorizationService,
-        IBookService bookService) : base(context, configuration, authorizationService)
-    {
-        TitleSort = ColSort.Title_Asc_Sort;
-        ISBNSort = ColSort.ISBN_Asc_Sort;
-        AuthorSort = ColSort.Author_Asc_Sort;
-        _bookService = bookService;
-    }
+    [BindNever]
+    public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
 
     [BindNever]
-    public string TitleSort { get; set; }
+    public string ISBNSort { get; set; } = ColSort.ISBN_Asc_Sort;
 
     [BindNever]
-    public string ISBNSort { get; set; }
-
-    [BindNever]
-    public string AuthorSort { get; set; }
+    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
 
     public string sortOrder { get; set; }
     public string Title { get; set; }
@@ -86,7 +78,7 @@ public class TitleSearchModel : BasePageModel
                 };
             }
 
-            Items = qryResults.ToList();
+            Items = [.. qryResults];
         }
     }
 

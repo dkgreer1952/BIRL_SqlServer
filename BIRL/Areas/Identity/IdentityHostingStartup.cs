@@ -20,19 +20,17 @@ public class IdentityHostingStartup : IHostingStartup
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<Data.BIRLSecurityContext>();
 
-            services.AddAuthorization(options =>
-            {
-                options.FallbackPolicy = new AuthorizationPolicyBuilder()
+            services.AddAuthorizationBuilder()
+                .SetFallbackPolicy(new AuthorizationPolicyBuilder()
                     .RequireAuthenticatedUser()
-                    .Build();
-            });
+                    .Build());
 
-                // Authorization handlers.
+            // Authorization handlers.
 
-                //Use AddScoped when the handler requires more than just the context to do its job, or uses EF
+            //Use AddScoped when the handler requires more than just the context to do its job, or uses EF
 
-                services.AddSingleton<IAuthorizationHandler,
-                  AdministratorsAuthorizationHandler>();
+            services.AddSingleton<IAuthorizationHandler,
+              AdministratorsAuthorizationHandler>();
 
             services.AddSingleton<IAuthorizationHandler,
                                   AuthorOwnerAuthorizationHandler>();
@@ -52,29 +50,29 @@ public class IdentityHostingStartup : IHostingStartup
 
             services.Configure<IdentityOptions>(options =>
             {
-                    // Password settings.
-                    options.Password.RequireDigit = _settings.Authentication.RequireDigit;
+                // Password settings.
+                options.Password.RequireDigit = _settings.Authentication.RequireDigit;
                 options.Password.RequireLowercase = _settings.Authentication.RequireLowercase;
                 options.Password.RequireNonAlphanumeric = _settings.Authentication.RequireNonAlphanumeric;
                 options.Password.RequireUppercase = _settings.Authentication.RequireUppercase;
                 options.Password.RequiredLength = _settings.Authentication.RequiredLength;
                 options.Password.RequiredUniqueChars = 1;
 
-                    // Lockout settings.
-                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(_settings.Authentication.LockoutTimeSpanMins);
+                // Lockout settings.
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(_settings.Authentication.LockoutTimeSpanMins);
                 options.Lockout.MaxFailedAccessAttempts = _settings.Authentication.MaxFailedAttempts;
                 options.Lockout.AllowedForNewUsers = true;
 
-                    // User settings.
-                    options.User.AllowedUserNameCharacters =
-                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
+                // User settings.
+                options.User.AllowedUserNameCharacters =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
                 options.User.RequireUniqueEmail = false;
             });
 
             services.ConfigureApplicationCookie(options =>
             {
-                    // Cookie settings
-                    options.Cookie.HttpOnly = true;
+                // Cookie settings
+                options.Cookie.HttpOnly = true;
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(_settings.Authentication.LoginExpireMins);
 
                 options.LoginPath = "/Identity/Account/Login";

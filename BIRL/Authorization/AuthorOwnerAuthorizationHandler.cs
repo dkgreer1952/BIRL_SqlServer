@@ -28,7 +28,7 @@ public class AuthorOwnerAuthorizationHandler : AuthorizationHandler<OperationAut
             return Task.CompletedTask;
         }
 
-        if (resource.OwnerId == context.User.Identity.Name.ToUpper() || context.User.IsInRole(Constants.ManagersRole))
+        if (resource.OwnerId.Equals(context.User.Identity.Name, StringComparison.CurrentCultureIgnoreCase) || context.User.IsInRole(Constants.ManagersRole))
         {
             context.Succeed(requirement);
         }

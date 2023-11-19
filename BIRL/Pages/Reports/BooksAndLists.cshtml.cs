@@ -30,15 +30,11 @@ namespace BIRL.Pages.Reports
 
         [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime? Book_Moddate { get; set; }
-        public List<BookList> Book_List { get; set; } = new();
+        public List<BookList> Book_List { get; set; } = [];
 
     }
-    public class BooksAndListsModel : BasePageModel
+    public class BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
     {
-        public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
-        {
-        }
-
         public List<BooksAndLists> books;
 
         [BindProperty(SupportsGet = true)]
@@ -88,8 +84,8 @@ namespace BIRL.Pages.Reports
                 qryLists = qryLists.Where(l => l.OwnerId == DataOwner);
             }
 
-            List<BooksListsLink> lists = qryLists.ToList();
-            books = qryBooks.ToList();
+            List<BooksListsLink> lists = [.. qryLists];
+            books = [.. qryBooks];
 
             foreach (var book in books)
             {
@@ -97,17 +93,23 @@ namespace BIRL.Pages.Reports
 
                 if (!chkAllLists)
                 {
-                    BookLists = lists
-                        .Where(l => l.BookId == book.BookId && (book.Book_Moddate - l.CreateDate).Value.Days <= 30)
-                        .OrderByDescending(l => l.CreateDate)
-                        .ToList();
+                    BookLists =
+                    [
+                        .. lists
+                                                .Where(l => l.BookId == book.BookId && (book.Book_Moddate - l.CreateDate).Value.Days <= 30)
+                                                .OrderByDescending(l => l.CreateDate)
+,
+                    ];
                 }
                 else
                 {
-                    BookLists = lists
-                        .Where(l => l.BookId == book.BookId)
-                        .OrderByDescending(l => l.CreateDate)
-                        .ToList();
+                    BookLists =
+                    [
+                        .. lists
+                                                .Where(l => l.BookId == book.BookId)
+                                                .OrderByDescending(l => l.CreateDate)
+,
+                    ];
                 }
 
                 foreach (var list in BookLists)

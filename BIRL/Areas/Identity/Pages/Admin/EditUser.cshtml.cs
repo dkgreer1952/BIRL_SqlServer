@@ -48,13 +48,9 @@ public class UserModel
 }
 
 [Authorize(Roles = Constants.AdministratorsRole)]
-public class EditUserModel : PageModel
+public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
 {
-    private readonly UserManager<IdentityUser> _userManager;
-    public EditUserModel(UserManager<IdentityUser> userManager)
-    {
-        _userManager = userManager;
-    }
+    private readonly UserManager<IdentityUser> _userManager = userManager;
 
     [BindProperty(SupportsGet = true)]
     public UserModel Input { get; set; }

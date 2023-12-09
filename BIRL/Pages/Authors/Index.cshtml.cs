@@ -22,8 +22,9 @@ public class AuthorItem
     public int NumBooks { get; set; }
 }
 
-public partial class AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public partial class AuthorsModel : BasePageModel
 {
+    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
 
     #region Properties
     static public class ColSort

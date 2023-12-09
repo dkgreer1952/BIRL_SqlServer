@@ -40,8 +40,9 @@ public class FilterEx : Filters
 
 [BindProperties]
 [RequestFormLimits(ValueCountLimit = 5000)]
-public class FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class FiltersModel : BasePageModel
 {
+    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
     public string FormOwner { get; set; }
@@ -60,9 +61,9 @@ public class FiltersModel(BIRLContext context, IConfiguration configuration, IAu
             .ThenBy(g => g.GroupName).ToListAsync();
 
         IQueryable<Filters> qryFilters = from f in _context.Filters.AsNoTracking()
-                                        where f.OwnerId == FormOwner
-                                        orderby f.SortOrder, f.Description
-                                        select f;
+                                         where f.OwnerId == FormOwner
+                                         orderby f.SortOrder, f.Description
+                                         select f;
 
         var filters = await qryFilters.ToListAsync();
 
@@ -116,8 +117,8 @@ public class FiltersModel(BIRLContext context, IConfiguration configuration, IAu
                 }
 
                 IQueryable<Filters> qryFilter = from f in _context.Filters
-                                               where f.OwnerId == FormOwner
-                                               select f;
+                                                where f.OwnerId == FormOwner
+                                                select f;
 
                 if (thegroup.LstFilterEx is not null)
                 {

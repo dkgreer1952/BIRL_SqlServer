@@ -1,4 +1,3 @@
-using BIRL.Models;
 using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Booklists;
@@ -13,8 +12,9 @@ public class ListReport
     public string OwnerId { get; set; }
 }
 
-public class IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class IndexModel : BasePageModel
 {
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     static public class ColSort
     {
         public const string ListId_Asc_Sort = "ListId_Asc_Sort";
@@ -42,16 +42,16 @@ public class IndexModel(BIRLContext context, IConfiguration configuration, IAuth
     {
         IQueryable<ListReport> qryListReport = from l in _context.Lists
                                     .Include(l => l.BooksListsLinks)
-                                    orderby l.ListName
-                                           select new ListReport
-                                           {
-                                               ListId = l.ListId,
-                                               ListName = l.ListName,
-                                               Description = l.Description,
-                                               ListUrl = l.ListUrl,
-                                               OwnerId = l.OwnerId,
-                                               NumBooks = l.BooksListsLinks.Count
-                                           };
+                                               orderby l.ListName
+                                               select new ListReport
+                                               {
+                                                   ListId = l.ListId,
+                                                   ListName = l.ListName,
+                                                   Description = l.Description,
+                                                   ListUrl = l.ListUrl,
+                                                   OwnerId = l.OwnerId,
+                                                   NumBooks = l.BooksListsLinks.Count
+                                               };
 
         if (!DataOwner.Equals("All"))
         {

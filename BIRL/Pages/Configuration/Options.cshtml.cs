@@ -1,8 +1,9 @@
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
-public class OptionsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class OptionsModel : BasePageModel
 {
+    public OptionsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
@@ -16,9 +17,9 @@ public class OptionsModel(BIRLContext context, IConfiguration configuration, IAu
 
         //Options
         IQueryable<Options> qryOptions = from o in _context.Options
-                              where o.ConfigCategory.Equals("OPTION")
-                              && o.OwnerId.Equals(FormOwner)
-                              select o;
+                                         where o.ConfigCategory.Equals("OPTION")
+                                         && o.OwnerId.Equals(FormOwner)
+                                         select o;
 
         var ShowDescriptions = await qryOptions.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefaultAsync();
 
@@ -51,9 +52,9 @@ public class OptionsModel(BIRLContext context, IConfiguration configuration, IAu
             //Save the options
 
             IQueryable<Options> qryOptions = from o in _context.Options
-                              where o.ConfigCategory.Equals("OPTION")
-                              && o.OwnerId.Equals(FormOwner)
-                              select o;
+                                             where o.ConfigCategory.Equals("OPTION")
+                                             && o.OwnerId.Equals(FormOwner)
+                                             select o;
 
             if (qryOptions.Where(o => o.ConfigKey == "DESCPOPUP").FirstOrDefault() is Options ShowDescriptions)
             {

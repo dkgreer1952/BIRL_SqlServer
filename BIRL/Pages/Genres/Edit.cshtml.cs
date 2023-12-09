@@ -1,7 +1,9 @@
 namespace BIRL.Pages.Genres;
 
-public class EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class EditModel : BasePageModel
 {
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }
     public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
@@ -39,10 +41,10 @@ public class EditModel(BIRLContext context, IConfiguration configuration, IAutho
         //Preclude duplicate genre names
 
         var qryGenres = from g in _context.Genres
-                         where g.GenreName.Equals(genre.GenreName) &&
-                         !g.GenreId.Equals(genre.GenreId) &&
-                         g.OwnerId.Equals(genre.OwnerId)
-                         select g;
+                        where g.GenreName.Equals(genre.GenreName) &&
+                        !g.GenreId.Equals(genre.GenreId) &&
+                        g.OwnerId.Equals(genre.OwnerId)
+                        select g;
 
         if (await qryGenres.AnyAsync())
         {

@@ -4,8 +4,9 @@ using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
 
-public partial class BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public partial class BaseAuthorsPageModel : BasePageModel
 {
+    public BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
 
     [BindProperty(SupportsGet = true)]
     public Author Author { get; set; }

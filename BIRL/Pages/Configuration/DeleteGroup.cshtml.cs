@@ -1,31 +1,31 @@
-namespace BIRL.Pages.Configuration
+namespace BIRL.Pages.Configuration;
+
+[BindProperties]
+public class DeleteGroupModel : BasePageModel
 {
-    [BindProperties]
-    public class DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+    public DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public FilterGroups Group { get; set; }
+    public string Ownerid { get; set; }
+    public int Groupid { get; set; }
+    public void OnGet(string OwnerId, int GroupId)
     {
-        public FilterGroups Group { get; set; }
-        public string Ownerid { get; set; }
-        public int Groupid { get; set; }
-        public void OnGet(string OwnerId, int GroupId)
+        Ownerid = OwnerId;
+        Groupid = GroupId;
+
+        Group = _context.FilterGroups.Where(g => g.OwnerId == OwnerId && g.GroupId == GroupId).FirstOrDefault();
+
+    }
+
+    public async Task<IActionResult> OnPostAsync()
+    {
+        if ((Group = await _context.FilterGroups.Where(g => g.OwnerId == Ownerid && g.GroupId == Groupid).FirstOrDefaultAsync()) is not null)
         {
-            Ownerid = OwnerId;
-            Groupid = GroupId;
+            _context.FilterGroups.Remove(Group);
 
-            Group = _context.FilterGroups.Where(g => g.OwnerId == OwnerId && g.GroupId == GroupId).FirstOrDefault();
-
+            await _context.SaveChangesAsync();
         }
 
-        public async Task<IActionResult> OnPostAsync()
-        {
-            if ((Group = await _context.FilterGroups.Where(g => g.OwnerId == Ownerid && g.GroupId == Groupid).FirstOrDefaultAsync()) is not null)
-            {
-                _context.FilterGroups.Remove(Group);
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = DataActions.Deleted });
 
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = DataActions.Deleted });
-
-        }
     }
 }

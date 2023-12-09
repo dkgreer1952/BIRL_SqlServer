@@ -1,7 +1,8 @@
 namespace BIRL.Pages.Booklists;
 
-public class EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BooklistBasePageModel(context, configuration, authorizationService)
+public class EditModel : BooklistBasePageModel
 {
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)
     {
         if ((booklist = await _context.Lists.FindAsync(Listid, OwnerId)) is null)

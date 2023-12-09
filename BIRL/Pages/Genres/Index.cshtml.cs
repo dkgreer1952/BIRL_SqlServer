@@ -10,8 +10,9 @@ public class GenreReport
     public string OwnerId { get; set; }
 }
 
-public class IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class IndexModel : BasePageModel
 {
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     static public class ColSort
     {
         public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";

@@ -1,8 +1,9 @@
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
-public class SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class SortingModel : BasePageModel
 {
+    public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public List<Sort> SortList { get; set; }
     public string FormOwner { get; set; }
     public async Task<IActionResult> OnGetAsync()
@@ -28,9 +29,9 @@ public class SortingModel(BIRLContext context, IConfiguration configuration, IAu
             //Update the column sort values
 
             IQueryable<Sort> qrySort = from s in _context.Sort
-                          where s.OwnerId.Equals(FormOwner)
-                          orderby s.ColOrder, s.SortCol
-                          select s;
+                                       where s.OwnerId.Equals(FormOwner)
+                                       orderby s.ColOrder, s.SortCol
+                                       select s;
 
 
             foreach (var sort in SortList)

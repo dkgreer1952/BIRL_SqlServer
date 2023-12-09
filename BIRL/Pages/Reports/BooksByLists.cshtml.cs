@@ -7,8 +7,9 @@ public enum HaveReadType
     No
 }
 
-public class BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class BooksByListsModel : BasePageModel
 {
+    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     #region Properties
     static public class ColSort
     {

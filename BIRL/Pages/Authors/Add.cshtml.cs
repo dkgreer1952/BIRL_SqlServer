@@ -1,7 +1,8 @@
 namespace BIRL.Pages.Authors;
 
-public class AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BaseAuthorsPageModel(context, configuration, authorizationService)
+public class AddModel : BaseAuthorsPageModel
 {
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public void OnGet()
     {
         Author.OwnerId = ConfigOwner;

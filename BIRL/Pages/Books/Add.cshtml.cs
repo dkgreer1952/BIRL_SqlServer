@@ -2,11 +2,9 @@ using BIRL_Lib;
 
 namespace BIRL.Pages.Books;
 
-public class AddModel(BIRLContext context,
-    IConfiguration configuration,
-    IAuthorizationService authorizationService,
-    IBookService bookService) : BaseBooksPageModel(context, configuration, authorizationService, bookService)
+public class AddModel : BaseBooksPageModel
 {
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IBookService bookService) : base(context, configuration, authorizationService, bookService) { }
     public async Task<IActionResult> OnGetAsync()
     {
         Book.OwnerId = ConfigOwner;

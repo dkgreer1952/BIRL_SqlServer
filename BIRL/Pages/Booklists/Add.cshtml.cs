@@ -1,7 +1,8 @@
 namespace BIRL.Pages.Booklists;
 
-public class AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BooklistBasePageModel(context, configuration, authorizationService)
+public class AddModel : BooklistBasePageModel
 {
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     public void OnGet()
     {
         booklist.OwnerId = ConfigOwner;

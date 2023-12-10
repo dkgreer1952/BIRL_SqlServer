@@ -95,35 +95,51 @@ public class BookEx
     private string _description;
     private readonly int _truncLength = 400;
 
+    [Display(Name = "ID")]
     public int Bookid { get; set; }
+    [Display(Name = "Title")]
     public string Title { get; set; }
+    [Display(Name = "Authors")]
     public string AuthorsConcat { get; set; }
+    [Display(Name = "Genres")]
     public string GenresConcat { get; set; }
+    [Display(Name = "Author")]
     public IList<AuthorBooks> Authors { get; set; }
+    [Display(Name = "Genre")]
     public IList<GenreBooks> Genres { get; set; }
     public IList<ListBooks> Lists { get; set; }
     public ListBooks List { get; set; }
-
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
+    [Display(Name = "Read")]
     public DateTime? Read { get; set; }
+    [Display(Name = "Edition")]
     public string Edition { get; set; }
+    [Display(Name = "H")]
     public string Hardcover { get; set; }
+    [Display(Name = "P")]
     public string Paperback { get; set; }
+    [Display(Name = "K")]
     public string Kindle { get; set; }
+    [Display(Name = "N")]
     public string Nook { get; set; }
-
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
+    [Display(Name = "Acquired")]
     public DateTime? Acquired { get; set; }
+    [Display(Name = "Published")]
     public string Firstpublished { get; set; }
     public string Published { get; set; }
+    [Display(Name = "ISBN")]
     public string Isbn { get; set; }
+    [Display(Name = "Description")]
     public string Description
     {
         get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
 
         set => _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
     }
+    [Display(Name = "ModDate")]
     public DateTime? Moddate { get; set; }
+    [Display(Name = "Lists")]
     public decimal? Numlists { get; set; }
     public string Ownerid { get; set; }
 }

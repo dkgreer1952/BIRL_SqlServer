@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
 
-    <partial name="_Theme" />
-
     <environment include="Development">
+        <link rel="stylesheet" href="~/css/cerulean.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />
     </environment>
-    <environment include="Staging">
-        <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
-    </environment>
-    <environment include="Production">
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
     </environment>
 

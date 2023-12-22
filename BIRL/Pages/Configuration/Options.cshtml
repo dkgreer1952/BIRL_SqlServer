@@ -54,6 +54,14 @@
                 </td>
                 <td></td>
             </tr>
+            <tr>
+                <td class="left-style">Max Authors Fetch</td>
+                <td><input asp-for="MaxAuthorsFetch" /></td>
+            </tr>
+            <tr>
+                <td class="left-style">Max Books Fetch</td>
+                <td><input asp-for="MaxBooksFetch" /></td>
+            </tr>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
                 <tr>

@@ -26,8 +26,7 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        var bookCover = new OptionsValues(_context, ConfigOwner).BookCover;
-        chkBookCover = !string.IsNullOrEmpty(bookCover) && bookCover.Equals("X");
+        chkBookCover = new OptionsValues(_context, ConfigOwner).BookCover == "X";
 
         AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
         ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");

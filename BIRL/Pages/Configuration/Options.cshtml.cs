@@ -20,11 +20,11 @@ public class OptionsModel : BasePageModel
         //Options
         var optionsValues = new OptionsValues(_context, FormOwner);
 
-        chkDescriptions = optionsValues.DescPopup is not null && optionsValues.DescPopup.Equals("X");
+        chkDescriptions = optionsValues.DescPopup == "X";
 
-        chkQueries = optionsValues.QueryPopup is not null && optionsValues.QueryPopup.Equals("X");
+        chkQueries = optionsValues.QueryPopup == "X";
 
-        chkBookCover = optionsValues.BookCover is not null && optionsValues.BookCover.Equals("X");
+        chkBookCover = optionsValues.BookCover == "X";
 
         MaxAuthorsFetch = optionsValues.MaxAuthors;
 

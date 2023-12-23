@@ -29,7 +29,7 @@ public class BasePageModel : PageModel
     protected IAuthorizationService AuthorizationService { get; }
 
     private readonly string _cookie;
-    private readonly string _cookieBanner;
+    protected readonly string _cookieBanner;
 
     public string msgBanner
     {
@@ -45,56 +45,14 @@ public class BasePageModel : PageModel
                 Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
             };
 
-            IQueryable<string> qryBanner = from b in _context.Options
-                                           where b.ConfigCategory.Equals("OPTION") &&
-                                           b.ConfigKey.Equals("BANNER")
-                                           select b.ConfigValue;
+            var optionsValues = new OptionsValues(_context);
 
-            var banner = qryBanner.FirstOrDefault();
+            var banner = optionsValues.Banner;
 
             banner ??= string.Empty;
 
             Response.Cookies.Append(_cookieBanner, banner, cookieOptions);
             return banner;
-        }
-        set
-        {
-            if (value is not null)
-            {
-                var cookieOptions = new CookieOptions
-                {
-                    Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
-                };
-
-                Response.Cookies.Append(_cookieBanner, value, cookieOptions);
-            }
-            else
-            {
-                Response.Cookies.Delete(_cookieBanner);
-            }
-
-            var qryBanner = from b in _context.Options
-                            where b.ConfigCategory.Equals("OPTION") &&
-                            b.ConfigKey.Equals("BANNER")
-                            select b;
-
-            if (qryBanner.FirstOrDefault() is Options o)
-            {
-                o.ConfigValue = value;
-            }
-            else
-            {
-                _context.Options.Add(new Options
-                {
-                    ConfigCategory = "OPTION",
-                    ConfigKey = "BANNER",
-                    ConfigValue = value,
-                    OwnerId = "ALL"
-                });
-            }
-
-            _context.SaveChanges();
-
         }
     }
 

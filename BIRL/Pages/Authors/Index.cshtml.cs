@@ -173,15 +173,13 @@ public partial class AuthorsModel : BasePageModel
         }
         else
         {
-            var qryFetchSize = from o in _context.Options
-                               where o.ConfigCategory.Equals("OPTION")
-                               && o.ConfigKey.Equals("MaxAuthors")
-                               && o.OwnerId == DataOwner
-                               select o.ConfigValue;
+            var optionsValues = new OptionsValues(_context, DataOwner);
 
-            if (int.TryParse(await qryFetchSize.FirstOrDefaultAsync(), out int MaxAuthors))
+            int? MaxAuthors = optionsValues.MaxAuthors;
+
+            if (MaxAuthors != null)
             {
-                AuthorList = await qryAuthors.Take(MaxAuthors).ToListAsync();
+                AuthorList = await qryAuthors.Take(MaxAuthors.Value).ToListAsync();
             }
             else
             {

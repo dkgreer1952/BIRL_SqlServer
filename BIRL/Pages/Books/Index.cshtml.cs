@@ -175,16 +175,9 @@ public static class BIRLBooksView
 
         if (p.First(o => o.ParameterName == "@OwnerId") is SqlParameter owner)
         {
-            var qryMaxBooks = from o in context.Options
-                              where o.ConfigCategory.Equals("OPTION")
-                              && o.ConfigKey.Equals("MaxBooks")
-                              && o.OwnerId.Equals(owner.Value.ToString())
-                              select o.ConfigValue;
+            var optionsValues = new OptionsValues(context, owner.Value.ToString());
 
-            if (int.TryParse(await qryMaxBooks.FirstOrDefaultAsync(), out int MaxBooks))
-            {
-                MaxBooksFetch = MaxBooks;
-            }
+            MaxBooksFetch = optionsValues.MaxBooks;
         }
 
         try
@@ -398,68 +391,9 @@ public partial class BooksModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string SearchIn { get; set; }
-    private bool ShowDescriptions
-    {
-
-        get
-        {
-            IQueryable<Options> qryOption = from o in _context.Options
-                                            where o.OwnerId.Equals(ConfigOwner)
-                                            && o.ConfigCategory.Equals("OPTION")
-                                            && o.ConfigKey.Equals("DESCPOPUP")
-                                            select o;
-
-            var DescOption = qryOption.FirstOrDefault();
-
-            return DescOption?.ConfigValue is not null && DescOption.ConfigValue.Equals("X");
-        }
-    }
     public bool chkDescriptions { get; set; }
-    private bool ShowQueries
-    {
-
-        get
-        {
-            IQueryable<Options> qryOption = from o in _context.Options
-                                            where o.OwnerId.Equals(ConfigOwner)
-                                            && o.ConfigCategory.Equals("OPTION")
-                                            && o.ConfigKey.Equals("QUERYPOPUP")
-                                            select o;
-
-            var QueryOption = qryOption.FirstOrDefault();
-
-            return QueryOption?.ConfigValue is not null && QueryOption.ConfigValue.Equals("X");
-        }
-    }
     public bool chkQueries { get; set; }
     public List<FilterGroups> groupsFilters { get; set; }
-    private string OptionFilter
-    {
-        get
-        {
-            return _context.Options.AsNoTracking().Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault()?.ConfigValue;
-        }
-
-        set
-        {
-            if (_context.Options.Where(c => c.OwnerId == ConfigOwner && c.ConfigCategory == "FILTER" && c.ConfigKey == "BOOKS").FirstOrDefault() is Options f)
-            {
-                f.ConfigValue = value;
-            }
-            else
-            {
-                _context.Options.Add(new Options
-                {
-                    ConfigCategory = "FILTER",
-                    ConfigKey = "BOOKS",
-                    OwnerId = ConfigOwner,
-                    ConfigValue = value
-                });
-            }
-
-            _context.SaveChanges();
-        }
-    }
     private (string GroupName, string FilterName, string Query) GetCurrentFilter
     {
         get
@@ -468,11 +402,13 @@ public partial class BooksModel : BasePageModel
             string filterName = "None";
             string filterQuery = string.Empty;
 
-            if (OptionFilter is string optionFilter)
+            var books = new OptionsValues(_context, ConfigOwner).Books;
+
+            if (!string.IsNullOrEmpty(books))
             {
                 try
                 {
-                    if (JsonSerializer.Deserialize<OptionBookFilter>(optionFilter) is OptionBookFilter bookFilter)
+                    if (JsonSerializer.Deserialize<OptionBookFilter>(books) is OptionBookFilter bookFilter)
                     {
                         if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == bookFilter.GroupId && g.OwnerId == OwnerId).FirstOrDefault() is FilterGroups group)
                         {
@@ -487,7 +423,7 @@ public partial class BooksModel : BasePageModel
                 }
                 catch (Exception)
                 {
-                    ReportError("Improperly formatted book filter", optionFilter);
+                    ReportError("Improperly formatted book filter", books);
                 }
             }
             return (groupName, filterName, filterQuery);
@@ -784,7 +720,9 @@ public partial class BooksModel : BasePageModel
             FilterId = FilterId
         };
 
-        OptionFilter = FilterId == 0 ? null : JsonSerializer.Serialize(optionBookFilter);
+        var optionsValues = new OptionsValues(_context, ConfigOwner);
+
+        optionsValues.Books = FilterId == 0 ? null : JsonSerializer.Serialize(optionBookFilter);
 
         return LocalRedirect("~/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }
@@ -1104,9 +1042,11 @@ public partial class BooksModel : BasePageModel
 
             //Set any options
 
-            chkDescriptions = ShowDescriptions;
+            var optionsValues = new OptionsValues(_context, OwnerId);
 
-            chkQueries = ShowQueries;
+            chkDescriptions = optionsValues.DescPopup == "X";
+
+            chkQueries = optionsValues.QueryPopup == "X";
         }
         catch (DbException ex)
         {

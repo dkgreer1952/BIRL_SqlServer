@@ -26,13 +26,8 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        IQueryable<Options> qryOptions = from o in _context.Options
-                                         where o.ConfigCategory.Equals("OPTION")
-                                         && o.OwnerId.Equals(ConfigOwner)
-                                         select o;
-
-        var ShowBookCover = await qryOptions.Where(o => o.ConfigKey == "BOOKCOVER").FirstOrDefaultAsync();
-        chkBookCover = ShowBookCover is not null && ShowBookCover.ConfigValue == "X";
+        var bookCover = new OptionsValues(_context, ConfigOwner).BookCover;
+        chkBookCover = !string.IsNullOrEmpty(bookCover) && bookCover.Equals("X");
 
         AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
         ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");

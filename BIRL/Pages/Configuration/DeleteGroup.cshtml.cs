@@ -7,12 +7,23 @@ public class DeleteGroupModel : BasePageModel
     public FilterGroups Group { get; set; }
     public string Ownerid { get; set; }
     public int Groupid { get; set; }
-    public void OnGet(string OwnerId, int GroupId)
+    public IActionResult OnGet(string OwnerId, int GroupId)
     {
         Ownerid = OwnerId;
         Groupid = GroupId;
 
+        //If you're not an Administrator, you can only delete your own filter groups
+
+        if (!User.IsInRole(Constants.AdministratorsRole) && OwnerId != ConfigOwner)
+        {
+            //Someone is trying to hack the url
+
+            return RedirectToPage("/Errors/Forbid");
+        }
+
         Group = _context.FilterGroups.Where(g => g.OwnerId == OwnerId && g.GroupId == GroupId).FirstOrDefault();
+
+        return Page();
 
     }
 

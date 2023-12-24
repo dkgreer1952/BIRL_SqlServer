@@ -14,7 +14,7 @@ public class OptionsModel : BasePageModel
 
     public IActionResult OnGet()
     {
-        //If you're not an Administrator, you can only edit your own sorting values
+        //If you're not an Administrator, you can only edit your own options
         FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
 
         //Options

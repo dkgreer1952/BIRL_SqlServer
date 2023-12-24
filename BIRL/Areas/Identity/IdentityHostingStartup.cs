@@ -44,10 +44,6 @@ public class IdentityHostingStartup : IHostingStartup
             services.AddSingleton<IAuthorizationHandler,
                                   GenreOwnerAuthorizationHandler>();
 
-            services.AddSingleton<IAuthorizationHandler,
-                                 ConfigOwnerAuthorizationHandler>();
-
-
             services.Configure<IdentityOptions>(options =>
             {
                 // Password settings.

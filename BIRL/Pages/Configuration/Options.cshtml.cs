@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
@@ -8,7 +10,11 @@ public class OptionsModel : BasePageModel
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
     public bool chkBookCover { get; set; }
+
+    [Display(Name = "Max Authors Fetch")]
     public int? MaxAuthorsFetch { get; set; }
+
+    [Display(Name = "Max Books Fetch")]
     public int? MaxBooksFetch { get; set; }
     public string Banner { get; set; }
 

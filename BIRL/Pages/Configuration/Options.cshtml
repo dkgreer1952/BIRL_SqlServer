@@ -56,18 +56,18 @@
             </tr>
             <tr>
                 <td class="left-style">Max Authors Fetch</td>
-                <td><input asp-for="MaxAuthorsFetch" /></td>
+                <td><input asp-for="MaxAuthorsFetch" class="form-control form-control-sm rounded" style="width: 10em;" /></td>
             </tr>
             <tr>
                 <td class="left-style">Max Books Fetch</td>
-                <td><input asp-for="MaxBooksFetch" /></td>
+                <td><input asp-for="MaxBooksFetch" class="form-control form-control-sm rounded" style="width: 10em;" /></td>
             </tr>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
                 <tr>
                     <td class="left-style">Banner:</td>
                     <td colspan="2">
-                        <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" />
+                        <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
                     </td>
                 </tr>
             }

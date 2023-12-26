@@ -75,7 +75,7 @@ public class BooksByListsModel : BasePageModel
 
         if (!FetchAll)
         {
-            var optionsValues = new OptionsValues(_context, DataOwner);
+            using var optionsValues = new OptionsValues(_context, DataOwner);
 
             int? MaxBooks = optionsValues.MaxBooks;
 

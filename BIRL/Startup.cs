@@ -31,8 +31,10 @@ public class AppSettings
     public BIRL_Google Google { get; set; }
     public int SessionCacheTimeoutMins { get; set; }
 }
-public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
+public class OptionsValues(BIRLContext context, string OwnerId = "ALL") : IDisposable
 {
+    private bool disposed = false;
+
     public int? MaxAuthors
     {
         get
@@ -328,6 +330,29 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
 
         }
     }
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        // Check to see if Dispose has already been called.
+        if (!disposed)
+        {
+            // If disposing equals true, dispose all managed
+            // and unmanaged resources.
+            if (disposing)
+            {
+                // Dispose managed resources.
+            }
+
+            // Note disposing has been done.
+            disposed = true;
+        }
+    }
+
 }
 public class Startup(IConfiguration configuration)
 {

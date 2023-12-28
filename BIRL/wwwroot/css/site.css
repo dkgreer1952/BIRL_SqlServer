@@ -199,26 +199,15 @@ th {
 }
 
 /* For reports that require alternating bands */
-[data-bs-theme=light] .row0 {
-    --bs-table-color: var(--bs-light);
-    --bs-table-bg: var(--bs-primary);
+.row0 {
+    --bs-table-color-type: var(--bs-table-striped-color);
+    --bs-table-bg-type: var(--bs-table-striped-bg);
     color: inherit;
 }
 
-[data-bs-theme=light] .row1 {
-    --bs-table-color: var(--bs-light-text-emphasis);
-    --bs-table-bg: var(--bs-primary-bg-subtle);
-    color: inherit;
-}
-
-[data-bs-theme=dark] .row0 {
-    --bs-table-color: var(--bs-gray-300);
-    --bs-table-bg: var(--bs-dark);
-}
-
-[data-bs-theme=dark] .row1 {
-    --bs-table-color: var(--bs-dark);
-    --bs-table-bg: var(--bs-gray-300);
+.row1 {
+    color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+    background-color: var(--bs-table-bg);
 }
 
 /* For applying borders to table cells for diagnostic purposes */

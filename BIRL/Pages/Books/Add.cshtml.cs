@@ -11,9 +11,7 @@ public class AddModel : BaseBooksPageModel
 
         await LoadDropListsAsync();
 
-        using var optionsValues = new OptionsValues(_context, ConfigOwner);
-
-        chkBookCover = optionsValues.BookCover;
+        chkBookCover = new OptionsValues(_context, ConfigOwner).BookCover;
 
         return Page();
 

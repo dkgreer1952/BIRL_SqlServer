@@ -75,6 +75,10 @@
             }
         }
 
+        .row-border {
+            border-top: solid 1px;
+        }
+
     </style>
 }
 <div class="d-none">
@@ -103,6 +107,7 @@
         @{
             int isSame = 1;
             StringBuilder lastTitle = new();
+            StringBuilder borderClass = new();
 
             if (Model.Items is not null)
             {
@@ -120,9 +125,10 @@
                     if (item.Title != lastTitle.ToString())
                     {
                         isSame ^= 1;
+                        borderClass.Append("row-border");
                     }
 
-                    <tr class="@BasePageModel.rowStyle[isSame]">
+                    <tr class="@BasePageModel.rowStyle[isSame] @borderClass.ToString()">
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
                         <td>@item.Title</td>
                         <td>@item.Authorname</td>
@@ -134,6 +140,7 @@
 
                     lastTitle.Clear();
                     lastTitle.Append(item.Title);
+                    borderClass.Clear();
                 }
             }
         }

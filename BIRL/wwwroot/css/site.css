@@ -167,7 +167,6 @@ hr {
 
 [data-bs-theme=dark] .table {
     --bs-table-border-color: var(--bs-gray-600);
-    --bs-table-color: var(--bs-gray-600);
 }
 
 th a {

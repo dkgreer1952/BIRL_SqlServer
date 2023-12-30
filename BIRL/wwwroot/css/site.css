@@ -209,6 +209,10 @@ th {
     background-color: var(--bs-table-bg);
 }
 
+.row-border {
+    border-top: solid 1px;
+}
+
 /* For applying borders to table cells for diagnostic purposes */
 .diag-borders, .diag-borders {
     border-style: solid;

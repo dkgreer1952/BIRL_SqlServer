@@ -1,11 +1,33 @@
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace BIRL.Pages.Booklists;
 
 public class AddModel : BooklistBasePageModel
 {
     public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
-    public void OnGet()
+    public IActionResult OnGet()
     {
-        booklist.OwnerId = ConfigOwner;
+        booklist = new()
+        {
+            OwnerId = ConfigOwner
+        };
+
+        var qryStatus = from l in _context.Lists
+                        where l.OwnerId == ConfigOwner
+                        && l.Status != null
+                        && !l.Status.Equals("yes")
+                        && !l.Status.Equals("no")
+                        orderby l.Status
+                        select l.Status;
+
+        List<string> list = [.. qryStatus];
+
+        if (list.Count > 0)
+        {
+            statusList = new SelectList(list.Distinct());
+        }
+
+        return Page();
     }
     public async Task<IActionResult> OnPostAsync()
     {
@@ -28,6 +50,8 @@ public class AddModel : BooklistBasePageModel
 
         try
         {
+            booklist.Status = statusPick;
+
             await _context.Lists.AddAsync(booklist);
 
             await _context.SaveChangesAsync();

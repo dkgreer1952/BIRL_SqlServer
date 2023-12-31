@@ -6,9 +6,8 @@
 }
 @section styles {
     <style>
-
         .booklist-container {
-            --thewidth: 50em;
+            --thewidth: 70em;
             width: 100%;
             max-width: var(--thewidth);
             margin-left: auto;
@@ -32,23 +31,28 @@
                     width: 6%;
                 }
 
-            .booklist td:nth-child(2), .booklist th:nth-child(2) {
-                width: 15%;
-            }
+                .booklist td:nth-child(2), .booklist th:nth-child(2) {
+                    width: 15%;
+                }
 
-            .booklist td:nth-child(3), .booklist th:nth-child(3) {
-                width: 65%;
-            }
+                .booklist td:nth-child(3), .booklist th:nth-child(3) {
+                    width: 50%;
+                }
 
-            .booklist td:nth-child(4), .booklist th:nth-child(4) {
-                width: 10%;
-                text-align: right;
-            }
+                .booklist td:nth-child(4), .booklist th:nth-child(4) {
+                    width: 10%;
+                    text-align: center;
+                }
 
-            .booklist td:nth-child(5), .booklist th:nth-child(5) {
-                width: 5%;
-                text-align: right;
-            }
+                .booklist td:nth-child(5), .booklist th:nth-child(5) {
+                    width: 10%;
+                    text-align: right;
+                }
+
+                .booklist td:nth-child(6), .booklist th:nth-child(6) {
+                    width: 5%;
+                    text-align: right;
+                }
 
         .scroll-area {
             position: relative;
@@ -70,13 +74,11 @@
 
     </style>
 }
-
 <div class="d-none">
     <svg id="trash" fill=var(--bs-danger)>
         <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
     </svg>
 </div>
-
 <div class="booklist-container">
     <div class="fixed-headers">
         <form method="post">
@@ -86,8 +88,8 @@
         <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fa-solid fa-clipboard-list"></i> Add Book List
         </a>
-        <table ID="tblBookListHeader" class="table table-sm center booklist mb-0">
-            <tr class="">
+        <table ID="tblBookListHeader" class="table table-sm booklist mb-0">
+            <tr>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.ListId_Asc_Sort, IndexModel.ColSort.ListId_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
                 </th>
@@ -97,16 +99,19 @@
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.Description_Asc_Sort, IndexModel.ColSort.Description_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
                 </th>
+                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.Completed_Asc_Sort, IndexModel.ColSort.Completed_Desc_Sort) hide-sm">
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">Completed</a>
+                </th>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
                 </th>
-                <th></th>
+                <th>&nbsp;</th>
             </tr>
         </table>
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />
-        <table ID="tblBookList" class="table table-sm table-striped">
+        <table ID="tblBookList" class="table table-sm table-striped booklist">
             @{
                 if (Model.booklists is not null)
                 {
@@ -121,6 +126,7 @@
             {"Genre", "" },
             {"Listid", "" }
             };
+
                     StringBuilder EditTarget = new();
 
                     foreach (var booklist in Model.booklists)
@@ -142,6 +148,7 @@
                             <td>
                                 <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
                             </td>
+                            <td class="hide-sm">@booklist.Status</td>
                             <td>
                                 <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                             </td>

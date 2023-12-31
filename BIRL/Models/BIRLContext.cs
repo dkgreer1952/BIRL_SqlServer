@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
-using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace BIRL.Models;
 
@@ -487,6 +487,12 @@ public partial class BIRLContext : DbContext
                 .HasColumnName("ListURL");
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");
+
+            entity.Property(e => e.Status)
+                .HasMaxLength(25)
+                .IsUnicode(false)
+                .HasColumnName("Status");
+
         });
 
         modelBuilder.Entity<Sort>(entity =>

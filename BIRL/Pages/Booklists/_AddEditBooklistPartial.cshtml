@@ -45,10 +45,24 @@
                 }
             </div>
         }
-        <div class="form-floating">
-            <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />
-            <label asp-for="booklist.ListName" class="@labelclass"></label>
-            <span asp-validation-for="booklist.ListName" class="text-danger"></span>
+        <div class="row">
+            <div class="col">
+                <div class="form-floating">
+                    <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />
+                    <label asp-for="booklist.ListName" class="@labelclass"></label>
+                    <span asp-validation-for="booklist.ListName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    <select asp-for="statusPick" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                    <label asp-for="statusPick" class="@labelclass"></label>
+                    <span asp-validation-for="statusPick" class="text-danger"></span>
+                </div>
+            </div>
         </div>
         <div class="form-floating">
             <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />

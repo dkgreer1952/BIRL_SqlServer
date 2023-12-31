@@ -8,6 +8,7 @@ public class ListReport
     public string ListName { get; set; }
     public string ListUrl { get; set; }
     public string Description { get; set; }
+    public string Status { get; set; }
     public int NumBooks { get; set; }
     public string OwnerId { get; set; }
 }
@@ -23,6 +24,8 @@ public class IndexModel : BasePageModel
         public const string ListName_Desc_Sort = "ListName_Desc_Sort";
         public const string Description_Asc_Sort = "Description_Asc_Sort";
         public const string Description_Desc_Sort = "Description_Desc_Sort";
+        public const string Completed_Asc_Sort = "Completed_Asc_Sort";
+        public const string Completed_Desc_Sort = "Completed_Desc_Sort";
         public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
         public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
     }
@@ -31,6 +34,7 @@ public class IndexModel : BasePageModel
     public string ListIdSort { get; set; } = ColSort.ListId_Asc_Sort;
     public string ListNameSort { get; set; } = ColSort.ListName_Asc_Sort;
     public string DescriptionSort { get; set; } = ColSort.Description_Asc_Sort;
+    public string CompletedSort { get; set; } = ColSort.Completed_Desc_Sort;
     public string NumBooksSort { get; set; } = ColSort.NumBooks_Asc_Sort;
 
     [BindProperty(SupportsGet = true)]
@@ -50,6 +54,7 @@ public class IndexModel : BasePageModel
                                                    Description = l.Description,
                                                    ListUrl = l.ListUrl,
                                                    OwnerId = l.OwnerId,
+                                                   Status = l.Status,
                                                    NumBooks = l.BooksListsLinks.Count
                                                };
 
@@ -65,6 +70,7 @@ public class IndexModel : BasePageModel
             ListIdSort = sortOrder == ColSort.ListId_Asc_Sort ? ColSort.ListId_Desc_Sort : ColSort.ListId_Asc_Sort;
             ListNameSort = sortOrder == ColSort.ListName_Asc_Sort ? ColSort.ListName_Desc_Sort : ColSort.ListName_Asc_Sort;
             DescriptionSort = sortOrder == ColSort.Description_Asc_Sort ? ColSort.Description_Desc_Sort : ColSort.Description_Asc_Sort;
+            CompletedSort = sortOrder == ColSort.Completed_Asc_Sort ? ColSort.Completed_Desc_Sort : ColSort.Completed_Asc_Sort;
             NumBooksSort = sortOrder == ColSort.NumBooks_Asc_Sort ? ColSort.NumBooks_Desc_Sort : ColSort.NumBooks_Asc_Sort;
 
             qryListReport = sortOrder switch
@@ -75,6 +81,8 @@ public class IndexModel : BasePageModel
                 ColSort.ListName_Desc_Sort => qryListReport.OrderByDescending(l => l.ListName),
                 ColSort.Description_Asc_Sort => qryListReport.OrderBy(l => l.Description),
                 ColSort.Description_Desc_Sort => qryListReport.OrderByDescending(l => l.Description),
+                ColSort.Completed_Asc_Sort => qryListReport.OrderBy(l => l.Status == null).ThenBy(l => l.Status).ThenBy(l => l.ListName),
+                ColSort.Completed_Desc_Sort => qryListReport.OrderByDescending(l => l.Status != null).ThenByDescending(l => l.Status).ThenBy(l => l.ListName),
                 ColSort.NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.NumBooks),
                 ColSort.NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid

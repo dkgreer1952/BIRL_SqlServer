@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace BIRL.Pages.Booklists;
 
 public class EditModel : BooklistBasePageModel
@@ -18,6 +20,23 @@ public class EditModel : BooklistBasePageModel
         {
             return RedirectToPage("/Errors/Forbid");
         }
+
+        var qryStatus = from l in _context.Lists
+                        where l.OwnerId == ConfigOwner
+                        && l.Status != null
+                        && !l.Status.Equals("yes")
+                        && !l.Status.Equals("no")
+                        orderby l.Status
+                        select l.Status;
+
+        List<string> list = [.. qryStatus];
+
+        if (list.Count > 0)
+        {
+            statusList = new SelectList(list.Distinct());
+        }
+
+        statusPick = booklist.Status;
 
         return Page();
     }
@@ -44,6 +63,8 @@ public class EditModel : BooklistBasePageModel
         try
         {
             _context.Attach(booklist).State = EntityState.Modified;
+
+            booklist.Status = statusPick;
 
             await _context.SaveChangesAsync();
         }

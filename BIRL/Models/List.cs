@@ -27,5 +27,8 @@ public partial class List
     public DateTime? CreateDate { get; set; }
     public DateTime? Moddate { get; set; }
 
+    [MaxLength(25)]
+    public string Status { get; set; }
+
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
 }

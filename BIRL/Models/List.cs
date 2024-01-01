@@ -27,6 +27,7 @@ public partial class List
     public DateTime? CreateDate { get; set; }
     public DateTime? Moddate { get; set; }
 
+    [Display(Name = "Completed")]
     [MaxLength(25)]
     public string Status { get; set; }
 

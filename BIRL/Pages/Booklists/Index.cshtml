@@ -100,7 +100,7 @@
                     <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
                 </th>
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.Completed_Asc_Sort, IndexModel.ColSort.Completed_Desc_Sort) hide-sm">
-                    <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">Completed</a>
+                    <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">@Html.DisplayNameFor(model => model.booklists[0].Status)</a>
                 </th>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
@@ -150,7 +150,7 @@
                             </td>
                             <td class="hide-sm">@booklist.Status</td>
                             <td>
-                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                                <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.BooksListsLinks.Count</a>
                             </td>
                             <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
                         </tr>

@@ -36,8 +36,6 @@ public class EditModel : BooklistBasePageModel
             statusList = new SelectList(list.Distinct());
         }
 
-        statusPick = booklist.Status;
-
         return Page();
     }
     public async Task<IActionResult> OnPostAsync()
@@ -63,8 +61,6 @@ public class EditModel : BooklistBasePageModel
         try
         {
             _context.Attach(booklist).State = EntityState.Modified;
-
-            booklist.Status = statusPick;
 
             await _context.SaveChangesAsync();
         }

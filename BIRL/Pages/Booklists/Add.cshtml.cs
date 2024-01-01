@@ -50,8 +50,6 @@ public class AddModel : BooklistBasePageModel
 
         try
         {
-            booklist.Status = statusPick;
-
             await _context.Lists.AddAsync(booklist);
 
             await _context.SaveChangesAsync();

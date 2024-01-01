@@ -1,15 +1,14 @@
-using System.Data;
-using System.Text;
-using System.Xml;
+using BIRL.Pages.Authors;
 using BIRL.Pages.Books;
+using BIRL.Pages.Genres;
+using Microsoft.Data.SqlClient;
+using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections;
-using NPOI.HSSF.UserModel;
-using Microsoft.Data.SqlClient;
-using BIRL.Pages.Authors;
-using BIRL.Pages.Booklists;
-using BIRL.Pages.Genres;
+using System.Data;
+using System.Text;
+using System.Xml;
 
 namespace BIRL.Pages.Reports;
 
@@ -1096,7 +1095,7 @@ public static class Export
         return outstream;
 
     }
-    public static MemoryStream ExportExcel(ListReport[] booklists, string Header, string user = "BIRL")
+    public static MemoryStream ExportExcel(List[] booklists, string Header, string user = "BIRL")
     {
         if (booklists is null || booklists.Length == 0)
         {
@@ -1121,6 +1120,10 @@ public static class Export
         rightStyle.Alignment = HorizontalAlignment.Right;
         rightStyle.VerticalAlignment = VerticalAlignment.Top;
 
+        ICellStyle centerStyle = workbook.CreateCellStyle();
+        centerStyle.Alignment = HorizontalAlignment.Center;
+        centerStyle.VerticalAlignment = VerticalAlignment.Top;
+
         ICellStyle WrapStyle = workbook.CreateCellStyle();
         WrapStyle.WrapText = true;
         WrapStyle.VerticalAlignment = VerticalAlignment.Top;
@@ -1128,8 +1131,9 @@ public static class Export
         excelSheet.SetColumnWidth(0, 10 * 256);
         excelSheet.SetColumnWidth(1, 20 * 256);
         excelSheet.SetColumnWidth(2, 50 * 256);
-        excelSheet.SetColumnWidth(3, 10 * 256);
-        excelSheet.SetColumnWidth(4, 50 * 256);
+        excelSheet.SetColumnWidth(3, 15 * 256);
+        excelSheet.SetColumnWidth(4, 10 * 256);
+        excelSheet.SetColumnWidth(5, 50 * 256);
 
         ICell cell;
 
@@ -1146,10 +1150,14 @@ public static class Export
         cell.SetCellValue("Description");
 
         cell = HeaderRow.CreateCell(3);
+        cell.SetCellValue("Completed");
+        cell.CellStyle = centerStyle;
+
+        cell = HeaderRow.CreateCell(4);
         cell.SetCellValue("Books");
         cell.CellStyle = rightStyle;
 
-        cell = HeaderRow.CreateCell(4);
+        cell = HeaderRow.CreateCell(5);
         cell.SetCellValue("Url");
 
         excelSheet.CreateFreezePane(1, 1);
@@ -1172,11 +1180,15 @@ public static class Export
             DescriptionCell.SetCellValue(item.Description);
             DescriptionCell.CellStyle = VertStyle;
 
-            ICell BooksCell = row.CreateCell(3);
-            BooksCell.SetCellValue((int)item.NumBooks);
+            ICell StatusCell = row.CreateCell(3);
+            StatusCell.SetCellValue(item.Status);
+            StatusCell.CellStyle = centerStyle;
+
+            ICell BooksCell = row.CreateCell(4);
+            BooksCell.SetCellValue((int)item.BooksListsLinks.Count);
             BooksCell.CellStyle = rightStyle;
 
-            ICell UrlCell = row.CreateCell(4);
+            ICell UrlCell = row.CreateCell(5);
             UrlCell.SetCellValue(item.ListUrl);
             UrlCell.CellStyle = VertStyle;
 

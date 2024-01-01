@@ -2,17 +2,6 @@ using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Booklists;
 
-public class ListReport
-{
-    public int ListId { get; set; }
-    public string ListName { get; set; }
-    public string ListUrl { get; set; }
-    public string Description { get; set; }
-    public string Status { get; set; }
-    public int NumBooks { get; set; }
-    public string OwnerId { get; set; }
-}
-
 public class IndexModel : BasePageModel
 {
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
@@ -41,22 +30,13 @@ public class IndexModel : BasePageModel
     public string sortOrder { get; set; }
 
 
-    public ListReport[] booklists;
+    public List[] booklists;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<ListReport> qryListReport = from l in _context.Lists
+        IQueryable<List> qryListReport = from l in _context.Lists
                                     .Include(l => l.BooksListsLinks)
-                                               orderby l.ListName
-                                               select new ListReport
-                                               {
-                                                   ListId = l.ListId,
-                                                   ListName = l.ListName,
-                                                   Description = l.Description,
-                                                   ListUrl = l.ListUrl,
-                                                   OwnerId = l.OwnerId,
-                                                   Status = l.Status,
-                                                   NumBooks = l.BooksListsLinks.Count
-                                               };
+                                         orderby l.ListName
+                                         select l;
 
         if (!DataOwner.Equals("All"))
         {
@@ -83,8 +63,8 @@ public class IndexModel : BasePageModel
                 ColSort.Description_Desc_Sort => qryListReport.OrderByDescending(l => l.Description),
                 ColSort.Completed_Asc_Sort => qryListReport.OrderBy(l => l.Status == null).ThenBy(l => l.Status).ThenBy(l => l.ListName),
                 ColSort.Completed_Desc_Sort => qryListReport.OrderByDescending(l => l.Status != null).ThenByDescending(l => l.Status).ThenBy(l => l.ListName),
-                ColSort.NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.NumBooks),
-                ColSort.NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.NumBooks),
+                ColSort.NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.BooksListsLinks.Count),
+                ColSort.NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.BooksListsLinks.Count),
                 _ => null //sortOrder parameter is invalid
             };
         }

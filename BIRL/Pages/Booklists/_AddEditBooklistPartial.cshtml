@@ -55,12 +55,12 @@
             </div>
             <div class="col">
                 <div class="form-floating">
-                    <select asp-for="statusPick" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
+                    <select asp-for="booklist.Status" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
                         <option>No</option>
                         <option>Yes</option>
                     </select>
-                    <label asp-for="statusPick" class="@labelclass"></label>
-                    <span asp-validation-for="statusPick" class="text-danger"></span>
+                    <label asp-for="booklist.Status" class="@labelclass"></label>
+                    <span asp-validation-for="booklist.Status" class="text-danger"></span>
                 </div>
             </div>
         </div>

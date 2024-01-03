@@ -15,11 +15,11 @@ public class AddModel : BooklistBasePageModel
 
         SqlParameter p = new("@OwnerId", ConfigOwner);
 
-        List<string> list = [.. _context.Lists.FromSqlRaw(sql, p).AsNoTracking().Select(s => s.Status)];
+        List<string> list = [.. _context.Lists.FromSqlRaw(sql, p).AsNoTracking().Select(s => s.Status).Distinct()];
 
         if (list.Count > 0)
         {
-            statusList = new SelectList(list.Distinct());
+            statusList = new SelectList(list);
         }
 
         return Page();

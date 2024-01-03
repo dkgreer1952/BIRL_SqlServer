@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Booklists;
 
 public class EditModel : BooklistBasePageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+
+
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)
     {
         if ((booklist = await _context.Lists.FindAsync(Listid, OwnerId)) is null)
@@ -22,9 +23,12 @@ public class EditModel : BooklistBasePageModel
             return RedirectToPage("/Errors/Forbid");
         }
 
-        SqlParameter p = new("@OwnerId", ConfigOwner);
+        var qryStatus = from l in _context.Lists
+                        where l.OwnerId == ConfigOwner
+                        && l.Status != null && !YesOrNo.Contains(l.Status)
+                        select l.Status;
 
-        List<string> list = [.. _context.Lists.FromSqlRaw(sql, p).AsNoTracking().Select(s => s.Status).Distinct()];
+        List<string> list = [.. qryStatus.AsNoTracking().Distinct()];
 
         if (list.Count > 0)
         {

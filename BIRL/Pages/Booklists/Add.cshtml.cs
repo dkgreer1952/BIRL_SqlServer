@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Booklists;
 
@@ -13,9 +12,13 @@ public class AddModel : BooklistBasePageModel
             OwnerId = ConfigOwner
         };
 
-        SqlParameter p = new("@OwnerId", ConfigOwner);
+        var qryStatus = from l in _context.Lists
+                        where l.OwnerId == ConfigOwner
+                        && l.Status != null
+                        && !YesOrNo.Contains(l.Status)
+                        select l.Status;
 
-        List<string> list = [.. _context.Lists.FromSqlRaw(sql, p).AsNoTracking().Select(s => s.Status).Distinct()];
+        List<string> list = [.. qryStatus.AsNoTracking().Distinct()];
 
         if (list.Count > 0)
         {

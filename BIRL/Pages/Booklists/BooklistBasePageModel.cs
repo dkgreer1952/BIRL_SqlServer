@@ -4,9 +4,9 @@ namespace BIRL.Pages.Booklists;
 
 public class BooklistBasePageModel : BasePageModel
 {
-    protected const string sql = "SELECT [l].* FROM [Lists] AS [l]\r\n" +
-        "WHERE [l].[OwnerId] = @OwnerId\r\n" +
-        "AND [l].[Status] IS NOT NULL AND NOT ([l].[Status] IN ('yes', 'no'))";
+
+    protected static readonly string[] YesOrNo = ["no", "yes"];
+
     public SelectList statusList { get; set; }
 
     [BindProperty]

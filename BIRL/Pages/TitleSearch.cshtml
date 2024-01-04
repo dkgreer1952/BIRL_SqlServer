@@ -185,9 +185,10 @@
                                 <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" value="@Model.Items[i].Author" /></td>
                                 <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" value="@Model.Items[i].Description" /></td>
                                 <td>
-                                    <span onclick="OpenPreview('@Model.Items[i].Preview_URL');" title="Preview Book" style="cursor: pointer;">
-                                        <img src="@Model.Items[i].Thumbnail_URL" style="border-style:outset;" />
-                                    </span>
+                                    <a href="@Model.Items[i].Preview_URL" target="_blank" title="Preview Book"
+                                       rel="noreferrer nofollow noopener external">
+                                        <img style="border-style:outset; height:200px;" src="@Model.Items[i].Thumbnail_URL" />
+                                    </a>
                                     <input type="hidden" asp-for="Items[i].Preview_URL" value="@Model.Items[i].Preview_URL" />
                                     <input type="hidden" asp-for="Items[i].Thumbnail_URL" value="@Model.Items[i].Thumbnail_URL" />
                                 </td>
@@ -201,20 +202,6 @@
 </div>
 @section Scripts {
     <script>
-
-        let PreviewWindow;
-
-        function OpenPreview(PreviewURL) {
-            if (PreviewWindow == null || PreviewWindow.closed) {
-                PreviewWindow = window.open(PreviewURL);
-            }
-            else {
-                PreviewWindow.location = PreviewURL;
-                PreviewWindow.focus();
-            }
-
-            return false;
-        };
 
         function TitleSearch() {
             $('#ISBN').val('');

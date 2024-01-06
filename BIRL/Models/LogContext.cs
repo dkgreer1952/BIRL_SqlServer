@@ -34,6 +34,7 @@ public partial class LogContext : DbContext
 
             entity.Property(e => e.ErrDate)
                 .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())")
                 .HasColumnName("Err_Date");
 
             entity.Property(e => e.ErrDetails)

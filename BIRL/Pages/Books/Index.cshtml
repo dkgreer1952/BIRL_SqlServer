@@ -224,7 +224,7 @@
                     d1["sortOrder"] = @Model.BookIDSort;
                 }
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.BookID_Asc_Sort, BooksModel.ColSort.BookID_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">>@Html.DisplayNameFor(model => model.books[0].Bookid)</a>
+                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Bookid)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.TitleSort;

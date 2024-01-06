@@ -1,34 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore.Metadata.Conventions;
-
-namespace BIRL.Models;
-
-public class BlankTriggerAddingConvention : IModelFinalizingConvention
-{
-    public virtual void ProcessModelFinalizing(
-        IConventionModelBuilder modelBuilder,
-        IConventionContext<IConventionModelBuilder> context)
-    {
-        foreach (var entityType in modelBuilder.Metadata.GetEntityTypes())
-        {
-            var table = StoreObjectIdentifier.Create(entityType, StoreObjectType.Table);
-            if (table != null
-                && entityType.GetDeclaredTriggers().All(t => t.GetDatabaseName(table.Value) == null))
-            {
-                entityType.Builder.HasTrigger(table.Value.Name + "_Trigger");
-            }
-
-            foreach (var fragment in entityType.GetMappingFragments(StoreObjectType.Table))
-            {
-                if (entityType.GetDeclaredTriggers().All(t => t.GetDatabaseName(fragment.StoreObject) == null))
-                {
-                    entityType.Builder.HasTrigger(fragment.StoreObject.Name + "_Trigger");
-                }
-            }
-        }
-    }
-}
+﻿namespace BIRL.Models;
 public partial class BIRLContext : DbContext
 {
     public BIRLContext()
@@ -42,7 +12,6 @@ public partial class BIRLContext : DbContext
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
-        configurationBuilder.Conventions.Add(_ => new BlankTriggerAddingConvention());
     }
 
     public virtual DbSet<BirlBooks> BirlBooks { get; set; }
@@ -160,10 +129,13 @@ public partial class BIRLContext : DbContext
                 .IsUnicode(false);
 
             entity.Property(e => e.LogDate)
+                .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime")
                 .HasColumnName("Log_Date");
 
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
+            entity.Property(e => e.Moddate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
 
             entity.Property(e => e.Status)
                 .HasMaxLength(2048)
@@ -174,28 +146,25 @@ public partial class BIRLContext : DbContext
         {
             entity.HasKey(e => new { e.AuthorId, e.OwnerId });
 
-            entity.HasIndex(e => new { e.OwnerId, e.AuthorName }, "UK_Authors")
-                .IsUnique();
+            entity.HasIndex(e => new { e.OwnerId, e.AuthorName }, "UK_Authors").IsUnique();
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-
             entity.Property(e => e.AuthorName)
                 .IsRequired()
                 .HasMaxLength(255);
-
             entity.Property(e => e.Born)
                 .HasMaxLength(25)
                 .IsUnicode(false);
-
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
-
+            entity.Property(e => e.CreateDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
             entity.Property(e => e.Description).HasColumnType("ntext");
-
             entity.Property(e => e.Died)
                 .HasMaxLength(25)
                 .IsUnicode(false);
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
+            entity.Property(e => e.Moddate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
         });
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>
@@ -282,69 +251,52 @@ public partial class BIRLContext : DbContext
         {
             entity.HasKey(e => new { e.BookId, e.OwnerId });
 
-            entity.HasIndex(e => e.Title, "idx_Title");
-
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-
-            entity.Property(e => e.Acquired).HasColumnType("date");
-
             entity.Property(e => e.Comments).HasMaxLength(1000);
-
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
-
+            entity.Property(e => e.CreateDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
             entity.Property(e => e.Description).HasColumnType("ntext");
-
             entity.Property(e => e.Edition)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
             entity.Property(e => e.FirstPublished)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
             entity.Property(e => e.Hardcover)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.Isbn)
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("ISBN");
-
             entity.Property(e => e.Kindle)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
-
+            entity.Property(e => e.ModDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
             entity.Property(e => e.Nook)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.Paperback)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.PreviewUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)
                 .HasColumnName("Preview_URL");
-
             entity.Property(e => e.Published)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
-            entity.Property(e => e.Read).HasColumnType("date");
-
             entity.Property(e => e.ThumbnailUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)
                 .HasColumnName("Thumbnail_URL");
-
             entity.Property(e => e.Title)
                 .IsRequired()
                 .HasMaxLength(255);
@@ -358,7 +310,8 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
 
             entity.HasOne(d => d.Author)
                 .WithMany(p => p.BooksAuthorsLinks)
@@ -379,7 +332,9 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
+
 
             entity.HasOne(d => d.Book)
                 .WithMany(p => p.BooksGenreLinks)
@@ -400,7 +355,9 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
+
 
             entity.Property(e => e.Moddate).HasColumnType("datetime");
 
@@ -420,12 +377,16 @@ public partial class BIRLContext : DbContext
             entity.HasKey(e => new { e.GroupId, e.OwnerId });
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
             entity.Property(e => e.GroupName)
                 .IsRequired()
                 .HasMaxLength(50)
                 .IsUnicode(false);
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
+            entity.Property(e => e.ModDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
         });
 
         modelBuilder.Entity<Filters>(entity =>
@@ -433,12 +394,16 @@ public partial class BIRLContext : DbContext
             entity.HasKey(e => new { e.FilterId, e.GroupId, e.OwnerId });
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description)
                 .IsRequired()
                 .HasMaxLength(50)
                 .IsUnicode(false);
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
+            entity.Property(e => e.ModDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Query)
                 .IsRequired()
                 .IsUnicode(false);
@@ -454,14 +419,18 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
+
 
             entity.Property(e => e.GenreName)
                 .IsRequired()
                 .HasMaxLength(35)
                 .IsUnicode(false);
 
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
+            entity.Property(e => e.Moddate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
+
         });
 
         modelBuilder.Entity<List>(entity =>
@@ -470,7 +439,9 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
+
 
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
@@ -486,7 +457,8 @@ public partial class BIRLContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("ListURL");
 
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
+            entity.Property(e => e.Moddate).HasColumnType("datetime")
+                            .HasDefaultValueSql("(getdate())");
 
             entity.Property(e => e.Status)
                 .HasMaxLength(25)
@@ -508,13 +480,17 @@ public partial class BIRLContext : DbContext
                 .HasMaxLength(2048)
                 .IsUnicode(false)
                 .HasColumnName("Asc_Order");
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DescOrder)
                 .IsRequired()
                 .HasMaxLength(2048)
                 .IsUnicode(false)
                 .HasColumnName("Desc_Order");
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
+            entity.Property(e => e.ModDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
         });
 
         modelBuilder.Entity<Options>(entity =>
@@ -537,8 +513,12 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.ConfigValue)
                 .HasMaxLength(2048)
                 .IsUnicode(false);
-            entity.Property(e => e.CreateDate).HasColumnType("datetime");
-            entity.Property(e => e.ModDate).HasColumnType("datetime");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.ModDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
         });
 
         OnModelCreatingPartial(modelBuilder);

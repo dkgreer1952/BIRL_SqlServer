@@ -58,9 +58,9 @@ public class AddModel : BaseBooksPageModel
             //Entity Framework will transactionalize this entire sequence of
             //saves to ensure everything succeeds, or fails, collectively.
 
-            var OwnerBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
+            var theBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
 
-            Book.BookId = OwnerBooks.Any() ? OwnerBooks.Max(b => b.BookId) + 1 : 1;
+            Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;
 
             _context.Books.Add(Book);
 

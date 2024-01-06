@@ -12,7 +12,7 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
             return Forbid();
         }
 
-        if((TheEntry = await _context.ActivityLogs.FindAsync(Id)) is null)
+        if ((TheEntry = await _context.ActivityLogs.FindAsync(Id)) is null)
         {
             ReportError($"Entry with id: {Id} was not found!");
             return Page();
@@ -27,6 +27,8 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         {
             return Page();
         }
+
+        TheEntry.Moddate = DateTime.Now;
 
         try
         {

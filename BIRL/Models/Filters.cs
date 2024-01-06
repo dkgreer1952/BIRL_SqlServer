@@ -21,9 +21,9 @@ public partial class Filters
 
     public string OwnerId { get; set; }
 
-    public DateTime? CreateDate { get; set; }
+    public DateTime CreateDate { get; set; }
 
-    public DateTime? ModDate { get; set; }
+    public DateTime ModDate { get; set; }
 
     public virtual FilterGroups FilterGroups { get; set; }
 }

@@ -53,6 +53,8 @@ public class EditModel : BasePageModel
             return Page();
         }
 
+        genre.Moddate = DateTime.Now;
+
         try
         {
             _context.Attach(genre).State = EntityState.Modified;

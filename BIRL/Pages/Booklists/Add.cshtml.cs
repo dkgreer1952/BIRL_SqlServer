@@ -46,6 +46,10 @@ public class AddModel : BooklistBasePageModel
             return Page();
         }
 
+        var theLists = _context.Lists.Where(l => l.OwnerId.Equals(booklist.OwnerId));
+
+        booklist.ListId = theLists.Any() ? theLists.Max(l => l.ListId) + 1 : 1;
+
         try
         {
             await _context.Lists.AddAsync(booklist);

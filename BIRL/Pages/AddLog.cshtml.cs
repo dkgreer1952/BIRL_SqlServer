@@ -18,6 +18,9 @@ public class AddLogModel(BIRLContext context, IConfiguration configuration, IAut
 
     public async Task<IActionResult> OnPostAsync()
     {
+        var theEntries = _context.ActivityLogs;
+
+        TheEntry.Id = theEntries.Any() ? theEntries.Max(e => e.Id) + 1 : 1;
 
         _context.ActivityLogs.Add(TheEntry);
 

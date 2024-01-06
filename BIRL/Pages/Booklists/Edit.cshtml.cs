@@ -57,6 +57,8 @@ public class EditModel : BooklistBasePageModel
             return Page();
         }
 
+        booklist.Moddate = DateTime.Now;
+
         try
         {
             _context.Attach(booklist).State = EntityState.Modified;

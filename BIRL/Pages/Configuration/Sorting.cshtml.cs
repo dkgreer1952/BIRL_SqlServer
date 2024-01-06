@@ -40,6 +40,7 @@ public class SortingModel : BasePageModel
                 {
                     dbSort.AscOrder = sort.AscOrder;
                     dbSort.DescOrder = sort.DescOrder;
+                    dbSort.ModDate = DateTime.Now;
                 }
             }
 

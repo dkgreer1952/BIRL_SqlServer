@@ -1,3 +1,5 @@
+using BIRL_Lib;
+
 namespace BIRL.Pages.Authors;
 
 public class AddModel : BaseAuthorsPageModel
@@ -27,8 +29,14 @@ public class AddModel : BaseAuthorsPageModel
             return Page();
         }
 
+        var theAuthors = _context.Authors.Where(a => a.OwnerId.Equals(Author.OwnerId));
+        Author.AuthorId = theAuthors.Any() ? theAuthors.Max(a => a.AuthorId) + 1 : 1;
+
+        Author.AuthorName = StringOps.Process(Author.AuthorName);
+
         try
         {
+
             await _context.Authors.AddAsync(Author);
 
             await _context.SaveChangesAsync();

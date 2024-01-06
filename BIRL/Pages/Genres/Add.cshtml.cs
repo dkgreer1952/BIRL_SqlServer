@@ -30,6 +30,10 @@ public class AddModel : BasePageModel
             return Page();
         }
 
+        var theGenres = _context.Genres.Where(g => g.OwnerId.Equals(genre.OwnerId));
+
+        genre.GenreId = theGenres.Any() ? theGenres.Max(g => g.GenreId) + 1 : 1;
+
         try
         {
             await _context.Genres.AddAsync(genre);

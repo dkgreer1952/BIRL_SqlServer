@@ -12,7 +12,7 @@
             <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
             <div class="clearfix">
                 <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
-                    Created: @Model.Author?.CreateDate?.ToString("g")<br>Modified: @Model.Author?.Moddate?.ToString("g")
+                    Created: @Model.Author?.CreateDate.ToString("g")<br>Modified: @Model.Author?.Moddate.ToString("g")
                 </span>
             </div>
             <div class="row">

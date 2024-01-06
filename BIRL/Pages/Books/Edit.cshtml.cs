@@ -61,6 +61,7 @@ public class EditModel : BaseBooksPageModel
         }
 
         Book.Title = StringOps.Process(Book.Title);
+        Book.ModDate = DateTime.Now;
 
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
@@ -130,7 +131,11 @@ public class EditModel : BaseBooksPageModel
             {
                 if (OrigLists.Find(l => l.ListId.Equals(list.Listid)) is BooksListsLink FindList)
                 {
-                    FindList.Rank = list.Rank;
+                    if (FindList.Rank != list.Rank)
+                    {
+                        FindList.Moddate = DateTime.Now;
+                        FindList.Rank = list.Rank;
+                    }
                 }
                 else
                 {

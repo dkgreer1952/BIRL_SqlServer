@@ -20,14 +20,14 @@
             {
                 <div class="col">
                     <div class="form-floating mb-1 float-end">
-                        <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-dd")" style="width: 150px;" />
+                        <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" value="@Model.TheEntry.LogDate.ToString("yyyy-MM-dd")" style="width: 150px;" />
                         <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
                     </div>
                 </div>
             }
             else
             {
-                <input type="hidden" asp-for="TheEntry.LogDate" value="@Model.TheEntry.LogDate?.ToString("yyyy-MM-dd")" />
+                <input type="hidden" asp-for="TheEntry.LogDate" value="@Model.TheEntry.LogDate.ToString("yyyy-MM-dd")" />
             }
         </div>
         <div class="form-floating mb-1">

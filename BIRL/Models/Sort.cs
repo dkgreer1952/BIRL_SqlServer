@@ -12,7 +12,7 @@ public partial class Sort
 
     public string OwnerId { get; set; }
 
-    public DateTime? CreateDate { get; set; }
+    public DateTime CreateDate { get; set; }
 
-    public DateTime? ModDate { get; set; }
+    public DateTime ModDate { get; set; }
 }

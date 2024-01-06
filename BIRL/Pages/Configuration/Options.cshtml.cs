@@ -30,6 +30,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (qryOptions.Where(o => o.ConfigKey == "MaxAuthors").FirstOrDefault() is Options MaxAuthors)
             {
                 MaxAuthors.ConfigValue = value.ToString();
+                MaxAuthors.ModDate = DateTime.Now;
             }
             else
             {
@@ -73,6 +74,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (qryOptions.Where(o => o.ConfigKey == "MaxBooks").FirstOrDefault() is Options MaxBooks)
             {
                 MaxBooks.ConfigValue = value.ToString();
+                MaxBooks.ModDate = DateTime.Now;
             }
             else
             {
@@ -114,6 +116,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (popup is not null)
             {
                 popup.ConfigValue = value ? "X" : null;
+                popup.ModDate = DateTime.Now;
             }
             else
             {
@@ -156,6 +159,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (popup is not null)
             {
                 popup.ConfigValue = value ? "X" : null;
+                popup.ModDate = DateTime.Now;
             }
             else
             {
@@ -198,6 +202,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (bookcover is not null)
             {
                 bookcover.ConfigValue = value ? "X" : null;
+                bookcover.ModDate = DateTime.Now;
             }
             else
             {
@@ -240,6 +245,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (books is not null)
             {
                 books.ConfigValue = value;
+                books.ModDate = DateTime.Now;
             }
             else
             {
@@ -282,6 +288,7 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
             if (banner is not null)
             {
                 banner.ConfigValue = value;
+                banner.ModDate = DateTime.Now;
             }
             else
             {
@@ -355,7 +362,7 @@ public class OptionsModel : BasePageModel
                 BookCover = chkBookCover,
                 MaxAuthors = MaxAuthorsFetch,
                 MaxBooks = MaxBooksFetch,
-                Banner = Banner
+                Banner = Banner,
             };
 
         }

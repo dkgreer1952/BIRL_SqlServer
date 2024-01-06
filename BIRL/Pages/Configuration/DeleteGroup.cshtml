@@ -5,7 +5,7 @@
 }
 <div class="text-center">
     <h3>About to delete filter group: @Model.Group?.GroupName</h3>
-    <h4>Any filters in this group will also be deleted and placed in the FILTERS_RECYCLE table.</h4>
+    <h4>Any filters in this group will also be deleted.</h4>
     <h5>Proceed?</h5>
     <form method="post">
         <input type="hidden" asp-for="@Model.Ownerid" value="@Model.Ownerid">

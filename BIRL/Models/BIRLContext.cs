@@ -147,6 +147,8 @@ public partial class BIRLContext : DbContext
             entity.HasKey(e => new { e.AuthorId, e.OwnerId });
 
             entity.HasIndex(e => new { e.OwnerId, e.AuthorName }, "UK_Authors").IsUnique();
+            entity.HasIndex(e => new { e.AuthorName }, "IX_AuthorNameAsc");
+            entity.HasIndex(e => new { e.AuthorName }, "IX_AuthorNameDesc").IsDescending();
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
             entity.Property(e => e.AuthorName)

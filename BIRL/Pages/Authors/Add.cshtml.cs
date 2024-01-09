@@ -17,6 +17,8 @@ public class AddModel : BaseAuthorsPageModel
             return Page();
         }
 
+        Author.AuthorName = StringOps.Process(Author.AuthorName);
+
         var qryAuthors = from a in _context.Authors
                          where a.AuthorName.Equals(Author.AuthorName) &&
                          a.OwnerId.Equals(Author.OwnerId)
@@ -31,8 +33,6 @@ public class AddModel : BaseAuthorsPageModel
 
         var theAuthors = _context.Authors.Where(a => a.OwnerId.Equals(Author.OwnerId));
         Author.AuthorId = theAuthors.Any() ? theAuthors.Max(a => a.AuthorId) + 1 : 1;
-
-        Author.AuthorName = StringOps.Process(Author.AuthorName);
 
         try
         {

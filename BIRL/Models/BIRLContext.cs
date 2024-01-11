@@ -357,11 +357,13 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.Property(e => e.CreateDate).HasColumnType("datetime")
-                            .HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.CreateDate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
 
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
+            entity.Property(e => e.Moddate)
+                .HasColumnType("datetime")
+                .HasDefaultValueSql("(getdate())");
 
             entity.HasOne(d => d.Book)
                 .WithMany(p => p.BooksListsLinks)

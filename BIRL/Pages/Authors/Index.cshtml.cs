@@ -27,8 +27,8 @@ public partial class AuthorsModel : BasePageModel
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
     static public class SearchCol
     {
-        public const string AuthorID = "AuthorID";
-        public const string AuthorName = "AuthorName";
+        public const string AuthorID = "ID";
+        public const string AuthorName = "Name";
         public const string Born = "Born";
         public const string Died = "Died";
         public const string Description = "Description";

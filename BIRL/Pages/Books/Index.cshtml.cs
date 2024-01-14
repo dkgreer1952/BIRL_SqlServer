@@ -313,7 +313,7 @@ public partial class BooksModel : BasePageModel
     }
     static public class SearchCol
     {
-        public const string BookID = "BookID";
+        public const string BookID = "ID";
         public const string Title = "Title";
         public const string Author = "Author";
         public const string Genre = "Genre";

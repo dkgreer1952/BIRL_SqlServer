@@ -25,6 +25,14 @@ public class AuthorItem
 public partial class AuthorsModel : BasePageModel
 {
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    static public class SearchCol
+    {
+        public const string AuthorID = "AuthorID";
+        public const string AuthorName = "AuthorName";
+        public const string Born = "Born";
+        public const string Died = "Died";
+        public const string Description = "Description";
+    }
 
     #region Properties
     static public class ColSort
@@ -50,6 +58,9 @@ public partial class AuthorsModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string SearchIn { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
@@ -83,6 +94,8 @@ public partial class AuthorsModel : BasePageModel
     #endregion
     public async Task<IActionResult> OnGetAsync()
     {
+        char[] separators = [',', '|', ';'];
+
         //Define default query
         IQueryable<AuthorItem> qryAuthors = from a in _context.Authors.AsNoTracking()
                                             orderby a.Moddate descending
@@ -104,7 +117,65 @@ public partial class AuthorsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            qryAuthors = qryAuthors.Where(s => s.AuthorName.Contains(Search));
+            if (string.IsNullOrEmpty(SearchIn))
+            {
+                qryAuthors = qryAuthors.Where(a => a.AuthorName.Contains(Search));
+            }
+            else if (SearchIn == SearchCol.AuthorID)
+            {
+                string[] arIds = Search.Split(separators, StringSplitOptions.TrimEntries);
+
+                //Build the list of ids
+                List<int> lstIds = [];
+
+                foreach (string id in arIds)
+                {
+                    if (int.TryParse(id, out int AuthorID))
+                    {
+                        lstIds.Add(AuthorID);
+                    }
+                }
+
+                if (lstIds.Count > 0)
+                {
+                    qryAuthors = qryAuthors.Where(a => lstIds.Contains(a.AuthorId));
+                }
+
+            }
+            else if (SearchIn == SearchCol.AuthorName)
+            {
+                qryAuthors = qryAuthors.Where(a => a.AuthorName.Contains(Search));
+            }
+            else if (SearchIn == SearchCol.Born)
+            {
+                //See if this is a range
+                string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                if (arDates.Length > 1)
+                {
+                    qryAuthors = qryAuthors.Where(a => a.Born.CompareTo(arDates[0]) >= 0 && a.Born.CompareTo(arDates[1]) <= 0);
+                }
+                else
+                {
+                    qryAuthors = qryAuthors.Where(a => a.Born == Search);
+                }
+            }
+            else if (SearchIn == SearchCol.Died)
+            {
+                //See if this is a range
+                string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                if (arDates.Length > 1)
+                {
+                    qryAuthors = qryAuthors.Where(a => a.Died.CompareTo(arDates[0]) >= 0 && a.Died.CompareTo(arDates[1]) <= 0);
+                }
+                else
+                {
+                    qryAuthors = qryAuthors.Where(a => a.Died == Search);
+                }
+            }
+            else if (SearchIn == SearchCol.Description)
+            {
+                qryAuthors = qryAuthors.Where(a => a.Description.Contains(Search));
+            }
         }
 
         if (MinBooks.HasValue)

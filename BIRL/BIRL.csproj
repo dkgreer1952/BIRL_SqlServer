@@ -103,6 +103,7 @@
 	  <None Include="bundleconfig.json">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
+	  <None Include="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 	  <None Include="libman.json" />
 	  <None Include="wwwroot\css\cerulean.css" />
 	  <None Include="wwwroot\css\pulse.css" />
@@ -125,6 +126,10 @@
 	  <None Update="_App_Offline.htm">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EditorConfigFiles Remove="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 	</ItemGroup>
 
 </Project>

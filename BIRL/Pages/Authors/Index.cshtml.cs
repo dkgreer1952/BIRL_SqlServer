@@ -110,6 +110,8 @@ public partial class AuthorsModel : BasePageModel
                                                 NumBooks = a.BooksAuthorsLinks.Count
                                             };
 
+        //Filtering
+
         if (!DataOwner.Equals("All"))
         {
             qryAuthors = qryAuthors.Where(a => a.Ownerid.Equals(DataOwner));
@@ -169,13 +171,20 @@ public partial class AuthorsModel : BasePageModel
         if (MinBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks >= MinBooks);
-        }
 
-        if (MaxBooks.HasValue)
+            if (MaxBooks.HasValue && MaxBooks >= MinBooks)
+            {
+                qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
+            }
+        }
+        else if (MaxBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }
 
+        //End filtering
+
+        //Sorting
         if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
@@ -206,6 +215,8 @@ public partial class AuthorsModel : BasePageModel
         {
             return NotFound();
         }
+
+        //End sorting
 
         List<AuthorItem> AuthorList;
 

@@ -134,6 +134,7 @@
                             <input asp-for="MinBooks" class=@intclass min="0" style="width:40px;" placeholder="Min" />
                             <input asp-for="MaxBooks" class=@intclass min="0" style="width:40px;" placeholder="Max" />
                         </div>
+                        <div><span asp-validation-for="MaxBooks" class="text-danger"></span></div>
                     </td>
                     <td class="hide-md">
                         <span class="badge text-bg-info rounded-pill">@Model.NumAuthors Authors</span>
@@ -260,6 +261,7 @@
 </div>
 @section Scripts {
     <partial name="_LookUpsPartial" />
+    <partial name="_ValidationScriptsPartial" />
 
     <script>
 

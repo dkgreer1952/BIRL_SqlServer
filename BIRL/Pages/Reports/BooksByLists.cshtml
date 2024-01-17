@@ -87,7 +87,7 @@
 
 }
 <div class="fixed-headers">
-    <div class="row mb-1 mt-1 the-table">
+    <div class="row mb-1 mt-1">
         <div class="col-md">
             <h3 class="text-center text-primary">Books By Lists Report</h3>
             <div class="text-center">
@@ -98,26 +98,39 @@
             <form method="post" id="theForm">
                 <input type="checkbox" asp-for="FetchAll" class="d-none" />
                 <input type="hidden" asp-for="sortOrder" />
-                <div class="text-primary py-1">
-                    <label class="hide-sm" style="white-space: nowrap;">
-                        <span>Have</span>
-                        <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Have" style="width:5.5em; display:inline;">
-                        </select>
-                    </label>
-                    <label class="hide-sm" style="white-space: nowrap;">
-                        <span>Read</span>
-                        <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm" aria-label="Read" style="width:5.5em; display:inline;">
-                        </select>
-                    </label>
-                    <span>Lists </span>
-                    <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded nospinner d-inline" style="width:4em;" placeholder="Min"/>
-                    <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded nospinner d-inline" style="width:4em;" placeholder="Max" />
-                    <button type="submit" onclick="displayBusyIndicator();" class="btn btn-primary btn-sm rounded ms-1"
-                            title="Search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
-                    <input type="image" asp-page-handler="Export" tabindex="4" class="ExcelButton float-end hide-lg" src="~/images/Excel.ico" title="Export to Excel" />
-                </div>
+                <table class="w-75 mx-auto">
+                    <tr>
+                        <td class="hide-sm text-nowrap">
+                            <div class="d-inline">
+                                <span>Have</span>
+                                <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:5.5em;">
+                                </select>
+                            </div>
+                            <div class="d-inline">
+                                <span>Read</span>
+                                <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm d-inline" aria-label="Read" style="width:5.5em;">
+                                </select>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="text-nowrap d-inline">
+                                Lists
+                                <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner d-inline" style="width:40px;" placeholder="Min" />
+                                <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner" style="width:40px;" placeholder="Max" />
+                            </div>
+                            <div><span asp-validation-for="MaxLists" class="text-danger"></span></div>
+                        </td>
+                        <td>
+                            <button type="submit" onclick="displayBusyIndicator();" class="btn btn-primary btn-sm rounded ms-1"
+                                    title="Search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </td>
+                        <td>
+                            <input type="image" asp-page-handler="Export" tabindex="4" class="ExcelButton float-end hide-lg" src="~/images/Excel.ico" title="Export to Excel" />
+                        </td>
+                    </tr>
+                </table>
             </form>
         </div>
     </div>
@@ -225,6 +238,8 @@
     </table>
 </div>
 @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
     <script>
 
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');

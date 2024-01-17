@@ -214,7 +214,7 @@ th {
 }
 
 /* For applying borders to table cells for diagnostic purposes */
-.diag-borders, .diag-borders {
+.diag-borders {
     border-style: solid;
     border-width: thin;
 }

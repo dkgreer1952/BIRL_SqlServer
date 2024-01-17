@@ -171,13 +171,9 @@ public partial class AuthorsModel : BasePageModel
         if (MinBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks >= MinBooks);
-
-            if (MaxBooks.HasValue && MaxBooks >= MinBooks)
-            {
-                qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
-            }
         }
-        else if (MaxBooks.HasValue)
+
+        if (MaxBooks.HasValue)
         {
             qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }
@@ -218,9 +214,6 @@ public partial class AuthorsModel : BasePageModel
 
         //End sorting
 
-        List<AuthorItem> AuthorList;
-
-
         if (chkRefs)
         {
             /*
@@ -229,36 +222,28 @@ public partial class AuthorsModel : BasePageModel
             * then filter the List using a regular expression.
             */
 
-            AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
+            var AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
                 .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
+
+            authors = [.. AuthorList];
         }
-        else if (FetchAll)
+        else if (FetchAll) //Search requested
         {
             if (chkNoDescription)
             {
                 qryAuthors = qryAuthors.Where(a => a.Description == null);
             }
 
-            AuthorList = await qryAuthors.ToListAsync();
+            authors = await qryAuthors.ToArrayAsync();
         }
-        else
+        else //Initial get
         {
             var optionsValues = new OptionsValues(_context, DataOwner);
 
             int? MaxAuthors = optionsValues.MaxAuthors;
 
-            if (MaxAuthors != null)
-            {
-                AuthorList = await qryAuthors.Take(MaxAuthors.Value).ToListAsync();
-            }
-            else
-            {
-                AuthorList = await qryAuthors.ToListAsync();
-            }
-
+            authors = MaxAuthors.HasValue ? await qryAuthors.Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.ToArrayAsync();
         }
-
-        authors = [.. AuthorList];
 
         NumAuthors = authors.Length;
 
@@ -267,6 +252,11 @@ public partial class AuthorsModel : BasePageModel
     public async Task<IActionResult> OnPostAsync()
     {
         FetchAll = true;
+        if (MinBooks.HasValue && MaxBooks.HasValue && MaxBooks < MinBooks)
+        {
+            ModelState.AddModelError("MaxBooks", "Max must be >= Min books");
+            return Page();
+        }
         return await OnGetAsync();
     }
     public async Task<IActionResult> OnPostExportAsync()

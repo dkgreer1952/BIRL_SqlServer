@@ -1,3 +1,6 @@
+using BIRL.Pages.Books;
+using System.ComponentModel.DataAnnotations;
+
 namespace BIRL.Pages.Reports;
 
 public enum HaveReadType
@@ -5,6 +8,24 @@ public enum HaveReadType
     Any,
     Yes,
     No
+}
+
+public class BooksAndAuthors
+{
+    public int Bookid { get; set; }
+    public string Title { get; set; }
+    public string Authorname { get; set; }
+    public AuthorBooks[] authors { get; set; }
+    public string Firstpublished { get; set; }
+
+    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
+    public DateTime? Acquired { get; set; }
+
+    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
+    public DateTime? Read { get; set; }
+    public string Ownerid { get; set; }
+    public decimal? Numlists { get; set; }
+
 }
 
 public class BooksByListsModel : BasePageModel
@@ -55,22 +76,31 @@ public class BooksByListsModel : BasePageModel
     public string HaveSort { get; set; } = ColSort.Acquired_Desc_Sort;
     public string ReadSort { get; set; } = ColSort.Read_Desc_Sort;
 
-    public BirlBooks[] Items;
+    public BooksAndAuthors[] Items;
 
     public int numBooks { get; set; }
 
     #endregion
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BirlBooks> qryReport =
+        IQueryable<BooksAndAuthors> qryReport =
             from b in _context.BirlBooks.AsNoTracking()
             orderby b.NumLists descending, b.AuthorName, b.Title
-            select b;
-
+            select new BooksAndAuthors
+            {
+                Bookid = b.BookId,
+                Title = b.Title,
+                Authorname = b.AuthorName,
+                Firstpublished = b.FirstPublished,
+                Acquired = b.Acquired,
+                Read = b.Read,
+                Ownerid = b.OwnerId,
+                Numlists = b.NumLists
+            };
 
         if (!DataOwner.Equals("All"))
         {
-            qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
+            qryReport = qryReport.Where(o => o.Ownerid.Equals(DataOwner));
         }
 
         if (!FetchAll)
@@ -88,12 +118,12 @@ public class BooksByListsModel : BasePageModel
         //Filtering
         if (MinLists.HasValue)
         {
-            qryReport = qryReport.Where(i => i.NumLists >= MinLists);
+            qryReport = qryReport.Where(i => i.Numlists >= MinLists);
         }
 
         if (MaxLists.HasValue)
         {
-            qryReport = qryReport.Where(i => i.NumLists <= MaxLists);
+            qryReport = qryReport.Where(i => i.Numlists <= MaxLists);
         }
 
         if (HaveType == HaveReadType.No)
@@ -132,20 +162,20 @@ public class BooksByListsModel : BasePageModel
 
             qryReport = sortOrder switch
             {
-                ColSort.BookID_Asc_Sort => qryReport.OrderBy(i => i.BookId),
-                ColSort.BookID_Desc_Sort => qryReport.OrderByDescending(i => i.BookId),
+                ColSort.BookID_Asc_Sort => qryReport.OrderBy(i => i.Bookid),
+                ColSort.BookID_Desc_Sort => qryReport.OrderByDescending(i => i.Bookid),
                 ColSort.Title_Asc_Sort => qryReport.OrderBy(i => i.Title),
                 ColSort.Title_Desc_Sort => qryReport.OrderByDescending(i => i.Title),
-                ColSort.Author_Asc_Sort => qryReport.OrderBy(i => i.AuthorName).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title),
-                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(i => i.AuthorName).ThenByDescending(i => i.NumLists).ThenBy(i => i.Title),
-                ColSort.Published_Asc_Sort => qryReport.OrderBy(i => i.FirstPublished).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
-                ColSort.Published_Desc_Sort => qryReport.OrderByDescending(i => i.FirstPublished).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
-                ColSort.NumLists_Asc_Sort => qryReport.OrderBy(i => i.NumLists).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
-                ColSort.NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.NumLists).ThenBy(i => i.AuthorName).ThenBy(i => i.Title),
-                ColSort.Acquired_Asc_Sort => qryReport.OrderBy(i => i.Acquired).ThenByDescending(i => i.NumLists),
-                ColSort.Acquired_Desc_Sort => qryReport.OrderByDescending(i => i.Acquired).ThenByDescending(i => i.NumLists),
-                ColSort.Read_Asc_Sort => qryReport.OrderBy(i => i.Read).ThenByDescending(i => i.NumLists),
-                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(i => i.Read).ThenByDescending(i => i.NumLists),
+                ColSort.Author_Asc_Sort => qryReport.OrderBy(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
+                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
+                ColSort.Published_Asc_Sort => qryReport.OrderBy(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                ColSort.Published_Desc_Sort => qryReport.OrderByDescending(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                ColSort.NumLists_Asc_Sort => qryReport.OrderBy(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                ColSort.NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                ColSort.Acquired_Asc_Sort => qryReport.OrderBy(i => i.Acquired).ThenByDescending(i => i.Numlists),
+                ColSort.Acquired_Desc_Sort => qryReport.OrderByDescending(i => i.Acquired).ThenByDescending(i => i.Numlists),
+                ColSort.Read_Asc_Sort => qryReport.OrderBy(i => i.Read).ThenByDescending(i => i.Numlists),
+                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(i => i.Read).ThenByDescending(i => i.Numlists),
                 _ => null //Invalid sortOrder parameter
             };
         }
@@ -158,6 +188,23 @@ public class BooksByListsModel : BasePageModel
         }
 
         Items = await qryReport.ToArrayAsync(); //Fetch the records
+
+        //Now augment each record with the author(s)
+
+        var qryAuthorsAndBooks = from a in _context.BooksAuthorsLinks
+                                 select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
+
+        var allAuthors = await qryAuthorsAndBooks.AsNoTracking().ToListAsync();
+
+        foreach (var book in Items)
+        {
+            book.authors =
+            [
+                .. allAuthors.Where(b => b.Owner.Equals(book.Ownerid) && b.BookId.Equals(book.Bookid))
+                                                        .OrderBy(a => a.AuthorName),
+            ];
+        }
+
         numBooks = Items.Length;
 
         return Page();

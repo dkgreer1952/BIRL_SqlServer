@@ -24,7 +24,7 @@ public class BooksAndAuthors
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
     public DateTime? Read { get; set; }
     public string Ownerid { get; set; }
-    public decimal? Numlists { get; set; }
+    public int? Numlists { get; set; }
 
 }
 
@@ -73,8 +73,8 @@ public class BooksByListsModel : BasePageModel
     public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
     public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
     public string NumListsSort { get; set; } = ColSort.NumLists_Desc_Sort;
-    public string HaveSort { get; set; } = ColSort.Acquired_Desc_Sort;
-    public string ReadSort { get; set; } = ColSort.Read_Desc_Sort;
+    public string HaveSort { get; set; } = ColSort.Acquired_Asc_Sort;
+    public string ReadSort { get; set; } = ColSort.Read_Asc_Sort;
 
     public BooksAndAuthors[] Items;
 

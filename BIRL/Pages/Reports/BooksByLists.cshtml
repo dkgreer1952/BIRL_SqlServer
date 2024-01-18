@@ -222,7 +222,7 @@
                             @{
                                 foreach (var author in item.authors)
                                 {
-                                    dAuthorBooks["AuthorID"] = author.AuthorID.ToString();
+                                    dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
                                     <div>
                                         <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
                                     </div>

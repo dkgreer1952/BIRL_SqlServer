@@ -103,18 +103,6 @@ public class BooksByListsModel : BasePageModel
             qryReport = qryReport.Where(o => o.Ownerid.Equals(DataOwner));
         }
 
-        if (!FetchAll)
-        {
-            var optionsValues = new OptionsValues(_context, DataOwner);
-
-            int? MaxBooks = optionsValues.MaxBooks;
-
-            if (MaxBooks is not null)
-            {
-                qryReport = qryReport.Take(MaxBooks.Value);
-            }
-        }
-
         //Filtering
         if (MinLists.HasValue)
         {
@@ -189,6 +177,18 @@ public class BooksByListsModel : BasePageModel
         if (qryReport is null)
         {
             return NotFound();
+        }
+
+        if (!FetchAll)
+        {
+            var optionsValues = new OptionsValues(_context, DataOwner);
+
+            int? MaxBooks = optionsValues.MaxBooks;
+
+            if (MaxBooks.HasValue)
+            {
+                qryReport = qryReport.Take(MaxBooks.Value);
+            }
         }
 
         Items = await qryReport.ToArrayAsync(); //Fetch the records

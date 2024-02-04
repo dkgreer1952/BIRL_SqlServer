@@ -90,6 +90,10 @@ public class BooksByAuthorModel : BasePageModel
                 _ => null //Invalid sortOrder parameter
             };
         }
+        else
+        {
+            qryReport = qryReport.OrderByDescending(a => a.NumBooks).ThenBy(a => a.AuthorName);
+        }
 
         if (qryReport is null)
         {

@@ -14,7 +14,6 @@ public partial class BIRLContext : DbContext
     {
     }
 
-    public virtual DbSet<BirlBooksByAuthor> BirlBooksByAuthor { get; set; }
     public virtual DbSet<ActivityLog> ActivityLogs { get; set; }
     public virtual DbSet<Author> Authors { get; set; }
     public virtual DbSet<BirlTitlesAndAuthor> BirlTitlesAndAuthors { get; set; }
@@ -40,21 +39,6 @@ public partial class BIRLContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-
-        modelBuilder.Entity<BirlBooksByAuthor>(entity =>
-        {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_Books_By_Author");
-
-            entity.Property(e => e.AuthorName)
-                .IsRequired()
-                .HasMaxLength(255);
-
-            entity.Property(e => e.OwnerId)
-                .IsRequired()
-                .HasMaxLength(256);
-        });
 
         modelBuilder.Entity<ActivityLog>(entity =>
         {

@@ -41,15 +41,15 @@ public class BooksByAuthorModel : BasePageModel
     {
         IQueryable<BirlBooksByAuthor> qryReport = from author in _context.Authors
                                                   join authorLink in _context.BooksAuthorsLinks on new { author.OwnerId, author.AuthorId } equals new { authorLink.OwnerId, authorLink.AuthorId } into theLinks
-                                                  from subLink in theLinks.DefaultIfEmpty()
-                                                  join books in _context.Books on new { subLink.OwnerId, subLink.BookId } equals new { books.OwnerId, books.BookId } into theBooks
-                                                  from subBook in theBooks.DefaultIfEmpty()
+                                                  from joinLinks in theLinks.DefaultIfEmpty()
+                                                  join books in _context.Books on new { joinLinks.OwnerId, joinLinks.BookId } equals new { books.OwnerId, books.BookId } into theBooks
+                                                  from joinBooks in theBooks.DefaultIfEmpty()
                                                   select new
                                                   {
                                                       author.AuthorId,
                                                       author.AuthorName,
                                                       author.OwnerId,
-                                                      subBook
+                                                      joinBooks
                                                   } into results
                                                   group results by new { results.OwnerId, results.AuthorId, results.AuthorName } into resultsGroup
                                                   select new BirlBooksByAuthor
@@ -57,9 +57,9 @@ public class BooksByAuthorModel : BasePageModel
                                                       AuthorId = resultsGroup.Key.AuthorId,
                                                       OwnerId = resultsGroup.Key.OwnerId,
                                                       AuthorName = resultsGroup.Key.AuthorName,
-                                                      NumBooks = resultsGroup.Select(a => a.subBook).Count(a => a != null),
-                                                      NumAcquired = resultsGroup.Select(a => a.subBook).Count(a => a.Acquired != null),
-                                                      NumRead = resultsGroup.Select(a => a.subBook).Count(a => a.Read != null)
+                                                      NumBooks = resultsGroup.Select(a => a.joinBooks).Count(a => a != null),
+                                                      NumAcquired = resultsGroup.Select(a => a.joinBooks).Count(a => a.Acquired != null),
+                                                      NumRead = resultsGroup.Select(a => a.joinBooks).Count(a => a.Read != null)
                                                   };
 
 

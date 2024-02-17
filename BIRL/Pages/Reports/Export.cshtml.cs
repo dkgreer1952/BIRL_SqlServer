@@ -192,7 +192,7 @@ public static class Export
 
         var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
         printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
-        printSetup.PaperSize = (short)PaperSize.US_Statement;  //Don't ask why, but this properly sets Legal size.  PaperSize.US_Legal doesn't.
+        //printSetup.PaperSize = (short)PaperSize.US_Statement;  //Don't ask why, but this properly sets Legal size.  PaperSize.US_Legal doesn't.
 
         int r = 1;
 
@@ -439,7 +439,7 @@ public static class Export
 
         var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
         printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
-        printSetup.PaperSize = (short)PaperSize.US_Statement;  //Don't ask why, but this properly sets Legal size.  PaperSize.US_Legal doesn't.
+        //printSetup.PaperSize = (short)PaperSize.US_Statement;  //Don't ask why, but this properly sets Legal size.  PaperSize.US_Legal doesn't.
 
         int r = 1;
 
@@ -641,7 +641,7 @@ public static class Export
 
         var printSetup = (XSSFPrintSetup)excelSheet.PrintSetup;
         printSetup.PageOrder = PageOrder.OVER_THEN_DOWN;
-        printSetup.PaperSize = (short)PaperSize.US_Statement;
+        //printSetup.PaperSize = (short)PaperSize.US_Statement;
 
         int r = 1;
 

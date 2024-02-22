@@ -7,11 +7,11 @@ public class BookList
     public int ListId { get; set; }
     public string ListName { get; set; }
     public string Description { get; set; }
-    public int? Rank { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? CreateDate { get; set; }
 }
+
 public class BooksAndLists
 {
     public BooksAndLists()
@@ -22,19 +22,19 @@ public class BooksAndLists
     public string OwnerId { get; set; }
     public string Title { get; set; }
     public string AuthorName { get; set; }
-    public decimal? NumLists { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_CreateDate { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_Moddate { get; set; }
-    public List<BookList> Book_List { get; set; } = [];
+    public List<BookList> Book_List { get; set; }
 
 }
 public class BooksAndListsModel : BasePageModel
 {
-    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) 
+        : base(context, configuration, authorizationService) { }
 
     public List<BooksAndLists> books;
 
@@ -44,23 +44,79 @@ public class BooksAndListsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public DateTime? ModDate { get; set; }
 
-    [BindProperty(SupportsGet = true)]
-    public bool chkAllLists { get; set; }
-
-    public void OnGet()
+    [BindProperty]
+    [Display(Name = " Max Age")]
+    public int maxModAge { get; set; }
+    private int dbModAge
     {
+        get
+        {
+            var qryMaxModAge = from o in _context.Options
+                               where o.ConfigCategory.Equals("OPTION")
+                               && o.ConfigKey.Equals("MaxModAge")
+                               && o.OwnerId == ConfigOwner
+                               select o;
 
-        IQueryable<BooksAndLists> qryBooks = from b in _context.BirlTitlesAndAuthors
-                                             orderby b.Moddate descending
+            if (qryMaxModAge.FirstOrDefault() is Options opt && int.TryParse(opt.ConfigValue, out int age))
+            {
+                return age;
+            }
+
+            return 30;
+        }
+        set
+        {
+            var qryMaxModAge = from o in _context.Options
+                               where o.ConfigCategory.Equals("OPTION")
+                               && o.ConfigKey.Equals("MaxModAge")
+                               && o.OwnerId == ConfigOwner
+                               select o;
+
+            if (qryMaxModAge.FirstOrDefault() is Options opt)
+            {
+                opt.ConfigValue = value.ToString();
+            }
+            else
+            {
+                _context.Options.Add(new()
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "MaxModAge",
+                    OwnerId = ConfigOwner,
+                    ConfigValue = value.ToString(),
+                }
+                );
+            }
+
+            _context.SaveChanges();
+
+        }
+    }
+
+    public IActionResult OnGet()
+    {
+        maxModAge = dbModAge;
+
+        IQueryable<BooksAndLists> qryBooks = from books in _context.Books.OrderByDescending(b => b.ModDate)
+                      .Include(l => l.BooksListsLinks).ThenInclude(l => l.List)
+                      .Include(a => a.BooksAuthorsLinks).ThenInclude(a => a.Author)
                                              select new BooksAndLists
                                              {
-                                                 BookId = b.BookId,
-                                                 OwnerId = b.OwnerId,
-                                                 Title = b.Title,
-                                                 AuthorName = b.AuthorName,
-                                                 NumLists = b.NumLists,
-                                                 Book_CreateDate = b.CreateDate,
-                                                 Book_Moddate = b.Moddate
+                                                 BookId = books.BookId,
+                                                 OwnerId = books.OwnerId,
+                                                 Title = books.Title,
+                                                 AuthorName = string.Join("; ", books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).Select(a => a.AuthorName)),
+                                                 Book_CreateDate = books.CreateDate,
+                                                 Book_Moddate = books.ModDate,
+                                                 Book_List = books.BooksListsLinks
+                                                 .OrderByDescending(l => l.CreateDate)
+                                                 .Select(l => new BookList
+                                                 {
+                                                     ListId = l.ListId,
+                                                     ListName = l.List.ListName,
+                                                     Description = l.List.Description,
+                                                     CreateDate = l.CreateDate
+                                                 }).ToList()
                                              };
 
         if (CreateDate.HasValue)
@@ -73,61 +129,31 @@ public class BooksAndListsModel : BasePageModel
         }
         else
         {
-            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-30));
+            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-maxModAge));
         }
-
-        IQueryable<BooksListsLink> qryLists = from lnk in _context.BooksListsLinks.Include(l => l.List)
-                                              select lnk;
 
         if (DataOwner != "All")
         {
             qryBooks = qryBooks.Where(b => b.OwnerId == DataOwner);
-            qryLists = qryLists.Where(l => l.OwnerId == DataOwner);
         }
 
-        List<BooksListsLink> lists = [.. qryLists];
-        books = [.. qryBooks];
+        books = [.. qryBooks.AsNoTracking()];
 
-        foreach (var book in books)
-        {
-            List<BooksListsLink> BookLists;
-
-            if (!chkAllLists)
-            {
-                BookLists =
-                [
-                    .. lists
-                                            .Where(l => l.BookId == book.BookId && (book.Book_Moddate - l.CreateDate).Value.Days <= 30)
-                                            .OrderByDescending(l => l.CreateDate)
-,
-                ];
-            }
-            else
-            {
-                BookLists =
-                [
-                    .. lists
-                                            .Where(l => l.BookId == book.BookId)
-                                            .OrderByDescending(l => l.CreateDate)
-,
-                ];
-            }
-
-            foreach (var list in BookLists)
-            {
-                book.Book_List.Add(new BookList
-                {
-                    ListId = list.ListId,
-                    ListName = list.List.ListName,
-                    Description = list.List.Description,
-                    Rank = list.Rank,
-                    CreateDate = list.CreateDate
-                });
-            }
-        }
+        return Page();
     }
-    public void OnPost()
+    public IActionResult OnPost()
     {
-        OnGet();
+        try
+        {
+            dbModAge = maxModAge;
+        }
+        catch (DbUpdateException ex)
+        {
+            ReportError(ex.Message, ex.InnerException.Message);
+
+            return Page();
+        }
+
+        return OnGet();
     }
 }

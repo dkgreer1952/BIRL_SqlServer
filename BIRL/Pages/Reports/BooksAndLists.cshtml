@@ -106,6 +106,12 @@
         {"Genreid", ""}
         };
 
+            var dAuthorBooks = new Dictionary<string, string>
+        {
+        {"AuthorID", ""},
+        {"OwnerId", ""}
+        };
+
             StringBuilder EditTarget = new();
         }
         <table class="table table-sm books-lists mb-0">
@@ -134,7 +140,15 @@
                 <tr>
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
                     <td>@book.Title</td>
-                    <td class="hide-sm">@book.AuthorName</td>
+                    <td class="hide-sm">
+                        @foreach (var author in book.Authors)
+                        {
+                            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+                            <div>
+                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                            </div>
+                        }
+                    </td>
                     <td class="hide-sm">@Html.DisplayFor(item => book.Book_CreateDate)</td>
                     <td class="hide-sm">@Html.DisplayFor(item => book.Book_Moddate)</td>
                     <td>

@@ -21,7 +21,7 @@ public class BooksAndLists
     public int BookId { get; set; }
     public string OwnerId { get; set; }
     public string Title { get; set; }
-    public string AuthorName { get; set; }
+    public List<Author> Authors { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_CreateDate { get; set; }
@@ -105,7 +105,7 @@ public class BooksAndListsModel : BasePageModel
                                                  BookId = books.BookId,
                                                  OwnerId = books.OwnerId,
                                                  Title = books.Title,
-                                                 AuthorName = string.Join("; ", books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).Select(a => a.AuthorName)),
+                                                 Authors = books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).ToList(),
                                                  Book_CreateDate = books.CreateDate,
                                                  Book_Moddate = books.ModDate,
                                                  Book_List = books.BooksListsLinks

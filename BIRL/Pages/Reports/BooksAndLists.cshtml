@@ -134,6 +134,8 @@
                 dBook["AuthorID"] = "";
                 dBook["Genreid"] = "";
 
+                dAuthorBooks["OwnerId"] = book.OwnerId;
+
                 EditTarget.Clear();
                 EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
 

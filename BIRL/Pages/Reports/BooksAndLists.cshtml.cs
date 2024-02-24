@@ -21,14 +21,14 @@ public class BooksAndLists
     public int BookId { get; set; }
     public string OwnerId { get; set; }
     public string Title { get; set; }
-    public List<Author> Authors { get; set; }
+    public Author[] Authors { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_CreateDate { get; set; }
 
     [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_Moddate { get; set; }
-    public List<BookList> Book_List { get; set; }
+    public BookList[] Book_List { get; set; }
 
 }
 public class BooksAndListsModel : BasePageModel
@@ -36,7 +36,7 @@ public class BooksAndListsModel : BasePageModel
     public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) 
         : base(context, configuration, authorizationService) { }
 
-    public List<BooksAndLists> books;
+    public BooksAndLists[] books;
 
     [BindProperty(SupportsGet = true)]
     public DateTime? CreateDate { get; set; }
@@ -93,7 +93,7 @@ public class BooksAndListsModel : BasePageModel
         }
     }
 
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
         maxModAge = dbModAge;
 
@@ -105,7 +105,7 @@ public class BooksAndListsModel : BasePageModel
                                                  BookId = books.BookId,
                                                  OwnerId = books.OwnerId,
                                                  Title = books.Title,
-                                                 Authors = books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).ToList(),
+                                                 Authors = books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).ToArray(),
                                                  Book_CreateDate = books.CreateDate,
                                                  Book_Moddate = books.ModDate,
                                                  Book_List = books.BooksListsLinks
@@ -116,7 +116,7 @@ public class BooksAndListsModel : BasePageModel
                                                      ListName = l.List.ListName,
                                                      Description = l.List.Description,
                                                      CreateDate = l.CreateDate
-                                                 }).ToList()
+                                                 }).ToArray()
                                              };
 
         if (CreateDate.HasValue)
@@ -137,11 +137,11 @@ public class BooksAndListsModel : BasePageModel
             qryBooks = qryBooks.Where(b => b.OwnerId == DataOwner);
         }
 
-        books = [.. qryBooks.AsNoTracking()];
+        books = await qryBooks.AsNoTracking().ToArrayAsync();
 
         return Page();
     }
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         try
         {
@@ -154,6 +154,6 @@ public class BooksAndListsModel : BasePageModel
             return Page();
         }
 
-        return OnGet();
+        return await OnGetAsync();
     }
 }

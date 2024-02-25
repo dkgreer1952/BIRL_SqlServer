@@ -77,23 +77,24 @@
     </style>
 }
 @{
-    string strTitle = $"Lists shown were assigned within the {@Model.maxModAge.ToString()} days preceeding the book moddate, unless All Lists is turned on";
+    string strTitle = $"Only books modified in the last {@Model.maxModAge.ToString()} days, " +
+    "and lists assigned within the {@Model.maxModAge.ToString()} days preceeding the book moddate (unless All Lists is turned on).";
 }
 
 <div class="books-lists-container">
     <div class="fixed-headers">
         <h3 class="text-center text-primary">
-            Books and Recently Added Lists<sup class="text-info" role="tooltip" data-bs-toggle="tooltip" data-bs-placement="right"
-                                               title="@strTitle">?</sup>
+            Books and Recently Added Lists
         </h3>
         <form method="post" id="theForm">
-            <div class='form-check form-switch form-check-inline checkbox-lg' title="Show only authors with references in the description">
+            <div class='form-check form-switch form-check-inline checkbox-lg' title="Show all lists regardless of when assigned">
                 <input class="form-check-input" type="checkbox" id="chkAllLists" onchange="AllListsChanged();" />
                 <label class="form-check-label" for="chkAllLists">All Lists</label>
             </div>
-            <div class="float-end">
-                <label asp-for="maxModAge" class="d-inline"></label>
-                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner" style="width: 5em;" /> <button class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <div id="modGroup" class="float-end">
+                <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="right"></label>
+                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                <button class="btn btn-primary btn-sm btn-save rounded" id="btnSave">Save</button>
             </div>
         </form>
 
@@ -181,9 +182,11 @@
         function AllListsChanged() {
             if ($('#chkAllLists').prop('checked')) {
                 $('.old-list').show();
+                $('#modGroup').hide();
             }
             else {
                 $('.old-list').hide();
+                $('#modGroup').show();
             }
         }
 

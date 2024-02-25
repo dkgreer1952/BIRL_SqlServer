@@ -45,7 +45,7 @@ public class BooksAndListsModel : BasePageModel
     public DateTime? ModDate { get; set; }
 
     [BindProperty]
-    [Display(Name = " Max Age")]
+    [Display(Name = "Max Age")]
     public int maxModAge { get; set; }
     private int dbModAge
     {

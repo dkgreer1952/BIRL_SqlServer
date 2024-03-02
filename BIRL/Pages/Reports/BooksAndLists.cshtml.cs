@@ -7,8 +7,6 @@ public class BookList
     public int ListId { get; set; }
     public string ListName { get; set; }
     public string Description { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? CreateDate { get; set; }
 }
 
@@ -22,11 +20,7 @@ public class BooksAndLists
     public string OwnerId { get; set; }
     public string Title { get; set; }
     public Author[] Authors { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_CreateDate { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? Book_Moddate { get; set; }
     public BookList[] Book_List { get; set; }
 

@@ -320,6 +320,8 @@
             };
                     StringBuilder EditTarget = new();
 
+                    const string DateFormat = "MM/dd/yyyy";
+
                     foreach (var book in Model.books)
                     {
                         dBook["BookID"] = book.Bookid.ToString();
@@ -402,10 +404,10 @@
                                 @book.Nook
                             </td>
                             <td class="hide-sm">
-                                @Html.DisplayFor(item => book.Acquired)
+                                @book.Acquired?.ToString(DateFormat)
                             </td>
                             <td class="hide-md">
-                                @Html.DisplayFor(item => book.Read)
+                                @book.Read?.ToString(DateFormat)
                             </td>
                             <td class="@rankclass">
                                 @if (book.List is not null && book.List.Rank != 0)

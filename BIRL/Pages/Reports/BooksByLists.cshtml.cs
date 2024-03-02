@@ -16,11 +16,7 @@ public class BooksAndAuthors
     public string Authorname { get; set; }
     public Author[] authors { get; set; }
     public string Firstpublished { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
     public DateTime? Acquired { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
     public DateTime? Read { get; set; }
     public string Ownerid { get; set; }
     public int? Numlists { get; set; }

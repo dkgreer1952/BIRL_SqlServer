@@ -157,14 +157,16 @@
                         @{
                             if (Model.TheLog is not null)
                             {
+                                const string DateFormat = "MM/dd/yyyy";
+
                                 foreach (var item in Model.TheLog)
                                 {
                                     <tr>
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
-                                        <td>@Html.DisplayFor(m => @item.LogDate)</td>
+                                        <td>@item.LogDate.ToString(DateFormat)</td>
                                         <td style="white-space: pre-line">@item.Entry</td>
                                         <td style="white-space: pre-line">@item.Status</td>
-                                        <td>@Html.DisplayFor(m => @item.Moddate)</td>
+                                        <td>@item.Moddate.ToString(DateFormat)</td>
                                     </tr>
                                 }
                             }

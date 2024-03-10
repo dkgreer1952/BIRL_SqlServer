@@ -1,10 +1,16 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
-@import url("theme.css");
-
 :root {
     --birl-font-color: var(--bs-black);
+}
+
+[data-bs-theme=light] {
+    --bg-theme: var(--bs-primary-bg-subtle);
+}
+
+[data-bs-theme=dark] {
+    --bg-theme: var(--bs-body-bg);
 }
 
 textarea::-webkit-resizer {
@@ -93,9 +99,8 @@ nav.navbar {
     }
 
 [data-bs-theme=light] .accordion {
-    --bs-accordion-bg: hsl(var(--hue), var(--saturation), calc(var(--light) + 40%));
+    --bs-accordion-bg: var(--bs-primary-border-subtle);
     --bs-accordion-color: var(--bs-primary);
-    --bs-accordion-active-color: var(--bs-primary);
 }
 
 [data-bs-theme=light] .accordion-body button {
@@ -136,9 +141,6 @@ body {
     padding-top: 60px;
     padding-bottom: 20px;
     --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
-}
-
-[data-bs-theme=light] body {
     background: var(--bg-theme);
     color: var(--birl-font-color);
 }
@@ -569,7 +571,7 @@ table caption {
 /* Tooltip color customizations */
 
 [data-bs-theme=light] .tooltip {
-    --bs-tooltip-bg: var(--thumb-theme);
+    --bs-tooltip-bg: var(--bs-primary);
 }
 
 .banner {
@@ -794,12 +796,12 @@ table caption {
 /* Handle */
 /* Colors from bootstrap btn-secondary background-color*/
 ::-webkit-scrollbar-thumb {
-    background: var(--thumb-theme);
+    background: rgba(var(--bs-primary-rgb), .8);
     border-radius: 10px;
 }
 
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--thumb-hover-theme);
+        background-color: rgba(var(--bs-primary-rgb), 1);
     }
 /* End custom scroll bar styles*/

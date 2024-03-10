@@ -40,7 +40,6 @@
 	<ItemGroup>
 	  <Content Remove="bundleconfig.json" />
 	  <Content Remove="libman.json" />
-	  <Content Remove="wwwroot\css\theme.css" />
     <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.css.map" />
     <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.min.css.map" />
     <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.css.map" />
@@ -103,7 +102,6 @@
 	  </None>
 	  <None Include="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 	  <None Include="libman.json" />
-	  <None Include="wwwroot\css\theme.css" />
 	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
 	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.min.css.map" />
 	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />

@@ -1,6 +1,7 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+
 :root {
     --birl-font-color: var(--bs-black);
 }
@@ -12,6 +13,7 @@ for details on configuring this project to bundle and minify static web assets. 
 [data-bs-theme=dark] {
     --bg-theme: var(--bs-body-bg);
 }
+
 
 textarea::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);
@@ -58,6 +60,7 @@ input[type=number].nospinner {
 }
 
 /* This is to ensure proper rendering of Font Awesome icons */
+
 .icon {
     width: 1em;
     height: 1em;
@@ -90,23 +93,21 @@ nav.navbar {
 
 [data-bs-theme=light] .dropdown-item, [data-bs-theme=light] button.dropdown-item {
     color: var(--bs-light);
-    background-color: RGBA(var(--bs-primary-rgb), var(--bs-bg-opacity, 1));
+    background-color: var(--bs-primary);
 }
 
     [data-bs-theme=light] .dropdown-item:hover, [data-bs-theme=light] button.dropdown-item:hover {
         color: var(--bs-primary);
-        background-color: RGBA(var(--bs-light-rgb), var(--bs-bg-opacity, 1));
+        background-color: var(--bs-light);
     }
 
 [data-bs-theme=light] .accordion {
     --bs-accordion-bg: var(--bs-primary-border-subtle);
-    --bs-accordion-color: var(--bs-primary);
+    --bs-accordion-color: var(--birl-font-color);
 }
-
 [data-bs-theme=light] .accordion-body button {
-    color: inherit;
+    color: var(--birl-font-color);
 }
-
 html {
     font-size: 12px;
     position: relative;
@@ -146,7 +147,7 @@ body {
 }
 
 hr {
-    margin:0 0;
+    margin: 0 0;
 }
 
 .footer {
@@ -164,8 +165,8 @@ hr {
 
 [data-bs-theme=light] .table {
     --bs-table-bg: var(--bg-theme);
-    --bs-table-striped-color: var(--birl-font-color);
     --bs-table-color: var(--birl-font-color);
+    --bs-table-striped-color: var(--birl-font-color);
     --bs-table-border-color: var(--birl-font-color);
 }
 
@@ -180,22 +181,14 @@ th a {
 
 /* Comment out if link underlines are desired in table bodies */
 td a {
+    color: inherit;
     text-decoration: none;
 }
 
-[data-bs-theme=light] td a {
-    color: inherit;
-    text-decoration-color: rgba(52, 58, 64, 0.4);
-}
+    td a:hover {
+        color: var(--bs-link-hover-color);
+    }
 
-[data-bs-theme=dark] td a {
-    color: inherit;
-    text-decoration-color: var(--bs-gray-600);
-}
-
-td a:hover {
-    color: var(--bs-link-hover-color);
-}
 
 th {
     white-space: nowrap;
@@ -222,6 +215,7 @@ th {
     border-style: solid;
     border-width: thin;
 }
+
 
 .border-shadow {
     /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
@@ -419,6 +413,7 @@ span.link-span {
         fill: var(--bs-link-hover-color);
     }
 
+
 button.btn-trash {
     background: none;
     border: none;
@@ -444,26 +439,6 @@ div.center {
     padding-right: 5px;
 }
 
-.top-border {
-    border-top-width: 2px;
-    border-top-style: solid;
-}
-
-.bottom-border {
-    border-bottom-width: 2px;
-    border-bottom-style: solid;
-}
-
-.left-border {
-    border-left-width: 2px;
-    border-left-style: solid;
-}
-
-.right-border {
-    border-right-width: 2px;
-    border-right-style: solid;
-}
-
 
 table caption {
     caption-side: top;
@@ -484,6 +459,7 @@ table caption {
     padding-bottom: 5px;
     z-index: 5;
 }
+
 
 [data-bs-theme=dark] .fixed-headers {
     background: var(--bs-body-bg);

@@ -39,6 +39,7 @@
 
 	<ItemGroup>
 	  <Content Remove="bundleconfig.json" />
+	  <Content Remove="compilerconfig.json" />
 	  <Content Remove="libman.json" />
     <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.css.map" />
     <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.min.css.map" />
@@ -101,6 +102,7 @@
 	  <None Include="bundleconfig.json">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
+	  <None Include="compilerconfig.json" />
 	  <None Include="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 	  <None Include="libman.json" />
 	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />

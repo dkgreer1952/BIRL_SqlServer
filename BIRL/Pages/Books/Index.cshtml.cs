@@ -433,6 +433,13 @@ public partial class BooksModel : BasePageModel
     }
     public (string GroupName, string FilterName, string Query) CurrentFilter { get; set; }
 
+    public int NumHardcover;
+    public int NumPaperback;
+    public int NumKindle;
+    public int NumNook;
+    public int NumAcquired;
+    public int NumRead;
+
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
     {
@@ -1075,6 +1082,16 @@ public partial class BooksModel : BasePageModel
             stopWatch.Stop();
 
             Debug.WriteLine($"Data load time (ms): {stopWatch.Elapsed.Milliseconds}");
+
+            //Get the column header counts
+
+            NumHardcover = books.Count(b => b.Hardcover != null);
+            NumPaperback = books.Count(b => b.Paperback != null);
+            NumKindle = books.Count(b => b.Kindle != null);
+            NumNook = books.Count(b => b.Nook != null);
+            NumAcquired = books.Count(b => b.Acquired != null);
+            NumRead = books.Count(b => b.Read != null);
+
 
             if (!Listid.Equals(0))
             {

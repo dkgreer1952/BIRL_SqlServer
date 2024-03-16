@@ -1,5 +1,16 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
+.btn-basic, .btn-cancel:before, .btn-delete::before, .btn-save::before {
+  font: var(--fa-font-solid);
+  font-size: larger;
+  padding-right: 3px;
+}
+
+.sort-indicator, .down-numeric::after, .up-numeric:after, .down-alpha::after, .up-alpha::after, .down::after, .up::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
+}
+
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
   --birl-font-color: var(--bs-black);
@@ -121,14 +132,12 @@ textarea::-webkit-resizer {
 /* Remove the up/down spinner buttons from number inputs */
 input[type=number].nospinner::-webkit-outer-spin-button,
 input[type=number].nospinner::-webkit-inner-spin-button {
-  /* Chrome, Safari, Edge, Opera */
-  -webkit-appearance: none;
+  -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
   margin: 0;
 }
 
-/* Firefox */
 input[type=number].nospinner {
-  -moz-appearance: textfield;
+  -moz-appearance: textfield; /* Firefox */
 }
 
 /* End spinner customization */
@@ -269,14 +278,6 @@ th {
   padding: 5px;
 }
 
-input[type=submit]:hover, input[type=submit]:focus, input[type=submit]:active {
-  -o-transform: scale(1.1);
-  -moz-transform: scale(1.1);
-  -webkit-transform: scale(1.1);
-  -ms-transform: scale(1.1);
-  transform: scale(1.1);
-}
-
 .btn {
   margin: 2px;
 }
@@ -290,24 +291,15 @@ input[type=submit]:hover, input[type=submit]:focus, input[type=submit]:active {
 }
 
 .btn-save::before {
-  font: var(--fa-font-solid);
   content: "\f1c0";
-  font-size: larger;
-  padding-right: 3px;
 }
 
 .btn-delete::before {
-  font: var(--fa-font-solid);
   content: "\f2ed";
-  font-size: larger;
-  padding-right: 3px;
 }
 
 .btn-cancel:before {
-  font: var(--fa-font-solid);
   content: "\f057";
-  font-size: larger;
-  padding-right: 3px;
 }
 
 span.link-span {
@@ -353,7 +345,7 @@ span.link-span:hover {
     visibility: collapse;
   }
 }
-/* Hide specified elements for anything smaller than tablets in landscape */
+/* Hide specified elements for tablets in landscape and smaller */
 @media (max-width: 1199.98px) {
   .hide-xl {
     display: none;
@@ -405,39 +397,27 @@ span.link-span:hover {
 
 /* Ascending / Descending indicators */
 .up::after {
-  font: var(--fa-font-solid);
   content: "\f062";
-  padding-left: 3px;
 }
 
 .down::after {
-  font: var(--fa-font-solid);
   content: "\f063";
-  padding-left: 3px;
 }
 
 .up-alpha::after {
-  font: var(--fa-font-solid);
   content: "\f15e";
-  padding-left: 3px;
 }
 
 .down-alpha::after {
-  font: var(--fa-font-solid);
   content: "\f881";
-  padding-left: 3px;
 }
 
 .up-numeric:after {
-  font: var(--fa-font-solid);
   content: "\f163";
-  padding-left: 3px;
 }
 
 .down-numeric::after {
-  font: var(--fa-font-solid);
   content: "\f886";
-  padding-left: 3px;
 }
 
 .btn-wiki {

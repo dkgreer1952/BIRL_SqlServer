@@ -122,12 +122,12 @@ for details on configuring this project to bundle and minify static web assets. 
     }
     /* Handle */
     ::-webkit-scrollbar-thumb {
-        background: rgba(#fff, .8);
+        background: rgba(#fff, 1);
         border-radius: 10px;
     }
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
-        background-color: rgba(#fff, 1);
+        background-color: rgba(#fff, .8);
     }
 }
 

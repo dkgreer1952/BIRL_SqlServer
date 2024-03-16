@@ -38,11 +38,7 @@ function Save() {
 function setTheme(theme) {
     switch (theme) {
         case 'light':
-        case 'dark':
-        case 'spacelab':
-        case 'pulse':
-        case 'minty':
-        case 'simplex': document.documentElement.setAttribute('data-bs-theme', theme); break;
+        case 'dark': document.documentElement.setAttribute('data-bs-theme', theme); break;
         default:
     }
 };
@@ -51,11 +47,7 @@ function setTheme(theme) {
 function saveTheme(theme) {
     switch (theme) {
         case 'light':
-        case 'dark':
-        case 'spacelab':
-        case 'pulse':
-        case 'minty':
-        case 'simplex': localStorage.setItem('Theme', theme); break;
+        case 'dark': localStorage.setItem('Theme', theme); break;
         case 'system': localStorage.removeItem('Theme'); break;
         default:
     }

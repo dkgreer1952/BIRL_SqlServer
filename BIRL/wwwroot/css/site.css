@@ -344,6 +344,16 @@ span.link-span:hover {
 }
 
 /* Hide specified elements for anything smaller than desktop */
+@media (max-width: 1399.98px) {
+  .hide-xxl {
+    display: none;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    visibility: collapse;
+  }
+}
+/* Hide specified elements for anything smaller than tablets in landscape */
 @media (max-width: 1199.98px) {
   .hide-xl {
     display: none;

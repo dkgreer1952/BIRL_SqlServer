@@ -9,17 +9,6 @@ for details on configuring this project to bundle and minify static web assets. 
     transform: scale($grow);
 }
 
-.btn-basic {
-    font: var(--fa-font-solid);
-    font-size: larger;
-    padding-right: 3px;
-}
-
-.sort-indicator {
-    font: var(--fa-font-solid);
-    padding-left: 3px;
-}
-
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
     --birl-font-color: var(--bs-black);
@@ -316,19 +305,15 @@ th {
     @include scale($grow: 1.1);
 }
 
-.btn-save::before {
-    @extend .btn-basic;
-    content: "\f1c0";
-}
+$btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
 
-.btn-delete::before {
-    @extend .btn-basic;
-    content: "\f2ed";
-}
-
-.btn-cancel:before {
-    @extend .btn-basic;
-    content: "\f057";
+@each $name, $glyph in $btns {
+    .#{$name}::before {
+        font: var(--fa-font-solid);
+        font-size: larger;
+        padding-right: 3px;
+        content: $glyph;
+    }
 }
 
 span.link-span {
@@ -431,34 +416,15 @@ span.link-span:hover {
 }
 
 /* Ascending / Descending indicators */
-.up::after {
-    @extend .sort-indicator;
-    content: "\f062";
-}
 
-.down::after {
-    @extend .sort-indicator;
-    content: "\f063";
-}
+$indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha": "\f881", "up-numeric": "\f163", "down-numeric": "\f886");
 
-.up-alpha::after {
-    @extend .sort-indicator;
-    content: "\f15e";
-}
-
-.down-alpha::after {
-    @extend .sort-indicator;
-    content: "\f881";
-}
-
-.up-numeric:after {
-    @extend .sort-indicator;
-    content: "\f163";
-}
-
-.down-numeric::after {
-    @extend .sort-indicator;
-    content: "\f886";
+@each $name, $glyph in $indicators {
+    .#{$name}::after {
+        font: var(--fa-font-solid);
+        padding-left: 3px;
+        content: $glyph;
+    }
 }
 
 .btn-wiki {

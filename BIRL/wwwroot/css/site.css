@@ -1,16 +1,5 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
-.btn-basic, .btn-cancel:before, .btn-delete::before, .btn-save::before {
-  font: var(--fa-font-solid);
-  font-size: larger;
-  padding-right: 3px;
-}
-
-.sort-indicator, .down-numeric::after, .up-numeric:after, .down-alpha::after, .up-alpha::after, .down::after, .up::after {
-  font: var(--fa-font-solid);
-  padding-left: 3px;
-}
-
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
   --birl-font-color: var(--bs-black);
@@ -291,14 +280,23 @@ th {
 }
 
 .btn-save::before {
+  font: var(--fa-font-solid);
+  font-size: larger;
+  padding-right: 3px;
   content: "\f1c0";
 }
 
 .btn-delete::before {
+  font: var(--fa-font-solid);
+  font-size: larger;
+  padding-right: 3px;
   content: "\f2ed";
 }
 
-.btn-cancel:before {
+.btn-cancel::before {
+  font: var(--fa-font-solid);
+  font-size: larger;
+  padding-right: 3px;
   content: "\f057";
 }
 
@@ -397,26 +395,38 @@ span.link-span:hover {
 
 /* Ascending / Descending indicators */
 .up::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f062";
 }
 
 .down::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f063";
 }
 
 .up-alpha::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f15e";
 }
 
 .down-alpha::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f881";
 }
 
-.up-numeric:after {
+.up-numeric::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f163";
 }
 
 .down-numeric::after {
+  font: var(--fa-font-solid);
+  padding-left: 3px;
   content: "\f886";
 }
 

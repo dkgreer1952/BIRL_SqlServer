@@ -1010,7 +1010,7 @@ public partial class BooksModel : BasePageModel
                 AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
                 GenreSort = sortOrder == ColSort.Genre_Asc_Sort ? ColSort.Genre_Desc_Sort : ColSort.Genre_Asc_Sort;
                 PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
-                ListsSort = sortOrder == ColSort.Lists_Asc_Sort ? ColSort.Lists_Desc_Sort : ColSort.Lists_Asc_Sort;
+                ListsSort = sortOrder == ColSort.Lists_Desc_Sort ? ColSort.Lists_Asc_Sort : ColSort.Lists_Desc_Sort;
                 HardcoverSort = sortOrder == ColSort.Hardcover_Asc_Sort ? ColSort.Hardcover_Desc_Sort : ColSort.Hardcover_Asc_Sort;
                 PaperbackSort = sortOrder == ColSort.Paperback_Asc_Sort ? ColSort.Paperback_Desc_Sort : ColSort.Paperback_Asc_Sort;
                 KindleSort = sortOrder == ColSort.Kindle_Asc_Sort ? ColSort.Kindle_Desc_Sort : ColSort.Kindle_Asc_Sort;

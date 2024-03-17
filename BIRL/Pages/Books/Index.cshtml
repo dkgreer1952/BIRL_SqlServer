@@ -235,7 +235,7 @@
             {"SearchIn", @Model.SearchIn}
             };
                 string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
-                string headerClass = Model.ShowColumnCounts ? string.Empty : "header-count-tp";
+                string headerClass = Model.ShowColumnCounts ? "header-count" : "header-count-tp";
             }
 
             <tr>
@@ -276,42 +276,42 @@
                     d1["sortOrder"] = @Model.HardcoverSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Hardcover_Asc_Sort, BooksModel.ColSort.Hardcover_Desc_Sort) hide-md">
-                    <div><span class="header-count @headerClass">@Model.NumHardcover</span></div>
+                    <div><span class="@headerClass">@Model.NumHardcover</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.PaperbackSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Paperback_Asc_Sort, BooksModel.ColSort.Paperback_Desc_Sort) hide-md">
-                    <div><span class="header-count @headerClass">@Model.NumPaperback</span></div>
+                    <div><span class="@headerClass">@Model.NumPaperback</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.KindleSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Kindle_Asc_Sort, BooksModel.ColSort.Kindle_Desc_Sort) hide-md">
-                    <div><span class="header-count @headerClass">@Model.NumKindle</span></div>
+                    <div><span class="@headerClass">@Model.NumKindle</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.NookSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Nook_Asc_Sort, BooksModel.ColSort.Nook_Desc_Sort) hide-md">
-                    <div><span class="header-count @headerClass">@Model.NumNook</span></div>
+                    <div><span class="@headerClass">@Model.NumNook</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.AcquiredSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Acquired_Asc_Sort, BooksModel.ColSort.Acquired_Desc_Sort) hide-sm">
-                    <div><span class="header-count @headerClass">@Model.NumAcquired</span></div>
+                    <div><span class="@headerClass">@Model.NumAcquired</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.ReadSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Read_Asc_Sort, BooksModel.ColSort.Read_Desc_Sort) hide-md ">
-                    <div><span class="header-count @headerClass">@Model.NumRead</span></div>
+                    <div><span class="@headerClass">@Model.NumRead</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
                 </th>
                 @{

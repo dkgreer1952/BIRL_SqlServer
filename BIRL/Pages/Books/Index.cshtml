@@ -211,6 +211,7 @@
             </tr>
         </table>
         <input type="hidden" asp-for="sortOrder" />
+        <input type="checkbox" asp-for="ShowColumnCounts" class="d-none" value="@Model.ShowColumnCounts" />
     </form>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
@@ -276,42 +277,42 @@
                     d1["sortOrder"] = @Model.HardcoverSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Hardcover_Asc_Sort, BooksModel.ColSort.Hardcover_Desc_Sort) hide-md">
-                    <div class="header-count">@Model.NumHardcover</div>
+                    <div><span class="header-count">@Model.NumHardcover</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.PaperbackSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Paperback_Asc_Sort, BooksModel.ColSort.Paperback_Desc_Sort) hide-md">
-                    <div class="header-count">@Model.NumPaperback</div>
+                    <div><span class="header-count">@Model.NumPaperback</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.KindleSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Kindle_Asc_Sort, BooksModel.ColSort.Kindle_Desc_Sort) hide-md">
-                    <div class="header-count">@Model.NumKindle</div>
+                    <div><span class="header-count">@Model.NumKindle</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.NookSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Nook_Asc_Sort, BooksModel.ColSort.Nook_Desc_Sort) hide-md">
-                    <div class="header-count">@Model.NumNook</div>
+                    <div><span class="header-count">@Model.NumNook</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.AcquiredSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Acquired_Asc_Sort, BooksModel.ColSort.Acquired_Desc_Sort) hide-sm">
-                    <div class="header-count">@Model.NumAcquired</div>
+                    <div><span class="header-count">@Model.NumAcquired</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
                 </th>
                 @{
                     d1["sortOrder"] = @Model.ReadSort;
                 }
                 <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Read_Asc_Sort, BooksModel.ColSort.Read_Desc_Sort) hide-md ">
-                    <div class="header-count">@Model.NumRead</div>
+                    <div><span class="header-count">@Model.NumRead</span></div>
                     <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
                 </th>
                 @{
@@ -555,6 +556,19 @@
                 setTimeout(function () { $('#clearfilter').text('Clear Filter'); }, 3000);
             }
         }
+
+        $(function () {
+
+            let ShowColumnCounts = $('#ShowColumnCounts').val() == 'True';
+            console.log(ShowColumnCounts);
+
+            if (ShowColumnCounts == true) {
+                $('.header-count').css('color', 'inherit');
+            }
+            else {
+                $('.header-count').css('color', 'transparent');
+            };
+        });
 
     </script>
 }

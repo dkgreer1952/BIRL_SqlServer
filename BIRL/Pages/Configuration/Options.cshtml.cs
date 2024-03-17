@@ -305,6 +305,49 @@ public class OptionsValues(BIRLContext context, string OwnerId = "ALL")
 
         }
     }
+    public bool ShowColumnCounts
+    {
+        get
+        {
+            var qryOptions = from o in context.Options
+                             where o.ConfigCategory.Equals("OPTION")
+                             && o.ConfigKey.Equals("ShowColumnCounts")
+                             && o.OwnerId == OwnerId
+                             select o.ConfigValue;
+
+            if (bool.TryParse(qryOptions.AsNoTracking().FirstOrDefault(), out bool ShowCounts))
+            {
+                return ShowCounts;
+            }
+            else return false;
+        }
+
+        set
+        {
+            IQueryable<Options> qryOptions = from o in context.Options
+                                            where o.ConfigCategory.Equals("OPTION")
+                                            && o.OwnerId.Equals(OwnerId)
+                                            select o;
+
+            if (qryOptions.Where(o => o.ConfigKey == "ShowColumnCounts").FirstOrDefault() is Options ShowCounts)
+            {
+                ShowCounts.ConfigValue = value.ToString();
+            }
+            else
+            {
+                context.Options.Add(new()
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "ShowColumnCounts",
+                    ConfigValue = value.ToString(),
+                    OwnerId = OwnerId
+                });
+            }
+
+            context.SaveChanges();
+
+        }
+    }
 }
 
 [BindProperties]
@@ -322,6 +365,9 @@ public class OptionsModel : BasePageModel
     [Display(Name = "Max Books Fetch")]
     public int? MaxBooksFetch { get; set; }
     public string Banner { get; set; }
+
+    [Display(Name = "Display Column Counts")]
+    public bool ShowColumnCounts { get; set; }
 
     public IActionResult OnGet()
     {
@@ -343,6 +389,8 @@ public class OptionsModel : BasePageModel
 
         Banner = optionsValues.Banner;
 
+        ShowColumnCounts = optionsValues.ShowColumnCounts;
+
         return Page();
 
     }
@@ -363,6 +411,7 @@ public class OptionsModel : BasePageModel
                 MaxAuthors = MaxAuthorsFetch,
                 MaxBooks = MaxBooksFetch,
                 Banner = Banner,
+                ShowColumnCounts = ShowColumnCounts
             };
 
         }

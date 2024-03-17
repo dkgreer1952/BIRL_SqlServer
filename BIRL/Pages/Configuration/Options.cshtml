@@ -55,6 +55,16 @@
                 <td></td>
             </tr>
             <tr>
+                <td class="left-style"></td>
+                <td>
+                    <div class='form-check form-switch checkbox-lg'>
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="ShowColumnCounts" onclick="setDirty();" />
+                        <label class="form-check-label" asp-for="ShowColumnCounts"></label>
+                    </div>
+                </td>
+                <td></td>
+            </tr>
+            <tr>
                 <td class="left-style"><label asp-for="MaxAuthorsFetch"></label></td>
                 <td><input asp-for="MaxAuthorsFetch" class="form-control form-control-sm rounded nospinner" style="width: 5em;" /></td>
             </tr>

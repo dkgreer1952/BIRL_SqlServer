@@ -8,11 +8,12 @@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
-        <div class="clearfix">
-            <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
+         @if ((string)ViewData["Mode"] == "Edit")
+        {
+           <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
                 Created: @Model.Author?.CreateDate.ToString("g")<br>Modified: @Model.Author?.Moddate.ToString("g")
             </span>
-        </div>
+        }
         <div>
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {

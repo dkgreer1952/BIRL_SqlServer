@@ -177,15 +177,19 @@
                 <td style="width: 8%">
                     <a style="text-decoration:none; " data-bs-toggle="offcanvas" href="#filterMenu" aria-controls="filterMenu">Filters&gt;</a>
                 </td>
-                <td class="text-center text-nowrap hide-md" style="width: 40%">
+                <td class="text-center text-nowrap" style="width: 40%">
                     @{
                         if (!string.IsNullOrEmpty(Model.FilterDescription))
                         {
                             <span class="badge text-bg-info rounded-pill mt-1">@Model.FilterDescription</span>
                         }
+                        else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
+                        {
+                            <span>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
+                        }
                         else
                         {
-                            <span>Filter: @Model.CurrentFilter.GroupName@Model.CurrentFilter.FilterName</span>
+                            <span>@Model.CurrentFilter.FilterName</span>
                         }
                     }
                 </td>

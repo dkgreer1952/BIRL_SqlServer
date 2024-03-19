@@ -1,3 +1,4 @@
+using FilterType = (string GroupName, string FilterName, string Query);
 using BIRL.Pages.Reports;
 using BIRL_Lib;
 using Microsoft.Data.SqlClient;
@@ -396,7 +397,7 @@ public partial class BooksModel : BasePageModel
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
     public List<FilterGroups> groupsFilters { get; set; }
-    private (string GroupName, string FilterName, string Query) GetCurrentFilter
+    private FilterType GetCurrentFilter
     {
         get
         {
@@ -414,7 +415,7 @@ public partial class BooksModel : BasePageModel
                     {
                         if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == bookFilter.GroupId && g.OwnerId == OwnerId).FirstOrDefault() is FilterGroups group)
                         {
-                            groupName = group.GroupName + "/";
+                            groupName = group.GroupName;
                         }
                         if (_context.Filters.AsNoTracking().Where(f => f.FilterId == bookFilter.FilterId && f.GroupId == bookFilter.GroupId && f.OwnerId == OwnerId).FirstOrDefault() is Filters filter)
                         {
@@ -431,7 +432,7 @@ public partial class BooksModel : BasePageModel
             return (groupName, filterName, filterQuery);
         }
     }
-    public (string GroupName, string FilterName, string Query) CurrentFilter { get; set; }
+    public FilterType CurrentFilter { get; set; }
 
     public bool ShowColumnCounts { get; set; }
 

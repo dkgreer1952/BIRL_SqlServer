@@ -8,26 +8,30 @@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
-         @if ((string)ViewData["Mode"] == "Edit")
+        @if ((string)ViewData["Mode"] == "Edit")
         {
-           <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
+            <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
                 Created: @Model.Author?.CreateDate.ToString("g")<br>Modified: @Model.Author?.Moddate.ToString("g")
             </span>
         }
-        <div>
-            @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-            {
-                <label asp-for="Author.OwnerId" class="@labelclass me-1"></label>
-                <input asp-for="Author.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
-            }
-            else
-            {
-                <input type="hidden" asp-for="Author.OwnerId" />
-            }
+        <div class="row ms-2 gx-0">
+            <div class="col-auto">
+                @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                {
+                    <label asp-for="Author.OwnerId" class="@labelclass"></label>
+                    <input asp-for="Author.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:8em;" />
+                }
+                else
+                {
+                    <input type="hidden" asp-for="Author.OwnerId" />
+                }
+            </div>
             @if ((string)ViewData["Mode"] == "Edit")
             {
-                <label asp-for="Author.AuthorId" class="@labelclass me-1"></label>
-                <input asp-for="Author.AuthorId" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px;" />
+                <div class="col-auto">
+                    <label asp-for="Author.AuthorId" class="@labelclass"></label>
+                    <input asp-for="Author.AuthorId" readonly="readonly" class="d-inline form-control-plaintext" style="width:5em;" />
+                </div>
             }
         </div>
         <div class="clearfix">

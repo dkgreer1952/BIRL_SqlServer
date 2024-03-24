@@ -51,7 +51,7 @@ public class FiltersModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own filters
-        FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
+        FormOwner = ConfigOwner;
 
         Groups = [];
 

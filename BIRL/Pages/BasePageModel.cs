@@ -161,7 +161,16 @@ public class BasePageModel : PageModel
             Response.Cookies.Append(_cookie, DataOwner, cookieOptions);
         }
 
-        ConfigOwner = DataOwner.Equals("All") ? User.Identity.Name.ToUpper() : DataOwner;
+        if (User.IsInRole(Constants.AdministratorsRole))
+        {
+            //If you're an admin, the ConfigOwner can be the currently selected DataOwner...
+            ConfigOwner = DataOwner.Equals("All") ? User.Identity.Name.ToUpper() : DataOwner;
+        }
+        else
+        {
+            //otherwise, the ConfigOwner is always the logged-in user
+            ConfigOwner = User.Identity.Name.ToUpper();
+        }
 
         _options.Initialize(_context, ConfigOwner);
     }

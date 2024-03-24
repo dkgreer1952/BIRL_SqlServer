@@ -10,7 +10,7 @@ public class SortingModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own sorting values
-        FormOwner = User.IsInRole(Constants.AdministratorsRole) ? ConfigOwner : User.Identity.Name.ToUpper();
+        FormOwner = ConfigOwner;
 
         var qrySort = from s in _context.Sort
                       where s.OwnerId.Equals(FormOwner)

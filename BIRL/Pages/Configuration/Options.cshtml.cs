@@ -452,6 +452,8 @@ public class OptionsModel : BasePageModel
 
     public IActionResult OnGet()
     {
+        FormOwner = ConfigOwner;
+
         //Options
 
         chkDescriptions = _options.DescPopup;
@@ -475,6 +477,8 @@ public class OptionsModel : BasePageModel
     public IActionResult OnPostSave()
     {
         Response.Cookies.Delete(_cookieBanner);
+
+        _options.Initialize(_context, FormOwner);
 
         try
         {

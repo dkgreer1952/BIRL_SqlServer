@@ -6,7 +6,8 @@ namespace BIRL.Pages.Authors;
 
 public partial class BaseAuthorsPageModel : BasePageModel
 {
-    public BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     [BindProperty(SupportsGet = true)]
     public Author Author { get; set; }

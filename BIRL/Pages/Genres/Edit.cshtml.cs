@@ -2,7 +2,8 @@ namespace BIRL.Pages.Genres;
 
 public class EditModel : BasePageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }
@@ -20,7 +21,7 @@ public class EditModel : BasePageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                                         User, genre,
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)

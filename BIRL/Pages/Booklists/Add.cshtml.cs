@@ -4,7 +4,8 @@ namespace BIRL.Pages.Booklists;
 
 public class AddModel : BooklistBasePageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     public IActionResult OnGet()
     {
         booklist = new()

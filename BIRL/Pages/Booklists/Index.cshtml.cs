@@ -4,7 +4,8 @@ namespace BIRL.Pages.Booklists;
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     static public class ColSort
     {
         public const string ListId_Asc_Sort = "ListId_Asc_Sort";

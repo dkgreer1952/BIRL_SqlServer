@@ -4,7 +4,8 @@ namespace BIRL.Pages.Authors;
 
 public class EditModel : BaseAuthorsPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
         if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) is null)
@@ -13,7 +14,7 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                                         User, Author,
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)

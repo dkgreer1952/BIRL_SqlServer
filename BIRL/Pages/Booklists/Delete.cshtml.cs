@@ -2,7 +2,8 @@ namespace BIRL.Pages.Booklists;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     [BindProperty(SupportsGet = true)]
     public List booklist { get; set; }
@@ -21,7 +22,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                                         User, booklist,
                                         BIRLOperations.Delete);
         if (!isAuthorized.Succeeded)

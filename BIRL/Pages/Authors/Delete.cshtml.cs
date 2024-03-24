@@ -2,7 +2,8 @@ namespace BIRL.Pages.Authors;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     [BindProperty(SupportsGet = true)]
     public Author Author { get; set; }
@@ -14,7 +15,7 @@ public class DeleteModel : BasePageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                                         User, Author,
                                         BIRLOperations.Delete);
         if (!isAuthorized.Succeeded)

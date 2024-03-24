@@ -2,7 +2,8 @@ namespace BIRL.Pages.Genres;
 
 public class AddModel : BasePageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }

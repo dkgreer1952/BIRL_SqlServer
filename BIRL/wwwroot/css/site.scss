@@ -50,6 +50,20 @@
         --bs-table-border-color: var(--birl-font-color);
     }
 
+    .searchButton {
+        color: wheat;
+        background-color: var(--bs-primary);
+    }
+
+    .searchButton:hover {
+        color: white;
+    }
+
+    .searchButton:disabled {
+        color: grey;
+        background-color: lightgray;
+    }
+
     .fixed-headers {
         background: var(--bs-primary-bg-subtle);
     }
@@ -102,6 +116,22 @@
         background-color: var(--bs-light);
     }
 
+    .searchButton {
+        background-color: #f8f9fa;
+        border-color: grey;
+        color: #000;
+    }
+
+    .searchButton:hover {
+        color: #000;
+        background-color: #d3d4d5;
+    }
+
+    .searchButton:disabled {
+        color: grey;
+        background-color: lightgray;
+    }
+
     textarea::-webkit-resizer {
         background-color: var(--bs-dark);
     }
@@ -109,6 +139,34 @@
     input:-webkit-autofill {
         -webkit-text-fill-color: var(--bs-light);
         -webkit-box-shadow: 0 0 0 50px var(--bs-dark) inset;
+    }
+
+    .btn-primary {
+        /* Override button colors with btn-light values for dark theme */
+        --bs-btn-color: #000;
+        --bs-btn-bg: #f8f9fa;
+        --bs-btn-border-color: #f8f9fa;
+        --bs-btn-hover-color: #000;
+        --bs-btn-hover-bg: #d3d4d5;
+        --bs-btn-hover-border-color: #c6c7c8;
+        --bs-btn-focus-shadow-rgb: 211, 212, 213;
+        --bs-btn-active-color: #000;
+        --bs-btn-active-bg: #c6c7c8;
+        --bs-btn-active-border-color: #babbbc;
+        --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+        --bs-btn-disabled-color: #000;
+        --bs-btn-disabled-bg: #f8f9fa;
+        --bs-btn-disabled-border-color: #f8f9fa;
+    }
+
+    .form-control:focus, .form-check-input:focus, .form-select:focus {
+        border-color: grey;
+        box-shadow: 0 0 0 0.25rem rgba(var(--bs-light-rgb), 0.25);
+    }
+
+    .form-check-input:checked {
+        border-color: grey;
+        background-color: var(--bs-dark-bg-subtle);
     }
 
     .table {
@@ -186,7 +244,7 @@ input[type=number].nospinner {
 }
 
 .icon:hover {
-@include scale($grow: 1.2);
+    @include scale($grow: 1.2);
 }
 
 nav.navbar {
@@ -547,22 +605,6 @@ table caption {
     .ExcelButton {
         height: 32px;
     }
-}
-
-.searchButton {
-    text-align: center;
-    color: wheat;
-    background-color: var(--bs-primary);
-}
-
-.searchButton:hover {
-    color: white;
-    background-color: var(--bs-primary);
-}
-
-.searchButton:disabled {
-    color: grey;
-    background-color: lightgray;
 }
 
 .banner {

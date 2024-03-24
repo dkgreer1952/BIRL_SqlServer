@@ -4,7 +4,8 @@ namespace BIRL.Pages.Booklists;
 
 public class EditModel : BooklistBasePageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
 
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)
@@ -15,7 +16,7 @@ public class EditModel : BooklistBasePageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                                         User, booklist,
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)

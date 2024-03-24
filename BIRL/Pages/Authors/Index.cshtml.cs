@@ -24,7 +24,8 @@ public class AuthorItem
 
 public partial class AuthorsModel : BasePageModel
 {
-    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     static public class SearchCol
     {
         public const string AuthorID = "ID";
@@ -238,9 +239,7 @@ public partial class AuthorsModel : BasePageModel
         }
         else //Initial get
         {
-            var optionsValues = new OptionsValues(_context, DataOwner);
-
-            int? MaxAuthors = optionsValues.MaxAuthors;
+            int? MaxAuthors = _options.MaxAuthors;
 
             authors = MaxAuthors.HasValue ? await qryAuthors.Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.ToArrayAsync();
         }

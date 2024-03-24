@@ -3,7 +3,8 @@ namespace BIRL.Pages.Books;
 
 public class EditModel : BaseBooksPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IBookService bookService) : base(context, configuration, authorizationService, bookService) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
@@ -12,7 +13,7 @@ public class EditModel : BaseBooksPageModel
             return Page();
         }
 
-        var isAuthorized = await AuthorizationService.AuthorizeAsync(
+        var isAuthorized = await _authorizationService.AuthorizeAsync(
                             User, Book,
                             BIRLOperations.Update);
 
@@ -26,7 +27,7 @@ public class EditModel : BaseBooksPageModel
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
         chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
-        chkBookCover = new OptionsValues(_context, ConfigOwner).BookCover;
+        chkBookCover = _options.BookCover;
 
         AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
         ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");

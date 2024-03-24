@@ -12,7 +12,8 @@ public class GenreReport
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     static public class ColSort
     {
         public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";

@@ -10,7 +10,8 @@ public enum MediaType
 
 public class AcquiredByYearModel : BasePageModel
 {
-    public AcquiredByYearModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public AcquiredByYearModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     static public class ColSort
     {
         public const string Year_Asc_Sort = "Year_Asc_Sort";

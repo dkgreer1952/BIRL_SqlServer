@@ -169,16 +169,14 @@ public static class BIRLBooksView
 
         return sql;
     }
-    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, SqlParameter[] p, int Listid = 0)
+    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, IOptionsValues options, SqlParameter[] p, int Listid = 0)
     {
         BookEx[] books = null;
         int? MaxBooksFetch = null;
 
         if (p.First(o => o.ParameterName == "@OwnerId") is SqlParameter owner)
         {
-            var optionsValues = new OptionsValues(context, owner.Value.ToString());
-
-            MaxBooksFetch = optionsValues.MaxBooks;
+            MaxBooksFetch = options.MaxBooks;
         }
 
         try
@@ -276,11 +274,6 @@ internal static class SortDir
     public static readonly string Desc = "DESC";
 }
 
-public class OptionBookFilter
-{
-    public int GroupId { get; set; }
-    public int FilterId { get; set; }
-}
 public partial class BooksModel : BasePageModel
 {
     static public class ColSort
@@ -405,28 +398,18 @@ public partial class BooksModel : BasePageModel
             string filterName = "None";
             string filterQuery = string.Empty;
 
-            var books = new OptionsValues(_context, ConfigOwner).Books;
+            OptionBookFilter booksFilter = _options.BookFilter;
 
-            if (!string.IsNullOrEmpty(books))
+            if (booksFilter != null)
             {
-                try
+                if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == booksFilter.GroupId && g.OwnerId == OwnerId).FirstOrDefault() is FilterGroups group)
                 {
-                    if (JsonSerializer.Deserialize<OptionBookFilter>(books) is OptionBookFilter bookFilter)
-                    {
-                        if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == bookFilter.GroupId && g.OwnerId == OwnerId).FirstOrDefault() is FilterGroups group)
-                        {
-                            groupName = group.GroupName;
-                        }
-                        if (_context.Filters.AsNoTracking().Where(f => f.FilterId == bookFilter.FilterId && f.GroupId == bookFilter.GroupId && f.OwnerId == OwnerId).FirstOrDefault() is Filters filter)
-                        {
-                            filterName = filter.Description;
-                            filterQuery = filter.Query;
-                        }
-                    }
+                    groupName = group.GroupName;
                 }
-                catch (Exception)
+                if (_context.Filters.AsNoTracking().Where(f => f.FilterId == booksFilter.FilterId && f.GroupId == booksFilter.GroupId && f.OwnerId == OwnerId).FirstOrDefault() is Filters filter)
                 {
-                    ReportError("Improperly formatted book filter", books);
+                    filterName = filter.Description;
+                    filterQuery = filter.Query;
                 }
             }
             return (groupName, filterName, filterQuery);
@@ -444,7 +427,8 @@ public partial class BooksModel : BasePageModel
     public int NumRead;
 
     #endregion
-    public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService)
+    public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options)
     {
         Query.cmdParams = [];
     }
@@ -726,16 +710,7 @@ public partial class BooksModel : BasePageModel
     }
     public IActionResult OnPostFilter(int GroupId, int FilterId)
     {
-        OptionBookFilter optionBookFilter = new()
-        {
-            GroupId = GroupId,
-            FilterId = FilterId
-        };
-
-        _ = new OptionsValues(_context, ConfigOwner)
-        {
-            Books = FilterId == 0 ? null : JsonSerializer.Serialize(optionBookFilter)
-        };
+        _options.BookFilter = new OptionBookFilter { GroupId = GroupId, FilterId = FilterId };
 
         return LocalRedirect("~/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }
@@ -767,7 +742,7 @@ public partial class BooksModel : BasePageModel
 
             if (qryBook.FirstOrDefault() is Book theBook)
             {
-                var isAuthorized = await AuthorizationService.AuthorizeAsync(
+                var isAuthorized = await _authorizationService.AuthorizeAsync(
                                     User, theBook,
                                     BIRLOperations.Read);
 
@@ -1058,15 +1033,13 @@ public partial class BooksModel : BasePageModel
 
             //end sorting
 
-            //Set any options
+            //Fetch the options into page memory
 
-            var optionsValues = new OptionsValues(_context, OwnerId);
+            chkDescriptions = _options.DescPopup;
 
-            chkDescriptions = optionsValues.DescPopup;
+            chkQueries = _options.QueryPopup;
 
-            chkQueries = optionsValues.QueryPopup;
-
-            ShowColumnCounts = optionsValues.ShowColumnCounts;
+            ShowColumnCounts = _options.ShowColumnCounts;
 
         }
         catch (DbException ex)
@@ -1083,7 +1056,7 @@ public partial class BooksModel : BasePageModel
 
             var stopWatch = Stopwatch.StartNew();
 
-            books = await BIRLBooksView.GetBooks(Sql, _context, [.. Query.cmdParams], Listid);
+            books = await BIRLBooksView.GetBooks(Sql, _context, _options, [.. Query.cmdParams], Listid);
 
             stopWatch.Stop();
 
@@ -1091,13 +1064,15 @@ public partial class BooksModel : BasePageModel
 
             //Get the column header counts
 
-            NumHardcover = books.Count(b => b.Hardcover != null);
-            NumPaperback = books.Count(b => b.Paperback != null);
-            NumKindle = books.Count(b => b.Kindle != null);
-            NumNook = books.Count(b => b.Nook != null);
-            NumAcquired = books.Count(b => b.Acquired != null);
-            NumRead = books.Count(b => b.Read != null);
-
+            if (ShowColumnCounts)
+            {
+                NumHardcover = books.Count(b => b.Hardcover != null);
+                NumPaperback = books.Count(b => b.Paperback != null);
+                NumKindle = books.Count(b => b.Kindle != null);
+                NumNook = books.Count(b => b.Nook != null);
+                NumAcquired = books.Count(b => b.Acquired != null);
+                NumRead = books.Count(b => b.Read != null);
+            }
 
             if (!Listid.Equals(0))
             {

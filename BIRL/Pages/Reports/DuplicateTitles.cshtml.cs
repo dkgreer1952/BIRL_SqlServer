@@ -17,7 +17,8 @@ public class DuplicateTitleItem
 
 public class DuplicateTitlesModel : BasePageModel
 {
-    public DuplicateTitlesModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public DuplicateTitlesModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     public List<DuplicateTitleItem> Items;
 

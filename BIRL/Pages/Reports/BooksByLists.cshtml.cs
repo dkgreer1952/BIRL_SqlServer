@@ -25,7 +25,8 @@ public class BooksAndAuthors
 
 public class BooksByListsModel : BasePageModel
 {
-    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base(context, configuration, authorizationService) { }
+    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
     #region Properties
     static public class ColSort
     {
@@ -177,9 +178,7 @@ public class BooksByListsModel : BasePageModel
 
         if (!FetchAll)
         {
-            var optionsValues = new OptionsValues(_context, DataOwner);
-
-            int? MaxBooks = optionsValues.MaxBooks;
+            int? MaxBooks = _options.MaxBooks;
 
             if (MaxBooks.HasValue)
             {

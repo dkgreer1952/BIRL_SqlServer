@@ -27,8 +27,8 @@ public class BooksAndLists
 }
 public class BooksAndListsModel : BasePageModel
 {
-    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) 
-        : base(context, configuration, authorizationService) { }
+    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+        : base(context, configuration, authorizationService, options) { }
 
     public BooksAndLists[] books;
 

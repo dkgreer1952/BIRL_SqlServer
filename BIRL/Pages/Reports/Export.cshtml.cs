@@ -1460,7 +1460,8 @@ public class BooksExport
     }
 }
 
-public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
+public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    : BasePageModel(context, configuration, authorizationService, options)
 {
     public List<BooksExport> BooksExList { get; set; }
 
@@ -1509,7 +1510,7 @@ public class ExportModel(BIRLContext context, IConfiguration configuration, IAut
                     new("@OwnerId", $"{DataOwner}")
                 ];
 
-                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, theParam);
+                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options, theParam);
 
                 IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
                     .Include(lists => lists.List)

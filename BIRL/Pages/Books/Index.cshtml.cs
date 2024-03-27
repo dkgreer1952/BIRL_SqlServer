@@ -730,14 +730,9 @@ public partial class BooksModel : BasePageModel
         }
 
     }
-    public async Task<IActionResult> OnPostSearchAsync(string SearchIn)
-    {
-        this.SearchIn = SearchIn;
-        return await OnGetAsync();
-    }
     public IActionResult OnPostFilter(int GroupId, int FilterId)
     {
-        _options.BookFilter = new OptionBookFilter { GroupId = GroupId, FilterId = FilterId };
+        _options.BookFilter = new() { GroupId = GroupId, FilterId = FilterId };
 
         return LocalRedirect("~/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }

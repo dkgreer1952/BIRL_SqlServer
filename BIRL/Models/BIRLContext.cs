@@ -1,4 +1,6 @@
-﻿namespace BIRL.Models;
+﻿using Microsoft.EntityFrameworkCore.Diagnostics;
+
+namespace BIRL.Models;
 public partial class BIRLContext : DbContext
 {
     public BIRLContext()
@@ -31,6 +33,8 @@ public partial class BIRLContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         base.OnConfiguring(optionsBuilder);
+        optionsBuilder.ConfigureWarnings(warnings =>
+        warnings.Ignore(CoreEventId.RowLimitingOperationWithoutOrderByWarning));
 #if DEBUG
         optionsBuilder.EnableSensitiveDataLogging();
 #endif

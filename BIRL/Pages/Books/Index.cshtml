@@ -546,7 +546,7 @@
         const alertTrigger = document.getElementById('btnSql')
         if (alertTrigger) {
             alertTrigger.addEventListener('click', () => {
-                appendAlert(`@Model.Sql.Replace("\\", "\\\\")`, 'info')
+                appendAlert(`@Model.SqlAndParams`, 'info')
             })
         }
 

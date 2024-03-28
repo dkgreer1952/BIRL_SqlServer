@@ -7,7 +7,6 @@ using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Books;
@@ -174,10 +173,7 @@ public static class BIRLBooksView
         BookEx[] books = null;
         int? MaxBooksFetch = null;
 
-        if (p.First(o => o.ParameterName == "@OwnerId") is SqlParameter owner)
-        {
-            MaxBooksFetch = options.MaxBooks;
-        }
+        MaxBooksFetch = options.MaxBooks;
 
         try
         {
@@ -321,7 +317,8 @@ public partial class BooksModel : BasePageModel
     private string Sort;
     private (string cmd, List<SqlParameter> cmdParams) Query;
     public string PageTitle = "Books";
-    public string Sql;
+    private string Sql;
+    public string SqlAndParams;
 
     [GeneratedRegex(@"^\s*booklist\s+intersect\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBooklistIntersect();
@@ -427,7 +424,7 @@ public partial class BooksModel : BasePageModel
     public int NumRead;
 
     #endregion
-    public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options)
     {
         Query.cmdParams = [];
@@ -1076,9 +1073,20 @@ public partial class BooksModel : BasePageModel
         {
             Sql = BIRLBooksView.GetSql(Query.cmd, Sort);
 
+            SqlParameter[] Params = [.. Query.cmdParams];
+            StringBuilder sb = new();
+
+
+            foreach (var param in Params)
+            {
+                sb.Append($"{param.ParameterName}: {param.Value}\n");
+            }
+
+            SqlAndParams = $"Parameters:\n{sb}\nSQL:\n{Sql}";
+
             var stopWatch = Stopwatch.StartNew();
 
-            books = await BIRLBooksView.GetBooks(Sql, _context, _options, [.. Query.cmdParams], Listid);
+            books = await BIRLBooksView.GetBooks(Sql, _context, _options, Params, Listid);
 
             stopWatch.Stop();
 

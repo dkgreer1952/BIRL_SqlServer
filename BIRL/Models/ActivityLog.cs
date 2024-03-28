@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace BIRL.Models;
+﻿namespace BIRL.Models;
 
 public partial class ActivityLog
 {

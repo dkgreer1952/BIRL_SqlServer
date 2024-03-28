@@ -534,7 +534,7 @@ public partial class BooksModel : BasePageModel
                 result.Append($" {RankQuery}\n");
             }
 
-            result.Append($"\n) {Suffix}");
+            result.Append($") {Suffix}");
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {

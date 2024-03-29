@@ -18,6 +18,7 @@ public interface IOptionsValues
     bool DescPopup { get; set; }
     bool BookCover { get; set; }
     OptionBookFilter BookFilter { get; set; }
+    int? MaxModAge { get; set; }
     string Banner { get; set; }
     bool ShowColumnCounts { get; set; }
 }
@@ -378,6 +379,49 @@ public class OptionsValues : IOptionsValues
                     ConfigKey = "BANNER",
                     ConfigValue = value,
                     OwnerId = "ALL"
+                });
+            }
+
+            _context.SaveChanges();
+
+        }
+    }
+    public int? MaxModAge
+    {
+        get
+        {
+            var qryMaxModAge = from o in _context.Options
+                               where o.ConfigCategory.Equals("OPTION")
+                               && o.ConfigKey.Equals("MaxModAge")
+                               && o.OwnerId == _owner
+                               select o.ConfigValue;
+
+            if (int.TryParse(qryMaxModAge.AsNoTracking().FirstOrDefault(), out int MaxModAge))
+            {
+                return MaxModAge;
+            }
+            else return null;
+
+        }
+        set
+        {
+            IQueryable<Options> qryOptions = from o in _context.Options
+                                            where o.ConfigCategory.Equals("OPTION")
+                                            && o.OwnerId.Equals(_owner)
+                                            select o;
+
+            if (qryOptions.Where(o => o.ConfigKey == "MaxModAge").FirstOrDefault() is Options MaxModAge)
+            {
+                MaxModAge.ConfigValue = value.ToString();
+            }
+            else
+            {
+                _context.Options.Add(new()
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "MaxModAge",
+                    ConfigValue = value.ToString(),
+                    OwnerId = _owner
                 });
             }
 

@@ -40,66 +40,27 @@ public class BooksAndListsModel : BasePageModel
 
     [BindProperty]
     [Display(Name = "Max Age")]
-    public int maxModAge { get; set; }
-    private int dbModAge
-    {
-        get
-        {
-            var qryMaxModAge = from o in _context.Options
-                               where o.ConfigCategory.Equals("OPTION")
-                               && o.ConfigKey.Equals("MaxModAge")
-                               && o.OwnerId == ConfigOwner
-                               select o;
-
-            if (qryMaxModAge.FirstOrDefault() is Options opt && int.TryParse(opt.ConfigValue, out int age))
-            {
-                return age;
-            }
-
-            return 30;
-        }
-        set
-        {
-            var qryMaxModAge = from o in _context.Options
-                               where o.ConfigCategory.Equals("OPTION")
-                               && o.ConfigKey.Equals("MaxModAge")
-                               && o.OwnerId == ConfigOwner
-                               select o;
-
-            if (qryMaxModAge.FirstOrDefault() is Options opt)
-            {
-                opt.ConfigValue = value.ToString();
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = "OPTION",
-                    ConfigKey = "MaxModAge",
-                    OwnerId = ConfigOwner,
-                    ConfigValue = value.ToString(),
-                }
-                );
-            }
-
-            _context.SaveChanges();
-
-        }
-    }
-
+    public int? maxModAge { get; set; }
     public async Task<IActionResult> OnGetAsync()
     {
-        maxModAge = dbModAge;
+        maxModAge = _options.MaxModAge;
 
         IQueryable<BooksAndLists> qryBooks = from books in _context.Books.OrderByDescending(b => b.ModDate)
                       .Include(l => l.BooksListsLinks).ThenInclude(l => l.List)
                       .Include(a => a.BooksAuthorsLinks).ThenInclude(a => a.Author)
+                      .AsSplitQuery()
                                              select new BooksAndLists
                                              {
                                                  BookId = books.BookId,
                                                  OwnerId = books.OwnerId,
                                                  Title = books.Title,
-                                                 Authors = books.BooksAuthorsLinks.Select(l => l.Author).OrderBy(a => a.AuthorName).ToArray(),
+                                                 Authors = books.BooksAuthorsLinks.Select(l => 
+                                                 new Author
+                                                 {
+                                                     AuthorId = l.AuthorId,
+                                                     AuthorName = l.Author.AuthorName,
+                                                     OwnerId = l.OwnerId
+                                                 }).OrderBy(a => a.AuthorName).ToArray(),
                                                  Book_CreateDate = books.CreateDate,
                                                  Book_Moddate = books.ModDate,
                                                  Book_List = books.BooksListsLinks
@@ -121,9 +82,9 @@ public class BooksAndListsModel : BasePageModel
         {
             qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate.Value.Date);
         }
-        else
+        else if (maxModAge.HasValue)
         {
-            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-maxModAge));
+            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-maxModAge.Value));
         }
 
         if (DataOwner != "All")
@@ -139,7 +100,7 @@ public class BooksAndListsModel : BasePageModel
     {
         try
         {
-            dbModAge = maxModAge;
+            _options.MaxModAge = maxModAge;
         }
         catch (DbUpdateException ex)
         {

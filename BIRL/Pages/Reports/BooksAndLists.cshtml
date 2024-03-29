@@ -162,7 +162,7 @@
                     <td>
                         @foreach (var list in book.Book_List)
                         {
-                            idxClass = (((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
+                            idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
                             <div @oldClass[idxClass]>
                                 <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</span>
                                 <a class="float-end" asp-page="./BooksAndLists" asp-route-ModDate="@list.CreateDate" target="_blank" title="Books modified on this day">@list.CreateDate?.ToString(DateFormat)</a>

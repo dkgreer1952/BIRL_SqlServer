@@ -16,9 +16,6 @@ public partial class LogContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         base.OnConfiguring(optionsBuilder);
-#if DEBUG
-        optionsBuilder.EnableSensitiveDataLogging();
-#endif
     }
 
 

@@ -48,7 +48,7 @@ public class BooksAndListsModel : BasePageModel
         IQueryable<BooksAndLists> qryBooks = from books in _context.Books.OrderByDescending(b => b.ModDate)
                       .Include(l => l.BooksListsLinks).ThenInclude(l => l.List)
                       .Include(a => a.BooksAuthorsLinks).ThenInclude(a => a.Author)
-                      .AsSplitQuery()
+                      .AsSingleQuery()
                                              select new BooksAndLists
                                              {
                                                  BookId = books.BookId,

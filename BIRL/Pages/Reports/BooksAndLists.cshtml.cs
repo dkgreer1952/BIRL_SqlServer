@@ -27,7 +27,7 @@ public class BooksAndLists
 }
 public class BooksAndListsModel : BasePageModel
 {
-    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
 
     public BooksAndLists[] books;
@@ -45,16 +45,13 @@ public class BooksAndListsModel : BasePageModel
     {
         maxModAge = _options.MaxModAge;
 
-        IQueryable<BooksAndLists> qryBooks = from books in _context.Books.OrderByDescending(b => b.ModDate)
-                      .Include(l => l.BooksListsLinks).ThenInclude(l => l.List)
-                      .Include(a => a.BooksAuthorsLinks).ThenInclude(a => a.Author)
-                      .AsSingleQuery()
+        IQueryable<BooksAndLists> qryBooks = from books in _context.Books.OrderByDescending(b => b.ModDate).AsSplitQuery()
                                              select new BooksAndLists
                                              {
                                                  BookId = books.BookId,
                                                  OwnerId = books.OwnerId,
                                                  Title = books.Title,
-                                                 Authors = books.BooksAuthorsLinks.Select(l => 
+                                                 Authors = books.BooksAuthorsLinks.Select(l =>
                                                  new Author
                                                  {
                                                      AuthorId = l.AuthorId,
@@ -64,8 +61,8 @@ public class BooksAndListsModel : BasePageModel
                                                  Book_CreateDate = books.CreateDate,
                                                  Book_Moddate = books.ModDate,
                                                  Book_List = books.BooksListsLinks
-                                                 .OrderByDescending(l => l.CreateDate)
-                                                 .Select(l => new BookList
+                                                 .OrderByDescending(l => l.CreateDate).Select(l =>
+                                                 new BookList
                                                  {
                                                      ListId = l.ListId,
                                                      ListName = l.List.ListName,

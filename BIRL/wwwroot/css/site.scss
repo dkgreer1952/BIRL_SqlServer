@@ -76,9 +76,8 @@
         -webkit-text-fill-color: var(--birl-font-color);
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
     }
-
     /* Uncomment if simulated link underlines are desired */
-/*    span.link-span {
+    /*    span.link-span {
         border-bottom: solid 1px rgba(52, 58, 64, 0.4);
     }
 */
@@ -145,9 +144,8 @@
         -webkit-text-fill-color: var(--bs-light);
         -webkit-box-shadow: 0 0 0 50px var(--bs-dark) inset;
     }
-
     /* Uncomment if simulated link underlines are desired */
-/*    span.link-span {
+    /*    span.link-span {
         border-bottom: solid 1px var(--bs-gray-600);
     }
 */
@@ -486,6 +484,7 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
 }
 
 .btn-wiki:hover {
+    cursor: pointer;
     color: var(--bs-link-hover-color);
     fill: var(--bs-link-hover-color);
 }

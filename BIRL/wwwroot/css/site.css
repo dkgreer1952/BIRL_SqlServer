@@ -7,6 +7,11 @@
   --birl-font-color: var(--bs-black);
   --bs-border-color: var(--bs-primary-border-subtle);
   /* Override browser auto-fill colors */
+  /* Uncomment if simulated link underlines are desired */
+  /*    span.link-span {
+          border-bottom: solid 1px rgba(52, 58, 64, 0.4);
+      }
+  */
   /* Customize the scroll bar */
   /* width */
   /* Track */
@@ -83,6 +88,11 @@
 
 [data-bs-theme=dark] {
   --birl-font-color: var(--bs-body-color);
+  /* Uncomment if simulated link underlines are desired */
+  /*    span.link-span {
+          border-bottom: solid 1px var(--bs-gray-600);
+      }
+  */
   /* width */
   /* Track */
   /* Handle */
@@ -261,23 +271,28 @@ hr {
   padding-right: 10px;
 }
 
-th a {
-  color: inherit;
-  text-decoration: none;
-}
-
 /* Comment out if link underlines are desired in table bodies */
-td a {
+th a, td a {
   color: inherit;
   text-decoration: none;
 }
 
-td a:hover {
+td a:hover, span.link-span:hover {
   color: var(--bs-link-hover-color);
 }
 
 th {
   white-space: nowrap;
+}
+
+span.link-span {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  white-space: pre-line;
+  word-wrap: break-word;
+  text-align: left;
+  vertical-align: top;
 }
 
 /* For reports that require alternating bands */
@@ -351,30 +366,6 @@ th {
   content: "\f057";
 }
 
-span.link-span {
-  cursor: pointer;
-  background: none;
-  color: inherit;
-  white-space: pre-line;
-  word-wrap: break-word;
-  text-align: left;
-  vertical-align: top;
-}
-
-span.link-span:hover {
-  color: var(--bs-link-hover-color);
-}
-
-/* Uncomment if simulated link underlines are desired */
-/*
-[data-bs-theme=light] span.link-span {
-    border-bottom: solid 1px rgba(52, 58, 64, 0.4);
-}
-
-[data-bs-theme=dark] span.link-span {
-    border-bottom: solid 1px var(--bs-gray-600);
-}
-*/
 .box-shadow {
   box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
 }
@@ -491,6 +482,7 @@ span.link-span:hover {
 }
 
 .btn-wiki:hover {
+  cursor: pointer;
   color: var(--bs-link-hover-color);
   fill: var(--bs-link-hover-color);
 }

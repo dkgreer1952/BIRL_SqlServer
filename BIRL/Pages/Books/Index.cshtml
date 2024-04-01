@@ -181,15 +181,15 @@
                     @{
                         if (!string.IsNullOrEmpty(Model.FilterDescription))
                         {
-                            <span class="badge text-bg-info rounded-pill mt-1">@Model.FilterDescription</span>
+                                <span class="badge text-bg-info rounded-pill mt-1">@Model.FilterDescription</span>
                         }
                         else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
                         {
-                            <span>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
+                                <span>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
                         }
                         else
                         {
-                            <span>@Model.CurrentFilter.FilterName</span>
+                                <span>@Model.CurrentFilter.FilterName</span>
                         }
                     }
                 </td>
@@ -356,12 +356,12 @@
                         EditTarget.Clear();
                         EditTarget.Append($"EditBookTab{book.Bookid.ToString()}");
 
-                        <tr>
-                            <td>
-                                <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.Bookid</a>
-                            </td>
-                            <td>
-                                @{
+                            <tr>
+                                <td>
+                                    <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.Bookid</a>
+                                </td>
+                                <td>
+                                    @{
                                     string lastName = string.Empty;
                                     if (book.Authors is not null && book.Authors.Count > 0)
                                     {
@@ -371,81 +371,81 @@
 
                                     if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right">@book.Title</span>
+                                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right">@book.Title</span>
                                     }
                                     else
                                     {
-                                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
+                                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
                                     }
-                                }
+                                    }
 
-                            </td>
-                            <td>
-                                @if (book.Authors is not null)
+                                </td>
+                                <td>
+                                    @if (book.Authors is not null)
                                 {
                                     foreach (var author in book.Authors)
                                     {
                                         dBook["BookID"] = "";
                                         dBook["AuthorID"] = author.AuthorID.ToString();
                                         dBook["Genreid"] = "";
-                                        <div class="clearfix">
-                                            <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon btn-wiki"><use href="#wiki"></use></svg></span>
-                                            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
-                                        </div>
+                                            <div class="clearfix">
+                                                <span class="float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon btn-wiki"><use href="#wiki"></use></svg></span>
+                                                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                            </div>
                                     }
                                 }
-                            </td>
-                            <td class="hide-md">
-                                @if (book.Genres is not null)
+                                </td>
+                                <td class="hide-md">
+                                    @if (book.Genres is not null)
                                 {
                                     foreach (var genre in book.Genres)
                                     {
                                         dBook["BookID"] = "";
                                         dBook["AuthorID"] = "";
                                         dBook["Genreid"] = genre.GenreID.ToString();
-                                        <div>
-                                            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
-                                        </div>
+                                            <div>
+                                                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
+                                            </div>
                                     }
                                 }
-                            </td>
-                            <td class="hide-md">
-                                @book.Firstpublished
-                            </td>
-                            <td class="hide-sm">
-                                @book.Numlists
-                            </td>
-                            <td class="hide-md">
-                                @book.Hardcover
-                            </td>
-                            <td class="hide-md">
-                                @book.Paperback
-                            </td>
-                            <td class="hide-md">
-                                @book.Kindle
-                            </td>
-                            <td class="hide-md">
-                                @book.Nook
-                            </td>
-                            <td class="hide-sm">
-                                @book.Acquired?.ToString(DateFormat)
-                            </td>
-                            <td class="hide-md">
-                                @book.Read?.ToString(DateFormat)
-                            </td>
-                            <td class="@rankclass">
-                                @if (book.List is not null && book.List.Rank != 0)
+                                </td>
+                                <td class="hide-md">
+                                    @book.Firstpublished
+                                </td>
+                                <td class="hide-sm">
+                                    @book.Numlists
+                                </td>
+                                <td class="hide-md">
+                                    @book.Hardcover
+                                </td>
+                                <td class="hide-md">
+                                    @book.Paperback
+                                </td>
+                                <td class="hide-md">
+                                    @book.Kindle
+                                </td>
+                                <td class="hide-md">
+                                    @book.Nook
+                                </td>
+                                <td class="hide-sm">
+                                    @book.Acquired?.ToString(DateFormat)
+                                </td>
+                                <td class="hide-md">
+                                    @book.Read?.ToString(DateFormat)
+                                </td>
+                                <td class="@rankclass">
+                                    @if (book.List is not null && book.List.Rank != 0)
                                 {
-                                    @book.List.Rank
+                                        @book.List.Rank
                                 }
-                            </td>
-                            @{
+                                </td>
+                                @{
                                 dBook["BookID"] = book.Bookid.ToString();
                                 dBook["AuthorID"] = "";
                                 dBook["Genreid"] = "";
-                            }
-                            <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
-                        </tr>
+                                }
+                                <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                            </tr>
                     }
                 }
             }
@@ -532,15 +532,17 @@
 
         const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
         const appendAlert = (message, type) => {
-            const wrapper = document.createElement('div')
-            wrapper.innerHTML = [
-                `<div class="alert alert-${type} alert-dismissible" role="alert">`,
-                `   <pre>${message}</pre>`,
-                '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
-                '</div>'
-            ].join('')
+            if (!document.getElementById('sqlAlert')) {
+                const wrapper = document.createElement('div')
+                wrapper.innerHTML = [
+                    `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">`,
+                    `   <pre>${message}</pre>`,
+                    '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+                    '</div>'
+                ].join('')
 
-            alertPlaceholder.append(wrapper)
+                alertPlaceholder.append(wrapper)
+            }
         }
 
         const alertTrigger = document.getElementById('btnSql')

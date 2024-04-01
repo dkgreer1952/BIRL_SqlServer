@@ -542,6 +542,13 @@
                 ].join('')
 
                 alertPlaceholder.append(wrapper)
+
+                const sqlAlert = document.getElementById('sqlAlert')
+                if (sqlAlert) {
+                    sqlAlert.addEventListener('closed.bs.alert', event => {
+                        document.getElementById('Search').focus()
+                    })
+                }
             }
         }
 

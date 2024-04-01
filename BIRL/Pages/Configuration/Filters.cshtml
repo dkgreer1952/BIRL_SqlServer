@@ -65,8 +65,7 @@
             <div class="float-start">
                 <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
                 <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-                <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddGroup" onclick="setLeaving();"><span style="white-space:nowrap;">Add Group</span></button>
-                <button class="btn btn-sm btn-success m-1 rounded" asp-page-handler="AddFilter" onclick="setLeaving();">><span style="white-space:nowrap;">Add Filter</span></button>
+                <button class="btn border-0 bg-transparent" asp-page-handler="AddGroup" onclick="setLeaving();" title="Add Group"><i class="fa-solid fa-layer-group text-success"></i></button>
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
@@ -111,14 +110,17 @@
                                 <div class="accordion-body">
                                     @if (Model.Groups[g].GroupId == 1)
                                     {
-                                        <input type="hidden" asp-for="@Model.Groups[g].SortOrder" >
+                                        <input type="hidden" asp-for="@Model.Groups[g].SortOrder">
                                     }
                                     <div>
-                                        <input type="hidden" asp-for="@Model.Groups[g].GroupId" >
-                                        <input type="hidden" asp-for="@Model.Groups[g].OwnerId" >
-                                        <input type="hidden" asp-for="@Model.Groups[g].NextFilterId" >
+                                        <input type="hidden" asp-for="@Model.Groups[g].GroupId">
+                                        <input type="hidden" asp-for="@Model.Groups[g].OwnerId">
+                                        <input type="hidden" asp-for="@Model.Groups[g].NextFilterId">
                                         @if (Model.Groups[g].GroupId == 1)
                                         {
+                                            <div class="float-end">
+                                                <button class="btn border-0 bg-transparent" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId onclick="setLeaving();" title="Add Filter"><i class="fa-solid fa-filter text-success"></i></button>
+                                            </div>
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-50 mb-2">
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 <input asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
@@ -128,7 +130,10 @@
                                         }
                                         else
                                         {
-                                            <a class="float-end" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon"><use href="#trash"></use></svg></a>
+                                            <div class="float-end">
+                                                <button class="btn border-0 bg-transparent" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId onclick="setLeaving();" title="Add Filter"><i class="fa-solid fa-filter text-success"></i></button>
+                                                <a asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon"><use href="#trash"></use></svg></a>
+                                            </div>
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" min="1" oninput="setDirty();" class="form-control rounded nospinner" style="flex:0 60px;">
@@ -163,8 +168,8 @@
                                                 {
                                                     dFilter["FilterId"] = Model.Groups[g].LstFilterEx[f].FilterId.ToString();
                                                     <tr style="vertical-align:top">
-                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].OwnerId" >
-                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId" >
+                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].OwnerId">
+                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId">
                                                         <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" onchange="setDirty();" class="form-select form-select-sm"></select></td>
                                                         <td><input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" min="1" class="form-control form-control-sm rounded nospinner"></td>
                                                         <td>

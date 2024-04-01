@@ -41,7 +41,7 @@ public class FilterEx : Filters
 [RequestFormLimits(ValueCountLimit = 5000)]
 public class FiltersModel : BasePageModel
 {
-    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
@@ -263,15 +263,15 @@ public class FiltersModel : BasePageModel
 
         ModelState.Clear();
     }
-    public void OnPostAddFilter()
+    public void OnPostAddFilter(int ToGroup)
     {
-        if (Groups.Find(g => g.GroupId == 1) is GroupEx theGroup)
+        if (Groups.Find(g => g.GroupId == ToGroup) is GroupEx theGroup)
         {
             theGroup.LstFilterEx ??= [];
 
             theGroup.LstFilterEx.Insert(0, new()
             {
-                GroupId = 1,
+                GroupId = ToGroup,
                 OwnerId = FormOwner,
                 SortOrder = 50
             });

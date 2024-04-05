@@ -8,7 +8,7 @@
 @section styles {
     <style>
         .books-lists-container {
-            --thewidth: 60em;
+            --thewidth: 85em;
             max-width: var(--thewidth);
             width: 100%;
             margin-left: auto;
@@ -21,13 +21,13 @@
 
         .scroll-area {
             position: relative;
-            top: 6rem;
+            top: 6.5rem;
             z-index: 1;
         }
 
         @@media (min-width: 576px) {
             .scroll-area {
-                top: 6rem;
+                top: 6.5rem;
             }
         }
 
@@ -51,7 +51,7 @@
                 }
 
                 .books-lists td:nth-child(2), .books-lists th:nth-child(2) {
-                    width: 8%;
+                    width: 5%;
                 }
 
                 .books-lists td:nth-child(3), .books-lists th:nth-child(3) {
@@ -67,8 +67,27 @@
                 }
 
                 .books-lists td:nth-child(6), .books-lists th:nth-child(6) {
-                    width: 7%;
+                    width: 10%;
                 }
+
+        .list-table td:nth-child(1), .list-table th:nth-child(1) {
+            width: 15%;
+        }
+
+        .list-table td:nth-child(2), .list-table th:nth-child(2) {
+            width: 20%;
+            text-align: center;
+        }
+
+        .list-table td:nth-child(3), .list-table th:nth-child(4) {
+            width: 20%;
+            text-align: center;
+        }
+
+        .list-table td:nth-child(4), .list-table th:nth-child(4) {
+            width: 10%;
+            text-align: right;
+        }
 
         .old-list {
             display: none;
@@ -107,6 +126,12 @@
         {"Genreid", ""}
         };
 
+            var dBooksOnList = new Dictionary<string, string>
+        {
+        {"OwnerId", "" },
+        {"ListId", ""},
+        };
+
             var dAuthorBooks = new Dictionary<string, string>
         {
         {"AuthorID", ""},
@@ -114,6 +139,7 @@
         };
 
             StringBuilder EditTarget = new();
+            StringBuilder ListTarget = new();
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -122,7 +148,7 @@
                 <th class="hide-sm">Author(s)</th>
                 <th class="hide-sm">CreateDate</th>
                 <th class="hide-sm">ModDate</th>
-                <th>Lists<span class="float-end">Assigned</span></th>
+                <th><table class="list-table"><tr><td>Lists</td><td>Assigned</td><td class="hide-md">Updated</td><td>Rank</td></tr></table></th>
             </tr>
         </table>
     </div>
@@ -140,10 +166,13 @@
                 dBook["AuthorID"] = "";
                 dBook["Genreid"] = "";
 
+                dBooksOnList["OwnerId"] = book.OwnerId;
+
                 dAuthorBooks["OwnerId"] = book.OwnerId;
 
                 EditTarget.Clear();
                 EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
+
 
                 <tr>
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
@@ -160,14 +189,26 @@
                     <td class="hide-sm">@book.Book_CreateDate?.ToString(DateFormat)</td>
                     <td class="hide-sm">@book.Book_Moddate?.ToString(DateFormat)</td>
                     <td>
-                        @foreach (var list in book.Book_List)
-                        {
-                            idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
-                            <div @oldClass[idxClass]>
-                                <span title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</span>
-                                <a class="float-end" asp-page="./BooksAndLists" asp-route-ModDate="@list.CreateDate" target="_blank" title="Books modified on this day">@list.CreateDate?.ToString(DateFormat)</a>
-                            </div>
-                        }
+                        <table class="list-table">
+                            @foreach (var list in book.Book_List)
+                            {
+                                ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
+                                dBooksOnList["ListId"] = list.ListId.ToString();
+                                idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
+                                <tr @oldClass[idxClass]>
+                                    <td>
+                                        <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+                                    </td>
+                                    <td>
+                                        @list.CreateDate?.ToString(DateFormat)
+                                    </td>
+                                    <td class="hide-md">
+                                        <a asp-page="./BooksAndLists" asp-route-ModDate="@list.ModDate" target="_blank" title="Books modified on this day">@list.ModDate?.ToString(DateFormat)</a>
+                                    </td>
+                                    <td>@list.Rank</td>
+                                </tr>
+                            }
+                        </table>
                     </td>
                 </tr>
             }

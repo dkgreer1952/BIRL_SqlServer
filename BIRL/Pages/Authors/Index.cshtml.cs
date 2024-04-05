@@ -84,7 +84,7 @@ public partial class AuthorsModel : BasePageModel
     public AuthorItem[] authors;
 
     [GeneratedRegex(
-    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\])         # Find all references
+    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references
         (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
         |                                               # or:
         [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes

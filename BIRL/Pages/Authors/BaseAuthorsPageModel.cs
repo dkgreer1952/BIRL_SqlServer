@@ -25,6 +25,8 @@ public partial class BaseAuthorsPageModel : BasePageModel
         \[[a-z]\]                                       # Find all references of the form [c] (c is a single letter)
         |                                               # or...
         \[\s*\bcitation\s+\bneeded\b\s*\]               # Find [citation needed]
+        |                                               # or...
+        \[\s*\bcircular\s+\breference\b\s*\]            # Find [circular reference]
         )                                               # end group
         (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
         ",

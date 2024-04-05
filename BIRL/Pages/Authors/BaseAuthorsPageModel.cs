@@ -16,6 +16,7 @@ public partial class BaseAuthorsPageModel : BasePageModel
     public string OriginalDescription { get; set; }
     public bool DeleteReferencesClicked { get; set; }
     public bool DescriptionChanged { get; set; }
+    public bool QuotesVerified { get; set; }
 
     [GeneratedRegex(
         @"
@@ -45,9 +46,14 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        //Clean up apostrophes and quotes, and delete references outside of quoted strings
+        string d1 = StringOps.Process(Author.Description); //Clean up apostrophes and quotes
 
-        Author.Description = RegexReferences().Replace(StringOps.Process(Author.Description), string.Empty);
+        QuotesVerified = d1.Count(q => q == '"') % 2 == 0; //Ensure even number of double quotes
+
+        if (QuotesVerified)
+        {
+            Author.Description = RegexReferences().Replace(d1, string.Empty); //and delete references outside of quoted strings
+        }
 
         if (DescriptionChanged = Author.Description != OriginalDescription)
         {

@@ -194,7 +194,7 @@
                     }
                 </td>
                 <td class="text-center hide-md">
-                    <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks Books</span>
+                    <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" onclick="appendAlert(`@Model.SqlAndParams`, `info`)" title="Show SQL">@Model.NumBooks Books</span>
                 </td>
                 <td class="text-end text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
@@ -521,12 +521,12 @@
     <partial name="_LookUpsPartial" />
 
     <script>
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
-        const confirm = 'Confirm: Clear Filter?';
+        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
+        const confirm = 'Confirm: Clear Filter?'
 
         $(function () {
-            $('[data-bs-toggle="tooltip"]').tooltip();
-        });
+            $('[data-bs-toggle="tooltip"]').tooltip()
+        })
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
@@ -537,22 +537,20 @@
                 case '@DataItems.Genre':
                 case '@DataItems.Configuration': location.reload(); break;
                 default:
-            };
-        };
+            }
+        }
 
         const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
+
         const appendAlert = (message, type) => {
             if (!document.getElementById('sqlAlert')) {
-                const wrapper = document.createElement('div')
-                wrapper.innerHTML = [
+                alertPlaceholder.innerHTML = [
                     `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">`,
-                    `   <button class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" onclick="copyToClipboard();"><i class="fa-regular fa-copy fa-lg"></i></button>`,
+                    `   <button type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" onclick="copyToClipboard();"><i class="fa-regular fa-copy fa-lg"></i></button>`,
                     `   <pre id="sqlMessage">${message}</pre>`,
                     '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
                     '</div>'
                 ].join('')
-
-                alertPlaceholder.append(wrapper)
 
                 const sqlAlert = document.getElementById('sqlAlert')
                 if (sqlAlert) {
@@ -563,30 +561,23 @@
             }
         }
 
-        const alertTrigger = document.getElementById('btnSql')
-        if (alertTrigger) {
-            alertTrigger.addEventListener('click', () => {
-                appendAlert(`@Model.SqlAndParams`, 'info')
-            })
-        }
-
         function ConfirmClear() {
             if ($('#clearfilter').text() == confirm) {
-                $('#btnClear').click();
+                $('#btnClear').click()
             }
             else {
-                $('#clearfilter').text(confirm);
-                setTimeout(function () { $('#clearfilter').text('Clear Filter'); }, 3000);
+                $('#clearfilter').text(confirm)
+                setTimeout(function () { $('#clearfilter').text('Clear Filter'); }, 3000)
             }
         }
 
         function copyToClipboard() {
-            let theTextItem = document.getElementById("sqlMessage");
-            navigator.clipboard.writeText(theTextItem.textContent);
+            const theTextItem = document.getElementById("sqlMessage")
+            navigator.clipboard.writeText(theTextItem.textContent)
 
-            const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'));
+            const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
 
-            theToast.show();
+            theToast.show()
         }
 
     </script>

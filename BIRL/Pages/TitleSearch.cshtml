@@ -116,7 +116,7 @@
 }
 <partial name="_BasePagePartial" />
 <div>
-    <a href="https://books.google.com/advanced_book_search" class="float-end me-2" target="_blank">Google Advanced Search</a>
+    <a href="https://books.google.com/advanced_book_search" class="float-end text-decoration-none me-2 hide-sm" rel="noreferrer nofollow noopener external"><img src="~/images/google-color-logo.svg" alt="Google Logo" class="me-1" />Advanced Search</a>
     <form method="post" id="formTitleSearch">
         <div style="width: 300px;" class="center mt-2">
             <div class="border-thin p-2 rounded">
@@ -181,8 +181,29 @@
                         {
                             <tr>
                                 <td>@Model.Items[i].Title<input type="hidden" asp-for="Items[i].Title" value="@Model.Items[i].Title" /></td>
-                                <td>@Model.Items[i].ISBN<input type="hidden" asp-for="Items[i].ISBN" value="@Model.Items[i].ISBN" /></td>
-                                <td>@Model.Items[i].Author<input type="hidden" asp-for="Items[i].Author" value="@Model.Items[i].Author" /></td>
+                                <td>
+                                    @{
+                                        for (int j = 0; j < Model.Items[i].ISBN?.Count(); j++)
+                                        {
+                                            <div>
+                                                @Model.Items[i].ISBN[j].type:<span class="link-span" onclick="copyToClipboard(`@Model.Items[i].ISBN[j].isbn`)" title="Copy to Clipboard">@Model.Items[i].ISBN[j].isbn</span>
+                                            </div>
+                                            <input type="hidden" asp-for="Items[i].ISBN[j].type" value="@Model.Items[i].ISBN[j].type" />
+                                            <input type="hidden" asp-for="Items[i].ISBN[j].isbn" value="@Model.Items[i].ISBN[j].isbn" />
+                                        }
+                                    }
+                                </td>
+                                <td>
+                                    @{
+                                        for (int j = 0; j < Model.Items[i].Authors?.Count(); j++)
+                                        {
+                                            <div>
+                                                @Model.Items[i].Authors[j]
+                                                <input type="hidden" asp-for="Items[i].Authors[j]" value="@Model.Items[i].Authors[j]" />
+                                            </div>
+                                        }
+                                    }
+                                </td>
                                 <td>@Model.Items[i].Description<input type="hidden" asp-for="Items[i].Description" value="@Model.Items[i].Description" /></td>
                                 <td>
                                     <a href="@Model.Items[i].Preview_URL" target="_blank" title="Preview Book"
@@ -200,17 +221,36 @@
         </div>
     </form>
 </div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="clipboardToast" class="toast align-items-center text-bg-info border-0" data-bs-delay="3000" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Copied to clipboard
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <script>
 
         function TitleSearch() {
-            $('#ISBN').val('');
-        };
+            $('#ISBN').val('')
+        }
 
         function ISBNSearch() {
-            $('#Title').val('');
-            $('#Author').val('');
-        };
+            $('#Title').val('')
+            $('#Author').val('')
+        }
+
+        function copyToClipboard(isbn) {
+            navigator.clipboard.writeText(isbn)
+
+            const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
+
+            theToast.show()
+        }
 
     </script>
 

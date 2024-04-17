@@ -21,7 +21,7 @@
         }
 
             .filters td:nth-child(1), .filters th:nth-child(1) {
-                width: 9%;
+                width: 5em;
             }
 
             .filters th:nth-child(1) {
@@ -29,7 +29,7 @@
             }
 
             .filters td:nth-child(2), .filters th:nth-child(2) {
-                width: 6%;
+                width: 4em;
             }
 
             .filters th:nth-child(2) {
@@ -40,12 +40,16 @@
                 width: 25%;
             }
 
+            .filters th:nth-child(3) {
+                overflow: hidden;
+            }
+
             .filters td:nth-child(4), .filters th:nth-child(4) {
-                width: 55%;
+                width: 50%;
             }
 
             .filters td:nth-child(5), .filters th:nth-child(5) {
-                /*width: 4%;*/
+                width: 4em;
             }
 
     </style>
@@ -160,6 +164,7 @@
                                                 <th>@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</th>
                                                 <th>Description</th>
                                                 <th>Query</th>
+                                                <th></th>
                                             </tr>
                                             @{
                                                 var dFilter = new Dictionary<string, string>
@@ -198,8 +203,8 @@
                                                             <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query" class="text-danger"></span>
                                                         </td>
                                                         <td class="align-middle">
-                                                            <button class="btn-trash ms-2" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button>
-                                                            <button type="button" class="border-0 bg-transparent d-print-none" onclick="copyToClipboard(@g,@f)" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
+                                                            <button class="btn-trash ms-1" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button>
+                                                            <button type="button" class="border-0 bg-transparent" onclick="copyToClipboard(@g,@f)" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
                                                         </td>
                                                     </tr>
                                                 }

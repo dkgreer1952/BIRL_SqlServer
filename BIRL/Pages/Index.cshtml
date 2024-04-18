@@ -166,7 +166,7 @@
                                         <td>@item.LogDate.ToString(DateFormat)</td>
                                         <td style="white-space: pre-line">@item.Entry</td>
                                         <td style="white-space: pre-line">@item.Status</td>
-                                        <td>@item.Moddate.ToString(DateFormat)</td>
+                                        <td>@item.Moddate?.ToString(DateFormat)</td>
                                     </tr>
                                 }
                             }

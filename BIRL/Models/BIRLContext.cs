@@ -49,20 +49,16 @@ public partial class BIRLContext : DbContext
             entity.ToTable("Activity_Log");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-
             entity.Property(e => e.Entry)
                 .HasMaxLength(2048)
                 .IsUnicode(false);
-
             entity.Property(e => e.LogDate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime")
                 .HasColumnName("Log_Date");
-
             entity.Property(e => e.Moddate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
-
             entity.Property(e => e.Status)
                 .HasMaxLength(2048)
                 .IsUnicode(false);

@@ -14,9 +14,6 @@
   */
   /* Customize the scroll bar */
   /* width */
-  /* Track */
-  /* Handle */
-  /* Handle on hover */
   /* End custom scroll bar styles*/
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .dropdown-menu {
@@ -72,6 +69,8 @@
 }
 [data-bs-theme]:not([data-bs-theme=dark]) ::-webkit-scrollbar {
   width: 20px;
+  /* Track */
+  /* Handle */
 }
 [data-bs-theme]:not([data-bs-theme=dark]) ::-webkit-scrollbar-track {
   box-shadow: inset 0 0 5px grey;
@@ -81,6 +80,7 @@
 [data-bs-theme]:not([data-bs-theme=dark]) ::-webkit-scrollbar-thumb {
   background: rgba(var(--bs-primary-rgb), 0.8);
   border-radius: 10px;
+  /* Handle on hover */
 }
 [data-bs-theme]:not([data-bs-theme=dark]) ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(var(--bs-primary-rgb), 1);
@@ -94,9 +94,6 @@
       }
   */
   /* width */
-  /* Track */
-  /* Handle */
-  /* Handle on hover */
 }
 [data-bs-theme=dark] .dropdown-item, [data-bs-theme=dark] button.dropdown-item {
   color: var(--bs-light);
@@ -126,23 +123,6 @@
   -webkit-text-fill-color: var(--bs-light);
   -webkit-box-shadow: 0 0 0 50px var(--bs-dark) inset;
 }
-[data-bs-theme=dark] .btn-primary {
-  /* Override button colors with btn-light values for dark theme */
-  --bs-btn-color: #000;
-  --bs-btn-bg: #f8f9fa;
-  --bs-btn-border-color: #f8f9fa;
-  --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: #d3d4d5;
-  --bs-btn-hover-border-color: #c6c7c8;
-  --bs-btn-focus-shadow-rgb: 211, 212, 213;
-  --bs-btn-active-color: #000;
-  --bs-btn-active-bg: #c6c7c8;
-  --bs-btn-active-border-color: #babbbc;
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #000;
-  --bs-btn-disabled-bg: #f8f9fa;
-  --bs-btn-disabled-border-color: #f8f9fa;
-}
 [data-bs-theme=dark] .form-control:focus, [data-bs-theme=dark] .form-check-input:focus, [data-bs-theme=dark] .form-select:focus {
   border-color: grey;
   box-shadow: 0 0 0 0.25rem rgba(var(--bs-light-rgb), 0.25);
@@ -159,6 +139,8 @@
 }
 [data-bs-theme=dark] ::-webkit-scrollbar {
   width: 20px;
+  /* Track */
+  /* Handle */
 }
 [data-bs-theme=dark] ::-webkit-scrollbar-track {
   box-shadow: inset 0 0 5px grey;
@@ -168,6 +150,7 @@
 [data-bs-theme=dark] ::-webkit-scrollbar-thumb {
   background: white;
   border-radius: 10px;
+  /* Handle on hover */
 }
 [data-bs-theme=dark] ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.8);
@@ -180,14 +163,12 @@ textarea::-webkit-resizer {
 }
 
 /* Remove the up/down spinner buttons from number inputs */
-input[type=number].nospinner::-webkit-outer-spin-button,
-input[type=number].nospinner::-webkit-inner-spin-button {
-  -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
-  margin: 0;
-}
-
 input[type=number].nospinner {
   -moz-appearance: textfield; /* Firefox */
+}
+input[type=number].nospinner::-webkit-outer-spin-button, input[type=number].nospinner::-webkit-inner-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
+  margin: 0;
 }
 
 /* End spinner customization */
@@ -208,13 +189,11 @@ input[type=number].nospinner {
   height: 1em;
   vertical-align: -0.125em;
 }
-
 .icon::before {
   display: inline-block;
   text-rendering: auto;
   -webkit-font-smoothing: antialiased;
 }
-
 .icon:hover {
   -o-transform: scale(1.2);
   -moz-transform: scale(1.2);
@@ -336,7 +315,6 @@ span.link-span {
 .btn {
   margin: 2px;
 }
-
 .btn:hover {
   -o-transform: scale(1.1);
   -moz-transform: scale(1.1);
@@ -480,7 +458,6 @@ span.link-span {
   color: inherit;
   fill: currentColor;
 }
-
 .btn-wiki:hover {
   cursor: pointer;
   color: var(--bs-link-hover-color);
@@ -577,7 +554,6 @@ table caption {
   height: 24px;
   filter: brightness(85%);
 }
-
 .ExcelButton:hover {
   filter: brightness(100%);
 }
@@ -657,9 +633,8 @@ table caption {
   text-shadow: none;
   background-color: transparent;
   border: 0;
+  /* Transparent Overlay */
 }
-
-/* Transparent Overlay */
 .loading:before {
   content: "";
   display: block;

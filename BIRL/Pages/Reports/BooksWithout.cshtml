@@ -63,14 +63,17 @@
 }
 
 <div>
-    <div class="w-100 text-center">
+    <div class="w-100">
         <form method="get" id="theForm">
-            <label asp-for="refDataType">Books Without...</label>
-            <select onchange="SubmitForm();" asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Have" style="width:8em; display:inline;">
-            </select>
+            <div class="d-flex justify-content-center">
+                <div class="form-floating">
+                    <select onchange="SubmitForm();" asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Books Without" style="width:8em;">
+                    </select>
+                    <label class="form-label col-form-label-sm" asp-for="refDataType"></label>
+                </div>
+            </div>
         </form>
     </div>
-
 
     <table id="tblAuthors" class="table table-sm table-striped table-borderless the-table fixed_headers">
         <thead>

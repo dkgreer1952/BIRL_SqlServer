@@ -19,11 +19,11 @@
 [data-bs-theme]:not([data-bs-theme=dark]) .dropdown-menu {
   background-color: var(--bs-primary);
 }
-[data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item, [data-bs-theme]:not([data-bs-theme=dark]) button.dropdown-item {
+[data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item {
   color: var(--bs-light);
   background-color: var(--bs-primary);
 }
-[data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item:hover, [data-bs-theme]:not([data-bs-theme=dark]) button.dropdown-item:hover {
+[data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item:hover {
   color: var(--bs-primary);
   background-color: var(--bs-light);
 }
@@ -95,11 +95,11 @@
   */
   /* width */
 }
-[data-bs-theme=dark] .dropdown-item, [data-bs-theme=dark] button.dropdown-item {
+[data-bs-theme=dark] .dropdown-item {
   color: var(--bs-light);
   background-color: var(--bs-dark-bg-subtle);
 }
-[data-bs-theme=dark] .dropdown-item:hover, [data-bs-theme=dark] button.dropdown-item:hover {
+[data-bs-theme=dark] .dropdown-item:hover {
   color: var(--bs-dark-bg-subtle);
   background-color: var(--bs-light);
 }
@@ -176,11 +176,13 @@ input[type=number].nospinner::-webkit-outer-spin-button, input[type=number].nosp
   text-overflow: unset; /* Prevent floating labels from truncating and displaying ellipses */
 }
 
-.form-floating > .form-control:focus ~ label,
-.form-floating > .form-control:not(:placeholder-shown) ~ label,
-.form-floating > .form-control-plaintext ~ label,
+/* Override Bootstrap to make floating labels just a shade darker */
 .form-floating > .form-select ~ label {
-  color: rgba(var(--bs-body-color-rgb), 0.85); /*  Override Bootstrap to make floating labels just a shade darker */
+  color: rgba(var(--bs-body-color-rgb), 0.85);
+}
+
+.form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label, .form-floating > .form-control-plaintext ~ label {
+  color: rgba(var(--bs-body-color-rgb), 0.85);
 }
 
 /* This is to ensure proper rendering of Font Awesome icons */

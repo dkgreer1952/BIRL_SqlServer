@@ -20,14 +20,14 @@
         background-color: var(--bs-primary);
     }
 
-    .dropdown-item, button.dropdown-item {
+    .dropdown-item {
         color: var(--bs-light);
         background-color: var(--bs-primary);
-    }
 
-    .dropdown-item:hover, button.dropdown-item:hover {
-        color: var(--bs-primary);
-        background-color: var(--bs-light);
+        &:hover {
+            color: var(--bs-primary);
+            background-color: var(--bs-light);
+        }
     }
 
     .accordion {
@@ -110,14 +110,14 @@
 [data-bs-theme=dark] {
     --birl-font-color: var(--bs-body-color);
 
-    .dropdown-item, button.dropdown-item {
+    .dropdown-item {
         color: var(--bs-light);
         background-color: var(--bs-dark-bg-subtle);
-    }
 
-    .dropdown-item:hover, button.dropdown-item:hover {
-        color: var(--bs-dark-bg-subtle);
-        background-color: var(--bs-light);
+        &:hover {
+            color: var(--bs-dark-bg-subtle);
+            background-color: var(--bs-light);
+        }
     }
 
     .searchButton {
@@ -211,11 +211,18 @@ input[type=number].nospinner {
     text-overflow: unset; /* Prevent floating labels from truncating and displaying ellipses */
 }
 
-.form-floating > .form-control:focus ~ label,
-.form-floating > .form-control:not(:placeholder-shown) ~ label,
-.form-floating > .form-control-plaintext ~ label,
+$floating-label-color:  rgba(var(--bs-body-color-rgb), 0.85); /* Override Bootstrap to make floating labels just a shade darker */
+
 .form-floating > .form-select ~ label {
-    color: rgba(var(--bs-body-color-rgb), 0.85); /*  Override Bootstrap to make floating labels just a shade darker */
+    color: $floating-label-color;
+}
+
+.form-floating > .form-control {
+    &:focus ~ label,
+    &:not(:placeholder-shown) ~ label,
+    &-plaintext ~ label {
+        color: $floating-label-color; 
+    }
 }
 
 /* This is to ensure proper rendering of Font Awesome icons */

@@ -263,9 +263,7 @@ html {
         position: relative;
         min-height: 100%;
     }
-}
 
-@media (min-width: 768px) {
     form {
         font-size: 12px;
     }
@@ -440,16 +438,6 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
         opacity: 0;
         visibility: collapse;
     }
-}
-
-/* Toast messages */
-.message {
-    position: fixed;
-    right: 0;
-    top: 60px;
-    width: 300px;
-    padding: 5px;
-    z-index: 6; /*Overlay the navbar*/
 }
 
 /* Ascending / Descending indicators */

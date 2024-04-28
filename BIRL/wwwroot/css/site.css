@@ -4,7 +4,6 @@
 */
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
-  --birl-font-color: var(--bs-black);
   --bs-border-color: var(--bs-primary-border-subtle);
   /* Override browser auto-fill colors */
   /* Uncomment if simulated link underlines are desired */
@@ -29,23 +28,13 @@
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .accordion {
   --bs-accordion-bg: var(--bs-primary-border-subtle);
-  --bs-accordion-color: var(--birl-font-color);
-}
-[data-bs-theme]:not([data-bs-theme=dark]) .accordion-body button {
-  color: var(--birl-font-color);
-}
-[data-bs-theme]:not([data-bs-theme=dark]) .form-floating textarea, [data-bs-theme]:not([data-bs-theme=dark]) .form-floating input, [data-bs-theme]:not([data-bs-theme=dark]) .form-control {
-  color: var(--birl-font-color);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .table {
   --bs-table-bg: var(--bs-primary-bg-subtle);
-  --bs-table-color: var(--birl-font-color);
-  --bs-table-striped-color: var(--birl-font-color);
-  --bs-table-border-color: var(--birl-font-color);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .searchButton {
   color: wheat;
-  background-color: var(--bs-primary);
+  background-color: var(--bs-info);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .searchButton:hover {
   color: white;
@@ -61,7 +50,6 @@
   --bs-tooltip-bg: var(--bs-primary);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) input:-webkit-autofill {
-  -webkit-text-fill-color: var(--birl-font-color);
   -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
 }
 [data-bs-theme]:not([data-bs-theme=dark]) body {
@@ -87,7 +75,6 @@
 }
 
 [data-bs-theme=dark] {
-  --birl-font-color: var(--bs-body-color);
   /* Uncomment if simulated link underlines are desired */
   /*    span.link-span {
           border-bottom: solid 1px var(--bs-gray-600);
@@ -104,7 +91,7 @@
   background-color: var(--bs-light);
 }
 [data-bs-theme=dark] .searchButton {
-  background-color: #f8f9fa;
+  background-color: var(--bs-info);
   border-color: grey;
   color: #000;
 }
@@ -236,7 +223,6 @@ body {
   padding-top: 60px;
   padding-bottom: 20px;
   --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
-  color: var(--birl-font-color);
 }
 
 hr {

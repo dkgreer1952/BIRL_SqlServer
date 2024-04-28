@@ -13,7 +13,6 @@
 
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
-    --birl-font-color: var(--bs-black);
     --bs-border-color: var(--bs-primary-border-subtle);
 
     .dropdown-menu {
@@ -32,27 +31,15 @@
 
     .accordion {
         --bs-accordion-bg: var(--bs-primary-border-subtle);
-        --bs-accordion-color: var(--birl-font-color);
-    }
-
-    .accordion-body button {
-        color: var(--birl-font-color);
-    }
-
-    .form-floating textarea, .form-floating input, .form-control {
-        color: var(--birl-font-color);
     }
 
     .table {
         --bs-table-bg: var(--bs-primary-bg-subtle);
-        --bs-table-color: var(--birl-font-color);
-        --bs-table-striped-color: var(--birl-font-color);
-        --bs-table-border-color: var(--birl-font-color);
     }
 
     .searchButton {
         color: wheat;
-        background-color: var(--bs-primary);
+        background-color: var(--bs-info);
 
         &:hover {
             color: white;
@@ -73,7 +60,6 @@
     }
     /* Override browser auto-fill colors */
     input:-webkit-autofill {
-        -webkit-text-fill-color: var(--birl-font-color);
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
     }
     /* Uncomment if simulated link underlines are desired */
@@ -108,7 +94,6 @@
 }
 
 [data-bs-theme=dark] {
-    --birl-font-color: var(--bs-body-color);
 
     .dropdown-item {
         color: var(--bs-light);
@@ -121,7 +106,7 @@
     }
 
     .searchButton {
-        background-color: #f8f9fa;
+        background-color: var(--bs-info);
         border-color: grey;
         color: #000;
 
@@ -279,7 +264,6 @@ body {
     padding-top: 60px;
     padding-bottom: 20px;
     --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
-    color: var(--birl-font-color);
 }
 
 hr {

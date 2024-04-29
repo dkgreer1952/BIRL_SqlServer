@@ -256,8 +256,7 @@ html {
 
 /*Override bootstrap padding*/
 .container-fluid {
-    padding-right: 0 !important;
-    padding-left: 0 !important;
+    --bs-gutter-x: 0;
 }
 
 body {

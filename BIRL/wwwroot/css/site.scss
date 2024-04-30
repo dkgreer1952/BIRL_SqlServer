@@ -51,6 +51,7 @@
         }
     }
 
+
     .fixed-headers {
         background: var(--bs-primary-bg-subtle);
     }
@@ -359,69 +360,20 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
     }
 }
 
-.box-shadow {
-    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
-}
+$breakpoints: ("xxl":1399.98px, "xl":1199.98px, "lg":991.98px, "md": 767.98px, "sm": 575.98px);
 
-.center {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Hide specified elements for anything smaller than desktop */
-@media (max-width: 1399.98px) {
-    .hide-xxl {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
+@each $size, $bp in $breakpoints {
+    @media (max-width: $bp) {
+        .hide-#{$size} {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
+        }
     }
 }
 
-/* Hide specified elements for tablets in landscape and smaller */
-@media (max-width: 1199.98px) {
-    .hide-xl {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
-
-/* Hide specified elements for tablets in portrait and smaller */
-@media (max-width: 991.98px) {
-    .hide-lg {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
-
-/* Hide elements for smartphones in landscape and smaller */
-@media (max-width: 767.98px) {
-    .hide-md {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
-
-/* Hide elements for smartphones in portrait */
-@media (max-width:575.98px) {
-    .hide-sm {
-        display: none;
-        width: 0;
-        height: 0;
-        opacity: 0;
-        visibility: collapse;
-    }
-}
 
 /* Ascending / Descending indicators */
 
@@ -462,11 +414,6 @@ button.btn-trash {
     border-width: thin;
     margin-left: -1px;
     margin-top: -1px;
-}
-
-div.center {
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .left-style {

@@ -4,8 +4,8 @@
     ViewData["Title"] = "Delete Book";
 }
 <partial name="_BasePagePartial" />
-<div style="width: 400px; margin-left: auto; margin-right: auto;">
-    <h2 style="text-align:center;">Confirm delete book</h2>
+<div style="width: 400px;" class="mx-auto">
+    <h2 class="text-center">Confirm delete book</h2>
     <form method="post">
         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {

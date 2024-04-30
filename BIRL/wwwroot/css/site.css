@@ -329,16 +329,6 @@ span.link-span {
   content: "\f057";
 }
 
-.box-shadow {
-  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-}
-
-.center {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Hide specified elements for anything smaller than desktop */
 @media (max-width: 1399.98px) {
   .hide-xxl {
     display: none;
@@ -348,7 +338,6 @@ span.link-span {
     visibility: collapse;
   }
 }
-/* Hide specified elements for tablets in landscape and smaller */
 @media (max-width: 1199.98px) {
   .hide-xl {
     display: none;
@@ -358,7 +347,6 @@ span.link-span {
     visibility: collapse;
   }
 }
-/* Hide specified elements for tablets in portrait and smaller */
 @media (max-width: 991.98px) {
   .hide-lg {
     display: none;
@@ -368,7 +356,6 @@ span.link-span {
     visibility: collapse;
   }
 }
-/* Hide elements for smartphones in landscape and smaller */
 @media (max-width: 767.98px) {
   .hide-md {
     display: none;
@@ -378,7 +365,6 @@ span.link-span {
     visibility: collapse;
   }
 }
-/* Hide elements for smartphones in portrait */
 @media (max-width: 575.98px) {
   .hide-sm {
     display: none;
@@ -451,11 +437,6 @@ button.btn-trash {
   border-width: thin;
   margin-left: -1px;
   margin-top: -1px;
-}
-
-div.center {
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .left-style {

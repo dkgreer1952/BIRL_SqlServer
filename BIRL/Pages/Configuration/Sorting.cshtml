@@ -5,6 +5,15 @@
 }
 @section styles {
     <style>
+        .sorting {
+            width: 100%;
+        }
+
+            .sorting td:nth-child(1) {
+                text-align: right;
+                vertical-align: middle;
+                padding-right: 5px;
+            }
     </style>
 }
 
@@ -25,7 +34,7 @@
     </div>
     <div style="width:95%; position: relative; top: 3rem;" class="mx-auto">
         <h5>Books Column Sort Options</h5>
-        <table style="width:100%;" class="rounded-table border-shadow">
+        <table class="sorting rounded-table border-shadow">
             <thead>
                 <tr>
                     <th style="width:10%"></th>
@@ -41,7 +50,7 @@
                     @foreach (var sort in Model.SortList)
                     {
                         <tr>
-                            <td class="left-style">
+                            <td>
                                 @sort.SortCol:
                                 <input type="hidden" asp-for="SortList[id].SortCol" />
                             </td>

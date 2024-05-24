@@ -170,7 +170,11 @@
                                     </table>
                                 </td>
                                 <td style="vertical-align:top; overflow:hidden;">
-                                    <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="13" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select author">
+                                    <div class="input-group input-group-sm flex-nowrap">
+                                        <input asp-for=AuthorPattern autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
+                                        <button id="btnSearchAuthors" asp-page-handler="SearchAuthors" class="btn searchButton" tabindex="14" title="Search authors" onclick="setLeaving();"><i class="fa-solid fa-search"></i></button>
+                                    </div>
+                                    <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="15" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select author">
                                         <option value=0>---</option>
                                     </select>
                                     <button hidden id="btnAssignAuthor" asp-page-handler="AssignAuthor"></button>
@@ -238,7 +242,7 @@
                                     </table>
                                 </td>
                                 <td style="vertical-align:top; overflow:hidden;">
-                                    <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onchange="AssignList();" tabindex="15" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select list">
+                                    <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" onchange="AssignList();" tabindex="16" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select list">
                                         <option value=0>---</option>
                                     </select>
                                     <button hidden id="btnAssignList" asp-page-handler="AssignList"></button>

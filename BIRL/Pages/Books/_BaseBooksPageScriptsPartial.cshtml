@@ -109,4 +109,15 @@
 
     }
 
+    $(function () {
+        $('#btnSearchAuthors').on('click', function () {
+            let pattern = $('#AuthorPattern').val().trim()
+            if (pattern == '') {
+                pattern = '*'
+            }
+            $('#AuthorPattern').val('');
+            $('#AuthorsPlaceholder').load(`/Books/Edit/@Model.Book.OwnerId/0/AuthorsPartial/0/${pattern}/@Model.AssignedAuthorIds`);
+        });
+    });
+
 </script>

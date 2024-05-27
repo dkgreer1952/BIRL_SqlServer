@@ -12,6 +12,7 @@
 <div>
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+        <input hidden asp-for="AssignedAuthorIds" />
         <div class="fixed-headers">
             <button onclick="setLeaving();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
@@ -171,12 +172,10 @@
                                 </td>
                                 <td style="vertical-align:top; overflow:hidden;">
                                     <div class="input-group input-group-sm flex-nowrap">
-                                        <input asp-for=AuthorPattern autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
-                                        <button id="btnSearchAuthors" asp-page-handler="SearchAuthors" class="btn searchButton" tabindex="14" title="Search authors" onclick="setLeaving();"><i class="fa-solid fa-search"></i></button>
+                                        <input id="AuthorPattern" autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
+                                        <span id="btnSearchAuthors" class="btn searchButton" tabindex="14" title="Search authors" onclick="setLeaving();"><i class="fa-solid fa-search"></i></span>
                                     </div>
-                                    <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor();" tabindex="15" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select author">
-                                        <option value=0>---</option>
-                                    </select>
+                                    <span id=AuthorsPlaceholder></span>
                                     <button hidden id="btnAssignAuthor" asp-page-handler="AssignAuthor"></button>
                                 </td>
                             </tr>

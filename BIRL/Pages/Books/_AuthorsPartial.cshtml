@@ -1,0 +1,7 @@
+﻿@model BaseBooksPageModel
+<select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" onchange="AssignAuthor()" tabindex="15" style="max-width:200px;" class="form-select form-select-sm mt-1 d-inline">
+    <option value=0>---</option>
+</select>
+<script>
+    $('#SelectedAuthorId').focus()
+</script>

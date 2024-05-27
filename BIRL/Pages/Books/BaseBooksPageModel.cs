@@ -78,7 +78,6 @@ public partial class BaseBooksPageModel : BasePageModel
     public List<Author> AssignedAuthors { get; set; }
     public List<Booklist> AssignedLists { get; set; }
     public List<string> NewAuthors { get; set; }
-    public string AuthorPattern { get; set; }
 
     [BindProperty(SupportsGet = true)]
     [DateValidator]
@@ -101,6 +100,9 @@ public partial class BaseBooksPageModel : BasePageModel
 
     [BindNever]
     public SelectList UnassignedGenres { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string AssignedAuthorIds { get; set; }
 
     #endregion
 
@@ -181,6 +183,8 @@ public partial class BaseBooksPageModel : BasePageModel
                                  select l.Author;
 
         AssignedAuthors = await qryAssignedAuthors.ToListAsync();
+
+        AssignedAuthorIds = string.Join(",", AssignedAuthors.Select(a => a.AuthorId.ToString()));
 
         return new AssignedAuthorsList();
     }
@@ -270,34 +274,39 @@ public partial class BaseBooksPageModel : BasePageModel
 
     //Handlers for UI element interactions
     #region Handlers
-    public async Task<IActionResult> OnPostSearchAuthorsAsync()
+    public PartialViewResult OnGetAuthorsPartial(string authorPattern)
     {
+        List<int> assignedAuthorIds = [];
+
+        if (!string.IsNullOrEmpty(AssignedAuthorIds))
+        {
+            string[] arIds = AssignedAuthorIds.Split(',', StringSplitOptions.TrimEntries);
+
+            foreach (string arId in arIds)
+            {
+                assignedAuthorIds.Add(int.Parse(arId));
+            }
+        }
+
         // Refresh authors dropist
         var qryUnassignedAuthors = from a in _context.Authors.AsNoTracking()
                                    where a.OwnerId.Equals(Book.OwnerId)
                                    orderby a.AuthorName
                                    select new { a.AuthorId, a.AuthorName };
 
-        if (!string.IsNullOrEmpty(AuthorPattern))
+        if (authorPattern != "*")
         {
-            qryUnassignedAuthors = qryUnassignedAuthors.Where(a => a.AuthorName.Contains(AuthorPattern));
+            qryUnassignedAuthors = qryUnassignedAuthors.Where(a => a.AuthorName.Contains(authorPattern));
         }
 
-        if (AssignedAuthors is not null)
+        if (assignedAuthorIds.Count > 0)
         {
-            var AssignedAuthorIds = from a in AssignedAuthors
-                                    select a.AuthorId;
-
-            qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !AssignedAuthorIds.ToList().Contains(a.AuthorId));
+            qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !assignedAuthorIds.ToList().Contains(a.AuthorId));
         }
 
-        UnassignedAuthors = new SelectList(await qryUnassignedAuthors.ToListAsync(), nameof(Author.AuthorId), nameof(Author.AuthorName));
+        UnassignedAuthors = new SelectList(qryUnassignedAuthors.ToList(), nameof(Author.AuthorId), nameof(Author.AuthorName));
 
-        await LoadDropListsAsync();
-
-        AuthorPattern = string.Empty;
-
-        return Page();
+        return Partial("_AuthorsPartial", this);
     }
 
     public async Task<IActionResult> OnPostAssignAuthorAsync()
@@ -309,6 +318,8 @@ public partial class BaseBooksPageModel : BasePageModel
                 AssignedAuthors.Add(theAuthor);
 
                 AssignedAuthors.Sort((a, b) => a.AuthorName.CompareTo(b.AuthorName));
+
+                AssignedAuthorIds = string.Join(",", AssignedAuthors.Select(a => a.AuthorId.ToString()));
 
                 SetDirty();
             }
@@ -326,6 +337,8 @@ public partial class BaseBooksPageModel : BasePageModel
     public async Task<IActionResult> OnPostUnassignAuthorAsync(int id)
     {
         AssignedAuthors.Remove(AssignedAuthors.Find(a => a.AuthorId.Equals(id)));
+
+        AssignedAuthorIds = string.Join(",", AssignedAuthors.Select(a => a.AuthorId.ToString()));
 
         SetDirty();
 

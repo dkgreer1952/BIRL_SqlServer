@@ -10,6 +10,7 @@
     bcDataChanged.onmessage = (messageEvent) => {
         const data = messageEvent.data
         switch (data.type) {
+            case '@DataItems.Author':
             case '@DataItems.Booklist':
             case '@DataItems.Genre': Refresh(); break;
             default:

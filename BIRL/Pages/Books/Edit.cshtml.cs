@@ -34,8 +34,6 @@ public class EditModel : BaseBooksPageModel
 
         //Must load the assignments first...
         await GetAssignmentsAsync();
-        //Followed by the drop lists
-        await LoadDropListsAsync();
 
         return Page();
     }
@@ -45,7 +43,7 @@ public class EditModel : BaseBooksPageModel
     }
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        await LoadDropListsAsync();
+        RebuildAssignments();
 
         //All form fields have been validated by the UI and/or 
         //loading code above at this point.
@@ -93,12 +91,12 @@ public class EditModel : BaseBooksPageModel
 
             foreach (var author in AssignedAuthors)
             {
-                if (OriginalAuthors.Find(a => a.AuthorId.Equals(author.AuthorId)) is null)
+                if (OriginalAuthors.Find(a => a.AuthorId.Equals(author.Id)) is null)
                 {
                     _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
                     {
                         BookId = Book.BookId,
-                        AuthorId = author.AuthorId,
+                        AuthorId = author.Id,
                         OwnerId = Book.OwnerId
                     });
                 }
@@ -107,7 +105,7 @@ public class EditModel : BaseBooksPageModel
             //Locate any authors in the original list that are no longer assigned and remove them
 
             var qryAssignedAuthorIds = from a in AssignedAuthors
-                                       select a.AuthorId;
+                                       select a.Id;
 
             var AssignedAuthorIds = qryAssignedAuthorIds.ToList();
 

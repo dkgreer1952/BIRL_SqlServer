@@ -43,6 +43,11 @@ public class BooksAndListsModel : BasePageModel
     [BindProperty]
     [Display(Name = "Max Age")]
     public int? maxModAge { get; set; }
+
+    [BindProperty]
+    public string Search { get; set; }
+    public bool chkAllLists { get; set; }
+
     public async Task<IActionResult> OnGetAsync()
     {
         maxModAge = _options.MaxModAge;
@@ -97,8 +102,12 @@ public class BooksAndListsModel : BasePageModel
 
         return Page();
     }
-    public async Task<IActionResult> OnPostAsync()
+    public async Task<IActionResult> OnPostSaveAsync()
     {
+        chkAllLists = false;
+
+        Search = string.Empty;
+
         try
         {
             _options.MaxModAge = maxModAge;
@@ -112,4 +121,100 @@ public class BooksAndListsModel : BasePageModel
 
         return await OnGetAsync();
     }
+
+    public async Task<IActionResult> OnPostSearch(string SearchIn)
+    {
+        chkAllLists = true;
+
+        IQueryable<BooksAndLists> qryBooks = from books in _context.Books.AsSplitQuery()
+                                             select new BooksAndLists
+                                             {
+                                                 BookId = books.BookId,
+                                                 OwnerId = books.OwnerId,
+                                                 Title = books.Title,
+                                                 Authors = books.BooksAuthorsLinks.Select(l =>
+                                                 new Author
+                                                 {
+                                                     AuthorId = l.AuthorId,
+                                                     AuthorName = l.Author.AuthorName,
+                                                     OwnerId = l.OwnerId
+                                                 }).OrderBy(a => a.AuthorName).ToArray(),
+                                                 Book_CreateDate = books.CreateDate,
+                                                 Book_Moddate = books.ModDate,
+                                                 Book_List = books.BooksListsLinks
+                                                .OrderByDescending(l => l.Moddate).Select(l =>
+                                                new BookList
+                                                {
+                                                    ListId = l.ListId,
+                                                    ListName = l.List.ListName,
+                                                    Description = l.List.Description,
+                                                    CreateDate = l.CreateDate,
+                                                    ModDate = l.Moddate,
+                                                    Rank = l.Rank
+                                                }).ToArray()
+                                             };
+
+
+        if (DataOwner != "All")
+        {
+            qryBooks = qryBooks.Where(b => b.OwnerId == DataOwner);
+        }
+
+        if (SearchIn == "Title")
+        {
+            qryBooks = qryBooks.Where(b => b.Title.Contains(Search)).OrderBy(b => b.BookId);
+        }
+        else if (SearchIn == "BookId")
+        {
+            if (!Search.Contains("-"))
+            {
+                if (int.TryParse(Search, out int id))
+                {
+                    qryBooks = qryBooks.Where(b => b.BookId == id).OrderBy(b => b.BookId);
+                }
+            }
+            else
+            {
+                string[] arIds = Search.Split('-', StringSplitOptions.TrimEntries);
+
+                if (arIds.Length == 2)
+                {
+
+                    if (int.TryParse(arIds[0], out int id1) && int.TryParse(arIds[1], out int id2))
+                    {
+                        qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
+                    }
+
+                }
+
+            }
+        }
+        else if (SearchIn == "ModDate")
+        {
+            if (!Search.Contains("-"))
+            {
+                if (DateTime.TryParse(Search, out DateTime ModDate1))
+                {
+                    qryBooks = qryBooks.Where(b => b.Book_Moddate >= ModDate1).OrderBy(b => b.Book_Moddate);
+                }
+            }
+            else
+            {
+                string[] arModDates = Search.Split('-', StringSplitOptions.TrimEntries);
+
+                if (arModDates.Length == 2)
+                {
+                    if (DateTime.TryParse(arModDates[0], out DateTime FromDate) && DateTime.TryParse(arModDates[1], out DateTime ToDate))
+                    {
+                        qryBooks = qryBooks.Where(b => b.Book_Moddate >= FromDate && b.Book_Moddate <= ToDate).OrderBy(b => b.Book_Moddate);
+                    }
+                }
+            }
+        }
+
+        books = await qryBooks.AsNoTracking().ToArrayAsync();
+
+        return Page();
+    }
+
 }

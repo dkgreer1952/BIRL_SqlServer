@@ -133,20 +133,21 @@
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
-                            <input type="search" asp-for="Search" spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" />
+                            <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" />
                             <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
+                                <button class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">Search</button>
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="BookId" onclick="displayBusyIndicator();">BookId</button>
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title" onclick="displayBusyIndicator();">Title</button>
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate" onclick="displayBusyIndicator();">ModDate</button>
                             </div>
                         </div>
+                        <span asp-validation-for="Search" class="text-danger"></span>
                     </td>
                     <td>
                         <div id="modGroup">
                             <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
                             <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-                            <button class="btn btn-primary btn-sm btn-save rounded" asp-page-handler="Save">Save</button>
                         </div>
                     </td>
                 </tr>
@@ -195,58 +196,61 @@
                 int idxClass = 0;
                 const string DateFormat = "MM/dd/yyyy";
             }
-            @foreach (var book in Model.books)
+            @if (Model.books is not null)
             {
-                dBook["BookID"] = book.BookId.ToString();
-                dBook["OwnerId"] = book.OwnerId;
-                dBook["AuthorID"] = "";
-                dBook["Genreid"] = "";
+                foreach (var book in Model.books)
+                {
+                    dBook["BookID"] = book.BookId.ToString();
+                    dBook["OwnerId"] = book.OwnerId;
+                    dBook["AuthorID"] = "";
+                    dBook["Genreid"] = "";
 
-                dBooksOnList["OwnerId"] = book.OwnerId;
+                    dBooksOnList["OwnerId"] = book.OwnerId;
 
-                dAuthorBooks["OwnerId"] = book.OwnerId;
+                    dAuthorBooks["OwnerId"] = book.OwnerId;
 
-                EditTarget.Clear();
-                EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
+                    EditTarget.Clear();
+                    EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
 
 
-                <tr>
-                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
-                    <td>@book.Title</td>
-                    <td class="hide-sm">
-                        @foreach (var author in book.Authors)
-                        {
-                            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
-                            <div>
-                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
-                            </div>
-                        }
-                    </td>
-                    <td class="hide-sm">@book.Book_CreateDate?.ToString(DateFormat)</td>
-                    <td class="hide-sm">@book.Book_Moddate?.ToString(DateFormat)</td>
-                    <td>
-                        <table class="list-table">
-                            @foreach (var list in book.Book_List)
+                    <tr>
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
+                        <td>@book.Title</td>
+                        <td class="hide-sm">
+                            @foreach (var author in book.Authors)
                             {
-                                ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
-                                dBooksOnList["ListId"] = list.ListId.ToString();
-                                idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
-                                <tr @oldClass[idxClass]>
-                                    <td>
-                                        <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
-                                    </td>
-                                    <td>
-                                        @list.CreateDate?.ToString(DateFormat)
-                                    </td>
-                                    <td class="hide-md">
-                                        <a asp-page="./BooksAndLists" asp-route-ModDate="@list.ModDate" target="_blank" title="Books modified on this day">@list.ModDate?.ToString(DateFormat)</a>
-                                    </td>
-                                    <td>@list.Rank</td>
-                                </tr>
+                                dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+                                <div>
+                                    <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                </div>
                             }
-                        </table>
-                    </td>
-                </tr>
+                        </td>
+                        <td class="hide-sm">@book.Book_CreateDate?.ToString(DateFormat)</td>
+                        <td class="hide-sm">@book.Book_Moddate?.ToString(DateFormat)</td>
+                        <td>
+                            <table class="list-table">
+                                @foreach (var list in book.Book_List)
+                                {
+                                    ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
+                                    dBooksOnList["ListId"] = list.ListId.ToString();
+                                    idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
+                                    <tr @oldClass[idxClass]>
+                                        <td>
+                                            <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+                                        </td>
+                                        <td>
+                                            @list.CreateDate?.ToString(DateFormat)
+                                        </td>
+                                        <td class="hide-md">
+                                            <a asp-page="./BooksAndLists" asp-route-ModDate="@list.ModDate" target="_blank" title="Books modified on this day">@list.ModDate?.ToString(DateFormat)</a>
+                                        </td>
+                                        <td>@list.Rank</td>
+                                    </tr>
+                                }
+                            </table>
+                        </td>
+                    </tr>
+                }
             }
         </table>
     </div>
@@ -281,6 +285,8 @@
                 default:
             };
         };
+
+        <partial name="_ValidationScriptsPartial" />
 
     </script>
 }

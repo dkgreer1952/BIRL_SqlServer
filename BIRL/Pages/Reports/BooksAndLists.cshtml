@@ -126,10 +126,13 @@
             <table class="menu">
                 <tr>
                     <td>
-                        <div class='form-check form-switch form-check-inline checkbox-lg'>
-                            <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged();" />
-                            <label class="form-check-label" asp-for="chkAllLists" title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
-                        </div>
+                        @if (string.IsNullOrEmpty(Model.Search))
+                        {
+                            <div class='form-check form-switch form-check-inline checkbox-lg'>
+                                <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged();" />
+                                <label class="form-check-label" asp-for="chkAllLists" title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
+                            </div>
+                        }
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
@@ -145,10 +148,14 @@
                         <span asp-validation-for="Search" class="text-danger"></span>
                     </td>
                     <td>
-                        <div id="modGroup">
-                            <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
-                            <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-                        </div>
+                        @if (string.IsNullOrEmpty(Model.Search))
+                        {
+                            <div id="modGroup">
+                                <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
+                                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                                <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
+                            </div>
+                        }
                     </td>
                 </tr>
             </table>
@@ -233,7 +240,9 @@
                                 {
                                     ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
                                     dBooksOnList["ListId"] = list.ListId.ToString();
-                                    idxClass = (!Model.maxModAge.HasValue || ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
+                                    idxClass = (!string.IsNullOrEmpty(Model.Search) || 
+                                    !Model.maxModAge.HasValue || 
+                                    ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
                                     <tr @oldClass[idxClass]>
                                         <td>
                                             <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
@@ -286,7 +295,8 @@
             };
         };
 
-        <partial name="_ValidationScriptsPartial" />
 
     </script>
+
+    <partial name="_ValidationScriptsPartial" />
 }

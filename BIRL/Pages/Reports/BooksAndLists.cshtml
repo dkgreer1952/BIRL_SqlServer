@@ -119,9 +119,18 @@
 
 <div class="books-lists-container">
     <div class="fixed-headers">
-        <h3 class="text-center text-primary">
-            Books and Recently Added Lists
-        </h3>
+        @if (string.IsNullOrEmpty(Model.Search))
+        {
+            <h3 class="text-center text-primary">
+                Books and Recently Added Lists
+            </h3>
+        }
+        else
+        {
+            <h3 class="text-center text-primary">
+                Books and Lists
+            </h3>
+        }
         <form method="post" id="theForm">
             <table class="menu">
                 <tr>

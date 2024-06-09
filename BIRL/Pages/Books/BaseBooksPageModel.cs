@@ -36,7 +36,6 @@ public class Authors
     public string OwnerId { get; set; }
 }
 
-[BindProperties]
 public partial class BaseBooksPageModel : BasePageModel
 {
     public BaseBooksPageModel(BIRLContext context,
@@ -69,49 +68,52 @@ public partial class BaseBooksPageModel : BasePageModel
     }
 
     #region Properties
+    [BindProperty]
     public string msgInfo { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public Book Book { get; set; }
 
+    [BindProperty]
     public bool chkHardcover { get; set; }
+    [BindProperty]
     public bool chkPaperback { get; set; }
+    [BindProperty]
     public bool chkKindle { get; set; }
+    [BindProperty]
     public bool chkNook { get; set; }
-
+    [BindProperty]
     public bool chkBookCover { get; set; }
+
     public int SelectedAuthorId { get; set; }
     public int SelectedListId { get; set; }
     public int SelectedGenreId { get; set; }
 
-    [BindNever]
     public List<Authors> AssignedAuthors { get; set; }
-    [BindNever]
     public List<Genre> AssignedGenres { get; set; }
-    [BindNever]
     public List<Booklist> AssignedLists { get; set; }
+
+    [BindProperty]
     public List<string> NewAuthors { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     [DateValidator]
     [Display(Name = "Acquired")]
     public string AcquiredStr { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     [DateValidator]
     [Display(Name = "Read")]
     public string ReadStr { get; set; }
 
+    [BindProperty]
     public BookInfo[] Volumes { get; set; }
+    
+    [BindProperty]
     public int? SelectedVolume { get; set; } = null;
 
-    [BindNever]
     public SelectList UnassignedAuthors { get; set; }
-
-    [BindNever]
     public SelectList UnassignedLists { get; set; }
-
-    [BindNever]
     public SelectList UnassignedGenres { get; set; }
 
     [BindProperty(SupportsGet = true)]

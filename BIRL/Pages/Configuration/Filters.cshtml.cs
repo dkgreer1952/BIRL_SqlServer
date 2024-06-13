@@ -109,6 +109,7 @@ public class FiltersModel : BasePageModel
                 {
                     dbGroup.SortOrder = thegroup.SortOrder;
                     dbGroup.GroupName = thegroup.GroupName;
+                    dbGroup.ModDate = DateTime.Now;
                 }
                 else
                 {
@@ -135,6 +136,7 @@ public class FiltersModel : BasePageModel
                                 dbFilter.SortOrder = filter.SortOrder;
                                 dbFilter.Description = filter.Description;
                                 dbFilter.Query = filter.Query;
+                                dbFilter.ModDate = DateTime.Now;
                             }
                             else
                             {

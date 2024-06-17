@@ -1,10 +1,46 @@
 using BIRL_Lib;
+using System.Text.Json;
 namespace BIRL.Pages.Books;
 
 public class EditModel : BaseBooksPageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
         : base(context, configuration, authorizationService, options) { }
+
+    private async Task GetAssignmentsAsync()
+    {
+        var qryAssignedAuthors = from l in _context.BooksAuthorsLinks
+                                   .Include(l => l.Author).AsNoTracking()
+                                 where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
+                                 orderby l.Author.AuthorName
+                                 select new Authors { Id = l.AuthorId, Name = l.Author.AuthorName, OwnerId = l.OwnerId };
+
+        AssignedAuthors = await qryAssignedAuthors.ToListAsync();
+
+        jsonAssignedAuthors = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedAuthors));
+
+        var qryAssignedLists = from l in _context.BooksListsLinks
+                               .Include(l => l.List).AsNoTracking()
+                               where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
+                               orderby l.List.ListName
+                               select new Booklist(l.List, l.Rank, false, false);
+
+        AssignedLists = await qryAssignedLists.ToListAsync();
+
+        jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+
+        var qryAssignedGenres = from g in _context.BooksGenreLinks
+                                  .Include(g => g.Genre).AsNoTracking()
+                                where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
+                                orderby g.Genre.GenreName
+                                select g.Genre;
+
+        AssignedGenres = await qryAssignedGenres.ToListAsync();
+
+        jsonAssignedGenres = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedGenres));
+
+    }
+
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)

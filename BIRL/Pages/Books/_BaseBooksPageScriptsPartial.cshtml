@@ -101,12 +101,15 @@
 
     function RefreshAuthors() {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
+        let authorsList = document.getElementById('SelectedAuthorId');
         $.ajax({
             url: `?handler=RefreshAssignedAuthors&jsonAssignedAuthors=${jsonAuthors}`,
             success: function (data) {
                 $('#jsonAssignedAuthors').val(data);
                 ShowAssignedAuthors();
-                ShowAuthorsList();
+                if (authorsList) {
+                    ShowAuthorsList();
+                }
             },
             error: function (error) {
                 alert("Error: " + error);

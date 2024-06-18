@@ -32,6 +32,7 @@ public class EditModel : BaseAuthorsPageModel
         }
 
         Author.AuthorName = StringOps.Process(Author.AuthorName);
+        Author.Moddate = DateTime.Now;
 
         var qryAuthors = from a in _context.Authors
                          where a.AuthorName.Equals(Author.AuthorName) &&
@@ -46,7 +47,6 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        Author.Moddate = DateTime.Now;
 
         try
         {

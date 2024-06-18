@@ -96,12 +96,13 @@ public class EditModel : BaseBooksPageModel
         }
 
         Book.Title = StringOps.Process(Book.Title);
-        Book.ModDate = DateTime.Now;
 
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
 
         Book.Isbn = Book.Isbn?.Trim();
+
+        Book.ModDate = DateTime.Now;
 
         try
         {
@@ -168,8 +169,8 @@ public class EditModel : BaseBooksPageModel
                 {
                     if (FindList.Rank != list.Rank)
                     {
-                        FindList.Moddate = DateTime.Now;
                         FindList.Rank = list.Rank;
+                        FindList.Moddate = DateTime.Now;
                     }
                 }
                 else

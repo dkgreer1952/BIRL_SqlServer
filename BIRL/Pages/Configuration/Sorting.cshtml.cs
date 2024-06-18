@@ -41,7 +41,11 @@ public class SortingModel : BasePageModel
                 {
                     dbSort.AscOrder = sort.AscOrder;
                     dbSort.DescOrder = sort.DescOrder;
-                    dbSort.ModDate = DateTime.Now;
+
+                    if (_context.Entry(dbSort).State == EntityState.Modified)
+                    {
+                        dbSort.ModDate = DateTime.Now;
+                    }
                 }
             }
 

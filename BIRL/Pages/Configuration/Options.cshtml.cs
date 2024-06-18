@@ -63,7 +63,10 @@ public class OptionsValues : IOptionsValues
             if (qryOptions.Where(o => o.ConfigKey == "MaxAuthors").FirstOrDefault() is Options MaxAuthors)
             {
                 MaxAuthors.ConfigValue = value.ToString();
-                MaxAuthors.ModDate = DateTime.Now;
+                if (_context.Entry(MaxAuthors).State == EntityState.Modified)
+                {
+                    MaxAuthors.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -107,7 +110,10 @@ public class OptionsValues : IOptionsValues
             if (qryOptions.Where(o => o.ConfigKey == "MaxBooks").FirstOrDefault() is Options MaxBooks)
             {
                 MaxBooks.ConfigValue = value.ToString();
-                MaxBooks.ModDate = DateTime.Now;
+                if (_context.Entry(MaxBooks).State == EntityState.Modified)
+                {
+                    MaxBooks.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -149,7 +155,10 @@ public class OptionsValues : IOptionsValues
             if (popup is not null)
             {
                 popup.ConfigValue = value ? "X" : null;
-                popup.ModDate = DateTime.Now;
+                if (_context.Entry(popup).State == EntityState.Modified)
+                {
+                    popup.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -192,7 +201,10 @@ public class OptionsValues : IOptionsValues
             if (popup is not null)
             {
                 popup.ConfigValue = value ? "X" : null;
-                popup.ModDate = DateTime.Now;
+                if (_context.Entry(popup).State == EntityState.Modified)
+                {
+                    popup.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -235,7 +247,10 @@ public class OptionsValues : IOptionsValues
             if (bookcover is not null)
             {
                 bookcover.ConfigValue = value ? "X" : null;
-                bookcover.ModDate = DateTime.Now;
+                if (_context.Entry(bookcover).State == EntityState.Modified)
+                {
+                    bookcover.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -284,6 +299,10 @@ public class OptionsValues : IOptionsValues
             if (bookFilter is not null)
             {
                 bookFilter.ConfigValue = JsonSerializer.Serialize(value);
+                if (_context.Entry(bookFilter).State == EntityState.Modified)
+                {
+                    bookFilter.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -292,49 +311,6 @@ public class OptionsValues : IOptionsValues
                     ConfigCategory = "FILTER",
                     ConfigKey = "BOOKS",
                     ConfigValue = JsonSerializer.Serialize(value),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
-        }
-    }
-    public string Books
-    {
-        get
-        {
-            var qryBooks = from o in _context.Options
-                           where o.ConfigCategory.Equals("FILTER")
-                           && o.ConfigKey.Equals("BOOKS")
-                           && o.OwnerId == _owner
-                           select o.ConfigValue;
-
-            return qryBooks.AsNoTracking().FirstOrDefault();
-        }
-
-        set
-        {
-            IQueryable<Options> qryBooks = from o in _context.Options
-                                           where o.ConfigCategory.Equals("FILTER")
-                                           && o.ConfigKey.Equals("BOOKS")
-                                           && o.OwnerId.Equals(_owner)
-                                           select o;
-
-            var books = qryBooks.FirstOrDefault();
-
-            if (books is not null)
-            {
-                books.ConfigValue = value;
-                books.ModDate = DateTime.Now;
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = "FILTER",
-                    ConfigKey = "BOOKS",
-                    ConfigValue = value,
                     OwnerId = _owner
                 });
             }
@@ -369,7 +345,10 @@ public class OptionsValues : IOptionsValues
             if (banner is not null)
             {
                 banner.ConfigValue = value;
-                banner.ModDate = DateTime.Now;
+                if (_context.Entry(banner).State == EntityState.Modified)
+                {
+                    banner.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -413,6 +392,10 @@ public class OptionsValues : IOptionsValues
             if (qryOptions.Where(o => o.ConfigKey == "MaxModAge").FirstOrDefault() is Options MaxModAge)
             {
                 MaxModAge.ConfigValue = value.ToString();
+                if (_context.Entry(MaxModAge).State == EntityState.Modified)
+                {
+                    MaxModAge.ModDate = DateTime.Now;
+                }
             }
             else
             {
@@ -456,6 +439,10 @@ public class OptionsValues : IOptionsValues
             if (qryOptions.Where(o => o.ConfigKey == "ShowColumnCounts").FirstOrDefault() is Options ShowCounts)
             {
                 ShowCounts.ConfigValue = value.ToString();
+                if (_context.Entry(ShowCounts).State == EntityState.Modified)
+                {
+                    ShowCounts.ModDate = DateTime.Now;
+                }
             }
             else
             {

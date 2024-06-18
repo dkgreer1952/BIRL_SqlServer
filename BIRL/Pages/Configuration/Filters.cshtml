@@ -122,6 +122,8 @@
                                     <div>
                                         <input type="hidden" asp-for="@Model.Groups[g].GroupId">
                                         <input type="hidden" asp-for="@Model.Groups[g].OwnerId">
+                                        <input type="hidden" asp-for="@Model.Groups[g].CreateDate" />
+                                        <input type="hidden" asp-for="@Model.Groups[g].ModDate" />
                                         <input type="hidden" asp-for="@Model.Groups[g].NextFilterId">
                                         @if (Model.Groups[g].GroupId == 1)
                                         {
@@ -178,6 +180,8 @@
                                                     <tr style="vertical-align:top">
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].OwnerId">
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId">
+                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].ModDate" />
+                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].CreateDate" />
                                                         <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" onchange="setDirty();" class="form-select form-select-sm"></select></td>
                                                         <td><input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" min="1" class="form-control form-control-sm rounded nospinner"></td>
                                                         <td>

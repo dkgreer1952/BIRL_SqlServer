@@ -9,7 +9,7 @@
                 <td style="width:350px;">
                     @Model.AssignedGenres[i].GenreName
                 </td>
-                <td><a class="btn-trash" role="button" aria-label="@deleteLabel" title="Unassign this genre" onclick="UnassignGenre(@Model.AssignedGenres[i].GenreId);"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre" onclick="UnassignGenre(@Model.AssignedGenres[i].GenreId);"><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

@@ -20,7 +20,7 @@
                     <span title="@Model.AssignedLists[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model.AssignedLists[l].ListName</span>
                 </td>
                 <td style="width:150px;"><input type="number" min="0" asp-for="@Model.AssignedLists[l].Rank" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width:75px;" placeholder="@placeholder" data-focus="@focusme" onblur="RankChanged(this, @Model.AssignedLists[l].Listid )" value="@Model.AssignedLists[l].Rank" /></td>
-                <td><a class="btn-trash" role="button" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model.AssignedLists[l].Listid);"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model.AssignedLists[l].Listid);"><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

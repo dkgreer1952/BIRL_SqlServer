@@ -5,7 +5,7 @@
 }
 <div style="max-width:600px;" class="mx-auto">
     <form method="post">
-        <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">

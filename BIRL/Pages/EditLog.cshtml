@@ -8,7 +8,7 @@
 <partial name="_BasePagePartial" />
 <div style="max-width:600px; width: 100%" class="mx-auto py-4">
     <form method="post" id="theForm">
-        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <div class="row">
             <div class="col">
                 <div class="form-floating mb-1">
@@ -40,12 +40,12 @@
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <button asp-page-handler="Delete" tabindex="5" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">
+            <button type="submit" asp-page-handler="Delete" tabindex="5" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">
                 Delete
             </button>
         }
-        <button tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
-        <button asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+        <button type="submit" tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
+        <button type="submit" asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
     </form>
 
 </div>

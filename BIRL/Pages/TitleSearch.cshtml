@@ -122,7 +122,7 @@
             <div class="border-thin p-2 rounded">
                 <div class="input-group input-group-sm flex-nowrap mb-1">
                     <input asp-for="Title" type="search" autofocus onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control" />
-                    <button class="btn searchButton" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
+                    <button type="submit" class="btn searchButton" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
                     <input asp-for="Author" type="search" onfocus="TitleSearch();" placeholder="Optional author name" tabindex="2" class="form-control form-control-sm rounded" />
@@ -134,7 +134,7 @@
             <h5>or</h5>
             <div class="input-group input-group-sm flex-nowrap mt-2 border-thin rounded p-2">
                 <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control" />
-                <button class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
+                <button type="submit" class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
             </div>
             <div>
                 <span asp-validation-for="ISBN" class="text-danger"></span>
@@ -156,19 +156,19 @@
                             d1["sortOrder"] = Model.TitleSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.Title_Asc_Sort, TitleSearchModel.ColSort.Title_Desc_Sort)>
-                            <button asp-all-route-data="d1" title="Toggle Sort">Title</button>
+                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">Title</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.ISBNSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.ISBN_Asc_Sort, TitleSearchModel.ColSort.ISBN_Desc_Sort)>
-                            <button asp-all-route-data="d1" title="Toggle Sort">ISBN</button>
+                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">ISBN</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.AuthorSort;
                         }
                         <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ColSort.Author_Asc_Sort, TitleSearchModel.ColSort.Author_Desc_Sort)>
-                            <button asp-all-route-data="d1" title="Toggle Sort">Author</button>
+                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">Author</button>
                         </th>
                         <th>Description</th>
                         <th>Cover</th>

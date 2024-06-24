@@ -199,17 +199,17 @@
                 <td class="text-end text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
                         <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" />
-                        <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                        <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                         <div class="dropdown-menu dropdown-menu-end">
-                            <button class="dropdown-item" onclick="displayBusyIndicator();">Search</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.BookID onclick="displayBusyIndicator();">@BooksModel.SearchCol.BookID</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Title onclick="displayBusyIndicator();">@BooksModel.SearchCol.Title</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Author onclick="displayBusyIndicator();">@BooksModel.SearchCol.Author</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Genre onclick="displayBusyIndicator();">@BooksModel.SearchCol.Genre</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.FirstPublished onclick="displayBusyIndicator();">@BooksModel.SearchCol.FirstPublished</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Acquired onclick="displayBusyIndicator();">@BooksModel.SearchCol.Acquired</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Comments onclick="displayBusyIndicator();">@BooksModel.SearchCol.Comments</button>
-                            <button class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Description onclick="displayBusyIndicator();">@BooksModel.SearchCol.Description</button>
+                            <button type="submit" class="dropdown-item" onclick="displayBusyIndicator();">Search</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.BookID onclick="displayBusyIndicator();">@BooksModel.SearchCol.BookID</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Title onclick="displayBusyIndicator();">@BooksModel.SearchCol.Title</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Author onclick="displayBusyIndicator();">@BooksModel.SearchCol.Author</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Genre onclick="displayBusyIndicator();">@BooksModel.SearchCol.Genre</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.FirstPublished onclick="displayBusyIndicator();">@BooksModel.SearchCol.FirstPublished</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Acquired onclick="displayBusyIndicator();">@BooksModel.SearchCol.Acquired</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Comments onclick="displayBusyIndicator();">@BooksModel.SearchCol.Comments</button>
+                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Description onclick="displayBusyIndicator();">@BooksModel.SearchCol.Description</button>
                         </div>
                     </div>
                 </td>
@@ -489,11 +489,11 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         if (Model.chkQueries)
                                         {
-                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {
-                                            <button class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>
@@ -503,7 +503,7 @@
                 }
             </div>
             <span id="clearfilter" class=" btn text-danger fw-bold" role="button" onclick="ConfirmClear();">Clear Filter</span>
-            <button id="btnClear" class="d-none" asp-page-handler="Filter"></button>
+            <button type="submit" id="btnClear" class="d-none" asp-page-handler="Filter"></button>
         </form>
     </div>
 </div>

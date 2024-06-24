@@ -5,7 +5,7 @@
 }
 <div style="max-width:600px;" class="mx-auto">
     <form method="post">
-        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+        <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">
@@ -74,7 +74,7 @@
         </div>
 
         <div class="mt-2">
-            <button tabindex="4" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">
+            <button type="submit" tabindex="4" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">
                 Save
             </button>
             <span tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>

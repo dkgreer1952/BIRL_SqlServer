@@ -9,7 +9,7 @@
 <div>
     <div style="max-width:400px;" class="mx-auto">
         <form method="post">
-            <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+            <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
             <div class="mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
@@ -27,7 +27,7 @@
                 <span asp-validation-for="genre.GenreName" class="text-danger"></span>
             </div>
             <div class="mt-2">
-                <button tabindex="2" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">
+                <button type="submit" tabindex="2" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">
                     Save
                 </button>
                 <span tabindex="3" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>

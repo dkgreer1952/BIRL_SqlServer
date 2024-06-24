@@ -5,7 +5,7 @@
 }
 <div style="max-width:1000px; width: 100%" class="mx-auto">
     <form method="post">
-        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" aria-label="Is Dirty" />
         <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
         @if ((string)ViewData["Mode"] == "Edit")
@@ -85,11 +85,11 @@
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
         <div class="mt-2">
-            <button asp-page-handler="Save" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
+            <button type="submit" asp-page-handler="Save" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
                 Save
             </button>
             <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
-            <button asp-page-handler="DeleteReferences" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
+            <button type="submit" asp-page-handler="DeleteReferences" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
                 [X]
             </button>
         </div>

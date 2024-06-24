@@ -38,6 +38,7 @@ public partial class BaseAuthorsPageModel : BasePageModel
     private void DeleteReferences()
     {
         DeleteReferencesClicked = true;
+        QuotesVerified = true;
 
         if (string.IsNullOrEmpty(Author.Description))
         {

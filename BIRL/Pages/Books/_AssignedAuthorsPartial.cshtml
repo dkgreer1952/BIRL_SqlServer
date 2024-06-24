@@ -12,11 +12,12 @@
                 @{
                     dAuthor["AuthorId"] = Model.AssignedAuthors[a].Id.ToString();
                     dAuthor["OwnerId"] = Model.AssignedAuthors[a].OwnerId;
+                    string deleteLabel = "Unassign " + Model.AssignedAuthors[a].Name;
                 }
                 <td style="width:350px;">
                     <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model.AssignedAuthors[a].Name</a>
                 </td>
-                <td><a class="btn-trash" title="Unassign this author" onclick="UnassignAuthor(@Model.AssignedAuthors[a].Id)"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                <td><a class="btn-trash" role="button" title="Unassign this author" aria-label="@deleteLabel" onclick="UnassignAuthor(@Model.AssignedAuthors[a].Id)"><svg class="icon"><use href="#trash"></use></svg></a></td>
             </tr>
         }
     }

@@ -18,12 +18,12 @@
 }
 
 <form method="post">
-    <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+    <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <a asp-page="./Help/SortHelp" target="SortHelp" style="cursor:help;" title="Sorting help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
         <div class="float-start">
-            <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
@@ -49,22 +49,24 @@
                 @if (Model.SortList is not null)
                     @foreach (var sort in Model.SortList)
                     {
+                        string ascLabel = $"{sort.SortCol} Ascending";
+                        string descLabel = $"{sort.SortCol} Descending";
                         <tr>
                             <td>
                                 @sort.SortCol:
                                 <input type="hidden" asp-for="SortList[id].SortCol" />
                             </td>
                             <td>
-                                <textarea asp-for="SortList[id].AscOrder" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscOrder</textarea>
+                                <textarea asp-for="SortList[id].AscOrder" aria-label="@ascLabel" tabindex="2" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.AscOrder</textarea>
                             </td>
                             <td>
                                 @if (sort.SortCol != "DEFAULT")
                                 {
-                                    <textarea asp-for="SortList[id].DescOrder" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescOrder</textarea>
+                                    <textarea asp-for="SortList[id].DescOrder" aria-label="@descLabel" tabindex="3" spellcheck="false" maxlength="2048" oninput="setDirty();" class="form-control form-control-sm rounded">@sort.DescOrder</textarea>
                                 }
                                 else
                                 {
-                                    <input type="hidden" asp-for="SortList[id].DescOrder" >
+                                    <input type="hidden" asp-for="SortList[id].DescOrder" aria-label="DEFAULT Descending">
                                 }
                             </td>
                         </tr>

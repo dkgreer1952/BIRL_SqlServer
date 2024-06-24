@@ -57,8 +57,8 @@
                         <a class="nav-link" href="/Genres" target="_blank"><i class="fa-brands fa-readme me-1"></i>Genres</a>
                         <a class="nav-link" href="/TitleSearch" target="_blank"><i class="fa-solid fa-search me-1"></i>Title Search</a>
                         <div class="dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-lines me-1"></i>Reports</a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-lines me-1"></i>Reports</a>
+                            <div class="dropdown-menu" aria-labelledby="reportsDropdown">
                                 @{
                                     if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                                     {
@@ -78,8 +78,8 @@
                             </div>
                         </div>
                         <div class="dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-user-cog me-1"></i>Configuration</a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="configDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-user-cog me-1"></i>Configuration</a>
+                            <div class="dropdown-menu" aria-labelledby="configDropdown">
                                 <a class="dropdown-item" href="/Configuration/Filters" target="_blank"><i class="fa-solid fa-filter fa-fw me-1"></i>Filters</a>
                                 <a class="dropdown-item" href="/Configuration/Sorting" target="_blank"><i class="fa-solid fa-arrow-up-a-z fa-fw me-1"></i>Sorting</a>
                                 <a class="dropdown-item" href="/Configuration/Options" target="_blank"><i class="fa-solid fa-toggle-off fa-fw me-1"></i>Options</a>

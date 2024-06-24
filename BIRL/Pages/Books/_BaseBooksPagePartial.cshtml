@@ -11,10 +11,10 @@
 
 <div>
     <form method="post" id="formBook" style="width:100%; overflow:hidden;">
-        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
-        <input hidden asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
-        <input hidden asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
-        <input hidden asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
+        <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
+        <input hidden asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" aria-label="jsonAssignedAuthors" />
+        <input hidden asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" aria-label="jsonAssignedLists" />
+        <input hidden asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" aria-label="jsonAssignedGenres" />
         <div class="fixed-headers">
             <button onclick="Save();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-save btn-sm rounded">Save</button>
             <span onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
@@ -39,7 +39,7 @@
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
             <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
             <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
-            <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" />
+            <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" aria-label="chkBookCover" />
         </div>
         <div class="scroll">
             <div class="row">
@@ -51,7 +51,7 @@
                             <div class="hide-sm float-end">
                                 <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
                                    rel="noreferrer nofollow noopener external">
-                                    <img style="border-style:outset; height:200px;" src="@Model.Book.ThumbnailUrl" />
+                                    <img style="border-style:outset; height:200px;" alt="Bookcover" src="@Model.Book.ThumbnailUrl" />
                                 </a>
                             </div>
                         }
@@ -127,7 +127,7 @@
                         </div>
                         <div class="input-group input-group-sm flex-nowrap p-1">
                             <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
-                            <button id="btnSearchISBN" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
+                            <button id="btnSearchISBN" type="submit" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
                         </div>
                         <div class="px-1">
                             <span asp-validation-for="Book.Isbn" class="text-danger"></span>
@@ -146,8 +146,8 @@
                                 </td>
                                 <td style="vertical-align:top; overflow:hidden;">
                                     <div class="input-group input-group-sm flex-nowrap">
-                                        <input id="AuthorPattern" autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
-                                        <span id="btnSearchAuthors" class="btn searchButton" onclick="ShowAuthorsList()" tabindex="14" title="Search authors"><i class="fa-solid fa-search"></i></span>
+                                        <input id="AuthorPattern" aria-label="Author search pattern" autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
+                                        <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton" onclick="ShowAuthorsList()" tabindex="14" title="Search authors"><i class="fa-solid fa-search"></i></span>
                                     </div>
                                     <span id=AuthorsPlaceholder></span>
                                 </td>

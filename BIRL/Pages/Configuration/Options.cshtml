@@ -17,12 +17,12 @@
     </style>
 }
 <form method="post">
-    <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" />
+    <input hidden type="checkbox" asp-for="IsDirty" aria-label="Is Dirty" checked="@Model.IsDirty" />
     <input asp-for="FormOwner" type="hidden" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">
-            <button id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))

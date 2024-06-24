@@ -144,12 +144,12 @@
                             <input type="search" asp-for="Search" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" />
                             <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">Search</button>
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorID</button>
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorName</button>
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Born onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Born</button>
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Died onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Died</button>
-                                <button type="button" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Description onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Description</button>
+                                <button class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">Search</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorID</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorName</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Born onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Born</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Died onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Died</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Description onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Description</button>
                             </div>
                         </div>
                     </td>

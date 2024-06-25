@@ -79,7 +79,9 @@
                                     lastName = comma != -1 ? Model.AssignedAuthors[0].Name.Substring(0, comma) : Model.AssignedAuthors[0].Name;
                                 }
                             }
-                            <span class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;" onclick="GoodReads('Book_Title', `@lastName`);" role="button" title="Look up on Goodreads"><i class="fa-brands fa-goodreads-g fa-2x"></i></span>
+                            <button type="button" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;" 
+                            onclick="GoodReads('Book_Title', `@lastName`);" title="Look up on Goodreads">
+                            <i class="fa-brands fa-goodreads-g fa-2x"></i></button>
                         </div>
                         <div>
                             <span asp-validation-for="Book.Title" class="text-danger"></span>

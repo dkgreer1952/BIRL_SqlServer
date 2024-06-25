@@ -371,17 +371,16 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
     }
 }
 
-.btn-wiki {
+button.btn-wiki {
+    background: none;
+    border: none;
+    margin: 0;
+    padding: 0;
     width: 1.2em;
     height: 1.2em;
-    line-height: 100%;
     vertical-align: middle;
-    color: inherit;
-    fill: currentColor;
 
     &:hover {
-        cursor: pointer;
-        color: var(--bs-link-hover-color);
         fill: var(--bs-link-hover-color);
     }
 }

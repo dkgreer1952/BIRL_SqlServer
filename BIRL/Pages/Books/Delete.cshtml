@@ -23,17 +23,7 @@
             <p style="white-space:pre-line">@Model.book.Title</p>
         </div>
 
-        <button tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2">
-            <span class="btn-delete">Delete</span>
-        </button>
-        <span tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+        <button type="submit" tabindex="5" onclick="setLeaving();" class="btn btn-danger btn-sm btn-delete rounded me-2">Delete</button>
+        <button type="button" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
     </form>
 </div>
-@section Scripts {
-    <script>
-
-        function Cancel() {
-            window.close();
-        };
-    </script>
-}

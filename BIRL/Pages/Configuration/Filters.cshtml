@@ -71,7 +71,7 @@
             <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
             <div class="float-start">
                 <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-                <span onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+                <button type="button" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
                 <button type="submit" class="btn border-0 bg-transparent" asp-page-handler="AddGroup" onclick="setLeaving();" title="Add Group"><i class="fa-solid fa-layer-group text-success"></i></button>
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))

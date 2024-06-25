@@ -14,6 +14,8 @@
     </div>
     <form method="post">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
+        <input type="hidden" asp-for="genre.CreateDate" />
+        <input type="hidden" asp-for="genre.Moddate" />
         <div class="row row-cols-auto">
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {
@@ -41,16 +43,11 @@
             <span asp-validation-for="genre.GenreName" class="text-danger"></span>
         </div>
         <div class="mt-2">
-            <button type="submit" asp-page-handler="Save" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2">
-                Save
-            </button>
-            <span tabindex="1" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+            <button type="submit" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2">Save</button>
+            <button type="button" tabindex="1" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
     </form>
 </div>
 @section Scripts {
-    <script>
-
-    </script>
     <partial name="_ValidationScriptsPartial" />
 }

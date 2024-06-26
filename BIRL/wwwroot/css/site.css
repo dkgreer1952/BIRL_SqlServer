@@ -265,6 +265,10 @@ span.link-span {
   border-top: solid 1px;
 }
 
+.text-shadow {
+  text-shadow: 2px 2px 2px var(--bs-gray-700) !important;
+}
+
 .border-shadow {
   /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
   /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/

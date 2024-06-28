@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Booklists;
 
@@ -40,21 +41,8 @@ public class EditModel : BooklistBasePageModel
     }
     public async Task<IActionResult> OnPostAsync()
     {
-        var qryLists = from l in _context.Lists
-                       where l.ListName.Equals(booklist.ListName) &&
-                       !l.ListId.Equals(booklist.ListId) &&
-                       l.OwnerId.Equals(booklist.OwnerId)
-                       select l;
-
         if (!ModelState.IsValid)
         {
-            return Page();
-        }
-
-        if (await qryLists.AnyAsync())
-        {
-            ModelState.AddModelError("booklist.Listname", "Booklist name already exists");
-            SetDirty();
             return Page();
         }
 
@@ -73,7 +61,23 @@ public class EditModel : BooklistBasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                if (exInner.Number == 2627)
+                {
+                    ModelState.AddModelError("booklist.Listname", "Booklist name already exists");
+                    SetDirty();
+                    return Page();
+                }
+                else
+                {
+                    ReportError(ex.Message, ex.InnerException.Message);
+                }
+            }
+            else
+            {
+                ReportError(ex.Message, ex.InnerException.Message);
+            }
 
             return Page();
         }

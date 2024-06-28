@@ -1,4 +1,5 @@
 using BIRL_Lib;
+using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;
 
@@ -20,18 +21,6 @@ public class AddModel : BaseAuthorsPageModel
 
         Author.AuthorName = StringOps.Process(Author.AuthorName);
 
-        var qryAuthors = from a in _context.Authors
-                         where a.AuthorName.Equals(Author.AuthorName) &&
-                         a.OwnerId.Equals(Author.OwnerId)
-                         select a;
-
-        if (await qryAuthors.AnyAsync())
-        {
-            ModelState.AddModelError("Author.AuthorName", "Author already exists");
-            SetDirty();
-            return Page();
-        }
-
         var theAuthors = _context.Authors.Where(a => a.OwnerId.Equals(Author.OwnerId));
         Author.AuthorId = theAuthors.Any() ? theAuthors.Max(a => a.AuthorId) + 1 : 1;
 
@@ -44,7 +33,23 @@ public class AddModel : BaseAuthorsPageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                if (exInner.Number == 2627)
+                {
+                    ModelState.AddModelError("Author.AuthorName", "Author already exists");
+                    SetDirty();
+                    return Page();
+                }
+                else
+                {
+                    ReportError(ex.Message, ex.InnerException.Message);
+                }
+            }
+            else
+            {
+                ReportError(ex.Message, ex.InnerException.Message);
+            }
 
             return Page();
         }

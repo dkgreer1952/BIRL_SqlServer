@@ -1,10 +1,11 @@
 using BIRL_Lib;
+using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;
 
 public class EditModel : BaseAuthorsPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
@@ -34,20 +35,6 @@ public class EditModel : BaseAuthorsPageModel
         Author.AuthorName = StringOps.Process(Author.AuthorName);
         Author.Moddate = DateTime.Now;
 
-        var qryAuthors = from a in _context.Authors
-                         where a.AuthorName.Equals(Author.AuthorName) &&
-                         !a.AuthorId.Equals(Author.AuthorId) &&
-                         a.OwnerId.Equals(Author.OwnerId)
-                         select a;
-
-        if (await qryAuthors.AnyAsync())
-        {
-            ModelState.AddModelError("Author.AuthorName", "Author already exists");
-            SetDirty();
-            return Page();
-        }
-
-
         try
         {
             _context.Attach(Author).State = EntityState.Modified;
@@ -61,7 +48,24 @@ public class EditModel : BaseAuthorsPageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                if (exInner.Number == 2627)
+                {
+                    ModelState.AddModelError("Author.AuthorName", "Author already exists");
+                    SetDirty();
+                    return Page();
+                }
+                else
+                {
+                    ReportError(ex.Message, ex.InnerException.Message);
+                }
+            }
+            else
+            {
+                ReportError(ex.Message, ex.InnerException.Message);
+            }
+
             return Page();
         }
 

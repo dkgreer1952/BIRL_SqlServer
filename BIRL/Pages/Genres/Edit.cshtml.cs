@@ -1,3 +1,5 @@
+using Microsoft.Data.SqlClient;
+
 namespace BIRL.Pages.Genres;
 
 public class EditModel : BasePageModel
@@ -39,21 +41,6 @@ public class EditModel : BasePageModel
             return Page();
         }
 
-        //Preclude duplicate genre names
-
-        var qryGenres = from g in _context.Genres
-                        where g.GenreName.Equals(genre.GenreName) &&
-                        !g.GenreId.Equals(genre.GenreId) &&
-                        g.OwnerId.Equals(genre.OwnerId)
-                        select g;
-
-        if (await qryGenres.AnyAsync())
-        {
-            ModelState.AddModelError("genre.GenreName", "Genre already exists");
-            SetDirty();
-            return Page();
-        }
-
         genre.Moddate = DateTime.Now;
 
         try
@@ -76,7 +63,19 @@ public class EditModel : BasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                if (exInner.Number == 2627)
+                {
+                    ModelState.AddModelError("genre.GenreName", "Genre already exists");
+                    SetDirty();
+                    return Page();
+                }
+            }
+            else
+            {
+                ReportError(ex.Message, ex.InnerException.Message);
+            }
 
             return Page();
         }

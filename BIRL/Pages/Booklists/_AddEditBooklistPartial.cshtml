@@ -6,6 +6,8 @@
 <div style="max-width:600px;" class="mx-auto">
     <form method="post">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
+        <input type="hidden" asp-for="booklist.CreateDate">
+        <input type="hidden" asp-for="booklist.Moddate" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">

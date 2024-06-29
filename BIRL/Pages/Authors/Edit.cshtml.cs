@@ -53,12 +53,10 @@ public class EditModel : BaseAuthorsPageModel
                 if (exInner.Number == 2627)
                 {
                     ModelState.AddModelError("Author.AuthorName", "Author already exists");
-                    SetDirty();
-                    return Page();
                 }
                 else
                 {
-                    ReportError(ex.Message, ex.InnerException.Message);
+                    ReportError(ex.Message, exInner.Message);
                 }
             }
             else

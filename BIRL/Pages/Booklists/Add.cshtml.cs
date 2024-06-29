@@ -53,12 +53,10 @@ public class AddModel : BooklistBasePageModel
                 if (exInner.Number == 2627)
                 {
                     ModelState.AddModelError("booklist.Listname", "Booklist name already exists");
-                    SetDirty();
-                    return Page();
                 }
                 else
                 {
-                    ReportError(ex.Message, ex.InnerException.Message);
+                    ReportError(ex.Message, exInner.Message);
                 }
             }
             else

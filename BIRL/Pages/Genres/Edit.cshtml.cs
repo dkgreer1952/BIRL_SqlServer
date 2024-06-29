@@ -68,8 +68,10 @@ public class EditModel : BasePageModel
                 if (exInner.Number == 2627)
                 {
                     ModelState.AddModelError("genre.GenreName", "Genre already exists");
-                    SetDirty();
-                    return Page();
+                }
+                else
+                {
+                    ReportError(ex.Message, exInner.Message);
                 }
             }
             else

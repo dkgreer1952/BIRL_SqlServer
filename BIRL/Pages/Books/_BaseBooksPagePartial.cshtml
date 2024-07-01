@@ -143,9 +143,9 @@
                                 <th>Unassigned Authors</th>
                             </tr>
                             <tr>
-                                <td id="assignedAuthors_placeholder" style="width: 55%; vertical-align:top;">
+                                <td id="assignedAuthors_placeholder" class="assigned">
                                 </td>
-                                <td style="vertical-align:top; overflow:hidden;">
+                                <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
                                         <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton" onclick="ShowAuthorsList()" tabindex="14" title="Search authors"><i class="fa-solid fa-search"></i></span>
@@ -180,11 +180,8 @@
                                 <th>Unassigned Booklists</th>
                             </tr>
                             <tr>
-                                <td id="assignedLists_placeholder" style="width: 55%; vertical-align:top;">
-                                </td>
-                                <td style="vertical-align:top; overflow:hidden;">
-                                    <span id="ListsPlaceholder"></span>
-                                </td>
+                                <td id="assignedLists_placeholder" class="assigned"></td>
+                                <td id ="ListsPlaceholder" class="unassigned"></td>
                             </tr>
                         </table>
                         <table cellpadding="3" class="book-info mx-auto">
@@ -193,11 +190,8 @@
                                 <th>Unassigned Genres</th>
                             </tr>
                             <tr>
-                                <td id="assignedGenres_placeholder" style="width: 55%; vertical-align:top;">
-                                </td>
-                                <td style="vertical-align:top; overflow:hidden;">
-                                    <span id="GenresPlaceholder"></span>
-                                </td>
+                                <td id="assignedGenres_placeholder" class="assigned"></td>
+                                <td id="GenresPlaceholder" class="unassigned"></td>
                             </tr>
                         </table>
                     </div>

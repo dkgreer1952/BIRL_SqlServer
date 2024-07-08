@@ -1,0 +1,27 @@
+﻿@model AuthorItem
+@{
+    string EditTarget = $"EditAuthorTab{Model.AuthorId.ToString()}";
+
+    var dAuthor = new Dictionary<string, string>
+                {
+                    {"AuthorId", Model.AuthorId.ToString()},
+                    {"OwnerId", Model.Ownerid }
+                };
+
+    <td>
+        <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@EditTarget title="Edit">@Model.AuthorId</a>
+    </td>
+    <td>
+        <div class="clearfix">
+            <button type="button" class="btn-wiki float-end" onclick="WikiName(`@Model.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+            @Model.AuthorName
+        </div>
+    </td>
+    <td class="hide-sm">@Model.Born</td>
+    <td class="hide-sm">@Model.Died</td>
+    <td class="hide-md">@Model.Description</td>
+    <td>
+        <a asp-page="/Books/Index" target="_blank" title="View these books">@Model.NumBooks</a>
+    </td>
+    <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
+}

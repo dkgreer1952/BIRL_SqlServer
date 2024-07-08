@@ -238,6 +238,19 @@ public partial class BaseBooksPageModel : BasePageModel
         return new JsonResult(jsonAssignedAuthors);
 
     }
+    public IActionResult OnGetAuthorLastName()
+    {
+        string lastName = string.Empty;
+        AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors);
+
+        if (AssignedAuthors is not null && AssignedAuthors.Count > 0)
+        {
+            int comma = AssignedAuthors[0].Name.IndexOf(',');
+            lastName = comma != -1 ? AssignedAuthors[0].Name.Substring(0, comma) : AssignedAuthors[0].Name;
+        }
+
+        return new JsonResult(lastName);
+    }
     #endregion
 
     #region Lists
@@ -660,6 +673,7 @@ public partial class BaseBooksPageModel : BasePageModel
                         if (ExistingGenre is not null) //Found it.  Assign it
                         {
                             AssignedGenres.Add(ExistingGenre);
+                            jsonAssignedGenres = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedGenres)); 
                         }
                         //If not found, do nothing
                     }

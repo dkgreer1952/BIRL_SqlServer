@@ -1,0 +1,94 @@
+﻿@model BooksModel
+@{
+    var dBook = new Dictionary<string, string>
+            {
+            {"BookID", Model.book.Bookid.ToString()},
+            {"OwnerId", Model.book.Ownerid },
+            {"AuthorID", ""},
+            {"Genreid", ""}
+            };
+
+    const string DateFormat = "MM/dd/yyyy";
+
+    string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
+    string EditTarget = "EditBookTab" + Model.book.Bookid.ToString();
+    string AuthorId;
+    string GenreId;
+
+    <td>
+        <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget title="Edit">@Model.book.Bookid</a>
+    </td>
+    <td>
+        @{
+            string lastName = string.Empty;
+            if (Model.book.Authors is not null && Model.book.Authors.Count > 0)
+            {
+                int comma = Model.book.Authors[0].AuthorName.IndexOf(',');
+                lastName = comma != -1 ? Model.book.Authors[0].AuthorName.Substring(0, comma) : Model.book.Authors[0].AuthorName;
+            }
+
+            <span class="link-span" onclick="GoodReads(`@Model.book.Title`, `@lastName`);" title="@Model.book.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.book.Title</span>
+        }
+
+    </td>
+    <td>
+        @foreach (var author in Model.book.Authors)
+        {
+            AuthorId = "AuthorId" + author.AuthorID.ToString();
+            dBook["BookID"] = "";
+            dBook["AuthorID"] = author.AuthorID.ToString();
+            dBook["Genreid"] = "";
+            <div data-authorid="@AuthorId" class="clearfix">
+                <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
+            </div>
+        }
+    </td>
+    <td class="hide-md">
+        @foreach (var genre in Model.book.Genres)
+        {
+            GenreId = "GenreId" + genre.GenreID.ToString();
+            dBook["BookID"] = "";
+            dBook["AuthorID"] = "";
+            dBook["Genreid"] = genre.GenreID.ToString();
+            <div data-genreid="@GenreId">
+                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
+            </div>
+        }
+    </td>
+    <td class="hide-md">
+        @Model.book.Firstpublished
+    </td>
+    <td class="hide-sm">
+        @Model.book.Numlists
+    </td>
+    <td class="hide-md">
+        @Model.book.Hardcover
+    </td>
+    <td class="hide-md">
+        @Model.book.Paperback
+    </td>
+    <td class="hide-md">
+        @Model.book.Kindle
+    </td>
+    <td class="hide-md">
+        @Model.book.Nook
+    </td>
+    <td class="hide-sm">
+        @Model.book.Acquired?.ToString(DateFormat)
+    </td>
+    <td class="hide-md">
+        @Model.book.Read?.ToString(DateFormat)
+    </td>
+    <td class="@rankclass">
+        @if (Model.book.List is not null && Model.book.List.Rank != 0)
+        {
+            @Model.book.List.Rank
+        }
+    </td>
+    dBook["BookID"] = Model.book.Bookid.ToString();
+    dBook["AuthorID"] = "";
+    dBook["Genreid"] = "";
+
+    <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
+}

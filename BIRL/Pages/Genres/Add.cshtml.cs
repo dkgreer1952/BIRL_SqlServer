@@ -52,7 +52,7 @@ public class AddModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Genre, Action = DataActions.Added });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Genre, Action = DataActions.Added, Id = genre.GenreId, Owner = genre.OwnerId });
     }
 
 }

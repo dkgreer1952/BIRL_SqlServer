@@ -82,6 +82,8 @@ public partial class AuthorsModel : BasePageModel
     public int? MaxBooks { get; set; }
 
     public AuthorItem[] authors;
+    public AuthorItem author { get; set; }
+
 
     [GeneratedRegex(
     @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references
@@ -248,6 +250,27 @@ public partial class AuthorsModel : BasePageModel
 
         return Page();
     }
+
+    public PartialViewResult OnGetAuthorRowPartial(int id, string owner)
+    {
+        IQueryable<AuthorItem> qryAuthor = from a in _context.Authors
+                                           .Where(a => a.OwnerId == owner && a.AuthorId == id)
+                                           select new AuthorItem
+                                           {
+                                               AuthorId = a.AuthorId,
+                                               AuthorName = a.AuthorName,
+                                               Born = a.Born,
+                                               Died = a.Died,
+                                               Description = a.Description,
+                                               Ownerid = a.OwnerId,
+                                               NumBooks = a.BooksAuthorsLinks.Count
+                                           };
+
+        author = qryAuthor.AsNoTracking().FirstOrDefault();
+
+        return Partial("_AuthorRowPartial", author);
+    }
+
     public async Task<IActionResult> OnPostAsync()
     {
         FetchAll = true;

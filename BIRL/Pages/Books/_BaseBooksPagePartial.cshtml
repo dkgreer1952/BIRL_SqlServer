@@ -71,16 +71,8 @@
                         <div class="form-floating">
                             <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                             <label asp-for="Book.Title" class="@labelclass"></label>
-                            @{
-                                string lastName = string.Empty;
-                                if (Model.AssignedAuthors is not null && Model.AssignedAuthors.Count > 0)
-                                {
-                                    int comma = Model.AssignedAuthors[0].Name.IndexOf(',');
-                                    lastName = comma != -1 ? Model.AssignedAuthors[0].Name.Substring(0, comma) : Model.AssignedAuthors[0].Name;
-                                }
-                            }
                             <button type="button" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;" 
-                            onclick="GoodReads('Book_Title', `@lastName`);" title="Look up on Goodreads">
+                            onclick="GoodReads('Book_Title');" title="Look up on Goodreads">
                             <i class="fa-brands fa-goodreads-g fa-2x"></i></button>
                         </div>
                         <div>

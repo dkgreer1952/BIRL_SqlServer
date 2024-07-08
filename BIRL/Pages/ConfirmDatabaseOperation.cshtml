@@ -1,18 +1,20 @@
-﻿@page "{Item}/{Action}"
+﻿@page "{Item}/{Action}/{Id?}/{Owner?}"
 @{
     ViewData["Title"] = "Confirmed";
     var Item = RouteData.Values["Item"];
     var Action = RouteData.Values["Action"];
+    var Id = RouteData.Values["Id"];
+    var Owner = RouteData.Values["Owner"];
 }
 <div>
-    <h2 class="text-center">@Item @Action</h2>
+    <h2 class="text-center">@Item id @Id @Action</h2>
 </div>
 @section Scripts {
     <script>
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         $(function () {
-            bcDataChanged.postMessage({ type: '@Item', action: '@Action' });
+            bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
 
             setTimeout(function () { window.close(); }, 1000);
         });

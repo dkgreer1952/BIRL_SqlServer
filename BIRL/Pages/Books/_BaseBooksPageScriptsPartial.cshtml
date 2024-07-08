@@ -2,11 +2,6 @@
     let GoogleWindow
     let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
 
-    function Refresh() {
-        setLeaving()
-        $('#btnRefresh').click()
-    }
-
     bcDataChanged.onmessage = (messageEvent) => {
         const data = messageEvent.data
         switch (data.type) {
@@ -235,33 +230,39 @@
         })
     }
 
-    function GoodReads(id, lastName) {
+    function GoodReads(id) {
 
         const url = 'https:////www.google.com/search?q='
 
-        let Title = encodeURIComponent($('#' + id).val().replace('\n', ' '))
-        let query
+        let Title = encodeURIComponent($('#' + id).val().replace('\n', ' '));
+        let query;
+        let jsonAuthors = $('#jsonAssignedAuthors').val();
 
-        if (lastName != null && lastName.length > 0) {
-            query = Title + `+` + lastName
-        }
-        else {
-            query = Title
-        }
+        $.ajax({
+            url: `?handler=AuthorLastName&jsonAssignedAuthors=${jsonAuthors}`,
+            success: function (authorName) {
+                if (authorName != null && authorName.length > 0) {
+                    query = Title + `+` + authorName
+                }
+                else {
+                    query = Title
+                }
 
-        query += '+goodreads'
+                query += '+goodreads'
 
-    @* Reuse an existing window if open *@
-            if (GoogleWindow == null || GoogleWindow.closed) {
-            GoogleWindow = window.open(url + query)
-        }
-        else {
+                if (GoogleWindow == null || GoogleWindow.closed) {
+                    GoogleWindow = window.open(url + query)
+                }
+                else {
     @* This block will never be entered when targeting a Google url as Google returns a closed window *@
-                GoogleWindow.location = url + query
-            GoogleWindow.focus()
-        }
-
-        return false
+                        GoogleWindow.location = url + query
+                    GoogleWindow.focus()
+                }
+            },
+            error: function (error) {
+                console.log("Error calling: AuthorLastName");
+            }
+        })
 
     }
 

@@ -1,0 +1,21 @@
+﻿@model GenreReport
+@{
+    var dGenre = new Dictionary<string, string> {
+            {"Genreid", Model.GenreId.ToString()},
+            {"OwnerId", Model.OwnerId }
+            };
+
+    var dBook = new Dictionary<string, string>
+            {
+            {"OwnerId", Model.OwnerId },
+            {"AuthorID","" },
+            {"Genreid", Model.GenreId.ToString() }
+            };
+
+    string EditTarget = "EditGenreTab" + Model.GenreId.ToString();
+
+    <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@EditTarget.ToString() title="Edit">@Model.GenreId</a></td>
+    <td>@Model.GenreName</td>
+    <td><a asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@Model.NumBooks</a></td>
+    <td><a asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"><svg class="icon"><use href="#trash"></use></svg></a></td>
+}

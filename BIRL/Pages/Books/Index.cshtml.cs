@@ -351,6 +351,7 @@ public partial class BooksModel : BasePageModel
     public string FilterDescription { get; set; }
 
     public BookEx[] books;
+    public BookEx book;
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
@@ -1143,6 +1144,54 @@ public partial class BooksModel : BasePageModel
     public async Task<IActionResult> OnPostAsync()
     {
         return await OnGetAsync();
+    }
+    public IActionResult OnGetAuthorName(int id, string owner)
+    {
+        var author = _context.Authors.Find(id, owner);
+        return new JsonResult(author.AuthorName);
+    }
+
+    public IActionResult OnGetGenreName(int id, string owner)
+    {
+        var genre = _context.Genres.Find(id, owner);
+        return new JsonResult(genre.GenreName);
+    }
+
+    public PartialViewResult OnGetBookRowPartial(int id, string owner)
+    {
+        book = _context.BirlTitlesAndAuthors.AsNoTracking()
+            .Where(b => b.OwnerId == owner && b.BookId == id)
+            .Select(b => new BookEx(b)).FirstOrDefault();
+
+        var qryAuthorsAndBooks = from a in _context.BooksAuthorsLinks.AsNoTracking()
+                                 .Where(l => l.OwnerId == owner && l.BookId == id)
+                                 .Include(authors => authors.Author)
+                                 select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
+
+        var qryGenresAndBooks = from g in _context.BooksGenreLinks.AsNoTracking()
+                                .Where(l => l.OwnerId == owner && l.BookId == id)
+                                .Include(genres => genres.Genre)
+                                select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
+
+        var qryListsAndBooks = from l in _context.BooksListsLinks.AsNoTracking()
+                               .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid)
+                                .Include(lists => lists.List)
+                               select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+
+
+        if (book is not null)
+        {
+            book.Authors = qryAuthorsAndBooks.ToList();
+            book.Genres = qryGenresAndBooks.ToList();
+
+            if (Listid != 0)
+            {
+                book.List = qryListsAndBooks.FirstOrDefault();
+            }
+        }
+
+
+        return Partial("_BookRowPartial", this);
     }
 
 }

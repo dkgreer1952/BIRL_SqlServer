@@ -93,7 +93,6 @@
 	<ItemGroup>
 		<Folder Include="Areas\Identity\Data\Migrations\" />
 		<Folder Include="Database\" />
-		<Folder Include="Pages\Genres\" />
 	</ItemGroup>
 
 	<ItemGroup>

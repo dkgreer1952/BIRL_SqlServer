@@ -224,19 +224,19 @@
                 {"AuthorId", ""},
                 {"OwnerId", "" }
                 };
-                        StringBuilder EditTarget = new();
+                        StringBuilder AuthorID = new();
 
                         foreach (var author in Model.authors)
                         {
                             dAuthor["AuthorId"] = author.AuthorId.ToString();
                             dAuthor["OwnerId"] = author.Ownerid;
 
-                            EditTarget.Clear();
-                            EditTarget.Append($"EditAuthorTab{author.AuthorId.ToString()}");
+                            AuthorID.Clear();
+                            AuthorID.Append($"AuthorId{author.AuthorId.ToString()}");
 
-                            <tr>
+                            <tr id="@AuthorID.ToString()">
                                 <td>
-                                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@EditTarget.ToString() title="Edit">@author.AuthorId</a>
+                                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
                                 </td>
                                 <td>
                                     <div class="clearfix">
@@ -271,11 +271,49 @@
             const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner':
-                case '@DataItems.Book':
-                case '@DataItems.Author': location.reload(); break;
+                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.Author':
+                    if (data.action == '@DataActions.Added') {
+                        AddAuthor(data.id, data.owner);
+                    }
+                    else if (data.action == '@DataActions.Deleted') {
+                        DeleteAuthor(data.id, data.owner);
+                    }
+                    else if (data.action == '@DataActions.Updated') {
+                        UpdateAuthor(data.id, data.owner);
+                    }
+                    break;
                 default:
             };
         };
+
+        function AddAuthor(id, owner) {
+            let rowid = `AuthorId${id}`
+            let theTable = $('#tblAuthors>tbody')
+
+            theTable.prepend(`<tr id='${rowid}'></tr>`)
+            const theRow = $(`#${rowid}`)
+
+            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+        }
+
+        function DeleteAuthor(id, owner) {
+            let rowid = `AuthorId${id}`
+            const theRow = $(`#${rowid}`)
+
+            if (theRow.length > 0) {
+                theRow.remove()
+            }
+        }
+
+        function UpdateAuthor(id, owner) {
+            let rowid = `AuthorId${id}`
+            const theRow = $(`#${rowid}`)
+
+            if (theRow.length > 0) {
+                theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+            }
+        }
 
     </script>
 

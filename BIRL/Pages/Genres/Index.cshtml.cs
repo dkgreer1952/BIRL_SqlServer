@@ -34,6 +34,7 @@ public class IndexModel : BasePageModel
     public string sortOrder { get; set; }
 
     public GenreReport[] genres;
+    public GenreReport genre;
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<GenreReport> qryGenreReport = from g in _context.Genres
@@ -85,6 +86,25 @@ public class IndexModel : BasePageModel
 
         return Page();
     }
+    public PartialViewResult OnGetGenreRowPartial(int id, string owner)
+    {
+        IQueryable<GenreReport> qryGenreReport = from g in _context.Genres
+                                                 .Where(g => g.GenreId == id && g.OwnerId == owner)
+                                                 .Include(g => g.BooksGenreLinks)
+                                                 orderby g.GenreName, g.OwnerId
+                                                 select new GenreReport
+                                                 {
+                                                     GenreId = g.GenreId,
+                                                     GenreName = g.GenreName,
+                                                     OwnerId = g.OwnerId,
+                                                     NumBooks = g.BooksGenreLinks.Count
+                                                 };
+
+        genre = qryGenreReport.AsNoTracking().FirstOrDefault();
+
+        return Partial("_GenreRowPartial", genre);
+    }
+
     public async Task<IActionResult> OnPostExportAsync()
     {
         //Build and return an Excel spreadsheet

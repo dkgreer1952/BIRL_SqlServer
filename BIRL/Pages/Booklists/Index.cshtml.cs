@@ -32,6 +32,7 @@ public class IndexModel : BasePageModel
 
 
     public List[] booklists;
+    public List booklist;
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<List> qryListReport = from l in _context.Lists
@@ -80,6 +81,13 @@ public class IndexModel : BasePageModel
 
         return Page();
     }
+
+    public PartialViewResult OnGetBooklistRowPartial(int id, string owner)
+    {
+        booklist = _context.Lists.Find(id, owner);
+        return Partial("_BooklistRowPartial", booklist);
+    }
+
     public async Task<IActionResult> OnPostExportAsync()
     {
         //Build and return an Excel spreadsheet

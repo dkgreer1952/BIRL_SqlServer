@@ -653,23 +653,55 @@
         }
 
         function AddBook(id, owner) {
-            let rowid = `BookId${id}`
-            let theTable = $('#tblBooks>tbody')
+            let search = $('#Search').val()
+            $.ajax({
+                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
+                success: function (IsVisible) {
+                    if (IsVisible) {
 
-            theTable.prepend(`<tr id='${rowid}'></tr>`)
-            const theRow = $(`#${rowid}`)
+                        let rowid = `BookId${id}`
+                        let theTable = $('#tblBooks>tbody')
 
-            theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                        theTable.prepend(`<tr id='${rowid}'></tr>`)
+                        const theRow = $(`#${rowid}`)
 
+                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                    }
+
+                },
+                error: function (error) {
+                    console.log("Error calling: ApplyFilter");
+                }
+            })
         }
 
         function UpdateBook(id, owner) {
-            let rowid = `BookId${id}`
-            const theRow = $(`#${rowid}`)
+            let search = $('#Search').val()
+            let rowid = `BookId${id}`;
+            let theRow = $(`#${rowid}`);
+            $.ajax({
+                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
+                success: function (IsVisible) {
+                    if (IsVisible) {
+                        if (theRow.length > 0) {
+                            theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                        }
+                        else {
+                            let theTable = $('#tblBooks>tbody')
+                            theTable.prepend(`<tr id='${rowid}'></tr>`)
+                            theRow = $(`#${rowid}`)
+                            theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                        }
+                    }
+                    else if (theRow.length > 0) {
+                        theRow.remove()
+                    }
 
-            if (theRow.length > 0) {
-                theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
-            }
+                },
+                error: function (error) {
+                    console.log("Error calling: ApplyFilter");
+                }
+            })
         }
 
         function DeleteBook(id, owner) {

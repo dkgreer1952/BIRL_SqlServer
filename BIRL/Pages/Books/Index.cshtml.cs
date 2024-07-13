@@ -723,15 +723,15 @@ public partial class BooksModel : BasePageModel
 
                     string SearchQry = SearchIn switch
                     {
-                        SearchCol.Title => $"\n\tinstr(title, @search_{i}) > 0 ",
-                        SearchCol.Author => $"\n\tinstr(authorname, @search_{i}) > 0 ",
-                        SearchCol.Genre => $"\n\tinstr(genre, @search_{i}) > 0 ",
-                        SearchCol.FirstPublished => $"\n\tinstr(firstpublished, @search_{i}) > 0 ",
-                        SearchCol.Acquired => $"\n\tinstr(acquired, @search_{i}) > 0 ",
-                        SearchCol.Comments => $"\n\tinstr(comments, @search_{i}) > 0 ",
-                        SearchCol.Description => $"\n\tinstr(description, @search_{i}) > 0 ",
-                        _ => $"\n\tinstr(authorname, @search_{i}) > 0 " +
-                                $"\n\tor instr(title, @search_{i}) > 0"
+                        SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
+                        SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
+                        SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
+                        SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
+                        SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
+                        SearchCol.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
+                        SearchCol.Description => $"\n\tcharindex(@search_{i}, description) > 0 ",
+                        _ => $"\n\tcharindex(@search_{i}, authorname) > 0 " +
+                                $"\n\tor charindex(@search_{i}, title) > 0"
                     };
 
                     sbFilter.Append(SearchQry);
@@ -849,19 +849,20 @@ public partial class BooksModel : BasePageModel
 
             if (Media == "Physical")
             {
-                Query.cmd = "EXTRACT(YEAR from acquired) =:YearAcquired and (Hardcover is not null or Paperback is not null) and ownerid=@OwnerId";
+                Query.cmd = "DATEPART(YEAR, acquired) = @YearAcquired and (Hardcover is not null or Paperback is not null) and OwnerId=@OwnerId";
                 PageTitle = $"Year acquired: {YearAcquired}";
                 FilterDescription = PageTitle + " (Physical)";
             }
             else if (Media == "Digital")
             {
-                Query.cmd = "EXTRACT(YEAR from acquired) =@YearAcquired and (Kindle is not null or Nook is not null) and ownerid=@OwnerId";
+                Query.cmd = $"DATEPART(YEAR, acquired) = @YearAcquired and (Kindle is not null or Nook is not null) and OwnerId=@OwnerId";
                 PageTitle = $"Year acquired: {YearAcquired}";
                 FilterDescription = PageTitle + " (Digital)";
+
             }
             else
             {
-                Query.cmd = "EXTRACT(YEAR from acquired) =@YearAcquired and ownerid=@OwnerId";
+                Query.cmd = "DATEPART(YEAR, acquired) = @YearAcquired and OwnerId=@OwnerId";
                 PageTitle = $"Year acquired: {YearAcquired}";
                 FilterDescription = PageTitle;
             }

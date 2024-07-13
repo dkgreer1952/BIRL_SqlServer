@@ -65,50 +65,53 @@
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         $.ajax({
             url: `?handler=AssignAuthor&id=${theId}&OwnerId=@Model.Book.OwnerId&jsonAssignedAuthors=${jsonAuthors}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedAuthors').val(data);
                 ShowAssignedAuthors();
                 ShowAuthorsList();
                 $('#AuthorPattern').val('');
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: AssignAuthor");
+            });
     }
 
     function UnassignAuthor(id) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         $.ajax({
             url: `?handler=UnassignAuthor&id=${id}&OwnerId=@Model.Book.OwnerId&jsonAssignedAuthors=${jsonAuthors}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedAuthors').val(data);
                 ShowAssignedAuthors();
                 ShowAuthorsList();
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: UnassignAuthor");
+            });
     }
 
     function RefreshAuthors() {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         $.ajax({
             url: `?handler=RefreshAssignedAuthors&jsonAssignedAuthors=${jsonAuthors}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedAuthors').val(data);
                 ShowAssignedAuthors();
                 if ($('#SelectedAuthorId').length) {
                     ShowAuthorsList();
                 }
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: RefreshAssignedAuthors");
+            });
     }
 
     function AssignList() {
@@ -116,32 +119,34 @@
         let jsonLists = $('#jsonAssignedLists').val();
         $.ajax({
             url: `?handler=AssignList&id=${theId}&OwnerId=@Model.Book.OwnerId&jsonAssignedLists=${jsonLists}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedLists').val(data);
                 ShowAssignedLists();
                 ShowListsList();
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: AssignList");
+            });
     }
 
     function UnassignList(id) {
         let jsonLists = $('#jsonAssignedLists').val();
         $.ajax({
             url: `?handler=UnassignList&id=${id}&OwnerId=@Model.Book.OwnerId&jsonAssignedLists=${jsonLists}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedLists').val(data);
                 ShowAssignedLists();
                 ShowListsList();
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: UnassignList");
+            });
     }
 
     function RankChanged(id, listid) {
@@ -156,29 +161,31 @@
 
         $.ajax({
             url: `?handler=RankChanged&id=${listid}&rank=${rank}&jsonAssignedLists=${jsonLists}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedLists').val(data);
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: RankChanged");
+            });
     }
 
     function RefreshLists() {
         let jsonLists = $('#jsonAssignedLists').val();
         $.ajax({
             url: `?handler=RefreshAssignedLists&jsonAssignedLists=${jsonLists}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedLists').val(data);
                 ShowAssignedLists();
                 ShowListsList();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: RefreshAssignedLists");
+            });
     }
 
     function AssignGenre() {
@@ -186,48 +193,50 @@
         let jsonGenres = $('#jsonAssignedGenres').val();
         $.ajax({
             url: `?handler=AssignGenre&id=${theId}&OwnerId=@Model.Book.OwnerId&jsonAssignedGenres=${jsonGenres}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedGenres').val(data);
                 ShowAssignedGenres();
                 ShowGenresList();
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
-
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: AssignGenre");
+            });
     }
 
     function UnassignGenre(id) {
         let jsonGenres = $('#jsonAssignedGenres').val();
         $.ajax({
             url: `?handler=UnassignGenre&id=${id}&OwnerId=@Model.Book.OwnerId&jsonAssignedGenres=${jsonGenres}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedGenres').val(data);
                 ShowAssignedGenres();
                 ShowGenresList();
                 setDirty();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: UnassignGenre");
+            });
     }
 
     function RefreshGenres() {
         let jsonGenres = $('#jsonAssignedGenres').val();
         $.ajax({
             url: `?handler=RefreshAssignedGenres&jsonAssignedGenres=${jsonGenres}`,
-            success: function (data) {
+            type: 'GET'
+        })
+            .done(function (data) {
                 $('#jsonAssignedGenres').val(data);
                 ShowAssignedGenres();
                 ShowGenresList();
-            },
-            error: function (error) {
-                alert("Error: " + error);
-            }
-        })
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: RefreshAssignedGenres");
+            });
     }
 
     function GoodReads(id) {
@@ -240,7 +249,9 @@
 
         $.ajax({
             url: `?handler=AuthorLastName&jsonAssignedAuthors=${jsonAuthors}`,
-            success: function (authorName) {
+            type: 'GET'
+        })
+            .done(function (authorName) {
                 if (authorName != null && authorName.length > 0) {
                     query = Title + `+` + authorName
                 }
@@ -254,15 +265,14 @@
                     GoogleWindow = window.open(url + query)
                 }
                 else {
-    @* This block will never be entered when targeting a Google url as Google returns a closed window *@
+                    @* This block will never be entered when targeting a Google url as Google returns a closed window *@
                         GoogleWindow.location = url + query
                     GoogleWindow.focus()
                 }
-            },
-            error: function (error) {
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AuthorLastName");
-            }
-        })
+            });
 
     }
 

@@ -621,13 +621,14 @@
 
             $.ajax({
                 url: `?handler=AuthorName&id=${id}&owner=${owner}`,
-                success: function (data) {
-                    $(`*[data-authorid="${authorid}"]>a`).text(data);
-                },
-                error: function (error) {
-                    console.log("Error calling: AuthorName");
-                }
+                type: 'GET'
             })
+                .done(function (data) {
+                    $(`*[data-authorid="${authorid}"]>a`).text(data);
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    console.log("Error calling: AuthorName");
+                });
         }
 
         function DeleteGenre(id, owner) {
@@ -639,24 +640,29 @@
         function UpdateGenre(id, owner) {
             let genreid = `GenreId${id}`
 
-
             $.ajax({
                 url: `?handler=GenreName&id=${id}&owner=${owner}`,
-                success: function (data) {
-                    $(`*[data-genreid="${genreid}"]>a`).text(data);
-                },
-                error: function (error) {
-                    console.log("Error calling: GenreName");
-                }
+                type: 'GET'
             })
+                .done(function (data) {
+                    $(`*[data-genreid="${genreid}"]>a`).text(data);
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    console.log("Error calling: GenreName");
+                });
+        }
 
+        function applyFilter(id, owner) {
+            let search = $('#Search').val();
+            return $.ajax({
+                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
+                type: 'GET'
+            });
         }
 
         function AddBook(id, owner) {
-            let search = $('#Search').val()
-            $.ajax({
-                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
-                success: function (IsVisible) {
+            applyFilter(id, owner)
+                .done(function (IsVisible) {
                     if (IsVisible) {
 
                         let rowid = `BookId${id}`
@@ -668,20 +674,17 @@
                         theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
                     }
 
-                },
-                error: function (error) {
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
                     console.log("Error calling: ApplyFilter");
-                }
-            })
+                });
         }
 
         function UpdateBook(id, owner) {
-            let search = $('#Search').val()
             let rowid = `BookId${id}`;
             let theRow = $(`#${rowid}`);
-            $.ajax({
-                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
-                success: function (IsVisible) {
+            applyFilter(id, owner)
+                .done(function (IsVisible) {
                     if (IsVisible) {
                         if (theRow.length > 0) {
                             theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
@@ -697,11 +700,10 @@
                         theRow.remove()
                     }
 
-                },
-                error: function (error) {
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
                     console.log("Error calling: ApplyFilter");
-                }
-            })
+                });
         }
 
         function DeleteBook(id, owner) {

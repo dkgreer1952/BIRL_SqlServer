@@ -566,6 +566,11 @@
                         DeleteGenre(data.id, data.owner)
                     }
                     break;
+                case '@DataItems.Booklist':
+                    if (data.action == '@DataActions.Deleted' || data.action == '@DataActions.Updated') {
+                        location.reload()
+                    }
+                    break;
                 default:
             }
         }

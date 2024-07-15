@@ -1,5 +1,5 @@
 ﻿<script>
-    let WikiWindow, GoodReadsWindow;
+    let WikiWindow, GoogleWindow;
 
     function WikiName(AuthorName) {
         const url = 'https:////en.wikipedia.org/wiki/';
@@ -34,24 +34,26 @@
     };
 
     function GoodReads(title, lastName) {
-        const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
+        const url = 'https:////www.google.com/search?q=';
         let Title = encodeURIComponent(title.replace('\n', ' ')),
             query;
 
         if (lastName != null && lastName.length > 0) {
-            query = Title + ` ` + lastName;
+            query = Title + '+' + lastName;
         }
         else {
             query = Title;
         }
 
-        @* Reuse an existing window on GoodReads if open *@
-        if (GoodReadsWindow == null || GoodReadsWindow.closed) {
-            GoodReadsWindow = window.open(url + query);
+        query += '+goodreads'
+
+        if (GoogleWindow == null || GoogleWindow.closed) {
+            GoogleWindow = window.open(url + query);
         }
         else {
-            GoodReadsWindow.location = url + query;
-            GoodReadsWindow.focus();
+    @* This block will never be entered when targeting a Google url as Google returns a closed window *@
+                GoogleWindow.location = url + query;
+            GoogleWindow.focus();
         }
         return false;
 

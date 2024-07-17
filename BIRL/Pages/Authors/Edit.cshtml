@@ -4,6 +4,18 @@
     ViewData["Title"] = "Edit Author";
     ViewData["Mode"] = "Edit";
 }
+@section styles {
+    <style>
+        #numBooks:before {
+            content: "Books: "
+        }
+
+        #numBooks > a {
+            text-decoration: none;
+        }
+    </style>
+}
+
 <partial name="_BasePagePartial" />
 <partial name="_BaseAuthorsPagePartial" />
 

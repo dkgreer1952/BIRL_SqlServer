@@ -11,6 +11,8 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public Author Author { get; set; }
+    public int NumBooks { get; set; }
+
 
     [Display(Name = "Original Description")]
     public string OriginalDescription { get; set; }
@@ -67,6 +69,13 @@ public partial class BaseAuthorsPageModel : BasePageModel
         DeleteReferences();
 
         ModelState["Author.Description"].AttemptedValue = Author.Description; //Allow the TextArea to receive the update
+    }
+
+    public PartialViewResult OnGetNumBooksPartial()
+    {
+        NumBooks = _context.BooksAuthorsLinks.AsNoTracking().Where(l => l.OwnerId == Author.OwnerId && l.AuthorId == Author.AuthorId).Count();
+
+        return Partial("_NumBooksPartial", this);
     }
 
 }

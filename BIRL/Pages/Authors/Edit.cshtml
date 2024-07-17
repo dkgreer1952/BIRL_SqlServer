@@ -9,5 +9,31 @@
 
 @section Scripts {
     <partial name="_BaseAuthorsPageScriptsPartial" />
-<partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
+
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.type) {
+                case '@DataItems.Book': ShowNumBooks(); break;
+                default:
+            };
+        }
+
+        function ShowNumBooks() {
+            let theSpan = $('#numBooks')
+
+            if (theSpan.length > 0) {
+                theSpan.load(`?handler=NumBooksPartial`);
+            }
+        }
+
+        $(function () {
+            ShowNumBooks();
+        })
+    </script>
+
 }

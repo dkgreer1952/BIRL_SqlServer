@@ -29,10 +29,9 @@
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data
-            switch (data.type) {
-                case '@DataItems.Book': ShowNumBooks(); break;
-                default:
-            };
+            if (data.type == '@DataItems.Book') {
+                ShowNumBooks()
+            }
         }
 
         function ShowNumBooks() {

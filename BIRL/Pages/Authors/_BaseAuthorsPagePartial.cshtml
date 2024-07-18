@@ -10,7 +10,7 @@
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
         @if ((string)ViewData["Mode"] == "Edit")
         {
-            <span style="font-size: smaller; white-space:nowrap; float: right; margin-right:5px;">
+            <span class="record-date">
                 Created: @Model.Author?.CreateDate.ToString("g")<br>Modified: @Model.Author?.Moddate.ToString("g")
             </span>
         }
@@ -45,7 +45,7 @@
                 title="Look up author on Wikipedia"><i class="fa-brands fa-wikipedia-w fa-2x"></i></button>
                 @if ((string)ViewData["Mode"] == "Edit")
                 {
-                    <span id="numBooks" class="ms-4"></span>
+                    <span id="numBooks" class="ms-4 fs-5"></span>
                 }
             </div>
         </div>

@@ -14,6 +14,7 @@ public static class DataItems
     public const string Genre = "Genre";
     public const string Configuration = "Configuration";
     public const string FilterGroup = "FilterGroup";
+    public const string BookAuthor = "BookAuthor";
 }
 public static class DataActions
 {

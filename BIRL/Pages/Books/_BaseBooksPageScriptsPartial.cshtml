@@ -72,6 +72,7 @@
                 ShowAuthorsList();
                 $('#AuthorPattern').val('');
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BookAuthor', action: '@DataActions.Added', id: `${theId}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AssignAuthor");
@@ -89,6 +90,7 @@
                 ShowAssignedAuthors();
                 ShowAuthorsList();
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BookAuthor', action: '@DataActions.Deleted', id: `${id}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: UnassignAuthor");

@@ -234,24 +234,24 @@
                             AuthorID.Clear();
                             AuthorID.Append($"AuthorId{author.AuthorId.ToString()}");
 
-                            <tr id="@AuthorID.ToString()">
-                                <td>
-                                    <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
-                                </td>
-                                <td>
-                                    <div class="clearfix">
-                                        <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-                                        @author.AuthorName
-                                    </div>
-                                </td>
-                                <td class="hide-sm">@author.Born</td>
-                                <td class="hide-sm">@author.Died</td>
-                                <td class="hide-md">@author.Description</td>
-                                <td>
-                                    <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
-                                </td>
-                                <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
-                            </tr>
+                                <tr id="@AuthorID.ToString()">
+                                    <td>
+                                        <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
+                                    </td>
+                                    <td>
+                                        <div class="clearfix">
+                                            <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+                                            @author.AuthorName
+                                        </div>
+                                    </td>
+                                    <td class="hide-sm">@author.Born</td>
+                                    <td class="hide-sm">@author.Died</td>
+                                    <td class="hide-md">@author.Description</td>
+                                    <td>
+                                        <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
+                                    </td>
+                                    <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                                </tr>
                         }
                     }
                 }
@@ -270,8 +270,17 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.type) {
-                case '@DataItems.DataOwner':
-                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.DataOwner': location.reload(); break;
+                case '@DataItems.BookAuthor':
+                    let booksElem = $(`#AuthorId${data.id} td:nth-child(6)>a`)
+                    let numBooks = parseInt(booksElem.text(), 10)
+                    if (data.action == '@DataActions.Added') {
+                        booksElem.text(++numBooks)
+                    }
+                    else if (data.action == '@DataActions.Deleted') {
+                        booksElem.text(--numBooks)
+                    }
+                    break;
                 case '@DataItems.Author':
                     if (data.action == '@DataActions.Added') {
                         AddAuthor(data.id, data.owner);

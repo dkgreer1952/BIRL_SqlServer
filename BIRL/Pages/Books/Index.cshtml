@@ -230,102 +230,8 @@
             <use href="/lib/fonts/sprites/brands.svg#wikipedia-w"></use>
         </svg>
     </div>
-    <table class="table table-sm mx-auto book_headers mb-0">
+    <table id="tblHeader" class="table table-sm mx-auto book_headers mb-0">
         <thead>
-            @{
-                var d1 = new Dictionary<string, string> {
-            {"sortOrder", @Model.BookIDSort},
-            {"Search", @Model.Search},
-            {"SearchIn", @Model.SearchIn}
-            };
-                string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
-                string headerClass = Model.ShowColumnCounts ? "header-count" : "header-count-tp";
-            }
-
-            <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.BookID_Asc_Sort, BooksModel.ColSort.BookID_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Bookid)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.TitleSort;
-                }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Title_Asc_Sort, BooksModel.ColSort.Title_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Title)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.AuthorSort;
-                }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Author_Asc_Sort, BooksModel.ColSort.Author_Desc_Sort)>
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Authors)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.GenreSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Genre_Asc_Sort, BooksModel.ColSort.Genre_Desc_Sort) hide-md">
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Genres)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.PublishedSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Published_Asc_Sort, BooksModel.ColSort.Published_Desc_Sort) hide-md">
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.ListsSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Lists_Asc_Sort, BooksModel.ColSort.Lists_Desc_Sort) hide-sm">
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Numlists)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.HardcoverSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Hardcover_Asc_Sort, BooksModel.ColSort.Hardcover_Desc_Sort) hide-md">
-                    <div><span class="@headerClass">@Model.NumHardcover</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.PaperbackSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Paperback_Asc_Sort, BooksModel.ColSort.Paperback_Desc_Sort) hide-md">
-                    <div><span class="@headerClass">@Model.NumPaperback</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.KindleSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Kindle_Asc_Sort, BooksModel.ColSort.Kindle_Desc_Sort) hide-md">
-                    <div><span class="@headerClass">@Model.NumKindle</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.NookSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Nook_Asc_Sort, BooksModel.ColSort.Nook_Desc_Sort) hide-md">
-                    <div><span class="@headerClass">@Model.NumNook</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.AcquiredSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Acquired_Asc_Sort, BooksModel.ColSort.Acquired_Desc_Sort) hide-sm">
-                    <div><span class="@headerClass">@Model.NumAcquired</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.ReadSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Read_Asc_Sort, BooksModel.ColSort.Read_Desc_Sort) hide-md ">
-                    <div><span class="@headerClass">@Model.NumRead</span></div>
-                    <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
-                </th>
-                @{
-                    d1["sortOrder"] = @Model.RankSort;
-                }
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.Rank_Asc_Sort, BooksModel.ColSort.Rank_Desc_Sort) @rankclass">
-                    <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
-                </th>
-                <th></th>
-            </tr>
         </thead>
     </table>
 </div>
@@ -347,6 +253,7 @@
                     StringBuilder GenreId = new();
 
                     const string DateFormat = "MM/dd/yyyy";
+                    string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
 
                     foreach (var book in Model.books)
                     {
@@ -532,6 +439,7 @@
 
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip()
+            ShowHeaderRow()
         })
 
         bcDataChanged.onmessage = (messageEvent) => {
@@ -549,6 +457,7 @@
                     else if (data.action == '@DataActions.Deleted') {
                         DeleteBook(data.id, data.owner)
                     }
+                    ShowHeaderRow()
                     break;
                 case '@DataItems.Author':
                     if (data.action == '@DataActions.Updated') {
@@ -658,9 +567,9 @@
         }
 
         function applyFilter(id, owner) {
-            let search = $('#Search').val();
+            let search = encodeURIComponent('@Model.Search')
             return $.ajax({
-                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&aSearch=${search}`,
+                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`,
                 type: 'GET'
             });
         }
@@ -676,7 +585,7 @@
                         theTable.prepend(`<tr id='${rowid}'></tr>`)
                         const theRow = $(`#${rowid}`)
 
-                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
                     }
 
                 })
@@ -719,6 +628,11 @@
                 theRow.remove()
             }
 
+        }
+
+        function ShowHeaderRow() {
+            let search = encodeURIComponent('@Model.Search')
+            $('#tblHeader>thead').load(`?handler=BookHeaderRowPartial&owner=@Model.OwnerId&search=${search}&searchIn=@Model.SearchIn`)
         }
 
     </script>

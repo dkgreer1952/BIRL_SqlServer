@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Books;
 
+#region classes
 public class AuthorBooks
 {
     public AuthorBooks() { }
@@ -264,6 +265,19 @@ internal static class SortDir
     public static readonly string Desc = "DESC";
 }
 
+public class ColumnCounts
+{
+    public bool ShowColumnCounts { get; set; }
+    public int NumHardcover { get; set; }
+    public int NumPaperback { get; set; }
+    public int NumKindle { get; set; }
+    public int NumNook { get; set; }
+    public int NumAcquired { get; set; }
+    public int NumRead { get; set; }
+}
+
+#endregion
+
 public partial class BooksModel : BasePageModel
 {
     static public class ColSort
@@ -408,15 +422,7 @@ public partial class BooksModel : BasePageModel
         }
     }
     public FilterType CurrentFilter { get; set; }
-
-    public bool ShowColumnCounts { get; set; }
-
-    public int NumHardcover;
-    public int NumPaperback;
-    public int NumKindle;
-    public int NumNook;
-    public int NumAcquired;
-    public int NumRead;
+    public ColumnCounts columnCounts { get; set; } = new();
 
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
@@ -710,7 +716,7 @@ public partial class BooksModel : BasePageModel
                 sbFilter = new();
 
                 char[] separators = ['|', ';'];
-                string[] arFilters = Search.Split(separators, StringSplitOptions.TrimEntries);
+                string[] arFilters = Search.Split(separators);
 
                 foreach (string search in arFilters)
                 {
@@ -1073,8 +1079,6 @@ public partial class BooksModel : BasePageModel
 
             chkQueries = _options.QueryPopup;
 
-            ShowColumnCounts = _options.ShowColumnCounts;
-
         }
         catch (DbException ex)
         {
@@ -1106,18 +1110,6 @@ public partial class BooksModel : BasePageModel
             stopWatch.Stop();
 
             Debug.WriteLine($"Data load time (ms): {stopWatch.Elapsed.Milliseconds}");
-
-            //Get the column header counts
-
-            if (ShowColumnCounts)
-            {
-                NumHardcover = books.Count(b => b.Hardcover != null);
-                NumPaperback = books.Count(b => b.Paperback != null);
-                NumKindle = books.Count(b => b.Kindle != null);
-                NumNook = books.Count(b => b.Nook != null);
-                NumAcquired = books.Count(b => b.Acquired != null);
-                NumRead = books.Count(b => b.Read != null);
-            }
 
             if (!Listid.Equals(0))
             {
@@ -1176,6 +1168,31 @@ public partial class BooksModel : BasePageModel
         var genre = _context.Genres.Find(id, owner);
         return new JsonResult(genre.GenreName);
     }
+    public PartialViewResult OnGetBookHeaderRowPartial(string owner, string search, string searchIn)
+    {
+        OwnerId = owner;
+        Search = search;
+        SearchIn = searchIn;
+
+        SetFilter();
+
+        string sql = $"select * from BIRL_TITLESANDAUTHORS where {Query.cmd}";
+
+        SqlParameter[] Params = [.. Query.cmdParams];
+
+        var theBooks = _context.BirlTitlesAndAuthors.FromSqlRaw(sql, Params).AsNoTracking().ToArray();
+
+        columnCounts.ShowColumnCounts = _options.ShowColumnCounts;
+
+        columnCounts.NumHardcover = theBooks.Count(b => b.Hardcover != null);
+        columnCounts.NumPaperback = theBooks.Count(b => b.Paperback != null);
+        columnCounts.NumKindle = theBooks.Count(b => b.Kindle != null);
+        columnCounts.NumNook = theBooks.Count(b => b.Nook != null);
+        columnCounts.NumAcquired = theBooks.Count(b => b.Acquired != null);
+        columnCounts.NumRead = theBooks.Count(b => b.Read != null);
+
+        return Partial("_BookHeaderRowPartial", this);
+    }
 
     public PartialViewResult OnGetBookRowPartial(int id, string owner)
     {
@@ -1213,10 +1230,11 @@ public partial class BooksModel : BasePageModel
 
         return Partial("_BookRowPartial", this);
     }
-    public IActionResult OnGetApplyFilter(int Bookid, string owner, string aSearch)
+    public IActionResult OnGetApplyFilter(int Bookid, string owner, string search, string searchIn)
     {
         OwnerId = owner;
-        Search = aSearch;
+        Search = search;
+        SearchIn = searchIn;
 
         try
         {

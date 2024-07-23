@@ -758,7 +758,6 @@ public partial class BooksModel : BasePageModel
             }
 
             PageTitle = $"Search: {Search}";
-            SearchIn ??= "Author or Title";
             FilterDescription = $"{SearchIn} contains: {Search}";
 
         }

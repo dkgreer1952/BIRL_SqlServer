@@ -1136,6 +1136,15 @@ public partial class BooksModel : BasePageModel
 
         NumBooks = books?.Length ?? 0;
 
+        columnCounts.ShowColumnCounts = _options.ShowColumnCounts;
+
+        columnCounts.NumHardcover = books.Count(b => b.Hardcover != null);
+        columnCounts.NumPaperback = books.Count(b => b.Paperback != null);
+        columnCounts.NumKindle = books.Count(b => b.Kindle != null);
+        columnCounts.NumNook = books.Count(b => b.Nook != null);
+        columnCounts.NumAcquired = books.Count(b => b.Acquired != null);
+        columnCounts.NumRead = books.Count(b => b.Read != null);
+
         return Page();
 
         //end data fetch

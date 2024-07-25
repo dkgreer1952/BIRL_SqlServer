@@ -758,7 +758,7 @@ public partial class BooksModel : BasePageModel
             }
 
             PageTitle = $"Search: {Search}";
-            FilterDescription = $"{SearchIn} contains: {Search}";
+            FilterDescription = string.IsNullOrEmpty(SearchIn) ? $"Title or Author contains: {Search}" : $"{SearchIn} contains: {Search}";
 
         }
         else if (AuthorID != 0) //Default routing parameter value

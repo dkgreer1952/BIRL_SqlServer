@@ -114,7 +114,11 @@ public class AddModel : BaseBooksPageModel
 
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Added, Id = Book.BookId, Owner = Book.OwnerId });
+        int idx = Book.Title.IndexOf('\n');
+
+        string title = idx == -1 ? Book.Title : Book.Title.Substring(0, idx - 1);
+
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Added, Id = Book.BookId, Owner = Book.OwnerId, Message = title });
     }
 }
 

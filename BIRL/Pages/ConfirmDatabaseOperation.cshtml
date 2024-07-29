@@ -1,13 +1,28 @@
-﻿@page "{Item}/{Action}/{Id?}/{Owner?}"
+﻿@page "{Item}/{Action}/{Id?}/{Owner?}/{Message?}"
 @{
     ViewData["Title"] = "Confirmed";
     var Item = RouteData.Values["Item"];
     var Action = RouteData.Values["Action"];
     var Id = RouteData.Values["Id"];
     var Owner = RouteData.Values["Owner"];
+    var Message = RouteData.Values["Message"];
 }
 <div>
-    <h2 class="text-center">@Item id @Id @Action</h2>
+    @{
+        if (Item.ToString() == DataItems.Book)
+        {
+            <h2 class="text-center">@Message @Action</h2>
+        }
+        else
+        {
+            <h2 class="text-center">@Item id @Id @Action</h2>
+            if (Message is not null)
+            {
+                <h3 class="text-center">@Message</h3>
+            }
+        }
+    }
+</div>
 </div>
 @section Scripts {
     <script>

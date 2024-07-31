@@ -1,4 +1,5 @@
 using BIRL.Pages.Authors;
+using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Genres;
 using Microsoft.Data.SqlClient;
@@ -1095,7 +1096,7 @@ public static class Export
         return outstream;
 
     }
-    public static MemoryStream ExportExcel(List[] booklists, string Header, string user = "BIRL")
+    public static MemoryStream ExportExcel(BooklistItem[] booklists, string Header, string user = "BIRL")
     {
         if (booklists is null || booklists.Length == 0)
         {
@@ -1169,11 +1170,11 @@ public static class Export
             IRow row = excelSheet.CreateRow(r);
 
             ICell ListIDCell = row.CreateCell(0);
-            ListIDCell.SetCellValue(item.ListId);
+            ListIDCell.SetCellValue(item.Listid);
             ListIDCell.CellStyle = rightStyle;
 
             ICell ListNameCell = row.CreateCell(1);
-            ListNameCell.SetCellValue(item.ListName);
+            ListNameCell.SetCellValue(item.Listname);
             ListNameCell.CellStyle = VertStyle;
 
             ICell DescriptionCell = row.CreateCell(2);
@@ -1185,11 +1186,11 @@ public static class Export
             StatusCell.CellStyle = centerStyle;
 
             ICell BooksCell = row.CreateCell(4);
-            BooksCell.SetCellValue((int)item.BooksListsLinks.Count);
+            BooksCell.SetCellValue((int)item.NumBooks);
             BooksCell.CellStyle = rightStyle;
 
             ICell UrlCell = row.CreateCell(5);
-            UrlCell.SetCellValue(item.ListUrl);
+            UrlCell.SetCellValue(item.Listurl);
             UrlCell.CellStyle = VertStyle;
 
             r++;
@@ -1223,7 +1224,7 @@ public static class Export
         return outstream;
 
     }
-    public static MemoryStream ExportExcel(GenreReport[] genres, string Header, string user = "BIRL")
+    public static MemoryStream ExportExcel(GenreItem[] genres, string Header, string user = "BIRL")
     {
         if (genres is null || genres.Length == 0)
         {

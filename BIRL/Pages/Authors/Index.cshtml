@@ -271,7 +271,7 @@
             const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner': location.reload(); break;
-                case '@DataItems.BookAuthor':
+                case '@DataItems.BookAuthorLink':
                     let booksElem = $(`#AuthorId${data.id} td:nth-child(6)>a`)
                     let numBooks = parseInt(booksElem.text(), 10)
                     if (data.action == '@DataActions.Added') {

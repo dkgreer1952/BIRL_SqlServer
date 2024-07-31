@@ -134,26 +134,26 @@
 
                         foreach (var booklist in Model.booklists)
                         {
-                            dBooklist["Listid"] = booklist.ListId.ToString();
-                            dBooklist["OwnerId"] = booklist.OwnerId;
+                            dBooklist["Listid"] = booklist.Listid.ToString();
+                            dBooklist["OwnerId"] = booklist.Ownerid;
 
-                            dBook["OwnerId"] = booklist.OwnerId;
-                            dBook["Listid"] = booklist.ListId.ToString();
+                            dBook["OwnerId"] = booklist.Ownerid;
+                            dBook["Listid"] = booklist.Listid.ToString();
 
                             ListId.Clear();
-                            ListId.Append($"ListID{booklist.ListId.ToString()}");
+                            ListId.Append($"ListID{booklist.Listid.ToString()}");
 
                             <tr id="@ListId.ToString()">
                                 <td>
-                                    <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@booklist.ListId</a>
+                                    <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@booklist.Listid</a>
                                 </td>
-                                <td>@booklist.ListName</td>
+                                <td>@booklist.Listname</td>
                                 <td>
-                                    <a href="@booklist.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
+                                    <a href="@booklist.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
                                 </td>
                                 <td class="hide-sm">@booklist.Status</td>
                                 <td>
-                                    <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.BooksListsLinks.Count</a>
+                                    <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                                 </td>
                                 <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
                             </tr>
@@ -171,8 +171,17 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.type) {
-                case '@DataItems.DataOwner':
-                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.DataOwner': location.reload(); break;
+                case '@DataItems.BooklistLink':
+                    let booksElem = $(`#ListID${data.id} td:nth-child(5)>a`)
+                    let numBooks = parseInt(booksElem.text(), 10)
+                    if (data.action == '@DataActions.Added') {
+                        booksElem.text(++numBooks)
+                    }
+                    else if (data.action == '@DataActions.Deleted') {
+                        booksElem.text(--numBooks)
+                    }
+                    break;
                 case '@DataItems.Booklist':
                     if (data.action == '@DataActions.Added') {
                         AddBooklist(data.id, data.owner);
@@ -208,12 +217,10 @@
         }
 
         function UpdateBooklist(id, owner) {
-            console.log(`UpdateBooklist: id ${id} owner ${owner}`)
             let rowid = `ListID${id}`
             const theRow = $(`#${rowid}`)
 
             if (theRow.length > 0) {
-                console.log('Booklist row found')
                 theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
             }
         }

@@ -72,7 +72,7 @@
                 ShowAuthorsList();
                 $('#AuthorPattern').val('');
                 setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BookAuthor', action: '@DataActions.Added', id: `${theId}`, owner: '@Model.Book.OwnerId' });
+                bcDataChanged.postMessage({ type: '@DataItems.BookAuthorLink', action: '@DataActions.Added', id: `${theId}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AssignAuthor");
@@ -90,7 +90,7 @@
                 ShowAssignedAuthors();
                 ShowAuthorsList();
                 setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BookAuthor', action: '@DataActions.Deleted', id: `${id}`, owner: '@Model.Book.OwnerId' });
+                bcDataChanged.postMessage({ type: '@DataItems.BookAuthorLink', action: '@DataActions.Deleted', id: `${id}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: UnassignAuthor");
@@ -127,6 +127,7 @@
                 ShowAssignedLists();
                 ShowListsList();
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BooklistLink', action: '@DataActions.Added', id: `${theId}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AssignList");
@@ -144,6 +145,7 @@
                 ShowAssignedLists();
                 ShowListsList();
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BooklistLink', action: '@DataActions.Deleted', id: `${id}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: UnassignList");
@@ -201,6 +203,7 @@
                 ShowAssignedGenres();
                 ShowGenresList();
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BookGenreLink', action: '@DataActions.Added', id: `${theId}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AssignGenre");
@@ -218,6 +221,7 @@
                 ShowAssignedGenres();
                 ShowGenresList();
                 setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BookGenreLink', action: '@DataActions.Deleted', id: `${id}`, owner: '@Model.Book.OwnerId' });
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: UnassignGenre");

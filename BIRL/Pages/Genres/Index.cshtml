@@ -147,8 +147,17 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.type) {
-                case '@DataItems.DataOwner':
-                case '@DataItems.Book': location.reload(); break;
+                case '@DataItems.DataOwner': location.reload(); break;
+                case '@DataItems.BookGenreLink':
+                    let booksElem = $(`#GenreId${data.id} td:nth-child(3)>a`)
+                    let numBooks = parseInt(booksElem.text(), 10)
+                    if (data.action == '@DataActions.Added') {
+                        booksElem.text(++numBooks)
+                    }
+                    else if (data.action == '@DataActions.Deleted') {
+                        booksElem.text(--numBooks)
+                    }
+                    break;
                 case '@DataItems.Genre':
                     if (data.action == '@DataActions.Added') {
                         AddGenre(data.id, data.owner);

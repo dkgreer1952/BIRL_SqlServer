@@ -1,29 +1,29 @@
-﻿@model List
+﻿@model BooklistItem
 @{
     var dBooklist = new Dictionary<string, string> {
-            {"OwnerId", Model.OwnerId },
-            {"Listid", Model.ListId.ToString()}
+            {"OwnerId", Model.Ownerid },
+            {"Listid", Model.Listid.ToString()}
             };
 
     var dBook = new Dictionary<string, string> {
-            {"OwnerId", Model.OwnerId },
+            {"OwnerId", Model.Ownerid },
             {"AuthorId", ""},
             {"Genre", "" },
-            {"Listid", Model.ListId.ToString() }
+            {"Listid", Model.Listid.ToString() }
             };
 
-    string ListId = "ListId" + Model.ListId.ToString();
+    string ListId = "ListId" + Model.Listid.ToString();
 
     <td>
-        <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@Model.ListId</a>
+        <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@Model.Listid</a>
     </td>
-    <td>@Model.ListName</td>
+    <td>@Model.Listname</td>
     <td>
-        <a href="@Model.ListUrl" rel="noreferrer nofollow noopener external" target="_blank">@Model.Description</a>
+        <a href="@Model.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@Model.Description</a>
     </td>
     <td class="hide-sm">@Model.Status</td>
     <td>
-        <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.BooksListsLinks.Count</a>
+        <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.NumBooks</a>
     </td>
     <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
 }

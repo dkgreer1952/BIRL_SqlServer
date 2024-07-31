@@ -14,7 +14,9 @@ public static class DataItems
     public const string Genre = "Genre";
     public const string Configuration = "Configuration";
     public const string FilterGroup = "FilterGroup";
-    public const string BookAuthor = "BookAuthor";
+    public const string BookAuthorLink = "BookAuthorLink";
+    public const string BooklistLink = "BooklistLink";
+    public const string BookGenreLink = "BookGenreLink";
 }
 public static class DataActions
 {

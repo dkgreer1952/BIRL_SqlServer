@@ -2,7 +2,7 @@ using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Genres;
 
-public class GenreReport
+public class GenreItem
 {
     public int GenreId { get; set; }
     public string GenreName { get; set; }
@@ -33,14 +33,14 @@ public class IndexModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public GenreReport[] genres;
-    public GenreReport genre;
+    public GenreItem[] genres;
+    public GenreItem genre;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<GenreReport> qryGenreReport = from g in _context.Genres
+        IQueryable<GenreItem> qryGenre = from g in _context.Genres
                                                  .Include(g => g.BooksGenreLinks)
                                                  orderby g.GenreName, g.OwnerId
-                                                 select new GenreReport
+                                                 select new GenreItem
                                                  {
                                                      GenreId = g.GenreId,
                                                      GenreName = g.GenreName,
@@ -50,7 +50,7 @@ public class IndexModel : BasePageModel
 
         if (!DataOwner.Equals("All"))
         {
-            qryGenreReport = qryGenreReport.Where(g => g.OwnerId.Equals(DataOwner));
+            qryGenre = qryGenre.Where(g => g.OwnerId.Equals(DataOwner));
         }
 
         if (!string.IsNullOrEmpty(sortOrder))
@@ -62,25 +62,25 @@ public class IndexModel : BasePageModel
             GenreNameSort = sortOrder == ColSort.GenreName_Asc_Sort ? ColSort.GenreName_Desc_Sort : ColSort.GenreName_Asc_Sort;
             NumBooksSort = sortOrder == ColSort.NumBooks_Asc_Sort ? ColSort.NumBooks_Desc_Sort : ColSort.NumBooks_Asc_Sort;
 
-            qryGenreReport = sortOrder switch
+            qryGenre = sortOrder switch
             {
-                ColSort.GenreId_Asc_Sort => qryGenreReport.OrderBy(l => l.GenreId),
-                ColSort.GenreId_Desc_Sort => qryGenreReport.OrderByDescending(l => l.GenreId),
-                ColSort.GenreName_Asc_Sort => qryGenreReport.OrderBy(l => l.GenreName),
-                ColSort.GenreName_Desc_Sort => qryGenreReport.OrderByDescending(l => l.GenreName),
-                ColSort.NumBooks_Asc_Sort => qryGenreReport.OrderBy(l => l.NumBooks),
-                ColSort.NumBooks_Desc_Sort => qryGenreReport.OrderByDescending(l => l.NumBooks),
+                ColSort.GenreId_Asc_Sort => qryGenre.OrderBy(l => l.GenreId),
+                ColSort.GenreId_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreId),
+                ColSort.GenreName_Asc_Sort => qryGenre.OrderBy(l => l.GenreName),
+                ColSort.GenreName_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreName),
+                ColSort.NumBooks_Asc_Sort => qryGenre.OrderBy(l => l.NumBooks),
+                ColSort.NumBooks_Desc_Sort => qryGenre.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
             };
         }
 
-        if (qryGenreReport is null)
+        if (qryGenre is null)
         {
             return NotFound();
         }
 
 
-        genres = await qryGenreReport.AsNoTracking().ToArrayAsync();
+        genres = await qryGenre.AsNoTracking().ToArrayAsync();
 
         NumGenres = genres.Length;
 
@@ -88,11 +88,11 @@ public class IndexModel : BasePageModel
     }
     public PartialViewResult OnGetGenreRowPartial(int id, string owner)
     {
-        IQueryable<GenreReport> qryGenreReport = from g in _context.Genres
+        IQueryable<GenreItem> qryGenre = from g in _context.Genres
                                                  .Where(g => g.GenreId == id && g.OwnerId == owner)
                                                  .Include(g => g.BooksGenreLinks)
                                                  orderby g.GenreName, g.OwnerId
-                                                 select new GenreReport
+                                                 select new GenreItem
                                                  {
                                                      GenreId = g.GenreId,
                                                      GenreName = g.GenreName,
@@ -100,7 +100,7 @@ public class IndexModel : BasePageModel
                                                      NumBooks = g.BooksGenreLinks.Count
                                                  };
 
-        genre = qryGenreReport.AsNoTracking().FirstOrDefault();
+        genre = qryGenre.AsNoTracking().FirstOrDefault();
 
         return Partial("_GenreRowPartial", genre);
     }

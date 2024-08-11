@@ -9,6 +9,7 @@ public partial class Filters
     public int GroupId { get; set; }
 
     [Display(Name = "Order")]
+    [Range(1, int.MaxValue)]
     public int SortOrder { get; set; }
 
     [Required]

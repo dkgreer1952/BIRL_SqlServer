@@ -177,15 +177,15 @@
                     @{
                         if (!string.IsNullOrEmpty(Model.FilterDescription))
                         {
-                                    <span class="badge text-bg-info rounded-pill mt-1">@Model.FilterDescription</span>
+                            <span class="badge text-bg-info rounded-pill mt-1 d-inline-block text-truncate" style="max-width:99%;">@Model.FilterDescription</span>
                         }
                         else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
                         {
-                                    <span>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
+                            <span class="d-inline-block text-truncate" style="max-width:99%;">@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</span>
                         }
                         else
                         {
-                                    <span>@Model.CurrentFilter.FilterName</span>
+                            <span class="d-inline-block text-truncate" style="max-width:99%;">@Model.CurrentFilter.FilterName</span>
                         }
                     }
                 </td>

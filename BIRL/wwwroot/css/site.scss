@@ -20,11 +20,9 @@
     }
 
     .dropdown-item {
-        color: var(--bs-light);
         background-color: var(--bs-primary);
 
         &:hover {
-            color: var(--bs-primary);
             background-color: var(--bs-light);
         }
     }
@@ -166,6 +164,10 @@
     }
 }
 
+.vr {
+    background-color: var(--bs-navbar-color);
+    opacity: 1;
+}
 
 textarea::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);

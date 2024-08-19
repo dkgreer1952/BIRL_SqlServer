@@ -7,7 +7,8 @@ public enum RefDataType
 {
     Authors,
     Genres,
-    Lists
+    Lists,
+    Description
 }
 
 public class BooksWithoutModel : BasePageModel
@@ -33,6 +34,7 @@ public class BooksWithoutModel : BasePageModel
             RefDataType.Authors => qry.Where(a => a.BooksAuthorsLinks.Count == 0),
             RefDataType.Genres => qry.Where(g => g.BooksGenreLinks.Count == 0),
             RefDataType.Lists => qry.Where(l => l.BooksListsLinks.Count == 0),
+            RefDataType.Description => qry.Where(d => d.Description == null),
             _ => throw new ArgumentException("Invalid type", nameof(refDataType))
         };
 

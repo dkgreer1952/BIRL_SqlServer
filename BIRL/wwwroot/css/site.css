@@ -14,9 +14,11 @@
   background-color: var(--bs-primary);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item {
+  color: var(--bs-light);
   background-color: var(--bs-primary);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .dropdown-item:hover {
+  color: var(--bs-primary);
   background-color: var(--bs-light);
 }
 [data-bs-theme]:not([data-bs-theme=dark]) .accordion {

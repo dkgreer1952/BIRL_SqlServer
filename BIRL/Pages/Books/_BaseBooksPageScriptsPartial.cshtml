@@ -26,6 +26,22 @@
 
         })
 
+        $('#filterlists').keydown(function (e) {
+            if (e.key === 'Enter') {
+                $('#SelectedListId').focus()
+                return false
+            }
+
+        })
+
+        $('#filtergenres').keydown(function (e) {
+            if (e.key === 'Enter') {
+                $('#SelectedGenreId').focus()
+                return false
+            }
+
+        })
+
         ShowAssignedAuthors()
         ShowAssignedLists()
         ShowListsList()
@@ -291,6 +307,38 @@
                 console.log("Error calling: AuthorLastName");
             });
 
+    }
+
+    function filterLists() {
+        var input, filter, select, options, i;
+        input = document.getElementById("filterlists");
+        filter = input.value.toUpperCase();
+        select = document.getElementById("SelectedListId");
+        options = select.getElementsByTagName("option");
+
+        for (i = 0; i < options.length; i++) {
+            if (options[i].text.toUpperCase().indexOf(filter) > -1) {
+                options[i].style.display = "";
+            } else {
+                options[i].style.display = "none";
+            }
+        }
+    }
+
+    function filterGenres() {
+        var input, filter, select, options, i;
+        input = document.getElementById("filtergenres");
+        filter = input.value.toUpperCase();
+        select = document.getElementById("SelectedGenreId");
+        options = select.getElementsByTagName("option");
+
+        for (i = 0; i < options.length; i++) {
+            if (options[i].text.toUpperCase().indexOf(filter) > -1) {
+                options[i].style.display = "";
+            } else {
+                options[i].style.display = "none";
+            }
+        }
     }
 
 </script>

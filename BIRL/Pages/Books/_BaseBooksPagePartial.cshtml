@@ -16,8 +16,8 @@
         <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists"  />
         <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
         <div class="fixed-headers">
-            <button type="submit" onclick="Save();" asp-page-handler="Save" tabindex="21" class="btn btn-primary btn-save btn-sm rounded">Save</button>
-            <button type="button" onclick="Cancel();" tabindex="22" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" onclick="Save();" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
+            <button type="button" onclick="Cancel();" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
             @if ((string)ViewData["Mode"] == "Edit")
             {
                 <div class="record-date">
@@ -139,10 +139,10 @@
                                 </td>
                                 <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
-                                        <input id="AuthorPattern" aria-label="Author search pattern" autocomplete="off" type="search" style="flex:0 18em;" tabindex="13" class="form-control" />
-                                        <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton" onclick="ShowAuthorsList()" tabindex="14" title="Search authors"><i class="fa-solid fa-search"></i></span>
+                                        <input id="AuthorPattern" onblur="ShowAuthorsList()" aria-label="Author search pattern" autocomplete="off" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
+                                        <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton"  tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
                                     </div>
-                                    <span id=AuthorsPlaceholder></span>
+                                    <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
                                 </td>
                             </tr>
                         </table>
@@ -173,7 +173,10 @@
                             </tr>
                             <tr>
                                 <td id="assignedLists_placeholder" class="assigned"></td>
-                                <td id ="ListsPlaceholder" class="unassigned"></td>
+                                <td>
+                                    <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="16" aria-label="Filter Lists" />
+                                    <span id="ListsPlaceholder" class="unassigned"></span>
+                                </td>
                             </tr>
                         </table>
                         <table cellpadding="3" class="book-info mx-auto">
@@ -183,7 +186,10 @@
                             </tr>
                             <tr>
                                 <td id="assignedGenres_placeholder" class="assigned"></td>
-                                <td id="GenresPlaceholder" class="unassigned"></td>
+                                <td>
+                                    <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="18" aria-label="Filter Genres" />
+                                    <span id="GenresPlaceholder" class="unassigned"></span>
+                                </td>
                             </tr>
                         </table>
                     </div>
@@ -262,11 +268,11 @@
             }
         }
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Description" oninput="setDirty();" style="height:150px;" tabindex="19" class="@elementclass"></textarea>
+            <textarea asp-for="Book.Description" oninput="setDirty();" style="height:150px;" tabindex="20" class="@elementclass"></textarea>
             <label asp-for="Book.Description" class="@labelclass"></label>
         </div>
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Comments" oninput="setDirty();" style="height:50px;" tabindex="20" class="@elementclass"></textarea>
+            <textarea asp-for="Book.Comments" oninput="setDirty();" style="height:50px;" tabindex="21" class="@elementclass"></textarea>
             <label asp-for="Book.Comments" class="@labelclass"></label>
         </div>
     </form>

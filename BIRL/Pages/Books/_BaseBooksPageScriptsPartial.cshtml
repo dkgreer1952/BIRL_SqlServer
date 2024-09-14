@@ -19,8 +19,8 @@
         }
 
         $('#AuthorPattern').keydown(function (e) {
-            if (e.key === 'Enter') {
-                $('#SelectedAuthorId').focus()
+            if (e.key === 'Enter' || e.key === 'Tab') {
+                $('#btnSearchAuthors').click()
                 return false
             }
 

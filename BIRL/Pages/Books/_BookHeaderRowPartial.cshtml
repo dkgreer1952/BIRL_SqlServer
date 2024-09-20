@@ -6,7 +6,7 @@
             {"SearchIn", @Model.SearchIn}
             };
     string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
-    string headerClass = Model.columnCounts.ShowColumnCounts ? "header-count" : "header-count-tp";
+    string headerClass = Model.columnCounts.ShowColumnCounts ? "header-count" : "header-count invisible";
 
     <tr>
         <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.ColSort.BookID_Asc_Sort, BooksModel.ColSort.BookID_Desc_Sort)>

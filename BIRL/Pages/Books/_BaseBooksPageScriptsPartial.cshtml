@@ -4,9 +4,9 @@
     bcDataChanged.onmessage = (messageEvent) => {
         const data = messageEvent.data
         switch (data.type) {
-            case '@DataItems.Author': RefreshAuthors(); break;
-            case '@DataItems.Booklist': RefreshLists(); break;
-            case '@DataItems.Genre': RefreshGenres(); break;
+            case '@DataItems.Author': RefreshAuthors(data.action); break;
+            case '@DataItems.Booklist': RefreshLists(data.action); break;
+            case '@DataItems.Genre': RefreshGenres(data.action); break;
             default:
         };
     }
@@ -113,7 +113,7 @@
             });
     }
 
-    function RefreshAuthors() {
+    function RefreshAuthors(action) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         $.ajax({
             url: `?handler=RefreshAssignedAuthors&jsonAssignedAuthors=${jsonAuthors}`,
@@ -121,10 +121,10 @@
         })
             .done(function (data) {
                 $('#jsonAssignedAuthors').val(data);
-                ShowAssignedAuthors();
-                if ($('#SelectedAuthorId').length) {
-                    ShowAuthorsList();
+                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                    ShowAssignedAuthors();
                 }
+                ShowAuthorsList();
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: RefreshAssignedAuthors");
@@ -191,7 +191,7 @@
             });
     }
 
-    function RefreshLists() {
+    function RefreshLists(action) {
         let jsonLists = $('#jsonAssignedLists').val();
         $.ajax({
             url: `?handler=RefreshAssignedLists&jsonAssignedLists=${jsonLists}`,
@@ -199,7 +199,9 @@
         })
             .done(function (data) {
                 $('#jsonAssignedLists').val(data);
-                ShowAssignedLists();
+                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                    ShowAssignedLists();
+                }
                 ShowListsList();
             })
             .fail(function (jqXHR, textStatus, errorThrown) {
@@ -244,7 +246,7 @@
             });
     }
 
-    function RefreshGenres() {
+    function RefreshGenres(action) {
         let jsonGenres = $('#jsonAssignedGenres').val();
         $.ajax({
             url: `?handler=RefreshAssignedGenres&jsonAssignedGenres=${jsonGenres}`,
@@ -252,7 +254,9 @@
         })
             .done(function (data) {
                 $('#jsonAssignedGenres').val(data);
-                ShowAssignedGenres();
+                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                    ShowAssignedGenres();
+                }
                 ShowGenresList();
             })
             .fail(function (jqXHR, textStatus, errorThrown) {

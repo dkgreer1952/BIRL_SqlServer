@@ -3,36 +3,30 @@
     ViewData["Title"] = "Confirmed";
     var Item = RouteData.Values["Item"];
     var Action = RouteData.Values["Action"];
-    var Id = RouteData.Values["Id"];
+    var Id = RouteData.Values["Id"] == null ? string.Empty : "Id " + RouteData.Values["Id"].ToString();
     var Owner = RouteData.Values["Owner"];
     var Message = RouteData.Values["Message"];
 }
 <div>
     @{
-        if (Item.ToString() == DataItems.Book)
-        {
-            <h2 class="text-center">@Message @Action</h2>
-        }
-        else
-        {
-            <h2 class="text-center">@Item id @Id @Action</h2>
-            if (Message is not null)
+        <div class="alert alert-success fs-4 text-center" role="alert">
+            @Item @Id @Action
+            @if (@Message != null)
             {
-                <h3 class="text-center">@Message</h3>
+                <div class="text-center">@Message</div>
             }
-        }
+        </div>
     }
 </div>
-</div>
 @section Scripts {
-    <script>
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        <script>
+            let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-        $(function () {
-            bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
+            $(function () {
+                bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
 
-            setTimeout(function () { window.close(); }, 1000);
-        });
+                setTimeout(function () { window.close(); }, 1000);
+            });
 
-    </script>
-}
+        </script>
+        }

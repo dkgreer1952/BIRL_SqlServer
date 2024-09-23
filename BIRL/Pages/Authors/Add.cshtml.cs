@@ -52,7 +52,7 @@ public class AddModel : BaseAuthorsPageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Author, Action = DataActions.Added, Id = Author.AuthorId, Owner = Author.OwnerId });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Author, Action = DataActions.Added, Id = Author.AuthorId, Owner = Author.OwnerId, Message = Author.AuthorName });
 
     }
 }

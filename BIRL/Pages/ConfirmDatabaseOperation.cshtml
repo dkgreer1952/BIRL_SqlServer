@@ -3,7 +3,7 @@
     ViewData["Title"] = "Confirmed";
     var Item = RouteData.Values["Item"];
     var Action = RouteData.Values["Action"];
-    var Id = RouteData.Values["Id"] == null ? string.Empty : "Id " + RouteData.Values["Id"].ToString();
+    var Id = RouteData.Values["Id"];
     var Owner = RouteData.Values["Owner"];
     var Message = RouteData.Values["Message"];
 }

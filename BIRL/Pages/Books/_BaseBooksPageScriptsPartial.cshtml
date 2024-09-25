@@ -321,7 +321,7 @@
         options = select.getElementsByTagName("option");
 
         for (i = 0; i < options.length; i++) {
-            if (options[i].text.toUpperCase().indexOf(filter) > -1) {
+            if (options[i].text.toUpperCase().startsWith(filter)) {
                 options[i].style.display = "";
             } else {
                 options[i].style.display = "none";
@@ -337,7 +337,7 @@
         options = select.getElementsByTagName("option");
 
         for (i = 0; i < options.length; i++) {
-            if (options[i].text.toUpperCase().indexOf(filter) > -1) {
+            if (options[i].text.toUpperCase().startsWith(filter)) {
                 options[i].style.display = "";
             } else {
                 options[i].style.display = "none";

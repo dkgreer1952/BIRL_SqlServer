@@ -34,22 +34,20 @@ public class DeleteModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        string genreName = genre.GenreName;
 
-        if (string.IsNullOrEmpty(genreName) || string.IsNullOrEmpty(genre.OwnerId))
-        {
-            ReportError("No genre name or OwnerId passed");
-            return Page();
-        }
-
-        if ((genre = await _context.Genres.FindAsync(genre.GenreId, genre.OwnerId)) is not null)
+        try
         {
             _context.Genres.Remove(genre);
             await _context.SaveChangesAsync();
         }
-        else
+        catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ReportError($"Genre: {genreName} was deleted by another process.");
+            ReportError($"Genre with Id: {genre.GenreId} already deleted", exConcurrency.Message);
+            return Page();
+        }
+        catch (Exception ex)
+        {
+            ReportError(ex.Message, ex.StackTrace);
             return Page();
         }
 

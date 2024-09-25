@@ -34,14 +34,19 @@ public class DeleteModel : BasePageModel
     }
     public async Task<IActionResult> OnPostAsync()
     {
-        if (await _context.Lists.AnyAsync(l => l.OwnerId.Equals(booklist.OwnerId) && l.ListId == booklist.ListId))
+        try
         {
             _context.Lists.Remove(booklist);
             await _context.SaveChangesAsync();
         }
-        else
+        catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ReportError($"Booklist: {booklist.ListName} was deleted by another process.");
+            ReportError($"Booklist with Id: {booklist.ListId} already deleted", exConcurrency.Message);
+            return Page();
+        }
+        catch (Exception ex)
+        {
+            ReportError(ex.Message, ex.StackTrace);
             return Page();
         }
 

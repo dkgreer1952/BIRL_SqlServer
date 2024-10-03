@@ -133,7 +133,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(Uri.UnescapeDataString(jsonAssignedAuthors));
 
-        AssignedLists = string.IsNullOrEmpty(jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(Uri.UnescapeDataString(jsonAssignedLists));
+        AssignedLists = string.IsNullOrEmpty(jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
 
         AssignedGenres = string.IsNullOrEmpty(jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(Uri.UnescapeDataString(jsonAssignedGenres));
 
@@ -254,19 +254,26 @@ public partial class BaseBooksPageModel : BasePageModel
     #endregion
 
     #region Lists
-    public PartialViewResult OnGetListsPartial()
+
+    public class JsonAssignedLists
+    {
+        public string jsonAssignedLists { get; set; }
+        public int id { get; set; }
+        public int rank { get; set; }
+    }
+    public PartialViewResult OnPostListsPartial([FromBody] JsonAssignedLists theData)
     {
         //Refresh booklists droplist
         List<int> assignedListIds = [];
 
-        if (!string.IsNullOrEmpty(jsonAssignedLists))
+        if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
-            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
             assignedListIds = AssignedLists.Select(l => l.Listid).ToList();
         }
 
         IQueryable<List> qryUnassignedLists = from l in _context.Lists.AsNoTracking()
-                                              where l.OwnerId.Equals(Book.OwnerId)
+                                              where l.OwnerId.Equals(DataOwner)
                                               orderby l.ListName
                                               select l;
 
@@ -281,34 +288,34 @@ public partial class BaseBooksPageModel : BasePageModel
 
         return Partial("_ListsPartial", this);
     }
-    public PartialViewResult OnGetAssignedListsPartial()
+    public PartialViewResult OnPostAssignedListsPartial([FromBody] JsonAssignedLists theData)
     {
-        if (!string.IsNullOrEmpty(jsonAssignedLists))
+        if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
-            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
         }
 
         return Partial("_AssignedListsPartial", this);
     }
 
-    public IActionResult OnGetAssignList(int id)
+    public IActionResult OnPostAssignList([FromBody] JsonAssignedLists theData)
     {
-        if (!string.IsNullOrEmpty(jsonAssignedLists))
+        if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
-            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
         }
         else
         {
             AssignedLists = [];
         }
 
-        if (_context.Lists.Find(id, Book.OwnerId) is List theList)
+        if (_context.Lists.Find(theData.id, DataOwner) is List theList)
         {
             AssignedLists.Add(new(theList, null, true, true));
 
             AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
 
-            jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+            jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
         }
         else
         {
@@ -318,46 +325,46 @@ public partial class BaseBooksPageModel : BasePageModel
         return new JsonResult(jsonAssignedLists);
 
     }
-    public IActionResult OnGetUnassignList(int id)
+    public IActionResult OnPostUnassignList([FromBody] JsonAssignedLists theData)
     {
-        if (!string.IsNullOrEmpty(jsonAssignedLists))
+        if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
-            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
         }
         else
         {
             AssignedLists = [];
         }
 
-        AssignedLists.Remove(AssignedLists.Find(l => l.Listid.Equals(id)));
+        AssignedLists.Remove(AssignedLists.Find(l => l.Listid.Equals(theData.id)));
 
-        jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
 
         return new JsonResult(jsonAssignedLists);
     }
-    public IActionResult OnGetRankChanged(int id, int rank)
+    public IActionResult OnPostRankChanged([FromBody] JsonAssignedLists theData)
     {
-        if (!string.IsNullOrEmpty(jsonAssignedLists))
+        if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
-            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+            AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
         }
         else
         {
             AssignedLists = [];
         }
 
-        if (AssignedLists.Find(l => l.Listid == id) is Booklist theList)
+        if (AssignedLists.Find(l => l.Listid == theData.id) is Booklist theList)
         {
-            theList.Rank = rank == 0 ? null : rank;
+            theList.Rank = theData.rank == 0 ? null : theData.rank;
             theList.FocusMe = false;
-            jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+            jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
         }
 
         return new JsonResult(jsonAssignedLists);
     }
-    public IActionResult OnGetRefreshAssignedLists()
+    public IActionResult OnPostRefreshAssignedLists([FromBody] JsonAssignedLists theData)
     {
-        AssignedLists = string.IsNullOrEmpty(jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(Uri.UnescapeDataString(jsonAssignedLists));
+        AssignedLists = string.IsNullOrEmpty(theData.jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
 
         for (int i = 0; i < AssignedLists.Count; i++)
         {
@@ -372,7 +379,7 @@ public partial class BaseBooksPageModel : BasePageModel
             }
         }
 
-        jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
 
         return new JsonResult(jsonAssignedLists);
     }

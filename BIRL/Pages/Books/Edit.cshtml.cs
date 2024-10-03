@@ -27,7 +27,7 @@ public class EditModel : BaseBooksPageModel
 
         AssignedLists = await qryAssignedLists.ToListAsync();
 
-        jsonAssignedLists = Uri.EscapeDataString(JsonSerializer.Serialize(AssignedLists));
+        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
 
         var qryAssignedGenres = from g in _context.BooksGenreLinks
                                   .Include(g => g.Genre).AsNoTracking()

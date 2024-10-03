@@ -43,7 +43,6 @@
         })
 
         ShowAssignedAuthors()
-        ShowAssignedLists()
         ShowListsList()
         ShowAssignedGenres()
         ShowGenresList()
@@ -134,9 +133,17 @@
     function AssignList() {
         let theId = $('#SelectedListId').val();
         let jsonLists = $('#jsonAssignedLists').val();
+        let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0 }
+
         $.ajax({
-            url: `?handler=AssignList&id=${theId}&OwnerId=@Model.Book.OwnerId&jsonAssignedLists=${jsonLists}`,
-            type: 'GET'
+            url: `?handler=AssignList`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
         })
             .done(function (data) {
                 $('#jsonAssignedLists').val(data);
@@ -152,9 +159,17 @@
 
     function UnassignList(id) {
         let jsonLists = $('#jsonAssignedLists').val();
+        let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0 }
+
         $.ajax({
-            url: `?handler=UnassignList&id=${id}&OwnerId=@Model.Book.OwnerId&jsonAssignedLists=${jsonLists}`,
-            type: 'GET'
+            url: `?handler=UnassignList`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
         })
             .done(function (data) {
                 $('#jsonAssignedLists').val(data);
@@ -171,6 +186,7 @@
     function RankChanged(id, listid) {
         let jsonLists = $('#jsonAssignedLists').val();
         const rankElem = $(`#${id.id}`);
+
         let rank = parseInt(rankElem.val(), 10);
 
         if (isNaN(rank)) {
@@ -178,9 +194,17 @@
             rank = 0;
         }
 
+        let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank }
+
         $.ajax({
-            url: `?handler=RankChanged&id=${listid}&rank=${rank}&jsonAssignedLists=${jsonLists}`,
-            type: 'GET'
+            url: `?handler=RankChanged`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
         })
             .done(function (data) {
                 $('#jsonAssignedLists').val(data);
@@ -193,9 +217,16 @@
 
     function RefreshLists(action) {
         let jsonLists = $('#jsonAssignedLists').val();
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
         $.ajax({
-            url: `?handler=RefreshAssignedLists&jsonAssignedLists=${jsonLists}`,
-            type: 'GET'
+            url: `?handler=RefreshAssignedLists`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
         })
             .done(function (data) {
                 $('#jsonAssignedLists').val(data);
@@ -277,12 +308,46 @@
 
     function ShowListsList() {
         let jsonLists = $('#jsonAssignedLists').val();
-        $('#ListsPlaceholder').load(`?handler=ListsPartial&OwnerId=@Model.Book.OwnerId&jsonAssignedLists=${jsonLists}`);
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
+
+        $.ajax({
+            url: `?handler=ListsPartial`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
+        })
+            .done(function (data) {
+                $('#ListsPlaceholder').html(data)
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: ListsPartial");
+            });
     }
 
     function ShowAssignedLists() {
         let jsonLists = $('#jsonAssignedLists').val();
-        $('#assignedLists_placeholder').load(`?handler=AssignedListsPartial&jsonAssignedLists=${jsonLists}`);
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
+
+        $.ajax({
+            url: `?handler=AssignedListsPartial`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
+        })
+            .done(function (data) {
+                $('#assignedLists_placeholder').html(data)
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: AssignedListsPartial");
+            });
     }
 
     function ShowGenresList() {

@@ -116,13 +116,13 @@ public partial class BaseBooksPageModel : BasePageModel
     public SelectList UnassignedLists { get; set; }
     public SelectList UnassignedGenres { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public string jsonAssignedAuthors { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public string jsonAssignedLists { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     public string jsonAssignedGenres { get; set; }
 
     #endregion
@@ -245,10 +245,10 @@ public partial class BaseBooksPageModel : BasePageModel
         return new JsonResult(jsonAssignedAuthors);
 
     }
-    public IActionResult OnGetAuthorLastName()
+    public IActionResult OnPostAuthorLastName([FromBody] JsonAssignedAuthors theData)
     {
         string lastName = string.Empty;
-        AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors);
+        AssignedAuthors = string.IsNullOrEmpty(theData.jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(theData.jsonAssignedAuthors);
 
         if (AssignedAuthors is not null && AssignedAuthors.Count > 0)
         {
@@ -500,7 +500,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
         if (!string.IsNullOrEmpty(jsonAssignedAuthors))
         {
-            AssignedAuthors = JsonSerializer.Deserialize<List<Authors>>(Uri.UnescapeDataString(jsonAssignedAuthors));
+            AssignedAuthors = JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors);
         }
         else
         {

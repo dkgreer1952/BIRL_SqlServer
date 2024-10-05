@@ -388,6 +388,31 @@
             });
     }
 
+    function getTitleAndAuthor(id) {
+
+        let Title = $('#' + id).val();
+        let jsonAuthors = $('#jsonAssignedAuthors').val();
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
+
+        $.ajax({
+            url: `?handler=AuthorLastName`,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            headers: {
+                RequestVerificationToken:
+                    $('input:hidden[name="__RequestVerificationToken"]').val()
+            },
+            data: JSON.stringify(theData)
+        })
+            .done(function (authorName) {
+                GoodReads(Title, authorName)
+            })
+            .fail(function (jqXHR, textStatus, errorThrown) {
+                console.log("Error calling: AuthorLastName");
+            });
+
+    }
+
     function ShowListsList() {
         let jsonLists = $('#jsonAssignedLists').val();
         let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
@@ -474,24 +499,6 @@
             .fail(function (jqXHR, textStatus, errorThrown) {
                 console.log("Error calling: AssignedGenresPartial");
             });
-    }
-
-    function getTitleAndAuthor(id) {
-
-        let Title = $('#' + id).val();
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
-
-        $.ajax({
-            url: `?handler=AuthorLastName&jsonAssignedAuthors=${jsonAuthors}`,
-            type: 'GET'
-        })
-            .done(function (authorName) {
-                GoodReads(Title, authorName)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AuthorLastName");
-            });
-
     }
 
     function filterLists() {

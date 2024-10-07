@@ -1,6 +1,5 @@
 using FilterType = (string GroupName, string FilterName, string Query);
 using BIRL.Pages.Reports;
-using BIRL_Lib;
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Data;

@@ -9,7 +9,7 @@
 <div style="max-width:450px;" class="mx-auto ">
     <div class="clearfix">
         <span class="record-date">
-            Created: @Model.genre?.CreateDate?.ToString("g")<br />Modified: @Model.genre?.Moddate?.ToString("g")
+            Created: @Model.genre?.CreateDate?.ToString(StringOps.DateTimeFormat)<br />Modified: @Model.genre?.Moddate?.ToString(StringOps.DateTimeFormat)
         </span>
     </div>
     <form method="post">

@@ -1,4 +1,3 @@
-using BIRL_Lib;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;

@@ -210,7 +210,6 @@
             @{
                 string[] oldClass = [string.Empty, "class=old-list"];
                 int idxClass = 0;
-                const string DateFormat = "MM/dd/yyyy";
             }
             @if (Model.books is not null)
             {
@@ -241,8 +240,8 @@
                                 </div>
                             }
                         </td>
-                        <td class="hide-sm">@book.Book_CreateDate?.ToString(DateFormat)</td>
-                        <td class="hide-sm">@book.Book_Moddate?.ToString(DateFormat)</td>
+                        <td class="hide-sm">@book.Book_CreateDate?.ToString(StringOps.DateFormat)</td>
+                        <td class="hide-sm">@book.Book_Moddate?.ToString(StringOps.DateFormat)</td>
                         <td>
                             <table class="list-table">
                                 @foreach (var list in book.Book_List)
@@ -257,10 +256,10 @@
                                             <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
                                         </td>
                                         <td>
-                                            @list.CreateDate?.ToString(DateFormat)
+                                            @list.CreateDate?.ToString(StringOps.DateFormat)
                                         </td>
                                         <td class="hide-md">
-                                            <a asp-page="./BooksAndLists" asp-route-ModDate="@list.ModDate" target="_blank" title="Books modified on this day">@list.ModDate?.ToString(DateFormat)</a>
+                                            <a asp-page="./BooksAndLists" asp-route-ModDate="@list.ModDate" target="_blank" title="Books modified on this day">@list.ModDate?.ToString(StringOps.DateFormat)</a>
                                         </td>
                                         <td>@list.Rank</td>
                                     </tr>

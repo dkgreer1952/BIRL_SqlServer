@@ -1,4 +1,3 @@
-using BIRL_Lib;
 using System.Text.Json;
 namespace BIRL.Pages.Books;
 
@@ -65,8 +64,8 @@ public class EditModel : BaseBooksPageModel
 
         chkBookCover = _options.BookCover;
 
-        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString("MM/dd/yyyy");
-        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString("MM/dd/yyyy");
+        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString(StringOps.DateFormat);
+        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString(StringOps.DateFormat);
 
         //Must load the assignments first...
         await GetAssignmentsAsync();

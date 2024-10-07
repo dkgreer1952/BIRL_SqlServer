@@ -1,6 +1,4 @@
-﻿using BIRL_Lib;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
@@ -578,7 +576,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
             if (DateTime.TryParse(volume.Published, out DateTime dtPublished))
             {
-                Book.Published = dtPublished.ToString("MM/dd/yyyy");
+                Book.Published = dtPublished.ToString(StringOps.DateFormat);
             }
             else
             {

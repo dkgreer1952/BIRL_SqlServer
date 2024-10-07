@@ -8,8 +8,6 @@
             {"Genreid", ""}
             };
 
-    const string DateFormat = "MM/dd/yyyy";
-
     string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
     string EditTarget = "EditBookTab" + Model.book.Bookid.ToString();
     string AuthorId;
@@ -75,10 +73,10 @@
         @Model.book.Nook
     </td>
     <td class="hide-sm">
-        @Model.book.Acquired?.ToString(DateFormat)
+        @Model.book.Acquired?.ToString(StringOps.DateFormat)
     </td>
     <td class="hide-md">
-        @Model.book.Read?.ToString(DateFormat)
+        @Model.book.Read?.ToString(StringOps.DateFormat)
     </td>
     <td class="@rankclass">
         @if (Model.book.List is not null && Model.book.List.Rank != 0)

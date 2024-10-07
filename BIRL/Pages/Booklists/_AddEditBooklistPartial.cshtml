@@ -12,7 +12,7 @@
         {
             <div class="clearfix">
                 <span class="record-date">
-                    Created: @Model.booklist?.CreateDate?.ToString("g")<br>Modified: @Model.booklist?.Moddate?.ToString("g")
+                    Created: @Model.booklist?.CreateDate?.ToString(StringOps.DateTimeFormat)<br>Modified: @Model.booklist?.Moddate?.ToString(StringOps.DateTimeFormat)
                 </span>
             </div>
             <div class="row">

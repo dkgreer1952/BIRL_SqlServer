@@ -1,6 +1,5 @@
 global using BIRL.Models;
 global using Microsoft.EntityFrameworkCore;
-using BIRL_Lib;
 
 namespace BIRL;
 

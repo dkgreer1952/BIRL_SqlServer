@@ -14,9 +14,9 @@ function setLeaving(IsLeaving = false) {
     Leaving = IsLeaving;
 };
 
-function BeforeWeGo() {
+function BeforeWeGo(event) {
     if (isDirty() && Leaving) {
-        return 'You have unsaved changes, are you sure you want to discard them?';
+        event.preventDefault();
     }
 };
 

@@ -533,4 +533,10 @@
         }
     }
 
+    function Cancel(BookId, BookOwner) {
+        bcDataChanged.postMessage({ type: '@DataItems.Book', action: '@DataActions.Canceled', id: BookId, owner: BookOwner });
+
+        self.close();
+    }
+
 </script>

@@ -172,6 +172,11 @@
             const data = messageEvent.data;
             switch (data.type) {
                 case '@DataItems.DataOwner': location.reload(); break;
+                case '@DataItems.Book':
+                    if (data.action == '@DataActions.Canceled') {
+                        location.reload();
+                    }
+                    break;
                 case '@DataItems.BooklistLink':
                     let booksElem = $(`#ListID${data.id} td:nth-child(5)>a`)
                     let numBooks = parseInt(booksElem.text(), 10)

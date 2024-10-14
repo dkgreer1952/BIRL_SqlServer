@@ -1,4 +1,5 @@
 using BIRL.Pages.Reports;
+using System.Text.Json;
 
 namespace BIRL.Pages.Booklists;
 
@@ -120,6 +121,29 @@ public class IndexModel : BasePageModel
         booklist = qryListRow.AsNoTracking().FirstOrDefault();
 
         return Partial("_BooklistRowPartial", booklist);
+    }
+
+    private class JsonListBooks
+    {
+        public int ListId { get; set; }
+        public string Ownerid { get; set; }
+        public int NumBooks { get; set; }
+    }
+
+    public IActionResult OnPostUpdateBooks()
+    {
+        JsonListBooks[] jsonListsBooks = [.. _context.Lists.AsNoTracking()
+            .Where(l => l.OwnerId == DataOwner)
+            .OrderBy(l => l.ListId)
+            .Select(l => new JsonListBooks
+            {
+               ListId = l.ListId,
+                Ownerid = l.OwnerId,
+                NumBooks = l.BooksListsLinks.Count
+            }
+            )];
+
+        return new JsonResult(JsonSerializer.Serialize(jsonListsBooks));
     }
 
     public async Task<IActionResult> OnPostExportAsync()

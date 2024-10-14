@@ -272,19 +272,28 @@
             switch (data.type) {
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
-                    if (data.action == '@DataActions.Canceled') {
-                        location.reload();
-                    }
-                    break;
-                case '@DataItems.BookAuthorLink':
-                    let booksElem = $(`#AuthorId${data.id} td:nth-child(6)>a`)
-                    let numBooks = parseInt(booksElem.text(), 10)
-                    if (data.action == '@DataActions.Added') {
-                        booksElem.text(++numBooks)
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        booksElem.text(--numBooks)
-                    }
+
+                    $.ajax({
+                        url: `?handler=UpdateBooks`,
+                        type: 'POST',
+                        contentType: 'application/json; charset=utf-8',
+                        headers: {
+                            RequestVerificationToken:
+                                $('input:hidden[name="__RequestVerificationToken"]').val()
+                        },
+                    })
+                        .done(function (data) {
+                            let authorBooks = JSON.parse(data)
+
+                            $.each(authorBooks, function (i, item) {
+                                let booksElem = $(`#AuthorId${item.AuthorId} td:nth-child(6)>a`)
+                                booksElem.text(item.NumBooks)
+                            })
+                        })
+                        .fail(function (jqXHR, textStatus, errorThrown) {
+                            console.log("Error calling: UpdateBooks");
+                        });
+
                     break;
                 case '@DataItems.Author':
                     if (data.action == '@DataActions.Added') {

@@ -230,7 +230,18 @@
 
                     <tr>
                         <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
-                        <td>@book.Title</td>
+                        <td>
+                            @{
+                                string lastName = string.Empty;
+                                if (book.Authors is not null && book.Authors.Count() > 0)
+                                {
+                                    int comma = book.Authors[0].AuthorName.IndexOf(',');
+                                    lastName = comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName;
+                                }
+
+                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
+                            }
+                        </td>
                         <td class="hide-sm">
                             @foreach (var author in book.Authors)
                             {
@@ -248,8 +259,8 @@
                                 {
                                     ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
                                     dBooksOnList["ListId"] = list.ListId.ToString();
-                                    idxClass = (!string.IsNullOrEmpty(Model.Search) || 
-                                    !Model.maxModAge.HasValue || 
+                                    idxClass = (!string.IsNullOrEmpty(Model.Search) ||
+                                    !Model.maxModAge.HasValue ||
                                     ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
                                     <tr @oldClass[idxClass]>
                                         <td>
@@ -273,7 +284,7 @@
     </div>
 </div>
 @section Scripts {
-
+    <partial name="_LookUpsPartial" />
     <script>
 
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');

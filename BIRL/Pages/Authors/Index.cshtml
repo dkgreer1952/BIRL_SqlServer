@@ -291,15 +291,12 @@
                             })
                                 .done(function (data) {
                                     let result = JSON.parse(data)
-                                    let rowId = item.getAttribute("id")
-                                    let booksElem = $(`#${rowId} td:nth-child(6)>a`)
-                                    booksElem.text(result.NumBooks)
+                                    item.cells[5].firstElementChild.innerHTML = result.NumBooks
                                     item.removeAttribute("data-updatebooks")
                                 })
                                 .fail(function (jqXHR, textStatus, errorThrown) {
                                     console.log("Error calling: UpdateBooks");
                                 });
-
                         })
                     }
                     else if (data.action == '@DataActions.Deleted') {

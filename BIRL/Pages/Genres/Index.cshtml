@@ -150,26 +150,35 @@
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
 
-                    $.ajax({
-                        url: `?handler=UpdateBooks`,
-                        type: 'POST',
-                        contentType: 'application/json; charset=utf-8',
-                        headers: {
-                            RequestVerificationToken:
-                                $('input:hidden[name="__RequestVerificationToken"]').val()
-                        },
-                    })
-                        .done(function (data) {
-                            let genreBooks = JSON.parse(data)
+                    if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
+                        let theRows = $(`[data-updatebooks]`)
+                        $.each(theRows, function (i, item) {
+                            let genreId = item.getAttribute('data-updatebooks')
+                            let theData = { "GenreId": genreId, "Ownerid": "", "NumBooks": 0 }
 
-                            $.each(genreBooks, function (i, item) {
-                                let booksElem = $(`#GenreId${item.GenreId} td:nth-child(3)>a`)
-                                booksElem.text(item.NumBooks)
+                            $.ajax({
+                                url: `?handler=UpdateBooks`,
+                                type: 'POST',
+                                contentType: 'application/json; charset=utf-8',
+                                headers: {
+                                    RequestVerificationToken:
+                                        $('input:hidden[name="__RequestVerificationToken"]').val()
+                                },
+                                data: JSON.stringify(theData)
                             })
+                                .done(function (data) {
+                                    let result = JSON.parse(data)
+                                    item.cells[2].firstElementChild.innerHTML = result.NumBooks
+                                    item.removeAttribute("data-updatebooks")
+                                })
+                                .fail(function (jqXHR, textStatus, errorThrown) {
+                                    console.log("Error calling: UpdateBooks");
+                                });
                         })
-                        .fail(function (jqXHR, textStatus, errorThrown) {
-                            console.log("Error calling: UpdateBooks");
-                        });
+                    }
+                    else if (data.action == '@DataActions.Deleted') {
+                        location.reload()
+                    }
 
                     break;
                 case '@DataItems.Genre':
@@ -182,6 +191,10 @@
                     else if (data.action == '@DataActions.Updated') {
                         UpdateGenre(data.id, data.owner);
                     }
+                    break;
+                case '@DataItems.BooksGenresLink':
+                    let booksElem = $(`#GenreId${data.id}`)
+                    booksElem.attr('data-updatebooks', data.id)
                     break;
                 default:
             };

@@ -106,24 +106,25 @@ public class IndexModel : BasePageModel
         return Partial("_GenreRowPartial", genre);
     }
 
-    private class JsonGenreBooks
+    public class JsonGenreBooks
     {
         public int GenreId { get; set; }
         public string Ownerid { get; set; }
         public int NumBooks { get; set; }
     }
-    public IActionResult OnPostUpdateBooks()
+    public IActionResult OnPostUpdateBooks([FromBody] JsonGenreBooks theData)
     {
-        JsonGenreBooks[] jsonGenresBooks = [.. _context.Genres.AsNoTracking()
-            .Where(g => g.OwnerId == DataOwner)
-            .OrderBy(g => g.GenreId)
-            .Select(g => new JsonGenreBooks
+        JsonGenreBooks jsonGenresBooks = null;
+
+        if (theData != null)
+        {
+            jsonGenresBooks = new()
             {
-                GenreId = g.GenreId,
-                Ownerid = g.OwnerId,
-                NumBooks = g.BooksGenreLinks.Count
-            }
-            )];
+                GenreId = theData.GenreId,
+                Ownerid = DataOwner,
+                NumBooks = _context.BooksGenreLinks.Where(g => g.OwnerId == DataOwner && g.GenreId == theData.GenreId).Count()
+            };
+        }
 
         return new JsonResult(JsonSerializer.Serialize(jsonGenresBooks));
     }

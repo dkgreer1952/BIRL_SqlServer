@@ -151,11 +151,10 @@
                 case '@DataItems.Book':
 
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let theRows = $(`[data-updatebooks]`)
-                        $.each(theRows, function (i, item) {
-                            let genreId = item.getAttribute('data-updatebooks')
+                        $(`[data-updatebooks]`).each(function () {
+                            let theRow = $(this)
+                            let genreId = theRow.attr('data-updatebooks')
                             let theData = { "GenreId": genreId, "Ownerid": "", "NumBooks": 0 }
-
                             $.ajax({
                                 url: `?handler=UpdateBooks`,
                                 type: 'POST',
@@ -168,8 +167,8 @@
                             })
                                 .done(function (data) {
                                     let result = JSON.parse(data)
-                                    item.cells[2].firstElementChild.innerHTML = result.NumBooks
-                                    item.removeAttribute("data-updatebooks")
+                                    theRow.find("td:nth-child(3)>a").text(result.NumBooks)
+                                    theRow.removeAttr("data-updatebooks")
                                 })
                                 .fail(function (jqXHR, textStatus, errorThrown) {
                                     console.log("Error calling: UpdateBooks");
@@ -193,8 +192,7 @@
                     }
                     break;
                 case '@DataItems.BooksGenresLink':
-                    let booksElem = $(`#GenreId${data.id}`)
-                    booksElem.attr('data-updatebooks', data.id)
+                    $(`#GenreId${data.id}`).attr('data-updatebooks', data.id)
                     break;
                 default:
             };

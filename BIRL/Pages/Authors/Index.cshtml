@@ -108,12 +108,12 @@
                 <tr>
                     <td>
                         <a id="btnAddAuthor" class="btn btn-primary btn-sm  rounded" asp-page="./Add" target="_blank">
-                            <i class="fa-solid fa-user-edit me-1"></i>Add Author
+                            <i class="fa-solid fa-user-plus me-1"></i>Add Author
                         </a>
                     </td>
                     <td class="hide-sm">
                         <a id="btnAddBook" class="btn btn-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
-                            <i class="fa-solid fa-book fa-1x me-1"></i>Add Book
+                            <i class="fa-solid fa-book-medical me-1"></i>Add Book
                         </a>
                     </td>
                     <td class="hide-md">
@@ -248,7 +248,7 @@
                                     <td class="hide-sm">@author.Died</td>
                                     <td class="hide-md">@author.Description</td>
                                     <td>
-                                        <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
+                                        <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
                                     </td>
                                     <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
                                 </tr>
@@ -290,7 +290,7 @@
                             })
                                 .done(function (data) {
                                     let result = JSON.parse(data)
-                                    theRow.find("td:nth-child(6)>a").text(result.NumBooks)
+                                    theRow.find("a.numbooks").text(result.NumBooks)
                                     theRow.removeAttr("data-updatebooks")
                                 })
                                 .fail(function (jqXHR, textStatus, errorThrown) {

@@ -153,7 +153,7 @@
                                 </td>
                                 <td class="hide-sm">@booklist.Status</td>
                                 <td>
-                                    <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
+                                    <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                                 </td>
                                 <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
                             </tr>
@@ -192,7 +192,7 @@
                             })
                                 .done(function (data) {
                                     let result = JSON.parse(data)
-                                    theRow.find("td:nth-child(5)>a").text(result.NumBooks)
+                                    theRow.find("a.numbooks").text(result.NumBooks)
                                     theRow.removeAttr("data-updatebooks")
                                 })
                                 .fail(function (jqXHR, textStatus, errorThrown) {

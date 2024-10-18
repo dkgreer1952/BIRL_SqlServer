@@ -85,8 +85,8 @@
             <input asp-page-handler="Export" type="image" class="ExcelButton float-end hide-lg" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
         </form>
         <span class="badge text-bg-info rounded-pill float-end mt-2 me-2" style="">@Model.NumLists Booklists</span>
-        <a class="btn btn-primary btn-sm rounded" asp-page="./Add" target="_blank">
-            <i class="fa-solid fa-clipboard-list"></i> Add Book List
+        <a class="btn btn-success btn-sm rounded" asp-page="./Add" target="_blank">
+            <i class="fa-solid fa-clipboard-list"></i><span class="hide-md ms-1">Add Book List</span>
         </a>
         <table ID="tblBookListHeader" class="table table-sm booklist mb-0">
             <thead>

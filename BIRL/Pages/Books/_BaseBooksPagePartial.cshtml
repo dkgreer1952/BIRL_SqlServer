@@ -142,7 +142,7 @@
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" autocomplete="off" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
                                         <span id="btnSearchAuthors" role="button" onclick="RefreshAuthors()" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
-                                        <a asp-page="/Authors/Add" target="_blank" class="btn btn-success btn-sm rounded hide-sm ms-2 my-1" title="Add Author"><i class="fa-solid fa-user-plus"></i></a>
+                                        <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded hide-sm ms-2 my-1" title="Add Author"><i class="fa-solid fa-user-plus"></i></a>
                                     </div>
                                     <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
                                 </td>
@@ -161,7 +161,7 @@
                                                 @author
                                                 <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
                                             </td>
-                                            <td><button onclick="setLeaving();" class="btn btn-link link-success" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
+                                            <td><button onclick="setLeaving();" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
                                         </tr>
                                         id++;
                                     }

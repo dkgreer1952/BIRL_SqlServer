@@ -1,5 +1,5 @@
 ﻿@model BaseBooksPageModel
-<table id="tblBookList" class="w-100">
+<table id="tblBookList" class="w-75">
     <tr>
         <th>Name</th>
         <th>Rank</th>
@@ -16,10 +16,10 @@
                     string rank_label = Model.AssignedLists[l].ListName + " Rank";
                     string deleteLabel = "Unassign " + Model.AssignedLists[l].ListName;
                 }
-                <td style="width:33%;">
+                <td style="width:40%;">
                     <span title="@Model.AssignedLists[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model.AssignedLists[l].ListName</span>
                 </td>
-                <td style="width:33%;"><input type="number" min="0" asp-for="@Model.AssignedLists[l].Rank" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onblur="RankChanged(this, @Model.AssignedLists[l].Listid )" value="@Model.AssignedLists[l].Rank" /></td>
+                <td style="width:50%;"><input type="number" min="0" asp-for="@Model.AssignedLists[l].Rank" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onblur="RankChanged(this, @Model.AssignedLists[l].Listid )" value="@Model.AssignedLists[l].Rank" /></td>
                 <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model.AssignedLists[l].Listid);"><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }

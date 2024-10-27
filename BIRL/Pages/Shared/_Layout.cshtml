@@ -97,11 +97,6 @@
             @RenderBody()
         </main>
     </div>
-    <footer class="text-body-secondary footer d-print-none">
-        <hr />
-        &copy; @DateTime.Now.Year - by Keith Greer
-        Built on .NET 8 / Razor
-    </footer>
 
     <environment include="Development">
         <script src="~/lib/jquery/jquery.js"></script>
@@ -113,13 +108,6 @@
         <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
         <script src="~/js/site.min.js" asp-append-version="true"></script>
     </environment>
-
-    <script>
-        $(function () {
-            let pos = ($('.fixed-headers').height());
-            $('.footer').css("bottom", -pos);
-        });
-    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

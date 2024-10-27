@@ -223,13 +223,6 @@ hr {
   margin: 0 0;
 }
 
-.footer {
-  position: relative;
-  white-space: pre-line;
-  padding-left: 10px;
-  padding-right: 10px;
-}
-
 th a, td a {
   color: inherit;
   text-decoration: none; /* Comment out if link underlines are desired in table bodies */

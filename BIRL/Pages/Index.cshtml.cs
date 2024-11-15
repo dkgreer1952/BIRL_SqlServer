@@ -51,12 +51,7 @@ public class IndexModel : BasePageModel
                 }
                 ReadPercentage = $"{percent:F1}%";
 
-                if (books
-                    .OrderByDescending(b => b.ModDate)
-                    .FirstOrDefault() is Book book)
-                {
-                    dtRecentActivity = book.ModDate;
-                }
+                dtRecentActivity = books.Max(b => (DateTime?)b.ModDate);
             }
             else
             {

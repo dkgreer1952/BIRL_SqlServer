@@ -1,4 +1,3 @@
-using FilterType = (string GroupName, string FilterName, string Query);
 using BIRL.Pages.Reports;
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
@@ -7,6 +6,7 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using FilterType = (string GroupName, string FilterName, string Query);
 
 namespace BIRL.Pages.Books;
 
@@ -172,7 +172,7 @@ public static class BIRLBooksView
     {
         BookEx[] books = null;
 
-        int ? MaxBooksFetch = options.MaxBooks;
+        int? MaxBooksFetch = options.MaxBooks;
 
         try
         {
@@ -677,38 +677,66 @@ public partial class BooksModel : BasePageModel
 
             Listid = 0;
 
-
             //Build the filter syntax.
-            StringBuilder sbFilter;
+            StringBuilder sbFilter = new();
 
             int i = 0;
 
             if (SearchIn == SearchCol.BookID)
             {
-                char[] separators = [',', '|', ';'];
+                char[] separators = [',', '-'];
                 string[] arIDs = Search.Split(separators, StringSplitOptions.TrimEntries);
 
-                sbFilter = new("\n\tbookid in (");
-
-                foreach (string id in arIDs)
+                if (Search.Contains('-'))
                 {
-                    if (int.TryParse(id, out int BookID))
+                    if (arIDs.Length == 2)
                     {
-                        Query.cmdParams.Add(new($"@search_{i}", BookID));
-
-                        if (i > 0)
+                        if (int.TryParse(arIDs[0], out int id1) && int.TryParse(arIDs[1], out int id2))
                         {
-                            sbFilter.Append(", ");
+                            if (id1 > id2)
+                            {
+                                throw new ArgumentException("id1 must be <= id2");
+                            }
+
+                            Query.cmdParams.Add(new("@id1", id1));
+                            Query.cmdParams.Add(new("@id2", id2));
+
+                            sbFilter.Append("\n\tbookid between @id1 and @id2");
+                        }
+                        else
+                        {
+                            throw new ArgumentException("id(s) must be numeric");
+                        }
+                    }
+                }
+                else
+                {
+                    sbFilter.Append("\n\tbookid in (");
+
+                    foreach (string id in arIDs)
+                    {
+                        if (int.TryParse(id, out int BookID))
+                        {
+                            Query.cmdParams.Add(new($"@search_{i}", BookID));
+
+                            if (i > 0)
+                            {
+                                sbFilter.Append(", ");
+                            }
+
+                            sbFilter.Append($"@search_{i}");
+                        }
+                        else
+                        {
+                            throw new ArgumentException("id(s) must be numeric");
                         }
 
-                        sbFilter.Append($"@search_{i}");
+                        i++;
                     }
 
-                    i++;
+                    sbFilter.Append(')');
+
                 }
-
-                sbFilter.Append(')');
-
             }
             else
             {

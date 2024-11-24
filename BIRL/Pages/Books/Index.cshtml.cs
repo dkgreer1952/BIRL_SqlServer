@@ -687,26 +687,23 @@ public partial class BooksModel : BasePageModel
                 char[] separators = [',', '-'];
                 string[] arIDs = Search.Split(separators, StringSplitOptions.TrimEntries);
 
-                if (Search.Contains('-'))
+                if (Search.Contains('-') && arIDs.Length == 2)
                 {
-                    if (arIDs.Length == 2)
+                    if (int.TryParse(arIDs[0], out int id1) && int.TryParse(arIDs[1], out int id2))
                     {
-                        if (int.TryParse(arIDs[0], out int id1) && int.TryParse(arIDs[1], out int id2))
+                        if (id1 > id2)
                         {
-                            if (id1 > id2)
-                            {
-                                throw new ArgumentException("id1 must be <= id2");
-                            }
-
-                            Query.cmdParams.Add(new("@id1", id1));
-                            Query.cmdParams.Add(new("@id2", id2));
-
-                            sbFilter.Append("\n\tbookid between @id1 and @id2");
+                            throw new ArgumentException("id1 must be <= id2");
                         }
-                        else
-                        {
-                            throw new ArgumentException("id(s) must be numeric");
-                        }
+
+                        Query.cmdParams.Add(new("@id1", id1));
+                        Query.cmdParams.Add(new("@id2", id2));
+
+                        sbFilter.Append("\n\tbookid between @id1 and @id2");
+                    }
+                    else
+                    {
+                        throw new ArgumentException("id(s) must be numeric");
                     }
                 }
                 else

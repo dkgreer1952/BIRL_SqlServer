@@ -279,35 +279,6 @@ public class ColumnCounts
 
 public partial class BooksModel : BasePageModel
 {
-    static public class ColSort
-    {
-        public const string BookID_Asc_Sort = "BookID_Asc_Sort";
-        public const string BookID_Desc_Sort = "BookID_Desc_Sort";
-        public const string Title_Asc_Sort = "Title_Asc_Sort";
-        public const string Title_Desc_Sort = "Title_Desc_Sort";
-        public const string Author_Asc_Sort = "Author_Asc_Sort";
-        public const string Author_Desc_Sort = "Author_Desc_Sort";
-        public const string Genre_Asc_Sort = "Genre_Asc_Sort";
-        public const string Genre_Desc_Sort = "Genre_Desc_Sort";
-        public const string Published_Asc_Sort = "Published_Asc_Sort";
-        public const string Published_Desc_Sort = "Published_Desc_Sort";
-        public const string Lists_Asc_Sort = "Lists_Asc_Sort";
-        public const string Lists_Desc_Sort = "Lists_Desc_Sort";
-        public const string Hardcover_Asc_Sort = "Hardcover_Asc_Sort";
-        public const string Hardcover_Desc_Sort = "Hardcover_Desc_Sort";
-        public const string Paperback_Asc_Sort = "Paperback_Asc_Sort";
-        public const string Paperback_Desc_Sort = "Paperback_Desc_Sort";
-        public const string Kindle_Asc_Sort = "Kindle_Asc_Sort";
-        public const string Kindle_Desc_Sort = "Kindle_Desc_Sort";
-        public const string Nook_Asc_Sort = "Nook_Asc_Sort";
-        public const string Nook_Desc_Sort = "Nook_Desc_Sort";
-        public const string Acquired_Asc_Sort = "Acquired_Asc_Sort";
-        public const string Acquired_Desc_Sort = "Acquired_Desc_Sort";
-        public const string Read_Asc_Sort = "Read_Asc_Sort";
-        public const string Read_Desc_Sort = "Read_Desc_Sort";
-        public const string Rank_Asc_Sort = "Rank_Asc_Sort";
-        public const string Rank_Desc_Sort = "Rank_Desc_Sort";
-    }
     static public class SearchCol
     {
         public const string BookID = "ID";
@@ -321,6 +292,37 @@ public partial class BooksModel : BasePageModel
     }
 
     #region Properties
+
+    private const string Asc = "ASC";
+    private const string Desc = "DESC";
+
+    public const string BookID_Asc_Sort = "BookID_Asc_Sort";
+    public const string BookID_Desc_Sort = "BookID_Desc_Sort";
+    public const string Title_Asc_Sort = "Title_Asc_Sort";
+    public const string Title_Desc_Sort = "Title_Desc_Sort";
+    public const string Author_Asc_Sort = "Author_Asc_Sort";
+    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Genre_Asc_Sort = "Genre_Asc_Sort";
+    public const string Genre_Desc_Sort = "Genre_Desc_Sort";
+    public const string Published_Asc_Sort = "Published_Asc_Sort";
+    public const string Published_Desc_Sort = "Published_Desc_Sort";
+    public const string Lists_Asc_Sort = "Lists_Asc_Sort";
+    public const string Lists_Desc_Sort = "Lists_Desc_Sort";
+    public const string Hardcover_Asc_Sort = "Hardcover_Asc_Sort";
+    public const string Hardcover_Desc_Sort = "Hardcover_Desc_Sort";
+    public const string Paperback_Asc_Sort = "Paperback_Asc_Sort";
+    public const string Paperback_Desc_Sort = "Paperback_Desc_Sort";
+    public const string Kindle_Asc_Sort = "Kindle_Asc_Sort";
+    public const string Kindle_Desc_Sort = "Kindle_Desc_Sort";
+    public const string Nook_Asc_Sort = "Nook_Asc_Sort";
+    public const string Nook_Desc_Sort = "Nook_Desc_Sort";
+    public const string Acquired_Asc_Sort = "Acquired_Asc_Sort";
+    public const string Acquired_Desc_Sort = "Acquired_Desc_Sort";
+    public const string Read_Asc_Sort = "Read_Asc_Sort";
+    public const string Read_Desc_Sort = "Read_Desc_Sort";
+    public const string Rank_Asc_Sort = "Rank_Asc_Sort";
+    public const string Rank_Desc_Sort = "Rank_Desc_Sort";
+
     private string Sort;
     private (string cmd, List<SqlParameter> cmdParams) Query;
     public string PageTitle = "Books";
@@ -345,19 +347,19 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
-    public string BookIDSort { get; set; } = ColSort.BookID_Desc_Sort;
-    public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
-    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
-    public string GenreSort { get; set; } = ColSort.Genre_Asc_Sort;
-    public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
-    public string ListsSort { get; set; } = ColSort.Lists_Desc_Sort;
-    public string HardcoverSort { get; set; } = ColSort.Hardcover_Asc_Sort;
-    public string PaperbackSort { get; set; } = ColSort.Paperback_Asc_Sort;
-    public string KindleSort { get; set; } = ColSort.Kindle_Asc_Sort;
-    public string NookSort { get; set; } = ColSort.Nook_Asc_Sort;
-    public string AcquiredSort { get; set; } = ColSort.Acquired_Desc_Sort;
-    public string ReadSort { get; set; } = ColSort.Read_Desc_Sort;
-    public string RankSort { get; set; } = ColSort.Rank_Desc_Sort;
+    public string BookIDSort { get; set; } = BookID_Desc_Sort;
+    public string TitleSort { get; set; } = Title_Asc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc_Sort;
+    public string GenreSort { get; set; } = Genre_Asc_Sort;
+    public string PublishedSort { get; set; } = Published_Asc_Sort;
+    public string ListsSort { get; set; } = Lists_Desc_Sort;
+    public string HardcoverSort { get; set; } = Hardcover_Asc_Sort;
+    public string PaperbackSort { get; set; } = Paperback_Asc_Sort;
+    public string KindleSort { get; set; } = Kindle_Asc_Sort;
+    public string NookSort { get; set; } = Nook_Asc_Sort;
+    public string AcquiredSort { get; set; } = Acquired_Desc_Sort;
+    public string ReadSort { get; set; } = Read_Desc_Sort;
+    public string RankSort { get; set; } = Rank_Desc_Sort;
     public int NumBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -442,8 +444,8 @@ public partial class BooksModel : BasePageModel
 
         return Dir switch
         {
-            "ASC" => qrySort.FirstOrDefault().AscOrder,
-            "DESC" => qrySort.FirstOrDefault().DescOrder,
+            Asc => qrySort.FirstOrDefault().AscOrder,
+            Desc => qrySort.FirstOrDefault().DescOrder,
             _ => throw new ArgumentException("Invalid sort direction", Dir)
         };
     }
@@ -1046,47 +1048,47 @@ public partial class BooksModel : BasePageModel
                 //Toggle the column sort direction if the same column was clicked.
                 //Set all others to their respective default initial sort direction.
 
-                BookIDSort = sortOrder == ColSort.BookID_Desc_Sort ? ColSort.BookID_Asc_Sort : ColSort.BookID_Desc_Sort;
-                TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
-                AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-                GenreSort = sortOrder == ColSort.Genre_Asc_Sort ? ColSort.Genre_Desc_Sort : ColSort.Genre_Asc_Sort;
-                PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
-                ListsSort = sortOrder == ColSort.Lists_Desc_Sort ? ColSort.Lists_Asc_Sort : ColSort.Lists_Desc_Sort;
-                HardcoverSort = sortOrder == ColSort.Hardcover_Asc_Sort ? ColSort.Hardcover_Desc_Sort : ColSort.Hardcover_Asc_Sort;
-                PaperbackSort = sortOrder == ColSort.Paperback_Asc_Sort ? ColSort.Paperback_Desc_Sort : ColSort.Paperback_Asc_Sort;
-                KindleSort = sortOrder == ColSort.Kindle_Asc_Sort ? ColSort.Kindle_Desc_Sort : ColSort.Kindle_Asc_Sort;
-                NookSort = sortOrder == ColSort.Nook_Asc_Sort ? ColSort.Nook_Desc_Sort : ColSort.Nook_Asc_Sort;
-                AcquiredSort = sortOrder == ColSort.Acquired_Desc_Sort ? ColSort.Acquired_Asc_Sort : ColSort.Acquired_Desc_Sort;
-                ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
-                RankSort = sortOrder == ColSort.Rank_Desc_Sort ? ColSort.Rank_Asc_Sort : ColSort.Rank_Desc_Sort;
+                BookIDSort = sortOrder == BookID_Desc_Sort ? BookID_Asc_Sort : BookID_Desc_Sort;
+                TitleSort = sortOrder == Title_Asc_Sort ? Title_Desc_Sort : Title_Asc_Sort;
+                AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
+                GenreSort = sortOrder == Genre_Asc_Sort ? Genre_Desc_Sort : Genre_Asc_Sort;
+                PublishedSort = sortOrder == Published_Asc_Sort ? Published_Desc_Sort : Published_Asc_Sort;
+                ListsSort = sortOrder == Lists_Desc_Sort ? Lists_Asc_Sort : Lists_Desc_Sort;
+                HardcoverSort = sortOrder == Hardcover_Asc_Sort ? Hardcover_Desc_Sort : Hardcover_Asc_Sort;
+                PaperbackSort = sortOrder == Paperback_Asc_Sort ? Paperback_Desc_Sort : Paperback_Asc_Sort;
+                KindleSort = sortOrder == Kindle_Asc_Sort ? Kindle_Desc_Sort : Kindle_Asc_Sort;
+                NookSort = sortOrder == Nook_Asc_Sort ? Nook_Desc_Sort : Nook_Asc_Sort;
+                AcquiredSort = sortOrder == Acquired_Desc_Sort ? Acquired_Asc_Sort : Acquired_Desc_Sort;
+                ReadSort = sortOrder == Read_Desc_Sort ? Read_Asc_Sort : Read_Desc_Sort;
+                RankSort = sortOrder == Rank_Desc_Sort ? Rank_Asc_Sort : Rank_Desc_Sort;
 
                 Sort = sortOrder switch
                 {
-                    ColSort.BookID_Asc_Sort => GetSort(SortCol.BookId, SortDir.Asc),
-                    ColSort.BookID_Desc_Sort => GetSort(SortCol.BookId, SortDir.Desc),
-                    ColSort.Title_Asc_Sort => GetSort(SortCol.Title, SortDir.Asc),
-                    ColSort.Title_Desc_Sort => GetSort(SortCol.Title, SortDir.Desc),
-                    ColSort.Author_Asc_Sort => GetSort(SortCol.Author, SortDir.Asc),
-                    ColSort.Author_Desc_Sort => GetSort(SortCol.Author, SortDir.Desc),
-                    ColSort.Genre_Asc_Sort => GetSort(SortCol.Genre, SortDir.Asc),
-                    ColSort.Genre_Desc_Sort => GetSort(SortCol.Genre, SortDir.Desc),
-                    ColSort.Published_Asc_Sort => GetSort(SortCol.Published, SortDir.Asc),
-                    ColSort.Published_Desc_Sort => GetSort(SortCol.Published, SortDir.Desc),
-                    ColSort.Lists_Asc_Sort => GetSort(SortCol.Lists, SortDir.Asc),
-                    ColSort.Lists_Desc_Sort => GetSort(SortCol.Lists, SortDir.Desc),
-                    ColSort.Hardcover_Asc_Sort => GetSort(SortCol.Hardcover, SortDir.Asc),
-                    ColSort.Hardcover_Desc_Sort => GetSort(SortCol.Hardcover, SortDir.Desc),
-                    ColSort.Paperback_Asc_Sort => GetSort(SortCol.Paperback, SortDir.Asc),
-                    ColSort.Paperback_Desc_Sort => GetSort(SortCol.Paperback, SortDir.Desc),
-                    ColSort.Kindle_Asc_Sort => GetSort(SortCol.Kindle, SortDir.Asc),
-                    ColSort.Kindle_Desc_Sort => GetSort(SortCol.Kindle, SortDir.Desc),
-                    ColSort.Nook_Asc_Sort => GetSort(SortCol.Nook, SortDir.Asc),
-                    ColSort.Nook_Desc_Sort => GetSort(SortCol.Nook, SortDir.Desc),
-                    ColSort.Acquired_Asc_Sort => GetSort(SortCol.Acquired, SortDir.Asc),
-                    ColSort.Acquired_Desc_Sort => GetSort(SortCol.Acquired, SortDir.Desc),
-                    ColSort.Read_Asc_Sort => GetSort(SortCol.Read, SortDir.Asc),
-                    ColSort.Read_Desc_Sort => GetSort(SortCol.Read, SortDir.Desc),
-                    _ => GetSort(SortCol.Default, SortDir.Asc)
+                    BookID_Asc_Sort => GetSort(SortCol.BookId, Asc),
+                    BookID_Desc_Sort => GetSort(SortCol.BookId, Desc),
+                    Title_Asc_Sort => GetSort(SortCol.Title, Asc),
+                    Title_Desc_Sort => GetSort(SortCol.Title, Desc),
+                    Author_Asc_Sort => GetSort(SortCol.Author, Asc),
+                    Author_Desc_Sort => GetSort(SortCol.Author, Desc),
+                    Genre_Asc_Sort => GetSort(SortCol.Genre, Asc),
+                    Genre_Desc_Sort => GetSort(SortCol.Genre, Desc),
+                    Published_Asc_Sort => GetSort(SortCol.Published, Asc),
+                    Published_Desc_Sort => GetSort(SortCol.Published, Desc),
+                    Lists_Asc_Sort => GetSort(SortCol.Lists, Asc),
+                    Lists_Desc_Sort => GetSort(SortCol.Lists, Desc),
+                    Hardcover_Asc_Sort => GetSort(SortCol.Hardcover, Asc),
+                    Hardcover_Desc_Sort => GetSort(SortCol.Hardcover, Desc),
+                    Paperback_Asc_Sort => GetSort(SortCol.Paperback, Asc),
+                    Paperback_Desc_Sort => GetSort(SortCol.Paperback, Desc),
+                    Kindle_Asc_Sort => GetSort(SortCol.Kindle, Asc),
+                    Kindle_Desc_Sort => GetSort(SortCol.Kindle, Desc),
+                    Nook_Asc_Sort => GetSort(SortCol.Nook, Asc),
+                    Nook_Desc_Sort => GetSort(SortCol.Nook, Desc),
+                    Acquired_Asc_Sort => GetSort(SortCol.Acquired, Asc),
+                    Acquired_Desc_Sort => GetSort(SortCol.Acquired, Desc),
+                    Read_Asc_Sort => GetSort(SortCol.Read, Asc),
+                    Read_Desc_Sort => GetSort(SortCol.Read, Desc),
+                    _ => GetSort(SortCol.Default, Asc)
                 };
             }
             else //Initial load.  Get the default sort
@@ -1140,8 +1142,8 @@ public partial class BooksModel : BasePageModel
                 {
                     books = sortOrder switch //If it was the Rank column header...
                     {
-                        ColSort.Rank_Asc_Sort => [.. books.OrderBy(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
-                        ColSort.Rank_Desc_Sort => [.. books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
+                        Rank_Asc_Sort => [.. books.OrderBy(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
+                        Rank_Desc_Sort => [.. books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
                         _ => books //Other column sorting handled earlier
                     };
                 }

@@ -7,6 +7,7 @@ delete authors;
 delete books;
 delete Lists;
 delete Genres;
+delete Activity_Log;
 --delete options;
 --delete sort;
 --delete filters;

@@ -83,13 +83,13 @@
         <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme"></i><span class="hide-md ms-1">Add Genre</span></a>
         <table class="table table-sm genre-table mb-0">
             <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.GenreId_Asc_Sort, IndexModel.ColSort.GenreId_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.GenreId_Asc_Sort, IndexModel.GenreId_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreIdSort">ID</a>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.GenreName_Asc_Sort, IndexModel.ColSort.GenreName_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.GenreName_Asc_Sort, IndexModel.GenreName_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.GenreNameSort">Name</a>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ColSort.NumBooks_Asc_Sort, IndexModel.ColSort.NumBooks_Desc_Sort)>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.NumBooks_Asc_Sort, IndexModel.NumBooks_Desc_Sort)>
                     <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
                 </th>
                 <th></th>

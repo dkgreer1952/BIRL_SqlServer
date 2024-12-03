@@ -25,8 +25,10 @@ public class AuthorItem
 
 public partial class AuthorsModel : BasePageModel
 {
-    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
+
+    #region Properties
     static public class SearchCol
     {
         public const string AuthorID = "ID";
@@ -35,27 +37,23 @@ public partial class AuthorsModel : BasePageModel
         public const string Died = "Died";
         public const string Description = "Description";
     }
+    public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
+    public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
+    public const string Author_Asc_Sort = "Author_Asc_Sort";
+    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Born_Asc_Sort = "Born_Asc_Sort";
+    public const string Born_Desc_Sort = "Born_Desc_Sort";
+    public const string Died_Asc_Sort = "Died_Asc_Sort";
+    public const string Died_Desc_Sort = "Died_Desc_Sort";
+    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
 
-    #region Properties
-    static public class ColSort
-    {
-        public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
-        public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
-        public const string Author_Asc_Sort = "Author_Asc_Sort";
-        public const string Author_Desc_Sort = "Author_Desc_Sort";
-        public const string Born_Asc_Sort = "Born_Asc_Sort";
-        public const string Born_Desc_Sort = "Born_Desc_Sort";
-        public const string Died_Asc_Sort = "Died_Asc_Sort";
-        public const string Died_Desc_Sort = "Died_Desc_Sort";
-        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
-    }
     public int NumAuthors { get; set; }
-    public string AuthorIDSort { get; set; } = ColSort.AuthorID_Desc_Sort;
-    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
-    public string BornSort { get; set; } = ColSort.Born_Asc_Sort;
-    public string DiedSort { get; set; } = ColSort.Died_Asc_Sort;
-    public string NumBooksSort { get; set; } = ColSort.NumBooks_Desc_Sort;
+    public string AuthorIDSort { get; set; } = AuthorID_Desc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc_Sort;
+    public string BornSort { get; set; } = Born_Asc_Sort;
+    public string DiedSort { get; set; } = Died_Asc_Sort;
+    public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
 
 
     [BindProperty(SupportsGet = true)]
@@ -189,24 +187,24 @@ public partial class AuthorsModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            AuthorIDSort = sortOrder == ColSort.AuthorID_Desc_Sort ? ColSort.AuthorID_Asc_Sort : ColSort.AuthorID_Desc_Sort;
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-            BornSort = sortOrder == ColSort.Born_Asc_Sort ? ColSort.Born_Desc_Sort : ColSort.Born_Asc_Sort;
-            DiedSort = sortOrder == ColSort.Died_Asc_Sort ? ColSort.Died_Desc_Sort : ColSort.Died_Asc_Sort;
-            NumBooksSort = sortOrder == ColSort.NumBooks_Desc_Sort ? ColSort.NumBooks_Asc_Sort : ColSort.NumBooks_Desc_Sort;
+            AuthorIDSort = sortOrder == AuthorID_Desc_Sort ? AuthorID_Asc_Sort : AuthorID_Desc_Sort;
+            AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
+            BornSort = sortOrder == Born_Asc_Sort ? Born_Desc_Sort : Born_Asc_Sort;
+            DiedSort = sortOrder == Died_Asc_Sort ? Died_Desc_Sort : Died_Asc_Sort;
+            NumBooksSort = sortOrder == NumBooks_Desc_Sort ? NumBooks_Asc_Sort : NumBooks_Desc_Sort;
 
             qryAuthors = sortOrder switch
             {
-                ColSort.AuthorID_Asc_Sort => qryAuthors.OrderBy(i => i.AuthorId),
-                ColSort.AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
-                ColSort.Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName),
-                ColSort.Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName),
-                ColSort.Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
-                ColSort.Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
-                ColSort.Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
-                ColSort.Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
-                ColSort.NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
-                ColSort.NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                AuthorID_Asc_Sort => qryAuthors.OrderBy(i => i.AuthorId),
+                AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
+                Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName),
+                Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName),
+                Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
+                Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
+                Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
+                Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
+                NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
                 _ => null //Invalid sortOrder parameter
             };
         }

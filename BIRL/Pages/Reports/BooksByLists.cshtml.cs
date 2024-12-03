@@ -23,26 +23,24 @@ public class BooksAndAuthors
 
 public class BooksByListsModel : BasePageModel
 {
-    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
     #region Properties
-    static public class ColSort
-    {
-        public const string BookID_Asc_Sort = "BookID_Asc_Sort";
-        public const string BookID_Desc_Sort = "BookID_Desc_Sort";
-        public const string Title_Asc_Sort = "Title_Asc_Sort";
-        public const string Title_Desc_Sort = "Title_Desc_Sort";
-        public const string Author_Asc_Sort = "Author_Asc_Sort";
-        public const string Author_Desc_Sort = "Author_Desc_Sort";
-        public const string Published_Asc_Sort = "Published_Asc_Sort";
-        public const string Published_Desc_Sort = "Published_Desc_Sort";
-        public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
-        public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
-        public const string Acquired_Asc_Sort = "Acquired_Asc_Sort";
-        public const string Acquired_Desc_Sort = "Acquired_Desc_Sort";
-        public const string Read_Asc_Sort = "Read_Asc_Sort";
-        public const string Read_Desc_Sort = "Read_Desc_Sort";
-    }
+
+    public const string BookID_Asc_Sort = "BookID_Asc_Sort";
+    public const string BookID_Desc_Sort = "BookID_Desc_Sort";
+    public const string Title_Asc_Sort = "Title_Asc_Sort";
+    public const string Title_Desc_Sort = "Title_Desc_Sort";
+    public const string Author_Asc_Sort = "Author_Asc_Sort";
+    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Published_Asc_Sort = "Published_Asc_Sort";
+    public const string Published_Desc_Sort = "Published_Desc_Sort";
+    public const string NumLists_Asc_Sort = "NumLists_Asc_Sort";
+    public const string NumLists_Desc_Sort = "NumLists_Desc_Sort";
+    public const string Acquired_Asc_Sort = "Acquired_Asc_Sort";
+    public const string Acquired_Desc_Sort = "Acquired_Desc_Sort";
+    public const string Read_Asc_Sort = "Read_Asc_Sort";
+    public const string Read_Desc_Sort = "Read_Desc_Sort";
 
     [BindProperty(SupportsGet = true)]
     public HaveReadType HaveType { get; set; }
@@ -62,13 +60,13 @@ public class BooksByListsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public bool FetchAll { get; set; }
 
-    public string BookIDSort { get; set; } = ColSort.BookID_Asc_Sort;
-    public string TitleSort { get; set; } = ColSort.Title_Asc_Sort;
-    public string AuthorSort { get; set; } = ColSort.Author_Asc_Sort;
-    public string PublishedSort { get; set; } = ColSort.Published_Asc_Sort;
-    public string NumListsSort { get; set; } = ColSort.NumLists_Desc_Sort;
-    public string HaveSort { get; set; } = ColSort.Acquired_Asc_Sort;
-    public string ReadSort { get; set; } = ColSort.Read_Asc_Sort;
+    public string BookIDSort { get; set; } = BookID_Asc_Sort;
+    public string TitleSort { get; set; } = Title_Asc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc_Sort;
+    public string PublishedSort { get; set; } = Published_Asc_Sort;
+    public string NumListsSort { get; set; } = NumLists_Desc_Sort;
+    public string HaveSort { get; set; } = Acquired_Asc_Sort;
+    public string ReadSort { get; set; } = Read_Asc_Sort;
 
     public BooksAndAuthors[] Items;
 
@@ -135,30 +133,30 @@ public class BooksByListsModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to default sort.
 
-            BookIDSort = sortOrder == ColSort.BookID_Asc_Sort ? ColSort.BookID_Desc_Sort : ColSort.BookID_Asc_Sort;
-            TitleSort = sortOrder == ColSort.Title_Asc_Sort ? ColSort.Title_Desc_Sort : ColSort.Title_Asc_Sort;
-            AuthorSort = sortOrder == ColSort.Author_Asc_Sort ? ColSort.Author_Desc_Sort : ColSort.Author_Asc_Sort;
-            PublishedSort = sortOrder == ColSort.Published_Asc_Sort ? ColSort.Published_Desc_Sort : ColSort.Published_Asc_Sort;
-            NumListsSort = sortOrder == ColSort.NumLists_Desc_Sort ? ColSort.NumLists_Asc_Sort : ColSort.NumLists_Desc_Sort;
-            HaveSort = sortOrder == ColSort.Acquired_Desc_Sort ? ColSort.Acquired_Asc_Sort : ColSort.Acquired_Desc_Sort;
-            ReadSort = sortOrder == ColSort.Read_Desc_Sort ? ColSort.Read_Asc_Sort : ColSort.Read_Desc_Sort;
+            BookIDSort = sortOrder == BookID_Asc_Sort ? BookID_Desc_Sort : BookID_Asc_Sort;
+            TitleSort = sortOrder == Title_Asc_Sort ? Title_Desc_Sort : Title_Asc_Sort;
+            AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
+            PublishedSort = sortOrder == Published_Asc_Sort ? Published_Desc_Sort : Published_Asc_Sort;
+            NumListsSort = sortOrder == NumLists_Desc_Sort ? NumLists_Asc_Sort : NumLists_Desc_Sort;
+            HaveSort = sortOrder == Acquired_Desc_Sort ? Acquired_Asc_Sort : Acquired_Desc_Sort;
+            ReadSort = sortOrder == Read_Desc_Sort ? Read_Asc_Sort : Read_Desc_Sort;
 
             qryReport = sortOrder switch
             {
-                ColSort.BookID_Asc_Sort => qryReport.OrderBy(i => i.Bookid),
-                ColSort.BookID_Desc_Sort => qryReport.OrderByDescending(i => i.Bookid),
-                ColSort.Title_Asc_Sort => qryReport.OrderBy(i => i.Title),
-                ColSort.Title_Desc_Sort => qryReport.OrderByDescending(i => i.Title),
-                ColSort.Author_Asc_Sort => qryReport.OrderBy(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
-                ColSort.Author_Desc_Sort => qryReport.OrderByDescending(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
-                ColSort.Published_Asc_Sort => qryReport.OrderBy(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
-                ColSort.Published_Desc_Sort => qryReport.OrderByDescending(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
-                ColSort.NumLists_Asc_Sort => qryReport.OrderBy(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
-                ColSort.NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
-                ColSort.Acquired_Asc_Sort => qryReport.OrderBy(i => i.Acquired).ThenByDescending(i => i.Numlists),
-                ColSort.Acquired_Desc_Sort => qryReport.OrderByDescending(i => i.Acquired).ThenByDescending(i => i.Numlists),
-                ColSort.Read_Asc_Sort => qryReport.OrderBy(i => i.Read).ThenByDescending(i => i.Numlists),
-                ColSort.Read_Desc_Sort => qryReport.OrderByDescending(i => i.Read).ThenByDescending(i => i.Numlists),
+                BookID_Asc_Sort => qryReport.OrderBy(i => i.Bookid),
+                BookID_Desc_Sort => qryReport.OrderByDescending(i => i.Bookid),
+                Title_Asc_Sort => qryReport.OrderBy(i => i.Title),
+                Title_Desc_Sort => qryReport.OrderByDescending(i => i.Title),
+                Author_Asc_Sort => qryReport.OrderBy(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
+                Author_Desc_Sort => qryReport.OrderByDescending(i => i.Authorname).ThenByDescending(i => i.Numlists).ThenBy(i => i.Title),
+                Published_Asc_Sort => qryReport.OrderBy(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                Published_Desc_Sort => qryReport.OrderByDescending(i => i.Firstpublished).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                NumLists_Asc_Sort => qryReport.OrderBy(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                NumLists_Desc_Sort => qryReport.OrderByDescending(i => i.Numlists).ThenBy(i => i.Authorname).ThenBy(i => i.Title),
+                Acquired_Asc_Sort => qryReport.OrderBy(i => i.Acquired).ThenByDescending(i => i.Numlists),
+                Acquired_Desc_Sort => qryReport.OrderByDescending(i => i.Acquired).ThenByDescending(i => i.Numlists),
+                Read_Asc_Sort => qryReport.OrderBy(i => i.Read).ThenByDescending(i => i.Numlists),
+                Read_Desc_Sort => qryReport.OrderByDescending(i => i.Read).ThenByDescending(i => i.Numlists),
                 _ => null //Invalid sortOrder parameter
             };
         }

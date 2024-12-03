@@ -58,10 +58,10 @@
     </div>
     <table class="table table-sm the-table mb-0">
         <tr>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.ColSort.Year_Asc_Sort, AcquiredByYearModel.ColSort.Year_Desc_Sort)>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Year_Asc_Sort, AcquiredByYearModel.Year_Desc_Sort)>
                 <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.YearSort">Year</a>
             </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.ColSort.Books_Asc_Sort, AcquiredByYearModel.ColSort.Books_Desc_Sort)>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Books_Asc_Sort, AcquiredByYearModel.Books_Desc_Sort)>
                 <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.BooksSort">Books</a>
             </th>
         </tr>

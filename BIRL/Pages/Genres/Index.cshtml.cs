@@ -13,23 +13,21 @@ public class GenreItem
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
-    static public class ColSort
-    {
-        public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
-        public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
-        public const string GenreName_Asc_Sort = "GenreName_Asc_Sort";
-        public const string GenreName_Desc_Sort = "GenreName_Desc_Sort";
-        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
-    }
+
+    public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
+    public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
+    public const string GenreName_Asc_Sort = "GenreName_Asc_Sort";
+    public const string GenreName_Desc_Sort = "GenreName_Desc_Sort";
+    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
 
     public int NumGenres;
 
-    public string GenreIdSort { get; set; } = ColSort.GenreId_Asc_Sort;
-    public string GenreNameSort { get; set; } = ColSort.GenreName_Asc_Sort;
-    public string NumBooksSort { get; set; } = ColSort.NumBooks_Asc_Sort;
+    public string GenreIdSort { get; set; } = GenreId_Asc_Sort;
+    public string GenreNameSort { get; set; } = GenreName_Asc_Sort;
+    public string NumBooksSort { get; set; } = NumBooks_Asc_Sort;
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
@@ -40,14 +38,14 @@ public class IndexModel : BasePageModel
     {
         IQueryable<GenreItem> qryGenre = from g in _context.Genres
                                                  .Include(g => g.BooksGenreLinks)
-                                                 orderby g.GenreName, g.OwnerId
-                                                 select new GenreItem
-                                                 {
-                                                     GenreId = g.GenreId,
-                                                     GenreName = g.GenreName,
-                                                     OwnerId = g.OwnerId,
-                                                     NumBooks = g.BooksGenreLinks.Count
-                                                 };
+                                         orderby g.GenreName, g.OwnerId
+                                         select new GenreItem
+                                         {
+                                             GenreId = g.GenreId,
+                                             GenreName = g.GenreName,
+                                             OwnerId = g.OwnerId,
+                                             NumBooks = g.BooksGenreLinks.Count
+                                         };
 
         if (!DataOwner.Equals("All"))
         {
@@ -59,18 +57,18 @@ public class IndexModel : BasePageModel
 
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            GenreIdSort = sortOrder == ColSort.GenreId_Asc_Sort ? ColSort.GenreId_Desc_Sort : ColSort.GenreId_Asc_Sort;
-            GenreNameSort = sortOrder == ColSort.GenreName_Asc_Sort ? ColSort.GenreName_Desc_Sort : ColSort.GenreName_Asc_Sort;
-            NumBooksSort = sortOrder == ColSort.NumBooks_Asc_Sort ? ColSort.NumBooks_Desc_Sort : ColSort.NumBooks_Asc_Sort;
+            GenreIdSort = sortOrder == GenreId_Asc_Sort ? GenreId_Desc_Sort : GenreId_Asc_Sort;
+            GenreNameSort = sortOrder == GenreName_Asc_Sort ? GenreName_Desc_Sort : GenreName_Asc_Sort;
+            NumBooksSort = sortOrder == NumBooks_Asc_Sort ? NumBooks_Desc_Sort : NumBooks_Asc_Sort;
 
             qryGenre = sortOrder switch
             {
-                ColSort.GenreId_Asc_Sort => qryGenre.OrderBy(l => l.GenreId),
-                ColSort.GenreId_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreId),
-                ColSort.GenreName_Asc_Sort => qryGenre.OrderBy(l => l.GenreName),
-                ColSort.GenreName_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreName),
-                ColSort.NumBooks_Asc_Sort => qryGenre.OrderBy(l => l.NumBooks),
-                ColSort.NumBooks_Desc_Sort => qryGenre.OrderByDescending(l => l.NumBooks),
+                GenreId_Asc_Sort => qryGenre.OrderBy(l => l.GenreId),
+                GenreId_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreId),
+                GenreName_Asc_Sort => qryGenre.OrderBy(l => l.GenreName),
+                GenreName_Desc_Sort => qryGenre.OrderByDescending(l => l.GenreName),
+                NumBooks_Asc_Sort => qryGenre.OrderBy(l => l.NumBooks),
+                NumBooks_Desc_Sort => qryGenre.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
             };
         }
@@ -92,14 +90,14 @@ public class IndexModel : BasePageModel
         IQueryable<GenreItem> qryGenre = from g in _context.Genres
                                                  .Where(g => g.GenreId == id && g.OwnerId == owner)
                                                  .Include(g => g.BooksGenreLinks)
-                                                 orderby g.GenreName, g.OwnerId
-                                                 select new GenreItem
-                                                 {
-                                                     GenreId = g.GenreId,
-                                                     GenreName = g.GenreName,
-                                                     OwnerId = g.OwnerId,
-                                                     NumBooks = g.BooksGenreLinks.Count
-                                                 };
+                                         orderby g.GenreName, g.OwnerId
+                                         select new GenreItem
+                                         {
+                                             GenreId = g.GenreId,
+                                             GenreName = g.GenreName,
+                                             OwnerId = g.OwnerId,
+                                             NumBooks = g.BooksGenreLinks.Count
+                                         };
 
         genre = qryGenre.AsNoTracking().FirstOrDefault();
 

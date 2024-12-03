@@ -112,10 +112,6 @@ public partial class BooksAndListsModel : BasePageModel
         {
             qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate.Value.Date);
         }
-        else if (maxModAge.HasValue)
-        {
-            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-maxModAge.Value));
-        }
 
         if (DataOwner != "All")
         {
@@ -153,7 +149,7 @@ public partial class BooksAndListsModel : BasePageModel
                                 return Page();
                             }
 
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate >= FromDate && b.Book_Moddate <= ToDate);
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
                         }
                         else
                         {
@@ -175,7 +171,7 @@ public partial class BooksAndListsModel : BasePageModel
                     }
                     else if (DateTime.TryParse(Search, out DateTime modDate))
                     {
-                        qryBooks = qryBooks.Where(b => b.Book_Moddate == modDate);
+                        qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == modDate);
                     }
                     else
                     {
@@ -246,7 +242,7 @@ public partial class BooksAndListsModel : BasePageModel
                     {
                         if (DateTime.TryParse(Search, out DateTime ModDate1))
                         {
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate == ModDate1);
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate1);
                         }
                         else
                         {
@@ -268,7 +264,7 @@ public partial class BooksAndListsModel : BasePageModel
                                     return Page();
                                 }
 
-                                qryBooks = qryBooks.Where(b => b.Book_Moddate >= FromDate && b.Book_Moddate <= ToDate);
+                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
                             }
                             else
                             {
@@ -279,6 +275,10 @@ public partial class BooksAndListsModel : BasePageModel
                     }
                 }
             }
+        }
+        else if (maxModAge.HasValue) //only apply age filter if not searching
+        {
+            qryBooks = qryBooks.Where(b => b.Book_Moddate >= DateTime.Now.AddDays(-maxModAge.Value));
         }
 
         //Sorting

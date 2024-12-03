@@ -8,107 +8,107 @@
 @section styles {
     <style>
         .books-lists-container {
-            --thewidth: 85em;
-            max-width: var(--thewidth);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
+        --thewidth: 85em;
+        max-width: var(--thewidth);
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
         }
 
         .fixed-headers {
-            max-width: var(--thewidth);
+        max-width: var(--thewidth);
         }
 
         .scroll-area {
-            position: relative;
-            top: 6.5rem;
-            z-index: 1;
+        position: relative;
+        top: 6.5rem;
+        z-index: 1;
         }
 
         @@media (min-width: 576px) {
-            .scroll-area {
-                top: 6.5rem;
-            }
+        .scroll-area {
+        top: 6.5rem;
+        }
         }
 
         @@media (min-width: 768px) {
-            .scroll-area {
-                top: 8rem;
-            }
+        .scroll-area {
+        top: 8rem;
+        }
         }
 
         .books-lists {
-            width: 100%;
-            table-layout: fixed;
+        width: 100%;
+        table-layout: fixed;
         }
 
-            .books-lists th {
-                border-bottom: solid 2px;
-            }
+        .books-lists th {
+        border-bottom: solid 2px;
+        }
 
-                .books-lists td:nth-child(1), .books-lists th:nth-child(1) {
-                    width: 2%;
-                }
+        .books-lists td:nth-child(1), .books-lists th:nth-child(1) {
+        width: 2%;
+        }
 
-                .books-lists td:nth-child(2), .books-lists th:nth-child(2) {
-                    width: 5%;
-                }
+        .books-lists td:nth-child(2), .books-lists th:nth-child(2) {
+        width: 5%;
+        }
 
-                .books-lists td:nth-child(3), .books-lists th:nth-child(3) {
-                    width: 5%;
-                }
+        .books-lists td:nth-child(3), .books-lists th:nth-child(3) {
+        width: 5%;
+        }
 
-                .books-lists td:nth-child(4), .books-lists th:nth-child(4) {
-                    width: 4%;
-                }
+        .books-lists td:nth-child(4), .books-lists th:nth-child(4) {
+        width: 4%;
+        }
 
-                .books-lists td:nth-child(5), .books-lists th:nth-child(5) {
-                    width: 4%;
-                }
+        .books-lists td:nth-child(5), .books-lists th:nth-child(5) {
+        width: 4%;
+        }
 
-                .books-lists td:nth-child(6), .books-lists th:nth-child(6) {
-                    width: 10%;
-                }
+        .books-lists td:nth-child(6), .books-lists th:nth-child(6) {
+        width: 10%;
+        }
 
         .list-table td:nth-child(1), .list-table th:nth-child(1) {
-            width: 15%;
+        width: 15%;
         }
 
         .list-table td:nth-child(2), .list-table th:nth-child(2) {
-            width: 20%;
-            text-align: center;
+        width: 20%;
+        text-align: center;
         }
 
         .list-table td:nth-child(3), .list-table th:nth-child(4) {
-            width: 20%;
-            text-align: center;
+        width: 20%;
+        text-align: center;
         }
 
         .list-table td:nth-child(4), .list-table th:nth-child(4) {
-            width: 10%;
-            text-align: right;
+        width: 10%;
+        text-align: right;
         }
 
         .old-list {
-            display: none;
+        display: none;
         }
 
         .menu {
-            width: 100%;
-            table-layout: fixed;
+        width: 100%;
+        table-layout: fixed;
         }
 
-            .menu td:nth-child(1), td:nth-child(2), td:nth-child(3) {
-                width: 30%;
-            }
+        .menu td:nth-child(1), td:nth-child(2), td:nth-child(3) {
+        width: 30%;
+        }
 
-            .menu td:nth-child(2) {
-                text-align: center;
-            }
+        .menu td:nth-child(2) {
+        text-align: center;
+        }
 
-            .menu td:nth-child(3) {
-                text-align: right;
-            }
+        .menu td:nth-child(3) {
+        text-align: right;
+        }
 
     </style>
 }
@@ -158,11 +158,14 @@
                         <span asp-validation-for="Search" class="text-danger"></span>
                     </td>
                     <td class="hide-sm">
-                        <div id="modGroup">
-                            <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
-                            <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-                            <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
-                        </div>
+                        @if (string.IsNullOrEmpty(Model.Search))
+                        {
+                            <div id="modGroup">
+                                <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
+                                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                                <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
+                            </div>
+                        }
                     </td>
                 </tr>
             </table>

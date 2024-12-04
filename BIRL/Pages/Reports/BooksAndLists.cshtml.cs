@@ -41,6 +41,7 @@ public partial class BooksAndListsModel : BasePageModel
     public const string Book_ModDate_Asc_Sort = "Book_ModDate_Asc_Sort";
     public const string Book_ModDate_Desc_Sort = "Book_ModDate_Desc_Sort";
 
+    public string PageTitle { get; set; }
     public string BookIDSort { get; set; } = BookID_Asc_Sort;
     public string TitleSort { get; set; } = Title_Asc_Sort;
     public string AuthorSort { get; set; } = Author_Asc_Sort;
@@ -60,6 +61,9 @@ public partial class BooksAndListsModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public DateTime? ModDate { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public int? BookID { get; set; }
 
     [BindProperty(SupportsGet = true)]
     [Display(Name = "Max Age")]
@@ -104,13 +108,23 @@ public partial class BooksAndListsModel : BasePageModel
                                                  }).ToArray()
                                              };
 
-        if (CreateDate.HasValue)
+        if (BookID.HasValue)
         {
-            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date == CreateDate.Value.Date);
+            SearchIn = "BookId";
+            Search = BookID.ToString();
+            PageTitle = $" ID: {BookID}";
+        }
+        else if (CreateDate.HasValue)
+        {
+            SearchIn = "CreateDate";
+            Search = CreateDate.Value.Date.ToString(StringOps.DateFormat);
+            PageTitle = $" Create Date: {Search}";
         }
         else if (ModDate.HasValue)
         {
-            qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate.Value.Date);
+            SearchIn = "ModDate";
+            Search = ModDate.Value.Date.ToString(StringOps.DateFormat);
+            PageTitle = $" Mod Date: {Search}";
         }
 
         if (DataOwner != "All")
@@ -265,6 +279,44 @@ public partial class BooksAndListsModel : BasePageModel
                                 }
 
                                 qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
+                            }
+                            else
+                            {
+                                ModelState.AddModelError("Search", "FromDate and ToDate must be valid dates");
+                                return Page();
+                            }
+                        }
+                    }
+                }
+                else if (SearchIn == "CreateDate")
+                {
+                    if (!Search.Contains('-'))
+                    {
+                        if (DateTime.TryParse(Search, out DateTime CreateDateDate1))
+                        {
+                            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date == CreateDateDate1);
+                        }
+                        else
+                        {
+                            ModelState.AddModelError("Search", "Invalid Date");
+                            return Page();
+                        }
+                    }
+                    else
+                    {
+                        string[] arCreateDates = Search.Split('-', StringSplitOptions.TrimEntries);
+
+                        if (arCreateDates.Length == 2)
+                        {
+                            if (DateTime.TryParse(arCreateDates[0], out DateTime FromDate) && DateTime.TryParse(arCreateDates[1], out DateTime ToDate))
+                            {
+                                if (FromDate > ToDate)
+                                {
+                                    ModelState.AddModelError("Search", "FromDate must be <= ToDate");
+                                    return Page();
+                                }
+
+                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date >= FromDate && b.Book_CreateDate.Value.Date <= ToDate);
                             }
                             else
                             {

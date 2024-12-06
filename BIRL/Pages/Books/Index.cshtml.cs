@@ -347,6 +347,9 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
+    [GeneratedRegex(@"(^\s*(\s*\d+\s*[,;]?)+$)|(^\s*\d+\s*\-\s*\d+$)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex RegexBookId();
+
     public string BookIDSort { get; set; } = BookID_Desc_Sort;
     public string TitleSort { get; set; } = Title_Asc_Sort;
     public string AuthorSort { get; set; } = Author_Asc_Sort;
@@ -684,9 +687,9 @@ public partial class BooksModel : BasePageModel
 
             int i = 0;
 
-            if (SearchIn == SearchCol.BookID)
+            if (SearchIn == SearchCol.BookID || (string.IsNullOrEmpty(SearchIn) && RegexBookId().IsMatch(Search)))
             {
-                char[] separators = [',', '-'];
+                char[] separators = [',', '-', ';'];
                 string[] arIDs = Search.Split(separators, StringSplitOptions.TrimEntries);
 
                 if (Search.Contains('-') && arIDs.Length == 2)
@@ -742,7 +745,7 @@ public partial class BooksModel : BasePageModel
                 sbFilter = new();
 
                 char[] separators = ['|', ';'];
-                string[] arFilters = Search.Split(separators);
+                string[] arFilters = Search.Split(separators, StringSplitOptions.TrimEntries);
 
                 foreach (string search in arFilters)
                 {

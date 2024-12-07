@@ -687,65 +687,9 @@ public partial class BooksModel : BasePageModel
 
             int i = 0;
 
-            if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+            if (!string.IsNullOrEmpty(SearchIn) && SearchIn != SearchCol.BookID)
             {
-                if (theMatch.Groups[3].Captures.Count != 0)
-                {
-                    string[] arIDs = theMatch.Groups[3].Value.Split('-', StringSplitOptions.TrimEntries);
-
-                    if (int.TryParse(arIDs[0], out int id1) && int.TryParse(arIDs[1], out int id2))
-                    {
-                        if (id1 > id2)
-                        {
-                            throw new ArgumentException("id1 must be <= id2");
-                        }
-
-                        Query.cmdParams.Add(new("@id1", id1));
-                        Query.cmdParams.Add(new("@id2", id2));
-
-                        sbFilter.Append("\n\tbookid between @id1 and @id2");
-                    }
-                    else
-                    {
-                        throw new ArgumentException("id(s) must be numeric");
-                    }
-                }
-                else if (theMatch.Groups[0].Captures.Count != 0)
-                {
-                    char[] separators = [',', ';'];
-                    string[] arIDs = theMatch.Groups[0].Value.Split(separators, StringSplitOptions.TrimEntries);
-
-                    sbFilter.Append("\n\tbookid in (");
-
-                    foreach (string id in arIDs)
-                    {
-                        if (int.TryParse(id, out int BookID))
-                        {
-                            Query.cmdParams.Add(new($"@search_{i}", BookID));
-
-                            if (i > 0)
-                            {
-                                sbFilter.Append(", ");
-                            }
-
-                            sbFilter.Append($"@search_{i}");
-                        }
-                        else
-                        {
-                            throw new ArgumentException("id(s) must be numeric");
-                        }
-
-                        i++;
-                    }
-                    sbFilter.Append(')');
-                }
-            }
-            else
-            {
-                sbFilter = new();
-
-                char[] separators = ['|', ';'];
-                string[] arFilters = Search.Split(separators, StringSplitOptions.TrimEntries);
+                string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
 
                 foreach (string search in arFilters)
                 {
@@ -765,14 +709,87 @@ public partial class BooksModel : BasePageModel
                         SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
                         SearchCol.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
                         SearchCol.Description => $"\n\tcharindex(@search_{i}, description) > 0 ",
-                        _ => $"\n\tcharindex(@search_{i}, authorname) > 0 " +
-                                $"\n\tor charindex(@search_{i}, title) > 0"
+                        _ => null
                     };
 
                     sbFilter.Append(SearchQry);
 
                     i++;
                 }
+
+                PageTitle = $"Search: {Search}";
+                FilterDescription = $"{SearchIn} contains: {Search}";
+            }
+            else if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+            {
+                if (theMatch.Groups[3].Captures.Count != 0)
+                {
+                    string[] arIDs = theMatch.Groups[3].Value.Split('-', StringSplitOptions.TrimEntries);
+
+                    int id1 = int.Parse(arIDs[0]); int id2 = int.Parse(arIDs[1]);
+
+                    if (id1 > id2)
+                    {
+                        throw new ArgumentException("id1 must be <= id2");
+                    }
+
+                    Query.cmdParams.Add(new("@id1", id1)); Query.cmdParams.Add(new("@id2", id2));
+
+                    sbFilter.Append("\n\tbookid between @id1 and @id2");
+                }
+                else if (theMatch.Groups[0].Captures.Count != 0)
+                {
+                    string[] arIDs = theMatch.Groups[0].Value.Split([',', ';'], StringSplitOptions.TrimEntries);
+
+                    sbFilter.Append("\n\tbookid in (");
+
+                    int BookID;
+
+                    foreach (string id in arIDs)
+                    {
+                        BookID = int.Parse(id);
+
+                        Query.cmdParams.Add(new($"@search_{i}", BookID));
+
+                        if (i > 0)
+                        {
+                            sbFilter.Append(", ");
+                        }
+
+                        sbFilter.Append($"@search_{i}");
+
+                        i++;
+                    }
+                    sbFilter.Append(')');
+                }
+
+                PageTitle = $"Search: {Search}";
+                FilterDescription = $"BookID contains: {Search}";
+            }
+            else
+            {
+                string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
+
+                foreach (string search in arFilters)
+                {
+                    if (i > 0)
+                    {
+                        sbFilter.Append("\n\tor");
+                    }
+
+                    Query.cmdParams.Add(new($"@search_{i}", search));
+
+                    string SearchQry = $"\n\tcharindex(@search_{i}, authorname) > 0 " +
+                        $"\n\tor charindex(@search_{i}, title) > 0";
+
+                    sbFilter.Append(SearchQry);
+
+                    i++;
+                }
+
+                PageTitle = $"Search: {Search}";
+                FilterDescription = string.IsNullOrEmpty(SearchIn) ? $"Title or Author contains: {Search}" : $"{SearchIn} contains: {Search}";
+
             }
 
             Query.cmdParams.Add(new("@OwnerId", OwnerId));
@@ -785,10 +802,6 @@ public partial class BooksModel : BasePageModel
             {
                 Query.cmd = sbFilter.ToString();
             }
-
-            PageTitle = $"Search: {Search}";
-            FilterDescription = string.IsNullOrEmpty(SearchIn) ? $"Title or Author contains: {Search}" : $"{SearchIn} contains: {Search}";
-
         }
         else if (AuthorID != 0) //Default routing parameter value
         {

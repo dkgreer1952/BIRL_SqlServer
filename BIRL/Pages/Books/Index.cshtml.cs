@@ -687,13 +687,12 @@ public partial class BooksModel : BasePageModel
 
             int i = 0;
 
-            if (SearchIn == SearchCol.BookID || (string.IsNullOrEmpty(SearchIn) && RegexBookId().IsMatch(Search)))
+            if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
             {
-                char[] separators = [',', '-', ';'];
-                string[] arIDs = Search.Split(separators, StringSplitOptions.TrimEntries);
-
-                if (Search.Contains('-') && arIDs.Length == 2)
+                if (theMatch.Groups[3].Captures.Count != 0)
                 {
+                    string[] arIDs = theMatch.Groups[3].Value.Split('-', StringSplitOptions.TrimEntries);
+
                     if (int.TryParse(arIDs[0], out int id1) && int.TryParse(arIDs[1], out int id2))
                     {
                         if (id1 > id2)
@@ -711,8 +710,11 @@ public partial class BooksModel : BasePageModel
                         throw new ArgumentException("id(s) must be numeric");
                     }
                 }
-                else
+                else if (theMatch.Groups[0].Captures.Count != 0)
                 {
+                    char[] separators = [',', ';'];
+                    string[] arIDs = theMatch.Groups[0].Value.Split(separators, StringSplitOptions.TrimEntries);
+
                     sbFilter.Append("\n\tbookid in (");
 
                     foreach (string id in arIDs)
@@ -735,9 +737,7 @@ public partial class BooksModel : BasePageModel
 
                         i++;
                     }
-
                     sbFilter.Append(')');
-
                 }
             }
             else

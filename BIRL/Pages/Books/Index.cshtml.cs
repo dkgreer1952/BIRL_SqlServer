@@ -687,6 +687,7 @@ public partial class BooksModel : BasePageModel
 
             int i = 0;
 
+            //Prioritize column-based searches other than BookId (handled below)
             if (!string.IsNullOrEmpty(SearchIn) && SearchIn != SearchCol.BookID)
             {
                 string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
@@ -720,9 +721,9 @@ public partial class BooksModel : BasePageModel
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"{SearchIn} contains: {Search}";
             }
-            else if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+            else if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
-                if (theMatch.Groups[3].Captures.Count != 0)
+                if (theMatch.Groups[3].Captures.Count != 0) // BookId range search
                 {
                     string[] arIDs = theMatch.Groups[3].Value.Split('-', StringSplitOptions.TrimEntries);
 
@@ -737,7 +738,7 @@ public partial class BooksModel : BasePageModel
 
                     sbFilter.Append("\n\tbookid between @id1 and @id2");
                 }
-                else if (theMatch.Groups[0].Captures.Count != 0)
+                else if (theMatch.Groups[0].Captures.Count != 0) //id[, id2, ...]
                 {
                     string[] arIDs = theMatch.Groups[0].Value.Split([',', ';'], StringSplitOptions.TrimEntries);
 
@@ -766,7 +767,7 @@ public partial class BooksModel : BasePageModel
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"BookID contains: {Search}";
             }
-            else
+            else //default search
             {
                 string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
 

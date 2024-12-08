@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Reports;
 
@@ -134,7 +135,34 @@ public partial class BooksAndListsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            if (string.IsNullOrEmpty(SearchIn))
+            if (Books.BooksModel.RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+            {
+                if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
+                {
+                    int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
+
+                    if (id1 > id2)
+                    {
+                        ModelState.AddModelError("Search", "id1 must be <= id2");
+                        return Page();
+                    }
+
+                    qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
+                }
+                else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[, id2, ...]
+                {
+                    List<int> BookIDs = [];
+
+                    foreach (Capture capture in theMatch.Groups["bookids"].Captures)
+                    {
+                        BookIDs.Add(int.Parse(capture.Value));
+                    }
+
+                    qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+
+                }
+            }
+            else if (string.IsNullOrEmpty(SearchIn))
             {
                 string[] searchParams;
 
@@ -145,17 +173,7 @@ public partial class BooksAndListsModel : BasePageModel
                     if (searchParams.Length == 2)
                     {
 
-                        if (int.TryParse(searchParams[0], out int id1) && int.TryParse(searchParams[1], out int id2))
-                        {
-                            if (id1 > id2)
-                            {
-                                ModelState.AddModelError("Search", "id1 must be <= id2");
-                                return Page();
-                            }
-
-                            qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
-                        }
-                        else if (DateTime.TryParse(searchParams[0], out DateTime FromDate) && DateTime.TryParse(searchParams[1], out DateTime ToDate))
+                        if (DateTime.TryParse(searchParams[0], out DateTime FromDate) && DateTime.TryParse(searchParams[1], out DateTime ToDate))
                         {
                             if (FromDate > ToDate)
                             {
@@ -179,11 +197,7 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else
                 {
-                    if (int.TryParse(Search, out int id))
-                    {
-                        qryBooks = qryBooks.Where(b => b.BookId == id);
-                    }
-                    else if (DateTime.TryParse(Search, out DateTime modDate))
+                    if (DateTime.TryParse(Search, out DateTime modDate))
                     {
                         qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == modDate);
                     }
@@ -204,51 +218,6 @@ public partial class BooksAndListsModel : BasePageModel
                 else if (SearchIn == "Author")
                 {
                     qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search)));
-                }
-                else if (SearchIn == "BookId")
-                {
-                    if (!Search.Contains('-'))
-                    {
-                        if (int.TryParse(Search, out int id))
-                        {
-                            qryBooks = qryBooks.Where(b => b.BookId == id);
-                        }
-                        else
-                        {
-                            ModelState.AddModelError("Search", "Search must be numeric");
-                            return Page();
-                        }
-                    }
-                    else
-                    {
-                        string[] arIds = Search.Split('-', StringSplitOptions.TrimEntries);
-
-                        if (arIds.Length == 2)
-                        {
-
-                            if (int.TryParse(arIds[0], out int id1) && int.TryParse(arIds[1], out int id2))
-                            {
-                                if (id1 > id2)
-                                {
-                                    ModelState.AddModelError("Search", "id1 must be <= id2");
-                                    return Page();
-                                }
-
-                                qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2);
-                            }
-                            else
-                            {
-                                ModelState.AddModelError("Search", "Range ids must be numeric");
-                                return Page();
-                            }
-                        }
-                        else
-                        {
-                            ModelState.AddModelError("Search", "Search range must be in the form of From - To");
-                            return Page();
-                        }
-
-                    }
                 }
                 else if (SearchIn == "ModDate")
                 {

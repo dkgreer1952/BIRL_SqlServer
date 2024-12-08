@@ -348,7 +348,7 @@ public partial class BooksModel : BasePageModel
     private static partial Regex RegexGenreNotIn();
 
     [GeneratedRegex(@"(^\s*(\s*(?<bookids>[\d]+)\s*[,;]?)+$)|(^\s*(?<span1>[\d]+)\s*\-\s*(?<span2>[\d]+)$)", RegexOptions.IgnoreCase, "en-US")]
-    private static partial Regex RegexBookId();
+    public static partial Regex RegexBookId();
 
     public string BookIDSort { get; set; } = BookID_Desc_Sort;
     public string TitleSort { get; set; } = Title_Asc_Sort;
@@ -688,7 +688,7 @@ public partial class BooksModel : BasePageModel
             int i = 0;
 
             //Prioritize column-based searches other than BookId (handled below)
-            if (!string.IsNullOrEmpty(SearchIn) && SearchIn != SearchCol.BookID)
+            if (!string.IsNullOrEmpty(SearchIn))
             {
                 string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
 

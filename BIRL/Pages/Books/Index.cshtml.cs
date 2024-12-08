@@ -347,7 +347,7 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
-    [GeneratedRegex(@"(^\s*(\s*\d+\s*[,;]?)+$)|(^\s*\d+\s*\-\s*\d+$)", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"(^\s*(\s*(\d+)\s*[,;]?)+$)|(^\s*(\d+)\s*\-\s*(\d+)$)", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexBookId();
 
     public string BookIDSort { get; set; } = BookID_Desc_Sort;
@@ -723,11 +723,9 @@ public partial class BooksModel : BasePageModel
             }
             else if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
-                if (theMatch.Groups[3].Captures.Count != 0) // BookId range search
+                if (theMatch.Groups[5].Captures.Count != 0) // BookId range search
                 {
-                    string[] arIDs = theMatch.Groups[3].Value.Split('-', StringSplitOptions.TrimEntries);
-
-                    int id1 = int.Parse(arIDs[0]); int id2 = int.Parse(arIDs[1]);
+                    int id1 = int.Parse(theMatch.Groups[5].Value); int id2 = int.Parse(theMatch.Groups[6].Value);
 
                     if (id1 > id2)
                     {
@@ -738,17 +736,15 @@ public partial class BooksModel : BasePageModel
 
                     sbFilter.Append("\n\tbookid between @id1 and @id2");
                 }
-                else if (theMatch.Groups[0].Captures.Count != 0) //id[, id2, ...]
+                else if (theMatch.Groups[3].Captures.Count != 0) //id[, id2, ...]
                 {
-                    string[] arIDs = theMatch.Groups[0].Value.Split([',', ';'], StringSplitOptions.TrimEntries);
-
                     sbFilter.Append("\n\tbookid in (");
 
                     int BookID;
 
-                    foreach (string id in arIDs)
+                    foreach (Capture capture in theMatch.Groups[3].Captures)
                     {
-                        BookID = int.Parse(id);
+                        BookID = int.Parse(capture.Value);
 
                         Query.cmdParams.Add(new($"@search_{i}", BookID));
 

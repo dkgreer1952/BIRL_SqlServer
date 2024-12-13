@@ -93,6 +93,9 @@
   color: grey;
   background-color: lightgray;
 }
+[data-bs-theme=dark] button.btn-wiki {
+  fill: var(--bs-emphasis-color);
+}
 [data-bs-theme=dark] textarea::-webkit-resizer {
   background-color: var(--bs-dark);
 }

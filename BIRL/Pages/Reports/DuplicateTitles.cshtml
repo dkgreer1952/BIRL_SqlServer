@@ -105,40 +105,36 @@
             StringBuilder lastTitle = new();
             StringBuilder borderClass = new();
 
-            if (Model.Items is not null)
-            {
-                var dBook = new Dictionary<string, string>
+            Dictionary<string, string> dBook = new()
         {
         {"BookID", ""},
         {"OwnerId", "" }
         };
+        }
+        @foreach (var item in Model.Items)
+        {
+            dBook["BookID"] = item.Bookid.ToString();
+            dBook["OwnerId"] = item.Ownerid;
 
-                foreach (var item in Model.Items)
-                {
-                    dBook["BookID"] = item.Bookid.ToString();
-                    dBook["OwnerId"] = item.Ownerid;
-
-                    if (item.Title != lastTitle.ToString())
-                    {
-                        isSame ^= 1;
-                        borderClass.Append("row-border");
-                    }
-
-                    <tr class="@BasePageModel.rowStyle[isSame] @borderClass.ToString()">
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                        <td>@item.Title</td>
-                        <td>@item.Authorname</td>
-                        <td class="hide-sm">@item.Edition</td>
-                        <td class="hide-sm">@item.Firstpublished</td>
-                        <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
-                        <td><a asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
-                    </tr>
-
-                    lastTitle.Clear();
-                    lastTitle.Append(item.Title);
-                    borderClass.Clear();
-                }
+            if (item.Title != lastTitle.ToString())
+            {
+                isSame ^= 1;
+                borderClass.Append("row-border");
             }
+
+            <tr class="@BasePageModel.rowStyle[isSame] @borderClass.ToString()">
+                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                <td>@item.Title</td>
+                <td>@item.Authorname</td>
+                <td class="hide-sm">@item.Edition</td>
+                <td class="hide-sm">@item.Firstpublished</td>
+                <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
+                <td><a asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
+            </tr>
+
+            lastTitle.Clear();
+            lastTitle.Append(item.Title);
+            borderClass.Clear();
         }
 
     </table>

@@ -31,15 +31,15 @@
                     text-align: right;
                 }
 
-            .the-table td:nth-child(3), .the-table th:nth-child(3) {
-                width: 20%;
-                text-align: right;
-            }
+                .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                    width: 20%;
+                    text-align: right;
+                }
 
-            .the-table td:nth-child(4), .the-table th:nth-child(4) {
-                width: 20%;
-                text-align: right;
-            }
+                .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                    width: 20%;
+                    text-align: right;
+                }
 
         .scroll-area {
             position: relative;
@@ -88,27 +88,24 @@
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-striped the-table">
         @{
-            if (Model.Items is not null)
-            {
-                var dAuthor = new Dictionary<string, string>
+            Dictionary<string, string> dAuthor = new()
         {
         {"AuthorID", "" },
         {"OwnerId", "" }
         };
 
-                foreach (var item in Model.Items)
-                {
-                    dAuthor["AuthorID"] = item.AuthorId.ToString();
-                    dAuthor["OwnerId"] = item.OwnerId;
+        }
+        @foreach (var item in Model.Items)
+        {
+            dAuthor["AuthorID"] = item.AuthorId.ToString();
+            dAuthor["OwnerId"] = item.OwnerId;
 
-                    <tr>
-                        <td>@item.AuthorName</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
-                        <td>@item.NumAcquired</td>
-                        <td>@item.NumRead</td>
-                    </tr>
-                }
-            }
+            <tr>
+                <td>@item.AuthorName</td>
+                <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
+                <td>@item.NumAcquired</td>
+                <td>@item.NumRead</td>
+            </tr>
         }
     </table>
 </div>

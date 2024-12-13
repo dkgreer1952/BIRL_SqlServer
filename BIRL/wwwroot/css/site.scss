@@ -118,6 +118,9 @@
         }
     }
 
+    button.btn-wiki {
+        fill: var(--bs-emphasis-color);
+    }
 
     textarea::-webkit-resizer {
         background-color: var(--bs-dark);

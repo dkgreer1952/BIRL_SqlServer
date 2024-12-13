@@ -136,13 +136,24 @@
     </div>
     <table class="table table-sm the-table mb-0">
         @{
-            var d1 = new Dictionary<string, string> {
+            Dictionary<string, string> d1 = new()
+        {
         {"FetchAll", Model.FetchAll.ToString() },
         {"HaveType", Model.HaveType.ToString() },
         {"ReadType", Model.ReadType.ToString() },
         {"MinLists", Model.MinLists.ToString() },
         {"MaxLists", Model.MaxLists.ToString() },
         {"sortOrder", "" }
+        };
+            Dictionary<string, string> dBook = new()
+        {
+        {"BookID", ""},
+        {"OwnerId", "" }
+        };
+            Dictionary<string, string> dAuthorBooks = new()
+        {
+        {"AuthorID", ""},
+        {"OwnerId", ""}
         };
         }
         <tr>
@@ -194,49 +205,31 @@
 <div class="scroll-area">
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-striped the-table">
-        @{
-            if (Model.Items is not null)
-            {
-                var dBook = new Dictionary<string, string>
+        @foreach (var item in Model.Items)
         {
-        {"BookID", ""},
-        {"OwnerId", "" }
-        };
-                var dAuthorBooks = new Dictionary<string, string>
-        {
-        {"AuthorID", ""},
-        {"OwnerId", ""}
-        };
+            dBook["BookID"] = item.Bookid.ToString();
+            dBook["OwnerId"] = item.Ownerid;
 
-                foreach (var item in Model.Items)
-                {
-                    dBook["BookID"] = item.Bookid.ToString();
-                    dBook["OwnerId"] = item.Ownerid;
+            dAuthorBooks["OwnerId"] = item.Ownerid;
 
-                    dAuthorBooks["OwnerId"] = item.Ownerid;
+            <tr>
+                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                <td>@item.Title</td>
+                <td>
+                    @foreach (var author in item.authors)
+                    {
+                        dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+                        <div>
+                            <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                        </div>
+                    }
+                </td>
+                <td class="hide-sm">@item.Firstpublished</td>
+                <td>@item.Numlists</td>
+                <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
+                <td class="hide-md">@item.Read?.ToString(StringOps.DateFormat)</td>
+            </tr>
 
-                    <tr>
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                        <td>@item.Title</td>
-                        <td>
-                            @{
-                                foreach (var author in item.authors)
-                                {
-                                    dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
-                                    <div>
-                                        <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
-                                    </div>
-                                }
-                            }
-                        </td>
-                        <td class="hide-sm">@item.Firstpublished</td>
-                        <td>@item.Numlists</td>
-                        <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
-                        <td class="hide-md">@item.Read?.ToString(StringOps.DateFormat)</td>
-                    </tr>
-
-                }
-            }
         }
     </table>
 </div>

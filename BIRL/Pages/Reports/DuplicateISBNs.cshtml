@@ -78,36 +78,32 @@
             StringBuilder lastISBN = new();
             StringBuilder borderClass = new();
 
-            if (Model.Items is not null)
-            {
-                var dBook = new Dictionary<string, string>
+            Dictionary<string, string> dBook = new()
         {
         {"BookID", ""},
         {"OwnerId", "" }
         };
+        }
+        @foreach (var item in Model.Items)
+        {
+            dBook["BookID"] = item.Bookid.ToString();
+            dBook["OwnerId"] = item.Ownerid;
 
-                foreach (var item in Model.Items)
-                {
-                    dBook["BookID"] = item.Bookid.ToString();
-                    dBook["OwnerId"] = item.Ownerid;
-
-                    if (item.Isbn != lastISBN.ToString())
-                    {
-                        isSame ^= 1;
-                        borderClass.Append("row-border");
-                    }
-                    <tr class="@BasePageModel.rowStyle[isSame] @borderClass.ToString()">
-                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                        <td>@item.Title</td>
-                        <td>@item.Authorname</td>
-                        <td>@item.Isbn</td>
-                    </tr>
-
-                    lastISBN.Clear();
-                    lastISBN.Append(item.Isbn);
-                    borderClass.Clear();
-                }
+            if (item.Isbn != lastISBN.ToString())
+            {
+                isSame ^= 1;
+                borderClass.Append("row-border");
             }
+            <tr class="@BasePageModel.rowStyle[isSame] @borderClass.ToString()">
+                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                <td>@item.Title</td>
+                <td>@item.Authorname</td>
+                <td>@item.Isbn</td>
+            </tr>
+
+            lastISBN.Clear();
+            lastISBN.Append(item.Isbn);
+            borderClass.Clear();
         }
     </table>
 </div>

@@ -71,27 +71,24 @@
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-striped the-table">
         @{
-            if (Model.Items is not null)
-            {
-                var dAcquired = new Dictionary<string, string>
+            Dictionary<string, string> dAcquired = new()
         {
         {"YearAcquired", "" },
         {"Media", ""},
         {"OwnerId", "" }
         };
 
-                foreach (var item in Model.Items)
-                {
-                    dAcquired["YearAcquired"] = item.Year.ToString();
-                    dAcquired["Media"] = Model.Media.ToString();
-                    dAcquired["OwnerId"] = item.Ownerid;
+        }
+        @foreach (var item in Model.Items)
+        {
+            dAcquired["YearAcquired"] = item.Year.ToString();
+            dAcquired["Media"] = Model.Media.ToString();
+            dAcquired["OwnerId"] = item.Ownerid;
 
-                    <tr>
-                        <td>@item.Year</td>
-                        <td><a asp-page="/Books/Index" asp-all-route-data="dAcquired" target="_blank" title="View these books">@item.Numbooks</a></td>
-                    </tr>
-                }
-            }
+            <tr>
+                <td>@item.Year</td>
+                <td><a asp-page="/Books/Index" asp-all-route-data="dAcquired" target="_blank" title="View these books">@item.Numbooks</a></td>
+            </tr>
         }
     </table>
 

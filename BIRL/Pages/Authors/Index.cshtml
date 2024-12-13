@@ -216,44 +216,40 @@
         <table id="tblAuthors" class="table table-sm table-striped authors">
             <tbody>
                 @{
-                    if (Model.authors is not null)
-                    {
-                        var dAuthor = new Dictionary
-                        <string, string>
+                    Dictionary<string, string> dAuthor = new()
                 {
                 {"AuthorId", ""},
                 {"OwnerId", "" }
                 };
-                        StringBuilder AuthorID = new();
+                    StringBuilder AuthorID = new();
 
-                        foreach (var author in Model.authors)
-                        {
-                            dAuthor["AuthorId"] = author.AuthorId.ToString();
-                            dAuthor["OwnerId"] = author.Ownerid;
+                }
+                @foreach (var author in Model.authors)
+                {
+                    dAuthor["AuthorId"] = author.AuthorId.ToString();
+                    dAuthor["OwnerId"] = author.Ownerid;
 
-                            AuthorID.Clear();
-                            AuthorID.Append($"AuthorId{author.AuthorId.ToString()}");
+                    AuthorID.Clear();
+                    AuthorID.Append($"AuthorId{author.AuthorId.ToString()}");
 
-                                <tr id="@AuthorID.ToString()">
-                                    <td>
-                                        <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
-                                    </td>
-                                    <td>
-                                        <div class="clearfix">
-                                            <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-                                            @author.AuthorName
-                                        </div>
-                                    </td>
-                                    <td class="hide-sm">@author.Born</td>
-                                    <td class="hide-sm">@author.Died</td>
-                                    <td class="hide-md">@author.Description</td>
-                                    <td>
-                                        <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
-                                    </td>
-                                    <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
-                                </tr>
-                        }
-                    }
+                    <tr id="@AuthorID.ToString()">
+                        <td>
+                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
+                        </td>
+                        <td>
+                            <div class="clearfix">
+                                <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+                                @author.AuthorName
+                            </div>
+                        </td>
+                        <td class="hide-sm">@author.Born</td>
+                        <td class="hide-sm">@author.Died</td>
+                        <td class="hide-md">@author.Description</td>
+                        <td>
+                            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
+                        </td>
+                        <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                    </tr>
                 }
             </tbody>
         </table>

@@ -27,17 +27,17 @@
                 border-bottom: solid 2px;
             }
 
-            .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
-                width: 10%;
-            }
+                .genre-table td:nth-child(1), .genre-table th:nth-child(1) {
+                    width: 10%;
+                }
 
-            .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
-                width: 75%;
-            }
+                .genre-table td:nth-child(2), .genre-table th:nth-child(2) {
+                    width: 75%;
+                }
 
-            .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
-                width: 10%;
-            }
+                .genre-table td:nth-child(3), .genre-table th:nth-child(3) {
+                    width: 10%;
+                }
 
             .genre-table td:nth-child(3) {
                 text-align: right;
@@ -100,42 +100,40 @@
         <partial name="_BasePagePartial" />
         <table id="tblGenres" class="table table-sm table-striped genre-table">
             <tbody>
-            @{
-                if (Model.genres is not null)
+                @{
+                    Dictionary<string, string> dGenre = new()
                 {
-                    var dGenre = new Dictionary<string, string> {
-            {"Genre", ""},
-            {"OwnerId", "" }
-            };
+                {"Genre", ""},
+                {"OwnerId", "" }
+                };
 
-                    var dBook = new Dictionary<string, string>
-            {
-            {"OwnerId", "" },
-            {"AuthorID", "" },
-            {"Genre", "" }
-            };
+                    Dictionary<string, string> dBook = new()
+                {
+                {"OwnerId", "" },
+                {"AuthorID", "" },
+                {"Genre", "" }
+                };
                     StringBuilder GenreId = new();
 
-                    foreach (var genre in Model.genres)
-                    {
-                        dGenre["Genreid"] = genre.GenreId.ToString();
-                        dGenre["OwnerId"] = genre.OwnerId;
-
-                        dBook["Genreid"] = genre.GenreId.ToString();
-                        dBook["OwnerId"] = genre.OwnerId;
-
-                        GenreId.Clear();
-                        GenreId.Append($"GenreId{genre.GenreId.ToString()}");
-
-                            <tr id="@GenreId.ToString()">
-                            <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@GenreId.ToString() title="Edit">@genre.GenreId</a></td>
-                            <td>@genre.GenreName</td>
-                            <td><a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
-                            <td><a asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"><svg class="icon"><use href="#trash"></use></svg></a></td>
-                        </tr>
-                    }
                 }
-            }
+                @foreach (var genre in Model.genres)
+                {
+                    dGenre["Genreid"] = genre.GenreId.ToString();
+                    dGenre["OwnerId"] = genre.OwnerId;
+
+                    dBook["Genreid"] = genre.GenreId.ToString();
+                    dBook["OwnerId"] = genre.OwnerId;
+
+                    GenreId.Clear();
+                    GenreId.Append($"GenreId{genre.GenreId.ToString()}");
+
+                    <tr id="@GenreId.ToString()">
+                        <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@GenreId.ToString() title="Edit">@genre.GenreId</a></td>
+                        <td>@genre.GenreName</td>
+                        <td><a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" target="_blank" title="View these books">@genre.NumBooks</a></td>
+                        <td><a asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>

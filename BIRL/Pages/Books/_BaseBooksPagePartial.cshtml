@@ -228,7 +228,6 @@
                     <table id="tblVolumes" class="table table-sm table-primary table-striped table-borderless">
                         @{
                             int vol = 0;
-                            string authors = string.Empty;
                         }
                         @foreach (var volume in Model.Volumes)
                         {
@@ -236,10 +235,7 @@
                                 <td><input type="radio" asp-for="SelectedVolume" value="@vol" class="form-check-input" /></td>
                                 <td>@volume.Title</td>
                                 <td>@volume.Published</td>
-                                @{
-                                    authors = volume.Authors == null ? "" : string.Join("; ", volume.Authors);
-                                }
-                                <td>@authors</td>
+                                <td>@(volume.Authors == null ? "" : string.Join("; ", volume.Authors))</td>
                                 <td>@volume.Description</td>
                                 <td>
                                     <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">

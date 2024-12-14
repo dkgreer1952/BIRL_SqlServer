@@ -14,7 +14,7 @@
         <button type=submit onclick="return false;" style="display:none;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
-        <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists"  />
+        <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
         <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
         <div class="fixed-headers">
             <button type="submit" onclick="Save();" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
@@ -50,7 +50,7 @@
                         {
                             <div class="hide-sm float-end">
                                 <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
-                                   rel="noreferrer nofollow noopener external">
+                                rel="noreferrer nofollow noopener external">
                                     <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="@Model.Book.ThumbnailUrl" />
                                 </a>
                             </div>
@@ -73,8 +73,9 @@
                             <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                             <label asp-for="Book.Title" class="@labelclass"></label>
                             <button type="button" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
-                                    onclick="getTitleAndAuthor('Book_Title');" title="Look up on Goodreads">
-                            <i class="fa-brands fa-goodreads-g fa-2x"></i></button>
+                            onclick="getTitleAndAuthor('Book_Title');" title="Look up on Goodreads">
+                                <i class="fa-brands fa-goodreads-g fa-2x"></i>
+                            </button>
                         </div>
                         <div>
                             <span asp-validation-for="Book.Title" class="text-danger"></span>
@@ -152,18 +153,16 @@
                             int id = 0;
                             <table id="tblNewAuthors" cellpadding="3" class="book-info">
                                 <caption>Add Author(s):</caption>
-                                @{
-                                    foreach (var author in Model.NewAuthors)
-                                    {
-                                        <tr>
-                                            <td style="width:250px;">
-                                                @author
-                                                <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
-                                            </td>
-                                            <td><button onclick="setLeaving();" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
-                                        </tr>
-                                        id++;
-                                    }
+                                @foreach (var author in Model.NewAuthors)
+                                {
+                                    <tr>
+                                        <td style="width:250px;">
+                                            @author
+                                            <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
+                                        </td>
+                                        <td><button onclick="setLeaving();" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
+                                    </tr>
+                                    id++;
                                 }
                             </table>
                         }
@@ -197,75 +196,62 @@
                 </div>
             </div>
         </div>
-        @{
-            if (Model.Volumes is not null)
-            {
-                <div>
-                    @{
-                        int i = 0;
-                        foreach (var vol in Model.Volumes)
-                        {
-                            <input type="hidden" asp-for="Volumes[i].Title" value="@vol.Title">
-                            <input type="hidden" asp-for="Volumes[i].Published" value="@vol.Published">
-                            <input type="hidden" asp-for="Volumes[i].Description" value="@vol.Description">
-                            <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@vol.PreviewLink">
-                            <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@vol.Thumbnail">
-
-                            int j = 0;
-
-                            if (Model.Volumes[i].Authors is not null)
-                                foreach (var author in Model.Volumes[i].Authors)
-                                {
-                                    <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@vol.Authors[j]">
-                                    j++;
-                                }
-
-                            j = 0;
-
-                            if (Model.Volumes[i].Genres is not null)
-                                foreach (var genre in Model.Volumes[i].Genres)
-                                {
-                                    <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@vol.Genres[j]">
-                                    j++;
-                                }
-                            i++;
-                        }
-                    }
-
-                </div>
-                if (Model.Volumes.Length > 1)
+        @if (Model.Volumes is not null)
+        {
+            <div>
+                @for (int i = 0; i < Model.Volumes.Length; i++)
                 {
-                    <div class="border-thin">
-                        <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
-                        <p>Select one, and click the Assign button below</p>
-                        <table id="tblVolumes" class="table table-sm table-primary table-striped table-borderless">
-                            @{
-                                int vol = 0;
-                                string authors = "";
-                                foreach (var volume in Model.Volumes)
-                                {
-                                    <tr>
-                                        <td><input type="radio" asp-for="SelectedVolume" value="@vol" class="form-check-input" /></td>
-                                        <td>@volume.Title</td>
-                                        <td>@volume.Published</td>
-                                        @{
-                                            authors = volume.Authors is null ? "" : string.Join("; ", volume.Authors);
-                                        }
-                                        <td>@authors</td>
-                                        <td>@volume.Description</td>
-                                        <td>
-                                            <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-                                                <img src="@volume.Thumbnail" style="border-style:outset;" />
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    vol++;
-                                }
-                            }
-                        </table>
-                        <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
-                    </div>
+                    <input type="hidden" asp-for="Volumes[i].Title" value="@Model.Volumes[i].Title">
+                    <input type="hidden" asp-for="Volumes[i].Published" value="@Model.Volumes[i].Published">
+                    <input type="hidden" asp-for="Volumes[i].Description" value="@Model.Volumes[i].Description">
+                    <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@Model.Volumes[i].PreviewLink">
+                    <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@Model.Volumes[i].Thumbnail">
+
+                    if (Model.Volumes[i].Authors is not null)
+                        for (int j = 0; j < Model.Volumes[i].Authors.Length; j++)
+                        {
+                            <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@Model.Volumes[i].Authors[j]">
+                        }
+
+                    if (Model.Volumes[i].Genres is not null)
+                        for (int j = 0; j < Model.Volumes[i].Genres.Length; j++)
+                        {
+                            <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@Model.Volumes[i].Genres[j]">
+                        }
                 }
+            </div>
+            @if (Model.Volumes.Length > 1)
+            {
+                <div class="border-thin">
+                    <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
+                    <p>Select one, and click the Assign button below</p>
+                    <table id="tblVolumes" class="table table-sm table-primary table-striped table-borderless">
+                        @{
+                            int vol = 0;
+                            string authors = string.Empty;
+                        }
+                        @foreach (var volume in Model.Volumes)
+                        {
+                            <tr>
+                                <td><input type="radio" asp-for="SelectedVolume" value="@vol" class="form-check-input" /></td>
+                                <td>@volume.Title</td>
+                                <td>@volume.Published</td>
+                                @{
+                                    authors = volume.Authors == null ? "" : string.Join("; ", volume.Authors);
+                                }
+                                <td>@authors</td>
+                                <td>@volume.Description</td>
+                                <td>
+                                    <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
+                                        <img src="@volume.Thumbnail" style="border-style:outset;" />
+                                    </a>
+                                </td>
+                            </tr>
+                            vol++;
+                        }
+                    </table>
+                    <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
+                </div>
             }
         }
         <div class="form-floating border-thin">
@@ -277,17 +263,15 @@
             <label asp-for="Book.Comments" class="@labelclass"></label>
         </div>
     </form>
-    @{
-        if (!string.IsNullOrEmpty(Model.msgInfo))
-        {
-            <div id="InfoToast" class="toast show fade google-toast" data-bs-autohide="false">
-                <div class="toast-header">
-                    <img src="~/images/google.png" alt="Google Logo" style="height:32px; margin-right:5px;">
-                    <strong class="me-auto">Google Information</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-                <div class="toast-body" style="white-space:pre-line;">@Model.msgInfo</div>
+    @if (!string.IsNullOrEmpty(Model.msgInfo))
+    {
+        <div id="InfoToast" class="toast show fade google-toast" data-bs-autohide="false">
+            <div class="toast-header">
+                <img src="~/images/google.png" alt="Google Logo" style="height:32px; margin-right:5px;">
+                <strong class="me-auto">Google Information</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
-        }
+            <div class="toast-body" style="white-space:pre-line;">@Model.msgInfo</div>
+        </div>
     }
 </div>

@@ -57,16 +57,7 @@ public partial class BooksAndListsModel : BasePageModel
 
     public BooksAndLists[] books;
 
-    [BindProperty(SupportsGet = true)]
-    public DateTime? CreateDate { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public DateTime? ModDate { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public int? BookID { get; set; }
-
-    [BindProperty(SupportsGet = true)]
+    [BindProperty]
     [Display(Name = "Max Age")]
     public int? maxModAge { get; set; }
 
@@ -75,9 +66,8 @@ public partial class BooksAndListsModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string SearchIn { get; set; }
-    public bool chkAllLists { get; set; }
 
-    public async Task<IActionResult> OnGetAsync()
+    public async Task<IActionResult> OnGetAsync(int BookID)
     {
         maxModAge = _options.MaxModAge;
 
@@ -109,28 +99,14 @@ public partial class BooksAndListsModel : BasePageModel
                                                  }).ToArray()
                                              };
 
-        if (BookID.HasValue)
-        {
-            SearchIn = "BookId";
-            Search = BookID.ToString();
-            PageTitle = $" ID: {BookID}";
-        }
-        else if (CreateDate.HasValue)
-        {
-            SearchIn = "CreateDate";
-            Search = CreateDate.Value.Date.ToString(StringOps.DateFormat);
-            PageTitle = $" Create Date: {Search}";
-        }
-        else if (ModDate.HasValue)
-        {
-            SearchIn = "ModDate";
-            Search = ModDate.Value.Date.ToString(StringOps.DateFormat);
-            PageTitle = $" Mod Date: {Search}";
-        }
-
         if (DataOwner != "All")
         {
             qryBooks = qryBooks.Where(b => b.OwnerId == DataOwner);
+        }
+
+        if (BookID != 0)
+        {
+            Search = BookID.ToString();
         }
 
         if (!string.IsNullOrEmpty(Search))
@@ -161,6 +137,9 @@ public partial class BooksAndListsModel : BasePageModel
                     qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
 
                 }
+
+                PageTitle = $" ID: {Search}";
+
             }
             else if (string.IsNullOrEmpty(SearchIn))
             {
@@ -182,6 +161,8 @@ public partial class BooksAndListsModel : BasePageModel
                             }
 
                             qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
+
+                            PageTitle = $" ModDate: {Search}";
                         }
                         else
                         {
@@ -200,12 +181,16 @@ public partial class BooksAndListsModel : BasePageModel
                     if (DateTime.TryParse(Search, out DateTime modDate))
                     {
                         qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == modDate);
+
+                        PageTitle = $" ModDate: {Search}";
                     }
                     else
                     {
                         qryBooks = qryBooks.Where(b => b.Title.Contains(Search) ||
                         b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search))
                         );
+
+                        PageTitle = $" Search: {Search}";
                     }
                 }
             }
@@ -214,10 +199,14 @@ public partial class BooksAndListsModel : BasePageModel
                 if (SearchIn == "Title")
                 {
                     qryBooks = qryBooks.Where(b => b.Title.Contains(Search));
+
+                    PageTitle = $" Title: {Search}";
                 }
                 else if (SearchIn == "Author")
                 {
                     qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search)));
+
+                    PageTitle = $" Author: {Search}";
                 }
                 else if (SearchIn == "ModDate")
                 {
@@ -226,6 +215,8 @@ public partial class BooksAndListsModel : BasePageModel
                         if (DateTime.TryParse(Search, out DateTime ModDate1))
                         {
                             qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate1);
+
+                            PageTitle = $" ModDate: {Search}";
                         }
                         else
                         {
@@ -248,6 +239,8 @@ public partial class BooksAndListsModel : BasePageModel
                                 }
 
                                 qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
+
+                                PageTitle = $" ModDate: {Search}";
                             }
                             else
                             {
@@ -264,6 +257,8 @@ public partial class BooksAndListsModel : BasePageModel
                         if (DateTime.TryParse(Search, out DateTime CreateDateDate1))
                         {
                             qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date == CreateDateDate1);
+
+                            PageTitle = $" CreateDate: {Search}";
                         }
                         else
                         {
@@ -286,6 +281,8 @@ public partial class BooksAndListsModel : BasePageModel
                                 }
 
                                 qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date >= FromDate && b.Book_CreateDate.Value.Date <= ToDate);
+
+                                PageTitle = $" CreateDate: {Search}";
                             }
                             else
                             {
@@ -334,7 +331,7 @@ public partial class BooksAndListsModel : BasePageModel
         return Page();
     }
 
-    public async Task<IActionResult> OnPostSaveAge()
+    public IActionResult OnPostSaveAge()
     {
         try
         {
@@ -347,12 +344,12 @@ public partial class BooksAndListsModel : BasePageModel
 
             return Page();
         }
-        return await OnGetAsync();
+        return LocalRedirect($"~/Reports/BooksAndLists");
     }
 
-    public async Task<IActionResult> OnPostSearch(string SearchIn)
+    public IActionResult OnPostSearch()
     {
-        return await OnGetAsync();
+        return LocalRedirect($"~/Reports/BooksAndLists?Search={Search}&SearchIn={SearchIn}");
     }
 
 }

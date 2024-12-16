@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{BookID:int=0}"
 @model BooksAndListsModel
 @using System.Text;
 @{
@@ -135,13 +135,6 @@
             <table class="menu">
                 <tr>
                     <td>
-                        @if (string.IsNullOrEmpty(Model.Search))
-                        {
-                            <div class='form-check form-switch form-check-inline checkbox-lg'>
-                                <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged();" />
-                                <label class="form-check-label" asp-for="chkAllLists" title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
-                            </div>
-                        }
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
@@ -153,6 +146,7 @@
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title" onclick="displayBusyIndicator();">Title</button>
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author" onclick="displayBusyIndicator();">Author</button>
                                 <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate" onclick="displayBusyIndicator();">ModDate</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate" onclick="displayBusyIndicator();">CreateDate</button>
                             </div>
                         </div>
                         <span asp-validation-for="Search" class="text-danger"></span>
@@ -193,18 +187,13 @@
         };
             var d1 = new Dictionary<string, string>
         {
-        {"chkAllLists", Model.chkAllLists.ToString()},
         {"Search", Model.Search},
         {"SearchIn", Model.SearchIn},
-        {"maxModAge", Model.maxModAge.ToString()},
         {"sortOrder", ""}
         };
             StringBuilder EditTarget = new();
             StringBuilder ListTarget = new();
             StringBuilder lastName = new();
-
-            string[] oldClass = [string.Empty, "class=old-list"];
-            int idxClass = 0;
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -243,77 +232,77 @@
         </table>
     </div>
     <div class="scroll-area">
-        <table class="table table-sm table-striped books-lists">
-            @foreach (var book in Model.books)
-            {
-                dBook["BookID"] = book.BookId.ToString();
-                dBook["OwnerId"] = book.OwnerId;
-                dBook["AuthorID"] = "";
-                dBook["Genreid"] = "";
+        @if (Model.books != null)
+        {
+            <table class="table table-sm table-striped books-lists">
+                @foreach (var book in Model.books)
+                {
+                    dBook["BookID"] = book.BookId.ToString();
+                    dBook["OwnerId"] = book.OwnerId;
+                    dBook["AuthorID"] = "";
+                    dBook["Genreid"] = "";
 
-                dBooksOnList["OwnerId"] = book.OwnerId;
+                    dBooksOnList["OwnerId"] = book.OwnerId;
 
-                dAuthorBooks["OwnerId"] = book.OwnerId;
+                    dAuthorBooks["OwnerId"] = book.OwnerId;
 
-                EditTarget.Clear();
-                EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
+                    EditTarget.Clear();
+                    EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
 
 
-                <tr>
-                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
-                    <td>
-                        @{
-                            lastName.Clear();
-                            if (book.Authors is not null && book.Authors.Count() > 0)
-                            {
-                                int comma = book.Authors[0].AuthorName.IndexOf(',');
-                                lastName.Append(comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName);
+                    <tr>
+                        <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
+                        <td>
+                            @{
+                                lastName.Clear();
+                                if (book.Authors is not null && book.Authors.Count() > 0)
+                                {
+                                    int comma = book.Authors[0].AuthorName.IndexOf(',');
+                                    lastName.Append(comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName);
+                                }
+
+                                <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
                             }
-
-                            <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
-                        }
-                    </td>
-                    <td class="hide-sm">
-                        @foreach (var author in book.Authors)
-                        {
-                            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
-                            <div>
-                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
-                            </div>
-                        }
-                    </td>
-                    <td class="hide-sm">@book.Book_CreateDate?.ToString(StringOps.DateFormat)</td>
-                    <td class="hide-sm">@book.Book_Moddate?.ToString(StringOps.DateFormat)</td>
-                    <td>
-                        <table class="list-table">
-                            @foreach (var list in book.Book_List)
+                        </td>
+                        <td class="hide-sm">
+                            @foreach (var author in book.Authors)
                             {
-                                ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
-                                dBooksOnList["ListId"] = list.ListId.ToString();
-                                idxClass = (!string.IsNullOrEmpty(Model.Search) ||
-                                !Model.maxModAge.HasValue ||
-                                ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
-                                <tr @oldClass[idxClass]>
-                                    <td>
-                                        <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
-                                    </td>
-                                    <td>
-                                        @list.CreateDate?.ToString(StringOps.DateFormat)
-                                    </td>
-                                    <td class="hide-md">
-                                        @if (list.ModDate.Value.Date != list.CreateDate.Value.Date)
-                                        {
-                                            @list.ModDate?.ToString(StringOps.DateFormat)
-                                        }
-                                    </td>
-                                    <td>@list.Rank</td>
-                                </tr>
+                                dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+                                <div>
+                                    <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                </div>
                             }
-                        </table>
-                    </td>
-                </tr>
-            }
-        </table>
+                        </td>
+                        <td class="hide-sm">@book.Book_CreateDate?.ToString(StringOps.DateFormat)</td>
+                        <td class="hide-sm">@book.Book_Moddate?.ToString(StringOps.DateFormat)</td>
+                        <td>
+                            <table class="list-table">
+                                @foreach (var list in book.Book_List)
+                                {
+                                    ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
+                                    dBooksOnList["ListId"] = list.ListId.ToString();
+                                    <tr>
+                                        <td>
+                                            <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+                                        </td>
+                                        <td>
+                                            @list.CreateDate?.ToString(StringOps.DateFormat)
+                                        </td>
+                                        <td class="hide-md">
+                                            @if (list.ModDate.Value.Date != list.CreateDate.Value.Date)
+                                            {
+                                                @list.ModDate?.ToString(StringOps.DateFormat)
+                                            }
+                                        </td>
+                                        <td>@list.Rank</td>
+                                    </tr>
+                                }
+                            </table>
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
     </div>
 </div>
 @section Scripts {
@@ -322,18 +311,8 @@
 
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-        function AllListsChanged() {
-            if ($('#chkAllLists').prop('checked')) {
-                $('.old-list').show();
-            }
-            else {
-                $('.old-list').hide();
-            }
-        }
-
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();
-            AllListsChanged();
         });
 
         bcDataChanged.onmessage = (messageEvent) => {

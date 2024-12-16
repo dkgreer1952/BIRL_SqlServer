@@ -25,11 +25,11 @@
                     <table>
                         <tr>
                             <td>Created:</td>
-                            <td><a asp-page="/Reports/BooksAndLists" asp-route-CreateDate="@Model.Book.CreateDate" target="_blank" title="Books and Lists created on this day">@Model.Book.CreateDate?.ToString(StringOps.DateTimeFormat)</a></td>
+                            <td>@Model.Book.CreateDate?.ToString(StringOps.DateTimeFormat)</td>
                         </tr>
                         <tr>
                             <td>Modified:</td>
-                            <td><a asp-page="/Reports/BooksAndLists" asp-route-ModDate="@Model.Book.ModDate" target="_blank" title="Books and Lists modified on this day">@Model.Book.ModDate?.ToString(StringOps.DateTimeFormat)</a></td>
+                            <td>@Model.Book.ModDate?.ToString(StringOps.DateTimeFormat)</td>
                         </tr>
                     </table>
                 </div>

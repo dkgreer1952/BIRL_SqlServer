@@ -3,7 +3,7 @@ namespace BIRL.Pages.Books;
 
 public class EditModel : BaseBooksPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
 
     private async Task GetAssignmentsAsync()
@@ -72,9 +72,9 @@ public class EditModel : BaseBooksPageModel
 
         return Page();
     }
-    private bool BookExists(int BookID, string ownerId)
+    private async Task<bool> BookExistsAsync(int BookID, string ownerId)
     {
-        return _context.Books.Any(b => b.BookId.Equals(BookID) && b.OwnerId.Equals(ownerId));
+        return await _context.Books.AnyAsync(b => b.BookId.Equals(BookID) && b.OwnerId.Equals(ownerId));
     }
     public async Task<IActionResult> OnPostSaveAsync()
     {
@@ -239,7 +239,7 @@ public class EditModel : BaseBooksPageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            if (!BookExists(Book.BookId, Book.OwnerId))
+            if (!await BookExistsAsync(Book.BookId, Book.OwnerId))
             {
                 ReportError($"BookID: {Book.BookId} was deleted by another process.", ex.Message);
                 return Page();

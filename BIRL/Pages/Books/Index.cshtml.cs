@@ -368,7 +368,7 @@ public partial class BooksModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string FilterDescription { get; set; }
 
-    public BookEx[] books;
+    public BookEx[] books = [];
     public BookEx book;
 
     [BindProperty(SupportsGet = true)]
@@ -710,7 +710,7 @@ public partial class BooksModel : BasePageModel
                         SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
                         SearchCol.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
                         SearchCol.Description => $"\n\tcharindex(@search_{i}, description) > 0 ",
-                        _ => null
+                        _ => throw new ArgumentException("Invalid search column")
                     };
 
                     sbFilter.Append(SearchQry);
@@ -824,7 +824,7 @@ public partial class BooksModel : BasePageModel
             }
             else
             {
-                throw new DataException($"Author ID {AuthorID} was not found.");
+                throw new DataException($"Author id {AuthorID} was not found.");
             }
         }
         else if (Genreid != 0) //Default routing parameter value
@@ -851,7 +851,7 @@ public partial class BooksModel : BasePageModel
             }
             else
             {
-                throw new DataException($"Genreid {Genreid} was not found.");
+                throw new DataException($"Genre id {Genreid} was not found.");
             }
         }
         else if (Listid != 0)
@@ -877,7 +877,7 @@ public partial class BooksModel : BasePageModel
             }
             else
             {
-                throw new DataException($"Booklist with Listid {Listid} was not found.");
+                throw new DataException($"Booklist id {Listid} was not found.");
             }
         }
         else if (YearAcquired != 0)
@@ -1047,8 +1047,7 @@ public partial class BooksModel : BasePageModel
             }
             catch (Exception ex)
             {
-                ReportError(ex.Message);
-                PageTitle = "ERROR";
+                ModelState.AddModelError("Search", ex.Message);
                 return Page();
             }
 

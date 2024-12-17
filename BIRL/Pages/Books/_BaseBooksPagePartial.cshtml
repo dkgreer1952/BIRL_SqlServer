@@ -232,7 +232,7 @@
                         @foreach (var volume in Model.Volumes)
                         {
                             <tr>
-                                <td><input type="radio" asp-for="SelectedVolume" value="@vol" class="form-check-input" /></td>
+                                <td><input type="radio" asp-for="SelectedVolume" onclick="EnableAssignVolume()" value="@vol" class="form-check-input" /></td>
                                 <td>@volume.Title</td>
                                 <td>@volume.Published</td>
                                 <td>@(volume.Authors == null ? "" : string.Join("; ", volume.Authors))</td>
@@ -246,7 +246,7 @@
                             vol++;
                         }
                     </table>
-                    <button id="assignVolume" asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
+                    <button id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
                 </div>
             }
         }

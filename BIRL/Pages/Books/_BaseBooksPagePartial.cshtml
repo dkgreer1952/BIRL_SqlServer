@@ -198,57 +198,47 @@
         </div>
         @if (Model.Volumes is not null)
         {
-            <div>
-                @for (int i = 0; i < Model.Volumes.Length; i++)
-                {
-                    <input type="hidden" asp-for="Volumes[i].Title" value="@Model.Volumes[i].Title">
-                    <input type="hidden" asp-for="Volumes[i].Published" value="@Model.Volumes[i].Published">
-                    <input type="hidden" asp-for="Volumes[i].Description" value="@Model.Volumes[i].Description">
-                    <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@Model.Volumes[i].PreviewLink">
-                    <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@Model.Volumes[i].Thumbnail">
+            <div class="border-thin">
+                <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
+                <p>Select one, and click the Assign button below</p>
+                <table id="tblVolumes" class="table table-sm table-striped table-borderless">
+                    @for (int i = 0; i < Model.Volumes.Length; i++)
+                    {
+                        <tr>
+                            <td><input type="radio" asp-for="SelectedVolume" onclick="EnableAssignVolume()" value="@i" class="form-check-input" /></td>
+                            <td style="width:20%;">@Model.Volumes[i].Title</td>
+                            <td>@Model.Volumes[i].Published</td>
+                            <td style="width:10%;">
+                                @if (Model.Volumes[i].Authors is not null)
+                                    for (int j = 0; j < Model.Volumes[i].Authors.Length; j++)
+                                    {
+                                        <div>@Model.Volumes[i].Authors[j]</div>
+                                        <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@Model.Volumes[i].Authors[j]">
+                                    }
+                            </td>
+                            <td>@Model.Volumes[i].Description</td>
+                            <td class="text-end">
+                                <a href="Volumes[i].PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
+                                    <img src="@Model.Volumes[i].Thumbnail" style="border-style:outset;" />
+                                </a>
+                            </td>
+                        </tr>
 
-                    if (Model.Volumes[i].Authors is not null)
-                        for (int j = 0; j < Model.Volumes[i].Authors.Length; j++)
-                        {
-                            <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@Model.Volumes[i].Authors[j]">
-                        }
+                        <input type="hidden" asp-for="Volumes[i].Title" value="@Model.Volumes[i].Title">
+                        <input type="hidden" asp-for="Volumes[i].Published" value="@Model.Volumes[i].Published">
+                        <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@Model.Volumes[i].PreviewLink">
+                        <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@Model.Volumes[i].Thumbnail">
+                        <input type="hidden" asp-for="Volumes[i].Description" value="@Model.Volumes[i].Description">
 
-                    if (Model.Volumes[i].Genres is not null)
-                        for (int j = 0; j < Model.Volumes[i].Genres.Length; j++)
-                        {
-                            <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@Model.Volumes[i].Genres[j]">
-                        }
-                }
+                        if (Model.Volumes[i].Genres is not null)
+                            for (int j = 0; j < Model.Volumes[i].Genres.Length; j++)
+                            {
+                                <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@Model.Volumes[i].Genres[j]">
+                            }
+                    }
+                </table>
+                <button id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
             </div>
-            @if (Model.Volumes.Length > 1)
-            {
-                <div class="border-thin">
-                    <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
-                    <p>Select one, and click the Assign button below</p>
-                    <table id="tblVolumes" class="table table-sm table-primary table-striped table-borderless">
-                        @{
-                            int vol = 0;
-                        }
-                        @foreach (var volume in Model.Volumes)
-                        {
-                            <tr>
-                                <td><input type="radio" asp-for="SelectedVolume" onclick="EnableAssignVolume()" value="@vol" class="form-check-input" /></td>
-                                <td>@volume.Title</td>
-                                <td>@volume.Published</td>
-                                <td>@(volume.Authors == null ? "" : string.Join("; ", volume.Authors))</td>
-                                <td>@volume.Description</td>
-                                <td>
-                                    <a href="@volume.PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-                                        <img src="@volume.Thumbnail" style="border-style:outset;" />
-                                    </a>
-                                </td>
-                            </tr>
-                            vol++;
-                        }
-                    </table>
-                    <button id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="setLeaving();" title="Assign selected volume">Assign</button>
-                </div>
-            }
         }
         <div class="form-floating border-thin">
             <textarea asp-for="Book.Description" oninput="setDirty();" style="height:150px;" tabindex="20" class="@elementclass"></textarea>

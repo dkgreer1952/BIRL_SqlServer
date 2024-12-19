@@ -11,7 +11,7 @@ public class OptionBookFilter
 
 public interface IOptionsValues
 {
-    void Initialize(BIRLContext _context, string Owner);
+    void Initialize(string Owner);
     int? MaxAuthors { get; set; }
     int? MaxBooks { get; set; }
     bool QueryPopup { get; set; }
@@ -25,14 +25,14 @@ public interface IOptionsValues
 
 public class OptionsValues : IOptionsValues
 {
-    private BIRLContext _context;
+    private readonly BIRLContext _context;
     private string _owner;
-    public OptionsValues()
-    {
-    }
-    public void Initialize(BIRLContext context, string Owner)
+    public OptionsValues(BIRLContext context)
     {
         _context = context;
+    }
+    public void Initialize(string Owner)
+    {
         _owner = Owner;
     }
 
@@ -289,10 +289,10 @@ public class OptionsValues : IOptionsValues
         set
         {
             IQueryable<Options> qryBookFilter = from o in _context.Options
-                                               where o.ConfigCategory.Equals("FILTER")
-                                               && o.ConfigKey.Equals("BOOKS")
-                                               && o.OwnerId.Equals(_owner)
-                                               select o;
+                                                where o.ConfigCategory.Equals("FILTER")
+                                                && o.ConfigKey.Equals("BOOKS")
+                                                && o.OwnerId.Equals(_owner)
+                                                select o;
 
             var bookFilter = qryBookFilter.FirstOrDefault();
 
@@ -385,9 +385,9 @@ public class OptionsValues : IOptionsValues
         set
         {
             IQueryable<Options> qryOptions = from o in _context.Options
-                                            where o.ConfigCategory.Equals("OPTION")
-                                            && o.OwnerId.Equals(_owner)
-                                            select o;
+                                             where o.ConfigCategory.Equals("OPTION")
+                                             && o.OwnerId.Equals(_owner)
+                                             select o;
 
             if (qryOptions.Where(o => o.ConfigKey == "MaxModAge").FirstOrDefault() is Options MaxModAge)
             {
@@ -432,9 +432,9 @@ public class OptionsValues : IOptionsValues
         set
         {
             IQueryable<Options> qryOptions = from o in _context.Options
-                                            where o.ConfigCategory.Equals("OPTION")
-                                            && o.OwnerId.Equals(_owner)
-                                            select o;
+                                             where o.ConfigCategory.Equals("OPTION")
+                                             && o.OwnerId.Equals(_owner)
+                                             select o;
 
             if (qryOptions.Where(o => o.ConfigKey == "ShowColumnCounts").FirstOrDefault() is Options ShowCounts)
             {
@@ -464,7 +464,7 @@ public class OptionsValues : IOptionsValues
 [BindProperties]
 public class OptionsModel : BasePageModel
 {
-    public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
+    public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(_context, configuration, authorizationService, options) { }
     public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
@@ -509,7 +509,7 @@ public class OptionsModel : BasePageModel
     {
         Response.Cookies.Delete(_cookieBanner);
 
-        _options.Initialize(_context, FormOwner);
+        _options.Initialize(FormOwner);
 
         try
         {

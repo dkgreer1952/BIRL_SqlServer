@@ -50,7 +50,7 @@ public class BasePageModel : PageModel
                 Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
             };
 
-            _options.Initialize(_context, "ALL");
+            _options.Initialize("ALL");
 
             var banner = _options.Banner;
 
@@ -175,7 +175,7 @@ public class BasePageModel : PageModel
             ConfigOwner = User.Identity.Name.ToUpper();
         }
 
-        _options.Initialize(_context, ConfigOwner);
+        _options.Initialize(ConfigOwner);
     }
     protected void SetDirty()
     {

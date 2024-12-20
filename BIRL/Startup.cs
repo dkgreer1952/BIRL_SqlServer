@@ -85,7 +85,6 @@ public class Startup(IConfiguration configuration)
 
         //app.UseHttpsRedirection(); //TODO: Uncomment if site is secured
         app.UseStaticFiles();
-        app.UseSession();
         app.UseStatusCodePagesWithReExecute("/errors/{0}");
         app.UseRouting();
 

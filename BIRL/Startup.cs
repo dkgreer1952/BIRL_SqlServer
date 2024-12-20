@@ -24,7 +24,6 @@ public class AppSettings
 {
     public string Environment { get; set; }
     public string Version { get; set; }
-    public int DataOwnerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
     public int SessionCacheTimeoutMins { get; set; }

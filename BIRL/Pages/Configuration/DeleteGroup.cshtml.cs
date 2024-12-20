@@ -3,8 +3,8 @@ namespace BIRL.Pages.Configuration;
 [BindProperties]
 public class DeleteGroupModel : BasePageModel
 {
-    public DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
-        : base(context, configuration, authorizationService, options) { }
+    public DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
     public FilterGroups Group { get; set; }
     public string Ownerid { get; set; }
     public int Groupid { get; set; }

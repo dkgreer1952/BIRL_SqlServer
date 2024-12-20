@@ -2,10 +2,13 @@ namespace BIRL.Pages.Books;
 
 public class AddModel : BaseBooksPageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService,IOptionsValues options) 
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
         : base(context, configuration, authorizationService, options) { }
+
     public IActionResult OnGet()
     {
+        _options.Initialize(ConfigOwner);
+
         Book.OwnerId = ConfigOwner;
 
         chkBookCover = _options.BookCover;

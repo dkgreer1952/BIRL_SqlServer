@@ -42,6 +42,8 @@ public class EditModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
+        _options.Initialize(ConfigOwner);
+
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
         {
             ReportError($"Book with id: {BookID} was not found!");

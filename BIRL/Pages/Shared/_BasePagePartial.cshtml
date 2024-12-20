@@ -13,10 +13,7 @@
         }
     </div>
 }
-@{
-    var banner = Model.msgBanner;
-    if (!string.IsNullOrEmpty(banner))
-    {
-        <div class="banner fixed-bottom"><span>@banner</span></div>
-    }
+@if (Model.msgBanner != null)
+{
+    <div class="banner fixed-bottom"><span>@Model.msgBanner</span></div>
 }

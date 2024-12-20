@@ -24,7 +24,10 @@ public class BooksAndAuthors
 public class BooksByListsModel : BasePageModel
 {
     public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService, options) { }
+        : base(context, configuration, authorizationService)
+    {
+        _options = options;
+    }
     #region Properties
 
     public const string BookID_Asc_Sort = "BookID_Asc_Sort";
@@ -41,6 +44,8 @@ public class BooksByListsModel : BasePageModel
     public const string Acquired_Desc_Sort = "Acquired_Desc_Sort";
     public const string Read_Asc_Sort = "Read_Asc_Sort";
     public const string Read_Desc_Sort = "Read_Desc_Sort";
+
+    private readonly IOptionsValues _options;
 
     [BindProperty(SupportsGet = true)]
     public HaveReadType HaveType { get; set; }
@@ -75,6 +80,8 @@ public class BooksByListsModel : BasePageModel
     #endregion
     public async Task<IActionResult> OnGetAsync()
     {
+        _options.Initialize(ConfigOwner);
+
         IQueryable<BooksAndAuthors> qryReport =
             from b in _context.Books.AsNoTracking().Include(al => al.BooksAuthorsLinks).ThenInclude(a => a.Author)
             .Include(bl => bl.BooksListsLinks)

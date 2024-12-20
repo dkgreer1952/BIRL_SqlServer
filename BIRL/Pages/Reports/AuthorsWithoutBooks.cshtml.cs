@@ -3,8 +3,8 @@ namespace BIRL.Pages.Reports;
 
 public class AuthorsWithoutBooksModel : BasePageModel
 {
-    public AuthorsWithoutBooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
-        : base(context, configuration, authorizationService, options) { }
+    public AuthorsWithoutBooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
     public List<Author> Authors;
 

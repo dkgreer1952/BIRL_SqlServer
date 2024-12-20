@@ -30,37 +30,11 @@ public class BasePageModel : PageModel
     protected readonly BIRLContext _context;
     protected readonly IConfiguration _configuration;
     protected readonly AppSettings _settings;
-    protected readonly IOptionsValues _options;
     protected readonly IAuthorizationService _authorizationService;
 
     private readonly string _cookie;
-    protected readonly string _cookieBanner;
 
-    public string msgBanner
-    {
-        get
-        {
-            var cBanner = Request.Cookies[_cookieBanner];
-
-            if (cBanner is not null)
-                return cBanner;
-
-            var cookieOptions = new CookieOptions
-            {
-                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
-            };
-
-            _options.Initialize("ALL");
-
-            var banner = _options.Banner;
-
-            banner ??= string.Empty;
-
-            Response.Cookies.Append(_cookieBanner, banner, cookieOptions);
-            return banner;
-        }
-    }
-
+    public string msgBanner { get; set; }
 
     [BindProperty(SupportsGet = true)]
     [Display(Name = "Data Owner:")]
@@ -73,17 +47,14 @@ public class BasePageModel : PageModel
     public static readonly string[] rowStyle = ["row0", "row1"];
     public static readonly string bc = "DataChanged"; //Broadcast Channel name
 
-    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) : base()
+    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
     {
         _context = context;
         _configuration = configuration;
         _settings = _configuration.GetSection("AppSettings").Get<AppSettings>();
         _authorizationService = authorizationService;
-        _options = options;
 
         _cookie = "BIRL_DataOwner";
-        _cookieBanner = "Banner";
-
     }
 
     public async override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
@@ -92,13 +63,10 @@ public class BasePageModel : PageModel
 
         if (theMethod is not null)
         {
-            if (theMethod.StartsWith("OnGet"))
+            if (theMethod.StartsWith("OnGet") || theMethod.StartsWith("OnPost"))
             {
                 SetDataOwner();
-            }
-            else if (theMethod.StartsWith("OnPost"))
-            {
-                SetDataOwner();
+                GetBanner();
             }
         }
 
@@ -139,6 +107,32 @@ public class BasePageModel : PageModel
         }
 
     }
+    private void GetBanner()
+    {
+        string banner = HttpContext.Session.GetString(OptionsConfig.BannerKey);
+
+        if (string.IsNullOrEmpty(banner)) //Initial startup
+        {
+            //See if there's a banner set in the options
+            var options = HttpContext.RequestServices.GetRequiredService<IOptionsValues>();
+            banner = options.Banner;
+            if (!string.IsNullOrEmpty(banner))
+            {
+                HttpContext.Session.SetString(OptionsConfig.BannerKey, banner);
+                msgBanner = banner;
+            }
+            else
+            {
+                HttpContext.Session.SetString(OptionsConfig.BannerKey, OptionsConfig.NoBanner);
+                msgBanner = null;
+            }
+        }
+        else
+        {
+            msgBanner = banner != OptionsConfig.NoBanner ? banner : null;
+        }
+
+    }
 
     private void SetDataOwner()
     {
@@ -174,8 +168,6 @@ public class BasePageModel : PageModel
             //otherwise, the ConfigOwner is always the logged-in user
             ConfigOwner = User.Identity.Name.ToUpper();
         }
-
-        _options.Initialize(ConfigOwner);
     }
     protected void SetDirty()
     {

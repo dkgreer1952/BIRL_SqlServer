@@ -5,8 +5,8 @@ namespace BIRL.Pages.Booklists;
 
 public class EditModel : BooklistBasePageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
-        : base(context, configuration, authorizationService, options) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
 
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)

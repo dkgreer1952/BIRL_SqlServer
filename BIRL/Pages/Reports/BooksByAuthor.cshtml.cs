@@ -12,8 +12,8 @@ public class BirlBooksByAuthor
 
 public class BooksByAuthorModel : BasePageModel
 {
-    public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService, options) { }
+    public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
     public const string Author_Asc_Sort = "Author_Asc_Sort";
     public const string Author_Desc_Sort = "Author_Desc_Sort";

@@ -3,6 +3,12 @@ using System.Text.Json;
 
 namespace BIRL.Pages.Configuration;
 
+public static class OptionsConfig
+{
+    public const string BannerKey = "Banner";
+    public const string NoBanner = "None";
+}
+
 public class OptionBookFilter
 {
     public int GroupId { get; set; }
@@ -23,14 +29,10 @@ public interface IOptionsValues
     bool ShowColumnCounts { get; set; }
 }
 
-public class OptionsValues : IOptionsValues
+public class OptionsValues(BIRLContext context) : IOptionsValues
 {
-    private readonly BIRLContext _context;
+    private readonly BIRLContext _context = context;
     private string _owner;
-    public OptionsValues(BIRLContext context)
-    {
-        _context = context;
-    }
     public void Initialize(string Owner)
     {
         _owner = Owner;
@@ -465,7 +467,14 @@ public class OptionsValues : IOptionsValues
 public class OptionsModel : BasePageModel
 {
     public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(_context, configuration, authorizationService, options) { }
+        : base(_context, configuration, authorizationService)
+    {
+        _options = options;
+    }
+
+    #region Properties
+    private readonly IOptionsValues _options;
+
     public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
@@ -480,10 +489,13 @@ public class OptionsModel : BasePageModel
 
     [Display(Name = "Display Column Counts")]
     public bool ShowColumnCounts { get; set; }
+    #endregion
 
     public IActionResult OnGet()
     {
         FormOwner = ConfigOwner;
+
+        _options.Initialize(FormOwner);
 
         //Options
 
@@ -507,8 +519,6 @@ public class OptionsModel : BasePageModel
 
     public IActionResult OnPostSave()
     {
-        Response.Cookies.Delete(_cookieBanner);
-
         _options.Initialize(FormOwner);
 
         try
@@ -523,6 +533,7 @@ public class OptionsModel : BasePageModel
             _options.Banner = Banner;
             _options.ShowColumnCounts = ShowColumnCounts;
 
+            HttpContext.Session.SetString(OptionsConfig.BannerKey, string.IsNullOrEmpty(Banner) ? OptionsConfig.NoBanner : Banner);
         }
         catch (Exception ex)
         {

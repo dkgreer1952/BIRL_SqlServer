@@ -13,8 +13,8 @@ public class GenreItem
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService, options) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
     public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
     public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";

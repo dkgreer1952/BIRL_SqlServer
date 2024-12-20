@@ -16,8 +16,7 @@ public class SearchResult
 [BindProperties]
 public class TitleSearchModel(BIRLContext context,
     IConfiguration configuration,
-    IAuthorizationService authorizationService,
-    IOptionsValues options) : BasePageModel(context, configuration, authorizationService, options)
+    IAuthorizationService authorizationService) : BasePageModel(context, configuration, authorizationService)
 {
     public const string Title_Asc_Sort = "Title_Asc_Sort";
     public const string Title_Desc_Sort = "Title_Desc_Sort";

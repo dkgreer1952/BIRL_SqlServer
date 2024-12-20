@@ -2,8 +2,8 @@ namespace BIRL.Pages.Books;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options) 
-        : base(context, configuration, authorizationService, options) { }
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
     [BindProperty(SupportsGet = true)]
     public Book book { get; set; }
@@ -44,7 +44,7 @@ public class DeleteModel : BasePageModel
 
         string title = idx == -1 ? book.Title : book.Title.Substring(0, idx - 1);
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Deleted, Id =book.BookId, Owner = book.OwnerId, Message = title });
+        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Deleted, Id = book.BookId, Owner = book.OwnerId, Message = title });
     }
 
 }

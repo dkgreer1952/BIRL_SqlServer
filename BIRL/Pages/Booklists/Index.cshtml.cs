@@ -16,8 +16,8 @@ public class BooklistItem
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService, options) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
+        : base(context, configuration, authorizationService) { }
 
     public const string ListId_Asc_Sort = "ListId_Asc_Sort";
     public const string ListId_Desc_Sort = "ListId_Desc_Sort";

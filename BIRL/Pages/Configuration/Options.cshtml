@@ -22,7 +22,7 @@
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">
-            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="saveBanner()" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <button type="button" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
@@ -92,25 +92,22 @@
                     </td>
                 </tr>
             }
-            else
-            {
-                <input type="hidden" asp-for="Banner" />
-            }
         </table>
     </div>
     <p>&nbsp;</p>
 </form>
 @section Scripts {
     <script>
-        function Clicked() {
-            setLeaving();
-            setDirty();
-        };
-
-        function Cancel() {
-            setLeaving(true);
-            window.close();
-        };
-
+        function saveBanner() {
+            setLeaving()
+            let banner =  $('#Banner').val().trim();
+            if(banner == '') {
+                saveLocal('@OptionsConfig.BannerKey', '@OptionsConfig.NoBanner')
+                //removeLocal('@OptionsConfig.BannerKey')
+            }
+            else {
+                saveLocal('@OptionsConfig.BannerKey', banner)
+            }
+        }
     </script>
 }

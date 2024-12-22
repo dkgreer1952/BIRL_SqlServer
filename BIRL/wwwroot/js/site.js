@@ -2,6 +2,38 @@
 
 let Leaving = true;
 
+$(function () {
+    const bannerplaceholder = document.getElementById('bannerplaceholder')
+    if (bannerplaceholder) {
+        let banner = getLocal('Banner');
+        if (!banner) {
+            $.ajax({
+                url: `?handler=Banner`,
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                headers: {
+                    RequestVerificationToken:
+                        $('input:hidden[name="__RequestVerificationToken"]').val()
+                }
+            })
+                .done(function (data) {
+                    banner = data;
+                    if (banner) {
+                        saveLocal('Banner', banner)
+                    }
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    console.log("Error calling: Banner");
+                });
+        }
+        if (banner && banner != 'None') {
+            bannerplaceholder.outerHTML = [
+                `<div class="banner fixed-bottom"><span>${banner}</span></div>`
+            ].join()
+        }
+    }
+})
+
 function setDirty() {
     $("#IsDirty").prop("checked", true);
 };
@@ -34,6 +66,16 @@ function Cancel() {
 function Save() {
     setLeaving();
 };
+function saveLocal(key, item) {
+    localStorage.setItem(key, item)
+}
+function getLocal(key) {
+    return localStorage.getItem(key)
+}
+
+function removeLocal(key) {
+    localStorage.removeItem(key)
+}
 
 function setTheme(theme) {
     switch (theme) {

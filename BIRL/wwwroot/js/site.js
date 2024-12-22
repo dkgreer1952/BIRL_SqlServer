@@ -16,17 +16,21 @@ $(function () {
                         $('input:hidden[name="__RequestVerificationToken"]').val()
                 }
             })
-                .done(function (data) {
-                    banner = data;
+                .done(function (banner) {
                     if (banner) {
                         saveLocal('Banner', banner)
-                    }
+                        if (banner != 'None') {
+                            bannerplaceholder.outerHTML = [
+                                `<div class="banner fixed-bottom"><span>${banner}</span></div>`
+                            ].join()
+                        }
+                   }
                 })
                 .fail(function (jqXHR, textStatus, errorThrown) {
                     console.log("Error calling: Banner");
                 });
         }
-        if (banner && banner != 'None') {
+        else if (banner != 'None') {
             bannerplaceholder.outerHTML = [
                 `<div class="banner fixed-bottom"><span>${banner}</span></div>`
             ].join()

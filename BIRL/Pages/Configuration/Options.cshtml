@@ -91,6 +91,10 @@
                         <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
                     </td>
                 </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="button" class="btn btn-primary btn-sm rounded" onclick="DeleteBannerKey()">Delete Banner Key</button><span class="ms-2" id="keydeleted"></span></td>
+                </tr>
             }
         </table>
     </div>
@@ -103,11 +107,15 @@
             let banner =  $('#Banner').val().trim();
             if(banner == '') {
                 saveLocal('@OptionsConfig.BannerKey', '@OptionsConfig.NoBanner')
-                //removeLocal('@OptionsConfig.BannerKey')
             }
             else {
                 saveLocal('@OptionsConfig.BannerKey', banner)
             }
+        }
+
+        function DeleteBannerKey() {
+            removeLocal('@OptionsConfig.BannerKey')
+            $('#keydeleted').text('Key deleted')
         }
     </script>
 }

@@ -7,28 +7,21 @@ $(function () {
     if (bannerplaceholder) {
         let banner = getLocal('Banner');
         if (!banner) {
-            $.ajax({
-                url: `?handler=Banner`,
-                type: 'POST',
-                contentType: 'application/json; charset=utf-8',
+            fetch('/api/options/banner', {
+                method: 'post',
                 headers: {
-                    RequestVerificationToken:
-                        $('input:hidden[name="__RequestVerificationToken"]').val()
+                    "Content-type": "application/json",
                 }
-            })
-                .done(function (banner) {
-                    if (banner) {
-                        saveLocal('Banner', banner)
-                        if (banner != 'None') {
-                            bannerplaceholder.outerHTML = [
-                                `<div class="banner fixed-bottom"><span>${banner}</span></div>`
-                            ].join()
-                        }
-                   }
-                })
-                .fail(function (jqXHR, textStatus, errorThrown) {
-                    console.log("Error calling: Banner");
-                });
+            }).then((response) => {
+                return response.text()
+            }).then((banner) => {
+                saveLocal('Banner', banner)
+                if (banner != 'None') {
+                    bannerplaceholder.outerHTML = [
+                        `<div class="banner fixed-bottom"><span>${banner}</span></div>`
+                    ].join()
+                }
+            });
         }
         else if (banner != 'None') {
             bannerplaceholder.outerHTML = [

@@ -94,6 +94,14 @@ public class Startup(IConfiguration configuration)
 
         app.UseEndpoints(endpoints =>
         {
+            endpoints.MapPost("/api/options/banner", (IOptionsValues options) =>
+            {
+                string banner = options.Banner;
+                banner ??= "None";
+
+                return Results.Text(banner);
+            });
+
             endpoints.MapRazorPages();
         });
     }

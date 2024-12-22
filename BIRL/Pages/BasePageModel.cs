@@ -131,14 +131,6 @@ public class BasePageModel : PageModel
             ConfigOwner = User.Identity.Name.ToUpper();
         }
     }
-
-    public IActionResult OnPostBanner([FromServices] IOptionsValues options)
-    {
-        string banner = options.Banner;
-        banner ??= "None";
-        return new JsonResult(banner);
-    }
-
     protected void SetDirty()
     {
         IsDirty = true;

@@ -1210,17 +1210,6 @@ public partial class BooksModel : BasePageModel
     {
         return await OnGetAsync();
     }
-    public IActionResult OnGetAuthorName(int id, string owner)
-    {
-        var author = _context.Authors.Find(id, owner);
-        return new JsonResult(author.AuthorName);
-    }
-
-    public IActionResult OnGetGenreName(int id, string owner)
-    {
-        var genre = _context.Genres.Find(id, owner);
-        return new JsonResult(genre.GenreName);
-    }
     public PartialViewResult OnGetBookHeaderRowPartial(string owner, string search, string searchIn)
     {
         OwnerId = owner;
@@ -1246,7 +1235,6 @@ public partial class BooksModel : BasePageModel
 
         return Partial("_BookHeaderRowPartial", this);
     }
-
     public PartialViewResult OnGetBookRowPartial(int id, string owner)
     {
         book = _context.BirlTitlesAndAuthors.AsNoTracking()

@@ -44,9 +44,13 @@
             table-layout: fixed;
         }
 
-            .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
-                width: 3em;
-            }
+        .book_headers th {
+        border-bottom: solid 2px;
+        }
+
+        .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+        width: 3em;
+        }
 
             .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
                 width: 12em;
@@ -136,9 +140,9 @@
 
 
         .scroll-area {
-            position: relative;
-            top: 4.5rem;
-            z-index: 1;
+        position: relative;
+        top: 5rem;
+        z-index: 1;
         }
 
         @@media (min-width: 576px) {
@@ -189,8 +193,10 @@
                 </td>
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
-                        <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" />
-                        <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                        <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" />
+                        <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
+                            <i class="fa-solid fa-search"></i>
+                        </button>
                         <div class="dropdown-menu dropdown-menu-end">
                             <button type="submit" class="dropdown-item" onclick="displayBusyIndicator();">Search</button>
                             <button type="submit" class="dropdown-item" onclick="displayBusyIndicator();">@BooksModel.SearchCol.BookID</button>
@@ -396,8 +402,10 @@
                     </div>
                 }
             </div>
-            <span id="clearfilter" class=" btn text-danger fw-bold" role="button" onclick="ConfirmClear();">Clear Filter</span>
-            <button type="submit" id="btnClear" class="d-none" asp-page-handler="Filter"></button>
+            <div>
+                <span id="clearfilter" class=" btn text-danger fw-bold" role="button" onclick="ConfirmClear();">Clear Filter</span>
+                <button type="submit" id="btnClear" class="d-none" asp-page-handler="Filter" aria-label="Clear filter"></button>
+            </div>
         </form>
     </div>
 </div>
@@ -513,17 +521,20 @@
 
         function UpdateAuthor(id, owner) {
             let authorid = `AuthorId${id}`
+            let theData = {"Id": id, "OwnerId": owner}
 
-            $.ajax({
-                url: `?handler=AuthorName&id=${id}&owner=${owner}`,
-                type: 'GET'
-            })
-                .done(function (data) {
-                    $(`*[data-authorid="${authorid}"]>a`).text(data);
-                })
-                .fail(function (jqXHR, textStatus, errorThrown) {
-                    console.log("Error calling: AuthorName");
-                });
+            fetch('/api/books/authorname', {
+                method: 'post',
+                headers: {
+                    "Content-type": "application/json",
+                },
+                body: JSON.stringify(theData)
+            }).then((response) => {
+                return response.text()
+            }).then((data) => {
+                console.log(data)
+                $(`*[data-authorid="${authorid}"]>a`).text(data);
+            });
         }
 
         function DeleteGenre(id, owner) {
@@ -534,17 +545,20 @@
 
         function UpdateGenre(id, owner) {
             let genreid = `GenreId${id}`
+            let theData = {"Id": id, "OwnerId": owner}
 
-            $.ajax({
-                url: `?handler=GenreName&id=${id}&owner=${owner}`,
-                type: 'GET'
-            })
-                .done(function (data) {
-                    $(`*[data-genreid="${genreid}"]>a`).text(data);
-                })
-                .fail(function (jqXHR, textStatus, errorThrown) {
-                    console.log("Error calling: GenreName");
-                });
+            fetch('/api/books/genrename', {
+                method: 'post',
+                headers: {
+                    "Content-type": "application/json",
+                },
+                body: JSON.stringify(theData)
+            }).then((response) => {
+                return response.text()
+            }).then((data) => {
+                console.log(data)
+                $(`*[data-genreid="${genreid}"]>a`).text(data);
+            });
         }
 
         function applyFilter(id, owner) {

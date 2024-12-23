@@ -79,137 +79,112 @@
         }
     }
 
-    function AssignAuthor() {
+    function AssignAuthor(DataOwner) {
         let theId = $('#SelectedAuthorId').val();
         let jsonAuthors = $('#jsonAssignedAuthors').val();
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": theId }
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": theId, "DataOwner": DataOwner  }
 
-        $.ajax({
-            url: `?handler=AssignAuthor`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/addauthor', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedAuthors').val(data);
-                ShowAssignedAuthors();
-                ShowAuthorsList();
-                $('#AuthorPattern').val('');
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignAuthor");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedAuthors').val(data);
+            ShowAssignedAuthors();
+            ShowAuthorsList();
+            $('#AuthorPattern').val('');
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+        });
     }
 
     function UnassignAuthor(id) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id }
 
-        $.ajax({
-            url: `?handler=UnassignAuthor`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/removeauthor', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedAuthors').val(data);
-                ShowAssignedAuthors();
-                ShowAuthorsList();
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: UnassignAuthor");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedAuthors').val(data);
+            ShowAssignedAuthors();
+            ShowAuthorsList();
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+        });
     }
 
     function RefreshAuthors(action) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
 
-        $.ajax({
-            url: `?handler=RefreshAssignedAuthors`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/refreshauthors', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedAuthors').val(data);
-                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
-                    ShowAssignedAuthors();
-                }
-                ShowAuthorsList();
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: RefreshAssignedAuthors");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedAuthors').val(data);
+            if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                ShowAssignedAuthors();
+            }
+            ShowAuthorsList();
+        });
     }
 
-    function AssignList() {
+    function AssignList(DataOwner) {
         let theId = $('#SelectedListId').val();
         let jsonLists = $('#jsonAssignedLists').val();
-        let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0 }
+        let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0, "DataOwner": DataOwner }
 
-        $.ajax({
-            url: `?handler=AssignList`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/addlist', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedLists').val(data);
-                ShowAssignedLists();
-                ShowListsList();
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignList");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedLists').val(data);
+            ShowAssignedLists();
+            ShowListsList();
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+        });
     }
 
     function UnassignList(id) {
         let jsonLists = $('#jsonAssignedLists').val();
         let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0 }
 
-        $.ajax({
-            url: `?handler=UnassignList`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/removelist', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedLists').val(data);
-                ShowAssignedLists();
-                ShowListsList();
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: UnassignList");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedLists').val(data);
+            ShowAssignedLists();
+            ShowListsList();
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+        });
     }
 
     function RankChanged(id, listid) {
@@ -225,172 +200,142 @@
 
         let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank }
 
-        $.ajax({
-            url: `?handler=RankChanged`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/rankchanged', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedLists').val(data);
-                setDirty();
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: RankChanged");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedLists').val(data);
+            setDirty();
+        });
     }
 
     function RefreshLists(action) {
         let jsonLists = $('#jsonAssignedLists').val();
         let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
-        $.ajax({
-            url: `?handler=RefreshAssignedLists`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+
+        fetch('/api/books/refreshlists', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedLists').val(data);
-                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
-                    ShowAssignedLists();
-                }
-                ShowListsList();
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: RefreshAssignedLists");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedLists').val(data);
+            if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                ShowAssignedLists();
+            }
+            setDirty();
+        });
     }
 
-    function AssignGenre() {
+    function AssignGenre(DataOwner) {
         let theId = $('#SelectedGenreId').val();
         let jsonGenres = $('#jsonAssignedGenres').val();
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": theId }
+        let theData = { "jsonAssignedGenres": jsonGenres, "id": theId, "DataOwner": DataOwner }
 
-        $.ajax({
-            url: `?handler=AssignGenre`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/addgenre', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedGenres').val(data);
-                ShowAssignedGenres();
-                ShowGenresList();
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignGenre");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedGenres').val(data);
+            ShowAssignedGenres();
+            ShowGenresList();
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+        });
     }
 
     function UnassignGenre(id) {
         let jsonGenres = $('#jsonAssignedGenres').val();
         let theData = { "jsonAssignedGenres": jsonGenres, "id": id }
 
-        $.ajax({
-            url: `?handler=UnassignGenre&id`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/removegenre', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedGenres').val(data);
-                ShowAssignedGenres();
-                ShowGenresList();
-                setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: UnassignGenre");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedGenres').val(data);
+            ShowAssignedGenres();
+            ShowGenresList();
+            setDirty();
+            bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+        });
     }
 
     function RefreshGenres(action) {
         let jsonGenres = $('#jsonAssignedGenres').val();
         let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
 
-        $.ajax({
-            url: `?handler=RefreshAssignedGenres`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/refreshgenres', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#jsonAssignedGenres').val(data);
-                if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
-                    ShowAssignedGenres();
-                }
-                ShowGenresList();
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: RefreshAssignedGenres");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.json()
+        }).then((data) => {
+            $('#jsonAssignedGenres').val(data);
+            if (action === '@DataActions.Updated' || action === '@DataActions.Deleted') {
+                ShowAssignedGenres();
+            }
+            ShowGenresList();
+        });
     }
 
     function ShowAuthorsList() {
         let pattern = $('#AuthorPattern').val();
         let jsonAuthors = $('#jsonAssignedAuthors').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": pattern, "id": 0 }
 
-        $.ajax({
-            url: `?handler=AuthorsPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=AuthorsPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#AuthorsPlaceholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AuthorsPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#AuthorsPlaceholder').html(data)
+        });
     }
 
     function ShowAssignedAuthors() {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
 
-        $.ajax({
-            url: `?handler=AssignedAuthorsPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=AssignedAuthorsPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#assignedAuthors_placeholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignedAuthorsPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#assignedAuthors_placeholder').html(data)
+        });
     }
 
     function getTitleAndAuthor(id) {
@@ -399,111 +344,93 @@
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
 
-        $.ajax({
-            url: `?handler=AuthorLastName`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('/api/books/authorlastname', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (authorName) {
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((authorName) => {
                 GoodReads(Title, authorName)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AuthorLastName");
-            });
-
+        });
     }
 
     function ShowListsList() {
         let jsonLists = $('#jsonAssignedLists').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
 
-        $.ajax({
-            url: `?handler=ListsPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=ListsPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#ListsPlaceholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: ListsPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#ListsPlaceholder').html(data)
+        });
     }
 
     function ShowAssignedLists() {
         let jsonLists = $('#jsonAssignedLists').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
 
-        $.ajax({
-            url: `?handler=AssignedListsPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=AssignedListsPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#assignedLists_placeholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignedListsPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#assignedLists_placeholder').html(data)
+        });
     }
 
     function ShowGenresList() {
         let jsonGenres = $('#jsonAssignedGenres').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
 
-        $.ajax({
-            url: `?handler=GenresPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=GenresPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#GenresPlaceholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: GenresPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#GenresPlaceholder').html(data)
+        });
     }
 
     function ShowAssignedGenres() {
         let jsonGenres = $('#jsonAssignedGenres').val();
+        const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
 
-        $.ajax({
-            url: `?handler=AssignedGenresPartial`,
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
+        fetch('?handler=AssignedGenresPartial', {
+            method: 'post',
             headers: {
-                RequestVerificationToken:
-                    $('input:hidden[name="__RequestVerificationToken"]').val()
+                "Content-type": "application/json",
+                "RequestVerificationToken" :token
             },
-            data: JSON.stringify(theData)
-        })
-            .done(function (data) {
-                $('#assignedGenres_placeholder').html(data)
-            })
-            .fail(function (jqXHR, textStatus, errorThrown) {
-                console.log("Error calling: AssignedGenresPartial");
-            });
+            body: JSON.stringify(theData)
+        }).then((response) => {
+            return response.text()
+        }).then((data) => {
+            $('#assignedGenres_placeholder').html(data)
+        });
     }
 
     function filterLists() {

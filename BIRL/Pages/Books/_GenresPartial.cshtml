@@ -1,4 +1,4 @@
 ﻿@model BaseBooksPageModel
-<select tabindex="19" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" aria-label="Unassigned genres" onfocus="filterGenres()" onchange="AssignGenre();" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select genre">
+<select tabindex="19" asp-for="SelectedGenreId" asp-items="Model.UnassignedGenres" aria-label="Unassigned genres" onfocus="filterGenres()" onchange="AssignGenre(`@Model.DataOwner`);" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select genre">
     <option value=0>---</option>
 </select>

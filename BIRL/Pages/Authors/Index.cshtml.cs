@@ -1,6 +1,5 @@
 using BIRL.Pages.Reports;
 using System.Data;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
@@ -23,6 +22,12 @@ public class AuthorItem
     public int NumBooks { get; set; }
 }
 
+public class JsonAuthorBooks
+{
+    public int AuthorId { get; set; }
+    public string Ownerid { get; set; }
+    public int NumBooks { get; set; }
+}
 public partial class AuthorsModel : BasePageModel
 {
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
@@ -275,31 +280,6 @@ public partial class AuthorsModel : BasePageModel
 
         return Partial("_AuthorRowPartial", author);
     }
-
-    public class JsonAuthorBooks
-    {
-        public int AuthorId { get; set; }
-        public string Ownerid { get; set; }
-        public int NumBooks { get; set; }
-    }
-    public IActionResult OnPostUpdateBooks([FromBody] JsonAuthorBooks theData)
-    {
-        JsonAuthorBooks jsonAuthorsBooks = null;
-
-        if (theData is not null)
-        {
-            jsonAuthorsBooks = new()
-            {
-                AuthorId = theData.AuthorId,
-                Ownerid = DataOwner,
-                NumBooks = _context.BooksAuthorsLinks.Where(a => a.OwnerId == DataOwner && a.AuthorId == theData.AuthorId).Count()
-            };
-
-        }
-
-        return new JsonResult(JsonSerializer.Serialize(jsonAuthorsBooks));
-    }
-
     public async Task<IActionResult> OnPostAsync()
     {
         FetchAll = true;

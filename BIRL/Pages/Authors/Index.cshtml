@@ -273,25 +273,20 @@
                         $(`[data-updatebooks]`).each(function () {
                             let theRow = $(this)
                             let authorId = theRow.attr('data-updatebooks')
-                            let theData = { "AuthorId": authorId, "OwnerId": "", "NumBooks": 0 }
-                            $.ajax({
-                                url: `?handler=UpdateBooks`,
-                                type: 'POST',
-                                contentType: 'application/json; charset=utf-8',
+                            let theData = { "AuthorId": authorId, "OwnerId": data.owner, "NumBooks": 0 }
+
+                            fetch('/api/authors/updatebooks', {
+                                method: 'post',
                                 headers: {
-                                    RequestVerificationToken:
-                                        $('input:hidden[name="__RequestVerificationToken"]').val()
+                                    "Content-type": "application/json",
                                 },
-                                data: JSON.stringify(theData)
-                            })
-                                .done(function (data) {
-                                    let result = JSON.parse(data)
-                                    theRow.find("a.numbooks").text(result.NumBooks)
-                                    theRow.removeAttr("data-updatebooks")
-                                })
-                                .fail(function (jqXHR, textStatus, errorThrown) {
-                                    console.log("Error calling: UpdateBooks");
-                                });
+                                body: JSON.stringify(theData)
+                            }).then((response) => {
+                                return response.json()
+                            }).then((data) => {
+                                let result = JSON.parse(data)
+                                theRow.find("a.numbooks").text(result.NumBooks)
+                                theRow.removeAttr("data-updatebooks")
                         })
                     }
                     else if (data.action == '@DataActions.Deleted') {

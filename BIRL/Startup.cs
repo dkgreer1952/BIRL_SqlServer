@@ -369,7 +369,7 @@ public class Startup(IConfiguration configuration)
             {
                 var author = context.Authors.Find(model.Id, model.OwnerId);
 
-                return Results.Text(author.AuthorName);
+                return Results.Text(author?.AuthorName);
             });
 
             //Called from Books/Index.cshtml to get name of genre
@@ -377,7 +377,7 @@ public class Startup(IConfiguration configuration)
             {
                 var genre = context.Genres.Find(model.Id, model.OwnerId);
 
-                return Results.Text(genre.GenreName);
+                return Results.Text(genre?.GenreName);
             });
 
             //Called from site.js to fetch a Banner if none found in local browser storage

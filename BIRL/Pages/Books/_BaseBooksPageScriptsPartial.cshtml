@@ -82,28 +82,38 @@
     function AssignAuthor(DataOwner) {
         let theId = $('#SelectedAuthorId').val();
         let jsonAuthors = $('#jsonAssignedAuthors').val();
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": theId, "DataOwner": DataOwner  }
+        @*class JsonAssignedAuthors*@
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": theId, "DataOwner": DataOwner }
 
-        fetch('/api/books/addauthor', {
-            method: 'post',
-            headers: {
-                "Content-type": "application/json",
-            },
-            body: JSON.stringify(theData)
-        }).then((response) => {
-            return response.json()
-        }).then((data) => {
-            $('#jsonAssignedAuthors').val(data);
-            ShowAssignedAuthors();
-            ShowAuthorsList();
-            $('#AuthorPattern').val('');
-            setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
-        });
+        try {
+            fetch('/api/books/addauthor', {
+                method: 'post',
+                headers: {
+                    "Content-type": "application/json",
+                },
+                body: JSON.stringify(theData)
+            }).then((response) => {
+                if(!response.ok) {
+                    throw new Error(`AssignAuthor failed: ${response.status}`)
+                }
+                return response.json()
+            }).then((data) => {
+                $('#jsonAssignedAuthors').val(data);
+                ShowAssignedAuthors();
+                ShowAuthorsList();
+                $('#AuthorPattern').val('');
+                setDirty();
+                bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+            });
+        }
+        catch(error) {
+            console.error(error.message)
+        }
     }
 
     function UnassignAuthor(id) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
+        @*class JsonAssignedAuthors*@
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id }
 
         fetch('/api/books/removeauthor', {
@@ -125,6 +135,7 @@
 
     function RefreshAuthors(action) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
+        @*class JsonAssignedAuthors*@
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
 
         fetch('/api/books/refreshauthors', {
@@ -147,6 +158,7 @@
     function AssignList(DataOwner) {
         let theId = $('#SelectedListId').val();
         let jsonLists = $('#jsonAssignedLists').val();
+        @*class JsonAssignedLists*@
         let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0, "DataOwner": DataOwner }
 
         fetch('/api/books/addlist', {
@@ -168,6 +180,7 @@
 
     function UnassignList(id) {
         let jsonLists = $('#jsonAssignedLists').val();
+        @*class JsonAssignedLists*@
         let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0 }
 
         fetch('/api/books/removelist', {
@@ -198,6 +211,7 @@
             rank = 0;
         }
 
+        @*class JsonAssignedLists*@
         let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank }
 
         fetch('/api/books/rankchanged', {
@@ -216,6 +230,7 @@
 
     function RefreshLists(action) {
         let jsonLists = $('#jsonAssignedLists').val();
+        @*class JsonAssignedLists*@
         let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
 
         fetch('/api/books/refreshlists', {
@@ -238,6 +253,7 @@
     function AssignGenre(DataOwner) {
         let theId = $('#SelectedGenreId').val();
         let jsonGenres = $('#jsonAssignedGenres').val();
+        @*class JsonAssignedGenres*@
         let theData = { "jsonAssignedGenres": jsonGenres, "id": theId, "DataOwner": DataOwner }
 
         fetch('/api/books/addgenre', {
@@ -259,6 +275,7 @@
 
     function UnassignGenre(id) {
         let jsonGenres = $('#jsonAssignedGenres').val();
+        @*class JsonAssignedGenres*@
         let theData = { "jsonAssignedGenres": jsonGenres, "id": id }
 
         fetch('/api/books/removegenre', {
@@ -280,6 +297,7 @@
 
     function RefreshGenres(action) {
         let jsonGenres = $('#jsonAssignedGenres').val();
+        @*class JsonAssignedGenres*@
         let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
 
         fetch('/api/books/refreshgenres', {
@@ -303,7 +321,8 @@
         let pattern = $('#AuthorPattern').val();
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": pattern, "id": 0 }
+        @*class JsonAssignedAuthors*@
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": pattern, "id": 0, "DataOwner": "" }
 
         fetch('?handler=AuthorsPartial', {
             method: 'post',
@@ -322,7 +341,8 @@
     function ShowAssignedAuthors() {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
+        @*class JsonAssignedAuthors*@
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0, "DataOwner": "" }
 
         fetch('?handler=AssignedAuthorsPartial', {
             method: 'post',
@@ -342,7 +362,8 @@
 
         let Title = $('#' + id).val();
         let jsonAuthors = $('#jsonAssignedAuthors').val();
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
+        @*class JsonAssignedAuthors*@
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0, "DataOwner": "" }
 
         fetch('/api/books/authorlastname', {
             method: 'post',
@@ -360,7 +381,8 @@
     function ShowListsList() {
         let jsonLists = $('#jsonAssignedLists').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
+        @*class JsonAssignedLists*@
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "" }
 
         fetch('?handler=ListsPartial', {
             method: 'post',
@@ -379,7 +401,8 @@
     function ShowAssignedLists() {
         let jsonLists = $('#jsonAssignedLists').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
+        @*class JsonAssignedLists*@
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "" }
 
         fetch('?handler=AssignedListsPartial', {
             method: 'post',
@@ -398,7 +421,8 @@
     function ShowGenresList() {
         let jsonGenres = $('#jsonAssignedGenres').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
+        @*class JsonAssignedGenres*@
+        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0, "DataOwner": "" }
 
         fetch('?handler=GenresPartial', {
             method: 'post',
@@ -417,7 +441,8 @@
     function ShowAssignedGenres() {
         let jsonGenres = $('#jsonAssignedGenres').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
+        @*class JsonAssignedGenres*@
+        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0, "DataOwner": "" }
 
         fetch('?handler=AssignedGenresPartial', {
             method: 'post',

@@ -6,7 +6,7 @@ $(function () {
     const bannerplaceholder = document.getElementById('bannerplaceholder')
     if (bannerplaceholder) {
         let banner = getLocal('Banner');
-        if (!banner) {
+        if (banner === null) {
             fetch('/api/options/banner', {
                 method: 'post',
                 headers: {
@@ -17,14 +17,14 @@ $(function () {
             }).then((banner) => {
                 saveLocal('Banner', banner)
                 if (banner != 'None') {
-                    bannerplaceholder.outerHTML = [
+                    bannerplaceholder.innerHTML = [
                         `<div class="banner fixed-bottom"><span>${banner}</span></div>`
                     ].join()
                 }
             });
         }
         else if (banner != 'None') {
-            bannerplaceholder.outerHTML = [
+            bannerplaceholder.innerHTML = [
                 `<div class="banner fixed-bottom"><span>${banner}</span></div>`
             ].join()
         }

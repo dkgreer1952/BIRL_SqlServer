@@ -561,39 +561,34 @@
             });
         }
 
-        function applyFilter(id, owner) {
-            let search = encodeURIComponent('@Model.Search')
-            return $.ajax({
-                url: `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`,
-                type: 'GET'
-            });
-        }
-
         function AddBook(id, owner) {
-            applyFilter(id, owner)
-                .done(function (IsVisible) {
-                    if (IsVisible) {
+            let search = encodeURIComponent('@Model.Search')
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`)
+            .then((response) => {
+                return response.json()
+            }).then((IsVisible) => {
+                if (IsVisible) {
+                    let rowid = `BookId${id}`
+                    let theTable = $('#tblBooks>tbody')
 
-                        let rowid = `BookId${id}`
-                        let theTable = $('#tblBooks>tbody')
+                    theTable.prepend(`<tr id='${rowid}'></tr>`)
+                    const theRow = $(`#${rowid}`)
 
-                        theTable.prepend(`<tr id='${rowid}'></tr>`)
-                        const theRow = $(`#${rowid}`)
-
-                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
-                    }
-
-                })
-                .fail(function (jqXHR, textStatus, errorThrown) {
-                    console.log("Error calling: ApplyFilter");
-                });
+                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                }
+            });
         }
 
         function UpdateBook(id, owner) {
             let rowid = `BookId${id}`;
             let theRow = $(`#${rowid}`);
-            applyFilter(id, owner)
-                .done(function (IsVisible) {
+            let search = encodeURIComponent('@Model.Search')
+
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`)
+            .then((response) => {
+                return response.json()
+            }).then((IsVisible) => {
+                if (IsVisible) {
                     if (IsVisible) {
                         if (theRow.length > 0) {
                             theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
@@ -605,14 +600,11 @@
                             theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
                         }
                     }
-                    else if (theRow.length > 0) {
-                        theRow.remove()
-                    }
-
-                })
-                .fail(function (jqXHR, textStatus, errorThrown) {
-                    console.log("Error calling: ApplyFilter");
-                });
+                }
+                else if (theRow.length > 0) {
+                    theRow.remove()
+                }
+            });
         }
 
         function DeleteBook(id, owner) {

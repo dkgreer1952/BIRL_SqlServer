@@ -4,32 +4,32 @@ let Leaving = true;
 
 $(function () {
     const bannerplaceholder = document.getElementById('bannerplaceholder')
-    if (bannerplaceholder) {
-        let banner = getLocal('Banner');
-        if (banner === null) {
-            fetch('/api/options/banner', {
-                method: 'post',
-                headers: {
-                    "Content-type": "application/json",
-                }
-            }).then((response) => {
-                return response.text()
-            }).then((banner) => {
-                saveLocal('Banner', banner)
-                if (banner != 'None') {
-                    bannerplaceholder.innerHTML = [
-                        `<div class="banner fixed-bottom"><span>${banner}</span></div>`
-                    ].join()
-                }
-            });
-        }
-        else if (banner != 'None') {
+    if (bannerplaceholder !== null) {
+        let banner = getCookie('Banner')
+        if (banner !== null && banner !== "None") {
             bannerplaceholder.innerHTML = [
                 `<div class="banner fixed-bottom"><span>${banner}</span></div>`
             ].join()
         }
     }
 })
+
+
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}
 
 function setDirty() {
     $("#IsDirty").prop("checked", true);

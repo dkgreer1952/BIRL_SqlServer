@@ -29,6 +29,8 @@ public class AppSettings
 {
     public string Environment { get; set; }
     public string Version { get; set; }
+    public int DataOwnerExpiration { get; set; }
+    public int BannerExpiration { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
     public int SessionCacheTimeoutMins { get; set; }
@@ -56,10 +58,10 @@ public class Startup(IConfiguration configuration)
 
         services.AddScoped<IOptionsValues, OptionsValues>();
 
-        services.AddMvc().AddSessionStateTempDataProvider();
-        services.AddSession(options =>
-            options.IdleTimeout = TimeSpan.FromMinutes(appSettings.SessionCacheTimeoutMins)
-        );
+        //services.AddMvc().AddSessionStateTempDataProvider();
+        //services.AddSession(options =>
+        //    options.IdleTimeout = TimeSpan.FromMinutes(appSettings.SessionCacheTimeoutMins)
+        //);
 
 #if DEBUG
         services.AddDatabaseDeveloperPageExceptionFilter();
@@ -101,7 +103,7 @@ public class Startup(IConfiguration configuration)
 
         app.UseAuthentication();
         app.UseAuthorization();
-        app.UseSession();
+        //app.UseSession();
 
         app.UseEndpoints(endpoints =>
         {
@@ -380,14 +382,14 @@ public class Startup(IConfiguration configuration)
                 return Results.Text(genre?.GenreName);
             });
 
-            //Called from site.js to fetch a Banner if none found in local browser storage
-            endpoints.MapPost("/api/options/banner", (IOptionsValues options) =>
-            {
-                string banner = options.Banner;
-                banner ??= "None";
+            //Not presently needed
+            //endpoints.MapPost("/api/options/banner", (IOptionsValues options) =>
+            //{
+            //    string banner = options.Banner;
+            //    banner ??= "None";
 
-                return Results.Text(banner);
-            });
+            //    return Results.Text(banner);
+            //});
 
             endpoints.MapRazorPages();
         });

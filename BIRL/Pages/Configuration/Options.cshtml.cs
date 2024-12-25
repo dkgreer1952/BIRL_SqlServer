@@ -474,8 +474,6 @@ public class OptionsModel : BasePageModel
 
     #region Properties
     private readonly IOptionsValues _options;
-
-    public string FormOwner { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
     public bool chkBookCover { get; set; }
@@ -493,9 +491,7 @@ public class OptionsModel : BasePageModel
 
     public IActionResult OnGet()
     {
-        FormOwner = ConfigOwner;
-
-        _options.Initialize(FormOwner);
+        _options.Initialize(ConfigOwner);
 
         //Options
 
@@ -519,7 +515,7 @@ public class OptionsModel : BasePageModel
 
     public IActionResult OnPostSave()
     {
-        _options.Initialize(FormOwner);
+        _options.Initialize(ConfigOwner);
 
         try
         {
@@ -532,6 +528,21 @@ public class OptionsModel : BasePageModel
             _options.MaxBooks = MaxBooksFetch;
             _options.Banner = Banner;
             _options.ShowColumnCounts = ShowColumnCounts;
+
+            var cookieBannerOptions = new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
+            };
+
+            if (string.IsNullOrEmpty(Banner))
+            {
+                Response.Cookies.Append(OptionsConfig.BannerKey, OptionsConfig.NoBanner, cookieBannerOptions);
+            }
+            else
+            {
+                Response.Cookies.Append(OptionsConfig.BannerKey, Banner, cookieBannerOptions);
+            }
+
         }
         catch (Exception ex)
         {

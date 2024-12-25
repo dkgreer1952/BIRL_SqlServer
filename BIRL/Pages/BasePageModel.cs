@@ -31,6 +31,7 @@ public class BasePageModel : PageModel
     protected readonly IConfiguration _configuration;
     protected readonly AppSettings _settings;
     protected readonly IAuthorizationService _authorizationService;
+    private readonly string _cookieDataOwner;
 
     [BindProperty(SupportsGet = true)]
     [Display(Name = "Data Owner:")]
@@ -49,6 +50,8 @@ public class BasePageModel : PageModel
         _configuration = configuration;
         _settings = _configuration.GetSection("AppSettings").Get<AppSettings>();
         _authorizationService = authorizationService;
+
+        _cookieDataOwner = "BIRL_DataOwner";
     }
 
     public async override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
@@ -102,22 +105,33 @@ public class BasePageModel : PageModel
     }
     private void InitPage()
     {
+        //DataOwner initialization
+
         if (User.Identity.Name is null) //User logged out. Expire the cookie
         {
-            HttpContext.Session.Remove(DataItems.DataOwner);
+            Response.Cookies.Delete(_cookieDataOwner);
             return;
         }
 
-        var sDataOwner = HttpContext.Session.GetString(DataItems.DataOwner);
+        var cDataOwner = Request.Cookies[_cookieDataOwner];
 
-        sDataOwner ??= User.Identity.Name.ToUpper();
-
-        DataOwner ??= sDataOwner;
-
-        if (sDataOwner != DataOwner)
+        var cookieDataOwnerOptions = new CookieOptions
         {
-            //Update the session variable
-            HttpContext.Session.SetString(DataItems.DataOwner, DataOwner);
+            Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
+        };
+
+        if (string.IsNullOrEmpty(cDataOwner))
+        {
+            cDataOwner = User.Identity.Name.ToUpper();
+            Response.Cookies.Append(_cookieDataOwner, cDataOwner, cookieDataOwnerOptions);
+        }
+
+        DataOwner ??= cDataOwner;
+
+        if (cDataOwner != DataOwner)
+        {
+            //Update the cookie
+            Response.Cookies.Append(_cookieDataOwner, DataOwner, cookieDataOwnerOptions);
         }
 
         if (User.IsInRole(Constants.AdministratorsRole))
@@ -129,6 +143,30 @@ public class BasePageModel : PageModel
         {
             //otherwise, the ConfigOwner is always the logged-in user
             ConfigOwner = User.Identity.Name.ToUpper();
+        }
+
+        //Banner initialization
+
+        var cBanner = Request.Cookies[OptionsConfig.BannerKey];
+
+        if (string.IsNullOrEmpty(cBanner))
+        {
+            var cookieBannerOptions = new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
+            };
+
+            var options = HttpContext.RequestServices.GetRequiredService<IOptionsValues>();
+            var banner = options.Banner;
+
+            if (banner != null)
+            {
+                Response.Cookies.Append(OptionsConfig.BannerKey, banner, cookieBannerOptions);
+            }
+            else
+            {
+                Response.Cookies.Append(OptionsConfig.BannerKey, OptionsConfig.NoBanner, cookieBannerOptions);
+            }
         }
     }
     protected void SetDirty()

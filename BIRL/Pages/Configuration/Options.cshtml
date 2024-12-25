@@ -18,16 +18,15 @@
 }
 <form method="post">
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
-    <input asp-for="FormOwner" type="hidden" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">
-            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="saveBanner()" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="Save()" class="btn btn-primary btn-sm btn-save rounded">Save</button>
             <button type="button" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <h4 class="text-center hide-sm">Options for @Model.FormOwner</h4>
+            <h4 class="text-center hide-sm">Options for @Model.ConfigOwner</h4>
         }
     </div>
     <div style="width:95%; position: relative; top: 3rem;" class="mx-auto">
@@ -91,10 +90,6 @@
                         <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
                     </td>
                 </tr>
-                <tr>
-                    <td></td>
-                    <td><button type="button" class="btn btn-primary btn-sm rounded" onclick="DeleteBannerKey()">Delete Banner Key</button><span class="ms-2" id="keydeleted"></span></td>
-                </tr>
             }
         </table>
     </div>
@@ -102,20 +97,5 @@
 </form>
 @section Scripts {
     <script>
-        function saveBanner() {
-            setLeaving()
-            let banner =  $('#Banner').val().trim();
-            if(banner == '') {
-                saveLocal('@OptionsConfig.BannerKey', '@OptionsConfig.NoBanner')
-            }
-            else {
-                saveLocal('@OptionsConfig.BannerKey', banner)
-            }
-        }
-
-        function DeleteBannerKey() {
-            removeLocal('@OptionsConfig.BannerKey')
-            $('#keydeleted').text('Key deleted')
-        }
     </script>
 }

@@ -76,16 +76,15 @@
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
-                <h4 class="text-center hide-sm">Filters for @Model.FormOwner</h4>
+                <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
             }
-            <input asp-for="FormOwner" type="hidden" />
         </div>
         <div style="top:2rem; position:relative; margin:10px;">
             <input type="hidden" asp-for="@Model.nextGroupId" />
             @{
                 var dGroup = new Dictionary<string, string>
             {
-            {"OwnerId", Model.FormOwner},
+            {"OwnerId", Model.ConfigOwner},
             {"GroupId", "0"}
             };
                 <div class="accordion" id="accordionPanelsStayOpen">

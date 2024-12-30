@@ -45,23 +45,21 @@ public class FiltersModel : BasePageModel
         : base(context, configuration, authorizationService) { }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
-    public string FormOwner { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own filters
-        FormOwner = ConfigOwner;
 
         Groups = [];
 
-        nextGroupId = _context.FilterGroups.Where(g => g.OwnerId == FormOwner).Select(g => g.GroupId).Max() + 1;
+        nextGroupId = _context.FilterGroups.Where(g => g.OwnerId == ConfigOwner).Select(g => g.GroupId).Max() + 1;
 
-        var groups = await _context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == FormOwner)
+        var groups = await _context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == ConfigOwner)
             .OrderBy(g => g.SortOrder)
             .ThenBy(g => g.GroupName).ToListAsync();
 
         IQueryable<Filters> qryFilters = from f in _context.Filters.AsNoTracking()
-                                         where f.OwnerId == FormOwner
+                                         where f.OwnerId == ConfigOwner
                                          orderby f.SortOrder, f.Description
                                          select f;
 
@@ -99,7 +97,7 @@ public class FiltersModel : BasePageModel
     public async Task<IActionResult> OnPostSaveAsync()
     {
         var qryGroup = from g in _context.FilterGroups
-                       where g.OwnerId == FormOwner
+                       where g.OwnerId == ConfigOwner
                        select g;
         try
         {
@@ -122,7 +120,7 @@ public class FiltersModel : BasePageModel
                 }
 
                 IQueryable<Filters> qryFilter = from f in _context.Filters
-                                                where f.OwnerId == FormOwner
+                                                where f.OwnerId == ConfigOwner
                                                 select f;
 
                 if (thegroup.LstFilterEx is not null)
@@ -177,7 +175,7 @@ public class FiltersModel : BasePageModel
                     var FilterIds = qryIds.ToList();
 
                     var qryFiltersToDelete = from f in _context.Filters
-                                             where f.OwnerId == FormOwner
+                                             where f.OwnerId == ConfigOwner
                                              && f.GroupId == thegroup.GroupId
                                              && !FilterIds.Contains(f.FilterId)
                                              select f;
@@ -187,7 +185,7 @@ public class FiltersModel : BasePageModel
                 else
                 {
                     var qryFiltersToDelete = from f in _context.Filters
-                                             where f.OwnerId == FormOwner
+                                             where f.OwnerId == ConfigOwner
                                              && f.GroupId == thegroup.GroupId
                                              select f;
 
@@ -213,7 +211,7 @@ public class FiltersModel : BasePageModel
         Groups.Insert(0, new()
         {
             GroupId = nextGroupId++,
-            OwnerId = FormOwner,
+            OwnerId = ConfigOwner,
             SortOrder = 50
         });
 
@@ -239,7 +237,7 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        var configFilter = _context.Options.Where(f => f.ConfigCategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == FormOwner).FirstOrDefault()?.ConfigValue;
+        var configFilter = _context.Options.Where(f => f.ConfigCategory == "FILTER" && f.ConfigKey == "BOOKS" && f.OwnerId == ConfigOwner).FirstOrDefault()?.ConfigValue;
 
         if (!string.IsNullOrEmpty(configFilter))
         {
@@ -282,7 +280,7 @@ public class FiltersModel : BasePageModel
             theGroup.LstFilterEx.Insert(0, new()
             {
                 GroupId = ToGroup,
-                OwnerId = FormOwner,
+                OwnerId = ConfigOwner,
                 SortOrder = 50
             });
 

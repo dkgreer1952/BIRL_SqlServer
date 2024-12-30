@@ -1,8 +1,9 @@
 ﻿@page
+@model BIRL.Pages.Errors._404Model
 @{
     ViewData["Title"] = "No such page";
 }
-<div class="text-center" style="max-width:500px; margin-left:auto; margin-right:auto;">
+<div class="text-center d-print-none" style="max-width:500px; margin-left:auto; margin-right:auto;">
     <h4 class="text-danger">Oops! That shouldn't have happened.</h4>
     <h5 class="text-danger">No such page exists at this location</h5>
     <img src="~/images/404.jpg" alt="Page not found" style="width:100%;" />

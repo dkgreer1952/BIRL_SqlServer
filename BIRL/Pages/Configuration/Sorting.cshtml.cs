@@ -6,14 +6,12 @@ public class SortingModel : BasePageModel
     public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
         : base(context, configuration, authorizationService) { }
     public List<Sort> SortList { get; set; }
-    public string FormOwner { get; set; }
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own sorting values
-        FormOwner = ConfigOwner;
 
         var qrySort = from s in _context.Sort
-                      where s.OwnerId.Equals(FormOwner)
+                      where s.OwnerId.Equals(ConfigOwner)
                       orderby s.ColOrder, s.SortCol
                       select s;
 
@@ -30,7 +28,7 @@ public class SortingModel : BasePageModel
             //Update the column sort values
 
             IQueryable<Sort> qrySort = from s in _context.Sort
-                                       where s.OwnerId.Equals(FormOwner)
+                                       where s.OwnerId.Equals(ConfigOwner)
                                        orderby s.ColOrder, s.SortCol
                                        select s;
 

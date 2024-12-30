@@ -28,9 +28,8 @@
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <h4 class="text-center hide-sm">Sort values for @Model.FormOwner</h4>
+            <h4 class="text-center hide-sm">Sort values for @Model.ConfigOwner</h4>
         }
-        <input asp-for="FormOwner" type="hidden" />
     </div>
     <div style="width:95%; position: relative; top: 3rem;" class="mx-auto">
         <h5>Books Column Sort Options</h5>

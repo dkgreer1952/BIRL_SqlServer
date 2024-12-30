@@ -235,7 +235,7 @@ public partial class AuthorsModel : BasePageModel
             * then filter the List using a regular expression.
             */
 
-            var AuthorList = (await qryAuthors.Where(a => a.Description != null).ToListAsync())
+            var AuthorList = (await qryAuthors.Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
                 .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
 
             authors = [.. AuthorList];
@@ -244,7 +244,7 @@ public partial class AuthorsModel : BasePageModel
         {
             if (chkNoDescription)
             {
-                qryAuthors = qryAuthors.Where(a => a.Description == null);
+                qryAuthors = qryAuthors.Where(a => string.IsNullOrEmpty(a.Description));
             }
 
             authors = await qryAuthors.ToArrayAsync();

@@ -1,0 +1,23 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="px-3 d-print-none">
+    <img src="~/images/dead-emoji.svg" style="width: 64px;" />
+    <h2 class="text-danger">A really bad thing happened while processing your request.</h2>
+
+    <h3>Please contact the developer for assistance. This is all their fault.</h3>
+</div>
+<div>
+    <p>Diagnostic details:</p>
+    @if (Model.ShowRequestId)
+    {
+        <p>
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+    <p><strong>Exception Message: </strong>@Model.ExceptionMessage</p>
+    <p><strong>Stack Trace</strong></p>
+    <p>@Model.StackTrace</p>
+</div>

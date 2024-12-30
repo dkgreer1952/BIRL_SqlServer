@@ -1,5 +1,6 @@
 global using BIRL.Models;
 global using Microsoft.EntityFrameworkCore;
+using BIRL.Logger;
 using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
@@ -51,12 +52,17 @@ public class Startup(IConfiguration configuration)
         services.AddDbContext<BIRLContext>(options =>
             options.UseSqlServer(Configuration.GetConnectionString("BIRLContext")));
 
+        services.AddDbContext<LogContext>(options =>
+            options.UseSqlServer(Configuration.GetConnectionString("BIRLContext")));
+
         var appSettings = Configuration.GetSection("AppSettings").Get<AppSettings>();
 
         services.AddSingleton<IBookService>(o =>
             new BookService(appSettings.Google.ApplicationName, appSettings.Google.APIKey));
 
         services.AddScoped<IOptionsValues, OptionsValues>();
+
+        services.AddScoped<IDBLogger, DBLogger>();
 
         //services.AddMvc().AddSessionStateTempDataProvider();
         //services.AddSession(options =>
@@ -91,7 +97,7 @@ public class Startup(IConfiguration configuration)
         }
         else
         {
-            app.UseExceptionHandler("/errors/ServerException");
+            app.UseExceptionHandler("/errors/error");
 
             app.UseHsts();
         }

@@ -1,3 +1,5 @@
+using BIRL.Logger;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
@@ -544,9 +546,23 @@ public class OptionsModel : BasePageModel
             }
 
         }
+        catch (DbUpdateException ex)
+        {
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                ReportError(exInner.Message, typeof(OptionsModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
+            }
+            else
+            {
+                ReportError(ex.Message, typeof(OptionsModel).ToString(), BIRLEventId.DbUpdateException,
+                    ex, ex.StackTrace);
+            }
+
+            return Page();
+        }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, typeof(OptionsModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
 
             return Page();
         }

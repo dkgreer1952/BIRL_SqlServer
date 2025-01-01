@@ -1,3 +1,4 @@
+using BIRL.Logger;
 using BIRL.Pages.Reports;
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
@@ -1126,7 +1127,7 @@ public partial class BooksModel : BasePageModel
         }
         catch (DbException ex)
         {
-            ReportError(ex.Message);
+            ReportError(ex.Message, typeof(BooksModel).ToString(), BIRLEventId.None, ex, ex.InnerException?.Message);
             return Page();
         }
 
@@ -1170,12 +1171,12 @@ public partial class BooksModel : BasePageModel
         }
         catch (InvalidOperationException ex)
         {
-            ReportError(ex.Message, ex.InnerException?.Message);
+            ReportError(ex.Message, typeof(BooksModel).ToString(), BIRLEventId.InvalidOperationException, ex, ex.InnerException?.Message);
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException?.Message);
+            ReportError(ex.Message, typeof(BooksModel).ToString(), BIRLEventId.None, ex, ex.InnerException?.Message);
             return Page();
         }
 

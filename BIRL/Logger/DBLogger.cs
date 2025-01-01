@@ -1,5 +1,14 @@
 ﻿namespace BIRL.Logger;
 
+public static class BIRLEventId
+{
+    public const int None = 0;
+    public const int DbUpdateException = 1;
+    public const int DbUpdateConcurrencyException = 2;
+    public const int InvalidOperationException = 3;
+    public const int InvalidArgumentException = 4;
+}
+
 public interface IDBLogger : ILogger
 {
     public string Category { get; set; }

@@ -1,3 +1,6 @@
+using BIRL.Logger;
+using Microsoft.Data.SqlClient;
+
 namespace BIRL.Pages.Configuration;
 
 [BindProperties]
@@ -51,12 +54,21 @@ public class SortingModel : BasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                ReportError(exInner.Message, typeof(SortingModel).ToString(), BIRLEventId.DbUpdateException,
+                    exInner, exInner.StackTrace);
+            }
+            else
+            {
+                ReportError(ex.Message, typeof(SortingModel).ToString(), BIRLEventId.DbUpdateException,
+                   ex, ex.StackTrace);
+            }
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, typeof(SortingModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
 
             return Page();
         }

@@ -73,21 +73,21 @@ public class BasePageModel : PageModel
 
     public string ErrorMsg;
     public string ErrorDetailsMsg;
-    protected void ReportError(string Message, string Details = "")
+    protected void ReportError(string Message, string Category, int EventId, Exception ex, string Details = "")
     {
         ErrorMsg = Message;
         ErrorDetailsMsg = Details;
 
         var logger = HttpContext.RequestServices.GetRequiredService<IDBLogger>();
+        logger.Category = Category;
 
-        if (!string.IsNullOrEmpty(Details))
-        {
-            logger.LogError(Message + " Details: {details}", Details);
-        }
-        else
-        {
-            logger.LogError(Message);
-        }
+        logger.LogError(EventId, ex, ex.Message);
+    }
+
+    protected void ReportError(string Message, string Details = "")
+    {
+        ErrorMsg = Message;
+        ErrorDetailsMsg = Details;
     }
     private void InitPage()
     {

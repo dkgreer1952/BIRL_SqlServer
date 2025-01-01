@@ -1,0 +1,130 @@
+﻿@page
+@model BIRL.Pages.Reports.LogsModel
+@{
+    ViewData["Title"] = "Logs";
+}
+@section styles {
+        <style>
+            .logs-container {
+                --thewidth: 100%;
+                max-width: var(--thewidth);
+                width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .fixed-headers {
+                max-width: var(--thewidth);
+            }
+
+            .scroll-area {
+                position: relative;
+                top: 2rem;
+                z-index: 1;
+            }
+
+            @@media (min-width: 576px) {
+                .scroll-area {
+                    top:2rem;
+                }
+            }
+
+            @@media (min-width: 768px) {
+                .scroll-area {
+                    top: 2rem;
+                }
+            }
+
+            .logs {
+                width: 100%;
+                table-layout: fixed;
+            }
+
+                .logs th {
+                    border-bottom: solid 2px;
+                }
+
+                .logs th, .logs td {
+                    overflow: hidden;
+                }
+
+        @* LogId *@
+                    .logs td:nth-child(1), .logs th:nth-child(1) {
+                        width: 2%;
+                    }
+
+        @* Category *@
+                    .logs td:nth-child(2), .logs th:nth-child(2) {
+                        width: 8%;
+                    }
+
+        @* LogLevel *@
+                    .logs td:nth-child(3), .logs th:nth-child(3) {
+                        width: 3%;
+                    }
+
+        @* EventId *@
+                    .logs td:nth-child(4), .logs th:nth-child(4) {
+                        width: 3%;
+                    }
+
+        @* Message *@
+                    .logs td:nth-child(5), .logs th:nth-child(5) {
+                        width: 6%;
+                    }
+
+        @* Source *@
+                    .logs td:nth-child(6), .logs th:nth-child(6) {
+                        width: 11%;
+                    }
+
+        @* Stacktrace *@
+                    .logs td:nth-child(7), .logs th:nth-child(7) {
+                        width: 20%;
+                    }
+
+        @* LogDate *@
+                    .logs td:nth-child(8), .logs th:nth-child(8) {
+                        width: 7%;
+                    }
+
+        </style>
+}
+
+<div class="logs-container">
+    <div class="fixed-headers">
+        <table class="table table-sm logs mb-0">
+            <thead>
+                <tr>
+                    <th>LogId</th>
+                    <th>Category</th>
+                    <th>LogLevel</th>
+                    <th>EventId</th>
+                    <th>Message</th>
+                    <th>Source</th>
+                    <th class="hide-sm">Stacktrace</th>
+                    <th>LogDate</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div class="scroll-area">
+        <table class="table table-sm table-striped logs">
+            <tbody>
+                @foreach (var log in Model.logs)
+                {
+                        <tr>
+                            <td>@log.LogId</td>
+                            <td>@log.Category</td>
+                            <td>@log.LogLevel</td>
+                            <td>@log.EventId</td>
+                            <td>@log.Message</td>
+                            <td>@log.Source</td>
+                            <td class="hide-sm">@log.Stacktrace</td>
+                            <td>@log.LogDate</td>
+                        </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

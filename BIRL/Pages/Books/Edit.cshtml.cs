@@ -1,3 +1,5 @@
+using BIRL.Logger;
+using Microsoft.Data.SqlClient;
 using System.Text.Json;
 namespace BIRL.Pages.Books;
 
@@ -253,8 +255,23 @@ public class EditModel : BaseBooksPageModel
         }
         catch (DbUpdateException ex)
         {
-
-            ReportError(ex.Message, ex.InnerException.Message);
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                if (exInner.Number == 547)
+                {
+                    ReportError("Book not saved.  Integrity constraint violated.", typeof(EditModel).ToString(),
+                        BIRLEventId.DbUpdateException, ex, exInner.Message);
+                }
+                else
+                {
+                    ReportError(exInner.Message, typeof(EditModel).ToString(), BIRLEventId.DbUpdateException,
+                        exInner, exInner.StackTrace);
+                }
+            }
+            else
+            {
+                ReportError(ex.Message, typeof(EditModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
+            }
 
             return Page();
 

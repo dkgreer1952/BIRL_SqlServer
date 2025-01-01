@@ -1,3 +1,5 @@
+using BIRL.Logger;
+
 namespace BIRL.Pages;
 
 public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
@@ -40,7 +42,8 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         {
             if (!await EntryExists())
             {
-                ReportError($"Entry  with id: {TheEntry.Id} was deleted by another process.", ex.Message);
+                ReportError($"Entry  with id: {TheEntry.Id} was deleted by another process.", typeof(EditLogModel).ToString(),
+                   BIRLEventId.DbUpdateConcurrencyException, ex, ex.Message);
                 return Page();
             }
             else
@@ -50,7 +53,8 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, typeof(EditLogModel).ToString(), BIRLEventId.DbUpdateException,
+              ex, ex.StackTrace);
 
             return Page();
         }

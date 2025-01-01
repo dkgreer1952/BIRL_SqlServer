@@ -1,3 +1,5 @@
+using BIRL.Logger;
+
 namespace BIRL.Pages.Authors;
 
 public class DeleteModel : BasePageModel
@@ -35,7 +37,8 @@ public class DeleteModel : BasePageModel
         }
         catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ReportError($"Author with Id: {Author.AuthorId} already deleted", exConcurrency.Message);
+            ReportError($"Author with Id: {Author.AuthorId} already deleted", typeof(DeleteModel).ToString(),
+                BIRLEventId.DbUpdateConcurrencyException, exConcurrency, exConcurrency.Message);
             return Page();
         }
         catch (Exception ex)

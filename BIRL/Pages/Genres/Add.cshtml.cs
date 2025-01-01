@@ -1,3 +1,4 @@
+using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Genres;
@@ -41,12 +42,14 @@ public class AddModel : BasePageModel
                 }
                 else
                 {
-                    ReportError(ex.Message, exInner.Message);
+                    ReportError(exInner.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException,
+                       exInner, exInner.StackTrace);
                 }
             }
             else
             {
-                ReportError(ex.Message, ex.InnerException.Message);
+                ReportError(ex.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException,
+                   ex, ex.StackTrace);
             }
 
             return Page();

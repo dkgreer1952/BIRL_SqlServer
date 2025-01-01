@@ -11,7 +11,6 @@ public partial class LogContext : DbContext
     {
     }
 
-    public virtual DbSet<ErrLog> ErrLog { get; set; }
     public virtual DbSet<Logs> Logs { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -22,30 +21,6 @@ public partial class LogContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<ErrLog>(entity =>
-        {
-            entity.ToTable("Err_Log");
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("ID");
-
-            entity.Property(e => e.ErrDate)
-                .HasColumnType("datetime")
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnName("Err_Date");
-
-            entity.Property(e => e.ErrDetails)
-                .HasMaxLength(2048)
-                .IsUnicode(false)
-                .HasColumnName("Err_Details");
-
-            entity.Property(e => e.Message)
-                .IsRequired()
-                .HasMaxLength(2048)
-                .IsUnicode(false);
-        });
-
         modelBuilder.Entity<Logs>(entity =>
         {
             entity.HasKey(e => e.LogId);

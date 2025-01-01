@@ -1,3 +1,4 @@
+using BIRL.Logger;
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
 
@@ -349,7 +350,8 @@ public partial class BooksAndListsModel : BasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ReportError(ex.Message, typeof(BooksAndListsModel).ToString(), BIRLEventId.DbUpdateException,
+               ex, ex.StackTrace);
 
             return Page();
         }

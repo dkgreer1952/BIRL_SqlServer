@@ -1,3 +1,4 @@
+using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;
@@ -42,7 +43,8 @@ public class EditModel : BaseAuthorsPageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            ReportError($"Author with id: {Author.AuthorId} was deleted by another process.", ex.Message);
+            ReportError($"Author with id: {Author.AuthorId} was deleted by another process.",
+                typeof(EditModel).ToString(), BIRLEventId.DbUpdateConcurrencyException, ex, ex.Message);
             return Page();
         }
         catch (DbUpdateException ex)
@@ -55,12 +57,12 @@ public class EditModel : BaseAuthorsPageModel
                 }
                 else
                 {
-                    ReportError(ex.Message, exInner.Message);
+                    ReportError(exInner.Message, typeof(EditModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
                 }
             }
             else
             {
-                ReportError(ex.Message, ex.InnerException.Message);
+                ReportError(ex.Message, typeof(EditModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
             }
 
             return Page();

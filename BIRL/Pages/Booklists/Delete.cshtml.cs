@@ -1,3 +1,5 @@
+using BIRL.Logger;
+
 namespace BIRL.Pages.Booklists;
 
 public class DeleteModel : BasePageModel
@@ -41,12 +43,13 @@ public class DeleteModel : BasePageModel
         }
         catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ReportError($"Booklist with Id: {booklist.ListId} already deleted", exConcurrency.Message);
+            ReportError($"Booklist with Id: {booklist.ListId} already deleted", typeof(DeleteModel).ToString(),
+                BIRLEventId.DbUpdateConcurrencyException, exConcurrency, exConcurrency.Message);
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.StackTrace);
+            ReportError(ex.Message, typeof(DeleteModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
             return Page();
         }
 

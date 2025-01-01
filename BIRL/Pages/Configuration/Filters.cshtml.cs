@@ -1,4 +1,6 @@
+using BIRL.Logger;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 using System.Text.Json;
 
 namespace BIRL.Pages.Configuration;
@@ -196,9 +198,24 @@ public class FiltersModel : BasePageModel
 
             await _context.SaveChangesAsync(); //Commit everything to the database
         }
+        catch (DbUpdateException ex)
+        {
+            if (ex.GetBaseException() is SqlException exInner)
+            {
+                ReportError(exInner.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException,
+                    exInner, exInner.StackTrace);
+            }
+            else
+            {
+                ReportError(ex.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException,
+                    ex, ex.StackTrace);
+            }
+
+            return Page();
+        }
         catch (Exception ex)
         {
-            ReportError(ex.Message, ex.InnerException?.Message);
+            ReportError(ex.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
 
             return Page();
         }

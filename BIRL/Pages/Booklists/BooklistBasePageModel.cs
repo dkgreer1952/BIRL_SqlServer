@@ -11,7 +11,7 @@ public class BooklistBasePageModel : BasePageModel
 
     [BindProperty]
     public List booklist { get; set; }
-    public BooklistBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public BooklistBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger logger)
+        : base(context, configuration, authorizationService, logger) { }
 
 }

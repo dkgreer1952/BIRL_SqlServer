@@ -43,8 +43,8 @@ public class FilterEx : Filters
 [RequestFormLimits(ValueCountLimit = 5000)]
 public class FiltersModel : BasePageModel
 {
-    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<FiltersModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
 
@@ -202,20 +202,21 @@ public class FiltersModel : BasePageModel
         {
             if (ex.GetBaseException() is SqlException exInner)
             {
-                ReportError(exInner.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException,
-                    exInner, exInner.StackTrace);
+                ShowError(exInner.Message, exInner.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
             }
             else
             {
-                ReportError(ex.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException,
-                    ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, typeof(FiltersModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
+            ShowError(ex.Message, ex.InnerException?.Message);
+            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
 
             return Page();
         }
@@ -263,7 +264,7 @@ public class FiltersModel : BasePageModel
                 if (bookFilter.GroupId == GroupId && bookFilter.FilterId == FilterId)
                 {
                     //This is the active filter.  Warn the user and abort.
-                    ReportError("Cannot delete the currently active filter.");
+                    ShowError("Cannot delete the currently active filter.");
 
                     RebuildGroupSelects();
 

@@ -1,6 +1,5 @@
 global using BIRL.Models;
 global using Microsoft.EntityFrameworkCore;
-using BIRL.Logger;
 using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
@@ -49,11 +48,18 @@ public class Startup(IConfiguration configuration)
     // This method gets called by the runtime. Use this method to add services to the container.
     public void ConfigureServices(IServiceCollection services)
     {
+        var connectionString = Configuration.GetConnectionString("BIRLContext");
+
         services.AddDbContext<BIRLContext>(options =>
-            options.UseSqlServer(Configuration.GetConnectionString("BIRLContext")));
+            options.UseSqlServer(connectionString));
 
         services.AddDbContext<LogContext>(options =>
-            options.UseSqlServer(Configuration.GetConnectionString("BIRLContext")));
+            options.UseSqlServer(connectionString));
+
+        services.AddLogging(options =>
+            options.ClearProviders().AddDBLogger(options =>
+                options.ConnectionString = connectionString
+        ));
 
         var appSettings = Configuration.GetSection("AppSettings").Get<AppSettings>();
 
@@ -62,7 +68,6 @@ public class Startup(IConfiguration configuration)
 
         services.AddScoped<IOptionsValues, OptionsValues>();
 
-        services.AddScoped<IDBLogger, DBLogger>();
 
         //services.AddMvc().AddSessionStateTempDataProvider();
         //services.AddSession(options =>

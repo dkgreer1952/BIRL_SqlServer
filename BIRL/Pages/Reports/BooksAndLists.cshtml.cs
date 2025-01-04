@@ -53,8 +53,8 @@ public partial class BooksAndListsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService)
+    public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksAndListsModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, logger)
     {
         _options = options;
     }
@@ -350,8 +350,8 @@ public partial class BooksAndListsModel : BasePageModel
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, typeof(BooksAndListsModel).ToString(), BIRLEventId.DbUpdateException,
-               ex, ex.StackTrace);
+            ShowError(ex.Message, ex.InnerException?.Message);
+            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
 
             return Page();
         }

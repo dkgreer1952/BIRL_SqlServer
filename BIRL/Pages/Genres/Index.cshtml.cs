@@ -19,8 +19,8 @@ public class JsonGenreBooks
 
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<IndexModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     public const string GenreId_Asc_Sort = "GenreId_Asc_Sort";
     public const string GenreId_Desc_Sort = "GenreId_Desc_Sort";
@@ -115,7 +115,7 @@ public class IndexModel : BasePageModel
 
         if (DataOwner.Equals("All"))
         {
-            ReportError("Select a specific user before exporting.");
+            ShowError("Select a specific user before exporting.");
             return Page();
         }
         else

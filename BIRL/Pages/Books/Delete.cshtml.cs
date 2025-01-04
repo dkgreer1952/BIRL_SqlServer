@@ -2,8 +2,8 @@ namespace BIRL.Pages.Books;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<DeleteModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     [BindProperty(SupportsGet = true)]
     public Book book { get; set; }
@@ -11,7 +11,7 @@ public class DeleteModel : BasePageModel
     {
         if ((book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
         {
-            ReportError($"Book with ID: {BookID} was not found.");
+            ShowError($"Book with ID: {BookID} was not found.");
             return Page();
         }
 
@@ -21,7 +21,7 @@ public class DeleteModel : BasePageModel
 
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Errors/Forbid");
+            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         return Page();
@@ -36,13 +36,13 @@ public class DeleteModel : BasePageModel
         }
         else
         {
-            ReportError($"Book with ID: {book.BookId} was deleted by another process.");
+            ShowError($"Book with ID: {book.BookId} was not found.");
             return Page();
         }
 
         int idx = book.Title.IndexOf('\n');
 
-        string title = idx == -1 ? book.Title : book.Title.Substring(0, idx - 1);
+        string title = idx == -1 ? book.Title : book.Title[..(idx - 1)];
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Deleted, Id = book.BookId, Owner = book.OwnerId, Message = title });
     }

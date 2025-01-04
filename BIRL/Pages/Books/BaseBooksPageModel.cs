@@ -39,8 +39,9 @@ public partial class BaseBooksPageModel : BasePageModel
     public BaseBooksPageModel(BIRLContext context,
         IConfiguration configuration,
         IAuthorizationService authorizationService,
+        ILogger logger,
         IOptionsValues options)
-        : base(context, configuration, authorizationService)
+        : base(context, configuration, authorizationService, logger)
     {
         _options = options;
     }

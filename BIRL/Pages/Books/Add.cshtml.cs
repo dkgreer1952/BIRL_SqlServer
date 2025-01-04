@@ -5,8 +5,8 @@ namespace BIRL.Pages.Books;
 
 public class AddModel : BaseBooksPageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService, options) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AddModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, logger, options) { }
 
     public IActionResult OnGet()
     {
@@ -115,16 +115,20 @@ public class AddModel : BaseBooksPageModel
             {
                 if (exInner.Number == 547)
                 {
-                    ReportError("Book not saved.  Integrity constraint violated.", exInner.Message);
+                    ShowError("Book not saved.  Integrity constraint violated.", exInner.Message);
                 }
                 else
                 {
-                    ReportError(ex.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
+                    ShowError(exInner.Message, exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
+
             }
             else
             {
-                ReportError(ex.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();
@@ -133,7 +137,7 @@ public class AddModel : BaseBooksPageModel
 
         int idx = Book.Title.IndexOf('\n');
 
-        string title = idx == -1 ? Book.Title : Book.Title.Substring(0, idx - 1);
+        string title = idx == -1 ? Book.Title : Book.Title[..(idx - 1)];
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Book, Action = DataActions.Added, Id = Book.BookId, Owner = Book.OwnerId, Message = title });
     }

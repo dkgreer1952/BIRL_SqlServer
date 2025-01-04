@@ -23,8 +23,8 @@ public class BooksAndAuthors
 
 public class BooksByListsModel : BasePageModel
 {
-    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService)
+    public BooksByListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksByListsModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, logger)
     {
         _options = options;
     }

@@ -468,8 +468,8 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
 [BindProperties]
 public class OptionsModel : BasePageModel
 {
-    public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(_context, configuration, authorizationService)
+    public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<OptionsModel> logger, IOptionsValues options)
+        : base(_context, configuration, authorizationService, logger)
     {
         _options = options;
     }
@@ -550,19 +550,21 @@ public class OptionsModel : BasePageModel
         {
             if (ex.GetBaseException() is SqlException exInner)
             {
-                ReportError(exInner.Message, typeof(OptionsModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
+                ShowError(exInner.Message, exInner.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
             }
             else
             {
-                ReportError(ex.Message, typeof(OptionsModel).ToString(), BIRLEventId.DbUpdateException,
-                    ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, typeof(OptionsModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
+            ShowError(ex.Message, ex.InnerException?.Message);
+            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
 
             return Page();
         }

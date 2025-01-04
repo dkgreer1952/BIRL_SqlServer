@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Diagnostics;
@@ -13,15 +12,11 @@ public class ErrorModel : PageModel
     public string RequestId { get; set; }
 
     public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-
-    private readonly IDBLogger _logger;
-
     public string ExceptionMessage { get; set; } = "None";
     public string StackTrace { get; set; }
 
-    public ErrorModel(IDBLogger logger)
+    public ErrorModel()
     {
-        _logger = logger;
     }
 
     public void OnGet()
@@ -35,7 +30,6 @@ public class ErrorModel : PageModel
         {
             ExceptionMessage = ex.Message;
             StackTrace = ex.StackTrace;
-            _logger.LogCritical(ex, ex.Message);
         }
     }
 }

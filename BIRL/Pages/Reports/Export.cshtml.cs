@@ -1461,8 +1461,8 @@ public class BooksExport
     }
 }
 
-public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-    : BasePageModel(context, configuration, authorizationService)
+public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<ExportModel> logger, IOptionsValues options)
+    : BasePageModel(context, configuration, authorizationService, logger)
 {
     private readonly IOptionsValues _options = options;
     public List<BooksExport> BooksExList { get; set; }
@@ -1487,13 +1487,13 @@ public class ExportModel(BIRLContext context, IConfiguration configuration, IAut
     {
         if (string.IsNullOrEmpty(ExportType))
         {
-            ReportError("Export type is empty.  Must be Booklist or XML.");
+            ShowError("Export type is empty.  Must be Booklist or XML.");
             return Page();
         }
 
         if (DataOwner.Equals("All"))
         {
-            ReportError("Select a specific user before exporting.");
+            ShowError("Select a specific user before exporting.");
             return Page();
         }
 
@@ -1529,7 +1529,8 @@ public class ExportModel(BIRLContext context, IConfiguration configuration, IAut
             }
             catch (Exception ex)
             {
-                ReportError(ex.Message, ex.InnerException.Message);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
                 return Page();
             }
 
@@ -1566,7 +1567,7 @@ public class ExportModel(BIRLContext context, IConfiguration configuration, IAut
         }
         else
         {
-            ReportError($"Unhandled export type: {ExportType}");
+            ShowError($"Unhandled export type: {ExportType}");
         }
 
         return Page();

@@ -5,8 +5,8 @@ namespace BIRL.Pages.Genres;
 
 public class AddModel : BasePageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AddModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }
@@ -42,14 +42,16 @@ public class AddModel : BasePageModel
                 }
                 else
                 {
-                    ReportError(exInner.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException,
-                       exInner, exInner.StackTrace);
+                    ShowError(exInner.Message, exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", ex.InnerException?.Message);
+
             }
             else
             {
-                ReportError(ex.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException,
-                   ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();

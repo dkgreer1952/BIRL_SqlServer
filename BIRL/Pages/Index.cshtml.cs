@@ -5,8 +5,8 @@ namespace BIRL.Pages;
 [AllowAnonymous]
 public class IndexModel : BasePageModel
 {
-    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<IndexModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     public int NumBooks;
     public int NumAuthors;

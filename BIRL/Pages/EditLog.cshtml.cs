@@ -1,9 +1,7 @@
-using BIRL.Logger;
-
 namespace BIRL.Pages;
 
-public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-    : BasePageModel(context, configuration, authorizationService)
+public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditLogModel> logger)
+    : BasePageModel(context, configuration, authorizationService, logger)
 {
     [BindProperty]
     public ActivityLog TheEntry { get; set; }
@@ -12,12 +10,12 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
     {
         if (!(User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole)))
         {
-            return Forbid();
+            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         if ((TheEntry = await _context.ActivityLogs.FindAsync(Id)) is null)
         {
-            ReportError($"Entry with id: {Id} was not found!");
+            ShowError($"Entry with id: {Id} was not found!");
             return Page();
         }
 
@@ -42,8 +40,7 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         {
             if (!await EntryExists())
             {
-                ReportError($"Entry  with id: {TheEntry.Id} was deleted by another process.", typeof(EditLogModel).ToString(),
-                   BIRLEventId.DbUpdateConcurrencyException, ex, ex.Message);
+                ShowError($"Entry  with id: {TheEntry.Id} was deleted by another process.", ex.Message);
                 return Page();
             }
             else
@@ -53,8 +50,7 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, typeof(EditLogModel).ToString(), BIRLEventId.DbUpdateException,
-              ex, ex.StackTrace);
+            ShowError(ex.Message, ex.InnerException?.Message);
 
             return Page();
         }
@@ -83,7 +79,7 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         {
             if (!await EntryExists())
             {
-                ReportError($"Entry  with id: {TheEntry.Id} was deleted by another process.", ex.Message);
+                ShowError($"Entry  with id: {TheEntry.Id} was deleted by another process.", ex.Message);
                 return Page();
             }
             else
@@ -93,7 +89,7 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         }
         catch (DbUpdateException ex)
         {
-            ReportError(ex.Message, ex.InnerException.Message);
+            ShowError(ex.Message, ex.InnerException?.Message);
 
             return Page();
         }

@@ -1,5 +1,4 @@
 ﻿global using BIRL.Pages.Configuration;
-using BIRL.Logger;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
@@ -32,6 +31,7 @@ public class BasePageModel : PageModel
     protected readonly IConfiguration _configuration;
     protected readonly AppSettings _settings;
     protected readonly IAuthorizationService _authorizationService;
+    protected readonly ILogger _logger;
     private readonly string _cookieDataOwner;
 
     [BindProperty(SupportsGet = true)]
@@ -45,12 +45,13 @@ public class BasePageModel : PageModel
     public static readonly string[] rowStyle = ["row0", "row1"];
     public static readonly string bc = "DataChanged"; //Broadcast Channel name
 
-    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService) : base()
+    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger logger) : base()
     {
         _context = context;
         _configuration = configuration;
         _settings = _configuration.GetSection("AppSettings").Get<AppSettings>();
         _authorizationService = authorizationService;
+        _logger = logger;
 
         _cookieDataOwner = "BIRL_DataOwner";
     }
@@ -73,18 +74,7 @@ public class BasePageModel : PageModel
 
     public string ErrorMsg;
     public string ErrorDetailsMsg;
-    protected void ReportError(string Message, string Category, int EventId, Exception ex, string Details = "")
-    {
-        ErrorMsg = Message;
-        ErrorDetailsMsg = Details;
-
-        var logger = HttpContext.RequestServices.GetRequiredService<IDBLogger>();
-        logger.Category = Category;
-
-        logger.LogError(EventId, ex, ex.Message);
-    }
-
-    protected void ReportError(string Message, string Details = "")
+    protected void ShowError(string Message, string Details = "")
     {
         ErrorMsg = Message;
         ErrorDetailsMsg = Details;

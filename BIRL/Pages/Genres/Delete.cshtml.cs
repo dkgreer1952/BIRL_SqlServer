@@ -1,11 +1,9 @@
-using BIRL.Logger;
-
 namespace BIRL.Pages.Genres;
 
 public class DeleteModel : BasePageModel
 {
-    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public DeleteModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<DeleteModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }
@@ -13,13 +11,13 @@ public class DeleteModel : BasePageModel
     {
         if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))
         {
-            ReportError("No genreid or OwnerId name passed");
+            ShowError("No genreid or OwnerId name passed");
             return Page();
         }
 
         if ((genre = await _context.Genres.FindAsync(Genreid, OwnerId)) is null)
         {
-            ReportError($"Genre with id: {Genreid} was deleted by another process.");
+            ShowError($"Genre with id: {Genreid} was deleted by another process.");
             return Page();
         }
 
@@ -28,7 +26,7 @@ public class DeleteModel : BasePageModel
                                         BIRLOperations.Delete);
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Errors/Forbid");
+            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         return Page();
@@ -44,14 +42,19 @@ public class DeleteModel : BasePageModel
         }
         catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ReportError($"Genre with Id: {genre.GenreId} already deleted", typeof(DeleteModel).ToString(),
-                BIRLEventId.DbUpdateConcurrencyException, exConcurrency, exConcurrency.Message);
+            ShowError($"Genre with Id: {genre.GenreId} already deleted", exConcurrency.Message);
+            _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, exConcurrency, exConcurrency.Message + " Details: {details}", exConcurrency.InnerException?.Message);
+            return Page();
+        }
+        catch (DbUpdateException ex)
+        {
+            ShowError(ex.Message, ex.InnerException?.Message);
+            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             return Page();
         }
         catch (Exception ex)
         {
-            ReportError(ex.Message, typeof(DeleteModel).ToString(), BIRLEventId.None, ex, ex.StackTrace);
-            return Page();
+            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
         }
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Genre, Action = DataActions.Deleted, Id = genre.GenreId, Owner = genre.OwnerId, Message = genre.GenreName });

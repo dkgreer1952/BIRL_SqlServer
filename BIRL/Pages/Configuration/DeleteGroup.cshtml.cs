@@ -3,8 +3,8 @@ namespace BIRL.Pages.Configuration;
 [BindProperties]
 public class DeleteGroupModel : BasePageModel
 {
-    public DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public DeleteGroupModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<DeleteGroupModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
     public FilterGroups Group { get; set; }
     public string Ownerid { get; set; }
     public int Groupid { get; set; }
@@ -19,7 +19,7 @@ public class DeleteGroupModel : BasePageModel
         {
             //Someone is trying to hack the url
 
-            return RedirectToPage("/Errors/Forbid");
+            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         Group = _context.FilterGroups.Where(g => g.OwnerId == OwnerId && g.GroupId == GroupId).FirstOrDefault();

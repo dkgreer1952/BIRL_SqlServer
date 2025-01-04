@@ -30,8 +30,8 @@ public class JsonAuthorBooks
 }
 public partial class AuthorsModel : BasePageModel
 {
-    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options)
-        : base(context, configuration, authorizationService)
+    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AuthorsModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, logger)
     {
         _options = options;
     }
@@ -296,7 +296,7 @@ public partial class AuthorsModel : BasePageModel
 
         if (DataOwner.Equals("All"))
         {
-            ReportError("Select a specific user before exporting.");
+            ShowError("Select a specific user before exporting.");
             return Page();
         }
         else

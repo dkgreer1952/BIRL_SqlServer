@@ -6,8 +6,8 @@ namespace BIRL.Pages.Booklists;
 
 public class AddModel : BooklistBasePageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AddModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
     public IActionResult OnGet()
     {
         booklist = new()
@@ -57,12 +57,14 @@ public class AddModel : BooklistBasePageModel
                 }
                 else
                 {
-                    ReportError(exInner.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
+                    ShowError(exInner.Message, exInner.InnerException?.Message);
+                    _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
                 }
             }
             else
             {
-                ReportError(ex.Message, typeof(AddModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();

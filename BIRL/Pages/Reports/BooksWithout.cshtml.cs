@@ -13,8 +13,8 @@ public enum RefDataType
 
 public class BooksWithoutModel : BasePageModel
 {
-    public BooksWithoutModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public BooksWithoutModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksWithoutModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
 
     [BindProperty(SupportsGet = true)]
     [Display(Name = "Books Without...")]

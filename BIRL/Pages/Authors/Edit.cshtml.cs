@@ -1,17 +1,16 @@
-using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;
 
 public class EditModel : BaseAuthorsPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService)
-        : base(context, configuration, authorizationService) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger)
+        : base(context, configuration, authorizationService, logger) { }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
         if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) is null)
         {
-            ReportError($"Author with id: {AuthorId} was not found!");
+            ShowError($"Author with id: {AuthorId} was not found!");
             return Page();
         }
 
@@ -20,7 +19,7 @@ public class EditModel : BaseAuthorsPageModel
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
-            return RedirectToPage("/Errors/Forbid");
+            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         return Page();
@@ -43,8 +42,8 @@ public class EditModel : BaseAuthorsPageModel
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            ReportError($"Author with id: {Author.AuthorId} was deleted by another process.",
-                typeof(EditModel).ToString(), BIRLEventId.DbUpdateConcurrencyException, ex, ex.Message);
+            ShowError($"Author with id: {Author.AuthorId} was deleted by another process.");
+            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             return Page();
         }
         catch (DbUpdateException ex)
@@ -57,12 +56,14 @@ public class EditModel : BaseAuthorsPageModel
                 }
                 else
                 {
-                    ReportError(exInner.Message, typeof(EditModel).ToString(), BIRLEventId.DbUpdateException, exInner, exInner.StackTrace);
+                    ShowError(exInner.Message, exInner.InnerException?.Message);
+                    _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
                 }
             }
             else
             {
-                ReportError(ex.Message, typeof(EditModel).ToString(), BIRLEventId.DbUpdateException, ex, ex.StackTrace);
+                ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
 
             return Page();

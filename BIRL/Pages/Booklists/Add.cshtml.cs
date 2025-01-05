@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
 
@@ -58,8 +57,10 @@ public class AddModel : BooklistBasePageModel
                 else
                 {
                     ShowError(exInner.Message, exInner.InnerException?.Message);
-                    _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
+
             }
             else
             {

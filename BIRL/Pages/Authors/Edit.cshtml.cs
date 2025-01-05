@@ -57,8 +57,10 @@ public class EditModel : BaseAuthorsPageModel
                 else
                 {
                     ShowError(exInner.Message, exInner.InnerException?.Message);
-                    _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
+
             }
             else
             {

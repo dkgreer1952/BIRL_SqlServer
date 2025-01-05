@@ -30,11 +30,25 @@ public class DeleteGroupModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if ((Group = await _context.FilterGroups.Where(g => g.OwnerId == Ownerid && g.GroupId == Groupid).FirstOrDefaultAsync()) is not null)
+        try
         {
-            _context.FilterGroups.Remove(Group);
+            if ((Group = await _context.FilterGroups.FindAsync(Groupid, Ownerid)) is not null)
+            {
+                _context.FilterGroups.Remove(Group);
 
-            await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                ShowError($"Group id: {Groupid} not found!");
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowError(ex.Message, ex.InnerException?.Message);
+            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
+
+            return Page();
         }
 
         return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = DataActions.Deleted });

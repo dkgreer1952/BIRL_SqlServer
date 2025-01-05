@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Authors;
@@ -42,8 +41,10 @@ public class AddModel : BaseAuthorsPageModel
                 else
                 {
                     ShowError(exInner.Message, exInner.InnerException?.Message);
-                    _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
+
             }
             else
             {

@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Books;
@@ -115,7 +114,7 @@ public class AddModel : BaseBooksPageModel
             {
                 if (exInner.Number == 547)
                 {
-                    ShowError("Book not saved.  Integrity constraint violated.", exInner.Message);
+                    ShowError("Book not saved.  Integrity constraint violated.", exInner.InnerException?.Message);
                 }
                 else
                 {

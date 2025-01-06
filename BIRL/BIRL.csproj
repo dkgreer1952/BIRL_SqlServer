@@ -10,7 +10,7 @@
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
-		<ApplicationIcon>Book-Stack.ico</ApplicationIcon>
+		<ApplicationIcon>favicon.ico</ApplicationIcon>
 		<Authors>Keith Greer</Authors>
 		<Company>KG Consulting</Company>
 		<Product>Book Inventory and Reading List</Product>
@@ -66,7 +66,7 @@
   </ItemGroup>
 
 	<ItemGroup>
-	  <Content Include="Book-Stack.ico" />
+	  <Content Include="favicon.ico" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -46,6 +46,15 @@ public class EditModel : BooklistBasePageModel
             return Page();
         }
 
+        //Check the record in the database to make sure it hasn't been updated since this form was loaded
+        if (_context.Lists.AsNoTracking().Where(l => l.ListId == booklist.ListId && l.OwnerId == booklist.OwnerId).FirstOrDefault()
+            is List currentList && currentList.Moddate > booklist.Moddate)
+        {
+            ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
+            return Page();
+        }
+
+
         booklist.Moddate = DateTime.Now;
 
         try

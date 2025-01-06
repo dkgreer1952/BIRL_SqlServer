@@ -97,6 +97,14 @@ public class EditModel : BaseBooksPageModel
             return Page();
         }
 
+        //Check the record in the database to make sure it hasn't been updated since this form was loaded
+        if (_context.Books.AsNoTracking().Where(b => b.BookId == Book.BookId && b.OwnerId == Book.OwnerId).FirstOrDefault()
+            is Book currentBook && currentBook.ModDate > Book.ModDate)
+        {
+            ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
+            return Page();
+        }
+
         Book.Title = StringOps.Process(Book.Title);
 
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);

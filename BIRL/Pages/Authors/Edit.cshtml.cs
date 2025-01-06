@@ -31,6 +31,15 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
+        //Check the record in the database to make sure it hasn't been updated since this form was loaded
+        if (_context.Authors.AsNoTracking()
+            .Where(a => a.AuthorId == Author.AuthorId && a.OwnerId == Author.OwnerId).FirstOrDefault()
+            is Author currentAuthor && currentAuthor.Moddate > Author.Moddate)
+        {
+            ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
+            return Page();
+        }
+
         Author.AuthorName = StringOps.Process(Author.AuthorName);
         Author.Moddate = DateTime.Now;
 

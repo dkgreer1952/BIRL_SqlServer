@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
@@ -31,10 +30,12 @@ public interface IOptionsValues
     bool ShowColumnCounts { get; set; }
 }
 
-public class OptionsValues(BIRLContext context) : IOptionsValues
+public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 {
     private readonly BIRLContext _context = context;
     private string _owner;
+    private const string ExceptionMessage = "OptionsValues not initialized with owner";
+
     public void Initialize(string Owner)
     {
         _owner = Owner;
@@ -44,6 +45,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryMaxAuthors = from o in _context.Options
                                 where o.ConfigCategory.Equals("OPTION")
                                 && o.ConfigKey.Equals("MaxAuthors")
@@ -59,6 +65,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
         }
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryOptions = from o in _context.Options
                                              where o.ConfigCategory.Equals("OPTION")
                                              && o.OwnerId.Equals(_owner)
@@ -91,6 +102,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryMaxBooks = from o in _context.Options
                               where o.ConfigCategory.Equals("OPTION")
                               && o.ConfigKey.Equals("MaxBooks")
@@ -106,6 +122,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
         }
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryOptions = from o in _context.Options
                                              where o.ConfigCategory.Equals("OPTION")
                                              && o.OwnerId.Equals(_owner)
@@ -138,6 +159,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryPopup = from o in _context.Options
                            where o.ConfigCategory.Equals("OPTION")
                            && o.ConfigKey.Equals("QUERYPOPUP")
@@ -148,6 +174,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
         }
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryPopup = from o in _context.Options
                                            where o.ConfigCategory.Equals("OPTION")
                                            && o.ConfigKey.Equals("QUERYPOPUP")
@@ -182,6 +213,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryPopup = from o in _context.Options
                            where o.ConfigCategory.Equals("OPTION")
                            && o.ConfigKey.Equals("DESCPOPUP")
@@ -194,6 +230,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
 
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryPopup = from o in _context.Options
                                            where o.ConfigCategory.Equals("OPTION")
                                            && o.ConfigKey.Equals("DESCPOPUP")
@@ -229,6 +270,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryBookCover = from o in _context.Options
                                where o.ConfigCategory.Equals("OPTION")
                                && o.ConfigKey.Equals("BOOKCOVER")
@@ -240,6 +286,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
 
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryBookCover = from o in _context.Options
                                                where o.ConfigCategory.Equals("OPTION")
                                                && o.ConfigKey.Equals("BOOKCOVER")
@@ -275,6 +326,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryBookFilter = from o in _context.Options
                                 where o.ConfigCategory.Equals("FILTER")
                                 && o.ConfigKey.Equals("BOOKS")
@@ -292,6 +348,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
 
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryBookFilter = from o in _context.Options
                                                 where o.ConfigCategory.Equals("FILTER")
                                                 && o.ConfigKey.Equals("BOOKS")
@@ -373,6 +434,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryMaxModAge = from o in _context.Options
                                where o.ConfigCategory.Equals("OPTION")
                                && o.ConfigKey.Equals("MaxModAge")
@@ -388,6 +454,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
         }
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryOptions = from o in _context.Options
                                              where o.ConfigCategory.Equals("OPTION")
                                              && o.OwnerId.Equals(_owner)
@@ -420,6 +491,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             var qryOptions = from o in _context.Options
                              where o.ConfigCategory.Equals("OPTION")
                              && o.ConfigKey.Equals("ShowColumnCounts")
@@ -435,6 +511,11 @@ public class OptionsValues(BIRLContext context) : IOptionsValues
 
         set
         {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
             IQueryable<Options> qryOptions = from o in _context.Options
                                              where o.ConfigCategory.Equals("OPTION")
                                              && o.OwnerId.Equals(_owner)
@@ -561,10 +642,15 @@ public class OptionsModel : BasePageModel
 
             return Page();
         }
+        catch (InvalidOperationException ex)
+        {
+            ShowError(ex.Message);
+            _logger.LogError(BIRLEventId.InvalidOperationException, ex, ex.Message);
+        }
         catch (Exception ex)
         {
             ShowError(ex.Message, ex.InnerException?.Message);
-            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
+            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
 
             return Page();
         }

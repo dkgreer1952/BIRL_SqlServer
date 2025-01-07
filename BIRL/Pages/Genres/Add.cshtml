@@ -8,7 +8,7 @@
 <partial name="_BasePagePartial" />
 <div>
     <div style="max-width:400px;" class="mx-auto">
-        <form method="post">
+        <form method="post" autocomplete="off">
             <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
             <div class="mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

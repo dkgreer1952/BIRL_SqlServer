@@ -12,7 +12,7 @@
             Created: @Model.genre?.CreateDate?.ToString(StringOps.DateTimeFormat)<br />Modified: @Model.genre?.Moddate?.ToString(StringOps.DateTimeFormat)
         </span>
     </div>
-    <form method="post">
+    <form method="post" autocomplete="off">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="genre.CreateDate" />
         <input type="hidden" asp-for="genre.Moddate" />

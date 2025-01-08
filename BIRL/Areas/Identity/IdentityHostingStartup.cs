@@ -14,7 +14,7 @@ public class IdentityHostingStartup : IHostingStartup
 
             services.AddDbContext<Data.BIRLSecurityContext>(options =>
                 options.UseSqlServer(
-                    context.Configuration.GetConnectionString("BIRLContext")));
+                    context.Configuration.GetConnectionString("SQLContext")));
 
             services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddRoles<IdentityRole>()

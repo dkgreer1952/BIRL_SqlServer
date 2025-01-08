@@ -6,10 +6,10 @@ namespace BIRL;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var host = CreateHostBuilder(args).Build();
-        using (var scope = host.Services.CreateScope())
+        await using (var scope = host.Services.CreateAsyncScope())
         {
             var services = scope.ServiceProvider;
 

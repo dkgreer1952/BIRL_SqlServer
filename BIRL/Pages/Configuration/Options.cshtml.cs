@@ -363,13 +363,13 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 
             if (bookFilter is not null)
             {
-                bookFilter.ConfigValue = JsonSerializer.Serialize(value);
+                bookFilter.ConfigValue = value != null ? JsonSerializer.Serialize(value) : null;
                 if (_context.Entry(bookFilter).State == EntityState.Modified)
                 {
                     bookFilter.ModDate = DateTime.Now;
                 }
             }
-            else
+            else if (value != null)
             {
                 _context.Options.Add(new()
                 {

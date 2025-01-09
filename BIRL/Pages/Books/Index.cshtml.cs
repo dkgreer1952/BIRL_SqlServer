@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using BIRL.Pages.Reports;
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
@@ -993,7 +992,7 @@ public partial class BooksModel : BasePageModel
     {
         _options.Initialize(ConfigOwner);
 
-        _options.BookFilter = new() { GroupId = GroupId, FilterId = FilterId };
+        _options.BookFilter = GroupId == 0 && FilterId == 0 ? null : new() { GroupId = GroupId, FilterId = FilterId };
 
         return RedirectToPage("/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }

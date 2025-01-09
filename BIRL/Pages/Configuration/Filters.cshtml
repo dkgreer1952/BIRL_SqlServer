@@ -247,11 +247,6 @@
     <script>
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
 
-        function Cancel() {
-            setLeaving(true)
-            window.close()
-        }
-
         $(function () {
             bcDataChanged.postMessage({ type: '@DataItems.Configuration' })
         })

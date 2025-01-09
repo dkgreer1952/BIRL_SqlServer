@@ -18,18 +18,18 @@
         <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
         <div class="fixed-headers">
             <button type="submit" onclick="Save();" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
-            <button type="button" onclick="Cancel(@Model.Book.BookId, `@Model.Book.OwnerId`);" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="button" onclick="Cancel();" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
             @if ((string)ViewData["Mode"] == "Edit")
             {
                 <div class="record-date">
                     <table>
                         <tr>
                             <td>Created:</td>
-                            <td>@Model.Book.CreateDate?.ToString(StringOps.DateTimeFormat)</td>
+                            <td>@Model.Book?.CreateDate?.ToString(StringOps.DateTimeFormat)</td>
                         </tr>
                         <tr>
                             <td>Modified:</td>
-                            <td>@Model.Book.ModDate?.ToString(StringOps.DateTimeFormat)</td>
+                            <td>@Model.Book?.ModDate?.ToString(StringOps.DateTimeFormat)</td>
                         </tr>
                     </table>
                 </div>
@@ -37,8 +37,8 @@
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
             <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
-            <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
-            <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
+            <input type="hidden" asp-for="Book.ModDate" value="@Model.Book?.ModDate" />
+            <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book?.CreateDate" />
             <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" tabindex="-1" aria-hidden="true" />
         </div>
         <div class="scroll">
@@ -49,7 +49,7 @@
                         @if (Model.chkBookCover && @Model.Book?.PreviewUrl is not null)
                         {
                             <div class="hide-sm float-end">
-                                <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book"
+                                <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
                                 rel="noreferrer nofollow noopener external">
                                     <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="@Model.Book.ThumbnailUrl" />
                                 </a>

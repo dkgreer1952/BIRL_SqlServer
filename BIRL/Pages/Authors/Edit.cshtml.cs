@@ -34,7 +34,7 @@ public class EditModel : BaseAuthorsPageModel
         //Check the record in the database to make sure it hasn't been updated since this form was loaded
         if (_context.Authors.AsNoTracking()
             .Where(a => a.AuthorId == Author.AuthorId && a.OwnerId == Author.OwnerId).FirstOrDefault()
-            is Author currentAuthor && currentAuthor.Moddate > Author.Moddate)
+            is Author currentAuthor && (currentAuthor.Moddate - Author.Moddate).TotalSeconds > 1)
         {
             ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
             return Page();

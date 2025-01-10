@@ -677,6 +677,8 @@ public partial class BooksModel : BasePageModel
     }
     private void SetFilter()
     {
+        _options.Initialize(ConfigOwner);
+
         //Check filter parameters in the following priority order...
         if (!string.IsNullOrEmpty(Search))
         {

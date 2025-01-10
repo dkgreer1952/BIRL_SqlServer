@@ -17,8 +17,8 @@ public partial class Genre
     [Display(Name = "Name")]
     public string GenreName { get; set; }
     public string OwnerId { get; set; }
-    public DateTime? CreateDate { get; set; }
-    public DateTime? Moddate { get; set; }
+    public DateTime CreateDate { get; set; }
+    public DateTime Moddate { get; set; }
 
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }
 }

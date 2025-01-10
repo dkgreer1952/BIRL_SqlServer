@@ -24,8 +24,8 @@ public partial class List
     [MaxLength(255)]
     public string ListUrl { get; set; }
     public string OwnerId { get; set; }
-    public DateTime? CreateDate { get; set; }
-    public DateTime? Moddate { get; set; }
+    public DateTime CreateDate { get; set; }
+    public DateTime Moddate { get; set; }
 
     [Display(Name = "Completed")]
     [MaxLength(25)]

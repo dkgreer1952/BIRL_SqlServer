@@ -14,7 +14,7 @@ using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("BIRLContext");
+var connectionString = builder.Configuration.GetConnectionString("SQLContext");
 
 builder.Services.AddDbContext<BIRLContext>(options =>
     options.UseSqlServer(connectionString));

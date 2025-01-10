@@ -44,8 +44,8 @@ public partial class Book
     public string ThumbnailUrl { get; set; }
     public string PreviewUrl { get; set; }
     public string OwnerId { get; set; }
-    public DateTime? CreateDate { get; set; }
-    public DateTime? ModDate { get; set; }
+    public DateTime CreateDate { get; set; }
+    public DateTime ModDate { get; set; }
 
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }

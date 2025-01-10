@@ -99,7 +99,7 @@ public class EditModel : BaseBooksPageModel
 
         //Check the record in the database to make sure it hasn't been updated since this form was loaded
         if (_context.Books.AsNoTracking().Where(b => b.BookId == Book.BookId && b.OwnerId == Book.OwnerId).FirstOrDefault()
-            is Book currentBook && currentBook.ModDate > Book.ModDate)
+            is Book currentBook && (currentBook.ModDate - Book.ModDate).TotalSeconds > 1)
         {
             ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
             return Page();

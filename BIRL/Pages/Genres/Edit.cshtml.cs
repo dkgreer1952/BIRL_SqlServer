@@ -43,7 +43,7 @@ public class EditModel : BasePageModel
 
         //Check the record in the database to make sure it hasn't been updated since this form was loaded
         if (_context.Genres.AsNoTracking().Where(g => g.GenreId == genre.GenreId && g.OwnerId == genre.OwnerId).FirstOrDefault()
-            is Genre currentGenre && currentGenre.Moddate > genre.Moddate)
+            is Genre currentGenre && (currentGenre.Moddate - genre.Moddate).TotalSeconds > 1)
         {
             ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
             return Page();

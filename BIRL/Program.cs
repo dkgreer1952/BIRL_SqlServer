@@ -10,6 +10,7 @@ using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Genres;
+using IdentitySample.Logger;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,10 +23,19 @@ builder.Services.AddDbContext<BIRLContext>(options =>
 builder.Services.AddDbContext<LogContext>(options =>
     options.UseSqlServer(connectionString));
 
-builder.Services.AddLogging(options =>
-    options.ClearProviders().AddDBLogger(options =>
+builder.Logging.AddColorConsoleLogger();
+
+//builder.Logging.AddColorConsoleLogger(configuration =>
+//{
+//    // Replace warning value from appsettings.json of "Cyan"
+//    configuration.LogLevelToColorMap[LogLevel.Warning] = ConsoleColor.DarkYellow;
+//    // Replace warning value from appsettings.json of "Red"
+//    configuration.LogLevelToColorMap[LogLevel.Error] = ConsoleColor.DarkRed;
+//});
+
+builder.Logging.AddDBLogger(options =>
         options.ConnectionString = connectionString
-));
+);
 
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();
 

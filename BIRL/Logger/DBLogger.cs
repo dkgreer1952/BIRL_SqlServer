@@ -16,12 +16,6 @@ public static class BIRLEventId
 public sealed class DBLoggerOptions
 {
     public string ConnectionString { get; set; }
-
-    public Dictionary<LogLevel, ConsoleColor> LogLevelToColorMap { get; set; } = new()
-    {
-        [LogLevel.Information] = ConsoleColor.Green
-    };
-
 }
 public sealed class DBLogger(
 string name,
@@ -29,7 +23,13 @@ Func<DBLoggerOptions> getCurrentConfig) : ILogger
 {
     public IDisposable BeginScope<TState>(TState state) => null;
 
-    public bool IsEnabled(LogLevel logLevel) => logLevel != LogLevel.None;
+    public bool IsEnabled(LogLevel logLevel) => logLevel switch
+    {
+        LogLevel.Warning => true,
+        LogLevel.Error => true,
+        LogLevel.Critical => true,
+        _ => false
+    };
 
     public void Log<TState>(
         LogLevel logLevel,
@@ -45,43 +45,25 @@ Func<DBLoggerOptions> getCurrentConfig) : ILogger
 
         DBLoggerOptions config = getCurrentConfig();
 
-        ConsoleColor originalColor = Console.ForegroundColor;
+        var options = new DbContextOptionsBuilder<LogContext>()
+                .UseSqlServer(config.ConnectionString)
+                .Options;
 
-        Console.ForegroundColor = config.LogLevelToColorMap[logLevel];
-        Console.WriteLine($"[{eventId.Id,2}: {logLevel,-12}]");
+        using var context = new LogContext(options);
 
-        Console.ForegroundColor = originalColor;
-        Console.Write($"     {name} - ");
+        var nextId = context.Logs.Any() ? context.Logs.Max(e => e.LogId) + 1 : 1;
 
-        Console.ForegroundColor = config.LogLevelToColorMap[logLevel];
-        Console.Write($"{formatter(state, exception)}");
-
-        Console.ForegroundColor = originalColor;
-        Console.WriteLine();
-
-        if (logLevel == LogLevel.Error || logLevel == LogLevel.Critical || logLevel == LogLevel.Warning)
+        context.Logs.Add(new()
         {
-            var options = new DbContextOptionsBuilder<LogContext>()
-                    .UseSqlServer(config.ConnectionString)
-                    .Options;
-
-            var context = new LogContext(options);
-
-            var nextId = context.Logs.Any() ? context.Logs.Max(e => e.LogId) + 1 : 1;
-
-            context.Logs.Add(new()
-            {
-                LogId = nextId,
-                Category = name,
-                LogLevel = logLevel.ToString(),
-                EventId = eventId.Id,
-                Message = state.ToString(),
-                Source = exception?.Source,
-                Stacktrace = exception?.StackTrace
-            });
-            context.SaveChanges();
-            context.Dispose();
-        }
+            LogId = nextId,
+            Category = name,
+            LogLevel = logLevel.ToString(),
+            EventId = eventId.Id,
+            Message = state.ToString(),
+            Source = exception?.Source,
+            Stacktrace = exception?.StackTrace
+        });
+        context.SaveChanges();
     }
 }
 

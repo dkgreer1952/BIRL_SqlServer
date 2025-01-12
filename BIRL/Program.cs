@@ -11,6 +11,7 @@ using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Genres;
 using IdentitySample.Logger;
+using Microsoft.Extensions.Logging.EventLog;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +23,10 @@ builder.Services.AddDbContext<BIRLContext>(options =>
 
 builder.Services.AddDbContext<LogContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Logging.ClearProviders();
+
+builder.Logging.AddDebug();
 
 builder.Logging.AddColorConsoleLogger();
 
@@ -35,6 +40,13 @@ builder.Logging.AddColorConsoleLogger();
 
 builder.Logging.AddDBLogger(options =>
         options.ConnectionString = connectionString
+);
+
+builder.Logging.AddEventLog(new EventLogSettings()
+{
+    SourceName = "BIRL_Sql",
+    LogName = "BIRL_SQLServer"
+}
 );
 
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();

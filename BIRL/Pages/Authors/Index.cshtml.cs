@@ -238,6 +238,8 @@ public partial class AuthorsModel : BasePageModel
             var AuthorList = (await qryAuthors.Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
                 .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
 
+            _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
+
             authors = [.. AuthorList];
         }
         else if (FetchAll) //Search requested
@@ -247,11 +249,15 @@ public partial class AuthorsModel : BasePageModel
                 qryAuthors = qryAuthors.Where(a => string.IsNullOrEmpty(a.Description));
             }
 
+            _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
+
             authors = await qryAuthors.ToArrayAsync();
         }
         else //Initial get
         {
             int? MaxAuthors = _options.MaxAuthors;
+
+            _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
 
             authors = MaxAuthors.HasValue ? await qryAuthors.Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.ToArrayAsync();
         }

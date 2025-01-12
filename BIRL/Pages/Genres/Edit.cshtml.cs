@@ -11,6 +11,8 @@ public class EditModel : BasePageModel
     public Genre genre { get; set; }
     public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
     {
+        _logger.LogInformation("Edit Genre id={id}, owner={owner}", Genreid, OwnerId);
+
         if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))
         {
             ShowError("No genreid or OwnerId name passed");

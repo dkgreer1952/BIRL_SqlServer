@@ -84,6 +84,7 @@ public class IndexModel : BasePageModel
             return NotFound();
         }
 
+        _logger.LogInformation("OnGet Genres:\n{sql}", qryGenre.ToQueryString());
 
         genres = await qryGenre.AsNoTracking().ToArrayAsync();
 

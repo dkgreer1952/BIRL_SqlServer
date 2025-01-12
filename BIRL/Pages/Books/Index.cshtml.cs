@@ -1149,13 +1149,15 @@ public partial class BooksModel : BasePageModel
 
             SqlAndParams = $"Parameters:\n{sb}\nSQL:\n{Sql}";
 
+            _logger.LogInformation("OnGet Books:\n{sql}", SqlAndParams);
+
             var stopWatch = Stopwatch.StartNew();
 
             books = await BIRLBooksView.GetBooks(Sql, _context, _options, Params, Listid);
 
             stopWatch.Stop();
 
-            Debug.WriteLine($"Data load time (ms): {stopWatch.Elapsed.Milliseconds}");
+            _logger.LogDebug("Data load time (ms): {time}", stopWatch.Elapsed.Milliseconds);
 
             if (!Listid.Equals(0))
             {

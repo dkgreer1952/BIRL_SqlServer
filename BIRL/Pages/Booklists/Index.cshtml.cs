@@ -101,6 +101,8 @@ public class IndexModel : BasePageModel
             return NotFound();
         }
 
+        _logger.LogInformation("OnGet Booklists:\n{sql}", qryListReport.ToQueryString());
+
         booklists = await qryListReport.AsNoTracking().ToArrayAsync();
         NumLists = booklists.Length;
 

@@ -43,6 +43,8 @@ public class EditModel : BaseBooksPageModel
 
     public async Task<IActionResult> OnGetAsync(int BookID, string OwnerId)
     {
+        _logger.LogInformation("Edit Book id={id}, owner={owner}", BookID, OwnerId);
+
         _options.Initialize(ConfigOwner);
 
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)

@@ -11,6 +11,8 @@ public class EditModel : BooklistBasePageModel
 
     public async Task<IActionResult> OnGetAsync(int Listid, string OwnerId)
     {
+        _logger.LogInformation("Edit Booklist id={id}, owner={owner}", Listid, OwnerId);
+
         if ((booklist = await _context.Lists.FindAsync(Listid, OwnerId)) is null)
         {
             ShowError($"Booklist with Listid {Listid} not found.");

@@ -8,6 +8,8 @@ public class EditModel : BaseAuthorsPageModel
         : base(context, configuration, authorizationService, logger) { }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
+        _logger.LogInformation("Edit Author id={id}, owner={owner}", AuthorId, OwnerId);
+
         if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) is null)
         {
             ShowError($"Author with id: {AuthorId} was not found!");

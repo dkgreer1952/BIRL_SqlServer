@@ -3,8 +3,6 @@
 #nullable disable
 
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BIRL.Areas.Identity.Pages.Account.Manage;
 

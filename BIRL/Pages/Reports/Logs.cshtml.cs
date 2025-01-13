@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
 namespace BIRL.Pages.Reports;
 
 public class LogsModel : PageModel

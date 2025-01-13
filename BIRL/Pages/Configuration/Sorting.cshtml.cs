@@ -1,4 +1,3 @@
-using BIRL.Logger;
 using Microsoft.Data.SqlClient;
 
 namespace BIRL.Pages.Configuration;

@@ -6,11 +6,7 @@
 }
 @section styles {
     <style>
-        #numBooks:before {
-            content: "Books: "
-        }
-
-        #numBooks > a {
+        #numBooks {
             text-decoration: none;
         }
     </style>
@@ -35,16 +31,25 @@
         }
 
         function ShowNumBooks() {
-            let theSpan = $('#numBooks')
+            let theLink = $('#numBooks')
+            let ownerId = $('#Author_OwnerId').val()
+            let authorId = $('#Author_AuthorId').val()
+            let theData = { "AuthorId": authorId, "OwnerId": ownerId, "NumBooks": 0 }
 
-            if (theSpan.length > 0) {
-                theSpan.load(`?handler=NumBooksPartial`);
-            }
+            fetch('/api/authors/updatebooks', {
+                method: 'post',
+                headers: {
+                    "Content-type": "application/json",
+                },
+                body: JSON.stringify(theData)
+            }).then((response) => {
+                return response.json()
+            }).then((data) => {
+                let result = JSON.parse(data)
+                theLink.text(result.NumBooks)
+            });
         }
 
-        $(function () {
-            ShowNumBooks();
-        })
     </script>
 
 }

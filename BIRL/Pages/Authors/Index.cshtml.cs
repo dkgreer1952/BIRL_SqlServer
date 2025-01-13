@@ -45,7 +45,6 @@ public partial class AuthorsModel : BasePageModel
     }
 
     #region Properties
-    private readonly IOptionsValues _options;
     public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
     public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
     public const string Author_Asc_Sort = "Author_Asc_Sort";
@@ -105,8 +104,6 @@ public partial class AuthorsModel : BasePageModel
     #endregion
     public async Task<IActionResult> OnGetAsync()
     {
-        _options.Initialize(ConfigOwner);
-
         char[] separators = [',', '|', ';'];
 
         //Define default query

@@ -45,7 +45,14 @@
                 title="Look up author on Wikipedia"><i class="fa-brands fa-wikipedia-w fa-2x"></i></button>
                 @if ((string)ViewData["Mode"] == "Edit")
                 {
-                    <span id="numBooks" class="ms-4 fs-5"></span>
+                    var dAuthor = new Dictionary
+                    <string, string>
+                {
+                {"AuthorId", Model.Author.AuthorId.ToString()},
+                {"OwnerId", Model.Author.OwnerId }
+                };
+                    <span class="ms-4 fs-5">Books:</span>
+                    <a class="fs-5" id="numBooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@Model.NumBooks</a>
                 }
             </div>
         </div>

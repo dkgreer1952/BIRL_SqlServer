@@ -1461,10 +1461,13 @@ public class BooksExport
     }
 }
 
-public class ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<ExportModel> logger, IOptionsValues options)
-    : BasePageModel(context, configuration, authorizationService, logger)
+public class ExportModel : BasePageModel
 {
-    private readonly IOptionsValues _options = options;
+    public ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<ExportModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, logger)
+    {
+        _options = options;
+    }
     public List<BooksExport> BooksExList { get; set; }
 
     private BookEx[] books;

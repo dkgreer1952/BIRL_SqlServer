@@ -46,7 +46,6 @@ public class FiltersModel : BasePageModel
     {
         _options = options;
     }
-    private readonly IOptionsValues _options;
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
 
@@ -257,8 +256,6 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        _options.Initialize(ConfigOwner);
-
         if (_options.BookFilter is OptionBookFilter bookFilter)
         {
             if (bookFilter.GroupId == GroupId && bookFilter.FilterId == FilterId)

@@ -71,8 +71,6 @@ public partial class BaseBooksPageModel : BasePageModel
 
     #region Properties
 
-    protected IOptionsValues _options;
-
     [BindProperty]
     public string msgInfo { get; set; }
 

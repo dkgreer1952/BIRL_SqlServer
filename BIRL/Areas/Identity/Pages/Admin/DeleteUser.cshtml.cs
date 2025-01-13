@@ -1,6 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Data.Common;
 
 namespace BIRL.Areas.Identity.Pages.Admin;

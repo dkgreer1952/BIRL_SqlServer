@@ -428,8 +428,6 @@ public partial class BooksModel : BasePageModel
     public FilterType CurrentFilter { get; set; }
     public ColumnCounts columnCounts { get; set; } = new();
 
-    private readonly IOptionsValues _options;
-
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, logger)
@@ -677,8 +675,6 @@ public partial class BooksModel : BasePageModel
     }
     private void SetFilter()
     {
-        _options.Initialize(ConfigOwner);
-
         //Check filter parameters in the following priority order...
         if (!string.IsNullOrEmpty(Search))
         {
@@ -992,16 +988,12 @@ public partial class BooksModel : BasePageModel
     }
     public IActionResult OnPostFilter(int GroupId, int FilterId)
     {
-        _options.Initialize(ConfigOwner);
-
         _options.BookFilter = GroupId == 0 && FilterId == 0 ? null : new() { GroupId = GroupId, FilterId = FilterId };
 
         return RedirectToPage("/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
     }
     public async Task<IActionResult> OnGetAsync()
     {
-        _options.Initialize(ConfigOwner);
-
         if (OwnerId.Equals("*"))
         {
             OwnerId = DataOwner;

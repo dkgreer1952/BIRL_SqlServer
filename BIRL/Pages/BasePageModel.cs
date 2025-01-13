@@ -1,6 +1,5 @@
 ﻿global using BIRL.Pages.Configuration;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages;
@@ -33,6 +32,7 @@ public class BasePageModel : PageModel
     protected readonly IAuthorizationService _authorizationService;
     protected readonly ILogger _logger;
     private readonly string _cookieDataOwner;
+    protected IOptionsValues _options;
 
     [BindProperty(SupportsGet = true)]
     [Display(Name = "Data Owner:")]
@@ -144,6 +144,12 @@ public class BasePageModel : PageModel
                 Response.Cookies.Append(OptionsConfig.BannerKey, OptionsConfig.NoBanner, cookieBannerOptions);
             }
         }
+
+        if (_options != null)
+        {
+            _options.Initialize(ConfigOwner);
+        }
+
     }
     protected void SetDirty()
     {

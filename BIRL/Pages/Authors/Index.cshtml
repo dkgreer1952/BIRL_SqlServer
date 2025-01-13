@@ -139,7 +139,7 @@
                     <td class="hide-md">
                         <span class="badge text-bg-info rounded-pill">@Model.NumAuthors Authors</span>
                     </td>
-                    <td class="float-end mt-1 me-1">
+                    <td class="float-end mt-2 me-1">
                         <div class="input-group input-group-sm flex-nowrap">
                             <input type="search" asp-for="Search" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" />
                             <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
@@ -176,32 +176,32 @@
                 }
                 <tr>
                     @{
-                        d1["sortOrder"] = @Model.AuthorIDSort;
+                        d1["sortOrder"] = Model.AuthorIDSort;
                     }
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.AuthorID_Asc_Sort, AuthorsModel.AuthorID_Desc_Sort)>
                         <a asp-page="./Index" asp-all-route-data="d1">ID</a>
                     </th>
                     @{
-                        d1["sortOrder"] = @Model.AuthorSort;
+                        d1["sortOrder"] = Model.AuthorSort;
                     }
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.Author_Asc_Sort, AuthorsModel.Author_Desc_Sort)>
                         <a asp-page="./Index" asp-all-route-data="d1">Name</a>
                     </th>
                     @{
-                        d1["sortOrder"] = @Model.BornSort;
+                        d1["sortOrder"] = Model.BornSort;
                     }
-                    <th class=" hide-sm @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.Born_Asc_Sort, AuthorsModel.Born_Desc_Sort)">
+                    <th class="hide-sm @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.Born_Asc_Sort, AuthorsModel.Born_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Born</a>
                     </th>
                     @{
-                        d1["sortOrder"] = @Model.DiedSort;
+                        d1["sortOrder"] = Model.DiedSort;
                     }
                     <th class="hide-sm @Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.Died_Asc_Sort, AuthorsModel.Died_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Died</a>
                     </th>
                     <th class="hide-md">Description</th>
                     @{
-                        d1["sortOrder"] = @Model.NumBooksSort;
+                        d1["sortOrder"] = Model.NumBooksSort;
                     }
                     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AuthorsModel.NumBooks_Asc_Sort, AuthorsModel.NumBooks_Desc_Sort)">
                         <a asp-page="./Index" asp-all-route-data="d1">Books</a>
@@ -221,20 +221,20 @@
                 {"AuthorId", ""},
                 {"OwnerId", "" }
                 };
-                    StringBuilder AuthorID = new();
-
+                    StringBuilder AuthorId = new();
                 }
+
                 @foreach (var author in Model.authors)
                 {
                     dAuthor["AuthorId"] = author.AuthorId.ToString();
                     dAuthor["OwnerId"] = author.Ownerid;
 
-                    AuthorID.Clear();
-                    AuthorID.Append($"AuthorId{author.AuthorId.ToString()}");
 
-                    <tr id="@AuthorID.ToString()">
+                    AuthorId.Clear();
+                    AuthorId.Append($"AuthorId{author.AuthorId.ToString()}");
+                    <tr id="@AuthorId.ToString()">
                         <td>
-                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorID.ToString() title="Edit">@author.AuthorId</a>
+                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorId.ToString() title="Edit">@author.AuthorId</a>
                         </td>
                         <td>
                             <div class="clearfix">
@@ -287,6 +287,7 @@
                                 let result = JSON.parse(data)
                                 theRow.find("a.numbooks").text(result.NumBooks)
                                 theRow.removeAttr("data-updatebooks")
+                            });
                         })
                     }
                     else if (data.action == '@DataActions.Deleted') {

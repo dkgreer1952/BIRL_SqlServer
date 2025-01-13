@@ -45,8 +45,6 @@ public class EditModel : BaseBooksPageModel
     {
         _logger.LogInformation("Edit Book id={id}, owner={owner}", BookID, OwnerId);
 
-        _options.Initialize(ConfigOwner);
-
         if ((Book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
         {
             ShowError($"Book with id: {BookID} was not found!");

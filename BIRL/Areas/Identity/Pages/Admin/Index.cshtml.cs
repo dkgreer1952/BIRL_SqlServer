@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-
 namespace BIRL.Areas.Identity.Pages.Admin;
 
 [Authorize(Roles = Constants.AdministratorsRole)]

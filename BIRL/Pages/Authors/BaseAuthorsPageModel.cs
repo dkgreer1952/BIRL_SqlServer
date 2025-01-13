@@ -70,11 +70,4 @@ public partial class BaseAuthorsPageModel : BasePageModel
         ModelState["Author.Description"].AttemptedValue = Author.Description; //Allow the TextArea to receive the update
     }
 
-    public PartialViewResult OnGetNumBooksPartial()
-    {
-        NumBooks = _context.BooksAuthorsLinks.AsNoTracking().Where(l => l.OwnerId == Author.OwnerId && l.AuthorId == Author.AuthorId).Count();
-
-        return Partial("_NumBooksPartial", this);
-    }
-
 }

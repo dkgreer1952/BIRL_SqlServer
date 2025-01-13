@@ -1,5 +1,3 @@
-using BIRL.Logger;
-
 namespace BIRL.Pages.Authors;
 
 public class DeleteModel : BasePageModel

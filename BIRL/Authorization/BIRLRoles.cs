@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-
-namespace BIRL.Authorization;
+﻿namespace BIRL.Authorization;
 
 public static class BIRLRoles
 {

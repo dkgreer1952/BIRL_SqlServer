@@ -663,7 +663,7 @@ public static class Export
             cell.CellStyle = WrapStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Author]);
-            cell.SetCellValue(book.Authorname);
+            cell.SetCellValue(book.authors[0].AuthorName);
             cell.CellStyle = WrapStyle;
 
             cell = row.CreateCell((int)ColHash[ColumnNames.FirstPublished]);
@@ -1515,7 +1515,7 @@ public class ExportModel : BasePageModel
                     new("@OwnerId", $"{DataOwner}")
                 ];
 
-                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options, theParam);
+                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, theParam);
 
                 IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
                     .Include(lists => lists.List)

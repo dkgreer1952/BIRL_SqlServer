@@ -99,6 +99,8 @@ public class BooksByAuthorModel : BasePageModel
             return NotFound();
         }
 
+        _logger.LogInformation("OnGet BooksByAuthor:\n{sql}", qryReport.ToQueryString());
+
         Items = await qryReport.AsNoTracking().ToArrayAsync();
 
         NumAuthors = Items.Length;

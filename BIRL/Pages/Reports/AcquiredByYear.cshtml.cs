@@ -90,6 +90,8 @@ public class AcquiredByYearModel : BasePageModel
             return NotFound();
         }
 
+        _logger.LogInformation("OnGet AcquiredByYear:\n{sql}", qryReport.ToQueryString());
+
         Items = await qryReport.ToArrayAsync();
 
         return Page();

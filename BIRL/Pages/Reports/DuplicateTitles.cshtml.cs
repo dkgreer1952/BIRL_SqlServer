@@ -113,6 +113,8 @@ public class DuplicateTitlesModel : BasePageModel
             qryItems = qryItems.Where(o => o.Ownerid.Equals(DataOwner));
         }
 
+        _logger.LogInformation("OnGet DuplicateTitles:\n{sql}", qryItems.ToQueryString());
+
         Items = await qryItems.AsNoTracking().ToListAsync();
 
         return Page();

@@ -16,6 +16,8 @@ public class AuthorsWithoutBooksModel : BasePageModel
                                      .Where(l => l.BooksAuthorsLinks.Count == 0)
                                      select a;
 
+        _logger.LogInformation("OnGet AuthorsWithoutBooks:\n{sql}", qryAuthorsWithoutBooks.ToQueryString());
+
         Authors = [.. qryAuthorsWithoutBooks];
     }
 }

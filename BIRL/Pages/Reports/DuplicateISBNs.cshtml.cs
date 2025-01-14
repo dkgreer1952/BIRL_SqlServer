@@ -47,6 +47,8 @@ public class DuplicateISBNsModel : BasePageModel
             qryItems = qryItems.Where(o => o.Ownerid.Equals(DataOwner));
         }
 
+        _logger.LogInformation("OnGet DuplicateISBNs:\n{sql}", qryItems.ToQueryString());
+
         Items = await qryItems.AsNoTracking().ToListAsync();
 
         return Page();

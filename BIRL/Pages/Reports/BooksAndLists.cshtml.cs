@@ -329,6 +329,8 @@ public partial class BooksAndListsModel : BasePageModel
             };
         }
 
+        _logger.LogInformation("OnGet BooksAndLists:\n{sql}", qryBooks.ToQueryString());
+
         books = await qryBooks.AsNoTracking().ToArrayAsync();
 
         return Page();

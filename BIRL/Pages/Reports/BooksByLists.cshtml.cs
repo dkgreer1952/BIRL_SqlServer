@@ -187,6 +187,8 @@ public class BooksByListsModel : BasePageModel
             }
         }
 
+        _logger.LogInformation("OnGet BooksByLists:\n{sql}", qryReport.ToQueryString());
+
         Items = await qryReport.ToArrayAsync(); //Fetch the records
 
         numBooks = Items.Length;

@@ -2,19 +2,11 @@ namespace BIRL.Pages.Reports;
 
 public class DuplicateIsbnItem
 {
-    private string _authorname;
     public int Bookid { get; set; }
     public string Title { get; set; }
-    public string Authorname => _authorname;
+    public string[] Authors { get; set; }
     public string Isbn { get; set; }
     public string Ownerid { get; set; }
-    public ICollection<BooksAuthorsLink> Authors
-    {
-        set
-        {
-            _authorname = string.Join("; ", value.Select(a => a.Author.AuthorName));
-        }
-    }
 }
 
 public class DuplicateISBNsModel : BasePageModel
@@ -45,6 +37,8 @@ public class DuplicateISBNsModel : BasePageModel
                                                           Ownerid = b.OwnerId,
                                                           Isbn = b.Isbn,
                                                           Authors = b.BooksAuthorsLinks
+                                                          .Select(b => b.Author.AuthorName)
+                                                          .OrderBy(a => a).ToArray(),
                                                       }).OrderBy(b => b.Isbn).ThenBy(b => b.Title);
 
 

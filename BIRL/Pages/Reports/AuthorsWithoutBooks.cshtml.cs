@@ -11,9 +11,8 @@ public class AuthorsWithoutBooksModel : BasePageModel
     public void OnGet()
     {
         var qryAuthorsWithoutBooks = from a in _context.Authors
-                                     .Where(a => a.OwnerId == DataOwner).OrderByDescending(a => a.AuthorId)
-                                     .Include(l => l.BooksAuthorsLinks)
-                                     .Where(l => l.BooksAuthorsLinks.Count == 0)
+                                     where a.OwnerId == DataOwner && a.BooksAuthorsLinks.Count == 0
+                                     orderby a.AuthorId descending
                                      select a;
 
         _logger.LogInformation("OnGet AuthorsWithoutBooks:\n{sql}", qryAuthorsWithoutBooks.ToQueryString());

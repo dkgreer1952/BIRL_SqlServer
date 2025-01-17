@@ -216,6 +216,7 @@
             </tr>
         </table>
         <input type="hidden" asp-for="sortOrder" />
+        <input type="hidden" asp-for="Rank" />
     </form>
     <div id="sqlinfoPlaceholder"></div>
     <partial name="_BasePagePartial" />
@@ -338,13 +339,21 @@
                     <td class="@rankclass">
                         @if (book.List is not null && book.List.Rank != 0)
                         {
-                            @book.List.Rank
+                            dBook["BookID"] = "";
+                            dBook["AuthorID"] = "";
+                            dBook["Genreid"] = "";
+                            dBook["Listid"] = book.List.ListId.ToString();
+                            dBook["Rank"] = book.List.Rank.ToString();
+
+                            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@book.List.Rank</a>
                         }
                     </td>
                     @{
                         dBook["BookID"] = book.Bookid.ToString();
                         dBook["AuthorID"] = "";
                         dBook["Genreid"] = "";
+                        dBook["Listid"] = "";
+                        dBook["Rank"] = "";
                     }
                     <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
                 </tr>

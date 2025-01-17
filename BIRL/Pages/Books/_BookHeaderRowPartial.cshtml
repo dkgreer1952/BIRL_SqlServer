@@ -3,7 +3,8 @@
     var d1 = new Dictionary<string, string> {
             {"sortOrder", @Model.BookIDSort},
             {"Search", @Model.Search},
-            {"SearchIn", @Model.SearchIn}
+            {"SearchIn", @Model.SearchIn},
+            {"Rank", @Model.Rank.ToString()}
             };
     string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
     string headerClass = Model.columnCounts.ShowColumnCounts ? "header-count" : "header-count invisible";

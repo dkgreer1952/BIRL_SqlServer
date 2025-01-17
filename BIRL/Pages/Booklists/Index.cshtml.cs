@@ -52,7 +52,6 @@ public class IndexModel : BasePageModel
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<BooklistItem> qryListReport = from l in _context.Lists
-                                    .Include(l => l.BooksListsLinks)
                                                  orderby l.ListName
                                                  select new BooklistItem
                                                  {

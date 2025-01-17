@@ -395,6 +395,9 @@ public partial class BooksModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string SearchIn { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public int? Rank { get; set; }
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
     public List<FilterGroups> groupsFilters { get; set; }
@@ -862,7 +865,23 @@ public partial class BooksModel : BasePageModel
                 Query.cmdParams.Add(new("@OwnerId", OwnerId));
                 Query.cmdParams.Add(new("@ListId", Listid));
 
-                Query.cmd = """
+                if (Rank.HasValue)
+                {
+                    Query.cmdParams.Add(new("@Rank", Rank.Value));
+
+                    Query.cmd = """
+                    BOOKID IN
+                    (
+                        select bookid from bookslistslink where listid = @ListId
+                        and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                        and Rank = @Rank
+                    )
+                    and ownerid=@OwnerId
+                    """;
+                }
+                else
+                {
+                    Query.cmd = """
                     BOOKID IN
                     (
                         select bookid from bookslistslink where listid = @ListId
@@ -870,9 +889,10 @@ public partial class BooksModel : BasePageModel
                     )
                     and ownerid=@OwnerId
                     """;
+                }
 
-                PageTitle = $"Booklist: {theList.ListName}";
-                FilterDescription = $"Booklist: {theList.Description}";
+                PageTitle = Rank.HasValue ? $"Booklist: {theList.ListName}/{Rank.Value}" : $"Booklist: {theList.ListName}";
+                FilterDescription = Rank.HasValue ? $"Booklist: {theList.Description} with Rank: {Rank.Value}" : $"Booklist: {theList.Description}";
             }
             else
             {

@@ -18,29 +18,27 @@ public class DuplicateISBNsModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<DuplicateIsbnItem> qryItems = _context.Books.Where(b => !string.IsNullOrEmpty(b.Isbn))
-                                                  .GroupBy(x => new { x.Isbn, x.OwnerId })
-                                                  .Where(x => x.Count() > 1)
-                                                  .Select(x => new
-                                                  {
-                                                      x.Key.Isbn,
-                                                      x.Key.OwnerId
-                                                  }).Join(_context.Books
-                                                    .Include(a => a.BooksAuthorsLinks)
-                                                    .ThenInclude(a => a.Author),
-                                                       x => x,
-                                                       b => new { b.Isbn, b.OwnerId },
-                                                      (x, b) => new DuplicateIsbnItem
-                                                      {
-                                                          Bookid = b.BookId,
-                                                          Title = b.Title,
-                                                          Ownerid = b.OwnerId,
-                                                          Isbn = b.Isbn,
-                                                          Authors = b.BooksAuthorsLinks
-                                                          .Select(b => b.Author.AuthorName)
-                                                          .OrderBy(a => a).ToArray(),
-                                                      }).OrderBy(b => b.Isbn).ThenBy(b => b.Title);
-
+        IQueryable<DuplicateIsbnItem> qryItems = from books in _context.Books
+                                                 where books.Isbn != null
+                                                 group books by new { books.Isbn, books.OwnerId } into isbnGrp
+                                                 where isbnGrp.Count() > 1
+                                                 select new
+                                                 {
+                                                     isbnGrp.Key.Isbn,
+                                                     isbnGrp.Key.OwnerId
+                                                 } into grp
+                                                 join book in _context.Books on new { grp.Isbn, grp.OwnerId } equals new { book.Isbn, book.OwnerId }
+                                                 orderby book.Isbn, book.Title
+                                                 select new DuplicateIsbnItem
+                                                 {
+                                                     Bookid = book.BookId,
+                                                     Title = book.Title,
+                                                     Ownerid = book.OwnerId,
+                                                     Isbn = book.Isbn,
+                                                     Authors = book.BooksAuthorsLinks
+                                                     .Select(b => b.Author.AuthorName)
+                                                     .OrderBy(a => a).ToArray()
+                                                 };
 
         if (!DataOwner.Equals("All"))
         {

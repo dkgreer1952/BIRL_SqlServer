@@ -171,12 +171,15 @@
                                             </tr>
                                             @{
                                                 var dFilter = new Dictionary<string, string>
-                                    {
-                                    {"GroupId", Model.Groups[g].GroupId.ToString()},
-                                    {"FilterId", "0"}
-                                    };
+                                                {
+                                                {"GroupId", Model.Groups[g].GroupId.ToString()},
+                                                {"FilterId", "0"}
+                                                };
                                                 for (int f = 0; f < (Model.Groups[g].LstFilterEx?.Count ?? 0); f++)
                                                 {
+                                                    string visibleClass = (Model.Groups[g].GroupId == Model.currentBookFilter?.GroupId &&
+                                                    Model.Groups[g].LstFilterEx[f].FilterId == Model.currentBookFilter?.FilterId)
+                                                    ? "invisible" : string.Empty;
                                                     string sortLabel = $"Group {g} Filter {f} Sort Order";
                                                     string descLabel = $"Group {g} Filter {f} Description";
                                                     string qryLabel = $"Group {g} Filter {f} Query";
@@ -188,11 +191,6 @@
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId">
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].ModDate" />
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].CreateDate" />
-                                                        @{
-                                                            string visibleClass = (Model.Groups[g].GroupId == Model.currentBookFilter?.GroupId &&
-                                                            Model.Groups[g].LstFilterEx[f].FilterId == Model.currentBookFilter?.FilterId)
-                                                            ? "invisible" : string.Empty;
-                                                        }
                                                         <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" aria-label="@selectLabel" onchange="setDirty();" class="form-select form-select-sm @visibleClass"></select></td>
                                                         <td>
                                                             <input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" aria-label="@sortLabel" min="1" class="form-control form-control-sm rounded nospinner">

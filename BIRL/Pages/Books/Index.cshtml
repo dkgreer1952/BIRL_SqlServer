@@ -398,11 +398,11 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         @if (Model.chkQueries)
                                         {
-                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                            <button type="submit" class="btn" onclick="BookFilterChanged()" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                            <button type="submit" class="btn" onclick="BookFilterChanged()" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>
@@ -520,6 +520,10 @@
             const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
 
             theToast.show()
+        }
+
+        function BookFilterChanged() {
+            bcDataChanged.postMessage({ type: '@DataItems.FilterGroup', action: '@DataActions.Updated'});
         }
 
         function DeleteAuthor(id, owner) {

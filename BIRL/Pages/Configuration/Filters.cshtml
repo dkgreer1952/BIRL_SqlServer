@@ -99,7 +99,7 @@
                         string buttonClass = "collapsed";
                         string divClass = "collapse";
                         if (string.IsNullOrEmpty(Model.Groups[g].GroupName)
-                        || (@Model.Groups[g]?.LstFilterEx?.Count > 1 &&
+                        || (@Model.Groups[g]?.LstFilterEx?.Count > 0 &&
                         (
                         string.IsNullOrEmpty(@Model.Groups[g]?.LstFilterEx[0]?.Description)
                         || string.IsNullOrEmpty(@Model.Groups[g]?.LstFilterEx[0]?.Query))))

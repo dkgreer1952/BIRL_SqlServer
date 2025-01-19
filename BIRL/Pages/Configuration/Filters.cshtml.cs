@@ -48,8 +48,6 @@ public class FiltersModel : BasePageModel
     }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
-
-    [BindProperty]
     public OptionBookFilter currentBookFilter { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
@@ -261,33 +259,24 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        if (_options.BookFilter is OptionBookFilter bookFilter)
+        if (currentBookFilter.GroupId == GroupId && currentBookFilter.FilterId == FilterId)
         {
-            if (bookFilter.GroupId == GroupId && bookFilter.FilterId == FilterId)
-            {
-                //The delete button has been removed for the active filter,
-                //so we should never come here, but leaving this code as a backstop.
+            //The delete button has been removed for the active filter,
+            //so we should never come here, but leaving this code as a backstop.
 
-                ShowError("Cannot delete the currently active filter.");
-
-                RebuildGroupSelects();
-
-                return;
-            }
+            ShowError("Cannot delete the currently active filter.");
         }
-
-        if (Groups.Find(g => g.GroupId == GroupId) is GroupEx group)
+        else if (Groups.Find(g => g.GroupId == GroupId) is GroupEx group)
         {
             if (group.LstFilterEx.Find(f => f.FilterId == FilterId) is FilterEx filter)
             {
                 group.LstFilterEx.Remove(filter);
+                SetDirty();
             }
 
         }
 
         RebuildGroupSelects();
-
-        SetDirty();
 
         ModelState.Clear();
     }
@@ -308,7 +297,6 @@ public class FiltersModel : BasePageModel
 
             SetDirty();
         }
-
 
         ModelState.Clear();
     }

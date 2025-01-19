@@ -66,6 +66,8 @@
 <div>
     <form method="post">
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
+        <input hidden asp-for="currentBookFilter.GroupId" />
+        <input hidden asp-for="currentBookFilter.FilterId" />
         <div class="fixed-headers">
             <partial name="_BasePagePartial" />
             <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
@@ -138,7 +140,7 @@
                                         }
                                         else
                                         {
-                                            string visibleClass = Model.Groups[g].GroupId == Model.currentBookFilter.GroupId ? "invisible" : string.Empty;
+                                            string visibleClass = Model.Groups[g].GroupId == Model.currentBookFilter?.GroupId ? "invisible" : string.Empty;
                                             <div class="float-end">
                                                 <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId onclick="setLeaving();" title="Add Filter"><i class="fa-solid fa-filter"></i></button>
                                                 <a class="@visibleClass" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon"><use href="#trash"></use></svg></a>

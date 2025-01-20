@@ -244,6 +244,10 @@ public class FiltersModel : BasePageModel
         ModelState.Clear();
 
     }
+    public void OnPostRefresh()
+    {
+        RebuildGroupSelects();
+    }
     private void RebuildGroupSelects()
     {
         foreach (var group in Groups)

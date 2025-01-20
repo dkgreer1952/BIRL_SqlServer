@@ -506,6 +506,7 @@
         function ConfirmClear() {
             if ($('#clearfilter').text() == confirm) {
                 $('#btnClear').click()
+                BookFilterChanged()
             }
             else {
                 $('#clearfilter').text(confirm)

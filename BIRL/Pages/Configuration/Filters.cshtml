@@ -153,6 +153,7 @@
                                                 @if (string.IsNullOrEmpty(@Model.Groups[g].GroupName))
                                                 {
                                                     <input autofocus asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
+                                                    <button type="submit" class="border-0 bg-transparent text-success" onclick="setLeaving()" asp-page-handler="Refresh" title="Add Group"><i class="fa-solid fa-check fa-2x"></i></button>
                                                 }
                                                 else
                                                 {

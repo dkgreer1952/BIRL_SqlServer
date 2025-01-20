@@ -12,14 +12,6 @@ public class BooklistItem
     public string Status { get; set; }
     public int NumBooks { get; set; }
 }
-
-public class JsonListBooks
-{
-    public int ListId { get; set; }
-    public string Ownerid { get; set; }
-    public int NumBooks { get; set; }
-}
-
 public class IndexModel : BasePageModel
 {
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<IndexModel> logger)

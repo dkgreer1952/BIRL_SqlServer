@@ -535,18 +535,12 @@
 
         function UpdateAuthor(id, owner) {
             let authorid = `AuthorId${id}`
-            let theData = {"Id": id, "OwnerId": owner}
 
-            fetch('/api/books/authorname', {
+            fetch(`/api/books/authorname/${id}/${owner}`, {
                 method: 'post',
-                headers: {
-                    "Content-type": "application/json",
-                },
-                body: JSON.stringify(theData)
             }).then((response) => {
                 return response.text()
             }).then((data) => {
-                console.log(data)
                 $(`*[data-authorid="${authorid}"]>a`).text(data);
             });
         }
@@ -559,18 +553,12 @@
 
         function UpdateGenre(id, owner) {
             let genreid = `GenreId${id}`
-            let theData = {"Id": id, "OwnerId": owner}
 
-            fetch('/api/books/genrename', {
+            fetch(`/api/books/genrename/${id}/${owner}`, {
                 method: 'post',
-                headers: {
-                    "Content-type": "application/json",
-                },
-                body: JSON.stringify(theData)
             }).then((response) => {
                 return response.text()
             }).then((data) => {
-                console.log(data)
                 $(`*[data-genreid="${genreid}"]>a`).text(data);
             });
         }

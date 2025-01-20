@@ -273,19 +273,13 @@
                         $(`[data-updatebooks]`).each(function () {
                             let theRow = $(this)
                             let authorId = theRow.attr('data-updatebooks')
-                            let theData = { "AuthorId": authorId, "OwnerId": data.owner, "NumBooks": 0 }
 
-                            fetch('/api/authors/updatebooks', {
+                            fetch(`/api/authors/updatebooks/${authorId}/${data.owner}`, {
                                 method: 'post',
-                                headers: {
-                                    "Content-type": "application/json",
-                                },
-                                body: JSON.stringify(theData)
                             }).then((response) => {
-                                return response.json()
-                            }).then((data) => {
-                                let result = JSON.parse(data)
-                                theRow.find("a.numbooks").text(result.NumBooks)
+                                return response.text()
+                            }).then((numbooks) => {
+                                theRow.find("a.numbooks").text(numbooks)
                                 theRow.removeAttr("data-updatebooks")
                             });
                         })

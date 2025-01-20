@@ -21,13 +21,6 @@ public class AuthorItem
     public string Ownerid { get; set; }
     public int NumBooks { get; set; }
 }
-
-public class JsonAuthorBooks
-{
-    public int AuthorId { get; set; }
-    public string Ownerid { get; set; }
-    public int NumBooks { get; set; }
-}
 public partial class AuthorsModel : BasePageModel
 {
     public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AuthorsModel> logger, IOptionsValues options)

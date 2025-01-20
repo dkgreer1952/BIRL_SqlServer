@@ -6,10 +6,7 @@ global using Microsoft.AspNetCore.Identity;
 global using Microsoft.AspNetCore.Mvc.RazorPages;
 global using Microsoft.EntityFrameworkCore;
 using BIRL;
-using BIRL.Pages.Authors;
-using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
-using BIRL.Pages.Genres;
 using IdentitySample.Logger;
 using Microsoft.Extensions.Logging.EventLog;
 using System.Text.Json;
@@ -321,84 +318,44 @@ app.MapPost("/api/books/refreshgenres", ([FromBody] BaseBooksPageModel.JsonAssig
 });
 
 //Called from Authors/Index.cshtml to update the number of books for each author
-app.MapPost("/api/authors/updatebooks", ([FromBody] JsonAuthorBooks model, BIRLContext context) =>
+app.MapPost("/api/authors/updatebooks/{AuthorId}/{Ownerid}", (int AuthorId, string Ownerid, BIRLContext context) =>
 {
-    JsonAuthorBooks jsonAuthorsBooks = null;
+    int NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId).Count();
 
-    if (model is not null)
-    {
-        jsonAuthorsBooks = new()
-        {
-            AuthorId = model.AuthorId,
-            Ownerid = model.Ownerid,
-            NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == model.Ownerid && a.AuthorId == model.AuthorId).Count()
-        };
-
-    }
-
-    return Results.Ok(JsonSerializer.Serialize(jsonAuthorsBooks));
+    return Results.Text(NumBooks.ToString());
 });
 
 //Called from Booklists/Index.cshtml to update the number of books for each list
-app.MapPost("/api/lists/updatebooks", ([FromBody] JsonListBooks model, BIRLContext context) =>
+app.MapPost("/api/lists/updatebooks/{ListId}/{Ownerid}", (int ListId, string Ownerid, BIRLContext context) =>
 {
-    JsonListBooks jsonListsBooks = null;
+    int NumBooks = context.BooksListsLinks.Where(l => l.OwnerId == Ownerid && l.ListId == ListId).Count();
 
-    if (model is not null)
-    {
-        jsonListsBooks = new()
-        {
-            ListId = model.ListId,
-            Ownerid = model.Ownerid,
-            NumBooks = context.BooksListsLinks.Where(l => l.OwnerId == model.Ownerid && l.ListId == model.ListId).Count()
-        };
-    }
-
-    return Results.Ok(JsonSerializer.Serialize(jsonListsBooks));
+    return Results.Text(NumBooks.ToString());
 });
 
 //Called from Genres/Index.cshtml to update the number of books for each genre
-app.MapPost("/api/genres/updatebooks", ([FromBody] JsonGenreBooks model, BIRLContext context) =>
+app.MapPost("/api/genres/updatebooks/{GenreId}/{Ownerid}", (int GenreId, string Ownerid, BIRLContext context) =>
 {
-    JsonGenreBooks jsonGenresBooks = null;
+    int NumBooks = context.BooksGenreLinks.Where(g => g.OwnerId == Ownerid && g.GenreId == GenreId).Count();
 
-    if (model != null)
-    {
-        jsonGenresBooks = new()
-        {
-            GenreId = model.GenreId,
-            Ownerid = model.Ownerid,
-            NumBooks = context.BooksGenreLinks.Where(g => g.OwnerId == model.Ownerid && g.GenreId == model.GenreId).Count()
-        };
-    }
-
-    return Results.Ok(JsonSerializer.Serialize(jsonGenresBooks));
+    return Results.Text(NumBooks.ToString());
 });
 
 //Called from Books/Index.cshtml to get name of the author
-app.MapPost("/api/books/authorname", ([FromBody] BIRLItem model, BIRLContext context) =>
+app.MapPost("/api/books/authorname/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
 {
-    var author = context.Authors.Find(model.Id, model.OwnerId);
+    var author = context.Authors.Find(Id, OwnerId);
 
     return Results.Text(author?.AuthorName);
 });
 
 //Called from Books/Index.cshtml to get name of genre
-app.MapPost("/api/books/genrename", ([FromBody] BIRLItem model, BIRLContext context) =>
+app.MapPost("/api/books/genrename/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
 {
-    var genre = context.Genres.Find(model.Id, model.OwnerId);
+    var genre = context.Genres.Find(Id, OwnerId);
 
     return Results.Text(genre?.GenreName);
 });
-
-//Not presently needed
-//app.MapPost("/api/options/banner", (IOptionsValues options) =>
-//{
-//    string banner = options.Banner;
-//    banner ??= "None";
-
-//    return Results.Text(banner);
-//});
 
 #endregion
 

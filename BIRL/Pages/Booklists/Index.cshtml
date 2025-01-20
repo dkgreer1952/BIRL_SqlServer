@@ -173,23 +173,16 @@
                 case '@DataItems.Book':
 
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let theRows = $(`[data-updatebooks]`)
                         $(`[data-updatebooks]`).each(function () {
                             let theRow = $(this)
                             let listId = theRow.attr('data-updatebooks')
-                            let theData = { "ListId": listId, "Ownerid": data.owner, "NumBooks": 0 }
 
-                             fetch('/api/lists/updatebooks', {
+                             fetch(`/api/lists/updatebooks/${listId}/${data.owner}`, {
                                 method: 'post',
-                                headers: {
-                                    "Content-type": "application/json",
-                                },
-                                body: JSON.stringify(theData)
                             }).then((response) => {
-                                return response.json()
-                            }).then((data) => {
-                                let result = JSON.parse(data)
-                                theRow.find("a.numbooks").text(result.NumBooks)
+                                return response.text()
+                            }).then((numbooks) => {
+                                theRow.find("a.numbooks").text(numbooks)
                                 theRow.removeAttr("data-updatebooks")
                             });
                        })

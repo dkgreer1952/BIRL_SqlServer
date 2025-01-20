@@ -9,14 +9,6 @@ public class GenreItem
     public int NumBooks { get; set; }
     public string OwnerId { get; set; }
 }
-
-public class JsonGenreBooks
-{
-    public int GenreId { get; set; }
-    public string Ownerid { get; set; }
-    public int NumBooks { get; set; }
-}
-
 public class IndexModel : BasePageModel
 {
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<IndexModel> logger)

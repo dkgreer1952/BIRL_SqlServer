@@ -1248,17 +1248,17 @@ public partial class BooksModel : BasePageModel
 
         var qryAuthorsAndBooks = from a in _context.BooksAuthorsLinks.AsNoTracking()
                                  .Where(l => l.OwnerId == owner && l.BookId == id)
-                                 .Include(authors => authors.Author)
+                                 .Include(authors => authors.Author).OrderBy(a => a.Author.AuthorName)
                                  select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
 
         var qryGenresAndBooks = from g in _context.BooksGenreLinks.AsNoTracking()
                                 .Where(l => l.OwnerId == owner && l.BookId == id)
-                                .Include(genres => genres.Genre)
+                                .Include(genres => genres.Genre).OrderBy(g => g.Genre.GenreName)
                                 select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
 
         var qryListsAndBooks = from l in _context.BooksListsLinks.AsNoTracking()
                                .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid)
-                                .Include(lists => lists.List)
+                                .Include(lists => lists.List).OrderBy(l => l.List.ListName)
                                select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
 
 

@@ -275,7 +275,7 @@
                             let authorId = theRow.attr('data-updatebooks')
 
                             fetch(`/api/authors/updatebooks/${authorId}/${data.owner}`, {
-                                method: 'post',
+                                method: 'get',
                             }).then((response) => {
                                 return response.text()
                             }).then((numbooks) => {

@@ -87,7 +87,7 @@
 
         try {
             fetch('/api/books/addauthor', {
-                method: 'post',
+                method: 'put',
                 headers: {
                     "Content-type": "application/json",
                 },
@@ -117,7 +117,7 @@
         let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id }
 
         fetch('/api/books/removeauthor', {
-            method: 'post',
+            method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },
@@ -162,7 +162,7 @@
         let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0, "DataOwner": DataOwner }
 
         fetch('/api/books/addlist', {
-            method: 'post',
+            method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
@@ -184,7 +184,7 @@
         let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0 }
 
         fetch('/api/books/removelist', {
-            method: 'post',
+            method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },
@@ -215,7 +215,7 @@
         let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank }
 
         fetch('/api/books/rankchanged', {
-            method: 'post',
+            method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
@@ -257,7 +257,7 @@
         let theData = { "jsonAssignedGenres": jsonGenres, "id": theId, "DataOwner": DataOwner }
 
         fetch('/api/books/addgenre', {
-            method: 'post',
+            method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
@@ -279,7 +279,7 @@
         let theData = { "jsonAssignedGenres": jsonGenres, "id": id }
 
         fetch('/api/books/removegenre', {
-            method: 'post',
+            method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },

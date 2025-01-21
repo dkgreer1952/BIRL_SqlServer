@@ -123,8 +123,6 @@ var genreGrp = apiGrp.MapGroup("/genres");
 //Called from _BaseBooksPageScriptsPartial during Author assignment
 bookGrp.MapPut("/addauthor", ([FromBody] BaseBooksPageModel.JsonAssignedAuthors model, BIRLContext context) =>
 {
-    string jsonAssignedAuthors = string.Empty;
-
     var AssignedAuthors = string.IsNullOrEmpty(model.jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(model.jsonAssignedAuthors);
 
     if (context.Authors.Find(model.id, model.DataOwner) is Author theAuthor)
@@ -132,32 +130,24 @@ bookGrp.MapPut("/addauthor", ([FromBody] BaseBooksPageModel.JsonAssignedAuthors 
         AssignedAuthors.Add(new() { Id = theAuthor.AuthorId, Name = theAuthor.AuthorName, OwnerId = theAuthor.OwnerId });
 
         AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
-
-        jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
     }
 
-    return Results.Ok(jsonAssignedAuthors);
+    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Author unassignment
 bookGrp.MapDelete("/removeauthor", ([FromBody] BaseBooksPageModel.JsonAssignedAuthors model) =>
 {
-    string jsonAssignedAuthors = string.Empty;
-
     var AssignedAuthors = string.IsNullOrEmpty(model.jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(model.jsonAssignedAuthors);
 
-    AssignedAuthors.Remove(AssignedAuthors.Find(a => a.Id.Equals(model.id)));
+    AssignedAuthors.Remove(AssignedAuthors.Find(a => a.Id.Equals(model.id) && a.OwnerId.Equals(model.DataOwner)));
 
-    jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
-
-    return Results.Ok(jsonAssignedAuthors);
+    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Author refresh
 bookGrp.MapPost("/refreshauthors", ([FromBody] BaseBooksPageModel.JsonAssignedAuthors model, BIRLContext context) =>
 {
-    string jsonAssignedAuthors = string.Empty;
-
     var AssignedAuthors = string.IsNullOrEmpty(model.jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(model.jsonAssignedAuthors);
 
     for (int i = 0; i < AssignedAuthors.Count; i++)
@@ -172,31 +162,29 @@ bookGrp.MapPost("/refreshauthors", ([FromBody] BaseBooksPageModel.JsonAssignedAu
         }
     }
 
-    jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
-
-    return Results.Ok(jsonAssignedAuthors);
+    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
 });
 
 //Called from _BaseBooksPageScriptsPartial to get last name of first author
 bookGrp.MapPost("/authorlastname", ([FromBody] BaseBooksPageModel.JsonAssignedAuthors model) =>
 {
-    string lastName = string.Empty;
     var AssignedAuthors = string.IsNullOrEmpty(model.jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(model.jsonAssignedAuthors);
 
     if (AssignedAuthors is not null && AssignedAuthors.Count > 0)
     {
         int comma = AssignedAuthors[0].Name.IndexOf(',');
-        lastName = comma != -1 ? AssignedAuthors[0].Name[..comma] : AssignedAuthors[0].Name;
+        string lastName = comma != -1 ? AssignedAuthors[0].Name[..comma] : AssignedAuthors[0].Name;
+        return Results.Text(lastName);
     }
-
-    return Results.Text(lastName);
+    else
+    {
+        return Results.NoContent();
+    }
 });
 
 //Called from _BaseBooksPageScriptsPartial during List assignment
 bookGrp.MapPut("/addlist", ([FromBody] BaseBooksPageModel.JsonAssignedLists model, BIRLContext context) =>
 {
-    string jsonAssignedLists = string.Empty;
-
     var AssignedLists = string.IsNullOrEmpty(model.jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(model.jsonAssignedLists);
 
     if (context.Lists.Find(model.id, model.DataOwner) is List theList)
@@ -204,49 +192,38 @@ bookGrp.MapPut("/addlist", ([FromBody] BaseBooksPageModel.JsonAssignedLists mode
         AssignedLists.Add(new(theList, null, true, true));
 
         AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
-
-        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
     }
 
-    return Results.Ok(jsonAssignedLists);
+    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
 });
 
 //Called from _BaseBooksPageScriptsPartial during List unassignment
 bookGrp.MapDelete("/removelist", ([FromBody] BaseBooksPageModel.JsonAssignedLists model) =>
 {
-    string jsonAssignedLists = string.Empty;
-
     var AssignedLists = string.IsNullOrEmpty(model.jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(model.jsonAssignedLists);
 
-    AssignedLists.Remove(AssignedLists.Find(l => l.Listid.Equals(model.id)));
+    AssignedLists.Remove(AssignedLists.Find(l => l.Listid.Equals(model.id) && l.Ownerid.Equals(model.DataOwner)));
 
-    jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
-
-    return Results.Ok(jsonAssignedLists);
+    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
 });
 
 //Called from _BaseBooksPageScriptsPartial during List rank change
 bookGrp.MapPut("/rankchanged", ([FromBody] BaseBooksPageModel.JsonAssignedLists model) =>
 {
-    string jsonAssignedLists = string.Empty;
-
     var AssignedLists = string.IsNullOrEmpty(model.jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(model.jsonAssignedLists);
 
-    if (AssignedLists.Find(l => l.Listid == model.id) is Booklist theList)
+    if (AssignedLists.Find(l => l.Listid == model.id && l.Ownerid == model.DataOwner) is Booklist theList)
     {
         theList.Rank = model.rank == 0 ? null : model.rank;
         theList.FocusMe = false;
-        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
     }
 
-    return Results.Ok(jsonAssignedLists);
+    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Lists refresh
 bookGrp.MapPost("/refreshlists", ([FromBody] BaseBooksPageModel.JsonAssignedLists model, BIRLContext context) =>
 {
-    string jsonAssignedLists = string.Empty;
-
     var AssignedLists = string.IsNullOrEmpty(model.jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(model.jsonAssignedLists);
 
     for (int i = 0; i < AssignedLists.Count; i++)
@@ -262,16 +239,12 @@ bookGrp.MapPost("/refreshlists", ([FromBody] BaseBooksPageModel.JsonAssignedList
         }
     }
 
-    jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
-
-    return Results.Ok(jsonAssignedLists);
+    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre assignment
 bookGrp.MapPut("/addgenre", ([FromBody] BaseBooksPageModel.JsonAssignedGenres model, BIRLContext context) =>
 {
-    string jsonAssignedGenres = string.Empty;
-
     var AssignedGenres = string.IsNullOrEmpty(model.jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(model.jsonAssignedGenres);
 
     if (context.Genres.Find(model.id, model.DataOwner) is Genre theGenre)
@@ -279,32 +252,24 @@ bookGrp.MapPut("/addgenre", ([FromBody] BaseBooksPageModel.JsonAssignedGenres mo
         AssignedGenres.Add(theGenre);
 
         AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
-
-        jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
     }
 
-    return Results.Ok(jsonAssignedGenres);
+    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre unassignment
 bookGrp.MapDelete("/removegenre", ([FromBody] BaseBooksPageModel.JsonAssignedGenres model) =>
 {
-    string jsonAssignedGenres = string.Empty;
-
     var AssignedGenres = string.IsNullOrEmpty(model.jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(model.jsonAssignedGenres);
 
-    AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(model.id)));
+    AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(model.id) && g.OwnerId.Equals(model.DataOwner)));
 
-    jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
-
-    return Results.Ok(jsonAssignedGenres);
+    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre refresh
 bookGrp.MapPost("/refreshgenres", ([FromBody] BaseBooksPageModel.JsonAssignedGenres model, BIRLContext context) =>
 {
-    string jsonAssignedGenres = string.Empty;
-
     var AssignedGenres = string.IsNullOrEmpty(model.jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(model.jsonAssignedGenres);
 
     for (int i = 0; i < AssignedGenres.Count; i++)
@@ -319,13 +284,11 @@ bookGrp.MapPost("/refreshgenres", ([FromBody] BaseBooksPageModel.JsonAssignedGen
         }
     }
 
-    jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
-
-    return Results.Ok(jsonAssignedGenres);
+    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
 });
 
 //Called from Books/Index.cshtml to get name of the author
-bookGrp.MapGet("/authorname/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
+bookGrp.MapGet("/authorname/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
 {
     var author = context.Authors.Find(Id, OwnerId);
 
@@ -333,7 +296,7 @@ bookGrp.MapGet("/authorname/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContex
 });
 
 //Called from Books/Index.cshtml to get name of genre
-bookGrp.MapGet("/genrename/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
+bookGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
 {
     var genre = context.Genres.Find(Id, OwnerId);
 
@@ -341,7 +304,7 @@ bookGrp.MapGet("/genrename/{Id}/{OwnerId}", (int Id, string OwnerId, BIRLContext
 });
 
 //Called from Authors/Index.cshtml to update the number of books for each author
-authorGrp.MapGet("/updatebooks/{AuthorId}/{Ownerid}", (int AuthorId, string Ownerid, BIRLContext context) =>
+authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, BIRLContext context) =>
 {
     int NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId).Count();
 
@@ -349,7 +312,7 @@ authorGrp.MapGet("/updatebooks/{AuthorId}/{Ownerid}", (int AuthorId, string Owne
 });
 
 //Called from Booklists/Index.cshtml to update the number of books for each list
-listGrp.MapGet("/updatebooks/{ListId}/{Ownerid}", (int ListId, string Ownerid, BIRLContext context) =>
+listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Ownerid, BIRLContext context) =>
 {
     int NumBooks = context.BooksListsLinks.Where(l => l.OwnerId == Ownerid && l.ListId == ListId).Count();
 
@@ -357,7 +320,7 @@ listGrp.MapGet("/updatebooks/{ListId}/{Ownerid}", (int ListId, string Ownerid, B
 });
 
 //Called from Genres/Index.cshtml to update the number of books for each genre
-genreGrp.MapGet("/updatebooks/{GenreId}/{Ownerid}", (int GenreId, string Ownerid, BIRLContext context) =>
+genreGrp.MapGet("/updatebooks/{GenreId:min(1)}/{Ownerid}", (int GenreId, string Ownerid, BIRLContext context) =>
 {
     int NumBooks = context.BooksGenreLinks.Where(g => g.OwnerId == Ownerid && g.GenreId == GenreId).Count();
 

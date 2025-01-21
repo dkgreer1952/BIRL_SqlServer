@@ -111,10 +111,10 @@
         }
     }
 
-    function UnassignAuthor(id) {
+    function UnassignAuthor(id, DataOwner) {
         let jsonAuthors = $('#jsonAssignedAuthors').val();
         @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id }
+        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id, "DataOwner": DataOwner }
 
         fetch('/api/books/removeauthor', {
             method: 'delete',
@@ -178,10 +178,10 @@
         });
     }
 
-    function UnassignList(id) {
+    function UnassignList(id, DataOwner) {
         let jsonLists = $('#jsonAssignedLists').val();
         @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0 }
+        let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0, "DataOwner": DataOwner }
 
         fetch('/api/books/removelist', {
             method: 'delete',
@@ -200,7 +200,7 @@
         });
     }
 
-    function RankChanged(id, listid) {
+    function RankChanged(id, listid, DataOwner) {
         let jsonLists = $('#jsonAssignedLists').val();
         const rankElem = $(`#${id.id}`);
 
@@ -212,7 +212,7 @@
         }
 
         @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank }
+        let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank, "DataOwner": DataOwner }
 
         fetch('/api/books/rankchanged', {
             method: 'put',
@@ -273,10 +273,10 @@
         });
     }
 
-    function UnassignGenre(id) {
+    function UnassignGenre(id, DataOwner) {
         let jsonGenres = $('#jsonAssignedGenres').val();
         @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": id }
+        let theData = { "jsonAssignedGenres": jsonGenres, "id": id, "DataOwner": DataOwner }
 
         fetch('/api/books/removegenre', {
             method: 'delete',

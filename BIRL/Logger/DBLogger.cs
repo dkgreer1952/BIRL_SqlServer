@@ -70,7 +70,7 @@ Func<DBLoggerOptions> getCurrentConfig) : ILogger
 [ProviderAlias("DBLogger")]
 public sealed class DBLoggerProvider : ILoggerProvider
 {
-    private readonly IDisposable? _onChangeToken;
+    private readonly IDisposable _onChangeToken;
     private readonly ConcurrentDictionary<string, DBLogger> _loggers =
         new(StringComparer.OrdinalIgnoreCase);
     public DBLoggerOptions Options;

@@ -311,10 +311,28 @@
             let rowid = `AuthorId${id}`
             let theTable = $('#tblAuthors>tbody')
 
-            theTable.prepend(`<tr id='${rowid}'></tr>`)
-            const theRow = $(`#${rowid}`)
+            let chkrefs = $('#chkRefs').prop('checked')
+            let chkdescription = $('#chkNoDescription').prop('checked')
+            const token = $('input:hidden[name="__RequestVerificationToken"]').val()
 
-            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+            let theData = { "AuthorId" : id, "OwnerId": owner, "Search": "@Model.Search", "SearchIn": "@Model.SearchIn", "chkRefs": chkrefs, "chkDescription": chkdescription }
+
+            fetch('?handler=IsVisible', {
+                 method: 'post',
+                 headers: {
+                     "Content-type": "application/json",
+                     "RequestVerificationToken" :token
+                 },
+                 body: JSON.stringify(theData)
+             }).then((response) => {
+                 return response.json()
+             }).then((isVisible) => {
+                    if(isVisible) {
+                        theTable.prepend(`<tr id='${rowid}'></tr>`)
+                        const theRow = $(`#${rowid}`)
+                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                    }
+             })
         }
 
         function DeleteAuthor(id, owner) {
@@ -330,9 +348,29 @@
             let rowid = `AuthorId${id}`
             const theRow = $(`#${rowid}`)
 
-            if (theRow.length > 0) {
-                theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
-            }
+            let chkrefs = $('#chkRefs').prop('checked')
+            let chkdescription = $('#chkNoDescription').prop('checked')
+            const token = $('input:hidden[name="__RequestVerificationToken"]').val()
+
+            let theData = { "AuthorId" : id, "OwnerId": owner, "Search": "@Model.Search", "SearchIn": "@Model.SearchIn", "chkRefs": chkrefs, "chkDescription": chkdescription }
+
+            fetch('?handler=IsVisible', {
+                 method: 'post',
+                 headers: {
+                     "Content-type": "application/json",
+                     "RequestVerificationToken" :token
+                 },
+                 body: JSON.stringify(theData)
+             }).then((response) => {
+                 return response.json()
+             }).then((isVisible) => {
+                    if(isVisible) {
+                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                    }
+                    else {
+                        theRow.remove();
+                    }
+             })
         }
 
     </script>

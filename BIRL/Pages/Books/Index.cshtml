@@ -564,8 +564,7 @@
         }
 
         function AddBook(id, owner) {
-            let search = encodeURIComponent('@Model.Search')
-            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`)
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
@@ -584,9 +583,8 @@
         function UpdateBook(id, owner) {
             let rowid = `BookId${id}`;
             let theRow = $(`#${rowid}`);
-            let search = encodeURIComponent('@Model.Search')
 
-            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${search}&searchIn=@Model.SearchIn`)
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {

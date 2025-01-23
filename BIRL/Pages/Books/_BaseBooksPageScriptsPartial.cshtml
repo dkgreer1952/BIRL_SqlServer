@@ -418,32 +418,42 @@
         });
     }
 
-    let AssignedListsNameSortDir = 'Asc'
+    let AssignedListsSortCol;
+    let AssignedListsSortDir;
 
     function SortAssignedListsByName() {
 
-        if(AssignedListsNameSortDir == 'Asc') {
-            AssignedListsNameSortDir = 'Desc'
+        if(AssignedListsSortCol == 'Date') {
+            AssignedListsSortDir = 'Desc'
+        }
+
+        AssignedListsSortCol = 'Name'
+
+        if(AssignedListsSortDir == 'Asc') {
+            AssignedListsSortDir = 'Desc'
         }
         else {
-            AssignedListsNameSortDir = "Asc"
+            AssignedListsSortDir = "Asc"
         }
 
-        ShowAssignedLists('Name', AssignedListsNameSortDir)
+        ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
     }
-
-    let AssignedListsDateSortDir = 'Asc'
 
     function SortAssignedListsByDate() {
 
-        if(AssignedListsDateSortDir == 'Desc') {
-            AssignedListsDateSortDir = 'Asc'
+        if(AssignedListsSortCol == 'Name') {
+            AssignedListsSortDir = 'Asc'
+        }
+        AssignedListsSortCol = 'Date'
+
+        if(AssignedListsSortDir == 'Desc') {
+            AssignedListsSortDir = 'Asc'
         }
         else {
-            AssignedListsDateSortDir = "Desc"
+            AssignedListsSortDir = "Desc"
         }
 
-        ShowAssignedLists('Date', AssignedListsDateSortDir)
+        ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
     }
 
     function ShowGenresList() {

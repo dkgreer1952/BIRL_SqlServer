@@ -131,7 +131,7 @@
                 </div>
                 <div class="col-md border-thin">
                     <div class="border-thin m-2 mx-auto" style="width: 100%; max-width: 700px;">
-                        <table cellpadding="3" class="book-info">
+                        <table cellpadding="5" class="book-info">
                             <tr>
                                 <th>Assigned Authors</th>
                                 <th>Unassigned Authors</th>
@@ -151,7 +151,7 @@
                         @if (Model.NewAuthors is not null && Model.NewAuthors.Count > 0)
                         {
                             int id = 0;
-                            <table id="tblNewAuthors" cellpadding="3" class="book-info">
+                            <table id="tblNewAuthors" cellpadding="5" class="book-info">
                                 <caption>Add Author(s):</caption>
                                 @foreach (var author in Model.NewAuthors)
                                 {
@@ -166,7 +166,7 @@
                                 }
                             </table>
                         }
-                        <table cellpadding="3" class="book-info">
+                        <table cellpadding="5" class="book-info">
                             <tr>
                                 <th>Assigned Book Lists</th>
                                 <th>Unassigned Booklists</th>
@@ -179,7 +179,7 @@
                                 </td>
                             </tr>
                         </table>
-                        <table cellpadding="3" class="book-info">
+                        <table cellpadding="5" class="book-info">
                             <tr>
                                 <th>Assigned Genres</th>
                                 <th>Unassigned Genres</th>

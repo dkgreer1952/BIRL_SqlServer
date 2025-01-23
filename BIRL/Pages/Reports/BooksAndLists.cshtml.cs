@@ -87,17 +87,17 @@ public partial class BooksAndListsModel : BasePageModel
                                                      AuthorName = l.Author.AuthorName,
                                                      OwnerId = l.OwnerId
                                                  }).OrderBy(a => a.AuthorName).ToArray(),
-                                                 Book_CreateDate = books.CreateDate,
-                                                 Book_Moddate = books.ModDate,
+                                                 Book_CreateDate = books.CreateDate.Date,
+                                                 Book_Moddate = books.ModDate.Date,
                                                  Book_List = books.BooksListsLinks
-                                                 .OrderByDescending(l => l.Moddate).Select(l =>
+                                                 .OrderByDescending(l => l.Moddate.Date).ThenBy(l => l.List.ListName).Select(l =>
                                                  new BookList
                                                  {
                                                      ListId = l.ListId,
                                                      ListName = l.List.ListName,
                                                      Description = l.List.Description,
-                                                     CreateDate = l.CreateDate,
-                                                     ModDate = l.Moddate,
+                                                     CreateDate = l.CreateDate.Date,
+                                                     ModDate = l.Moddate.Date,
                                                      Rank = l.Rank
                                                  }).ToArray()
                                              };

@@ -398,11 +398,11 @@
         });
     }
 
-    function ShowAssignedLists() {
+    function ShowAssignedLists(SortCol, SortDir) {
         let jsonLists = $('#jsonAssignedLists').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
         @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "" }
+        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "", "SortCol": SortCol, "SortDir": SortDir }
 
         fetch('?handler=AssignedListsPartial', {
             method: 'post',
@@ -416,6 +416,34 @@
         }).then((data) => {
             $('#assignedLists_placeholder').html(data)
         });
+    }
+
+    let AssignedListsNameSortDir = 'Asc'
+
+    function SortAssignedListsByName() {
+
+        if(AssignedListsNameSortDir == 'Asc') {
+            AssignedListsNameSortDir = 'Desc'
+        }
+        else {
+            AssignedListsNameSortDir = "Asc"
+        }
+
+        ShowAssignedLists('Name', AssignedListsNameSortDir)
+    }
+
+    let AssignedListsDateSortDir = 'Asc'
+
+    function SortAssignedListsByDate() {
+
+        if(AssignedListsDateSortDir == 'Desc') {
+            AssignedListsDateSortDir = 'Asc'
+        }
+        else {
+            AssignedListsDateSortDir = "Desc"
+        }
+
+        ShowAssignedLists('Date', AssignedListsDateSortDir)
     }
 
     function ShowGenresList() {

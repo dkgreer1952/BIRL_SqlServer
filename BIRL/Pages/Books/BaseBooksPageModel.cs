@@ -8,7 +8,7 @@ public class Booklist
 {
     public Booklist() { }
 
-    public Booklist(List inList, int? inRank, bool bAdded = false, bool focusme = false)
+    public Booklist(List inList, int? inRank, DateTime? createDate = null, bool bAdded = false, bool focusme = false)
     {
         Listid = inList.ListId;
         ListName = inList.ListName;
@@ -17,6 +17,7 @@ public class Booklist
         Ownerid = inList.OwnerId;
         Added = bAdded;
         FocusMe = focusme;
+        CreateDate = createDate;
     }
     public int Listid { get; set; }
     public string ListName { get; set; }
@@ -25,6 +26,7 @@ public class Booklist
     public string Ownerid { get; set; }
     public bool Added { get; set; }
     public bool FocusMe { get; set; }
+    public DateTime? CreateDate { get; set; }
 }
 
 public class Authors
@@ -207,6 +209,8 @@ public partial class BaseBooksPageModel : BasePageModel
         public int id { get; set; }
         public int rank { get; set; }
         public string DataOwner { get; set; }
+        public string SortCol { get; set; }
+        public string SortDir { get; set; }
     }
     public PartialViewResult OnPostListsPartial([FromBody] JsonAssignedLists theData)
     {
@@ -240,6 +244,42 @@ public partial class BaseBooksPageModel : BasePageModel
         if (!string.IsNullOrEmpty(theData.jsonAssignedLists))
         {
             AssignedLists = JsonSerializer.Deserialize<List<Booklist>>(theData.jsonAssignedLists);
+        }
+
+        if (theData.SortCol == "Name")
+        {
+            if (theData.SortDir == "Asc")
+            {
+                AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+            }
+            else
+            {
+                AssignedLists.Sort((b, a) => a.ListName.CompareTo(b.ListName));
+            }
+        }
+        else if (theData.SortCol == "Date")
+        {
+            //Note: Newly added lists will not have a CreateDate, so use Nullable compare to avoid fault
+            if (theData.SortDir == "Asc")
+            {
+                AssignedLists.Sort((a, b) =>
+                {
+                    var ret = Nullable.Compare<DateTime>(a.CreateDate?.Date, b.CreateDate?.Date);
+                    if (ret == 0) ret = a.ListName.CompareTo((b.ListName));
+                    return ret;
+
+                });
+            }
+            else
+            {
+                AssignedLists.Sort((b, a) =>
+                {
+                    var ret = Nullable.Compare<DateTime>(a.CreateDate?.Date, b.CreateDate?.Date);
+                    if (ret == 0) ret = b.ListName.CompareTo((a.ListName));
+                    return ret;
+                });
+            }
+
         }
 
         return Partial("_AssignedListsPartial", this);

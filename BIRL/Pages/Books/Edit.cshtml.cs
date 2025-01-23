@@ -23,7 +23,7 @@ public class EditModel : BaseBooksPageModel
                                .Include(l => l.List).AsNoTracking()
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
-                               select new Booklist(l.List, l.Rank, false, false);
+                               select new Booklist(l.List, l.Rank, l.CreateDate.Date, false, false);
 
         AssignedLists = await qryAssignedLists.ToListAsync();
 

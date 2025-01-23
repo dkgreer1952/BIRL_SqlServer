@@ -189,7 +189,7 @@ bookGrp.MapPut("/addlist", ([FromBody] BaseBooksPageModel.JsonAssignedLists mode
 
     if (context.Lists.Find(model.id, model.DataOwner) is List theList)
     {
-        AssignedLists.Add(new(theList, null, true, true));
+        AssignedLists.Add(new(theList, null, null, true, true));
 
         AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
     }

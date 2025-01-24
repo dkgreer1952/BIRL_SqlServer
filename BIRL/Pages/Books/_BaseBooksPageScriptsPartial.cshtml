@@ -418,39 +418,17 @@
         });
     }
 
-    let AssignedListsSortCol;
-    let AssignedListsSortDir;
+    let AssignedListsSortCol = 'Name';
+    let AssignedListsSortDir = 'Asc';
 
-    function SortAssignedListsByName() {
+    function SortAssignedLists(Col) {
 
-        if(AssignedListsSortCol == 'Date') {
-            AssignedListsSortDir = 'Desc'
-        }
-
-        AssignedListsSortCol = 'Name'
-
-        if(AssignedListsSortDir == 'Asc') {
-            AssignedListsSortDir = 'Desc'
+        if(AssignedListsSortCol == Col) {
+            AssignedListsSortDir = AssignedListsSortDir == 'Asc' ? 'Desc' : 'Asc'
         }
         else {
-            AssignedListsSortDir = "Asc"
-        }
-
-        ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
-    }
-
-    function SortAssignedListsByDate() {
-
-        if(AssignedListsSortCol == 'Name') {
-            AssignedListsSortDir = 'Asc'
-        }
-        AssignedListsSortCol = 'Date'
-
-        if(AssignedListsSortDir == 'Desc') {
-            AssignedListsSortDir = 'Asc'
-        }
-        else {
-            AssignedListsSortDir = "Desc"
+            AssignedListsSortCol = Col
+            AssignedListsSortDir = Col == 'Name' ? 'Asc' : 'Desc'
         }
 
         ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)

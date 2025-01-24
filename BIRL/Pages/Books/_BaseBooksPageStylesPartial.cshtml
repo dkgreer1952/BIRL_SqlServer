@@ -41,16 +41,25 @@
         overflow: hidden;
     }
 
-    #tblBookList td:nth-child(2), th:nth-child(2) {
+    #tblBookList td:nth-child(2), #tblBookList th:nth-child(2) {
         width: 75px;
         text-align: center;
     }
 
-    #tblBookList td:nth-child(3), th:nth-child(3) {
+    #tblBookList th:nth-child(2) {
+        color: var(--bs-body-color);
+    }
+
+    #tblBookList th:nth-child(1) button, #tblBookList th:nth-child(3) button {
+        font-weight: inherit;
+        color: var(--bs-body-color);
+    }
+
+    #tblBookList td:nth-child(3), #tblBookList th:nth-child(3) {
         text-align: center;
     }
 
-    #tblBookList td:nth-child(4), th:nth-child(4) {
+    #tblBookList td:nth-child(4), #tblBookList th:nth-child(4) {
         text-align: right;
     }
 

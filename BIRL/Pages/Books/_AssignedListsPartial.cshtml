@@ -1,9 +1,9 @@
 ﻿@model BaseBooksPageModel
 <table id="tblBookList" class="w-100">
     <tr>
-        <th><button type="button" class="bg-transparent border-0" onclick="SortAssignedLists('Name')">Name</button></th>
+        <th><button type="button" class="bg-transparent border-0 px-0" onclick="SortAssignedLists('Name')">Name</button></th>
         <th>Rank</th>
-        <th><button type="button" class="bg-transparent border-0" onclick="SortAssignedLists('Date')">Date</button></th>
+        <th><button type="button" class="bg-transparent border-0 px-0" onclick="SortAssignedLists('Date')">Date</button></th>
         <th></th>
     </tr>
     @if (Model.AssignedLists is not null)

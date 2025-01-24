@@ -10,32 +10,29 @@ public class EditModel : BaseBooksPageModel
     private async Task GetAssignmentsAsync()
     {
         var qryAssignedAuthors = from l in _context.BooksAuthorsLinks
-                                   .Include(l => l.Author).AsNoTracking()
                                  where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                  orderby l.Author.AuthorName
                                  select new Authors { Id = l.AuthorId, Name = l.Author.AuthorName, OwnerId = l.OwnerId };
 
-        AssignedAuthors = await qryAssignedAuthors.ToListAsync();
+        AssignedAuthors = await qryAssignedAuthors.AsNoTracking().ToListAsync();
 
         jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
 
         var qryAssignedLists = from l in _context.BooksListsLinks
-                               .Include(l => l.List).AsNoTracking()
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
                                select new Booklist(l.List, l.Rank, l.CreateDate.Date, false, false);
 
-        AssignedLists = await qryAssignedLists.ToListAsync();
+        AssignedLists = await qryAssignedLists.AsNoTracking().ToListAsync();
 
         jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
 
         var qryAssignedGenres = from g in _context.BooksGenreLinks
-                                  .Include(g => g.Genre).AsNoTracking()
                                 where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
                                 orderby g.Genre.GenreName
                                 select g.Genre;
 
-        AssignedGenres = await qryAssignedGenres.ToListAsync();
+        AssignedGenres = await qryAssignedGenres.AsNoTracking().ToListAsync();
 
         jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
 

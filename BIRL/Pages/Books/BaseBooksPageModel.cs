@@ -264,7 +264,7 @@ public partial class BaseBooksPageModel : BasePageModel
             {
                 AssignedLists.Sort((a, b) =>
                 {
-                    var ret = Nullable.Compare<DateTime>(a.CreateDate?.Date, b.CreateDate?.Date);
+                    var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
                     if (ret == 0) ret = a.ListName.CompareTo((b.ListName));
                     return ret;
 
@@ -274,7 +274,7 @@ public partial class BaseBooksPageModel : BasePageModel
             {
                 AssignedLists.Sort((b, a) =>
                 {
-                    var ret = Nullable.Compare<DateTime>(a.CreateDate?.Date, b.CreateDate?.Date);
+                    var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
                     if (ret == 0) ret = b.ListName.CompareTo((a.ListName));
                     return ret;
                 });

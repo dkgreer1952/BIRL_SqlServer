@@ -81,17 +81,14 @@
 
     function AssignAuthor(DataOwner) {
         let theId = $('#SelectedAuthorId').val();
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": theId, "DataOwner": DataOwner }
 
         try {
-            fetch('/api/books/addauthor', {
+            fetch(`/api/books/addauthor/${theId}/${DataOwner}`, {
                 method: 'put',
                 headers: {
                     "Content-type": "application/json",
                 },
-                body: JSON.stringify(theData)
+                body: $('#jsonAssignedAuthors').val()
             }).then((response) => {
                 if(!response.ok) {
                     throw new Error(`AssignAuthor failed: ${response.status}`)
@@ -112,16 +109,13 @@
     }
 
     function UnassignAuthor(id, DataOwner) {
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": id, "DataOwner": DataOwner }
 
-        fetch('/api/books/removeauthor', {
+        fetch(`/api/books/removeauthor/${id}/${DataOwner}`, {
             method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedAuthors').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -134,16 +128,13 @@
     }
 
     function RefreshAuthors(action) {
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0 }
 
         fetch('/api/books/refreshauthors', {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedAuthors').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -157,16 +148,13 @@
 
     function AssignList(DataOwner) {
         let theId = $('#SelectedListId').val();
-        let jsonLists = $('#jsonAssignedLists').val();
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": theId, "rank": 0, "DataOwner": DataOwner }
 
-        fetch('/api/books/addlist', {
+        fetch(`/api/books/addlist/${theId}/${DataOwner}`, {
             method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -179,16 +167,13 @@
     }
 
     function UnassignList(id, DataOwner) {
-        let jsonLists = $('#jsonAssignedLists').val();
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": id, "rank": 0, "DataOwner": DataOwner }
 
-        fetch('/api/books/removelist', {
+        fetch(`/api/books/removelist/${id}/${DataOwner}`, {
             method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -201,7 +186,6 @@
     }
 
     function RankChanged(id, listid, DataOwner) {
-        let jsonLists = $('#jsonAssignedLists').val();
         const rankElem = $(`#${id.id}`);
 
         let rank = parseInt(rankElem.val(), 10);
@@ -211,15 +195,12 @@
             rank = 0;
         }
 
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": listid, "rank": rank, "DataOwner": DataOwner }
-
-        fetch('/api/books/rankchanged', {
+        fetch(`/api/books/rankchanged/${listid}/${DataOwner}/${rank}`, {
             method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -229,16 +210,13 @@
     }
 
     function RefreshLists(action) {
-        let jsonLists = $('#jsonAssignedLists').val();
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0 }
 
         fetch('/api/books/refreshlists', {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -252,16 +230,13 @@
 
     function AssignGenre(DataOwner) {
         let theId = $('#SelectedGenreId').val();
-        let jsonGenres = $('#jsonAssignedGenres').val();
-        @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": theId, "DataOwner": DataOwner }
 
-        fetch('/api/books/addgenre', {
+        fetch(`/api/books/addgenre/${theId}/${DataOwner}`, {
             method: 'put',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedGenres').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -274,16 +249,13 @@
     }
 
     function UnassignGenre(id, DataOwner) {
-        let jsonGenres = $('#jsonAssignedGenres').val();
-        @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": id, "DataOwner": DataOwner }
 
-        fetch('/api/books/removegenre', {
+        fetch(`/api/books/removegenre/${id}/${DataOwner}`, {
             method: 'delete',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedGenres').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -296,16 +268,13 @@
     }
 
     function RefreshGenres(action) {
-        let jsonGenres = $('#jsonAssignedGenres').val();
-        @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0 }
 
         fetch('/api/books/refreshgenres', {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedGenres').val()
         }).then((response) => {
             return response.json()
         }).then((data) => {
@@ -319,18 +288,15 @@
 
     function ShowAuthorsList() {
         let pattern = $('#AuthorPattern').val();
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": pattern, "id": 0, "DataOwner": "" }
 
-        fetch('?handler=AuthorsPartial', {
+        fetch(`?handler=AuthorsPartial&authorPattern=${pattern}`, {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedAuthors').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {
@@ -339,10 +305,7 @@
     }
 
     function ShowAssignedAuthors() {
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0, "DataOwner": "" }
 
         fetch('?handler=AssignedAuthorsPartial', {
             method: 'post',
@@ -350,7 +313,7 @@
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedAuthors').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {
@@ -361,16 +324,13 @@
     function getTitleAndAuthor(id) {
 
         let Title = $('#' + id).val();
-        let jsonAuthors = $('#jsonAssignedAuthors').val();
-        @*class JsonAssignedAuthors*@
-        let theData = { "jsonAssignedAuthors": jsonAuthors, "authorPattern": "", "id": 0, "DataOwner": "" }
 
         fetch('/api/books/authorlastname', {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedAuthors').val()
         }).then((response) => {
             return response.text()
         }).then((authorName) => {
@@ -379,10 +339,7 @@
     }
 
     function ShowListsList() {
-        let jsonLists = $('#jsonAssignedLists').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "" }
 
         fetch('?handler=ListsPartial', {
             method: 'post',
@@ -390,7 +347,7 @@
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {
@@ -399,18 +356,15 @@
     }
 
     function ShowAssignedLists(SortCol, SortDir) {
-        let jsonLists = $('#jsonAssignedLists').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedLists*@
-        let theData = { "jsonAssignedLists": jsonLists, "id": 0, "rank": 0, "DataOwner": "", "SortCol": SortCol, "SortDir": SortDir }
 
-        fetch('?handler=AssignedListsPartial', {
+        fetch(`?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`, {
             method: 'post',
             headers: {
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedLists').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {
@@ -435,10 +389,7 @@
     }
 
     function ShowGenresList() {
-        let jsonGenres = $('#jsonAssignedGenres').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0, "DataOwner": "" }
 
         fetch('?handler=GenresPartial', {
             method: 'post',
@@ -446,7 +397,7 @@
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedGenres').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {
@@ -455,10 +406,7 @@
     }
 
     function ShowAssignedGenres() {
-        let jsonGenres = $('#jsonAssignedGenres').val();
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
-        @*class JsonAssignedGenres*@
-        let theData = { "jsonAssignedGenres": jsonGenres, "id": 0, "DataOwner": "" }
 
         fetch('?handler=AssignedGenresPartial', {
             method: 'post',
@@ -466,7 +414,7 @@
                 "Content-type": "application/json",
                 "RequestVerificationToken" :token
             },
-            body: JSON.stringify(theData)
+            body: $('#jsonAssignedGenres').val()
         }).then((response) => {
             return response.text()
         }).then((data) => {

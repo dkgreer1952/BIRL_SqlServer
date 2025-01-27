@@ -11,7 +11,7 @@
 
 <div>
     <form method="post" id="formBook" autocomplete="off" style="width:100%; overflow:hidden;">
-        <button type=submit onclick="return false;" style="display:none;"></button> @* Disable Enter to submit on form *@
+        <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
         <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
@@ -137,12 +137,11 @@
                                 <th>Unassigned Authors</th>
                             </tr>
                             <tr>
-                                <td id="assignedAuthors_placeholder" class="assigned">
-                                </td>
+                                <td id="assignedAuthors_placeholder" class="assigned"><partial name="_AssignedAuthorsPartial" /></td>
                                 <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
-                                        <span id="btnSearchAuthors" role="button" onclick="RefreshAuthors()" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
+                                        <span id="btnSearchAuthors" role="button" onclick="ShowAuthorsList()" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
                                     </div>
                                     <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
                                 </td>
@@ -185,7 +184,7 @@
                                 <th>Unassigned Genres</th>
                             </tr>
                             <tr>
-                                <td id="assignedGenres_placeholder" class="assigned"></td>
+                                <td id="assignedGenres_placeholder" class="assigned"><partial name="_AssignedGenresPartial" /></td>
                                 <td class="unassigned">
                                     <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="18" aria-label="Filter Genres" />
                                     <span id="GenresPlaceholder" class="unassigned"></span>

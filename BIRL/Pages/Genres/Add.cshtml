@@ -9,6 +9,7 @@
 <div>
     <div style="max-width:400px;" class="mx-auto">
         <form method="post" autocomplete="off">
+            <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
             <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
             <div class="mb-1">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

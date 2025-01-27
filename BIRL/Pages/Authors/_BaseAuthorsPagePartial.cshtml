@@ -5,6 +5,7 @@
 }
 <div style="max-width:1000px; width: 100%" class="mx-auto">
     <form method="post" autocomplete="off">
+        <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">

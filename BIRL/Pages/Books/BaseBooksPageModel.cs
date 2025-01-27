@@ -160,7 +160,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         AssignedAuthors = authors;
 
-        List<int> assignedAuthorIds = AssignedAuthors.Select(a => a.Id).ToList();
+        List<int> assignedAuthorIds = AssignedAuthors != null ? AssignedAuthors.Select(a => a.Id).ToList() : [];
 
         // Refresh authors dropist
         var qryUnassignedAuthors = from a in _context.Authors.AsNoTracking()
@@ -192,13 +192,12 @@ public partial class BaseBooksPageModel : BasePageModel
 
         AssignedLists = lists;
 
-        List<int> assignedListIds = AssignedLists.Select(l => l.Listid).ToList();
+        List<int> assignedListIds = AssignedLists != null ? AssignedLists.Select(l => l.Listid).ToList() : [];
 
         IQueryable<List> qryUnassignedLists = from l in _context.Lists.AsNoTracking()
                                               where l.OwnerId.Equals(DataOwner)
                                               orderby l.ListName
                                               select l;
-
 
         if (assignedListIds.Count > 0)
         {
@@ -207,47 +206,49 @@ public partial class BaseBooksPageModel : BasePageModel
 
         UnassignedLists = new SelectList(qryUnassignedLists.ToList(), nameof(List.ListId), nameof(List.ListName));
 
-
         return Partial("_ListsPartial", this);
     }
     public PartialViewResult OnPostAssignedListsPartial(string SortCol, string SortDir, [FromBody] List<Booklist> lists)
     {
         AssignedLists = lists;
 
-        if (SortCol == "Name")
+        if (AssignedLists != null)
         {
-            if (SortDir == "Asc")
+            if (SortCol == "Name")
             {
-                AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
-            }
-            else
-            {
-                AssignedLists.Sort((b, a) => a.ListName.CompareTo(b.ListName));
-            }
-        }
-        else if (SortCol == "Date")
-        {
-            //Note: Newly added lists will not have a CreateDate, so use Nullable compare to avoid fault
-            if (SortDir == "Asc")
-            {
-                AssignedLists.Sort((a, b) =>
+                if (SortDir == "Asc")
                 {
-                    var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
-                    if (ret == 0) ret = a.ListName.CompareTo((b.ListName));
-                    return ret;
-
-                });
-            }
-            else
-            {
-                AssignedLists.Sort((b, a) =>
+                    AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+                }
+                else
                 {
-                    var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
-                    if (ret == 0) ret = b.ListName.CompareTo((a.ListName));
-                    return ret;
-                });
+                    AssignedLists.Sort((b, a) => a.ListName.CompareTo(b.ListName));
+                }
             }
+            else if (SortCol == "Date")
+            {
+                //Note: Newly added lists will not have a CreateDate, so use Nullable compare to avoid fault
+                if (SortDir == "Asc")
+                {
+                    AssignedLists.Sort((a, b) =>
+                    {
+                        var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
+                        if (ret == 0) ret = a.ListName.CompareTo((b.ListName));
+                        return ret;
 
+                    });
+                }
+                else
+                {
+                    AssignedLists.Sort((b, a) =>
+                    {
+                        var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
+                        if (ret == 0) ret = b.ListName.CompareTo((a.ListName));
+                        return ret;
+                    });
+                }
+
+            }
         }
 
         return Partial("_AssignedListsPartial", this);
@@ -267,7 +268,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         AssignedGenres = genres;
 
-        List<int> assignedGenreIds = AssignedGenres.Select(g => g.GenreId).ToList();
+        List<int> assignedGenreIds = AssignedGenres != null ? AssignedGenres.Select(g => g.GenreId).ToList() : [];
 
         //Refresh Genres droplist
 
@@ -281,7 +282,6 @@ public partial class BaseBooksPageModel : BasePageModel
         }
 
         UnassignedGenres = new SelectList(qryUnassignedGenres.ToList(), nameof(Genre.GenreId), nameof(Genre.GenreName));
-
 
         return Partial("_GenresPartial", this);
     }

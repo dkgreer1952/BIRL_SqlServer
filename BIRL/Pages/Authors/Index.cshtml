@@ -100,7 +100,7 @@
     <div class="fixed-headers">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
-            <input type="checkbox" class="d-none" asp-for="FetchAll" aria-label="Fetch all authors" />
+            <input type="checkbox" class="d-none" asp-for="IsSearch" aria-label="Fetch all authors" />
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner";
             }
@@ -116,17 +116,9 @@
                             <i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span>
                         </a>
                     </td>
-                    <td class="hide-md">
-                        <div class='form-check form-switch form-check-inline checkbox-lg' title="Show only authors with references in the description">
-                            <input class="form-check-input" role="switch" type="checkbox" asp-for="chkRefs" />
-                            <label class="form-check-label" asp-for="chkRefs">Refs Only</label>
-                        </div>
-                    </td>
-                    <td class="hide-lg">
-                        <div class='form-check form-switch form-check-inline checkbox-lg' title="Show only authors without a description">
-                            <input class="form-check-input" role="switch" type="checkbox" asp-for="chkNoDescription" />
-                            <label class="form-check-label" asp-for="chkNoDescription">No Description</label>
-                        </div>
+                    <td>
+                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
+                        </select>
                     </td>
                     <td class="hide-sm">
                         <div class="d-inline">
@@ -165,9 +157,8 @@
                     var d1 = new Dictionary<string, string>
                 {
                 {"sortOrder", ""},
-                {"FetchAll", Model.FetchAll.ToString()},
-                {"chkRefs", Model.chkRefs.ToString()},
-                {"chkNoDescription", Model.chkNoDescription.ToString()},
+                {"IsSearch", Model.IsSearch.ToString()},
+                {"authorFilter", Model.authorFilter.ToString()},
                 {"MinBooks", Model.MinBooks.ToString()},
                 {"MaxBooks", Model.MaxBooks.ToString()},
                 {"Search", Model.Search},
@@ -244,7 +235,7 @@
                         </td>
                         <td class="hide-sm">@author.Born</td>
                         <td class="hide-sm">@author.Died</td>
-                        <td class="hide-md">@author.Description</td>
+                        <td class="hide-md"><textarea readonly style="height: 75px; width:100%;">@author.Description</textarea></td>
                         <td>
                             <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
                         </td>
@@ -277,7 +268,7 @@
                             fetch(`/api/authors/updatebooks/${authorId}/${data.owner}`, {
                                 method: 'get',
                             }).then((response) => {
-                                return response.text()
+                                return response.json()
                             }).then((numbooks) => {
                                 theRow.find("a.numbooks").text(numbooks)
                                 theRow.removeAttr("data-updatebooks")
@@ -311,19 +302,18 @@
             let rowid = `AuthorId${id}`
             let theTable = $('#tblAuthors>tbody')
 
-            let chkrefs = $('#chkRefs').prop('checked')
-            let chkdescription = $('#chkNoDescription').prop('checked')
+            let authorFilter = $('#authorFilter').val()
+            let minBooks = $('#MinBooks').val()
+            let maxBooks = $('#MaxBooks').val()
+
             const token = $('input:hidden[name="__RequestVerificationToken"]').val()
 
-            let theData = { "AuthorId" : id, "OwnerId": owner, "Search": "@Model.Search", "SearchIn": "@Model.SearchIn", "chkRefs": chkrefs, "chkDescription": chkdescription }
-
-            fetch('?handler=IsVisible', {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",
                      "RequestVerificationToken" :token
-                 },
-                 body: JSON.stringify(theData)
+                 }
              }).then((response) => {
                  return response.json()
              }).then((isVisible) => {
@@ -348,19 +338,18 @@
             let rowid = `AuthorId${id}`
             const theRow = $(`#${rowid}`)
 
-            let chkrefs = $('#chkRefs').prop('checked')
-            let chkdescription = $('#chkNoDescription').prop('checked')
+            let authorFilter = $('#authorFilter').val()
+            let minBooks = $('#MinBooks').val()
+            let maxBooks = $('#MaxBooks').val()
+
             const token = $('input:hidden[name="__RequestVerificationToken"]').val()
 
-            let theData = { "AuthorId" : id, "OwnerId": owner, "Search": "@Model.Search", "SearchIn": "@Model.SearchIn", "chkRefs": chkrefs, "chkDescription": chkdescription }
-
-            fetch('?handler=IsVisible', {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",
                      "RequestVerificationToken" :token
-                 },
-                 body: JSON.stringify(theData)
+                 }
              }).then((response) => {
                  return response.json()
              }).then((isVisible) => {

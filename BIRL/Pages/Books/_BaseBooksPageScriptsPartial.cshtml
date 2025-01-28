@@ -96,7 +96,6 @@
                 $('#jsonAssignedAuthors').val(data);
                 ShowAssignedAuthors();
                 ShowAuthorsList();
-                $('#AuthorPattern').val('');
                 setDirty();
                 bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
             });

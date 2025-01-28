@@ -67,6 +67,10 @@
             }
         }
 
+        #numgenres:after {
+            content: " Genres";
+        }
+
     </style>
 }
 <div class="d-none">
@@ -79,7 +83,7 @@
         <form method="post">
             <input asp-page-handler="Export" type="image" class="ExcelButton float-end hide-lg" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
         </form>
-        <span class="badge text-bg-info rounded-pill float-end mt-2 me-2">@Model.NumGenres Genres</span>
+        <span class="badge text-bg-info rounded-pill float-end mt-2 me-2">@Model.NumGenres</span>
         <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme"></i><span class="hide-md ms-1">Add Genre</span></a>
         <table class="table table-sm genre-table mb-0">
             <tr>
@@ -189,19 +193,24 @@
         function AddGenre(id, owner) {
             let rowid = `GenreId${id}`
             let theTable = $('#tblGenres>tbody')
+            let numgenres = parseInt($('#numgenres').text(), 10)
 
             theTable.prepend(`<tr id='${rowid}'></tr>`)
             const theRow = $(`#${rowid}`)
-
             theRow.load(`?handler=GenreRowPartial&id=${id}&owner=${owner}`);
+            numgenres += 1
+            $('#numgenres').text(numgenres)
         }
 
         function DeleteGenre(id, owner) {
             let rowid = `GenreId${id}`
             const theRow = $(`#${rowid}`)
+            let numgenres = parseInt($('#numgenres').text(), 10)
 
             if (theRow.length > 0) {
                 theRow.remove()
+                numgenres -= 1
+                $('#numgenres').text(numgenres)
             }
         }
 

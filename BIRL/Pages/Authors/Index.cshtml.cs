@@ -261,6 +261,8 @@ public partial class AuthorsModel : BasePageModel
 
         _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
 
+        NumAuthors = authors.Length;
+
         return Page();
     }
 

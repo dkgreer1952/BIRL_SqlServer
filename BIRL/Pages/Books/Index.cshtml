@@ -162,6 +162,10 @@
             font-weight: 400;
         }
 
+        #btnSql:after {
+            content: " Books";
+        }
+
     </style>
 }
 <div class="fixed-headers d-print-none">
@@ -189,7 +193,7 @@
                     <span asp-validation-for="Search" class="text-danger text-start"></span>
                 </td>
                 <td class="text-center hide-md">
-                    <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" onclick="appendAlert(`@Model.SqlAndParams`, `info`)" title="Show SQL">@Model.NumBooks Books</span>
+                    <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" onclick="appendAlert(`@Model.SqlAndParams`, `info`)" title="Show SQL">@Model.NumBooks</span>
                 </td>
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
@@ -564,6 +568,7 @@
         }
 
         function AddBook(id, owner) {
+            let numbooks = parseInt($('#btnSql').text(), 10)
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
@@ -574,15 +579,17 @@
 
                     theTable.prepend(`<tr id='${rowid}'></tr>`)
                     const theRow = $(`#${rowid}`)
-
                     theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
-                }
+                    numbooks += 1
+                    $('#btnSql').text(numbooks)
+               }
             });
         }
 
         function UpdateBook(id, owner) {
             let rowid = `BookId${id}`;
             let theRow = $(`#${rowid}`);
+            let numbooks = parseInt($('#btnSql').text(), 10)
 
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
@@ -598,11 +605,15 @@
                             theTable.prepend(`<tr id='${rowid}'></tr>`)
                             theRow = $(`#${rowid}`)
                             theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
+                            numbooks += 1
+                            $('#btnSql').text(numbooks)
                         }
                     }
                 }
                 else if (theRow.length > 0) {
                     theRow.remove()
+                    numbooks -= 1
+                    $('#btnSql').text(numbooks)
                 }
             });
         }
@@ -610,9 +621,12 @@
         function DeleteBook(id, owner) {
             let rowid = `BookId${id}`
             const theRow = $(`#${rowid}`)
+            let numbooks = parseInt($('#btnSql').text(), 10)
 
             if (theRow.length > 0) {
                 theRow.remove()
+                numbooks -= 1
+                $('#btnSql').text(numbooks)
             }
 
         }

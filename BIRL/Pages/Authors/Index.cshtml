@@ -84,6 +84,10 @@
             color: var(--bs-btn-color);
         }
 
+        #numauthors:after {
+            content: " Authors";
+        }
+
     </style>
 }
 
@@ -129,7 +133,7 @@
                         <div><span asp-validation-for="MaxBooks" class="text-danger"></span></div>
                     </td>
                     <td class="hide-md">
-                        <span class="badge text-bg-info rounded-pill">@Model.NumAuthors Authors</span>
+                        <span id="numauthors" class="badge text-bg-info rounded-pill">@Model.NumAuthors</span>
                     </td>
                     <td class="float-end mt-2 me-1">
                         <div class="input-group input-group-sm flex-nowrap">
@@ -306,6 +310,8 @@
             let minBooks = $('#MinBooks').val()
             let maxBooks = $('#MaxBooks').val()
 
+            let numauthors = parseInt($('#numauthors').text(), 10)
+
             const token = $('input:hidden[name="__RequestVerificationToken"]').val()
 
             fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
@@ -320,7 +326,9 @@
                     if(isVisible) {
                         theTable.prepend(`<tr id='${rowid}'></tr>`)
                         const theRow = $(`#${rowid}`)
-                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+                        numauthors += 1;
+                        $('#numauthors').text(numauthors)
                     }
              })
         }
@@ -328,15 +336,19 @@
         function DeleteAuthor(id, owner) {
             let rowid = `AuthorId${id}`
             const theRow = $(`#${rowid}`)
+            let numauthors = parseInt($('#numauthors').text(), 10)
 
             if (theRow.length > 0) {
                 theRow.remove()
+                numauthors -= 1;
+                $('#numauthors').text(numauthors)
             }
         }
 
         function UpdateAuthor(id, owner) {
             let rowid = `AuthorId${id}`
             const theRow = $(`#${rowid}`)
+            let numauthors = parseInt($('#numauthors').text(), 10)
 
             let authorFilter = $('#authorFilter').val()
             let minBooks = $('#MinBooks').val()
@@ -358,6 +370,8 @@
                     }
                     else {
                         theRow.remove();
+                        numauthors -= 1;
+                        $('#numauthors').text(numauthors)
                     }
              })
         }

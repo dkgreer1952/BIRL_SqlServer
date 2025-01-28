@@ -72,6 +72,10 @@
             }
         }
 
+        #numlists:after {
+            content: " Booklists";
+        }
+
     </style>
 }
 <div class="d-none">
@@ -84,7 +88,7 @@
         <form method="post">
             <input asp-page-handler="Export" type="image" class="ExcelButton float-end hide-lg" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
         </form>
-        <span class="badge text-bg-info rounded-pill float-end mt-2 me-2" style="">@Model.NumLists Booklists</span>
+        <span class="badge text-bg-info rounded-pill float-end mt-2 me-2" style="">@Model.NumLists</span>
         <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank">
             <i class="fa-solid fa-clipboard-list"></i><span class="hide-md ms-1">Add Book List</span>
         </a>
@@ -213,20 +217,25 @@
         function AddBooklist(id, owner) {
             let rowid = `ListID${id}`
             let theTable = $('#tblBookList>tbody')
+            let numlists = parseInt($('#numlists').text(), 10)
 
             theTable.prepend(`<tr id='${rowid}'></tr>`)
             const theRow = $(`#${rowid}`)
-
             theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
+            numlists += 1;
+            $('#numlists').text(numlists)
         }
 
         function DeleteBooklist(id, owner) {
             let rowid = `ListID${id}`
             const theRow = $(`#${rowid}`)
+            let numlists = parseInt($('#numlists').text(), 10)
 
             if (theRow.length > 0) {
                 theRow.remove()
-            }
+                numlists -= 1;
+                $('#numlists').text(numlists)
+           }
         }
 
         function UpdateBooklist(id, owner) {

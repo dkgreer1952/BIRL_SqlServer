@@ -327,8 +327,7 @@
                         theTable.prepend(`<tr id='${rowid}'></tr>`)
                         const theRow = $(`#${rowid}`)
                         theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
-                        numauthors += 1;
-                        $('#numauthors').text(numauthors)
+                        $('#numauthors').text(++numauthors)
                     }
              })
         }
@@ -340,14 +339,13 @@
 
             if (theRow.length > 0) {
                 theRow.remove()
-                numauthors -= 1;
-                $('#numauthors').text(numauthors)
+                $('#numauthors').text(--numauthors)
             }
         }
 
         function UpdateAuthor(id, owner) {
             let rowid = `AuthorId${id}`
-            const theRow = $(`#${rowid}`)
+            let theRow = $(`#${rowid}`)
             let numauthors = parseInt($('#numauthors').text(), 10)
 
             let authorFilter = $('#authorFilter').val()
@@ -366,12 +364,20 @@
                  return response.json()
              }).then((isVisible) => {
                     if(isVisible) {
-                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                        if(theRow.length > 0) {
+                            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                        }
+                        else {
+                            let theTable = $('#tblAuthors>tbody')
+                            theTable.prepend(`<tr id='${rowid}'></tr>`)
+                            theRow = $(`#${rowid}`)
+                            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                            $('#numauthors').text(++numauthors)
+                        }
                     }
                     else {
                         theRow.remove();
-                        numauthors -= 1;
-                        $('#numauthors').text(numauthors)
+                        $('#numauthors').text(--numauthors)
                     }
              })
         }

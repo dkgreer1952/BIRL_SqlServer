@@ -198,8 +198,7 @@
             theTable.prepend(`<tr id='${rowid}'></tr>`)
             const theRow = $(`#${rowid}`)
             theRow.load(`?handler=GenreRowPartial&id=${id}&owner=${owner}`);
-            numgenres += 1
-            $('#numgenres').text(numgenres)
+            $('#numgenres').text(++numgenres)
         }
 
         function DeleteGenre(id, owner) {
@@ -209,8 +208,7 @@
 
             if (theRow.length > 0) {
                 theRow.remove()
-                numgenres -= 1
-                $('#numgenres').text(numgenres)
+                $('#numgenres').text(--numgenres)
             }
         }
 

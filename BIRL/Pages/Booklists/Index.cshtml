@@ -222,8 +222,7 @@
             theTable.prepend(`<tr id='${rowid}'></tr>`)
             const theRow = $(`#${rowid}`)
             theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
-            numlists += 1;
-            $('#numlists').text(numlists)
+            $('#numlists').text(++numlists)
         }
 
         function DeleteBooklist(id, owner) {
@@ -233,8 +232,7 @@
 
             if (theRow.length > 0) {
                 theRow.remove()
-                numlists -= 1;
-                $('#numlists').text(numlists)
+                $('#numlists').text(--numlists)
            }
         }
 

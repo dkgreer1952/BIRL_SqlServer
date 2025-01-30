@@ -21,7 +21,7 @@
     <td class="hide-sm">@Model.Died</td>
     <td class="hide-md"><textarea readonly style="height: 75px; width:100%;">@Model.Description</textarea></td>
     <td>
-        <a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@Model.NumBooks</a>
+        <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@Model.NumBooks</a>
     </td>
     <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
 }

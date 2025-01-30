@@ -228,22 +228,7 @@
                     AuthorId.Clear();
                     AuthorId.Append($"AuthorId{author.AuthorId.ToString()}");
                     <tr id="@AuthorId.ToString()">
-                        <td>
-                            <a asp-page="./Edit" asp-all-route-data="dAuthor" target=@AuthorId.ToString() title="Edit">@author.AuthorId</a>
-                        </td>
-                        <td>
-                            <div class="clearfix">
-                                <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-                                @author.AuthorName
-                            </div>
-                        </td>
-                        <td class="hide-sm">@author.Born</td>
-                        <td class="hide-sm">@author.Died</td>
-                        <td class="hide-md"><textarea readonly style="height: 75px; width:100%;">@author.Description</textarea></td>
-                        <td>
-                            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@author.NumBooks</a>
-                        </td>
-                        <td><a asp-page="./Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                        <partial name="_AuthorRowPartial" model="author" />
                     </tr>
                 }
             </tbody>
@@ -263,8 +248,8 @@
             switch (data.type) {
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
-
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
+
                         $(`[data-updatebooks]`).each(function () {
                             let theRow = $(this)
                             let authorId = theRow.attr('data-updatebooks')
@@ -274,8 +259,18 @@
                             }).then((response) => {
                                 return response.json()
                             }).then((numbooks) => {
-                                theRow.find("a.numbooks").text(numbooks)
-                                theRow.removeAttr("data-updatebooks")
+                                let numauthors = parseInt($('#numauthors').text(), 10)
+                                let minBooks = parseInt($('#MinBooks').val(), 10)
+                                let maxBooks = parseInt($('#MaxBooks').val(), 10)
+
+                                if((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks))   {
+                                    theRow.find("a.numbooks").text(numbooks)
+                                    theRow.removeAttr("data-updatebooks")
+                                }
+                                else {
+                                    theRow.remove()
+                                    $('#numauthors').text(--numauthors)
+                                }
                             });
                         })
                     }
@@ -296,7 +291,19 @@
                     }
                     break;
                 case '@DataItems.BooksAuthorsLink':
-                    $(`#AuthorId${data.id}`).attr('data-updatebooks', data.id)
+                    let theTable = $('#tblAuthors>tbody')
+                    let rowid = `AuthorId${data.id}`
+                    let theRow = $(`#${rowid}`)
+                    if(theRow.length > 0) {
+                        theRow.attr('data-updatebooks', data.id)
+                    }
+                    else {
+                        let numauthors = parseInt($('#numauthors').text(), 10)
+                        theTable.prepend(`<tr id='${rowid}' data-updatebooks = "${data.id}"></tr>`)
+                        theRow = $(`#${rowid}`)
+                        theRow.load(`?handler=AuthorRowPartial&id=${data.id}&owner=${data.owner}`)
+                        $('#numauthors').text(++numauthors)
+                    }
                     break;
                 default:
             };

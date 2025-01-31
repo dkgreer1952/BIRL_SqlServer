@@ -282,13 +282,13 @@ public static class Export
                 cell = row.CreateCell((int)ColHash[list.ListName]);
                 cell.CellStyle = centerStyle;
 
-                if (list.Rank == null)
+                if (list.Rank.HasValue)
                 {
-                    cell.SetCellValue("X");
+                    cell.SetCellValue(list.Rank.Value);
                 }
                 else
                 {
-                    cell.SetCellValue((int)list.Rank);
+                    cell.SetCellValue("X");
                 }
             }
 
@@ -496,8 +496,8 @@ public static class Export
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Rank]);
             cell.CellStyle = rightStyle;
-            if (book.Lists[0].Rank != 0)
-                cell.SetCellValue((int)book.Lists[0].Rank);
+            if (book.Lists[0].Rank.HasValue)
+                cell.SetCellValue((int)book.Lists[0].Rank.Value);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Acquired]);
             cell.CellStyle = dateStyle;
@@ -695,13 +695,13 @@ public static class Export
                 cell = row.CreateCell((int)ColHash[list.List.ListName]);
                 cell.CellStyle = centerStyle;
 
-                if (list.Rank is null)
+                if (list.Rank.HasValue)
                 {
-                    cell.SetCellValue("X");
+                    cell.SetCellValue(list.Rank.Value);
                 }
                 else
                 {
-                    cell.SetCellValue((int)list.Rank);
+                    cell.SetCellValue("X");
                 }
             }
 
@@ -939,11 +939,11 @@ public static class Export
                 BookList.AppendChild(ListID);
                 ListID.InnerText = list.Listname;
 
-                if (list.Rank is not null)
+                if (list.Rank.HasValue)
                 {
                     XmlNode Rank = returnXml.CreateNode("element", "Rank", "");
                     BookList.AppendChild(Rank);
-                    Rank.InnerText = list.Rank.ToString();
+                    Rank.InnerText = list.Rank.Value.ToString();
                 }
             }
 

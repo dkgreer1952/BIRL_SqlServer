@@ -242,124 +242,16 @@
     <table id="tblBooks" class="table table-sm table-striped book_headers">
         <tbody>
             @{
-                Dictionary<string, string> dBook = new()
-            {
-            {"BookID", ""},
-            {"OwnerId", "" },
-            {"AuthorID", ""},
-            {"Genreid", ""}
-            };
                 StringBuilder EditTarget = new();
-                StringBuilder AuthorId = new();
-                StringBuilder GenreId = new();
-                StringBuilder lastName = new();
-
-                string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
             }
 
             @foreach (var book in Model.books)
             {
-                dBook["BookID"] = book.Bookid.ToString();
-                dBook["OwnerId"] = book.Ownerid;
-                dBook["AuthorID"] = "";
-                dBook["Genreid"] = "";
-
                 EditTarget.Clear();
                 EditTarget.Append($"BookId{book.Bookid.ToString()}");
 
-                lastName.Clear();
-
                 <tr id="@EditTarget.ToString()">
-                    <td>
-                        <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.Bookid</a>
-                    </td>
-                    <td>
-                        @if (book.Authors is not null && book.Authors.Count > 0)
-                        {
-                            int comma = book.Authors[0].AuthorName.IndexOf(',');
-                            lastName.Append(comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName);
-                        }
-
-                        @if (Model.chkDescriptions && !string.IsNullOrEmpty(book.Description))
-                        {
-                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="@book.Description" data-bs-toggle="tooltip" data-bs-placement="right">@book.Title</span>
-                        }
-                        else
-                        {
-                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
-                        }
-                    </td>
-                    <td>
-                        @foreach (var author in book.Authors)
-                        {
-                            AuthorId.Clear();
-                            AuthorId.Append("AuthorId" + author.AuthorID.ToString());
-                            dBook["BookID"] = "";
-                            dBook["AuthorID"] = author.AuthorID.ToString();
-                            dBook["Genreid"] = "";
-                            <div data-authorid="@AuthorId.ToString()" class="clearfix">
-                                <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-                                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
-                            </div>
-                        }
-                    </td>
-                    <td class="hide-md">
-                        @foreach (var genre in book.Genres)
-                        {
-                            GenreId.Clear();
-                            GenreId.Append("GenreId" + genre.GenreID.ToString());
-                            dBook["BookID"] = "";
-                            dBook["AuthorID"] = "";
-                            dBook["Genreid"] = genre.GenreID.ToString();
-                            <div data-genreid="@GenreId.ToString()">
-                                <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
-                            </div>
-                        }
-                    </td>
-                    <td class="hide-md">
-                        @book.Firstpublished
-                    </td>
-                    <td class="hide-sm">
-                        <a asp-page="/Reports/BooksAndLists" asp-route-BookID ="@book.Bookid" target="_blank" title="Lists info">@book.Numlists</a>
-                    </td>
-                    <td class="hide-md">
-                        @book.Hardcover
-                    </td>
-                    <td class="hide-md">
-                        @book.Paperback
-                    </td>
-                    <td class="hide-md">
-                        @book.Kindle
-                    </td>
-                    <td class="hide-md">
-                        @book.Nook
-                    </td>
-                    <td class="hide-sm">
-                        @book.Acquired?.ToString(StringOps.DateFormat)
-                    </td>
-                    <td class="hide-md">
-                        @book.Read?.ToString(StringOps.DateFormat)
-                    </td>
-                    <td class="@rankclass">
-                        @if (book.List is not null && book.List.Rank != 0)
-                        {
-                            dBook["BookID"] = "";
-                            dBook["AuthorID"] = "";
-                            dBook["Genreid"] = "";
-                            dBook["Listid"] = book.List.ListId.ToString();
-                            dBook["Rank"] = book.List.Rank.ToString();
-
-                            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@book.List.Rank</a>
-                        }
-                    </td>
-                    @{
-                        dBook["BookID"] = book.Bookid.ToString();
-                        dBook["AuthorID"] = "";
-                        dBook["Genreid"] = "";
-                        dBook["Listid"] = "";
-                        dBook["Rank"] = "";
-                    }
-                    <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                    <partial name="_BookRowPartial" model="book" />
                 </tr>
             }
         </tbody>

@@ -6,7 +6,6 @@
             {"SearchIn", @Model.SearchIn},
             {"Rank", @Model.Rank.ToString()}
             };
-    string rankclass = Model.Listid == 0 ? "rank" : string.Empty;
     string headerClass = Model.columnCounts.ShowColumnCounts ? "header-count" : "header-count invisible";
 
     <tr>
@@ -88,9 +87,12 @@
         @{
             d1["sortOrder"] = @Model.RankSort;
         }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort) @rankclass">
-            <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
-        </th>
+        @if (Model.Listid != 0)
+        {
+            <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort)">
+                <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
+            </th>
+        }
         <th></th>
     </tr>
 }

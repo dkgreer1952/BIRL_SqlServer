@@ -32,7 +32,7 @@ public class ListBooks
 {
     public int BookId { get; set; }
     public int ListId { get; set; }
-    public int Rank { get; set; }
+    public int? Rank { get; set; }
     public string ListName { get; set; }
     public string Owner { get; set; }
     public ListBooks() { }
@@ -41,7 +41,7 @@ public class ListBooks
     {
         BookId = inBookId;
         ListId = inListId;
-        Rank = inRank is null ? 0 : (int)inRank;
+        Rank = inRank;
         ListName = inListName;
         Owner = inOwner;
     }
@@ -70,8 +70,9 @@ public class BookEx
 {
     public BookEx() { }
 
-    public BookEx(BirlTitlesAndAuthor inBook)
+    public BookEx(BirlTitlesAndAuthor inBook, bool getDescription)
     {
+        _getDescription = getDescription;
         Bookid = inBook.BookId;
         Title = inBook.Title;
         AuthorsConcat = inBook.AuthorName;
@@ -94,6 +95,7 @@ public class BookEx
 
     private string _description;
     private readonly int _truncLength = 400;
+    private readonly bool _getDescription;
 
     [Display(Name = "ID")]
     public int Bookid { get; set; }
@@ -107,7 +109,7 @@ public class BookEx
     public IList<AuthorBooks> Authors { get; set; }
     [Display(Name = "Genre")]
     public IList<GenreBooks> Genres { get; set; }
-    public IList<ListBooks> Lists { get; set; }
+    public IList<ListBooks> Lists { get; set; } //Only used for Excel export
     public ListBooks List { get; set; }
 
     [Display(Name = "Read")]
@@ -135,7 +137,13 @@ public class BookEx
     {
         get => _description is null || _description.Length < _truncLength ? _description : _description + '…';
 
-        set => _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
+        set
+        {
+            if (_getDescription)
+            {
+                _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
+            }
+        }
     }
     [Display(Name = "ModDate")]
     public DateTime? Moddate { get; set; }
@@ -168,15 +176,15 @@ public static class BIRLBooksView
 
         return sql;
     }
-    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, int? MaxBooks, SqlParameter[] p, int Listid = 0)
+    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, int? MaxBooks, bool getDescriptions, SqlParameter[] p, int Listid = 0)
     {
         BookEx[] books = null;
 
         try
         {
             books = MaxBooks.HasValue ?
-                await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).Take(MaxBooks.Value).AsNoTracking().Select(b => new BookEx(b)).ToArrayAsync() :
-                await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).AsNoTracking().Select(b => new BookEx(b)).ToArrayAsync();
+                await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).Take(MaxBooks.Value).AsNoTracking().Select(b => new BookEx(b, getDescriptions)).ToArrayAsync() :
+                await context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).AsNoTracking().Select(b => new BookEx(b, getDescriptions)).ToArrayAsync();
 
             //We're going to hit the database once for the links,
             //then query the resulting in-memory lists within the loop
@@ -210,7 +218,6 @@ public static class BIRLBooksView
                     //We have a list specified.  Load the Lists member.
 
                     var qryListsAndBooks = from l in context.BooksListsLinks
-                                            .Include(lists => lists.List)
                                             .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
                                            select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
 
@@ -1163,7 +1170,7 @@ public partial class BooksModel : BasePageModel
 
             var stopWatch = Stopwatch.StartNew();
 
-            books = await BIRLBooksView.GetBooks(Sql, _context, _options.MaxBooks, Params, Listid);
+            books = await BIRLBooksView.GetBooks(Sql, _context, _options.MaxBooks, chkDescriptions, Params, Listid);
 
             stopWatch.Stop();
 
@@ -1242,39 +1249,36 @@ public partial class BooksModel : BasePageModel
     }
     public PartialViewResult OnGetBookRowPartial(int id, string owner)
     {
-        book = _context.BirlTitlesAndAuthors.AsNoTracking()
-            .Where(b => b.OwnerId == owner && b.BookId == id)
-            .Select(b => new BookEx(b)).FirstOrDefault();
-
-        var qryAuthorsAndBooks = from a in _context.BooksAuthorsLinks.AsNoTracking()
-                                 .Where(l => l.OwnerId == owner && l.BookId == id)
-                                 .Include(authors => authors.Author).OrderBy(a => a.Author.AuthorName)
-                                 select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
-
-        var qryGenresAndBooks = from g in _context.BooksGenreLinks.AsNoTracking()
-                                .Where(l => l.OwnerId == owner && l.BookId == id)
-                                .Include(genres => genres.Genre).OrderBy(g => g.Genre.GenreName)
-                                select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
-
-        var qryListsAndBooks = from l in _context.BooksListsLinks.AsNoTracking()
-                               .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid)
-                                .Include(lists => lists.List).OrderBy(l => l.List.ListName)
-                               select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
-
-
-        if (book is not null)
+        if (_context.BirlTitlesAndAuthors.AsNoTracking()
+            .Where(b => b.OwnerId == owner && b.BookId == id).FirstOrDefault() is BirlTitlesAndAuthor theBook)
         {
+            book = new(theBook, !string.IsNullOrEmpty(theBook.Description));
+
+            var qryAuthorsAndBooks = from a in _context.BooksAuthorsLinks.AsNoTracking()
+                                     .Where(l => l.OwnerId == owner && l.BookId == id)
+                                     .Include(authors => authors.Author).OrderBy(a => a.Author.AuthorName)
+                                     select new AuthorBooks(a.AuthorId, a.Author.AuthorName, a.BookId, a.OwnerId);
+
+            var qryGenresAndBooks = from g in _context.BooksGenreLinks.AsNoTracking()
+                                    .Where(l => l.OwnerId == owner && l.BookId == id)
+                                    .Include(genres => genres.Genre).OrderBy(g => g.Genre.GenreName)
+                                    select new GenreBooks(g.GenreId, g.Genre.GenreName, g.BookId, g.OwnerId);
+
             book.Authors = qryAuthorsAndBooks.ToList();
             book.Genres = qryGenresAndBooks.ToList();
 
             if (Listid != 0)
             {
+                var qryListsAndBooks = from l in _context.BooksListsLinks.AsNoTracking()
+                                       .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid)
+                                        .Include(lists => lists.List).OrderBy(l => l.List.ListName)
+                                       select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+
                 book.List = qryListsAndBooks.FirstOrDefault();
             }
         }
 
-
-        return Partial("_BookRowPartial", this);
+        return Partial("_BookRowPartial", book);
     }
     public IActionResult OnGetApplyFilter(int Bookid, string owner, string search, string searchIn)
     {

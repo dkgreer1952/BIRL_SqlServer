@@ -282,7 +282,7 @@ public static class Export
                 cell = row.CreateCell((int)ColHash[list.ListName]);
                 cell.CellStyle = centerStyle;
 
-                if (list.Rank == 0)
+                if (list.Rank == null)
                 {
                     cell.SetCellValue("X");
                 }
@@ -1515,7 +1515,7 @@ public class ExportModel : BasePageModel
                     new("@OwnerId", $"{DataOwner}")
                 ];
 
-                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, theParam);
+                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, true, theParam);
 
                 IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
                     .Include(lists => lists.List)

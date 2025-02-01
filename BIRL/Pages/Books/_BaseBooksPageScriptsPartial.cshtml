@@ -202,7 +202,6 @@
             return response.json()
         }).then((data) => {
             $('#jsonAssignedLists').val(data);
-            setDirty();
         });
     }
 
@@ -299,6 +298,7 @@
         }).then((data) => {
             $('#AuthorsPlaceholder').html(data)
         });
+        setTimeout(function () { $('#SelectedAuthorId').focus(); }, 100);
     }
 
     function ShowAssignedAuthors() {
@@ -367,6 +367,10 @@
         }).then((data) => {
             $('#assignedLists_placeholder').html(data)
         });
+        setTimeout(function () {
+            $('input[data-focus="Focus"]').focus();
+            $('[data-bs-toggle="tooltip"]').tooltip()
+        }, 100);
     }
 
     let AssignedListsSortCol = 'Name';

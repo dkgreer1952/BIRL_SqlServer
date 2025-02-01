@@ -460,22 +460,21 @@
         }
 
         function AddBook(id, owner) {
+            let rowid = `BookId${id}`
             let numbooks = parseInt($('#btnSql').text(), 10)
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
                 if (IsVisible) {
-                    let rowid = `BookId${id}`
                     let theTable = $('#tblBooks>tbody')
-
                     theTable.prepend(`<tr id='${rowid}'></tr>`)
                     const theRow = $(`#${rowid}`)
                     theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
                     $('#btnSql').text(++numbooks)
                }
             });
-            setTimeout(function () { $('[data-bs-toggle="tooltip"]').tooltip(); }, 500);
+            setTimeout(function () { $(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip(); }, 50);
         }
 
         function UpdateBook(id, owner) {
@@ -506,7 +505,7 @@
                     $('#btnSql').text(--numbooks)
                 }
             });
-            setTimeout(function () { $('[data-bs-toggle="tooltip"]').tooltip(); }, 500);
+            setTimeout(function () { $(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip(); }, 50);
         }
 
         function DeleteBook(id, owner) {

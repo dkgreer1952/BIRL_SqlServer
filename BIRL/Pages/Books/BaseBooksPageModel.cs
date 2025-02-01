@@ -190,9 +190,7 @@ public partial class BaseBooksPageModel : BasePageModel
     {
         //Refresh booklists droplist
 
-        AssignedLists = lists;
-
-        List<int> assignedListIds = AssignedLists != null ? AssignedLists.Select(l => l.Listid).ToList() : [];
+        List<int> assignedListIds = lists != null ? lists.Select(l => l.Listid).ToList() : [];
 
         IQueryable<List> qryUnassignedLists = from l in _context.Lists.AsNoTracking()
                                               where l.OwnerId.Equals(DataOwner)
@@ -210,19 +208,17 @@ public partial class BaseBooksPageModel : BasePageModel
     }
     public PartialViewResult OnPostAssignedListsPartial(string SortCol, string SortDir, [FromBody] List<Booklist> lists)
     {
-        AssignedLists = lists;
-
-        if (AssignedLists != null)
+        if (lists != null)
         {
             if (SortCol == "Name")
             {
                 if (SortDir == "Asc")
                 {
-                    AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
+                    lists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
                 }
                 else
                 {
-                    AssignedLists.Sort((b, a) => a.ListName.CompareTo(b.ListName));
+                    lists.Sort((b, a) => a.ListName.CompareTo(b.ListName));
                 }
             }
             else if (SortCol == "Date")
@@ -230,7 +226,7 @@ public partial class BaseBooksPageModel : BasePageModel
                 //Note: Newly added lists will not have a CreateDate, so use Nullable compare to avoid fault
                 if (SortDir == "Asc")
                 {
-                    AssignedLists.Sort((a, b) =>
+                    lists.Sort((a, b) =>
                     {
                         var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
                         if (ret == 0) ret = a.ListName.CompareTo((b.ListName));
@@ -240,7 +236,7 @@ public partial class BaseBooksPageModel : BasePageModel
                 }
                 else
                 {
-                    AssignedLists.Sort((b, a) =>
+                    lists.Sort((b, a) =>
                     {
                         var ret = Nullable.Compare<DateTime>(a.CreateDate, b.CreateDate);
                         if (ret == 0) ret = b.ListName.CompareTo((a.ListName));
@@ -251,7 +247,7 @@ public partial class BaseBooksPageModel : BasePageModel
             }
         }
 
-        return Partial("_AssignedListsPartial", this);
+        return Partial("_AssignedListsPartial", lists);
     }
 
     #endregion

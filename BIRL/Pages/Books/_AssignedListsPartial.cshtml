@@ -1,4 +1,4 @@
-﻿@model BaseBooksPageModel
+﻿@model List<Booklist>
 <table id="tblBookList" class="w-100">
     <tr>
         <th><button type="button" onclick="SortAssignedLists('Name')">Name</button></th>
@@ -6,23 +6,23 @@
         <th><button type="button" onclick="SortAssignedLists('Date')">Date</button></th>
         <th></th>
     </tr>
-    @if (Model.AssignedLists is not null)
+    @if (Model is not null)
     {
-        for (int l = 0; l < Model.AssignedLists.Count; l++)
+        for (int l = 0; l < Model.Count; l++)
         {
             <tr>
                 @{
-                    string placeholder = Model.AssignedLists[l].Added ? "Added" : string.Empty;
-                    string focusme = Model.AssignedLists[l].FocusMe ? "Focus" : string.Empty;
-                    string rank_label = Model.AssignedLists[l].ListName + " Rank";
-                    string deleteLabel = "Unassign " + Model.AssignedLists[l].ListName;
+                    string placeholder = Model[l].Added ? "Added" : string.Empty;
+                    string focusme = Model[l].FocusMe ? "Focus" : string.Empty;
+                    string rank_label = Model[l].ListName + " Rank";
+                    string deleteLabel = "Unassign " + Model[l].ListName;
                 }
                 <td>
-                    <span title="@Model.AssignedLists[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model.AssignedLists[l].ListName</span>
+                    <span title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
                 </td>
-                <td><input type="number" min="0" asp-for="@Model.AssignedLists[l].Rank" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onchange="setDirty()" onblur="RankChanged(this, @Model.AssignedLists[l].Listid, `@Model.AssignedLists[l].Ownerid` )" value="@Model.AssignedLists[l].Rank" /></td>
-                <td>@Model.AssignedLists[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
-                <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model.AssignedLists[l].Listid, `@Model.AssignedLists[l].Ownerid`);"><svg class="icon"><use href="#trash"></use></svg></button></td>
+                <td><input type="number" min="0" asp-for="@Model[l].Rank" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onchange="setDirty()" onblur="RankChanged(this, @Model[l].Listid, `@Model[l].Ownerid` )" value="@Model[l].Rank" /></td>
+                <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
+                <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model[l].Listid, `@Model[l].Ownerid`);"><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

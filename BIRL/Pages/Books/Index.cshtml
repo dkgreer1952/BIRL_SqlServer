@@ -475,6 +475,7 @@
                     $('#btnSql').text(++numbooks)
                }
             });
+            setTimeout(function () { $('[data-bs-toggle="tooltip"]').tooltip(); }, 500);
         }
 
         function UpdateBook(id, owner) {
@@ -505,6 +506,7 @@
                     $('#btnSql').text(--numbooks)
                 }
             });
+            setTimeout(function () { $('[data-bs-toggle="tooltip"]').tooltip(); }, 500);
         }
 
         function DeleteBook(id, owner) {

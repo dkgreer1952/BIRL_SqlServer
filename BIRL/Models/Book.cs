@@ -47,7 +47,7 @@ public partial class Book
     public DateTime CreateDate { get; set; }
     public DateTime ModDate { get; set; }
 
-    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
-    public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }
-    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
+    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = new List<BooksAuthorsLink>();
+    public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = new List<BooksGenreLink>();
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = new List<BooksListsLink>();
 }

@@ -31,5 +31,5 @@ public partial class List
     [MaxLength(25)]
     public string Status { get; set; }
 
-    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = new List<BooksListsLink>();
 }

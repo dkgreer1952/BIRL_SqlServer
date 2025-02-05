@@ -121,7 +121,7 @@
                         </a>
                     </td>
                     <td>
-                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
+                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" onchange="AuthorFilterChanged()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
                         </select>
                     </td>
                     <td class="hide-sm">
@@ -308,6 +308,11 @@
                 default:
             };
         };
+
+        function AuthorFilterChanged() {
+            displayBusyIndicator();
+            $('#theForm').submit()
+        }
 
         function AddAuthor(id, owner) {
             let rowid = `AuthorId${id}`

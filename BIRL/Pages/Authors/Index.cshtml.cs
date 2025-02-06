@@ -170,7 +170,7 @@ public partial class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public int? MaxBooks { get; set; }
 
-    public AuthorItem[] authors;
+    public AuthorItem[] authors = [];
 
     [GeneratedRegex(
     @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references

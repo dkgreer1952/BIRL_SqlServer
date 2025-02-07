@@ -470,6 +470,8 @@ table caption {
 .ExcelButton {
     height: 24px;
     filter: brightness(85%);
+    background: none;
+    border: none;
 
     &:hover {
         filter: brightness(100%);

@@ -151,7 +151,7 @@
                         </div>
                     </td>
                     <td>
-                        <input asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" type="image" class="ExcelButton hide-lg my-1" ID="btnExcelExport" src="~/images/Excel.ico" title="Export to Excel" />
+                        <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel" ><img height="32" src="~/images/Excel.ico" /></button>
                     </td>
                 </tr>
             </table>

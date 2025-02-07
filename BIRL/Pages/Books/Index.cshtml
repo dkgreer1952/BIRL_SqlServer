@@ -197,7 +197,8 @@
                 </td>
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
-                        <input type="search" asp-for="Search" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" />
+                        @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
+                        <input type="search" asp-for="Search" autocomplete="off" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" /><input type="hidden" />
                         <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
                             <i class="fa-solid fa-search"></i>
                         </button>

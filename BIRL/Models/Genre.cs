@@ -4,11 +4,6 @@ namespace BIRL.Models;
 
 public partial class Genre
 {
-    public Genre()
-    {
-        BooksGenreLinks = new HashSet<BooksGenreLink>();
-    }
-
     public int GenreId { get; set; }
 
     [Required]
@@ -20,5 +15,5 @@ public partial class Genre
     public DateTime CreateDate { get; set; }
     public DateTime Moddate { get; set; }
 
-    public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = new List<BooksGenreLink>();
+    public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = [];
 }

@@ -4,11 +4,7 @@ namespace BIRL.Models;
 
 public partial class List
 {
-    public List()
-    {
-        BooksListsLinks = new HashSet<BooksListsLink>();
-    }
-
+    [Display(Name = "Id")]
     public int ListId { get; set; }
 
     [Required]
@@ -31,5 +27,5 @@ public partial class List
     [MaxLength(25)]
     public string Status { get; set; }
 
-    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = new List<BooksListsLink>();
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
 }

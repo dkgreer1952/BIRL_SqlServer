@@ -105,7 +105,7 @@
                         <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
                     </th>
                     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Completed_Asc_Sort, IndexModel.Completed_Desc_Sort) hide-sm">
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">@Html.DisplayNameFor(model => model.booklists[0].Status)</a>
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">Completed</a>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.NumBooks_Asc_Sort, IndexModel.NumBooks_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
@@ -155,7 +155,7 @@
                         <td>
                             <a href="@booklist.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
                         </td>
-                        <td class="hide-sm">@booklist.Status</td>
+                        <td class="hide-sm">@booklist.Completed</td>
                         <td>
                             <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
                         </td>

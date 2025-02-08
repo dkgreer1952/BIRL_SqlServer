@@ -1182,7 +1182,7 @@ public static class Export
             DescriptionCell.CellStyle = VertStyle;
 
             ICell StatusCell = row.CreateCell(3);
-            StatusCell.SetCellValue(item.Status);
+            StatusCell.SetCellValue(item.Completed);
             StatusCell.CellStyle = centerStyle;
 
             ICell BooksCell = row.CreateCell(4);

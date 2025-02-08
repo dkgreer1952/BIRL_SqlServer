@@ -9,7 +9,7 @@ public class BooklistItem
     public string Description { get; set; }
     public string Listurl { get; set; }
     public string Ownerid { get; set; }
-    public string Status { get; set; }
+    public string Completed { get; set; }
     public int NumBooks { get; set; }
 }
 public class IndexModel : BasePageModel
@@ -51,7 +51,7 @@ public class IndexModel : BasePageModel
                                                      Listname = l.ListName,
                                                      Description = l.Description,
                                                      Listurl = l.ListUrl,
-                                                     Status = l.Status,
+                                                     Completed = l.Status,
                                                      Ownerid = l.OwnerId,
                                                      NumBooks = l.BooksListsLinks.Count
                                                  };
@@ -79,8 +79,8 @@ public class IndexModel : BasePageModel
                 ListName_Desc_Sort => qryListReport.OrderByDescending(l => l.Listname),
                 Description_Asc_Sort => qryListReport.OrderBy(l => l.Description),
                 Description_Desc_Sort => qryListReport.OrderByDescending(l => l.Description),
-                Completed_Asc_Sort => qryListReport.OrderBy(l => l.Status == null).ThenBy(l => l.Status).ThenBy(l => l.Listname),
-                Completed_Desc_Sort => qryListReport.OrderByDescending(l => l.Status != null).ThenByDescending(l => l.Status).ThenBy(l => l.Listname),
+                Completed_Asc_Sort => qryListReport.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
+                Completed_Desc_Sort => qryListReport.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
                 NumBooks_Asc_Sort => qryListReport.OrderBy(l => l.NumBooks),
                 NumBooks_Desc_Sort => qryListReport.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
@@ -110,7 +110,7 @@ public class IndexModel : BasePageModel
                                                   Listname = l.ListName,
                                                   Description = l.Description,
                                                   Listurl = l.ListUrl,
-                                                  Status = l.Status,
+                                                  Completed = l.Status,
                                                   Ownerid = l.OwnerId,
                                                   NumBooks = l.BooksListsLinks.Count
                                               };

@@ -4,11 +4,6 @@ namespace BIRL.Models;
 
 public partial class Author
 {
-    public Author()
-    {
-        BooksAuthorsLinks = new HashSet<BooksAuthorsLink>();
-    }
-
     public int AuthorId { get; set; }
 
     [Required]
@@ -26,5 +21,5 @@ public partial class Author
     public DateTime CreateDate { get; set; }
     public DateTime Moddate { get; set; }
 
-    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = new List<BooksAuthorsLink>();
+    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];
 }

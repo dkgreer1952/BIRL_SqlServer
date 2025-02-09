@@ -33,7 +33,7 @@ public class IndexModel : BasePageModel
     public string ListNameSort { get; set; } = ListName_Asc_Sort;
     public string DescriptionSort { get; set; } = Description_Asc_Sort;
     public string CompletedSort { get; set; } = Completed_Desc_Sort;
-    public string NumBooksSort { get; set; } = NumBooks_Asc_Sort;
+    public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
@@ -43,18 +43,44 @@ public class IndexModel : BasePageModel
     public BooklistItem booklist;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BooklistItem> qryListReport = from l in _context.Lists
-                                                 orderby l.ListName
-                                                 select new BooklistItem
-                                                 {
-                                                     Listid = l.ListId,
-                                                     Listname = l.ListName,
-                                                     Description = l.Description,
-                                                     Listurl = l.ListUrl,
-                                                     Completed = l.Status,
-                                                     Ownerid = l.OwnerId,
-                                                     NumBooks = l.BooksListsLinks.Count
-                                                 };
+        //IQueryable<BooklistItem> qryListReport = from l in _context.Lists
+        //                                         orderby l.ListName
+        //                                         select new BooklistItem
+        //                                         {
+        //                                             Listid = l.ListId,
+        //                                             Listname = l.ListName,
+        //                                             Description = l.Description,
+        //                                             Listurl = l.ListUrl,
+        //                                             Completed = l.Status,
+        //                                             Ownerid = l.OwnerId,
+        //                                             NumBooks = l.BooksListsLinks.Count
+        //                                         };
+
+        IQueryable<BooklistItem> qryListReport =
+            from booklists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
+            join listLinks in _context.BooksListsLinks
+            on new { booklists.OwnerId, booklists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
+            from link in linksGrp.DefaultIfEmpty()
+            select new { booklists, link } into listGrp
+            group listGrp by new { listGrp.booklists.ListId, listGrp.booklists.OwnerId } into grp1
+            select new
+            {
+                grp1.Key.ListId,
+                grp1.Key.OwnerId,
+                numbooks = grp1.Count(g => g.link != null)
+            } into grp2
+            join list in _context.Lists on new { grp2.ListId, grp2.OwnerId } equals new { list.ListId, list.OwnerId }
+            orderby list.ListName
+            select new BooklistItem
+            {
+                Listid = list.ListId,
+                Listname = list.ListName,
+                Description = list.Description,
+                Listurl = list.ListUrl,
+                Completed = list.Status,
+                Ownerid = list.OwnerId,
+                NumBooks = grp2.numbooks
+            };
 
         if (!DataOwner.Equals("All"))
         {
@@ -69,7 +95,7 @@ public class IndexModel : BasePageModel
             ListNameSort = sortOrder == ListName_Asc_Sort ? ListName_Desc_Sort : ListName_Asc_Sort;
             DescriptionSort = sortOrder == Description_Asc_Sort ? Description_Desc_Sort : Description_Asc_Sort;
             CompletedSort = sortOrder == Completed_Asc_Sort ? Completed_Desc_Sort : Completed_Asc_Sort;
-            NumBooksSort = sortOrder == NumBooks_Asc_Sort ? NumBooks_Desc_Sort : NumBooks_Asc_Sort;
+            NumBooksSort = sortOrder == NumBooks_Desc_Sort ? NumBooks_Asc_Sort : NumBooks_Desc_Sort;
 
             qryListReport = sortOrder switch
             {

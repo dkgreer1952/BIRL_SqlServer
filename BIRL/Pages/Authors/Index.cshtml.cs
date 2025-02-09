@@ -42,18 +42,44 @@ public partial class AuthorsModel : BasePageModel
     {
         char[] separators = [',', '|', ';'];
 
-        IQueryable<AuthorItem> qryAuthors = from a in context.Authors.AsNoTracking()
-                                            orderby a.Moddate descending
-                                            select new AuthorItem
-                                            {
-                                                AuthorId = a.AuthorId,
-                                                AuthorName = a.AuthorName,
-                                                Born = a.Born,
-                                                Died = a.Died,
-                                                Description = a.Description,
-                                                Ownerid = a.OwnerId,
-                                                NumBooks = a.BooksAuthorsLinks.Count
-                                            };
+        //IQueryable<AuthorItem> qryAuthors = from a in context.Authors.AsNoTracking()
+        //                                    orderby a.Moddate descending
+        //                                    select new AuthorItem
+        //                                    {
+        //                                        AuthorId = a.AuthorId,
+        //                                        AuthorName = a.AuthorName,
+        //                                        Born = a.Born,
+        //                                        Died = a.Died,
+        //                                        Description = a.Description,
+        //                                        Ownerid = a.OwnerId,
+        //                                        NumBooks = a.BooksAuthorsLinks.Count
+        //                                    };
+
+        IQueryable<AuthorItem> qryAuthors =
+            from authors in _context.Authors.Select(a => new { a.AuthorId, a.OwnerId })
+            join authorLinks in _context.BooksAuthorsLinks
+            on new { authors.OwnerId, authors.AuthorId } equals new { authorLinks.OwnerId, authorLinks.AuthorId } into linksGrp
+            from link in linksGrp.DefaultIfEmpty()
+            select new { authors, link } into authorGrp
+            group authorGrp by new { authorGrp.authors.AuthorId, authorGrp.authors.OwnerId } into grp1
+            select new
+            {
+                grp1.Key.AuthorId,
+                grp1.Key.OwnerId,
+                numbooks = grp1.Select(g => g.link).Count(a => a != null),
+            } into grp2
+            join author in _context.Authors on new { grp2.AuthorId, grp2.OwnerId } equals new { author.AuthorId, author.OwnerId }
+            orderby author.Moddate descending
+            select new AuthorItem
+            {
+                AuthorId = author.AuthorId,
+                AuthorName = author.AuthorName,
+                Born = author.Born,
+                Died = author.Died,
+                Description = author.Description,
+                Ownerid = author.OwnerId,
+                NumBooks = grp2.numbooks
+            };
 
         //Filtering
 
@@ -231,7 +257,7 @@ public partial class AuthorsModel : BasePageModel
             * then filter the List using a regular expression.
             */
 
-            var AuthorList = (await qryAuthors.Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
+            var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
             .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
 
             authors = [.. AuthorList];
@@ -247,17 +273,17 @@ public partial class AuthorsModel : BasePageModel
 
             if (IsSearch) //Search requested
             {
-                authors = await qryAuthors.ToArrayAsync();
+                authors = await qryAuthors.AsNoTracking().ToArrayAsync();
             }
             else //Initial get. Cap the records fetched.
             {
                 int? MaxAuthors = _options.MaxAuthors;
 
-                authors = MaxAuthors.HasValue ? await qryAuthors.Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.ToArrayAsync();
+                authors = MaxAuthors.HasValue ? await qryAuthors.AsNoTracking().Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.AsNoTracking().ToArrayAsync();
             }
         }
 
-        _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
+        _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.AsNoTracking().ToQueryString());
 
         NumAuthors = authors.Length;
 

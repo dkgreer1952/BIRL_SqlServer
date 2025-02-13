@@ -8,8 +8,10 @@ global using Microsoft.EntityFrameworkCore;
 using BIRL;
 using BIRL.Pages.Books;
 using IdentitySample.Logger;
-using Microsoft.Extensions.Logging.EventLog;
 using System.Text.Json;
+#if WINDOWS
+using Microsoft.Extensions.Logging.EventLog;
+#endif
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,12 +41,14 @@ builder.Logging.AddDBLogger(options =>
         options.ConnectionString = connectionString
 );
 
+#if WINDOWS
 builder.Logging.AddEventLog(new EventLogSettings()
 {
     SourceName = "BIRL_Sql",
     LogName = "BIRL_SQLServer"
 }
 );
+#endif
 
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();
 

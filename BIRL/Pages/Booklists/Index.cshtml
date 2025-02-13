@@ -120,46 +120,16 @@
         <table ID="tblBookList" class="table table-sm table-striped booklist">
             <tbody>
                 @{
-                    var dBooklist = new Dictionary<string, string> {
-                {"OwnerId", "" },
-                {"Listid", ""}
-                };
-
-                    Dictionary<string, string> dBook = new()
-                    {
-                {"OwnerId", "" },
-                {"AuthorId", ""},
-                {"Genre", "" },
-                {"Listid", "" }
-                };
-
                     StringBuilder ListId = new();
                 }
 
                 @foreach (var booklist in Model.booklists)
                 {
-                    dBooklist["Listid"] = booklist.Listid.ToString();
-                    dBooklist["OwnerId"] = booklist.Ownerid;
-
-                    dBook["OwnerId"] = booklist.Ownerid;
-                    dBook["Listid"] = booklist.Listid.ToString();
-
                     ListId.Clear();
                     ListId.Append($"ListID{booklist.Listid.ToString()}");
 
                     <tr id="@ListId.ToString()">
-                        <td>
-                            <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@booklist.Listid</a>
-                        </td>
-                        <td>@booklist.Listname</td>
-                        <td>
-                            <a href="@booklist.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@booklist.Description</a>
-                        </td>
-                        <td class="hide-sm">@booklist.Completed</td>
-                        <td>
-                            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@booklist.NumBooks</a>
-                        </td>
-                        <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                        <partial name="_BooklistRowPartial" model="booklist" />
                     </tr>
                 }
             </tbody>

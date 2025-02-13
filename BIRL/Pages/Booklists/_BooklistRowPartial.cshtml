@@ -13,17 +13,17 @@
             };
 
     string ListId = "ListId" + Model.Listid.ToString();
-
-    <td>
-        <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId.ToString() title="Edit">@Model.Listid</a>
-    </td>
-    <td>@Model.Listname</td>
-    <td>
-        <a href="@Model.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@Model.Description</a>
-    </td>
-    <td class="hide-sm">@Model.Completed</td>
-    <td>
-        <a asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.NumBooks</a>
-    </td>
-    <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>
 }
+
+<td>
+    <a asp-page="./Edit" asp-all-route-data="dBooklist" target=@ListId title="Edit">@Model.Listid</a>
+</td>
+<td>@Model.Listname</td>
+<td>
+    <a href="@Model.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@Model.Description</a>
+</td>
+<td class="hide-sm">@Model.Completed</td>
+<td>
+    <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.NumBooks</a>
+</td>
+<td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon"><use href="#trash"></use></svg></a></td>

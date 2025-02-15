@@ -1517,10 +1517,10 @@ public class ExportModel : BasePageModel
 
                 books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, true, theParam);
 
-                IQueryable<ListBooks> qryLists = from l in _context.BooksListsLinks
-                    .Include(lists => lists.List)
-                    .Where(l => l.OwnerId.Equals(books[0].Ownerid))
-                                                 select new ListBooks(l.BookId, l.ListId, l.Rank, l.List.ListName, l.OwnerId);
+                IQueryable<ListBooks> qryLists = _context.BooksListsLinks
+                            .Include(lists => lists.List)
+                            .Where(l => l.OwnerId.Equals(books[0].Ownerid))
+                            .Select(l => new ListBooks(l));
 
                 var theLists = await qryLists.AsNoTracking().ToListAsync();
 

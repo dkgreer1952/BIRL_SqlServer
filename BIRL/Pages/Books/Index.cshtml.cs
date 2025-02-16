@@ -367,7 +367,7 @@ public partial class BooksModel : BasePageModel
     public string NookSort { get; set; } = Nook_Asc_Sort;
     public string AcquiredSort { get; set; } = Acquired_Desc_Sort;
     public string ReadSort { get; set; } = Read_Desc_Sort;
-    public string RankSort { get; set; } = Rank_Desc_Sort;
+    public string RankSort { get; set; } = Rank_Asc_Sort;
     public int NumBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]
@@ -1173,7 +1173,7 @@ public partial class BooksModel : BasePageModel
 
             _logger.LogInformation("OnGet Books:\n{sql}\n\nExecution time: {elapsed} ms", SqlAndParams, stopWatch.ElapsedMilliseconds);
 
-            if (!Listid.Equals(0))
+            if (!Listid.Equals(0)) //This is a books-on-list view
             {
                 if (!string.IsNullOrEmpty(sortOrder)) //Column header clicked
                 {
@@ -1183,6 +1183,10 @@ public partial class BooksModel : BasePageModel
                         Rank_Desc_Sort => [.. books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
                         _ => books //Other column sorting handled earlier
                     };
+                }
+                else //Initial load
+                {
+                    books = [.. books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)];
                 }
             }
         }

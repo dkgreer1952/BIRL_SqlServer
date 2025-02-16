@@ -15,17 +15,17 @@ public class AuthorBooks
 {
     public AuthorBooks() { }
 
-    public AuthorBooks(BooksAuthorsLink link)
+    public AuthorBooks(int authorId, int bookId, string authorName, string owner)
     {
-        AuthorID = link.AuthorId;
-        AuthorName = link.Author.AuthorName;
-        BookId = link.BookId;
-        Owner = link.OwnerId;
+        AuthorID = authorId;
+        AuthorName = authorName;
+        BookId = bookId;
+        Owner = owner;
     }
-    public int BookId { get; set; }
-    public int AuthorID { get; set; }
-    public string AuthorName { get; set; }
-    public string Owner { get; set; }
+    public int BookId { get; private set; }
+    public int AuthorID { get; private set; }
+    public string AuthorName { get; private set; }
+    public string Owner { get; private set; }
 }
 
 public class ListBooks
@@ -200,8 +200,9 @@ public static class BIRLBooksView
 
                 var qryAuthorsAndBooks = context.BooksAuthorsLinks
                                          .Include(authors => authors.Author)
+                                         .Select(a => new { a.AuthorId, a.BookId, a.OwnerId, a.Author.AuthorName })
                                          .Where(l => bookids.Contains(l.BookId) && l.OwnerId == books[0].Ownerid)
-                                         .Select(a => new AuthorBooks(a));
+                                         .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.AuthorName, a.OwnerId));
 
                 var qryGenresAndBooks = context.BooksGenreLinks
                                         .Include(genres => genres.Genre)
@@ -1257,8 +1258,10 @@ public partial class BooksModel : BasePageModel
 
             var qryAuthorsAndBooks = _context.BooksAuthorsLinks.AsNoTracking()
                                      .Where(l => l.OwnerId == owner && l.BookId == id)
-                                     .Include(authors => authors.Author).OrderBy(a => a.Author.AuthorName)
-                                     .Select(a => new AuthorBooks(a));
+                                     .Include(authors => authors.Author)
+                                     .Select(a => new { a.AuthorId, a.BookId, a.Author.AuthorName, a.OwnerId })
+                                     .OrderBy(a => a.AuthorName)
+                                     .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.AuthorName, a.OwnerId));
 
             var qryGenresAndBooks = _context.BooksGenreLinks.AsNoTracking()
                                     .Where(l => l.OwnerId == owner && l.BookId == id)

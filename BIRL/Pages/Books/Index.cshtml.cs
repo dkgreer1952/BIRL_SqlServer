@@ -212,27 +212,15 @@ public static class BIRLBooksView
 
                 var GenresAndBooksList = await qryGenresAndBooks.AsNoTracking().ToListAsync();
 
-                //We only need to load the Lists member if Listid is other than 0, indicating this is
-                //a books-on-list view.
+                //Listid == 0: Regular Books view.  There will be no records in Bookslistslinks having Bookid == 0
+                //Listid != 0: Show the books on that list
 
-                List<ListBooks> ListsAndBooksList;
+                var qryListsAndBooks = context.BooksListsLinks
+                                        .Include(l => l.List)
+                                        .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
+                                        .Select(l => new ListBooks(l));
 
-                if (Listid == 0)
-                {
-                    //Not a books-on-list view.  Just initialize the Lists member, but don't load it.
-                    ListsAndBooksList = [];
-                }
-                else
-                {
-                    //We have a list specified.  Load the Lists member.
-
-                    var qryListsAndBooks = context.BooksListsLinks
-                                            .Include(l => l.List)
-                                            .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
-                                            .Select(l => new ListBooks(l));
-
-                    ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
-                }
+                var ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
 
                 for (int i = 0; i < books.Length; i++)
                 {

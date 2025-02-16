@@ -248,10 +248,9 @@
 
             @foreach (var book in Model.books)
             {
-                EditTarget.Clear();
-                EditTarget.Append($"BookId{book.Bookid.ToString()}");
+                EditTarget.Clear().Append($"BookId{book.Bookid.ToString()}");
 
-                <tr id="@EditTarget.ToString()">
+                <tr id="@EditTarget">
                     <partial name="_BookRowPartial" model="book" />
                 </tr>
             }

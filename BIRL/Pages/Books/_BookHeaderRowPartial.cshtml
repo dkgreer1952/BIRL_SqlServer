@@ -1,98 +1,55 @@
 ﻿@model BooksModel
 @{
-    var d1 = new Dictionary<string, string> {
-            {"sortOrder", @Model.BookIDSort},
-            {"Search", @Model.Search},
-            {"SearchIn", @Model.SearchIn},
-            {"Rank", @Model.Rank.ToString()}
-            };
     string headerClass = Model.columnCounts.ShowColumnCounts ? "header-count" : "header-count invisible";
-
-    <tr>
-        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.BookID_Asc_Sort, BooksModel.BookID_Desc_Sort)>
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Bookid)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.TitleSort;
-        }
-        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Title_Asc_Sort, BooksModel.Title_Desc_Sort)>
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Title)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.AuthorSort;
-        }
-        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Author_Asc_Sort, BooksModel.Author_Desc_Sort)>
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Authors)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.GenreSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Genre_Asc_Sort, BooksModel.Genre_Desc_Sort) hide-md">
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Genres)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.PublishedSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-md">
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.ListsSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Lists_Asc_Sort, BooksModel.Lists_Desc_Sort) hide-sm">
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Numlists)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.HardcoverSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Hardcover_Asc_Sort, BooksModel.Hardcover_Desc_Sort) hide-md">
-            <div><span class="@headerClass">@Model.columnCounts.NumHardcover</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.PaperbackSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Paperback_Asc_Sort, BooksModel.Paperback_Desc_Sort) hide-md">
-            <div><span class="@headerClass">@Model.columnCounts.NumPaperback</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.KindleSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Kindle_Asc_Sort, BooksModel.Kindle_Desc_Sort) hide-md">
-            <div><span class="@headerClass">@Model.columnCounts.NumKindle</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.NookSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Nook_Asc_Sort, BooksModel.Nook_Desc_Sort) hide-md">
-            <div><span class="@headerClass">@Model.columnCounts.NumNook</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.AcquiredSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
-            <div><span class="@headerClass">@Model.columnCounts.NumAcquired</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.ReadSort;
-        }
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-md ">
-            <div><span class="@headerClass">@Model.columnCounts.NumRead</span></div>
-            <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
-        </th>
-        @{
-            d1["sortOrder"] = @Model.RankSort;
-        }
-        @if (Model.Listid != 0)
-        {
-            <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort)">
-                <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
-            </th>
-        }
-        <th></th>
-    </tr>
 }
+<tr>
+    <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.BookID_Asc_Sort, BooksModel.BookID_Desc_Sort)>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.BookIDSort">@Html.DisplayNameFor(model => model.books[0].Bookid)</a>
+    </th>
+    <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Title_Asc_Sort, BooksModel.Title_Desc_Sort)>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort">@Html.DisplayNameFor(model => model.books[0].Title)</a>
+    </th>
+    <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Author_Asc_Sort, BooksModel.Author_Desc_Sort)>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort">@Html.DisplayNameFor(model => model.books[0].Authors)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Genre_Asc_Sort, BooksModel.Genre_Desc_Sort) hide-md">
+        <a asp-page="./Index" asp-route-sortOrder="@Model.GenreSort">@Html.DisplayNameFor(model => model.books[0].Genres)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-md">
+        <a asp-page="./Index" asp-route-sortOrder="@Model.PublishedSort">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Lists_Asc_Sort, BooksModel.Lists_Desc_Sort) hide-sm">
+        <a asp-page="./Index" asp-route-sortOrder="@Model.ListsSort">@Html.DisplayNameFor(model => model.books[0].Numlists)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Hardcover_Asc_Sort, BooksModel.Hardcover_Desc_Sort) hide-md">
+        <div><span class="@headerClass">@Model.columnCounts.NumHardcover</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.HardcoverSort" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Paperback_Asc_Sort, BooksModel.Paperback_Desc_Sort) hide-md">
+        <div><span class="@headerClass">@Model.columnCounts.NumPaperback</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.PaperbackSort" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Kindle_Asc_Sort, BooksModel.Kindle_Desc_Sort) hide-md">
+        <div><span class="@headerClass">@Model.columnCounts.NumKindle</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.KindleSort" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Nook_Asc_Sort, BooksModel.Nook_Desc_Sort) hide-md">
+        <div><span class="@headerClass">@Model.columnCounts.NumNook</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.NookSort" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
+        <div><span class="@headerClass">@Model.columnCounts.NumAcquired</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.AcquiredSort">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
+    </th>
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-md ">
+        <div><span class="@headerClass">@Model.columnCounts.NumRead</span></div>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.ReadSort">@Html.DisplayNameFor(model => model.books[0].Read)</a>
+    </th>
+    @if (Model.Listid != 0)
+    {
+        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort)">
+            <a asp-page="./Index" asp-route-sortOrder="@Model.RankSort">Rank</a>
+        </th>
+    }
+    <th></th>
+</tr>

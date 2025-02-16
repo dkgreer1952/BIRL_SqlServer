@@ -8,11 +8,8 @@
             {"Genreid", ""}
             };
 
-    string AuthorId;
-    string GenreId;
     string lastName = string.Empty;
-
-    string EditTarget = $"BookId{Model.Bookid.ToString()}";
+    string EditTarget = $"BookId{Model.Bookid}";
 }
 <td>
     <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget title="Edit">@Model.Bookid</a>
@@ -36,7 +33,7 @@
 <td>
     @foreach (var author in Model.Authors)
     {
-        AuthorId = $"AuthorId{author.AuthorID}";
+        string AuthorId = $"AuthorId{author.AuthorID}";
         dBook["BookID"] = "";
         dBook["AuthorID"] = author.AuthorID.ToString();
         dBook["Genreid"] = "";
@@ -49,7 +46,7 @@
 <td class="hide-md">
     @foreach (var genre in Model.Genres)
     {
-        GenreId = $"GenreId{genre.GenreID}";
+        string GenreId = $"GenreId{genre.GenreID}";
         dBook["BookID"] = "";
         dBook["AuthorID"] = "";
         dBook["Genreid"] = genre.GenreID.ToString();

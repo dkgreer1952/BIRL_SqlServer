@@ -1,23 +1,23 @@
-﻿@model BaseBooksPageModel
+﻿@model List<Authors>
 <table id="tblAuthors" class="w-100">
-    @if (Model.AssignedAuthors != null)
+    @if (Model != null)
     {
         var dAuthor = new Dictionary<string, string> {
     {"AuthorId", ""},
     {"OwnerId", "" }
     };
-        for (int a=0; a < Model.AssignedAuthors.Count; a++)
+        for (int a=0; a < Model.Count; a++)
         {
             <tr>
                 @{
-                    dAuthor["AuthorId"] = Model.AssignedAuthors[a].Id.ToString();
-                    dAuthor["OwnerId"] = Model.AssignedAuthors[a].OwnerId;
-                    string deleteLabel = "Unassign " + Model.AssignedAuthors[a].Name;
+                    dAuthor["AuthorId"] = Model[a].Id.ToString();
+                    dAuthor["OwnerId"] = Model[a].OwnerId;
+                    string deleteLabel = "Unassign " + Model[a].Name;
                 }
                 <td style="width:90%;">
-                    <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model.AssignedAuthors[a].Name</a>
+                    <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].Name</a>
                 </td>
-                <td class="text-end"><button type="button" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel" onclick="UnassignAuthor(@Model.AssignedAuthors[a].Id, `@Model.AssignedAuthors[a].OwnerId`)"><svg class="icon"><use href="#trash"></use></svg></button></td>
+                <td class="text-end"><button type="button" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel" onclick="UnassignAuthor(@Model[a].Id, `@Model[a].OwnerId`)"><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

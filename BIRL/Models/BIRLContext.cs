@@ -87,6 +87,8 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Moddate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
+            entity.Property(e => e.Aka)
+            .HasMaxLength(255);
         });
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>

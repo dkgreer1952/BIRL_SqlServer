@@ -15,6 +15,10 @@
     <div class="clearfix">
         <button type="button" class="btn-wiki float-end" onclick="WikiName(`@Model.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
         @Model.AuthorName
+        @if (!string.IsNullOrEmpty(Model.Aka))
+        {
+            <div class="hide-md">(aka @Model.Aka)</div>
+        }
     </div>
 </td>
 <td class="hide-sm">@Model.Born</td>

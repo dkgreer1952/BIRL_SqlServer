@@ -17,6 +17,7 @@ public class AuthorItem
 {
     public int AuthorId { get; set; }
     public string AuthorName { get; set; }
+    public string Aka { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }
     public string Description { get; set; }
@@ -38,6 +39,60 @@ public partial class AuthorsModel : BasePageModel
         public const string Died = "Died";
         public const string Description = "Description";
     }
+
+    #region Properties
+    public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
+    public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
+    public const string Author_Asc_Sort = "Author_Asc_Sort";
+    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Born_Asc_Sort = "Born_Asc_Sort";
+    public const string Born_Desc_Sort = "Born_Desc_Sort";
+    public const string Died_Asc_Sort = "Died_Asc_Sort";
+    public const string Died_Desc_Sort = "Died_Desc_Sort";
+    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
+    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
+
+    public int NumAuthors { get; set; }
+    public string AuthorIDSort { get; set; } = AuthorID_Desc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc_Sort;
+    public string BornSort { get; set; } = Born_Asc_Sort;
+    public string DiedSort { get; set; } = Died_Asc_Sort;
+    public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
+
+
+    [BindProperty(SupportsGet = true)]
+    public string sortOrder { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string SearchIn { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string Search { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public bool IsSearch { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public AuthorFilterType authorFilter { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public int? MinBooks { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public int? MaxBooks { get; set; }
+
+    public AuthorItem[] authors = [];
+
+    [GeneratedRegex(
+    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references
+        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
+        |                                               # or:
+        [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes
+        ",
+        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
+    )]
+    private static partial Regex RegexReferences();
+    #endregion
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn, BIRLContext context)
     {
@@ -75,6 +130,7 @@ public partial class AuthorsModel : BasePageModel
             {
                 AuthorId = author.AuthorId,
                 AuthorName = author.AuthorName,
+                Aka = author.Aka,
                 Born = author.Born,
                 Died = author.Died,
                 Description = author.Description,
@@ -141,14 +197,19 @@ public partial class AuthorsModel : BasePageModel
                     qryAuthors.Where(a => a.Died == Search);
             }
 
+            IQueryable<AuthorItem> qryName()
+            {
+                return qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search));
+            }
+
             qryAuthors = SearchIn switch
             {
                 SearchCol.AuthorID => qryIds(),
-                SearchCol.AuthorName => qryAuthors.Where(a => a.AuthorName.Contains(Search)),
+                SearchCol.AuthorName => qryName(),
                 SearchCol.Born => qryBorn(),
                 SearchCol.Died => qryDied(),
                 SearchCol.Description => qryAuthors.Where(a => a.Description.Contains(Search)),
-                _ => qryAuthors.Where(a => a.AuthorName.Contains(Search))
+                _ => qryName()
             };
         }
 
@@ -156,59 +217,6 @@ public partial class AuthorsModel : BasePageModel
     }
 
 
-    #region Properties
-    public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
-    public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
-    public const string Born_Asc_Sort = "Born_Asc_Sort";
-    public const string Born_Desc_Sort = "Born_Desc_Sort";
-    public const string Died_Asc_Sort = "Died_Asc_Sort";
-    public const string Died_Desc_Sort = "Died_Desc_Sort";
-    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
-
-    public int NumAuthors { get; set; }
-    public string AuthorIDSort { get; set; } = AuthorID_Desc_Sort;
-    public string AuthorSort { get; set; } = Author_Asc_Sort;
-    public string BornSort { get; set; } = Born_Asc_Sort;
-    public string DiedSort { get; set; } = Died_Asc_Sort;
-    public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
-
-
-    [BindProperty(SupportsGet = true)]
-    public string sortOrder { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public string SearchIn { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public string Search { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public bool IsSearch { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public AuthorFilterType authorFilter { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public int? MinBooks { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public int? MaxBooks { get; set; }
-
-    public AuthorItem[] authors = [];
-
-    [GeneratedRegex(
-    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references
-        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
-        |                                               # or:
-        [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes
-        ",
-        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
-    )]
-    private static partial Regex RegexReferences();
-    #endregion
     public async Task<IActionResult> OnGetAsync()
     {
         var qryAuthors = GetQuery(DataOwner, MinBooks, MaxBooks, Search, SearchIn, _context);

@@ -89,6 +89,10 @@
             text-align: right;
         }
 
+        .old-list {
+            display: none;
+        }
+
         .menu {
             width: 100%;
             table-layout: fixed;
@@ -131,6 +135,13 @@
             <table class="menu">
                 <tr>
                     <td>
+                        @if (string.IsNullOrEmpty(Model.Search))
+                        {
+                            <div class='form-check form-switch form-check-inline checkbox-lg'>
+                                <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged()" />
+                                <label class="form-check-label" asp-for="chkAllLists" title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
+                            </div>
+                        }
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
@@ -181,8 +192,10 @@
         };
             var d1 = new Dictionary<string, string>
         {
+        {"chkAllLists", Model.chkAllLists.ToString()},
         {"Search", Model.Search},
         {"SearchIn", Model.SearchIn},
+        {"maxModAge", Model.maxModAge.ToString()},
         {"sortOrder", ""}
         };
             StringBuilder EditTarget = new();
@@ -227,6 +240,10 @@
     </div>
     <div class="scroll-area">
         <table class="table table-sm table-striped books-lists">
+            @{
+                string[] oldClass = [string.Empty, "class=old-list"];
+                int idxClass = 0;
+            }
             @foreach (var book in Model.books)
             {
                 dBook["BookID"] = book.BookId.ToString();
@@ -270,7 +287,10 @@
                             {
                                 ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
                                 dBooksOnList["ListId"] = list.ListId.ToString();
-                                <tr>
+                                idxClass = (!string.IsNullOrEmpty(Model.Search) ||
+                                !Model.maxModAge.HasValue ||
+                                ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
+                                <tr @oldClass[idxClass]>
                                     <td>
                                         <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
                                     </td>
@@ -299,8 +319,18 @@
 
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
+        function AllListsChanged() {
+            if ($('#chkAllLists').prop('checked')) {
+                $('.old-list').show();
+            }
+            else {
+                $('.old-list').hide();
+            }
+        }
+
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();
+            AllListsChanged();
         });
 
         bcDataChanged.onmessage = (messageEvent) => {

@@ -140,14 +140,14 @@
     <div class="fixed-headers">
         @if (string.IsNullOrEmpty(Model.Search))
         {
-            <h3 class="text-center text-primary">
-                Books and Lists
+            <h3 id="heading" class="text-center text-primary">
+                Books and Recent Lists
             </h3>
         }
         else
         {
             <h3 class="text-center text-primary">
-                Books and Lists
+                Books and All Lists
             </h3>
         }
         <form method="post" id="theForm">
@@ -325,9 +325,11 @@
         function AllListsChanged() {
             if ($('#chkAllLists').prop('checked')) {
                 $('.old-list').show();
+                $('#heading').text('Books and All Lists')
             }
             else {
                 $('.old-list').hide();
+                $('#heading').text('Books and Recent Lists')
             }
         }
 

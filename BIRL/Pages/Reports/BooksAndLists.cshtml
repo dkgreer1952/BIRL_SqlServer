@@ -118,14 +118,22 @@
 }
 
 @functions {
-    // Note we cannot use tag helpers here.  Pure html only.
-    private void RenderRow(BookList list)
+#pragma warning disable CS1998
+    // Note: In order to use tag helpers here, the function must return an async Task. The call to it must await it, of course
+    // Alternatively, we could just use an href and return void, but then we'd have to man-handle the routing string,
+    // which could prove brittle if the routing template in the Books page is changed in the future.
+    private async Task RenderRow(BookList list)
     {
+        var dBooksOnList = new Dictionary<string, string>
+        {
+        {"OwnerId", list.OwnerId },
+        {"ListId", list.ListId.ToString()},
+        };
+
         string ListTarget = $"ListBookTab{list.ListId}";
-        string href = $"/Books/{list.OwnerId}/0/0/{list.ListId}";
 
         <td>
-            <a href="@href" target="@ListTarget" title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+            <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target="@ListTarget" title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
         </td>
         <td>
             @list.CreateDate?.ToString(StringOps.DateFormat)
@@ -135,6 +143,8 @@
         </td>
         <td>@list.Rank</td>
     }
+
+#pragma warning restore CS1998
 }
 <div class="books-lists-container">
     <div class="fixed-headers">
@@ -296,7 +306,7 @@
                                 {
                                     <tr>
                                         @{
-                                            RenderRow(list);
+                                            await RenderRow(list);
                                         }
                                     </tr>
                                 }
@@ -304,7 +314,7 @@
                                 {
                                     <tr class="old-list">
                                         @{
-                                            RenderRow(list);
+                                            await RenderRow(list);
                                         }
                                     </tr>
                                 }

@@ -117,6 +117,25 @@
     $"and lists assigned within the {@Model.maxModAge.ToString()} days preceeding the book moddate</br>(unless All Lists is turned on)";
 }
 
+@functions {
+    // Note we cannot use tag helpers here.  Pure html only.
+    private void RenderRow(BookList list)
+    {
+        string ListTarget = $"ListBookTab{list.ListId}";
+        string href = $"/Books/{list.OwnerId}/0/0/{list.ListId}";
+
+        <td>
+            <a href="@href" target="@ListTarget" title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+        </td>
+        <td>
+            @list.CreateDate?.ToString(StringOps.DateFormat)
+        </td>
+        <td class="hide-md">
+            @list.ModDate?.ToString(StringOps.DateFormat)
+        </td>
+        <td>@list.Rank</td>
+    }
+}
 <div class="books-lists-container">
     <div class="fixed-headers">
         @if (string.IsNullOrEmpty(Model.Search))
@@ -178,13 +197,6 @@
         {"BookID", ""},
         {"OwnerId", "" }
         };
-
-            var dBooksOnList = new Dictionary<string, string>
-        {
-        {"OwnerId", "" },
-        {"ListId", ""},
-        };
-
             var dAuthorBooks = new Dictionary<string, string>
         {
         {"AuthorID", ""},
@@ -240,21 +252,14 @@
     </div>
     <div class="scroll-area">
         <table class="table table-sm table-striped books-lists">
-            @{
-                string[] oldClass = [string.Empty, "class=old-list"];
-                int idxClass = 0;
-            }
             @foreach (var book in Model.books)
             {
                 dBook["BookID"] = book.BookId.ToString();
                 dBook["OwnerId"] = book.OwnerId;
 
-                dBooksOnList["OwnerId"] = book.OwnerId;
-
                 dAuthorBooks["OwnerId"] = book.OwnerId;
 
-                EditTarget.Clear();
-                EditTarget.Append($"EditBookTab{book.BookId.ToString()}");
+                EditTarget.Clear().Append($"EditBookTab{book.BookId.ToString()}");
 
                 <tr>
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
@@ -285,26 +290,24 @@
                         <table class="list-table">
                             @foreach (var list in book.Book_List)
                             {
-                                ListTarget.Clear(); ListTarget.Append($"ListBookTab{list.ListId.ToString()}");
-                                dBooksOnList["ListId"] = list.ListId.ToString();
-                                idxClass = (!string.IsNullOrEmpty(Model.Search) ||
-                                !Model.maxModAge.HasValue ||
-                                ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge)) ? 0 : 1;
-                                <tr @oldClass[idxClass]>
-                                    <td>
-                                        <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target=@ListTarget.ToString() title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
-                                    </td>
-                                    <td>
-                                        @list.CreateDate?.ToString(StringOps.DateFormat)
-                                    </td>
-                                    <td class="hide-md">
-                                        @if (list.ModDate.Value.Date != list.CreateDate.Value.Date)
-                                        {
-                                            @list.ModDate?.ToString(StringOps.DateFormat)
+                                @if (!string.IsNullOrEmpty(@Model.Search) ||
+                               !Model.maxModAge.HasValue ||
+                               ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge))
+                                {
+                                    <tr>
+                                        @{
+                                            RenderRow(list);
                                         }
-                                    </td>
-                                    <td>@list.Rank</td>
-                                </tr>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr class="old-list">
+                                        @{
+                                            RenderRow(list);
+                                        }
+                                    </tr>
+                                }
                             }
                         </table>
                     </td>
@@ -330,7 +333,6 @@
 
         $(function () {
             $('[data-bs-toggle="tooltip"]').tooltip();
-            AllListsChanged();
         });
 
         bcDataChanged.onmessage = (messageEvent) => {

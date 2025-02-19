@@ -42,8 +42,11 @@
                 <span asp-validation-for="Author.AuthorName" class="text-danger"></span>
             </div>
             <div style="padding-top:10px; padding-bottom:10px;">
-                <button type="button" class="btn btn-info btn-sm rounded" onclick="WikiName('Author_AuthorName');" 
-                title="Look up author on Wikipedia"><i class="fa-brands fa-wikipedia-w fa-2x"></i></button>
+                @{
+                    string nameId = $"{nameof(Model.Author)}_{nameof(Model.Author.AuthorName)}";
+                }
+                <button type="button" class="btn btn-info btn-sm rounded" onclick="WikiName('@nameId');"
+                        title="Look up author on Wikipedia"><i class="fa-brands fa-wikipedia-w fa-2x"></i></button>
                 @if ((string)ViewData["Mode"] == "Edit")
                 {
                     var dAuthor = new Dictionary

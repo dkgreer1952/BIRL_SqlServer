@@ -138,7 +138,7 @@
 }
 <div class="books-lists-container">
     <div class="fixed-headers">
-        @if (string.IsNullOrEmpty(Model.Search))
+        @if (string.IsNullOrEmpty(Model.Search) && Model.maxModAge.HasValue)
         {
             <h3 id="heading" class="text-center text-primary">
                 Books and Recent Lists

@@ -8,8 +8,8 @@ public class BookList
     public int ListId { get; set; }
     public string ListName { get; set; }
     public string Description { get; set; }
-    public DateTime? CreateDate { get; set; }
-    public DateTime? ModDate { get; set; }
+    public DateTime CreateDate { get; set; }
+    public DateTime ModDate { get; set; }
     public int? Rank { get; set; }
     public string OwnerId { get; set; }
 }
@@ -24,8 +24,8 @@ public class BooksAndLists
     public string OwnerId { get; set; }
     public string Title { get; set; }
     public Author[] Authors { get; set; }
-    public DateTime? Book_CreateDate { get; set; }
-    public DateTime? Book_Moddate { get; set; }
+    public DateTime Book_CreateDate { get; set; }
+    public DateTime Book_Moddate { get; set; }
     public BookList[] Book_List { get; set; }
 
 }
@@ -59,7 +59,7 @@ public partial class BooksAndListsModel : BasePageModel
         _options = options;
     }
 
-    public BooksAndLists[] books;
+    public BooksAndLists[] books = [];
 
     [BindProperty]
     [Display(Name = "Max Age")]
@@ -117,90 +117,7 @@ public partial class BooksAndListsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            if (Books.BooksModel.RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
-            {
-                if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
-                {
-                    int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
-
-                    if (id1 > id2)
-                    {
-                        ModelState.AddModelError("Search", "id1 must be <= id2");
-                        return Page();
-                    }
-
-                    qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
-                }
-                else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[, id2, ...]
-                {
-                    List<int> BookIDs = [];
-
-                    foreach (Capture capture in theMatch.Groups["bookids"].Captures)
-                    {
-                        BookIDs.Add(int.Parse(capture.Value));
-                    }
-
-                    qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
-
-                }
-
-                PageTitle = $" ID: {Search}";
-
-            }
-            else if (string.IsNullOrEmpty(SearchIn))
-            {
-                string[] searchParams;
-
-                if (Search.Contains('-'))
-                {
-                    searchParams = Search.Split('-', StringSplitOptions.TrimEntries);
-
-                    if (searchParams.Length == 2)
-                    {
-
-                        if (DateTime.TryParse(searchParams[0], out DateTime FromDate) && DateTime.TryParse(searchParams[1], out DateTime ToDate))
-                        {
-                            if (FromDate > ToDate)
-                            {
-                                ModelState.AddModelError("Search", "FromDate must be <= ToDate");
-                                return Page();
-                            }
-
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
-
-                            PageTitle = $" ModDate: {Search}";
-                        }
-                        else
-                        {
-                            ModelState.AddModelError("Search", "Search range must be either ids or dates");
-                            return Page();
-                        }
-                    }
-                    else
-                    {
-                        ModelState.AddModelError("Search", "Search range must be in the form of From - To");
-                        return Page();
-                    }
-                }
-                else
-                {
-                    if (DateTime.TryParse(Search, out DateTime modDate))
-                    {
-                        qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == modDate);
-
-                        PageTitle = $" ModDate: {Search}";
-                    }
-                    else
-                    {
-                        qryBooks = qryBooks.Where(b => b.Title.Contains(Search) ||
-                        b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search))
-                        );
-
-                        PageTitle = $" Search: {Search}";
-                    }
-                }
-            }
-            else
+            if (!string.IsNullOrEmpty(SearchIn)) //Specific column search takes priority
             {
                 if (SearchIn == "Title")
                 {
@@ -220,7 +137,7 @@ public partial class BooksAndListsModel : BasePageModel
                     {
                         if (DateTime.TryParse(Search, out DateTime ModDate1))
                         {
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date == ModDate1);
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == ModDate1);
 
                             PageTitle = $" ModDate: {Search}";
                         }
@@ -244,7 +161,7 @@ public partial class BooksAndListsModel : BasePageModel
                                     return Page();
                                 }
 
-                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Value.Date >= FromDate && b.Book_Moddate.Value.Date <= ToDate);
+                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= FromDate && b.Book_Moddate.Date <= ToDate);
 
                                 PageTitle = $" ModDate: {Search}";
                             }
@@ -262,7 +179,7 @@ public partial class BooksAndListsModel : BasePageModel
                     {
                         if (DateTime.TryParse(Search, out DateTime CreateDateDate1))
                         {
-                            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date == CreateDateDate1);
+                            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date == CreateDateDate1);
 
                             PageTitle = $" CreateDate: {Search}";
                         }
@@ -286,7 +203,7 @@ public partial class BooksAndListsModel : BasePageModel
                                     return Page();
                                 }
 
-                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Value.Date >= FromDate && b.Book_CreateDate.Value.Date <= ToDate);
+                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date >= FromDate && b.Book_CreateDate.Date <= ToDate);
 
                                 PageTitle = $" CreateDate: {Search}";
                             }
@@ -295,6 +212,92 @@ public partial class BooksAndListsModel : BasePageModel
                                 ModelState.AddModelError("Search", "FromDate and ToDate must be valid dates");
                                 return Page();
                             }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (Books.BooksModel.RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+                {
+                    if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
+                    {
+                        int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
+
+                        if (id1 > id2)
+                        {
+                            ModelState.AddModelError("Search", "id1 must be <= id2");
+                            return Page();
+                        }
+
+                        qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
+                    }
+                    else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[, id2, ...]
+                    {
+                        List<int> BookIDs = [];
+
+                        foreach (Capture capture in theMatch.Groups["bookids"].Captures)
+                        {
+                            BookIDs.Add(int.Parse(capture.Value));
+                        }
+
+                        qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+
+                    }
+
+                    PageTitle = $" ID: {Search}";
+
+                }
+                else //Not a BookId search
+                {
+                    string[] searchParams;
+
+                    if (Search.Contains('-'))
+                    {
+                        searchParams = Search.Split('-', StringSplitOptions.TrimEntries);
+
+                        if (searchParams.Length == 2)
+                        {
+                            if (DateTime.TryParse(searchParams[0], out DateTime FromDate) && DateTime.TryParse(searchParams[1], out DateTime ToDate))
+                            {
+                                if (FromDate > ToDate)
+                                {
+                                    ModelState.AddModelError("Search", "FromDate must be <= ToDate");
+                                    return Page();
+                                }
+
+                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= FromDate && b.Book_Moddate.Date <= ToDate);
+
+                                PageTitle = $" ModDate: {Search}";
+                            }
+                            else
+                            {
+                                ModelState.AddModelError("Search", "Search range must be dates");
+                                return Page();
+                            }
+
+                        }
+                        else
+                        {
+                            ModelState.AddModelError("Search", "Search range must be in the form of From - To");
+                            return Page();
+                        }
+                    }
+                    else
+                    {
+                        if (DateTime.TryParse(Search, out DateTime modDate))
+                        {
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == modDate);
+
+                            PageTitle = $" ModDate: {Search}";
+                        }
+                        else
+                        {
+                            qryBooks = qryBooks.Where(b => b.Title.Contains(Search) ||
+                            b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search))
+                            );
+
+                            PageTitle = $" Search: {Search}";
                         }
                     }
                 }

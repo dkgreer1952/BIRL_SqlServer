@@ -118,33 +118,23 @@
 }
 
 @functions {
-#pragma warning disable CS1998
-    // Note: In order to use tag helpers here, the function must return an async Task. The call to it must await it, of course
-    // Alternatively, we could just use an href and return void, but then we'd have to man-handle the routing string,
-    // which could prove brittle if the routing template in the Books page is changed in the future.
-    private async Task RenderRow(BookList list)
+    //Note: No tag helpers may be used here, unless this function is changed to return async Task
+    private void RenderRow(BookList list)
     {
-        var dBooksOnList = new Dictionary<string, string>
-        {
-        {"OwnerId", list.OwnerId },
-        {"ListId", list.ListId.ToString()},
-        };
-
+        string href = $"/Books/{list.OwnerId}/0/0/{list.ListId}"; //Must match the /Books/Index.cshtml routing template
         string ListTarget = $"ListBookTab{list.ListId}";
 
         <td>
-            <a asp-page="/Books/Index" asp-all-route-data=dBooksOnList target="@ListTarget" title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+            <a href="@href" target="@ListTarget" title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
         </td>
         <td>
-            @list.CreateDate?.ToString(StringOps.DateFormat)
+            @list.CreateDate.ToString(StringOps.DateFormat)
         </td>
         <td class="hide-md">
-            @list.ModDate?.ToString(StringOps.DateFormat)
+            @list.ModDate.ToString(StringOps.DateFormat)
         </td>
         <td>@list.Rank</td>
     }
-
-#pragma warning restore CS1998
 }
 <div class="books-lists-container">
     <div class="fixed-headers">
@@ -294,19 +284,19 @@
                             </div>
                         }
                     </td>
-                    <td class="hide-sm">@book.Book_CreateDate?.ToString(StringOps.DateFormat)</td>
-                    <td class="hide-sm">@book.Book_Moddate?.ToString(StringOps.DateFormat)</td>
+                    <td class="hide-sm">@book.Book_CreateDate.ToString(StringOps.DateFormat)</td>
+                    <td class="hide-sm">@book.Book_Moddate.ToString(StringOps.DateFormat)</td>
                     <td>
                         <table class="list-table">
                             @foreach (var list in book.Book_List)
                             {
                                 @if (!string.IsNullOrEmpty(@Model.Search) ||
                                !Model.maxModAge.HasValue ||
-                               ((book.Book_Moddate - list.CreateDate).Value.Days <= Model.maxModAge))
+                               ((book.Book_Moddate - list.CreateDate).Days <= Model.maxModAge))
                                 {
                                     <tr>
                                         @{
-                                            await RenderRow(list);
+                                            RenderRow(list);
                                         }
                                     </tr>
                                 }
@@ -314,7 +304,7 @@
                                 {
                                     <tr class="old-list">
                                         @{
-                                            await RenderRow(list);
+                                            RenderRow(list);
                                         }
                                     </tr>
                                 }

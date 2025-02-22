@@ -7,7 +7,7 @@ public class DuplicateTitleItem
     public string Authorname { get; set; }
     public string Edition { get; set; }
     public string Firstpublished { get; set; }
-    public DateOnly? Acquired { get; set; }
+    public DateTime? Acquired { get; set; }
     public string Isbn { get; set; }
     public string Ownerid { get; set; }
 

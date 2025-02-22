@@ -13,7 +13,7 @@ public partial class BirlTitlesAndAuthor
 
     public string AuthorName { get; set; }
 
-    public DateOnly? Read { get; set; }
+    public DateTime? Read { get; set; }
 
     public string Edition { get; set; }
 
@@ -25,7 +25,7 @@ public partial class BirlTitlesAndAuthor
 
     public string Nook { get; set; }
 
-    public DateOnly? Acquired { get; set; }
+    public DateTime? Acquired { get; set; }
 
     public string FirstPublished { get; set; }
 

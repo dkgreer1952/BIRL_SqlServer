@@ -252,7 +252,7 @@ public static class Export
 
             if (book.Acquired.HasValue)
             {
-                cell.SetCellValue(book.Acquired.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
+                cell.SetCellValue(book.Acquired.Value);
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
@@ -260,7 +260,7 @@ public static class Export
 
             if (book.Read.HasValue)
             {
-                cell.SetCellValue(book.Read.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
+                cell.SetCellValue(book.Read.Value);
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);
@@ -504,7 +504,7 @@ public static class Export
 
             if (book.Acquired.HasValue)
             {
-                cell.SetCellValue(book.Acquired.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
+                cell.SetCellValue(book.Acquired.Value);
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
@@ -512,7 +512,7 @@ public static class Export
 
             if (book.Read.HasValue)
             {
-                cell.SetCellValue(book.Read.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
+                cell.SetCellValue(book.Read.Value);
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);

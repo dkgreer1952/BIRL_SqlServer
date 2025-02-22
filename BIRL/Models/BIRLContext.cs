@@ -97,6 +97,7 @@ public partial class BIRLContext : DbContext
                 .HasNoKey()
                 .ToView("BIRL_TitlesAndAuthors");
 
+            entity.Property(e => e.Acquired).HasColumnType("datetime");
             entity.Property(e => e.AuthorName).HasMaxLength(4000);
             entity.Property(e => e.Comments).HasMaxLength(1000);
             entity.Property(e => e.CreateDate).HasColumnType("datetime");
@@ -141,6 +142,7 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Published)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+            entity.Property(e => e.Read).HasColumnType("datetime");
             entity.Property(e => e.ThumbnailUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)
@@ -155,6 +157,7 @@ public partial class BIRLContext : DbContext
             entity.HasKey(e => new { e.BookId, e.OwnerId });
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.Acquired).HasColumnType("datetime");
             entity.Property(e => e.Comments).HasMaxLength(1000);
             entity.Property(e => e.CreateDate)
                 .HasDefaultValueSql("(getdate())")
@@ -196,6 +199,7 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Published)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+            entity.Property(e => e.Read).HasColumnType("datetime");
             entity.Property(e => e.ThumbnailUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)

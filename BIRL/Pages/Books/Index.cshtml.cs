@@ -111,7 +111,7 @@ public class BookEx
     public ListBooks List { get; set; }
 
     [Display(Name = "Read")]
-    public DateOnly? Read { get; set; }
+    public DateTime? Read { get; set; }
     [Display(Name = "Edition")]
     public string Edition { get; set; }
     [Display(Name = "H")]
@@ -124,7 +124,7 @@ public class BookEx
     public string Nook { get; set; }
 
     [Display(Name = "Acquired")]
-    public DateOnly? Acquired { get; set; }
+    public DateTime? Acquired { get; set; }
     [Display(Name = "Published")]
     public string Firstpublished { get; set; }
     public string Published { get; set; }

@@ -19,11 +19,17 @@ public partial class Book
 
     [MaxLength(20)]
     public string Published { get; set; }
+
     public string Hardcover { get; set; }
+
     public string Paperback { get; set; }
+
     public string Kindle { get; set; }
+
     public string Nook { get; set; }
+
     public DateTime? Acquired { get; set; }
+
     public DateTime? Read { get; set; }
 
     [MaxLength(30)]
@@ -33,11 +39,17 @@ public partial class Book
 
     [MaxLength(1000)]
     public string Comments { get; set; }
+
     public string Description { get; set; }
+
     public string ThumbnailUrl { get; set; }
+
     public string PreviewUrl { get; set; }
+
     public string OwnerId { get; set; }
+
     public DateTime CreateDate { get; set; }
+
     public DateTime ModDate { get; set; }
 
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];

@@ -143,7 +143,7 @@ public class BookEx
     [Display(Name = "ModDate")]
     public DateTime? Moddate { get; set; }
     [Display(Name = "Lists")]
-    public decimal? Numlists { get; set; }
+    public int? Numlists { get; set; }
     public string Ownerid { get; set; }
 }
 public static class BIRLBooksView

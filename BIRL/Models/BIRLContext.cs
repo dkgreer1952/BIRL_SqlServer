@@ -93,79 +93,58 @@ public partial class BIRLContext : DbContext
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>
         {
-            entity.HasNoKey();
-
-            entity.ToView("BIRL_TitlesAndAuthors");
-
-            entity.Property(e => e.Acquired).HasColumnType("date");
+            entity
+                .HasNoKey()
+                .ToView("BIRL_TitlesAndAuthors");
 
             entity.Property(e => e.AuthorName).HasMaxLength(4000);
-
             entity.Property(e => e.Comments).HasMaxLength(1000);
-
             entity.Property(e => e.CreateDate).HasColumnType("datetime");
-
             entity.Property(e => e.Description).HasColumnType("ntext");
-
             entity.Property(e => e.Edition)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
             entity.Property(e => e.FirstPublished)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
             entity.Property(e => e.Genre)
                 .HasMaxLength(8000)
                 .IsUnicode(false);
-
             entity.Property(e => e.Hardcover)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.Isbn)
                 .HasMaxLength(30)
                 .IsUnicode(false)
                 .HasColumnName("ISBN");
-
             entity.Property(e => e.Kindle)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime");
-
+            entity.Property(e => e.ModDate).HasColumnType("datetime");
             entity.Property(e => e.Nook)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.OwnerId)
                 .IsRequired()
                 .HasMaxLength(256);
-
             entity.Property(e => e.Paperback)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
-
             entity.Property(e => e.PreviewUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)
                 .HasColumnName("Preview_URL");
-
             entity.Property(e => e.Published)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-
-            entity.Property(e => e.Read).HasColumnType("date");
-
             entity.Property(e => e.ThumbnailUrl)
                 .HasMaxLength(1024)
                 .IsUnicode(false)
                 .HasColumnName("Thumbnail_URL");
-
             entity.Property(e => e.Title)
                 .IsRequired()
                 .HasMaxLength(255);

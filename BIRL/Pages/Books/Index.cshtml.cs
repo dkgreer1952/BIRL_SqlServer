@@ -87,7 +87,7 @@ public class BookEx
         Published = inBook.Published;
         Isbn = inBook.Isbn;
         Description = inBook.Description;
-        Moddate = inBook.Moddate;
+        Moddate = inBook.ModDate;
         Numlists = inBook.NumLists;
         Ownerid = inBook.OwnerId;
     }
@@ -111,7 +111,7 @@ public class BookEx
     public ListBooks List { get; set; }
 
     [Display(Name = "Read")]
-    public DateTime? Read { get; set; }
+    public DateOnly? Read { get; set; }
     [Display(Name = "Edition")]
     public string Edition { get; set; }
     [Display(Name = "H")]
@@ -124,7 +124,7 @@ public class BookEx
     public string Nook { get; set; }
 
     [Display(Name = "Acquired")]
-    public DateTime? Acquired { get; set; }
+    public DateOnly? Acquired { get; set; }
     [Display(Name = "Published")]
     public string Firstpublished { get; set; }
     public string Published { get; set; }
@@ -208,7 +208,7 @@ public static class BIRLBooksView
                                             Firstpublished = b.FirstPublished,
                                             Published = b.Published,
                                             Description = b.Description,
-                                            Moddate = b.Moddate,
+                                            Moddate = b.ModDate,
                                             Ownerid = b.OwnerId,
                                             Numlists = b.NumLists
                                         }
@@ -230,7 +230,7 @@ public static class BIRLBooksView
                                             Read = b.Read,
                                             Firstpublished = b.FirstPublished,
                                             Published = b.Published,
-                                            Moddate = b.Moddate,
+                                            Moddate = b.ModDate,
                                             Ownerid = b.OwnerId,
                                             Numlists = b.NumLists
                                         }).ToArrayAsync();

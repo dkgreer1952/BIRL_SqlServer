@@ -250,17 +250,17 @@ public static class Export
             cell = row.CreateCell((int)ColHash[ColumnNames.Acquired]);
             cell.CellStyle = dateStyle;
 
-            if (book.Acquired is not null)
+            if (book.Acquired.HasValue)
             {
-                cell.SetCellValue((DateTime)book.Acquired);
+                cell.SetCellValue(book.Acquired.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
             cell.CellStyle = dateStyle;
 
-            if (book.Read is not null)
+            if (book.Read.HasValue)
             {
-                cell.SetCellValue((DateTime)book.Read);
+                cell.SetCellValue(book.Read.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);
@@ -502,17 +502,17 @@ public static class Export
             cell = row.CreateCell((int)ColHash[ColumnNames.Acquired]);
             cell.CellStyle = dateStyle;
 
-            if (book.Acquired is not null)
+            if (book.Acquired.HasValue)
             {
-                cell.SetCellValue((DateTime)book.Acquired);
+                cell.SetCellValue(book.Acquired.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.Read]);
             cell.CellStyle = dateStyle;
 
-            if (book.Read is not null)
+            if (book.Read.HasValue)
             {
-                cell.SetCellValue((DateTime)book.Read);
+                cell.SetCellValue(book.Read.Value.ToDateTime(TimeOnly.Parse("12:00 AM")));
             }
 
             cell = row.CreateCell((int)ColHash[ColumnNames.ISBN]);

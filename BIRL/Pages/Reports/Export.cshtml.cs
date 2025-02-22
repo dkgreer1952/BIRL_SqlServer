@@ -1515,7 +1515,7 @@ public class ExportModel : BasePageModel
                     new("@OwnerId", $"{DataOwner}")
                 ];
 
-                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, true, theParam);
+                books = await BIRLBooksView.GetBooks($"select * from birl_titlesandauthors where OwnerId = @OwnerId order by{Sort}", _context, _options.MaxBooks, false, theParam);
 
                 IQueryable<ListBooks> qryLists = _context.BooksListsLinks
                             .Include(lists => lists.List)

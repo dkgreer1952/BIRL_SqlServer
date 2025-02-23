@@ -232,7 +232,7 @@ public partial class BooksAndListsModel : BasePageModel
 
                         qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                     }
-                    else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[, id2, ...]
+                    else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
                     {
                         List<int> BookIDs = [];
 

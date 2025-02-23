@@ -402,7 +402,7 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
-    [GeneratedRegex(@"^(?:\s*(?<bookids>[\d]+)(?:[,;\s]*))+$|^\s*(?<span1>[\d]+)\s*\-\s*(?<span2>[\d]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^(?:\s*(?<bookids>[\d]+)(?:[^\d-]*))+$|^\s*(?<span1>[\d]+)\s*\-\s*(?<span2>[\d]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
     public static partial Regex RegexBookId();
 
     public string BookIDSort { get; set; } = BookID_Desc_Sort;
@@ -794,7 +794,7 @@ public partial class BooksModel : BasePageModel
 
                     sbFilter.Append("\n\tbookid between @id1 and @id2");
                 }
-                else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[, id2, ...]
+                else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
                 {
                     sbFilter.Append("\n\tbookid in (");
 

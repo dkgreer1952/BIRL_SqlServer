@@ -211,7 +211,6 @@
         {"sortOrder", ""}
         };
             StringBuilder EditTarget = new();
-            StringBuilder ListTarget = new();
             StringBuilder lastName = new();
         }
         <table class="table table-sm books-lists mb-0">
@@ -259,10 +258,10 @@
 
                 dAuthorBooks["OwnerId"] = book.OwnerId;
 
-                EditTarget.Clear().Append($"EditBookTab{book.BookId.ToString()}");
+                EditTarget.Clear().Append($"EditBookTab{book.BookId}");
 
                 <tr>
-                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target=@EditTarget.ToString() title="Edit">@book.BookId</a></td>
+                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@book.BookId</a></td>
                     <td>
                         @{
                             lastName.Clear();

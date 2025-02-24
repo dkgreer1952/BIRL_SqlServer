@@ -21,6 +21,8 @@ public partial class List
     public string ListUrl { get; set; }
     public string OwnerId { get; set; }
     public DateTime CreateDate { get; set; }
+
+    [ConcurrencyCheck]
     public DateTime Moddate { get; set; }
 
     [Display(Name = "Completed")]

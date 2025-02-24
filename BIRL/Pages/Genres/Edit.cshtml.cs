@@ -43,14 +43,6 @@ public class EditModel : BasePageModel
             return Page();
         }
 
-        //Check the record in the database to make sure it hasn't been updated since this form was loaded
-        if (_context.Genres.AsNoTracking().Where(g => g.GenreId == genre.GenreId && g.OwnerId == genre.OwnerId).FirstOrDefault()
-            is Genre currentGenre && (currentGenre.Moddate - genre.Moddate).TotalSeconds > 1)
-        {
-            ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
-            return Page();
-        }
-
         genre.Moddate = DateTime.Now;
 
         try
@@ -59,10 +51,10 @@ public class EditModel : BasePageModel
 
             await _context.SaveChangesAsync();
         }
-        catch (DbUpdateConcurrencyException ex)
+        catch (DbUpdateConcurrencyException)
         {
-            ShowError($"Genre with id: {genre.GenreId} was deleted by another process.", ex.InnerException?.Message);
-            _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
+            ShowError("This record has been updated or deleted since this form was loaded. Cancel this form and re-edit.");
+            _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save Genre id: {id} ownerid: {owner}", genre.GenreId, genre.OwnerId);
 
             return Page();
         }

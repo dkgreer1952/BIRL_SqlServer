@@ -35,15 +35,6 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        //Check the record in the database to make sure it hasn't been updated since this form was loaded
-        if (_context.Authors.AsNoTracking()
-            .Where(a => a.AuthorId == Author.AuthorId && a.OwnerId == Author.OwnerId).FirstOrDefault()
-            is Author currentAuthor && (currentAuthor.Moddate - Author.Moddate).TotalSeconds > 1)
-        {
-            ShowError("This record has been updated since this form was loaded. Cancel this form and re-edit.");
-            return Page();
-        }
-
         Author.AuthorName = StringOps.Process(Author.AuthorName);
         Author.Moddate = DateTime.Now;
 
@@ -53,10 +44,11 @@ public class EditModel : BaseAuthorsPageModel
 
             await _context.SaveChangesAsync();
         }
-        catch (DbUpdateConcurrencyException ex)
+        catch (DbUpdateConcurrencyException)
         {
-            ShowError($"Author with id: {Author.AuthorId} was deleted by another process.");
-            _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
+            ShowError("This record has been updated or deleted since this form was loaded. Cancel this form and re-edit.");
+            _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save author id: {id} ownerid: {owner}", Author.AuthorId, Author.OwnerId);
+
             return Page();
         }
         catch (DbUpdateException ex)

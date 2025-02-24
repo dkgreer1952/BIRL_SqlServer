@@ -50,6 +50,7 @@ public partial class Book
 
     public DateTime CreateDate { get; set; }
 
+    [ConcurrencyCheck]
     public DateTime ModDate { get; set; }
 
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];

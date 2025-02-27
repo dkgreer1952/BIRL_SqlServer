@@ -17,6 +17,7 @@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="genre.CreateDate" value="@Model.genre.CreateDate" />
         <input type="hidden" asp-for="genre.Moddate" value="@Model.genre.Moddate" />
+        <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
         <div class="row row-cols-auto">
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {

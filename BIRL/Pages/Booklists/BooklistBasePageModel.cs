@@ -11,6 +11,10 @@ public class BooklistBasePageModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public List booklist { get; set; }
+
+    [BindProperty]
+    public string ChangeCheckStr { get; set; }
+
     public BooklistBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger logger)
         : base(context, configuration, authorizationService, logger) { }
 

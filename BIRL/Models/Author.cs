@@ -24,5 +24,8 @@ public partial class Author
     [Display(Name = "AKA")]
     public string Aka { get; set; }
 
+    [Timestamp]
+    public byte[] ChangeCheck { get; set; }
+
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];
 }

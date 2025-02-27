@@ -80,6 +80,9 @@ public partial class BaseBooksPageModel : BasePageModel
     public Book Book { get; set; }
 
     [BindProperty]
+    public string ChangeCheckStr { get; set; }
+
+    [BindProperty]
     public bool chkHardcover { get; set; }
     [BindProperty]
     public bool chkPaperback { get; set; }

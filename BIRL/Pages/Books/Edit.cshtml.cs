@@ -58,6 +58,8 @@ public class EditModel : BaseBooksPageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
+        ChangeCheckStr = JsonSerializer.Serialize(Book.ChangeCheck);
+
         chkHardcover = !string.IsNullOrEmpty(Book.Hardcover) && Book.Hardcover.Equals("X");
         chkPaperback = !string.IsNullOrEmpty(Book.Paperback) && Book.Paperback.Equals("X");
         chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
@@ -94,6 +96,8 @@ public class EditModel : BaseBooksPageModel
 
             return Page();
         }
+
+        Book.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
 
         Book.Title = StringOps.Process(Book.Title);
 
@@ -242,6 +246,9 @@ public class EditModel : BaseBooksPageModel
         {
             var entry = ex.Entries.Single();
             var errors = HandleBookConcurrency(entry);
+            var book = entry.Entity as Book;
+
+            ChangeCheckStr = JsonSerializer.Serialize(book.ChangeCheck);
 
             if (errors == null)
             {
@@ -328,10 +335,10 @@ public class EditModel : BaseBooksPageModel
                 .Property(property.Name).CurrentValue;
 
             // Logic to decide which value should be written to database
-            if (property.Name == nameof(book.ModDate))
+            if (property.Name == nameof(book.ChangeCheck))
             {
                 entry.Property(property.Name).CurrentValue = otherUserValue;
-                //entry.Property(property.Name).OriginalValue = otherUserValue;
+                entry.Property(property.Name).OriginalValue = otherUserValue;
             }
             else
             {
@@ -346,12 +353,13 @@ public class EditModel : BaseBooksPageModel
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }
+            //entry.Property(property.Name).OriginalValue =
+            //   otherUserData.Property(property.Name)
+            //       .CurrentValue;
         }
 
+
         return errors;
-        //entry.Property(property.Name).OriginalValue =
-        //    otherUserData.Property(property.Name)
-        //        .CurrentValue;
     }
 
 }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Text.Json;
 
 namespace BIRL.Pages.Booklists;
 
@@ -28,6 +29,8 @@ public class EditModel : BooklistBasePageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
+        ChangeCheckStr = JsonSerializer.Serialize(booklist.ChangeCheck);
+
         var qryStatus = from l in _context.Lists
                         where l.OwnerId == ConfigOwner
                         && l.Status != null && !YesOrNo.Contains(l.Status)
@@ -51,6 +54,8 @@ public class EditModel : BooklistBasePageModel
 
         booklist.Moddate = DateTime.Now;
 
+        booklist.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
+
         try
         {
             _context.Attach(booklist).State = EntityState.Modified;
@@ -61,6 +66,9 @@ public class EditModel : BooklistBasePageModel
         {
             var entry = ex.Entries.Single();
             var errors = HandleListConcurrency(entry);
+            var booklist = entry.Entity as List;
+
+            ChangeCheckStr = JsonSerializer.Serialize(booklist.ChangeCheck);
 
             if (errors == null)
             {
@@ -120,7 +128,7 @@ public class EditModel : BooklistBasePageModel
 
         var whatTheDatabaseHasNow =
              _context.Set<List>().AsNoTracking()
-             .Where(p => p.ListId == list.ListId && p.ListId == list.ListId)
+             .Where(p => p.ListId == list.ListId && p.OwnerId == list.OwnerId)
              .SingleOrDefault();
         if (whatTheDatabaseHasNow == null)
         {
@@ -142,10 +150,10 @@ public class EditModel : BooklistBasePageModel
                 .Property(property.Name).CurrentValue;
 
             // Logic to decide which value should be written to database
-            if (property.Name == nameof(booklist.Moddate))
+            if (property.Name == nameof(booklist.ChangeCheck))
             {
                 entry.Property(property.Name).CurrentValue = otherUserValue;
-                //entry.Property(property.Name).OriginalValue = otherUserValue;
+                entry.Property(property.Name).OriginalValue = otherUserValue;
             }
             else
             {
@@ -160,12 +168,12 @@ public class EditModel : BooklistBasePageModel
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }
+            //entry.Property(property.Name).OriginalValue =
+            //    otherUserData.Property(property.Name)
+            //        .CurrentValue;
         }
 
         return errors;
-        //entry.Property(property.Name).OriginalValue =
-        //    otherUserData.Property(property.Name)
-        //        .CurrentValue;
     }
 
 }

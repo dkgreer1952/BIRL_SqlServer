@@ -15,5 +15,8 @@ public partial class Genre
     public DateTime CreateDate { get; set; }
     public DateTime Moddate { get; set; }
 
+    [Timestamp]
+    public byte[] ChangeCheck { get; set; }
+
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = [];
 }

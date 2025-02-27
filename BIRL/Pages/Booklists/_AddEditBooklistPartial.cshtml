@@ -9,6 +9,7 @@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="booklist.CreateDate" value="@Model.booklist.CreateDate">
         <input type="hidden" asp-for="booklist.Moddate" value="@Model.booklist.Moddate" />
+        <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">

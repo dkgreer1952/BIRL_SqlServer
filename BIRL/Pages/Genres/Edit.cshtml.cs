@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Text.Json;
 
 namespace BIRL.Pages.Genres;
 
@@ -10,6 +11,10 @@ public class EditModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }
+
+    [BindProperty]
+    public string ChangeCheckStr { get; set; }
+
     public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
     {
         _logger.LogInformation("Edit Genre id={id}, owner={owner}", Genreid, OwnerId);
@@ -34,6 +39,8 @@ public class EditModel : BasePageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
+        ChangeCheckStr = JsonSerializer.Serialize(genre.ChangeCheck);
+
         return Page();
     }
 
@@ -43,6 +50,8 @@ public class EditModel : BasePageModel
         {
             return Page();
         }
+
+        genre.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
 
         genre.Moddate = DateTime.Now;
 
@@ -56,6 +65,9 @@ public class EditModel : BasePageModel
         {
             var entry = ex.Entries.Single();
             var errors = HandleGenreConcurrency(entry);
+            var genre = entry.Entity as Genre;
+
+            ChangeCheckStr = JsonSerializer.Serialize(genre.ChangeCheck);
 
             if (errors == null)
             {
@@ -135,10 +147,10 @@ public class EditModel : BasePageModel
                 .Property(property.Name).CurrentValue;
 
             // Logic to decide which value should be written to database
-            if (property.Name == nameof(genre.Moddate))
+            if (property.Name == nameof(genre.ChangeCheck))
             {
                 entry.Property(property.Name).CurrentValue = otherUserValue;
-                //entry.Property(property.Name).OriginalValue = otherUserValue;
+                entry.Property(property.Name).OriginalValue = otherUserValue;
             }
             else
             {
@@ -153,12 +165,12 @@ public class EditModel : BasePageModel
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }
+            //entry.Property(property.Name).OriginalValue =
+            //    otherUserData.Property(property.Name)
+            //        .CurrentValue;
         }
 
         return errors;
-        //entry.Property(property.Name).OriginalValue =
-        //    otherUserData.Property(property.Name)
-        //        .CurrentValue;
     }
 
 }

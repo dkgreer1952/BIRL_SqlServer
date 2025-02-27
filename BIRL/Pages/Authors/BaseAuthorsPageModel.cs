@@ -10,6 +10,10 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public Author Author { get; set; }
+
+    [BindProperty]
+    public string ChangeCheckStr { get; set; }
+
     public int NumBooks { get; set; }
 
 

@@ -51,6 +51,9 @@ public partial class Book
     public DateTime CreateDate { get; set; }
     public DateTime ModDate { get; set; }
 
+    [Timestamp]
+    public byte[] ChangeCheck { get; set; }
+
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = [];
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];

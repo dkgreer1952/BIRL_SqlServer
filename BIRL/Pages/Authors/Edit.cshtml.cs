@@ -1,6 +1,7 @@
 global using ErrorType = (string property, string error);
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Text.Json;
 
 namespace BIRL.Pages.Authors;
 
@@ -26,6 +27,8 @@ public class EditModel : BaseAuthorsPageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
+        ChangeCheckStr = JsonSerializer.Serialize(Author.ChangeCheck);
+
         NumBooks = _context.BooksAuthorsLinks.AsNoTracking().Where(l => l.OwnerId == Author.OwnerId && l.AuthorId == Author.AuthorId).Count();
 
         return Page();
@@ -40,6 +43,8 @@ public class EditModel : BaseAuthorsPageModel
         Author.AuthorName = StringOps.Process(Author.AuthorName);
         Author.Moddate = DateTime.Now;
 
+        Author.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
+
         try
         {
             _context.Attach(Author).State = EntityState.Modified;
@@ -50,6 +55,9 @@ public class EditModel : BaseAuthorsPageModel
         {
             var entry = ex.Entries.Single();
             var errors = HandleAuthorConcurrency(entry);
+            var author = entry.Entity as Author;
+
+            ChangeCheckStr = JsonSerializer.Serialize(author.ChangeCheck);
 
             if (errors == null)
             {
@@ -130,9 +138,10 @@ public class EditModel : BaseAuthorsPageModel
                 .Property(property.Name).CurrentValue;
 
             // Logic to decide which value should be written to database
-            if (property.Name == nameof(Author.Moddate))
+            if (property.Name == nameof(author.ChangeCheck))
             {
                 entry.Property(property.Name).CurrentValue = otherUserValue;
+                entry.Property(property.Name).OriginalValue = otherUserValue;
             }
             else
             {
@@ -147,12 +156,12 @@ public class EditModel : BaseAuthorsPageModel
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }
+            //entry.Property(property.Name).OriginalValue =
+            //    otherUserData.Property(property.Name)
+            //        .CurrentValue;
         }
 
         return errors;
-        //entry.Property(property.Name).OriginalValue =
-        //    otherUserData.Property(property.Name)
-        //        .CurrentValue;
     }
 
 }

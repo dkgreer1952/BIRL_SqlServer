@@ -27,5 +27,8 @@ public partial class List
     [MaxLength(25)]
     public string Status { get; set; }
 
+    [Timestamp]
+    public byte[] ChangeCheck { get; set; }
+
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
 }

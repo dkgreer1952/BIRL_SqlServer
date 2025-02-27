@@ -37,6 +37,8 @@ public class DeleteModel : BasePageModel
 
         try
         {
+            genre = await _context.Genres.FindAsync(genre.GenreId, genre.OwnerId);
+
             _context.Genres.Remove(genre);
             await _context.SaveChangesAsync();
         }

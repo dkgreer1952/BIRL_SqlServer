@@ -7,8 +7,8 @@
     <form method="post" autocomplete="off">
         <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
-        <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author?.CreateDate">
-        <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author?.Moddate">
+        <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author.CreateDate">
+        <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <span class="record-date">
@@ -63,15 +63,18 @@
         <div class="form-floating">
             <input asp-for="Author.Aka" tabindex="2" oninput="setDirty()" style="width:235px;" class="@elementclass" />
             <label asp-for="Author.Aka" class="@labelclass"></label>
+            <span asp-validation-for="Author.Aka" class="text-danger"></span>
         </div>
         <div class="clearfix">
             <div class="form-floating float-start">
                 <input asp-for="Author.Born" tabindex="3" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Born" class="@labelclass"></label>
+                <span asp-validation-for="Author.Born" class="text-danger"></span>
             </div>
             <div class="form-floating">
                 <input asp-for="Author.Died" tabindex="4" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Died" class="@labelclass"></label>
+                <span asp-validation-for="Author.Died" class="text-danger"></span>
             </div>
         </div>
         @{
@@ -103,6 +106,7 @@
             <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
+        <span asp-validation-for="Author.Description" class="text-danger"></span>
         <div class="mt-2">
             <button type="submit" asp-page-handler="Save" tabindex="5" onclick="Save();" 
             class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">Save</button>

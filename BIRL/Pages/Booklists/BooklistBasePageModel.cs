@@ -9,7 +9,7 @@ public class BooklistBasePageModel : BasePageModel
 
     public SelectList statusList { get; set; }
 
-    [BindProperty]
+    [BindProperty(SupportsGet = true)]
     public List booklist { get; set; }
     public BooklistBasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger logger)
         : base(context, configuration, authorizationService, logger) { }

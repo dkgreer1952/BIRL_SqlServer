@@ -36,6 +36,8 @@ public class DeleteModel : BasePageModel
     {
         try
         {
+            booklist = await _context.Lists.FindAsync(booklist.ListId, booklist.OwnerId);
+
             _context.Lists.Remove(booklist);
             await _context.SaveChangesAsync();
         }

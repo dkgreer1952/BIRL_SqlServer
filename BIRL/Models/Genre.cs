@@ -13,8 +13,6 @@ public partial class Genre
     public string GenreName { get; set; }
     public string OwnerId { get; set; }
     public DateTime CreateDate { get; set; }
-
-    [ConcurrencyCheck]
     public DateTime Moddate { get; set; }
 
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; } = [];

@@ -19,8 +19,6 @@ public partial class Author
     public string Description { get; set; }
     public string OwnerId { get; set; }
     public DateTime CreateDate { get; set; }
-
-    [ConcurrencyCheck]
     public DateTime Moddate { get; set; }
 
     [Display(Name = "AKA")]

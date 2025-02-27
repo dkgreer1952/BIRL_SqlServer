@@ -7,8 +7,8 @@
     <form method="post" autocomplete="off">
         <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
-        <input type="hidden" asp-for="booklist.CreateDate">
-        <input type="hidden" asp-for="booklist.Moddate" />
+        <input type="hidden" asp-for="booklist.CreateDate" value="@Model.booklist.CreateDate">
+        <input type="hidden" asp-for="booklist.Moddate" value="@Model.booklist.Moddate" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <div class="clearfix">
@@ -63,19 +63,20 @@
                         <option>Yes</option>
                     </select>
                     <label asp-for="booklist.Status" class="@labelclass"></label>
-                    <span asp-validation-for="booklist.Status" class="text-danger"></span>
                 </div>
+                <span asp-validation-for="booklist.Status" class="text-danger"></span>
             </div>
         </div>
         <div class="form-floating">
             <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
             <label asp-for="booklist.Description" class="@labelclass"></label>
         </div>
+        <span asp-validation-for="booklist.Description" class="text-danger"></span>
         <div class="form-floating">
             <input asp-for="booklist.ListUrl" tabindex="3" type="url" spellcheck="false" oninput="setDirty();" class="@elementclass" />
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
-
+        <span asp-validation-for="booklist.ListUrl" class="text-danger"></span>
         <div class="mt-2">
             <button type="submit" tabindex="4" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
             <button type="button" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>

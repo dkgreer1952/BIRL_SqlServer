@@ -126,7 +126,8 @@ public class EditModel : BaseBooksPageModel
 
             if (errors == null)
             {
-                sbErrorMsg.Append("Book was deleted since this form was loaded\n");
+                ShowError("Book was deleted since this form was loaded");
+                return Page();
             }
             else if (errors.Count > 0)
             {
@@ -154,20 +155,6 @@ public class EditModel : BaseBooksPageModel
         }
         catch (DbUpdateException ex)
         {
-            if (ex.Entries.Where(e => e.Metadata.ClrType == typeof(Book)).FirstOrDefault()?.Entity is Book book)
-            {
-                var dbBook =
-                     _context.Set<Book>().AsNoTracking()
-                     .Where(p => p.BookId == book.BookId && p.BookId == book.BookId)
-                     .SingleOrDefault();
-
-                if (dbBook == null)
-                {
-                    ShowError("Book was deleted after this form was loaded");
-                    return Page();
-                }
-            }
-
             if (ex.GetBaseException() is SqlException exInner)
             {
                 if (exInner.Number == 547)

@@ -115,8 +115,7 @@ public partial class BaseBooksPageModel : BasePageModel
     public string ReadStr { get; set; }
 
     [BindProperty]
-    public BookInfo[] Volumes { get; set; } = null;
-
+    public BookInfo[] Volumes { get; set; }
     [BindProperty]
     public int? SelectedVolume { get; set; } = null;
 

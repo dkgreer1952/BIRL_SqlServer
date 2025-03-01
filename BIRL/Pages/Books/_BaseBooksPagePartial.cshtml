@@ -205,7 +205,7 @@
                 </div>
             </div>
         </div>
-        @if (Model.Volumes is not null)
+        @if (Model.Volumes is not null && Model.Volumes.Length > 0)
         {
             <div class="border-thin">
                 <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>

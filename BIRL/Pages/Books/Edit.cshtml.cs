@@ -126,8 +126,7 @@ public class EditModel : BaseBooksPageModel
 
             if (errors == null)
             {
-                ShowError("Book was deleted since this form was loaded");
-                return Page();
+                sbErrorMsg.Append("Book was deleted since this form was loaded\n");
             }
             else if (errors.Count > 0)
             {
@@ -146,12 +145,10 @@ public class EditModel : BaseBooksPageModel
 
             if (sbErrorMsg.Length > 0)
             {
+                _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save book id: {id} ownerid: {owner}", Book.BookId, Book.OwnerId);
                 ShowError(sbErrorMsg.ToString());
                 return Page();
             }
-
-            _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save book id: {id} ownerid: {owner}", Book.BookId, Book.OwnerId);
-
         }
         catch (DbUpdateException ex)
         {
@@ -165,13 +162,14 @@ public class EditModel : BaseBooksPageModel
                 {
                     ShowError(exInner.Message, exInner.InnerException?.Message);
                 }
+
+                _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message);
             }
             else
             {
                 ShowError(ex.Message, ex.InnerException?.Message);
+                _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
             }
-
-            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
 
             return Page();
 

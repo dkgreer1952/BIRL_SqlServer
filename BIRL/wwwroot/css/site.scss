@@ -277,10 +277,6 @@ td a:hover, span.link-span:hover {
     color: var(--bs-link-hover-color);
 }
 
-th {
-    white-space: nowrap;
-}
-
 span.link-span {
     cursor: pointer;
     background: none;
@@ -370,7 +366,6 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
 @each $name, $glyph in $indicators {
     .#{$name}::after {
         font: var(--fa-font-solid);
-        padding-left: 3px;
         content: $glyph;
     }
 }

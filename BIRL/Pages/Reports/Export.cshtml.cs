@@ -34,7 +34,7 @@ public static class Export
         public static readonly string Have = "Have";
         public static readonly string Read = "Read";
         public static readonly string ISBN = "ISBN";
-        public static readonly string ModDate = "ModDate";
+        //public static readonly string ModDate = "ModDate";
         public static readonly string NumLists = "Lists";
     }
 
@@ -62,7 +62,7 @@ public static class Export
                 ColumnNames.Acquired,
                 ColumnNames.Read,
                 ColumnNames.ISBN,
-                ColumnNames.ModDate,
+                //ColumnNames.ModDate,
                 ColumnNames.NumLists
         };
 
@@ -133,7 +133,7 @@ public static class Export
         HeaderRow.GetCell((int)ColHash[ColumnNames.Paperback]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Kindle]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Nook]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
+        //HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Read]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Acquired]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.NumLists]).CellStyle = rightStyle;
@@ -157,7 +157,7 @@ public static class Export
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Read], 12 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ISBN], 18 * 256);
 
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ModDate], 20 * 256);
+        //excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ModDate], 20 * 256);
 
         //Add headers for the booklists
 
@@ -267,9 +267,9 @@ public static class Export
             cell.CellStyle = VertStyle;
             cell.SetCellValue(book.Isbn);
 
-            cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
-            cell.CellStyle = longdateStyle;
-            cell.SetCellValue((DateTime)book.Moddate);
+            //cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
+            //cell.CellStyle = longdateStyle;
+            //cell.SetCellValue((DateTime)book.Moddate);
 
             cell = row.CreateCell((int)ColHash[ColumnNames.NumLists]);
             cell.CellStyle = rightStyle;
@@ -330,7 +330,7 @@ public static class Export
                 ColumnNames.Acquired,
                 ColumnNames.Read,
                 ColumnNames.ISBN,
-                ColumnNames.ModDate,
+                //ColumnNames.ModDate,
         };
 
         if (books is null || books.Length == 0)
@@ -401,7 +401,7 @@ public static class Export
         HeaderRow.GetCell((int)ColHash[ColumnNames.Paperback]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Kindle]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Nook]).CellStyle = centerStyle;
-        HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
+        //HeaderRow.GetCell((int)ColHash[ColumnNames.ModDate]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Read]).CellStyle = centerStyle;
         HeaderRow.GetCell((int)ColHash[ColumnNames.Acquired]).CellStyle = centerStyle;
 
@@ -424,7 +424,7 @@ public static class Export
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Read], 12 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ISBN], 18 * 256);
 
-        excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ModDate], 20 * 256);
+        //excelSheet.SetColumnWidth((int)ColHash[ColumnNames.ModDate], 20 * 256);
 
         excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
@@ -519,9 +519,9 @@ public static class Export
             cell.CellStyle = VertStyle;
             cell.SetCellValue(book.Isbn);
 
-            cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
-            cell.CellStyle = longdateStyle;
-            cell.SetCellValue((DateTime)book.Moddate);
+            //cell = row.CreateCell((int)ColHash[ColumnNames.ModDate]);
+            //cell.CellStyle = longdateStyle;
+            //cell.SetCellValue((DateTime)book.Moddate);
 
             r++;
         }

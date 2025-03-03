@@ -235,10 +235,6 @@ td a:hover, span.link-span:hover {
   color: var(--bs-link-hover-color);
 }
 
-th {
-  white-space: nowrap;
-}
-
 span.link-span {
   cursor: pointer;
   background: none;
@@ -366,37 +362,31 @@ span.link-span {
 /* Ascending / Descending indicators */
 .up::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f062";
 }
 
 .down::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f063";
 }
 
 .up-alpha::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f15e";
 }
 
 .down-alpha::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f881";
 }
 
 .up-numeric::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f163";
 }
 
 .down-numeric::after {
   font: var(--fa-font-solid);
-  padding-left: 3px;
   content: "\f886";
 }
 

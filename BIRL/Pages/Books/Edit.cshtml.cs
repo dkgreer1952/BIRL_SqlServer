@@ -183,7 +183,7 @@ public class EditModel : BaseBooksPageModel
 
     }
 
-    public bool CreateOrRemoveLinks()
+    private bool CreateOrRemoveLinks()
     {
         bool bChanged = false;
 
@@ -338,7 +338,7 @@ public class EditModel : BaseBooksPageModel
 
         return bChanged;
     }
-    public List<ErrorType> HandleBookConcurrency(EntityEntry entry)
+    private List<ErrorType> HandleBookConcurrency(EntityEntry entry)
     {
         List<ErrorType> errors = [];
 

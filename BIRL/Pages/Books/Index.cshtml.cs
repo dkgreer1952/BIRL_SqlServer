@@ -87,7 +87,6 @@ public class BookEx
         Published = inBook.Published;
         Isbn = inBook.Isbn;
         Description = inBook.Description;
-        Moddate = inBook.ModDate;
         Numlists = inBook.NumLists;
         Ownerid = inBook.OwnerId;
     }
@@ -125,11 +124,13 @@ public class BookEx
 
     [Display(Name = "Acquired")]
     public DateTime? Acquired { get; set; }
-    [Display(Name = "Published")]
+
+    [Display(Name = "First Published")]
     public string Firstpublished { get; set; }
-    public string Published { get; set; }
+    public string Published { get; set; } //Referenced for Excel exports only
+
     [Display(Name = "ISBN")]
-    public string Isbn { get; set; }
+    public string Isbn { get; set; } //Referenced for Excel exports only
     [Display(Name = "Description")]
     public string Description
     {
@@ -140,8 +141,7 @@ public class BookEx
             _description = value is null || value.Length <= _truncLength ? value : value[.._truncLength];
         }
     }
-    [Display(Name = "ModDate")]
-    public DateTime? Moddate { get; set; }
+
     [Display(Name = "Lists")]
     public int? Numlists { get; set; }
     public string Ownerid { get; set; }
@@ -151,13 +151,13 @@ public static class BIRLBooksView
     public static string GetSql(string Filter, string Sort, bool bGetDescriptions)
     {
         string sql;
-        string Cols = bGetDescriptions ? "BOOKID, TITLE, GENRE, AUTHORNAME, EDITION, " +
+        string Cols = bGetDescriptions ? "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, " +
             "HARDCOVER, PAPERBACK, KINDLE, NOOK, ACQUIRED, [READ], FIRSTPUBLISHED, PUBLISHED, " +
-            "DESCRIPTION, MODDATE, OWNERID, NUMLISTS"
+            "DESCRIPTION, ISBN, NUMLISTS, OWNERID"
             :
-            "BOOKID, TITLE, GENRE, AUTHORNAME, EDITION, " +
+            "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, " +
             "HARDCOVER, PAPERBACK, KINDLE, NOOK, ACQUIRED, [READ], FIRSTPUBLISHED, PUBLISHED, " +
-            "MODDATE, OWNERID, NUMLISTS";
+            "ISBN, NUMLISTS, OWNERID";
 
         if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
@@ -198,6 +198,7 @@ public static class BIRLBooksView
                                             Title = b.Title,
                                             GenresConcat = b.Genre,
                                             AuthorsConcat = b.AuthorName,
+                                            Isbn = b.Isbn,
                                             Edition = b.Edition,
                                             Hardcover = b.Hardcover,
                                             Paperback = b.Paperback,
@@ -208,7 +209,6 @@ public static class BIRLBooksView
                                             Firstpublished = b.FirstPublished,
                                             Published = b.Published,
                                             Description = b.Description,
-                                            Moddate = b.ModDate,
                                             Ownerid = b.OwnerId,
                                             Numlists = b.NumLists
                                         }
@@ -221,6 +221,7 @@ public static class BIRLBooksView
                                             Title = b.Title,
                                             GenresConcat = b.Genre,
                                             AuthorsConcat = b.AuthorName,
+                                            Isbn = b.Isbn,
                                             Edition = b.Edition,
                                             Hardcover = b.Hardcover,
                                             Paperback = b.Paperback,
@@ -230,7 +231,6 @@ public static class BIRLBooksView
                                             Read = b.Read,
                                             Firstpublished = b.FirstPublished,
                                             Published = b.Published,
-                                            Moddate = b.ModDate,
                                             Ownerid = b.OwnerId,
                                             Numlists = b.NumLists
                                         }).ToArrayAsync();
@@ -409,7 +409,7 @@ public partial class BooksModel : BasePageModel
     public string TitleSort { get; set; } = Title_Asc_Sort;
     public string AuthorSort { get; set; } = Author_Asc_Sort;
     public string GenreSort { get; set; } = Genre_Asc_Sort;
-    public string PublishedSort { get; set; } = Published_Asc_Sort;
+    public string PublishedSort { get; set; } = Published_Desc_Sort;
     public string ListsSort { get; set; } = Lists_Desc_Sort;
     public string HardcoverSort { get; set; } = Hardcover_Asc_Sort;
     public string PaperbackSort { get; set; } = Paperback_Asc_Sort;
@@ -1139,7 +1139,7 @@ public partial class BooksModel : BasePageModel
                 TitleSort = sortOrder == Title_Asc_Sort ? Title_Desc_Sort : Title_Asc_Sort;
                 AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
                 GenreSort = sortOrder == Genre_Asc_Sort ? Genre_Desc_Sort : Genre_Asc_Sort;
-                PublishedSort = sortOrder == Published_Asc_Sort ? Published_Desc_Sort : Published_Asc_Sort;
+                PublishedSort = sortOrder == Published_Desc_Sort ? Published_Asc_Sort : Published_Desc_Sort;
                 ListsSort = sortOrder == Lists_Desc_Sort ? Lists_Asc_Sort : Lists_Desc_Sort;
                 HardcoverSort = sortOrder == Hardcover_Asc_Sort ? Hardcover_Desc_Sort : Hardcover_Asc_Sort;
                 PaperbackSort = sortOrder == Paperback_Asc_Sort ? Paperback_Desc_Sort : Paperback_Asc_Sort;

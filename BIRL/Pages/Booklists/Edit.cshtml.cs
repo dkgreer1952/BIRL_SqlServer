@@ -119,7 +119,7 @@ public class EditModel : BooklistBasePageModel
 
     }
 
-    public List<ErrorType> HandleListConcurrency(EntityEntry entry)
+    private List<ErrorType> HandleListConcurrency(EntityEntry entry)
     {
         List<ErrorType> errors = [];
 

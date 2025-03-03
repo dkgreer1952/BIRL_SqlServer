@@ -33,7 +33,7 @@
     @{
         d1["sortOrder"] = @Model.PublishedSort;
     }
-    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-md">
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-lg">
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
     </th>
     @{
@@ -73,14 +73,14 @@
     @{
         d1["sortOrder"] = @Model.AcquiredSort;
     }
-    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-xl">
         <div><span class="@headerClass">@Model.columnCounts.NumAcquired</span></div>
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.ReadSort;
     }
-    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-md">
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-xl">
         <div><span class="@headerClass">@Model.columnCounts.NumRead</span></div>
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
     </th>

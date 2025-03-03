@@ -1064,7 +1064,8 @@ public partial class BooksModel : BasePageModel
     {
         _options.BookFilter = GroupId == 0 && FilterId == 0 ? null : new() { GroupId = GroupId, FilterId = FilterId };
 
-        return RedirectToPage("/Books/Index"); //Employ PRG pattern to avoid form resubmit on refresh
+        //Employ PRG pattern to avoid form resubmit on refresh
+        return RedirectToPage("/Books/Index", new { AuthorID = 0, Genreid = 0, Listid = 0 });
     }
     public async Task<IActionResult> OnGetAsync()
     {

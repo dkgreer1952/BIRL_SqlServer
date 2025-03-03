@@ -73,7 +73,7 @@
     @{
         d1["sortOrder"] = @Model.AcquiredSort;
     }
-    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-xl">
+    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
         <div><span class="@headerClass">@Model.columnCounts.NumAcquired</span></div>
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
     </th>

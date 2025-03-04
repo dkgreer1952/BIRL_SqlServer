@@ -6,7 +6,6 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
-using FilterType = (string GroupName, string FilterName, string Query);
 
 namespace BIRL.Pages.Books;
 
@@ -457,31 +456,6 @@ public partial class BooksModel : BasePageModel
     public bool chkDescriptions { get; set; }
     public bool chkQueries { get; set; }
     public List<FilterGroups> groupsFilters { get; set; }
-    private FilterType GetCurrentFilter
-    {
-        get
-        {
-            string groupName = string.Empty;
-            string filterName = "None";
-            string filterQuery = string.Empty;
-
-            OptionBookFilter booksFilter = _options.BookFilter;
-
-            if (booksFilter != null)
-            {
-                if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == booksFilter.GroupId && g.OwnerId == ConfigOwner).FirstOrDefault() is FilterGroups group)
-                {
-                    groupName = group.GroupName;
-                }
-                if (_context.Filters.AsNoTracking().Where(f => f.FilterId == booksFilter.FilterId && f.GroupId == booksFilter.GroupId && f.OwnerId == ConfigOwner).FirstOrDefault() is Filters filter)
-                {
-                    filterName = filter.Description;
-                    filterQuery = filter.Query;
-                }
-            }
-            return (groupName, filterName, filterQuery);
-        }
-    }
     public FilterType CurrentFilter { get; set; }
     public ColumnCounts columnCounts { get; set; } = new();
 
@@ -982,7 +956,7 @@ public partial class BooksModel : BasePageModel
         }
         else //No filter parameter passed.  Apply the user-selected filter
         {
-            Query.cmd = BuildFilter((CurrentFilter = GetCurrentFilter).Query);
+            Query.cmd = BuildFilter((CurrentFilter = _options.CurrentFilter).Query);
 
             if (!DataOwner.Equals("All"))
             {

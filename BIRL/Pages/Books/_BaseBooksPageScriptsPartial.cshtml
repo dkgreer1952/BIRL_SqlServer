@@ -297,8 +297,8 @@
             return response.text()
         }).then((data) => {
             $('#AuthorsPlaceholder').html(data)
+            $('#SelectedAuthorId').focus()
         });
-        setTimeout(function () { $('#SelectedAuthorId').focus(); }, 100);
     }
 
     function ShowAssignedAuthors() {
@@ -366,8 +366,6 @@
             return response.text()
         }).then((data) => {
             $('#assignedLists_placeholder').html(data)
-        });
-        setTimeout(function () {
             if(SortCol == 'Date') {
                 $('#listdate').addClass(SortDir == 'Asc' ? 'up' : 'down')
             }
@@ -376,7 +374,7 @@
             }
             $('input[data-focus="Focus"]').focus();
             $('[data-bs-toggle="tooltip"]').tooltip()
-        }, 100);
+        });
     }
 
     let AssignedListsSortCol = 'Name';

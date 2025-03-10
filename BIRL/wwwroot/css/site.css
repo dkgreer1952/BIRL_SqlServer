@@ -363,31 +363,37 @@ span.link-span {
 .up::after {
   font: var(--fa-font-solid);
   content: "\f062";
+  margin-inline-start: 3px;
 }
 
 .down::after {
   font: var(--fa-font-solid);
   content: "\f063";
+  margin-inline-start: 3px;
 }
 
 .up-alpha::after {
   font: var(--fa-font-solid);
   content: "\f15e";
+  margin-inline-start: 3px;
 }
 
 .down-alpha::after {
   font: var(--fa-font-solid);
   content: "\f881";
+  margin-inline-start: 3px;
 }
 
 .up-numeric::after {
   font: var(--fa-font-solid);
   content: "\f163";
+  margin-inline-start: 3px;
 }
 
 .down-numeric::after {
   font: var(--fa-font-solid);
   content: "\f886";
+  margin-inline-start: 3px;
 }
 
 button.btn-wiki {

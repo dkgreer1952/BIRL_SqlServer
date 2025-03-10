@@ -368,6 +368,12 @@
             $('#assignedLists_placeholder').html(data)
         });
         setTimeout(function () {
+            if(SortCol == 'Date') {
+                $('#listdate').addClass(SortDir == 'Asc' ? 'up' : 'down')
+            }
+            else if(SortCol == 'Name') {
+                $('#listname').addClass(SortDir == 'Asc' ? 'up' : 'down')
+            }
             $('input[data-focus="Focus"]').focus();
             $('[data-bs-toggle="tooltip"]').tooltip()
         }, 100);

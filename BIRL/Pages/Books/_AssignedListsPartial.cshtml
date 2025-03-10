@@ -1,9 +1,9 @@
 ﻿@model List<Booklist>
 <table id="tblBookList" class="w-100">
     <tr>
-        <th><button type="button" onclick="SortAssignedLists('Name')">Name</button></th>
+        <th id="listname"><button type="button" onclick="SortAssignedLists('Name')">Name</button></th>
         <th>Rank</th>
-        <th><button type="button" onclick="SortAssignedLists('Date')">Date</button></th>
+        <th id="listdate"><button type="button" onclick="SortAssignedLists('Date')">Date</button></th>
         <th></th>
     </tr>
     @if (Model is not null)

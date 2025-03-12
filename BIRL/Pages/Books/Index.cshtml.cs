@@ -6,6 +6,7 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
+using static BIRL_Lib.StringOps;
 
 namespace BIRL.Pages.Books;
 
@@ -493,7 +494,7 @@ public partial class BooksModel : BasePageModel
 
         if (RegexBooklistIntersect().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, _) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
             result.Clear();
 
@@ -524,7 +525,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexBooklistIn().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, RankQuery) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, RankQuery) = ParseFilter(filter);
 
             result.Clear();
 
@@ -562,7 +563,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexBooklistNotIn().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, _) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
             result.Clear();
 
@@ -596,7 +597,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreIntersect().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, _) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
             result.Clear();
 
@@ -628,7 +629,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreIn().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, _) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
             result.Clear();
 
@@ -660,7 +661,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (RegexGenreNotIn().IsMatch(filter))
         {
-            var (DelimitedItems, Suffix, _) = StringOps.ParseFilter(filter);
+            var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
             result.Clear();
 

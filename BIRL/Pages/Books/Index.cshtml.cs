@@ -1269,6 +1269,11 @@ public partial class BooksModel : BasePageModel
         if (_context.BirlTitlesAndAuthors
             .Where(b => b.OwnerId == owner && b.BookId == id).FirstOrDefault() is BirlTitlesAndAuthor theBook)
         {
+            if (!chkDescriptions)
+            {
+                theBook.Description = null;
+            }
+
             BookEx book = new(theBook);
 
             var qryAuthorsAndBooks = _context.BooksAuthorsLinks.AsNoTracking()

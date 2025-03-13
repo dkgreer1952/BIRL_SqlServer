@@ -470,11 +470,10 @@
                     let theTable = $('#tblBooks>tbody')
                     theTable.prepend(`<tr id='${rowid}'></tr>`)
                     const theRow = $(`#${rowid}`)
-                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()})
                     $('#btnSql').text(++numbooks)
                }
             });
-            setTimeout(function () { $(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip(); }, 50);
         }
 
         function UpdateBook(id, owner) {
@@ -488,16 +487,13 @@
             }).then((IsVisible) => {
                 if (IsVisible) {
                     if (IsVisible) {
-                        if (theRow.length > 0) {
-                            theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
-                        }
-                        else {
+                        if (theRow.length == 0) {
                             let theTable = $('#tblBooks>tbody')
                             theTable.prepend(`<tr id='${rowid}'></tr>`)
                             theRow = $(`#${rowid}`)
-                            theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`);
                             $('#btnSql').text(++numbooks)
                         }
+                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()});
                     }
                 }
                 else if (theRow.length > 0) {
@@ -505,7 +501,6 @@
                     $('#btnSql').text(--numbooks)
                 }
             });
-            setTimeout(function () { $(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip(); }, 50);
         }
 
         function DeleteBook(id, owner) {

@@ -44,46 +44,46 @@
             table-layout: fixed;
         }
 
-        .book_headers th {
-        border-bottom: solid 2px;
-        }
-
-        .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
-        width: 3em;
-        }
-
-            .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
-                width: 12em;
+            .book_headers th {
+                border-bottom: solid 2px;
             }
 
-                .book_headers td:nth-child(2) > a {
-                    white-space: pre-line;
+                .book_headers td:nth-child(1), .book_headers th:nth-child(1) {
+                    width: 3em;
                 }
 
-            .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
-                width: 8em;
-            }
+                .book_headers td:nth-child(2), .book_headers th:nth-child(2) {
+                    width: 12em;
+                }
 
-            .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
-                width: 7em;
-            }
+                    .book_headers td:nth-child(2) > a {
+                        white-space: pre-line;
+                    }
 
-            .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
-                width: 8em;
-                overflow: hidden;
-                text-align: center;
-            }
+                .book_headers td:nth-child(3), .book_headers th:nth-child(3) {
+                    width: 8em;
+                }
 
-            .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
-                width: 3em;
-                text-align: right;
-                padding-right: 1em;
-            }
+                .book_headers td:nth-child(4), .book_headers th:nth-child(4) {
+                    width: 7em;
+                }
 
-            .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
-                width: 1.5em;
-                text-align: center;
-            }
+                .book_headers td:nth-child(5), .book_headers th:nth-child(5) {
+                    width: 8em;
+                    overflow: hidden;
+                    text-align: center;
+                }
+
+                .book_headers td:nth-child(6), .book_headers th:nth-child(6) {
+                    width: 3em;
+                    text-align: right;
+                    padding-right: 1em;
+                }
+
+                .book_headers td:nth-child(7), .book_headers th:nth-child(7) {
+                    width: 1.5em;
+                    text-align: center;
+                }
 
             .book_headers td:nth-child(7) {
                 border-left: 1px solid;
@@ -140,9 +140,9 @@
 
 
         .scroll-area {
-        position: relative;
-        top: 5rem;
-        z-index: 1;
+            position: relative;
+            top: 5rem;
+            z-index: 1;
         }
 
         @@media (min-width: 576px) {
@@ -486,15 +486,13 @@
                 return response.json()
             }).then((IsVisible) => {
                 if (IsVisible) {
-                    if (IsVisible) {
-                        if (theRow.length == 0) {
-                            let theTable = $('#tblBooks>tbody')
-                            theTable.prepend(`<tr id='${rowid}'></tr>`)
-                            theRow = $(`#${rowid}`)
-                            $('#btnSql').text(++numbooks)
-                        }
-                        theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()});
+                    if (theRow.length == 0) {
+                        let theTable = $('#tblBooks>tbody')
+                        theTable.prepend(`<tr id='${rowid}'></tr>`)
+                        theRow = $(`#${rowid}`)
+                        $('#btnSql').text(++numbooks)
                     }
+                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()});
                 }
                 else if (theRow.length > 0) {
                     theRow.remove()

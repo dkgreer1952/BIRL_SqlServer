@@ -377,16 +377,13 @@
                  return response.json()
              }).then((isVisible) => {
                     if(isVisible) {
-                        if(theRow.length > 0) {
-                            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
-                        }
-                        else {
+                        if (theRow.length == 0) {
                             let theTable = $('#tblAuthors>tbody')
                             theTable.prepend(`<tr id='${rowid}'></tr>`)
                             theRow = $(`#${rowid}`)
-                            theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
                             $('#numauthors').text(++numauthors)
                         }
+                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
                     }
                     else {
                         theRow.remove();

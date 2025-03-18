@@ -182,13 +182,10 @@
         });
     }
 
-    function RankChanged(id, listid, DataOwner) {
-        const rankElem = $(`#${id.id}`);
-
-        let rank = parseInt(rankElem.val(), 10);
+    function RankChanged(value, listid, DataOwner) {
+        let rank = parseInt(value, 10);
 
         if (isNaN(rank)) {
-            rankElem.val('')
             rank = 0;
         }
 

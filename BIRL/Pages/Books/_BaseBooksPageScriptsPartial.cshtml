@@ -315,21 +315,6 @@
         });
     }
 
-    function getAuthorLastName(Title) {
-
-        fetch('/api/books/authorlastname', {
-            method: 'post',
-            headers: {
-                "Content-type": "application/json",
-            },
-            body: $('#jsonAssignedAuthors').val()
-        }).then((response) => {
-            return response.text()
-        }).then((authorName) => {
-                GoodReads(Title, authorName)
-        });
-    }
-
     function ShowListsList() {
         const token = $('input:hidden[name="__RequestVerificationToken"]').val();
 

@@ -163,21 +163,6 @@ bookGrp.MapPost("/refreshauthors", (List<Authors> AssignedAuthors, BIRLContext c
     return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
 });
 
-//Called from _BaseBooksPageScriptsPartial to get last name of first author
-bookGrp.MapPost("/authorlastname", (List<Authors> AssignedAuthors) =>
-{
-    if (AssignedAuthors is not null && AssignedAuthors.Count > 0)
-    {
-        int comma = AssignedAuthors[0].Name.IndexOf(',');
-        string lastName = comma != -1 ? AssignedAuthors[0].Name[..comma] : AssignedAuthors[0].Name;
-        return Results.Text(lastName);
-    }
-    else
-    {
-        return Results.NoContent();
-    }
-});
-
 //Called from _BaseBooksPageScriptsPartial during List assignment
 bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Booklist> AssignedLists, BIRLContext context) =>
 {

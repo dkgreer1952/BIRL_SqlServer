@@ -43,11 +43,9 @@
                 <span asp-validation-for="Author.AuthorName" class="text-danger"></span>
             </div>
             <div style="padding-top:10px; padding-bottom:10px;">
-                @{
-                    string nameId = $"{nameof(Model.Author)}_{nameof(Model.Author.AuthorName)}";
-                }
-                <button type="button" class="btn btn-info btn-sm rounded" onclick="WikiName('@nameId');"
-                        title="Look up author on Wikipedia"><i class="fa-brands fa-wikipedia-w fa-2x"></i></button>
+                <button type="button" onclick="WikiName($('#Author_AuthorName').val())" class="btn btn-info btn-sm rounded" title="Look up author on Wikipedia">
+                    <i class="fa-brands fa-wikipedia-w fa-2x"></i>
+                </button>
                 @if ((string)ViewData["Mode"] == "Edit")
                 {
                     var dAuthor = new Dictionary
@@ -109,8 +107,10 @@
         </div>
         <span asp-validation-for="Author.Description" class="text-danger"></span>
         <div class="mt-2">
-            <button type="submit" asp-page-handler="Save" tabindex="5" onclick="Save();" 
-            class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">Save</button>
+            <button type="submit" asp-page-handler="Save" tabindex="5" onclick="Save();"
+                    class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
+                Save
+            </button>
             <button type="button" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
             <button type="submit" asp-page-handler="DeleteReferences" tabindex="7" onclick="setLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
                 [X]

@@ -51,7 +51,7 @@
                         {
                             <div class="hide-sm float-end">
                                 <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
-                                rel="noreferrer nofollow noopener external">
+                                   rel="noreferrer nofollow noopener external">
                                     <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="@Model.Book.ThumbnailUrl" />
                                 </a>
                             </div>
@@ -73,8 +73,8 @@
                         <div class="form-floating">
                             <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                             <label asp-for="Book.Title" class="@labelclass"></label>
-                            <button type="button" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
-                            onclick="getTitleAndAuthor('Book_Title');" title="Look up on Goodreads">
+                            <button type="button" onclick="getAuthorLastName($('#Book_Title').val())" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
+                                    title="Look up on Goodreads">
                                 <i class="fa-brands fa-goodreads-g fa-2x"></i>
                             </button>
                         </div>

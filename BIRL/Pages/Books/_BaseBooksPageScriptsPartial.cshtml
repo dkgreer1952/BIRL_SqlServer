@@ -315,9 +315,7 @@
         });
     }
 
-    function getTitleAndAuthor(id) {
-
-        let Title = $('#' + id).val();
+    function getAuthorLastName(Title) {
 
         fetch('/api/books/authorlastname', {
             method: 'post',

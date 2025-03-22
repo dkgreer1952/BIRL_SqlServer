@@ -850,8 +850,17 @@ public static class Export
             foreach (var author in book.Authors)
             {
                 XmlNode authorNode = returnXml.CreateNode("element", "Author", "");
-                authorNode.InnerText = author.Authorname;
                 newBook.AppendChild(authorNode);
+                XmlNode Name = returnXml.CreateNode("element", "Name", "");
+                authorNode.AppendChild(Name);
+                Name.InnerText = author.Authorname;
+
+                if (!string.IsNullOrEmpty(author.AKA))
+                {
+                    XmlNode AKA = returnXml.CreateNode("element", "AKA", "");
+                    authorNode.AppendChild(AKA);
+                    AKA.InnerText = author.AKA;
+                }
             }
 
             if (!string.IsNullOrEmpty(book.Firstpublished))
@@ -1330,14 +1339,9 @@ public class AuthorsExport
 {
     public int Authorid;
     public string Authorname;
+    public string AKA;
     public AuthorsExport()
     { }
-
-    public AuthorsExport(Author inAuthor)
-    {
-        Authorid = inAuthor.AuthorId;
-        Authorname = inAuthor.AuthorName;
-    }
 }
 public class BookListsExport
 {
@@ -1419,7 +1423,8 @@ public class BooksExport
             Authors.Add(new AuthorsExport
             {
                 Authorid = author.Author.AuthorId,
-                Authorname = author.Author.AuthorName
+                Authorname = author.Author.AuthorName,
+                AKA = author.Author.Aka
             });
         }
 

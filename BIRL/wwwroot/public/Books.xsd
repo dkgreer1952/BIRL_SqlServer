@@ -8,6 +8,12 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
+	<xs:complexType name="Author">
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string"/>
+			<xs:element name="AKA" type="xs:string" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
 	<xs:complexType name="BookList">
 		<xs:sequence>
 			<xs:element name="ListID" type="xs:string"/>
@@ -18,7 +24,7 @@
 		<xs:sequence>
 			<xs:element name="Title" type="xs:string"/>
 			<xs:sequence minOccurs="0" maxOccurs="unbounded">
-				<xs:element name="Author" type="xs:string"/>
+				<xs:element name="Author" type="Author"/>
 			</xs:sequence>
 			<xs:element name="Edition" type="xs:string" minOccurs="0"/>
 			<xs:element name="FirstPublished" type="xs:string" minOccurs="0"/>

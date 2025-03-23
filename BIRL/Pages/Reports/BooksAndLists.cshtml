@@ -211,7 +211,6 @@
         {"sortOrder", ""}
         };
             StringBuilder EditTarget = new();
-            StringBuilder AuthorName = new();
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -263,10 +262,7 @@
                 <tr>
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@book.BookId</a></td>
                     <td>
-                        @{
-                            AuthorName.Clear().Append(book.Authors != null && book.Authors.Length > 0 ? book.Authors[0].AuthorName : null);
-                        }
-                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@AuthorName`);" title="Look up on Goodreads">@book.Title</span>
+                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@book.FirstAuthorName`);" title="Look up on Goodreads">@book.Title</span>
                     </td>
                     <td class="hide-sm">
                         @foreach (var author in book.Authors)

@@ -27,6 +27,10 @@ public class BooksAndLists
     public DateTime Book_CreateDate { get; set; }
     public DateTime Book_Moddate { get; set; }
     public BookList[] Book_List { get; set; }
+    public string FirstAuthorName
+    {
+        get => Authors != null && Authors.Length > 0 ? Authors[0].AuthorName : null;
+    }
 
 }
 public partial class BooksAndListsModel : BasePageModel

@@ -132,6 +132,10 @@ public partial class BaseBooksPageModel : BasePageModel
     [BindProperty]
     public string jsonAssignedGenres { get; set; }
     public bool bLinksChanged { get; set; }
+    public string FirstAuthorName
+    {
+        get => AssignedAuthors != null && AssignedAuthors.Count > 0 ? AssignedAuthors[0].Name : null;
+    }
 
     #endregion
 

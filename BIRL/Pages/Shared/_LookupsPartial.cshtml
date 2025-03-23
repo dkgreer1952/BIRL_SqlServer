@@ -9,12 +9,12 @@
 
         if (AuthorName.length > 0) {
 
-            let comma = AuthorName.indexOf(`,`);
+            let comma = AuthorName.indexOf(',')
 
             if (comma != -1) {
-                lastName = AuthorName.substring(0, comma);
-                firstName = AuthorName.substring(comma + 2);
-                fullName = firstName + `_` + lastName;
+                lastName = AuthorName.substring(0, comma)
+                firstName = AuthorName.substring(comma + 2)
+                fullName = firstName + `_` + lastName
             }
             else {
                 fullName = AuthorName;
@@ -22,21 +22,26 @@
 
             @* Reuse an existing window on Wiki if open *@
             if (WikiWindow == null || WikiWindow.closed) {
-                WikiWindow = window.open(url + encodeURIComponent(fullName));
+                WikiWindow = window.open(url + encodeURIComponent(fullName))
             }
             else {
-                WikiWindow.location = url + encodeURIComponent(fullName);
-                WikiWindow.focus();
+                WikiWindow.location = url + encodeURIComponent(fullName)
+                WikiWindow.focus()
             }
         }
 
         return false;
     };
 
-    function GoodReads(title, lastName) {
+    function GoodReads(title, AuthorName) {
         const url = 'https:////www.google.com/search?q=';
         let Title = encodeURIComponent(title.replace('\n', ' ')),
-            query;
+            query, lastName;
+
+        if(AuthorName != null && AuthorName.length > 0) {
+            let comma = AuthorName.indexOf(',')
+            lastName = comma != -1 ? AuthorName.substring(0, comma) : AuthorName
+        }
 
         if (lastName != null && lastName.length > 0) {
             query = Title + '+' + lastName;

@@ -211,7 +211,7 @@
         {"sortOrder", ""}
         };
             StringBuilder EditTarget = new();
-            StringBuilder lastName = new();
+            StringBuilder AuthorName = new();
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -264,15 +264,9 @@
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@book.BookId</a></td>
                     <td>
                         @{
-                            lastName.Clear();
-                            if (book.Authors is not null && book.Authors.Count() > 0)
-                            {
-                                int comma = book.Authors[0].AuthorName.IndexOf(',');
-                                lastName.Append(comma != -1 ? book.Authors[0].AuthorName.Substring(0, comma) : book.Authors[0].AuthorName);
-                            }
-
-                            <span class="link-span" onclick="GoodReads(`@book.Title`, `@lastName`);" title="Look up on Goodreads">@book.Title</span>
+                            AuthorName.Clear().Append(book.Authors != null && book.Authors.Length > 0 ? book.Authors[0].AuthorName : null);
                         }
+                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@AuthorName`);" title="Look up on Goodreads">@book.Title</span>
                     </td>
                     <td class="hide-sm">
                         @foreach (var author in book.Authors)

@@ -8,26 +8,20 @@
             {"Genreid", ""}
             };
 
-    string lastName = string.Empty;
     string EditTarget = $"BookId{Model.Bookid}";
+    string authorName = Model.Authors != null && Model.Authors.Count > 0 ? Model.Authors[0].AuthorName : null;
 }
 <td>
     <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget title="Edit">@Model.Bookid</a>
 </td>
 <td>
-    @if (Model.Authors is not null && Model.Authors.Count > 0)
-    {
-        int comma = Model.Authors[0].AuthorName.IndexOf(',');
-        lastName = comma != -1 ? Model.Authors[0].AuthorName.Substring(0, comma) : Model.Authors[0].AuthorName;
-    }
-
     @if (!string.IsNullOrEmpty(Model.Description))
     {
-        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@lastName`);" title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
+        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@authorName`);" title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
     }
     else
     {
-        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@lastName`);" title="Look up on Goodreads">@Model.Title</span>
+        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@authorName`);" title="Look up on Goodreads">@Model.Title</span>
     }
 </td>
 <td>

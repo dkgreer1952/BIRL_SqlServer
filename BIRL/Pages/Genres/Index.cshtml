@@ -109,10 +109,9 @@
                 }
                 @foreach (var genre in Model.genres)
                 {
-                    GenreId.Clear();
-                    GenreId.Append($"GenreId{genre.GenreId.ToString()}");
+                    GenreId.Clear().Append($"GenreId{genre.GenreId}");
 
-                    <tr id="@GenreId.ToString()">
+                    <tr id="@GenreId">
                         <partial name="_GenreRowPartial" model="genre" />
                     </tr>
                 }

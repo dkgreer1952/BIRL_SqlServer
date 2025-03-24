@@ -125,10 +125,9 @@
 
                 @foreach (var booklist in Model.booklists)
                 {
-                    ListId.Clear();
-                    ListId.Append($"ListID{booklist.Listid.ToString()}");
+                    ListId.Clear().Append($"ListID{booklist.Listid}");
 
-                    <tr id="@ListId.ToString()">
+                    <tr id="@ListId">
                         <partial name="_BooklistRowPartial" model="booklist" />
                     </tr>
                 }

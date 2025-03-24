@@ -5,7 +5,7 @@
             {"OwnerId", Model.OwnerId }
             };
 
-    string EditTarget = "EditGenreTab" + Model.GenreId.ToString();
+    string EditTarget = $"EditGenreTab{Model.GenreId}";
 }
 <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@EditTarget title="Edit">@Model.GenreId</a></td>
 <td>@Model.GenreName</td>

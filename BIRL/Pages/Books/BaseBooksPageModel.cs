@@ -8,7 +8,7 @@ public class Booklist
 {
     public Booklist() { }
 
-    public Booklist(List inList, int? inRank, DateTime? createDate = null, bool bAdded = false, bool focusme = false)
+    public Booklist(List inList, int? inRank, DateTime? createDate, bool bAdded, bool focusme)
     {
         Listid = inList.ListId;
         ListName = inList.ListName;

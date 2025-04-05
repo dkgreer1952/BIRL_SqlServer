@@ -34,6 +34,12 @@
     };
 
     function GoodReads(title, AuthorName) {
+        if(AuthorName == null) {
+            let authorArray = $.parseJSON($('#jsonAssignedAuthors').val())
+            if(authorArray.length > 0) {
+                AuthorName = authorArray[0].Name
+            }
+        }
         const url = 'https:////www.google.com/search?q=';
         let Title = encodeURIComponent(title.replace('\n', ' ')),
             query, lastName;

@@ -1,6 +1,7 @@
 ﻿///<reference path="../lib/jquery/jquery.js" />
 
 let Leaving = true;
+let WikiWindow, GoogleWindow;
 
 $(function () {
     const bannerplaceholder = document.getElementById('bannerplaceholder')
@@ -110,3 +111,72 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (ev
         }
     }
 });
+
+function WikiName(AuthorName) {
+    const url = 'https:////en.wikipedia.org/wiki/';
+    let lastName, firstName, fullName;
+
+    //Do the work of converting the name to Wiki - speak(first_last)
+
+    if (AuthorName.length > 0) {
+
+        let comma = AuthorName.indexOf(',')
+
+        if (comma != -1) {
+            lastName = AuthorName.substring(0, comma)
+            firstName = AuthorName.substring(comma + 2)
+            fullName = firstName + `_` + lastName
+        }
+        else {
+            fullName = AuthorName
+        }
+
+        //Reuse an existing window on Wiki if open
+        if (WikiWindow == null || WikiWindow.closed) {
+            WikiWindow = window.open(url + encodeURIComponent(fullName))
+        }
+        else {
+            WikiWindow.location = url + encodeURIComponent(fullName)
+            WikiWindow.focus()
+        }
+    }
+
+    return false;
+};
+
+function GoodReads(title, AuthorName) {
+    if (AuthorName == null) {
+        let authorArray = $.parseJSON($('#jsonAssignedAuthors').val())
+        if (authorArray.length > 0) {
+            AuthorName = authorArray[0].Name
+        }
+    }
+    const url = 'https:////www.google.com/search?q='
+    let Title = encodeURIComponent(title.replace('\n', ' ')),
+        query, lastName;
+
+    if (AuthorName != null && AuthorName.length > 0) {
+        let comma = AuthorName.indexOf(',')
+        lastName = comma != -1 ? AuthorName.substring(0, comma) : AuthorName
+    }
+
+    if (lastName != null && lastName.length > 0) {
+        query = Title + '+' + lastName;
+    }
+    else {
+        query = Title;
+    }
+
+    query += '+goodreads'
+
+    if (GoogleWindow == null || GoogleWindow.closed) {
+        GoogleWindow = window.open(url + query);
+    }
+    else {
+        //This block will never be entered when targeting a Google url as Google returns a closed window
+        GoogleWindow.location = url + query;
+        GoogleWindow.focus();
+    }
+    return false;
+
+};

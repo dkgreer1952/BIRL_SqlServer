@@ -134,7 +134,7 @@
                         <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
                         <div class="col">
                             <select asp-for="DataOwner" asp-items="Model.DataOwners" onchange="SubmitForm();" class="form-select form-select-sm" style="width:12em;">
-                                <option value="All">All</option>
+                                @*<option value="All">All</option>*@
                             </select>
                         </div>
                     </div>

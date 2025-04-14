@@ -467,8 +467,8 @@
             }).then((IsVisible) => {
                 if (IsVisible) {
                     let theTable = $('#tblBooks>tbody')
-                    theTable.prepend(`<tr id='${rowid}'></tr>`)
-                    const theRow = $(`#${rowid}`)
+                    const theRow = $(`<tr id='${rowid}'></tr>`)
+                    theTable.prepend(theRow)
                     theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()})
                     $('#btnSql').text(++numbooks)
                }
@@ -487,8 +487,8 @@
                 if (IsVisible) {
                     if (theRow.length == 0) {
                         let theTable = $('#tblBooks>tbody')
-                        theTable.prepend(`<tr id='${rowid}'></tr>`)
-                        theRow = $(`#${rowid}`)
+                        theRow = $(`<tr id='${rowid}'></tr>`)
+                        theTable.prepend(theRow)
                         $('#btnSql').text(++numbooks)
                     }
                     theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()});

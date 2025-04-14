@@ -281,18 +281,10 @@
                     }
                     break;
                 case '@DataItems.BooksAuthorsLink':
-                    let theTable = $('#tblAuthors>tbody')
                     let rowid = `AuthorId${data.id}`
                     let theRow = $(`#${rowid}`)
                     if(theRow.length > 0) {
                         theRow.attr('data-updatebooks', data.id)
-                    }
-                    else {
-                        let numauthors = parseInt($('#numauthors').text(), 10)
-                        theTable.prepend(`<tr id='${rowid}' data-updatebooks = "${data.id}"></tr>`)
-                        theRow = $(`#${rowid}`)
-                        theRow.load(`?handler=AuthorRowPartial&id=${data.id}&owner=${data.owner}`)
-                        $('#numauthors').text(++numauthors)
                     }
                     break;
                 default:
@@ -326,8 +318,8 @@
                  return response.json()
              }).then((isVisible) => {
                     if(isVisible) {
-                        theTable.prepend(`<tr id='${rowid}'></tr>`)
-                        const theRow = $(`#${rowid}`)
+                        const theRow = $(`<tr id='${rowid}'></tr>`)
+                        theTable.prepend(theRow)
                         theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
                         $('#numauthors').text(++numauthors)
                     }
@@ -368,8 +360,8 @@
                     if(isVisible) {
                         if (theRow.length == 0) {
                             let theTable = $('#tblAuthors>tbody')
-                            theTable.prepend(`<tr id='${rowid}'></tr>`)
-                            theRow = $(`#${rowid}`)
+                            theRow = $(`<tr id='${rowid}'></tr>`)
+                            theTable.prepend(theRow)
                             $('#numauthors').text(++numauthors)
                         }
                         theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);

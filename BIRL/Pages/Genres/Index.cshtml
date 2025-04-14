@@ -172,8 +172,8 @@
             let theTable = $('#tblGenres>tbody')
             let numgenres = parseInt($('#numgenres').text(), 10)
 
-            theTable.prepend(`<tr id='${rowid}'></tr>`)
-            const theRow = $(`#${rowid}`)
+            const theRow = $(`<tr id='${rowid}'></tr>`)
+            theTable.prepend(theRow)
             theRow.load(`?handler=GenreRowPartial&id=${id}&owner=${owner}`);
             $('#numgenres').text(++numgenres)
         }

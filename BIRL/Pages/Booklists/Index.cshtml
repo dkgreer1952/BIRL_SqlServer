@@ -188,8 +188,8 @@
             let theTable = $('#tblBookList>tbody')
             let numlists = parseInt($('#numlists').text(), 10)
 
-            theTable.prepend(`<tr id='${rowid}'></tr>`)
-            const theRow = $(`#${rowid}`)
+            const theRow = $(`<tr id='${rowid}'></tr>`)
+            theTable.prepend(theRow)
             theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
             $('#numlists').text(++numlists)
         }

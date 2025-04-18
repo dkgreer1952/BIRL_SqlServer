@@ -362,3 +362,5 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /BIRL/wwwroot/lib
+/BIRL/wwwroot/css/site.css
+/BIRL/wwwroot/js/site.min.js

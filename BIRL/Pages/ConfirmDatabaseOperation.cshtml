@@ -22,11 +22,11 @@
         <script>
             let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
-            $(function () {
-                bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
+        document.addEventListener("DOMContentLoaded", () =>  {
+            bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
 
-                setTimeout(function () { window.close(); }, 1000);
-            });
+            setTimeout(function () { window.close(); }, 1000);
+         });
 
         </script>
         }

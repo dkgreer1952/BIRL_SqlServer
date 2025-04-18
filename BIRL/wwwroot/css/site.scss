@@ -169,6 +169,12 @@
     }
 }
 
+.field-validation-error {
+    color: red;
+    font-weight: bold;
+    background-color: yellow;
+}
+
 .vr {
     background-color: var(--bs-navbar-color);
     opacity: 1;

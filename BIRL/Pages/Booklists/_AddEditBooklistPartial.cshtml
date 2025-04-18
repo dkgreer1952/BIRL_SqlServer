@@ -54,7 +54,7 @@
                 <div class="form-floating">
                     <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />
                     <label asp-for="booklist.ListName" class="@labelclass"></label>
-                    <span asp-validation-for="booklist.ListName" class="text-danger"></span>
+                    <span asp-validation-for="booklist.ListName"></span>
                 </div>
             </div>
             <div class="col">
@@ -65,19 +65,19 @@
                     </select>
                     <label asp-for="booklist.Status" class="@labelclass"></label>
                 </div>
-                <span asp-validation-for="booklist.Status" class="text-danger"></span>
+                <span asp-validation-for="booklist.Status"></span>
             </div>
         </div>
         <div class="form-floating">
             <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
             <label asp-for="booklist.Description" class="@labelclass"></label>
         </div>
-        <span asp-validation-for="booklist.Description" class="text-danger"></span>
+        <span asp-validation-for="booklist.Description"></span>
         <div class="form-floating">
             <input asp-for="booklist.ListUrl" tabindex="3" type="url" spellcheck="false" oninput="setDirty();" class="@elementclass" />
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
-        <span asp-validation-for="booklist.ListUrl" class="text-danger"></span>
+        <span asp-validation-for="booklist.ListUrl"></span>
         <div class="mt-2">
             <button type="submit" tabindex="4" onclick="Save();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
             <button type="button" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>

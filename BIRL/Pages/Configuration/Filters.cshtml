@@ -134,7 +134,7 @@
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-50 mb-2">
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 <input asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
-                                                <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
+                                                <span asp-validation-for="@Model.Groups[g].GroupName"></span>
                                             </div>
 
                                         }
@@ -148,7 +148,7 @@
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
                                                 <input asp-for="@Model.Groups[g].SortOrder" min="1" oninput="setDirty();" class="form-control rounded nospinner" style="flex:0 60px;">
-                                                <span asp-validation-for="@Model.Groups[g].SortOrder" class="text-danger"></span>
+                                                <span asp-validation-for="@Model.Groups[g].SortOrder"></span>
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 @if (string.IsNullOrEmpty(@Model.Groups[g].GroupName))
                                                 {
@@ -159,7 +159,7 @@
                                                 {
                                                     <input asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
                                                 }
-                                                <span asp-validation-for="@Model.Groups[g].GroupName" class="text-danger"></span>
+                                                <span asp-validation-for="@Model.Groups[g].GroupName"></span>
                                             </div>
                                         }
                                     </div>
@@ -197,7 +197,7 @@
                                                         <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" aria-label="@selectLabel" onchange="setDirty();" class="form-select form-select-sm @visibleClass"></select></td>
                                                         <td>
                                                             <input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" aria-label="@sortLabel" min="1" class="form-control form-control-sm rounded nospinner">
-                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].SortOrder" class="text-danger"></span>
+                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].SortOrder"></span>
                                                         </td>
                                                         <td>
                                                             @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Description))
@@ -208,7 +208,7 @@
                                                             {
                                                                 <input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" class="form-control form-control-sm rounded" />
                                                             }
-                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Description" class="text-danger"></span>
+                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Description"></span>
                                                         </td>
                                                         <td>
                                                             @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Query))
@@ -219,7 +219,7 @@
                                                             {
                                                                 <textarea oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
                                                             }
-                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query" class="text-danger"></span>
+                                                            <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query"></span>
                                                         </td>
                                                         <td class="align-middle">
                                                             <button type="submit" class="btn-trash ms-1 @visibleClass" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="setLeaving();"><svg class="icon"><use href="#trash"></use></svg></button>
@@ -254,7 +254,7 @@
     <script>
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
 
-        $(function () {
+        document.addEventListener("DOMContentLoaded", () =>  {
             bcDataChanged.postMessage({ type: '@DataItems.Configuration' })
         })
 

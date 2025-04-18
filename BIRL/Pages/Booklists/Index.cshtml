@@ -138,6 +138,7 @@
 @section Scripts {
     <script>
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        const numLists = document.getElementById('numlists')
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
@@ -146,17 +147,18 @@
                 case '@DataItems.Book':
 
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        $(`[data-updatebooks]`).each(function () {
+                        let rows = document.querySelectorAll('[data-updatebooks]')
+                        rows.forEach(row => {
                             let theRow = $(this)
-                            let listId = theRow.attr('data-updatebooks')
+                            let listId = row.getAttribute('data-updatebooks')
 
                              fetch(`/api/lists/updatebooks/${listId}/${data.owner}`, {
                                 method: 'get',
                             }).then((response) => {
                                 return response.json()
                             }).then((numbooks) => {
-                                theRow.find("a.numbooks").text(numbooks)
-                                theRow.removeAttr("data-updatebooks")
+                                row.querySelector("a.numbooks").textContent = numbooks
+                                row.removeAttribute("data-updatebooks")
                             });
                        })
                     }
@@ -177,42 +179,53 @@
                     }
                     break;
                 case '@DataItems.BooksListsLink':
-                    $(`#ListID${data.id}`).attr('data-updatebooks', data.id)
+                    const row = document.getElementById(`ListID${data.id}`)
+                    if(row != null) {
+                        row.setAttribute('data-updatebooks', data.id)
+                    }
                     break;
                 default:
             };
         };
 
         function AddBooklist(id, owner) {
-            let rowid = `ListID${id}`
-            let theTable = $('#tblBookList>tbody')
-            let numlists = parseInt($('#numlists').text(), 10)
+            const tbody = document.getElementById('tblBookList').tBodies[0]
+            let num = parseInt(numLists.textContent, 10)
 
-            const theRow = $(`<tr id='${rowid}'></tr>`)
-            theTable.prepend(theRow)
-            theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
-            $('#numlists').text(++numlists)
-        }
-
-        function DeleteBooklist(id, owner) {
-            let rowid = `ListID${id}`
-            const theRow = $(`#${rowid}`)
-            let numlists = parseInt($('#numlists').text(), 10)
-
-            if (theRow.length > 0) {
-                theRow.remove()
-                $('#numlists').text(--numlists)
-           }
+            const row = tbody.insertRow(0)
+            row.id = `ListID${id}`
+            fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
+            .then(response => {
+                return response.text()
+            }).then((html) => {
+                row.innerHTML = html
+            })
+           numLists.textContent = ++num
         }
 
         function UpdateBooklist(id, owner) {
-            let rowid = `ListID${id}`
-            const theRow = $(`#${rowid}`)
+            const row = document.getElementById(`ListID${id}`)
 
-            if (theRow.length > 0) {
-                theRow.load(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`);
+            if (row != null) {
+                fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
+                .then(response => {
+                    return response.text()
+                }).then((html) => {
+                    row.innerHTML = html
+                })
             }
         }
+
+        function DeleteBooklist(id, owner) {
+            const row = document.getElementById(`ListID${id}`)
+            let num = parseInt(numLists.textContent, 10)
+
+            if (row != null) {
+                row.parentNode.removeChild(row)
+                numLists.textContent = --num
+           }
+        }
+
 
     </script>
 

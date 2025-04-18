@@ -18,7 +18,7 @@
                     string deleteLabel = "Unassign " + Model[l].ListName;
                 }
                 <td>
-                    <span title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
+                    <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
                 </td>
                 <td><input type="number" min="0" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onchange="setDirty()" onblur="RankChanged(this.value, @Model[l].Listid, `@Model[l].Ownerid` )" value="@Model[l].Rank" /></td>
                 <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>

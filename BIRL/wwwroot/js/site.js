@@ -1,9 +1,10 @@
 ﻿///<reference path="../lib/jquery/jquery.js" />
 
 let Leaving = true;
-let WikiWindow, GoogleWindow;
+let WikiWindow;
+let GoogleWindow;
 
-$(function () {
+document.addEventListener("DOMContentLoaded", () => {
     const bannerplaceholder = document.getElementById('bannerplaceholder')
     if (bannerplaceholder !== null) {
         let banner = getCookie('Banner')
@@ -33,11 +34,15 @@ function getCookie(cname) {
 }
 
 function setDirty() {
-    $("#IsDirty").prop("checked", true);
+    const elem = document.getElementById('IsDirty')
+    if (elem != null) {
+        elem.checked = true
+    }
 };
 
 function isDirty() {
-    return $("#IsDirty").prop("checked");
+    const elem = document.getElementById('IsDirty')
+    return elem == null ? false : elem.checked
 }
 
 function setLeaving(IsLeaving = false) {
@@ -51,11 +56,11 @@ function BeforeWeGo(event) {
 };
 
 function displayBusyIndicator() {
-    $('.loading').show();
+    document.querySelector('.loading').style.display = 'block'
 }
 
 function hideBusyIndicator() {
-    $('.loading').hide();
+    document.querySelector('.loading').style.display = 'none'
 }
 function Cancel() {
     window.close();
@@ -146,14 +151,15 @@ function WikiName(AuthorName) {
 
 function GoodReads(title, AuthorName) {
     if (AuthorName == null) {
-        let authorArray = $.parseJSON($('#jsonAssignedAuthors').val())
+        let authorArray = JSON.parse(document.getElementById('jsonAssignedAuthors').value)
         if (authorArray.length > 0) {
             AuthorName = authorArray[0].Name
         }
     }
     const url = 'https:////www.google.com/search?q='
-    let Title = encodeURIComponent(title.replace('\n', ' ')),
-        query, lastName;
+    //const url = 'https://www.goodreads.com/search?utf8=%E2%9C%93&query='
+    let Title = encodeURIComponent(title.replace('\n', ' '))
+    let query, lastName;
 
     if (AuthorName != null && AuthorName.length > 0) {
         let comma = AuthorName.indexOf(',')

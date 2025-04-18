@@ -42,7 +42,7 @@
         <div class="form-floating mb-1">
             <input asp-for="genre.GenreName" autofocus="true" oninput="setDirty();" class="@elementclass" />
             <label asp-for="genre.GenreName" class="@labelclass"></label>
-            <span asp-validation-for="genre.GenreName" class="text-danger"></span>
+            <span asp-validation-for="genre.GenreName"></span>
         </div>
         <div class="mt-2">
             <button type="submit" tabindex="5" onclick="Save();" class="btn btn-primary btn-save btn-sm rounded me-2">Save</button>

@@ -118,7 +118,7 @@
                                 <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner d-inline" style="width:40px;" placeholder="Min" />
                                 <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner" style="width:40px;" placeholder="Max" />
                             </div>
-                            <div><span asp-validation-for="MaxLists" class="text-danger"></span></div>
+                            <div><span asp-validation-for="MaxLists"></span></div>
                         </td>
                         <td>
                             <button type="submit" onclick="displayBusyIndicator();" class="btn btn-primary btn-sm rounded ms-1"

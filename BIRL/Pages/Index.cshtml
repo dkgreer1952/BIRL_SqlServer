@@ -186,10 +186,10 @@
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
 
         function SubmitForm() {
-            $('#theForm').submit();
+            document.getElementById('theForm').submit();
         }
 
-        $(function () {
+        document.addEventListener("DOMContentLoaded", () => {
             bcDataChanged.postMessage({ type: '@DataItems.DataOwner' });
         });
 

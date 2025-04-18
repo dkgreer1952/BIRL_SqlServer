@@ -129,7 +129,7 @@
                 </div>
             </div>
             <div>
-                <span asp-validation-for="Title" class="text-danger"></span>
+                <span asp-validation-for="Title"></span>
             </div>
             <h5>or</h5>
             <div class="input-group input-group-sm flex-nowrap mt-2 border-thin rounded p-2">
@@ -137,7 +137,7 @@
                 <button type="submit" class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
             </div>
             <div>
-                <span asp-validation-for="ISBN" class="text-danger"></span>
+                <span asp-validation-for="ISBN"></span>
             </div>
         </div>
         <div style="overflow: hidden;">
@@ -237,12 +237,12 @@
     <script>
 
         function TitleSearch() {
-            $('#ISBN').val('')
+            document.getElementById('ISBN').value = ''
         }
 
         function ISBNSearch() {
-            $('#Title').val('')
-            $('#Author').val('')
+            document.getElementById('Title').value = ''
+            document.getElementById('Author').value = ''
         }
 
         function copyToClipboard(isbn) {

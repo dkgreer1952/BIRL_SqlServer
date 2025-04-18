@@ -130,7 +130,7 @@
                             <input asp-for="MinBooks" class=@intclass min="0" style="width:40px;" placeholder="Min" />
                             <input asp-for="MaxBooks" class=@intclass min="0" style="width:40px;" placeholder="Max" />
                         </div>
-                        <div><span asp-validation-for="MaxBooks" class="text-danger"></span></div>
+                        <div><span asp-validation-for="MaxBooks"></span></div>
                     </td>
                     <td class="hide-md">
                         <span id="numauthors" class="badge text-bg-info rounded-pill">@Model.NumAuthors</span>
@@ -232,6 +232,9 @@
     <script>
 
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        const numAuthors = document.getElementById('numauthors')
+        const minBooksEl = document.getElementById('MinBooks')
+        const maxBooksEl = document.getElementById('MaxBooks')
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
@@ -239,27 +242,26 @@
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-
-                        $(`[data-updatebooks]`).each(function () {
-                            let theRow = $(this)
-                            let authorId = theRow.attr('data-updatebooks')
+                        let rows = document.querySelectorAll('[data-updatebooks]')
+                        rows.forEach(row => {
+                            let authorId = row.getAttribute('data-updatebooks')
 
                             fetch(`/api/authors/updatebooks/${authorId}/${data.owner}`, {
                                 method: 'get',
                             }).then((response) => {
                                 return response.json()
                             }).then((numbooks) => {
-                                let numauthors = parseInt($('#numauthors').text(), 10)
-                                let minBooks = parseInt($('#MinBooks').val(), 10)
-                                let maxBooks = parseInt($('#MaxBooks').val(), 10)
+                                let numauthors = parseInt(numAuthors.textContent, 10)
+                                let minBooks = parseInt(minBooksEl.value, 10)
+                                let maxBooks = parseInt(maxBooksEl.value, 10)
 
                                 if((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks))   {
-                                    theRow.find("a.numbooks").text(numbooks)
-                                    theRow.removeAttr("data-updatebooks")
+                                    row.querySelector("a.numbooks").textContent = numbooks
+                                    row.removeAttribute("data-updatebooks")
                                 }
                                 else {
-                                    theRow.remove()
-                                    $('#numauthors').text(--numauthors)
+                                    row.parentNode.removeChild(row)
+                                    numAuthors.textContent = --numauthors
                                 }
                             });
                         })
@@ -281,11 +283,11 @@
                     }
                     break;
                 case '@DataItems.BooksAuthorsLink':
-                    let rowid = `AuthorId${data.id}`
-                    let theRow = $(`#${rowid}`)
-                    if(theRow.length > 0) {
-                        theRow.attr('data-updatebooks', data.id)
+                    const row = document.getElementById(`AuthorId${data.id}`)
+                    if(row != null) {
+                        row.setAttribute('data-updatebooks', data.id)
                     }
+                    //else TODO: add author to screen
                     break;
                 default:
             };
@@ -293,20 +295,19 @@
 
         function AuthorFilterChanged() {
             displayBusyIndicator();
-            $('#theForm').submit()
+            document.getElementById('theForm').submit()
         }
 
         function AddAuthor(id, owner) {
-            let rowid = `AuthorId${id}`
-            let theTable = $('#tblAuthors>tbody')
+            const tbody = document.getElementById('tblAuthors').tBodies[0]
 
-            let authorFilter = $('#authorFilter').val()
-            let minBooks = $('#MinBooks').val()
-            let maxBooks = $('#MaxBooks').val()
+            let authorFilter = document.getElementById('authorFilter').value
+            let minBooks = minBooksEl.value
+            let maxBooks = maxBooksEl.value
 
-            let numauthors = parseInt($('#numauthors').text(), 10)
+            let num = parseInt(numAuthors.textContent, 10)
 
-            const token = $('input:hidden[name="__RequestVerificationToken"]').val()
+            const token = document.querySelector('[name="__RequestVerificationToken"]').value
 
             fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
                  method: 'post',
@@ -318,35 +319,39 @@
                  return response.json()
              }).then((isVisible) => {
                     if(isVisible) {
-                        const theRow = $(`<tr id='${rowid}'></tr>`)
-                        theTable.prepend(theRow)
-                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
-                        $('#numauthors').text(++numauthors)
+                        const row = tbody.insertRow(0)
+                        row.id = `AuthorId${id}`
+                        fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+                        .then(response => {
+                            return response.text()
+                        }).then((html) => {
+                            row.innerHTML = html
+                        });
+                        numAuthors.textContent = ++num
                     }
              })
         }
 
         function DeleteAuthor(id, owner) {
-            let rowid = `AuthorId${id}`
-            const theRow = $(`#${rowid}`)
-            let numauthors = parseInt($('#numauthors').text(), 10)
+            const row = document.getElementById(`AuthorId${id}`)
+            let num = parseInt(numAuthors.textContent, 10)
 
-            if (theRow.length > 0) {
-                theRow.remove()
-                $('#numauthors').text(--numauthors)
+            if (row != null) {
+                row.parentNode.removeChild(row)
+                numAuthors.textContent = --num
             }
         }
 
         function UpdateAuthor(id, owner) {
             let rowid = `AuthorId${id}`
-            let theRow = $(`#${rowid}`)
-            let numauthors = parseInt($('#numauthors').text(), 10)
+            let row = document.getElementById(rowid)
+            let num = parseInt(numAuthors.textContent, 10)
 
-            let authorFilter = $('#authorFilter').val()
-            let minBooks = $('#MinBooks').val()
-            let maxBooks = $('#MaxBooks').val()
+            let authorFilter = document.getElementById('authorFilter').value
+            let minBooks = minBooksEl.value
+            let maxBooks = maxBooksEl.value
 
-            const token = $('input:hidden[name="__RequestVerificationToken"]').val()
+            const token = document.querySelector('[name="__RequestVerificationToken"]').value
 
             fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
                  method: 'post',
@@ -358,17 +363,21 @@
                  return response.json()
              }).then((isVisible) => {
                     if(isVisible) {
-                        if (theRow.length == 0) {
-                            let theTable = $('#tblAuthors>tbody')
-                            theRow = $(`<tr id='${rowid}'></tr>`)
-                            theTable.prepend(theRow)
-                            $('#numauthors').text(++numauthors)
+                        if (row == null) {
+                            row = tbody.insertRow(0)
+                            row.id = rowid
+                            numAuthors.textContent = ++num
                         }
-                        theRow.load(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`);
+                        fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+                        .then(response => {
+                            return response.text()
+                        }).then((html) => {
+                            row.innerHTML = html
+                        });
                     }
                     else {
-                        theRow.remove();
-                        $('#numauthors').text(--numauthors)
+                        row.parentNode.removeChild(row)
+                        numAuthors.textContent = --num
                     }
              })
         }

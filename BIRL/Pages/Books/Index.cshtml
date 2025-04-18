@@ -190,7 +190,7 @@
                     {
                         <span class="d-inline-block text-truncate" style="max-width:99%;">@Model.CurrentFilter.FilterName</span>
                     }
-                    <span asp-validation-for="Search" class="text-danger text-start"></span>
+                    <span asp-validation-for="Search" class="text-start"></span>
                 </td>
                 <td class="text-center hide-md">
                     <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" onclick="appendAlert(`@Model.SqlAndParams`, `info`)" title="Show SQL">@Model.NumBooks</span>
@@ -328,12 +328,14 @@
     <partial name="_ValidationScriptsPartial" />
 
     <script>
+
         let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
         const confirm = 'Confirm: Clear Filter?'
 
-        $(function () {
-            $('[data-bs-toggle="tooltip"]').tooltip()
-        })
+        document.addEventListener("DOMContentLoaded", () => {
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const _ = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        });
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
@@ -399,13 +401,15 @@
         }
 
         function ConfirmClear() {
-            if ($('#clearfilter').text() == confirm) {
-                $('#btnClear').click()
+            const clearFilter = document.getElementById('clearfilter')
+            const btnClear = document.getElementById('btnClear')
+            if (clearFilter.textContent == confirm) {
+                btnClear.click()
                 BookFilterChanged()
             }
             else {
-                $('#clearfilter').text(confirm)
-                setTimeout(function () { $('#clearfilter').text('Clear Filter'); }, 3000)
+                clearFilter.textContent = confirm
+                setTimeout(function () {clearFilter.textContent = 'Clear Filter'}, 3000)
             }
         }
 
@@ -424,8 +428,10 @@
 
         function DeleteAuthor(id, owner) {
             let authorid = `AuthorId${id}`
-
-            $(`*[data-authorid="${authorid}"]`).remove()
+            let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]`)
+            authors.forEach(author => {
+                author.parentNode.removeChild(author)
+            });
         }
 
         function UpdateAuthor(id, owner) {
@@ -435,15 +441,20 @@
                 method: 'get',
             }).then((response) => {
                 return response.text()
-            }).then((data) => {
-                $(`*[data-authorid="${authorid}"]>a`).text(data);
+            }).then((name) => {
+                let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]>a`)
+                authors.forEach(author => {
+                    author.textContent = name
+                });
             });
         }
 
         function DeleteGenre(id, owner) {
             let genreid = `GenreId${id}`
-
-            $(`*[data-genreid="${genreid}"]`).remove()
+            let genres = document.querySelectorAll(`*[data-genreid="${genreid}"]`)
+            genres.forEach(genre => {
+                genre.parentNode.removeChild(genre)
+            });
         }
 
         function UpdateGenre(id, owner) {
@@ -453,70 +464,94 @@
                 method: 'get',
             }).then((response) => {
                 return response.text()
-            }).then((data) => {
-                $(`*[data-genreid="${genreid}"]>a`).text(data);
+            }).then((name) => {
+                let genres = document.querySelectorAll(`*[data-genreid="${genreid}"]>a`)
+                genres.forEach(genre => {
+                    genre.textContent = name
+                });
             });
         }
 
         function AddBook(id, owner) {
             let rowid = `BookId${id}`
-            let numbooks = parseInt($('#btnSql').text(), 10)
+            const btnSql = document.getElementById('btnSql')
+            let numbooks = parseInt(btnSql.textContent, 10)
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
                 if (IsVisible) {
-                    let theTable = $('#tblBooks>tbody')
-                    const theRow = $(`<tr id='${rowid}'></tr>`)
-                    theTable.prepend(theRow)
-                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()})
-                    $('#btnSql').text(++numbooks)
-               }
+                    const tbody = document.getElementById('tblBooks').tBodies[0]
+                    const theRow = tbody.insertRow(0)
+                    theRow.id = rowid
+                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                    .then(response => {
+                        return response.text()
+                    }).then((html) =>
+                    {
+                        theRow.innerHTML = html;
+                        new bootstrap.Tooltip(theRow.querySelector('[data-bs-toggle="tooltip"]'))
+                    });
+                    btnSql.textContent = ++numbooks
+                }
             });
         }
 
         function UpdateBook(id, owner) {
-            let rowid = `BookId${id}`;
-            let theRow = $(`#${rowid}`);
-            let numbooks = parseInt($('#btnSql').text(), 10)
-
+            const rowid = `BookId${id}`
+            let theRow = document.getElementById(rowid)
+            const btnSql = document.getElementById('btnSql')
+            let numbooks = parseInt(btnSql.textContent, 10)
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
                 if (IsVisible) {
-                    if (theRow.length == 0) {
-                        let theTable = $('#tblBooks>tbody')
-                        theRow = $(`<tr id='${rowid}'></tr>`)
-                        theTable.prepend(theRow)
-                        $('#btnSql').text(++numbooks)
+                    if (theRow == null) {
+                        const tbody = document.getElementById('tblBooks').tBodies[0]
+                        theRow = tbody.insertRow(0)
+                        theRow.id = rowid
+                        btnSql.textContent = ++numbooks
                     }
-                    theRow.load(`?handler=BookRowPartial&id=${id}&owner=${owner}`,null,function() {$(`#${rowid} [data-bs-toggle="tooltip"]`).tooltip()});
+                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                    .then(response => {
+                        return response.text()
+                    }).then((html) =>
+                    {
+                        theRow.innerHTML = html;
+                        new bootstrap.Tooltip(theRow.querySelector('[data-bs-toggle="tooltip"]'))
+                    });
                 }
-                else if (theRow.length > 0) {
-                    theRow.remove()
-                    $('#btnSql').text(--numbooks)
+                else if (theRow != null) {
+                    theRow.parentNode.removeChild(theRow)
+                    btnSql.textContent = --numbooks
                 }
             });
         }
 
         function DeleteBook(id, owner) {
-            let rowid = `BookId${id}`
-            const theRow = $(`#${rowid}`)
-            let numbooks = parseInt($('#btnSql').text(), 10)
+            const theRow = document.getElementById(`BookId${id}`)
+            const btnSql = document.getElementById('btnSql')
+            let numbooks = parseInt(btnSql.textContent, 10)
 
-            if (theRow.length > 0) {
-                theRow.remove()
-                $('#btnSql').text(--numbooks)
-            }
-
+            if (theRow != null) {
+                theRow.parentNode.removeChild(theRow)
+                btnSql.textContent = --numbooks
+          }
         }
 
         function ShowHeaderRow() {
             let search = encodeURIComponent('@Model.Search')
             let counts = '@Model.columnCounts.ShowColumnCounts'
             if (counts == 'True') {
-                $('#tblHeader>thead').load(`?handler=BookHeaderRowPartial&owner=@Model.OwnerId&search=${search}&searchIn=@Model.SearchIn`)
+                fetch(`?handler=BookHeaderRowPartial&owner=@Model.OwnerId&search=${search}&searchIn=@Model.SearchIn`)
+                .then(response => {
+                    return response.text()
+                }).then((html) =>
+                {
+                    const thead = document.getElementById('tblHeader').tHead
+                    thead.innerHTML = html
+                });
             }
         }
 

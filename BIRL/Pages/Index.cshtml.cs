@@ -73,7 +73,7 @@ public class IndexModel : BasePageModel
 
         DataOwners = new SelectList(qryDataOwner.ToList());
 
-        TheLog = _context.ActivityLogs.OrderByDescending(l => l.Id).ToList();
+        TheLog = [.. _context.ActivityLogs.OrderByDescending(l => l.LogDate)];
 
     }
 

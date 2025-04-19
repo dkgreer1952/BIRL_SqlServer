@@ -170,6 +170,7 @@
 }
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
+        <input type="checkbox" asp-for=chkDescriptions hidden />
         <table class="w-100  fs-5">
             <tr>
                 <td class="text-nowrap" style="width: 8%">
@@ -476,6 +477,7 @@
             let rowid = `BookId${id}`
             const btnSql = document.getElementById('btnSql')
             let numbooks = parseInt(btnSql.textContent, 10)
+            const bDescriptions = document.getElementById('chkDescriptions').checked
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
@@ -484,13 +486,16 @@
                     const tbody = document.getElementById('tblBooks').tBodies[0]
                     const theRow = tbody.insertRow(0)
                     theRow.id = rowid
-                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`)
                     .then(response => {
                         return response.text()
                     }).then((html) =>
                     {
                         theRow.innerHTML = html;
-                        new bootstrap.Tooltip(theRow.querySelector('[data-bs-toggle="tooltip"]'))
+                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if(theDescription != null) {
+                            new bootstrap.Tooltip(theDescription)
+                        }
                     });
                     btnSql.textContent = ++numbooks
                 }
@@ -502,6 +507,7 @@
             let theRow = document.getElementById(rowid)
             const btnSql = document.getElementById('btnSql')
             let numbooks = parseInt(btnSql.textContent, 10)
+            const bDescriptions = document.getElementById('chkDescriptions').checked
             fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
             .then((response) => {
                 return response.json()
@@ -513,13 +519,16 @@
                         theRow.id = rowid
                         btnSql.textContent = ++numbooks
                     }
-                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}`)
+                    fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`)
                     .then(response => {
                         return response.text()
                     }).then((html) =>
                     {
                         theRow.innerHTML = html;
-                        new bootstrap.Tooltip(theRow.querySelector('[data-bs-toggle="tooltip"]'))
+                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if(theDescription != null) {
+                            new bootstrap.Tooltip(theDescription)
+                        }
                     });
                 }
                 else if (theRow != null) {

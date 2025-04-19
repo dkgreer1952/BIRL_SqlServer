@@ -16,7 +16,7 @@
 <td>
     @if (!string.IsNullOrEmpty(Model.Description))
     {
-        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@Model.FirstAuthorName`);" title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
+        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@Model.FirstAuthorName`);" data-bs-title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
     }
     else
     {

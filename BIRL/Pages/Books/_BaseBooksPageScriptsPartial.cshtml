@@ -6,6 +6,7 @@
     const btnSearchAuthors = document.getElementById('btnSearchAuthors')
     const listPattern = document.getElementById('filterlists')
     const genrePattern = document.getElementById('filtergenres')
+    const token = document.querySelector('[name="__RequestVerificationToken"]').value;
 
     bcDataChanged.onmessage = (messageEvent) => {
         const data = messageEvent.data
@@ -295,7 +296,6 @@
 
     function ShowAuthorsList() {
         let pattern = document.getElementById('AuthorPattern').value;
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors')
 
         fetch(`?handler=AuthorsPartial&authorPattern=${pattern}`, {
@@ -314,7 +314,6 @@
     }
 
     function ShowAssignedAuthors() {
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors')
 
         fetch('?handler=AssignedAuthorsPartial', {
@@ -332,7 +331,6 @@
     }
 
     function ShowListsList() {
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedListsInput = document.getElementById('jsonAssignedLists')
 
         fetch('?handler=ListsPartial', {
@@ -350,7 +348,6 @@
     }
 
     function ShowAssignedLists(SortCol, SortDir) {
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedListsInput = document.getElementById('jsonAssignedLists')
 
         fetch(`?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`, {
@@ -396,7 +393,6 @@
     }
 
     function ShowGenresList() {
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedGenresInput = document.getElementById('jsonAssignedGenres')
 
         fetch('?handler=GenresPartial', {
@@ -414,7 +410,6 @@
     }
 
     function ShowAssignedGenres() {
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
         const assignedGenresInput = document.getElementById('jsonAssignedGenres')
 
         fetch('?handler=AssignedGenresPartial', {

@@ -32,7 +32,7 @@ public class IndexModel : BasePageModel
     public string ListIdSort { get; set; } = ListId_Asc_Sort;
     public string ListNameSort { get; set; } = ListName_Asc_Sort;
     public string DescriptionSort { get; set; } = Description_Asc_Sort;
-    public string CompletedSort { get; set; } = Completed_Desc_Sort;
+    public string CompletedSort { get; set; } = Completed_Asc_Sort;
     public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
 
     [BindProperty(SupportsGet = true)]

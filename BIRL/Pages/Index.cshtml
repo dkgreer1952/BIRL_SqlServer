@@ -183,7 +183,7 @@
 
 @section Scripts {
     <script>
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
         function SubmitForm() {
             document.getElementById('theForm').submit();

@@ -252,7 +252,7 @@
 
 @section Scripts {
     <script>
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc')
+        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel')
 
         document.addEventListener("DOMContentLoaded", () =>  {
             bcDataChanged.postMessage({ type: '@DataItems.Configuration' })

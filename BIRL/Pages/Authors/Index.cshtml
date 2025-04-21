@@ -231,7 +231,7 @@
 
     <script>
 
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
         const numAuthors = document.getElementById('numauthors')
         const minBooksEl = document.getElementById('MinBooks')
         const maxBooksEl = document.getElementById('MaxBooks')
@@ -242,7 +242,7 @@
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let rows = document.querySelectorAll('[data-updatebooks]')
+                        let rows = document.querySelectorAll('[@DataItems.bookAttribute]')
                         rows.forEach(row => {
                             let authorId = row.getAttribute('data-updatebooks')
 

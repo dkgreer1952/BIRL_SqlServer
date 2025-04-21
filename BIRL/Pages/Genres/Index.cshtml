@@ -121,7 +121,7 @@
 </div>
 @section Scripts {
     <script>
-        let bcDataChanged = new BroadcastChannel('@BasePageModel.bc');
+        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
         const numGenres = document.getElementById('numgenres')
 
         bcDataChanged.onmessage = (messageEvent) => {
@@ -131,9 +131,9 @@
                 case '@DataItems.Book':
 
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let rows = document.querySelectorAll('[data-updatebooks]')
+                        let rows = document.querySelectorAll('[@DataItems.bookAttribute]')
                         rows.forEach(row => {
-                            let genreId = row.getAttribute('data-updatebooks')
+                            let genreId = row.getAttribute('@DataItems.bookAttribute')
 
                              fetch(`/api/genres/updatebooks/${genreId}/${data.owner}`, {
                                 method: 'get',
@@ -141,7 +141,7 @@
                                 return response.json()
                             }).then((numbooks) => {
                                 row.querySelector("a.numbooks").textContent = numbooks
-                                row.removeAttribute("data-updatebooks")
+                                row.removeAttribute('@DataItems.bookAttribute')
                             });
                        })
                     }
@@ -164,7 +164,7 @@
                 case '@DataItems.BooksGenresLink':
                     const row = document.getElementById(`GenreId${data.id}`)
                     if(row != null) {
-                       row.setAttribute('data-updatebooks', data.id)
+                       row.setAttribute('@DataItems.bookAttribute', data.id)
                     }
                     break;
                 default:

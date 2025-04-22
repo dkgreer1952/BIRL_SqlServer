@@ -122,7 +122,7 @@ public class BookEx
     [Display(Name = "Acquired")]
     public DateTime? Acquired { get; set; }
 
-    [Display(Name = "First Published")]
+    [Display(Name = "First\nPublished")]
     public string Firstpublished { get; set; }
     public string Published { get; set; } //Referenced for Excel exports only
 

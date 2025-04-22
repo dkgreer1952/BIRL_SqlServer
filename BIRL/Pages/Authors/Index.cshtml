@@ -141,12 +141,12 @@
                             <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" /><input type="hidden" />
                             <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="" onclick="displayBusyIndicator();">Search</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorID</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorName</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Born onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Born</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Died onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Died</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn=@AuthorsModel.SearchCol.Description onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Description</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn="" onclick="displayBusyIndicator();">Search</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorID</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorName</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Born</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Died</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Description</button>
                             </div>
                         </div>
                     </td>
@@ -235,6 +235,9 @@
         const numAuthors = document.getElementById('numauthors')
         const minBooksEl = document.getElementById('MinBooks')
         const maxBooksEl = document.getElementById('MaxBooks')
+        const searchEl = document.getElementById('Search');
+        const filterInputEl = document.getElementById('authorFilter');
+        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
@@ -301,15 +304,13 @@
         function AddAuthor(id, owner) {
             const tbody = document.getElementById('tblAuthors').tBodies[0]
 
-            let authorFilter = document.getElementById('authorFilter').value
+            let authorFilter = filterInputEl.value
             let minBooks = minBooksEl.value
             let maxBooks = maxBooksEl.value
 
             let num = parseInt(numAuthors.textContent, 10)
 
-            const token = document.querySelector('[name="__RequestVerificationToken"]').value
-
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=@Model.SearchIn&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",
@@ -347,13 +348,11 @@
             let row = document.getElementById(rowid)
             let num = parseInt(numAuthors.textContent, 10)
 
-            let authorFilter = document.getElementById('authorFilter').value
+            let authorFilter = filterInputEl.value
             let minBooks = minBooksEl.value
             let maxBooks = maxBooksEl.value
 
-            const token = document.querySelector('[name="__RequestVerificationToken"]').value
-
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${'@Model.Search'}&SearchIn=${'@Model.SearchIn'}&authorFilter=${authorFilter}`, {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=@Model.SearchIn&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",

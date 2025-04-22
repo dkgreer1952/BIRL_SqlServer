@@ -34,7 +34,7 @@
         d1["sortOrder"] = @Model.PublishedSort;
     }
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-lg">
-        <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
+        <a style="white-space: pre-line" asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.ListsSort;

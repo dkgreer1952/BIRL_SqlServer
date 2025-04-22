@@ -94,7 +94,7 @@ public partial class AuthorsModel : BasePageModel
     private static partial Regex RegexReferences();
     #endregion
 
-    IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn, BIRLContext context)
+    IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
     {
         char[] separators = [',', '|', ';'];
 
@@ -219,7 +219,7 @@ public partial class AuthorsModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        var qryAuthors = GetQuery(DataOwner, MinBooks, MaxBooks, Search, SearchIn, _context);
+        var qryAuthors = GetQuery(DataOwner, MinBooks, MaxBooks, Search, SearchIn);
 
 
         //End filtering
@@ -319,9 +319,9 @@ public partial class AuthorsModel : BasePageModel
     {
         bool isVisible = false;
 
-        IQueryable<AuthorItem> qry = GetQuery(OwnerId, MinBooks, MaxBooks, Search, SearchIn, _context);
+        IQueryable<AuthorItem> qry = GetQuery(OwnerId, MinBooks, MaxBooks, Search, SearchIn);
 
-        if (qry.Where(a => a.AuthorId == AuthorId).FirstOrDefault() is AuthorItem author)
+        if (qry.AsNoTracking().Where(a => a.AuthorId == AuthorId).FirstOrDefault() is AuthorItem author)
         {
             if (authorFilter == (int)AuthorFilterType.References)
             {

@@ -31,9 +31,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="wwwroot\lib\bootstrap\css\**" />
 	  <Compile Remove="wwwroot\lib\bootstrap\scss\**" />
+	  <Content Remove="wwwroot\lib\bootstrap\css\**" />
 	  <Content Remove="wwwroot\lib\bootstrap\scss\**" />
+	  <EmbeddedResource Remove="wwwroot\lib\bootstrap\css\**" />
 	  <EmbeddedResource Remove="wwwroot\lib\bootstrap\scss\**" />
+	  <None Remove="wwwroot\lib\bootstrap\css\**" />
 	  <None Remove="wwwroot\lib\bootstrap\scss\**" />
 	</ItemGroup>
 
@@ -41,22 +45,6 @@
 	  <Content Remove="bundleconfig.json" />
 	  <Content Remove="compilerconfig.json" />
 	  <Content Remove="libman.json" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.min.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.rtl.css.map" />
-    <Content Remove="wwwroot\lib\bootstrap\css\bootstrap.rtl.min.css.map" />
     <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.js.map" />
     <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.min.js.map" />
     <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.esm.js.map" />
@@ -103,13 +91,6 @@
 	  <None Include="compilerconfig.json" />
 	  <None Include="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 	  <None Include="libman.json" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-grid.rtl.min.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.min.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-reboot.rtl.min.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.min.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap-utilities.rtl.min.css.map" />
-	  <None Include="wwwroot\lib\bootstrap\css\bootstrap.rtl.min.css.map" />
 	</ItemGroup>
 
 	<ItemGroup>

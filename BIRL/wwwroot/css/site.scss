@@ -172,6 +172,7 @@
 
 ::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);
+    background-color: var(--bs-body-bg);
     background-position: center;
     background-repeat: no-repeat;
 }

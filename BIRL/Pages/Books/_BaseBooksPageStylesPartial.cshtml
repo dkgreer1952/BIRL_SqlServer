@@ -41,25 +41,48 @@
         overflow: hidden;
     }
 
-    #tblBookList td:nth-child(2), #tblBookList th:nth-child(2) {
-        width: 75px;
-        text-align: center;
+    #tblBookList {
+        width: 100%;
+        table-layout: fixed;
+        overflow: scroll;
     }
 
-    #tblBookList th:nth-child(1) button, #tblBookList th:nth-child(3) button {
-        font-weight: inherit;
-        color: inherit;
-        background-color: transparent;
-        border: none;
-        padding: 0;
-    }
+        #tblBookList thead tr {
+            display: block;
+            border-bottom: solid black 1px;
+        }
 
-    #tblBookList td:nth-child(3), #tblBookList th:nth-child(3) {
-        text-align: center;
-    }
+        #tblBookList tbody {
+            display: block;
+            overflow: auto;
+            height: 230px;
+            vertical-align: text-top;
+        }
 
-    #tblBookList td:nth-child(4), #tblBookList th:nth-child(4) {
-        text-align: right;
-    }
+        #tblBookList td:nth-child(1), #tblBookList th:nth-child(1) {
+            width: 10em;
+        }
+
+        #tblBookList td:nth-child(2), #tblBookList th:nth-child(2) {
+            width: 7em;
+            text-align: center;
+        }
+
+        #tblBookList th:nth-child(1) button, #tblBookList th:nth-child(3) button {
+            font-weight: inherit;
+            color: inherit;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        #tblBookList td:nth-child(3), #tblBookList th:nth-child(3) {
+            text-align: center;
+            width: 10em;
+        }
+
+        #tblBookList td:nth-child(4), #tblBookList th:nth-child(4) {
+            text-align: right;
+        }
 
 </style>

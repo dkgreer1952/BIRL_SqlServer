@@ -1,29 +1,33 @@
 ﻿@model List<Booklist>
 <table id="tblBookList" class="w-100">
-    <tr>
-        <th id="listname"><button type="button" onclick="SortAssignedLists('Name')">Name</button></th>
-        <th>Rank</th>
-        <th id="listdate"><button type="button" onclick="SortAssignedLists('Date')">Date</button></th>
-        <th></th>
-    </tr>
-    @if (Model is not null)
-    {
-        for (int l = 0; l < Model.Count; l++)
+    <thead>
+        <tr>
+            <th id="listname"><button type="button" onclick="SortAssignedLists('Name')">Name</button></th>
+            <th>Rank</th>
+            <th id="listdate"><button type="button" onclick="SortAssignedLists('Date')">Date</button></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model is not null)
         {
-            <tr>
-                @{
-                    string placeholder = Model[l].Added ? "Added" : string.Empty;
-                    string focusme = Model[l].FocusMe ? "Focus" : string.Empty;
-                    string rank_label = Model[l].ListName + " Rank";
-                    string deleteLabel = "Unassign " + Model[l].ListName;
-                }
-                <td>
-                    <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
-                </td>
-                <td><input type="number" min="0" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" style="width: 100%; max-width:75px;" placeholder="@placeholder" data-focus="@focusme" onchange="setDirty()" onblur="RankChanged(this.value, @Model[l].Listid, `@Model[l].Ownerid` )" value="@Model[l].Rank" /></td>
-                <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
-                <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model[l].Listid, `@Model[l].Ownerid`);"><svg class="icon"><use href="#trash"></use></svg></button></td>
-            </tr>
+            for (int l = 0; l < Model.Count; l++)
+            {
+                <tr>
+                    @{
+                        string placeholder = Model[l].Added ? "Added" : string.Empty;
+                        string focusme = Model[l].FocusMe ? "data-focus" : string.Empty;
+                        string rank_label = Model[l].ListName + " Rank";
+                        string deleteLabel = "Unassign " + Model[l].ListName;
+                    }
+                    <td>
+                        <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
+                    </td>
+                    <td><input type="number" min="0" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" @focusme onchange="setDirty()" onblur="RankChanged(this.value, @Model[l].Listid, `@Model[l].Ownerid` )" value="@Model[l].Rank" /></td>
+                    <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
+                    <td><button type="button" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list" onclick="UnassignList(@Model[l].Listid, `@Model[l].Ownerid`);"><svg class="icon"><use href="#trash"></use></svg></button></td>
+                </tr>
+            }
         }
-    }
+    </tbody>
 </table>

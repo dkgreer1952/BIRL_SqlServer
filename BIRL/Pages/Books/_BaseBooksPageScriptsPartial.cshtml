@@ -64,15 +64,13 @@
     function SearchISBN() {
         setLeaving()
 
-    @*
-    If no Title has yet been entered,
-    put a placeholder in the Title field to appease the Title Required client-side validation.
-    The search should return the proper Title and replace the placeholder.
-    *@
+        // If no Title has yet been entered,
+        // put a placeholder in the Title field to appease the Title Required client-side validation.
+        // The search should return the proper Title and replace the placeholder.
 
-            const bookTitle = document.getElementById('Book_Title')
+        const bookTitle = document.getElementById('Book_Title')
 
-            if (bookTitle.value.trim() == '') {
+        if (bookTitle.value.trim() == '') {
             bookTitle.value = 'Searching for Title'
         }
     }
@@ -307,8 +305,8 @@
             body: assignedAuthorsInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('AuthorsPlaceholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('AuthorsPlaceholder').innerHTML = html
             document.getElementById('SelectedAuthorId').focus()
         });
     }
@@ -325,8 +323,8 @@
             body: assignedAuthorsInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('assignedAuthors_placeholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('assignedAuthors_placeholder').innerHTML = html
         });
     }
 
@@ -342,8 +340,8 @@
             body: assignedListsInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('ListsPlaceholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('ListsPlaceholder').innerHTML = html
         });
     }
 
@@ -359,16 +357,17 @@
             body: assignedListsInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('assignedLists_placeholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('assignedLists_placeholder').innerHTML = html
             if(SortCol == 'Date') {
                 document.getElementById('listdate').className += SortDir == 'Asc' ? 'up' : 'down'
             }
             else if(SortCol == 'Name') {
                 document.getElementById('listname').className += SortDir == 'Asc' ? 'up' : 'down'
             }
-            let focusEl = document.querySelector('input[data-focus="Focus"]')
+            let focusEl = document.querySelector('input[data-focus]')
             if(focusEl != null) {
+                focusEl.scrollIntoView(true)
                 focusEl.focus()
             }
             const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
@@ -404,8 +403,8 @@
             body: assignedGenresInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('GenresPlaceholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('GenresPlaceholder').innerHTML = html
         });
     }
 
@@ -421,8 +420,8 @@
             body: assignedGenresInput.value
         }).then((response) => {
             return response.text()
-        }).then((data) => {
-            document.getElementById('assignedGenres_placeholder').innerHTML = data
+        }).then((html) => {
+            document.getElementById('assignedGenres_placeholder').innerHTML = html
         });
     }
 

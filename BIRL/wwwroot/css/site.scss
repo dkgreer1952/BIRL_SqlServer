@@ -87,6 +87,7 @@
             }
         }
     }
+
     /* End custom scroll bar styles*/
 }
 
@@ -169,6 +170,12 @@
     }
 }
 
+::-webkit-resizer {
+    background-image: url(../images/grip-lines.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 .field-validation-error {
     color: red;
     font-weight: bold;
@@ -178,12 +185,6 @@
 .vr {
     background-color: var(--bs-navbar-color);
     opacity: 1;
-}
-
-textarea::-webkit-resizer {
-    background-image: url(../images/grip-lines.svg);
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 /* Remove the up/down spinner buttons from number inputs */

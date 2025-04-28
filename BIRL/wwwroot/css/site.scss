@@ -88,7 +88,7 @@
         }
     }
     /* End custom scroll bar styles*/
-    ::-webkit-resizer {
+    tbody::-webkit-resizer {
         background-color: rgba(var(--bs-primary-rgb), .8);
     }
 }
@@ -171,7 +171,7 @@
         }
     }
 
-    ::-webkit-resizer {
+    tbody::-webkit-resizer {
         background-color: var(--bs-body-bg);
     }
 }

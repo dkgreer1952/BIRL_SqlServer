@@ -87,8 +87,10 @@
             }
         }
     }
-
     /* End custom scroll bar styles*/
+    ::-webkit-resizer {
+        background-color: rgba(var(--bs-primary-rgb), .8);
+    }
 }
 
 [data-bs-theme=dark] {
@@ -168,11 +170,14 @@
             }
         }
     }
+
+    ::-webkit-resizer {
+        background-color: var(--bs-body-bg);
+    }
 }
 
 ::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);
-    background-color: var(--bs-body-bg);
     background-position: center;
     background-repeat: no-repeat;
 }
@@ -242,6 +247,9 @@ nav.navbar {
     word-break: break-word;
 }
 
+.table {
+    --bs-table-color: var(--bs-emphasis-color);
+}
 
 html {
     font-size: 12px;

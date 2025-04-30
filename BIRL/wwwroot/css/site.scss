@@ -68,19 +68,14 @@
         background-color: var(--bs-primary-bg-subtle);
     }
     /* Customize the scroll bar */
-    /* width */
     ::-webkit-scrollbar {
-        width: 20px;
         /* Track */
         &-track {
-            box-shadow: inset 0 0 5px grey;
-            border-radius: 10px;
             background: var(--bs-primary-bg-subtle);
         }
         /* Handle */
         &-thumb {
             background: rgba(var(--bs-primary-rgb), .8);
-            border-radius: 10px;
             /* Handle on hover */
             &:hover {
                 background-color: rgba(var(--bs-primary-rgb), 1);
@@ -151,19 +146,16 @@
     .fixed-headers {
         background: var(--bs-body-bg);
     }
-    /* width */
+
     ::-webkit-scrollbar {
-        width: 20px;
         /* Track */
         &-track {
             box-shadow: inset 0 0 5px grey;
             border-radius: 10px;
-            background: var(--bs-body-bg);
         }
         /* Handle */
         &-thumb {
             background: rgba(#fff, 1);
-            border-radius: 10px;
             /* Handle on hover */
             &:hover {
                 background-color: rgba(#fff, .8);
@@ -175,6 +167,26 @@
         background-color: var(--bs-body-bg);
     }
 }
+
+/* Customize the scroll bar */
+/* width */
+::-webkit-scrollbar {
+    width: 20px;
+    /* Track */
+    &-track {
+        box-shadow: inset 0 0 5px grey;
+        border-radius: 10px;
+    }
+    /* Handle */
+    &-thumb {
+        border-radius: 10px;
+        /* Handle on hover */
+        &:hover {
+            cursor: ns-resize
+        }
+    }
+}
+/* End custom scroll bar styles*/
 
 ::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);

@@ -1,5 +1,4 @@
-﻿///<reference path="../lib/jquery/jquery.js" />
-
+﻿
 let Leaving = true;
 let WikiWindow;
 let GoogleWindow;

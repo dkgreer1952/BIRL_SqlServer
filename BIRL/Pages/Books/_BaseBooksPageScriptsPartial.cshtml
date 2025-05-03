@@ -49,10 +49,20 @@
 
         })
 
+        setAssignedListsHeight()
+
         ShowListsList()
         ShowGenresList()
     });
 
+    function setAssignedListsHeight() {
+        const assignedLists = document.getElementById('tblBookList').tBodies[0]
+        let rows = assignedLists.rows.length
+        if(rows > 8) {
+            assignedLists.style.height = '17rem'
+            assignedLists.style.resize = 'vertical'
+        }
+    }
 
     function ISBNChanged() {
 
@@ -365,11 +375,13 @@
             else if(SortCol == 'Name') {
                 document.getElementById('listname').className += SortDir == 'Asc' ? 'up' : 'down'
             }
+            setAssignedListsHeight()
             let focusEl = document.querySelector('input[data-focus]')
             if(focusEl != null) {
                 focusEl.scrollIntoView(true)
                 focusEl.focus()
             }
+
             const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
             const _ = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
         });

@@ -112,9 +112,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-//MinimalAPIs here
-
-#region APIs
+#region MinimalAPIs
 
 var apiGrp = app.MapGroup("/api");
 var bookGrp = apiGrp.MapGroup("/books");
@@ -122,8 +120,11 @@ var authorGrp = apiGrp.MapGroup("/authors");
 var listGrp = apiGrp.MapGroup("/lists");
 var genreGrp = apiGrp.MapGroup("/genres");
 
+//Note: The [From*] attributes below may be omitted.  The Razor framework will search for the sources.
+//Adding the attributes explicitly improves efficiency.
+
 //Called from _BaseBooksPageScriptsPartial during Author assignment
-bookGrp.MapPut("/addauthor/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Authors> AssignedAuthors, BIRLContext context) =>
+bookGrp.MapPut("/addauthor/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Authors> AssignedAuthors, [FromServices] BIRLContext context) =>
 {
     AssignedAuthors ??= [];
 
@@ -146,7 +147,7 @@ bookGrp.MapDelete("/removeauthor/{id:min(1)}/{DataOwner}", (int id, string DataO
 });
 
 //Called from _BaseBooksPageScriptsPartial during Author refresh
-bookGrp.MapPost("/refreshauthors", (List<Authors> AssignedAuthors, BIRLContext context) =>
+bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [FromServices] BIRLContext context) =>
 {
     for (int i = 0; i < AssignedAuthors?.Count; i++)
     {
@@ -164,7 +165,7 @@ bookGrp.MapPost("/refreshauthors", (List<Authors> AssignedAuthors, BIRLContext c
 });
 
 //Called from _BaseBooksPageScriptsPartial during List assignment
-bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Booklist> AssignedLists, BIRLContext context) =>
+bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Booklist> AssignedLists, [FromServices] BIRLContext context) =>
 {
     AssignedLists ??= [];
 
@@ -199,7 +200,7 @@ bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:int}", (int id, string 
 });
 
 //Called from _BaseBooksPageScriptsPartial during Lists refresh
-bookGrp.MapPost("/refreshlists", (List<Booklist> AssignedLists, BIRLContext context) =>
+bookGrp.MapPost("/refreshlists", ([FromBody] List<Booklist> AssignedLists, [FromServices] BIRLContext context) =>
 {
     for (int i = 0; i < AssignedLists?.Count; i++)
     {
@@ -218,7 +219,7 @@ bookGrp.MapPost("/refreshlists", (List<Booklist> AssignedLists, BIRLContext cont
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre assignment
-bookGrp.MapPut("/addgenre/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Genre> AssignedGenres, BIRLContext context) =>
+bookGrp.MapPut("/addgenre/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [FromBody] List<Genre> AssignedGenres, [FromServices] BIRLContext context) =>
 {
     AssignedGenres ??= [];
 
@@ -241,7 +242,7 @@ bookGrp.MapDelete("/removegenre/{id:min(1)}/{DataOwner}", (int id, string DataOw
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre refresh
-bookGrp.MapPost("/refreshgenres", (List<Genre> AssignedGenres, BIRLContext context) =>
+bookGrp.MapPost("/refreshgenres", ([FromBody] List<Genre> AssignedGenres, [FromServices] BIRLContext context) =>
 {
     for (int i = 0; i < AssignedGenres?.Count; i++)
     {
@@ -259,7 +260,7 @@ bookGrp.MapPost("/refreshgenres", (List<Genre> AssignedGenres, BIRLContext conte
 });
 
 //Called from Books/Index.cshtml to get name of the author
-bookGrp.MapGet("/authorname/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
+bookGrp.MapGet("/authorname/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
 {
     var author = context.Authors.Find(Id, OwnerId);
 
@@ -267,7 +268,7 @@ bookGrp.MapGet("/authorname/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIR
 });
 
 //Called from Books/Index.cshtml to get name of genre
-bookGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIRLContext context) =>
+bookGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
 {
     var genre = context.Genres.Find(Id, OwnerId);
 
@@ -275,7 +276,7 @@ bookGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, BIRL
 });
 
 //Called from Authors/Index.cshtml to update the number of books for each author
-authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, BIRLContext context) =>
+authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, [FromServices] BIRLContext context) =>
 {
     int NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId).Count();
 
@@ -283,7 +284,7 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
 });
 
 //Called from Booklists/Index.cshtml to update the number of books for each list
-listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Ownerid, BIRLContext context) =>
+listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Ownerid, [FromServices] BIRLContext context) =>
 {
     int NumBooks = context.BooksListsLinks.Where(l => l.OwnerId == Ownerid && l.ListId == ListId).Count();
 
@@ -291,7 +292,7 @@ listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Own
 });
 
 //Called from Genres/Index.cshtml to update the number of books for each genre
-genreGrp.MapGet("/updatebooks/{GenreId:min(1)}/{Ownerid}", (int GenreId, string Ownerid, BIRLContext context) =>
+genreGrp.MapGet("/updatebooks/{GenreId:min(1)}/{Ownerid}", (int GenreId, string Ownerid, [FromServices] BIRLContext context) =>
 {
     int NumBooks = context.BooksGenreLinks.Where(g => g.OwnerId == Ownerid && g.GenreId == GenreId).Count();
 

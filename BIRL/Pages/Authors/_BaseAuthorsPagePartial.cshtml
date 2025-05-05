@@ -32,7 +32,7 @@
             {
                 <div class="col-auto">
                     <label asp-for="Author.AuthorId" class="@labelclass"></label>
-                    <input asp-for="Author.AuthorId" readonly="readonly" class="d-inline form-control-plaintext" style="width:5em;" />
+                    <input asp-for="Author.AuthorId" readonly="readonly" data-val="false" class="d-inline form-control-plaintext" style="width:5em;" />
                 </div>
             }
         </div>
@@ -60,20 +60,17 @@
             </div>
         </div>
         <div class="form-floating">
-            <input asp-for="Author.Aka" tabindex="2" oninput="setDirty()" style="width:235px;" class="@elementclass" />
+            <input asp-for="Author.Aka" data-val="false" tabindex="2" oninput="setDirty()" style="width:235px;" class="@elementclass" />
             <label asp-for="Author.Aka" class="@labelclass"></label>
-            <span asp-validation-for="Author.Aka"></span>
         </div>
         <div class="clearfix">
             <div class="form-floating float-start">
-                <input asp-for="Author.Born" tabindex="3" oninput="setDirty();" style="width:100px;" class="@elementclass" />
+                <input asp-for="Author.Born" data-val="false" tabindex="3" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Born" class="@labelclass"></label>
-                <span asp-validation-for="Author.Born"></span>
             </div>
             <div class="form-floating">
-                <input asp-for="Author.Died" tabindex="4" oninput="setDirty();" style="width:100px;" class="@elementclass" />
+                <input asp-for="Author.Died" data-val="false" tabindex="4" oninput="setDirty();" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Died" class="@labelclass"></label>
-                <span asp-validation-for="Author.Died"></span>
             </div>
         </div>
         @{

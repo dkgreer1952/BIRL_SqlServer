@@ -31,7 +31,7 @@
                 }
                 <div class="col">
                     <label asp-for="booklist.ListId" class="@labelclass me-1"></label>
-                    <input asp-for="booklist.ListId" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px;" />
+                    <input asp-for="booklist.ListId" data-val="false" readonly="readonly" class="d-inline form-control-plaintext" style="width:100px;" />
                 </div>
             </div>
         }
@@ -59,7 +59,7 @@
             </div>
             <div class="col">
                 <div class="form-floating">
-                    <select asp-for="booklist.Status" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
+                    <select asp-for="booklist.Status" data-val="false" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
                         <option>No</option>
                         <option>Yes</option>
                     </select>
@@ -69,12 +69,12 @@
             </div>
         </div>
         <div class="form-floating">
-            <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
+            <input asp-for="booklist.Description" data-val="false" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
             <label asp-for="booklist.Description" class="@labelclass"></label>
         </div>
         <span asp-validation-for="booklist.Description"></span>
         <div class="form-floating">
-            <input asp-for="booklist.ListUrl" tabindex="3" type="url" spellcheck="false" oninput="setDirty();" class="@elementclass" />
+            <input asp-for="booklist.ListUrl" tabindex="3" oninput="setDirty();" class="@elementclass" />
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
         <span asp-validation-for="booklist.ListUrl"></span>

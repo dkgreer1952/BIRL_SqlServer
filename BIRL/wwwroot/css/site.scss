@@ -194,11 +194,32 @@
     background-repeat: no-repeat;
 }
 
+/* Field validation styles */
 .field-validation-error {
     color: red;
     font-weight: bold;
     background-color: yellow;
 }
+
+.input-validation-error {
+    border-color: red;
+    outline-color: red;
+}
+
+.input-validation-valid {
+    border-color: green;
+    outline-color: green;
+}
+
+.validation-summary-errors {
+    color: red;
+    font-style: italic;
+}
+
+.validation-summary-valid span {
+    display: none;
+}
+/* End validation styles */
 
 .vr {
     background-color: var(--bs-navbar-color);

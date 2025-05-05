@@ -17,7 +17,7 @@ public partial class List
     public string Description { get; set; }
 
     [Display(Name = "URL")]
-    [MaxLength(255)]
+    [Url, MaxLength(255)]
     public string ListUrl { get; set; }
     public string OwnerId { get; set; }
     public DateTime CreateDate { get; set; }

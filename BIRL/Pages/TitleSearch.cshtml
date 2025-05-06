@@ -121,11 +121,11 @@
         <div style="width: 300px;" class="mx-auto mt-2">
             <div class="border-thin p-2 rounded">
                 <div class="input-group input-group-sm flex-nowrap mb-1">
-                    <input asp-for="Title" type="search" autofocus onfocus="TitleSearch();" placeholder="Title keywords" tabindex="1" class="form-control" />
+                    <input asp-for="Title" type="search" autofocus placeholder="Title keywords" tabindex="1" class="form-control" />
                     <button type="submit" class="btn searchButton" asp-page-handler="Title" title="Find"><i class="fa-solid fa-search"></i></button>
                 </div>
                 <div>
-                    <input asp-for="Author" type="search" onfocus="TitleSearch();" placeholder="Optional author name" tabindex="2" class="form-control form-control-sm rounded" />
+                    <input asp-for="Author" type="search" placeholder="Optional author name" tabindex="2" class="form-control form-control-sm rounded" />
                 </div>
             </div>
             <div>
@@ -133,7 +133,7 @@
             </div>
             <h5>or</h5>
             <div class="input-group input-group-sm flex-nowrap mt-2 border-thin rounded p-2">
-                <input asp-for="ISBN" type="search" onfocus="ISBNSearch();" tabindex="3" placeholder="ISBN" class="form-control" />
+                <input asp-for="ISBN" type="search" tabindex="3" placeholder="ISBN" class="form-control" />
                 <button type="submit" class="btn searchButton" asp-page-handler="ISBN" title="Find"><i class="fa-solid fa-search"></i></button>
             </div>
             <div>
@@ -235,14 +235,23 @@
 
 @section Scripts {
     <script>
+        const titleEl = document.getElementById('Title')
+        const authorEl = document.getElementById('Author')
+        const isbnEl = document.getElementById('ISBN')
+
+        document.addEventListener("DOMContentLoaded", () => {
+          titleEl.addEventListener('focus', TitleSearch)
+          authorEl.addEventListener('focus', TitleSearch)
+          isbnEl.addEventListener('focus', ISBNSearch)
+        })
 
         function TitleSearch() {
-            document.getElementById('ISBN').value = ''
+            isbnEl.value = ''
         }
 
         function ISBNSearch() {
-            document.getElementById('Title').value = ''
-            document.getElementById('Author').value = ''
+            titleEl.value = ''
+            authorEl.value = ''
         }
 
         function copyToClipboard(isbn) {

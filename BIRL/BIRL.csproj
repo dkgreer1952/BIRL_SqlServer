@@ -31,26 +31,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Compile Remove="wwwroot\lib\bootstrap\css\**" />
-	  <Compile Remove="wwwroot\lib\bootstrap\scss\**" />
-	  <Content Remove="wwwroot\lib\bootstrap\css\**" />
-	  <Content Remove="wwwroot\lib\bootstrap\scss\**" />
-	  <EmbeddedResource Remove="wwwroot\lib\bootstrap\css\**" />
-	  <EmbeddedResource Remove="wwwroot\lib\bootstrap\scss\**" />
-	  <None Remove="wwwroot\lib\bootstrap\css\**" />
-	  <None Remove="wwwroot\lib\bootstrap\scss\**" />
-	</ItemGroup>
-
-	<ItemGroup>
 	  <Content Remove="bundleconfig.json" />
 	  <Content Remove="compilerconfig.json" />
 	  <Content Remove="libman.json" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.js.map" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.bundle.min.js.map" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.esm.js.map" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.esm.min.js.map" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.js.map" />
-    <Content Remove="wwwroot\lib\bootstrap\js\bootstrap.min.js.map" />
   </ItemGroup>
 
 	<ItemGroup>

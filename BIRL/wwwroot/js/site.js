@@ -116,6 +116,11 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (ev
     }
 });
 
+function ActivateTooltips() {
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    tooltipTriggerList.forEach(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+}
+
 function WikiName(AuthorName) {
     const url = 'https:////en.wikipedia.org/wiki/';
     let lastName, firstName, fullName;

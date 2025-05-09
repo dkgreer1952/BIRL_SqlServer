@@ -89,8 +89,17 @@
             text-align: right;
         }
 
+        [data-bs-theme]:not([data-bs-theme=dark]) .old-list {
+            background-color: var(--bs-primary);
+        }
+
+        [data-bs-theme=dark] .old-list {
+            background-color: var(--bs-dark-bg-subtle);
+        }
+
         .old-list {
             display: none;
+            color: var(--bs-light);
         }
 
         .menu {
@@ -113,8 +122,7 @@
     </style>
 }
 @{
-    string strTitle = $"Only books modified in the last {@Model.maxModAge.ToString()} days, " +
-    $"and lists assigned within the {@Model.maxModAge.ToString()} days preceeding the book moddate</br>(unless All Lists is turned on)";
+    string strTitle = $"Only books modified in the last {@Model.maxModAge.ToString()} days";
 }
 
 @functions {
@@ -138,29 +146,19 @@
 }
 <div class="books-lists-container">
     <div class="fixed-headers">
-        @if (string.IsNullOrEmpty(Model.Search) && Model.maxModAge.HasValue)
-        {
-            <h3 id="heading" class="text-center text-primary">
-                Books and Recent Lists
-            </h3>
-        }
-        else
-        {
-            <h3 class="text-center text-primary">
-                Books and All Lists
-            </h3>
-        }
+
+        <h3 id="heading" class="text-center text-primary">
+            Books and Recent Lists
+        </h3>
+
         <form method="post" id="theForm">
             <table class="menu">
                 <tr>
                     <td>
-                        @if (string.IsNullOrEmpty(Model.Search))
-                        {
-                            <div class='form-check form-switch form-check-inline checkbox-lg'>
-                                <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged()" />
-                                <label class="form-check-label" asp-for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
-                            </div>
-                        }
+                        <div class='form-check form-switch form-check-inline checkbox-lg'>
+                            <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged()" />
+                            <label class="form-check-label" asp-for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
+                        </div>
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
@@ -181,7 +179,7 @@
                         @if (string.IsNullOrEmpty(Model.Search))
                         {
                             <div id="modGroup">
-                                <label asp-for="maxModAge" class="d-inline me-1" title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
+                                <label asp-for="maxModAge" class="d-inline me-1" data-bs-title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
                                 <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
                                 <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
                             </div>
@@ -279,9 +277,7 @@
                         <table class="list-table">
                             @foreach (var list in book.Book_List)
                             {
-                                @if (!string.IsNullOrEmpty(@Model.Search) ||
-                               !Model.maxModAge.HasValue ||
-                               ((book.Book_Moddate - list.CreateDate).Days <= Model.maxModAge))
+                                @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListDays)
                                 {
                                     <tr>
                                         @{

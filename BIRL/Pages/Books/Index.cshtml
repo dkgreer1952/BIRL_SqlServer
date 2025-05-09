@@ -440,8 +440,13 @@
             }).then((response) => {
                 return response.text()
             }).then((name) => {
-                let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]>a`)
-                authors.forEach(author => author.textContent = name)
+                let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]`)
+                authors.forEach(author => {
+                    let authorAnchor = author.querySelector('a')
+                    authorAnchor.textContent = name
+                    let authorWiki = author.querySelector('button')
+                    authorWiki.setAttribute('onclick', `WikiName('${name}')`)
+                })
             });
         }
 

@@ -26,11 +26,10 @@
 <td>
     @foreach (var author in Model.Authors)
     {
-        string AuthorId = $"AuthorId{author.AuthorID}";
         dBook["BookID"] = "";
         dBook["AuthorID"] = author.AuthorID.ToString();
         dBook["Genreid"] = "";
-        <div data-authorid="@AuthorId" class="clearfix">
+        <div data-authorid="@author.AuthorID" class="clearfix">
             <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
         </div>
@@ -39,11 +38,10 @@
 <td class="hide-md">
     @foreach (var genre in Model.Genres)
     {
-        string GenreId = $"GenreId{genre.GenreID}";
         dBook["BookID"] = "";
         dBook["AuthorID"] = "";
         dBook["Genreid"] = genre.GenreID.ToString();
-        <div data-genreid="@GenreId">
+        <div data-genreid="@genre.GenreID">
             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
         </div>
     }

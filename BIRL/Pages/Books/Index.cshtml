@@ -244,14 +244,14 @@
     <table id="tblBooks" class="table table-sm table-striped book_headers">
         <tbody>
             @{
-                StringBuilder EditTarget = new();
+                StringBuilder RowId = new();
             }
 
             @foreach (var book in Model.books)
             {
-                EditTarget.Clear().Append($"BookId{book.Bookid.ToString()}");
+                RowId.Clear().Append($"BookId{book.Bookid.ToString()}");
 
-                <tr id="@EditTarget">
+                <tr id="@RowId">
                     <partial name="_BookRowPartial" model="book" />
                 </tr>
             }
@@ -427,20 +427,17 @@
         }
 
         function DeleteAuthor(id, owner) {
-            let authorid = `AuthorId${id}`
-            let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]`)
+            let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
             authors.forEach(author => author.remove());
         }
 
         function UpdateAuthor(id, owner) {
-            let authorid = `AuthorId${id}`
-
             fetch(`/api/books/authorname/${id}/${owner}`, {
                 method: 'get',
             }).then((response) => {
                 return response.text()
             }).then((name) => {
-                let authors = document.querySelectorAll(`*[data-authorid="${authorid}"]`)
+                let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
                 authors.forEach(author => {
                     let authorAnchor = author.querySelector('a')
                     authorAnchor.textContent = name
@@ -451,20 +448,17 @@
         }
 
         function DeleteGenre(id, owner) {
-            let genreid = `GenreId${id}`
-            let genres = document.querySelectorAll(`*[data-genreid="${genreid}"]`)
+            let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
             genres.forEach(genre => genre.remove())
         }
 
         function UpdateGenre(id, owner) {
-            let genreid = `GenreId${id}`
-
             fetch(`/api/books/genrename/${id}/${owner}`, {
                 method: 'get',
             }).then((response) => {
                 return response.text()
             }).then((name) => {
-                let genres = document.querySelectorAll(`*[data-genreid="${genreid}"]>a`)
+                let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
                 genres.forEach(genre => genre.textContent = name)
             });
         }
@@ -528,7 +522,7 @@
                     });
                 }
                 else if (theRow != null) {
-                    theRow.parentNode.removeChild(theRow)
+                    theRow.remove()
                     btnSql.textContent = --numbooks
                 }
             });

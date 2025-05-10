@@ -28,6 +28,7 @@ public interface IOptionsValues
     OptionBookFilter BookFilter { get; set; }
     FilterType CurrentFilter { get; }
     int? MaxModAge { get; set; }
+    int OldListAge { get; set; }
     string Banner { get; set; }
     bool ShowColumnCounts { get; set; }
 }
@@ -411,52 +412,6 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
             return (groupName, filterName, filterQuery);
         }
     }
-    public string Banner
-    {
-        get
-        {
-            var qryBanner = from o in _context.Options
-                            where o.ConfigCategory.Equals("OPTION")
-                            && o.ConfigKey.Equals("BANNER")
-                            && o.OwnerId == "ALL"
-                            select o.ConfigValue;
-
-            return qryBanner.AsNoTracking().FirstOrDefault();
-        }
-
-        set
-        {
-            IQueryable<Options> qryBanner = from o in _context.Options
-                                            where o.ConfigCategory.Equals("OPTION")
-                                            && o.ConfigKey.Equals("BANNER")
-                                            && o.OwnerId.Equals("ALL")
-                                            select o;
-
-            var banner = qryBanner.FirstOrDefault();
-
-            if (banner is not null)
-            {
-                banner.ConfigValue = value;
-                if (_context.Entry(banner).State == EntityState.Modified)
-                {
-                    banner.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = "OPTION",
-                    ConfigKey = "BANNER",
-                    ConfigValue = value,
-                    OwnerId = "ALL"
-                });
-            }
-
-            _context.SaveChanges();
-
-        }
-    }
     public int? MaxModAge
     {
         get
@@ -507,6 +462,110 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                     ConfigKey = "MaxModAge",
                     ConfigValue = value.ToString(),
                     OwnerId = _owner
+                });
+            }
+
+            _context.SaveChanges();
+
+        }
+    }
+    public int OldListAge
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
+            var qryMaxModAge = from o in _context.Options
+                               where o.ConfigCategory.Equals("OPTION")
+                               && o.ConfigKey.Equals("OldListAge")
+                               && o.OwnerId == _owner
+                               select o.ConfigValue;
+
+            if (int.TryParse(qryMaxModAge.AsNoTracking().FirstOrDefault(), out int OldListAge))
+            {
+                return OldListAge;
+            }
+            else return 30;
+
+        }
+        set
+        {
+            if (string.IsNullOrEmpty(_owner))
+            {
+                throw new InvalidOperationException(ExceptionMessage);
+            }
+
+            IQueryable<Options> qryOptions = from o in _context.Options
+                                             where o.ConfigCategory.Equals("OPTION")
+                                             && o.OwnerId.Equals(_owner)
+                                             select o;
+
+            if (qryOptions.Where(o => o.ConfigKey == "OldListAge").FirstOrDefault() is Options OldListAge)
+            {
+                OldListAge.ConfigValue = value.ToString();
+                if (_context.Entry(OldListAge).State == EntityState.Modified)
+                {
+                    OldListAge.ModDate = DateTime.Now;
+                }
+            }
+            else
+            {
+                _context.Options.Add(new()
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "OldListAge",
+                    ConfigValue = value.ToString(),
+                    OwnerId = _owner
+                });
+            }
+
+            _context.SaveChanges();
+
+        }
+
+    }
+    public string Banner
+    {
+        get
+        {
+            var qryBanner = from o in _context.Options
+                            where o.ConfigCategory.Equals("OPTION")
+                            && o.ConfigKey.Equals("BANNER")
+                            && o.OwnerId == "ALL"
+                            select o.ConfigValue;
+
+            return qryBanner.AsNoTracking().FirstOrDefault();
+        }
+
+        set
+        {
+            IQueryable<Options> qryBanner = from o in _context.Options
+                                            where o.ConfigCategory.Equals("OPTION")
+                                            && o.ConfigKey.Equals("BANNER")
+                                            && o.OwnerId.Equals("ALL")
+                                            select o;
+
+            var banner = qryBanner.FirstOrDefault();
+
+            if (banner is not null)
+            {
+                banner.ConfigValue = value;
+                if (_context.Entry(banner).State == EntityState.Modified)
+                {
+                    banner.ModDate = DateTime.Now;
+                }
+            }
+            else
+            {
+                _context.Options.Add(new()
+                {
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "BANNER",
+                    ConfigValue = value,
+                    OwnerId = "ALL"
                 });
             }
 

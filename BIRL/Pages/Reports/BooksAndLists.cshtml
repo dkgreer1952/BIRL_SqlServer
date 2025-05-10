@@ -122,7 +122,8 @@
     </style>
 }
 @{
-    string strTitle = $"Only books modified in the last {@Model.maxModAge.ToString()} days";
+    string BookAgeTitle = $"Show books modified in the last {@Model.maxModAge} days";
+    string ListAgeTitle = $"Lists are considered recent if assigned within {@Model.OldListAge} days of Book moddate";
 }
 
 @functions {
@@ -176,14 +177,17 @@
                         <span asp-validation-for="Search"></span>
                     </td>
                     <td class="hide-sm">
-                        @if (string.IsNullOrEmpty(Model.Search))
-                        {
-                            <div id="modGroup">
-                                <label asp-for="maxModAge" class="d-inline me-1" data-bs-title=@strTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
+                        <div id="modGroup">
+                            <label asp-for="OldListAge" class="d-inline me-1" data-bs-title=@ListAgeTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
+                            <input asp-for="OldListAge" min="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+
+                            @if (string.IsNullOrEmpty(Model.Search))
+                            {
+                                <label asp-for="maxModAge" class="d-inline me-1" data-bs-title=@BookAgeTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
                                 <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-                                <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
-                            </div>
-                        }
+                            }
+                            <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
+                        </div>
                     </td>
                 </tr>
             </table>
@@ -277,7 +281,7 @@
                         <table class="list-table">
                             @foreach (var list in book.Book_List)
                             {
-                                @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListDays)
+                                @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListAge)
                                 {
                                     <tr>
                                         @{

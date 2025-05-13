@@ -140,7 +140,10 @@
             @list.CreateDate.ToString(StringOps.DateFormat)
         </td>
         <td class="hide-md">
-            @list.ModDate.ToString(StringOps.DateFormat)
+            @if (list.ModDate.Date > list.CreateDate.Date)
+            {
+                @list.ModDate.ToString(StringOps.DateFormat)
+            }
         </td>
         <td>@list.Rank</td>
     }

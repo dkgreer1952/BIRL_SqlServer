@@ -155,9 +155,13 @@ function WikiName(AuthorName) {
 
 function GoodReads(title, AuthorName) {
     if (AuthorName == null) {
-        let authorArray = JSON.parse(document.getElementById('jsonAssignedAuthors').value)
-        if (authorArray.length > 0) {
-            AuthorName = authorArray[0].Name
+        const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors')
+        let json = assignedAuthorsInput.value.trim()
+        if (json != '') {
+            let authorArray = JSON.parse(json)
+            if (authorArray != null && authorArray.length > 0) {
+                AuthorName = authorArray[0].Name
+            }
         }
     }
     const url = 'https:////www.google.com/search?q='

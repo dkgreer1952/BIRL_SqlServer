@@ -14,4 +14,10 @@ public class LogsModel : PageModel
 
         return Page();
     }
+
+    public async Task<IActionResult> OnPostClearLogsAsync()
+    {
+        _context.Database.ExecuteSqlRaw("truncate table [Logs]");
+        return await OnGetAsync();
+    }
 }

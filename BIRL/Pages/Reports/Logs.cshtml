@@ -5,36 +5,6 @@
 }
 @section styles {
         <style>
-            .logs-container {
-                --thewidth: 100%;
-                max-width: var(--thewidth);
-                width: 100%;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .fixed-headers {
-                max-width: var(--thewidth);
-            }
-
-            .scroll-area {
-                position: relative;
-                top: 2rem;
-                z-index: 1;
-            }
-
-            @@media (min-width: 576px) {
-                .scroll-area {
-                    top:2rem;
-                }
-            }
-
-            @@media (min-width: 768px) {
-                .scroll-area {
-                    top: 2rem;
-                }
-            }
-
             .logs {
                 width: 100%;
                 table-layout: fixed;
@@ -92,40 +62,40 @@
         </style>
 }
 
-<div class="logs-container">
-    <div class="fixed-headers">
-        <table class="table table-sm logs mb-0">
-            <thead>
+<div>
+    <table class="table table-sm table-striped logs mb-0">
+        <thead>
+            <tr>
+                <th>LogId</th>
+                <th>Category</th>
+                <th>Level</th>
+                <th>EventId</th>
+                <th>Message</th>
+                <th>Source</th>
+                <th class="hide-sm">Stacktrace</th>
+                <th>LogDate</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model.logs)
+            {
                 <tr>
-                    <th>LogId</th>
-                    <th>Category</th>
-                    <th>Level</th>
-                    <th>EventId</th>
-                    <th>Message</th>
-                    <th>Source</th>
-                    <th class="hide-sm">Stacktrace</th>
-                    <th>LogDate</th>
+                    <td>@log.LogId</td>
+                    <td>@log.Category</td>
+                    <td>@log.LogLevel</td>
+                    <td>@log.EventId</td>
+                    <td>@log.Message</td>
+                    <td>@log.Source</td>
+                    <td class="hide-sm">@log.Stacktrace</td>
+                    <td>@log.LogDate</td>
                 </tr>
-            </thead>
-        </table>
-    </div>
-    <div class="scroll-area">
-        <table class="table table-sm table-striped logs">
-            <tbody>
-                @foreach (var log in Model.logs)
-                {
-                        <tr>
-                            <td>@log.LogId</td>
-                            <td>@log.Category</td>
-                            <td>@log.LogLevel</td>
-                            <td>@log.EventId</td>
-                            <td>@log.Message</td>
-                            <td>@log.Source</td>
-                            <td class="hide-sm">@log.Stacktrace</td>
-                            <td>@log.LogDate</td>
-                        </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+            }
+        </tbody>
+    </table>
 </div>
+<form method="post">
+    @if (User.IsInRole(Constants.AdministratorsRole))
+    {
+        <button type="submit" class="btn btn-danger btn-sm rounded" asp-page-handler="ClearLogs">Clear Logs</button>
+    }
+</form>

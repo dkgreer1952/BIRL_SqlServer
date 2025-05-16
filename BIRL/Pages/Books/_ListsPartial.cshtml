@@ -1,4 +1,5 @@
-﻿@model BaseBooksPageModel
+﻿@using BIRL.Pages.Books
+@model BaseBooksPageModel
 <select asp-for="SelectedListId" asp-items="Model.UnassignedLists" aria-label="Unassigned lists" onfocus="filterLists()" onchange="AssignList(`@Model.DataOwner`);" tabindex="17" style="max-width:200px; width:100%;" class="form-select form-select-sm" aria-label="Select list">
     <option value=0>---</option>
 </select>

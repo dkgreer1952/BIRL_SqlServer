@@ -44,8 +44,8 @@ function isDirty() {
     return elem == null ? false : elem.checked
 }
 
-function setLeaving(IsLeaving = false) {
-    Leaving = IsLeaving;
+function notLeaving() {
+    Leaving = false;
 };
 
 function BeforeWeGo(event) {
@@ -63,10 +63,6 @@ function hideBusyIndicator() {
 }
 function Cancel() {
     window.close();
-};
-
-function Save() {
-    setLeaving();
 };
 function saveLocal(key, item) {
     localStorage.setItem(key, item)

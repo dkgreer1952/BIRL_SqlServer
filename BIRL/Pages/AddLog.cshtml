@@ -24,7 +24,7 @@
             <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" oninput="setDirty();" placeholder="StatusText"></textarea>
             <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
-        <button type="submit" tabindex="4" onclick="setLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
+        <button type="submit" tabindex="4" onclick="notLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
         <button type="submit" asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
     </form>
 

@@ -173,7 +173,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE VIEW [dbo].[AuthorNameAka]
 AS
-SELECT        AuthorId, AuthorName, Aka, OwnerId, CASE WHEN aka = NULL THEN AuthorName ELSE AuthorName + ' (aka ' + Aka + ')' END AS NameAka
+SELECT        AuthorId, AuthorName, Aka, OwnerId, CASE WHEN aka is NULL THEN AuthorName ELSE AuthorName + ' (aka ' + Aka + ')' END AS NameAka
 FROM            dbo.Authors
 GO
 /****** Object:  View [dbo].[BookIdAuthor]    Script Date: 3/9/2025 11:09:52 AM ******/

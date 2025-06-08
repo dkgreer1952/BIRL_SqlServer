@@ -138,7 +138,7 @@
                     <td class="float-end mt-2 me-1">
                         <div class="input-group input-group-sm flex-nowrap">
                             @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
-                            <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" /><input type="hidden" />
+                            <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" /><input type="hidden" />
                             <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
                                 <button type="submit" class="dropdown-item" asp-route-SearchIn="" onclick="displayBusyIndicator();">Search</button>
@@ -241,7 +241,7 @@
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
-            switch (data.type) {
+            switch (data.item) {
                 case '@DataItems.DataOwner': location.reload(); break;
                 case '@DataItems.Book':
                     if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
@@ -290,7 +290,6 @@
                     if(row != null) {
                         row.setAttribute('data-updatebooks', data.id)
                     }
-                    //else TODO: add author to screen
                     break;
                 default:
             };
@@ -310,7 +309,7 @@
 
             let num = parseInt(numAuthors.textContent, 10)
 
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=@Model.SearchIn&authorFilter=${authorFilter}`, {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",
@@ -352,7 +351,7 @@
             let minBooks = minBooksEl.value
             let maxBooks = maxBooksEl.value
 
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=@Model.SearchIn&authorFilter=${authorFilter}`, {
+            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
                  method: 'post',
                  headers: {
                      "Content-type": "application/json",

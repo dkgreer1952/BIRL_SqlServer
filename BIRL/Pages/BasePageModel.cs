@@ -4,6 +4,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages;
 
+public class BCMessage
+{
+    public string Item { get; set; }
+    public string Action { get; set; }
+    public int Id { get; set; }
+    public string Owner { get; set; }
+    public string Message { get; set; }
+}
 public static class DataItems
 {
     public const string broadcastChannel = "DataChanged"; //Broadcast Channel name

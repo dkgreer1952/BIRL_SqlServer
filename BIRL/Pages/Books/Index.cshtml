@@ -171,6 +171,7 @@
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
         <input type="checkbox" asp-for=chkDescriptions hidden />
+        <div id="modelvals" data-columncounts="@Model.columnCounts.ShowColumnCounts"></div>
         <table class="w-100  fs-5">
             <tr>
                 <td class="text-nowrap" style="width: 8%">
@@ -199,7 +200,7 @@
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
                         @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
-                        <input type="search" asp-for="Search" autocomplete="off" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" /><input type="hidden" />
+                        <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" /><input type="hidden" />
                         <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
                             <i class="fa-solid fa-search"></i>
                         </button>
@@ -333,13 +334,16 @@
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel')
         const confirm = 'Confirm: Clear Filter?'
 
+        const searchEl = document.getElementById('Search')
+        const modelvalsEl = document.getElementById('modelvals')
+
         document.addEventListener("DOMContentLoaded", () => {
             ActivateTooltips()
         });
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
-            switch (data.type) {
+            switch (data.item) {
                 case '@DataItems.DataOwner':
                 case '@DataItems.Configuration': location.reload(); break;
                 case '@DataItems.Book':
@@ -352,7 +356,7 @@
                     else if (data.action == '@DataActions.Deleted') {
                         DeleteBook(data.id, data.owner)
                     }
-                    ShowHeaderRow()
+                    ShowHeaderRow(data.owner)
                     break;
                 case '@DataItems.Author':
                     if (data.action == '@DataActions.Updated') {
@@ -423,7 +427,7 @@
         }
 
         function BookFilterChanged() {
-            bcDataChanged.postMessage({ type: '@DataItems.FilterGroup', action: '@DataActions.Updated'});
+            bcDataChanged.postMessage({ item: '@DataItems.FilterGroup', action: '@DataActions.Updated'});
         }
 
         function DeleteAuthor(id, owner) {
@@ -468,7 +472,7 @@
             const btnSql = document.getElementById('btnSql')
             let numbooks = parseInt(btnSql.textContent, 10)
             const bDescriptions = document.getElementById('chkDescriptions').checked
-            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
@@ -498,7 +502,7 @@
             const btnSql = document.getElementById('btnSql')
             let numbooks = parseInt(btnSql.textContent, 10)
             const bDescriptions = document.getElementById('chkDescriptions').checked
-            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${"@Model.Search"}&searchIn=@Model.SearchIn`)
+            fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
             .then((response) => {
                 return response.json()
             }).then((IsVisible) => {
@@ -539,11 +543,9 @@
           }
         }
 
-        function ShowHeaderRow() {
-            let search = encodeURIComponent('@Model.Search')
-            let counts = '@Model.columnCounts.ShowColumnCounts'
-            if (counts == 'True') {
-                fetch(`?handler=BookHeaderRowPartial&owner=@Model.OwnerId&search=${search}&searchIn=@Model.SearchIn`)
+        function ShowHeaderRow(owner) {
+            if ((modelvalsEl.dataset.columncounts == 'True') {
+                fetch(`?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
                 .then(response => {
                     return response.text()
                 }).then((html) =>

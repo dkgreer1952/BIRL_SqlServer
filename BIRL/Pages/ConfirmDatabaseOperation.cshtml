@@ -1,11 +1,11 @@
 ﻿@page "{Item}/{Action}/{Id?}/{Owner?}/{Message?}"
 @{
     ViewData["Title"] = "Confirmed";
-    var Item = RouteData.Values["Item"];
-    var Action = RouteData.Values["Action"];
-    var Id = RouteData.Values["Id"];
-    var Owner = RouteData.Values["Owner"];
-    var Message = RouteData.Values["Message"];
+    var Item = RouteData.Values[nameof(BCMessage.Item)];
+    var Action = RouteData.Values[nameof(BCMessage.Action)];
+    var Id = RouteData.Values[nameof(BCMessage.Id)];
+    var Owner = RouteData.Values[nameof(BCMessage.Owner)];
+    var Message = RouteData.Values[nameof(BCMessage.Message)];
 }
 <div>
     @{
@@ -23,7 +23,7 @@
             let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
         document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage({ type: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
+            bcDataChanged.postMessage({ item: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
 
             setTimeout(function () { window.close(); }, 1000);
          });

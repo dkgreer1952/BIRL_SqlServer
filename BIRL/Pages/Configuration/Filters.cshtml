@@ -255,12 +255,12 @@
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel')
 
         document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage({ type: '@DataItems.Configuration' })
+            bcDataChanged.postMessage({ item: '@DataItems.Configuration' })
         })
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data
-            switch (data.type) {
+            switch (data.item) {
                 case '@DataItems.FilterGroup': setTimeout(function () { location.reload(); }, 1000); break;
                 default:
             }

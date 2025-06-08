@@ -190,12 +190,12 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            bcDataChanged.postMessage({ type: '@DataItems.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.DataOwner' });
         });
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
-            switch (data.type) {
+            switch (data.item) {
                 case '@DataItems.Configuration': location.reload(); break;
                 default:
             };

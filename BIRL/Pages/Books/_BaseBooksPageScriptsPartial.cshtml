@@ -10,7 +10,7 @@
 
     bcDataChanged.onmessage = (messageEvent) => {
         const data = messageEvent.data
-        switch (data.type) {
+        switch (data.item) {
             case '@DataItems.Author': RefreshAuthors(data.action); break;
             case '@DataItems.Booklist': RefreshLists(data.action); break;
             case '@DataItems.Genre': RefreshGenres(data.action); break;
@@ -112,7 +112,7 @@
                 ShowAssignedAuthors();
                 ShowAuthorsList();
                 setDirty();
-                bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+                bcDataChanged.postMessage({ item: '@DataItems.BooksAuthorsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
             });
         }
         catch(error) {
@@ -136,7 +136,7 @@
             ShowAssignedAuthors();
             ShowAuthorsList();
             setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksAuthorsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.BooksAuthorsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
         });
     }
 
@@ -177,7 +177,7 @@
             ShowAssignedLists();
             ShowListsList();
             setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.BooksListsLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
         });
     }
 
@@ -197,7 +197,7 @@
             ShowAssignedLists();
             ShowListsList();
             setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksListsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.BooksListsLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
         });
     }
 
@@ -259,7 +259,7 @@
             ShowAssignedGenres();
             ShowGenresList();
             setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.BooksGenresLink', action: '@DataActions.Added', id: theId, owner: '@Model.DataOwner' });
         });
     }
 
@@ -279,7 +279,7 @@
             ShowAssignedGenres();
             ShowGenresList();
             setDirty();
-            bcDataChanged.postMessage({ type: '@DataItems.BooksGenresLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
+            bcDataChanged.postMessage({ item: '@DataItems.BooksGenresLink', action: '@DataActions.Deleted', id: id, owner: '@Model.DataOwner' });
         });
     }
 

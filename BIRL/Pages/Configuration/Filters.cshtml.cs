@@ -225,7 +225,7 @@ public class FiltersModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Configuration, Action = "Updated" }); ;
+        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Configuration, Action = "Updated" }); ;
     }
 
     public void OnPostAddGroup()

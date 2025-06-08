@@ -736,6 +736,6 @@ public class OptionsModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.Configuration, Action = DataActions.Updated });
+        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Configuration, Action = DataActions.Updated });
     }
 }

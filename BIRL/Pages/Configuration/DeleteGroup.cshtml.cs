@@ -51,7 +51,7 @@ public class DeleteGroupModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new { Item = DataItems.FilterGroup, Action = DataActions.Deleted });
+        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.FilterGroup, Action = DataActions.Deleted });
 
     }
 }

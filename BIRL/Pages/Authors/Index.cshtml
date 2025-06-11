@@ -121,7 +121,7 @@
                         </a>
                     </td>
                     <td>
-                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" onchange="AuthorFilterChanged()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
+                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
                         </select>
                     </td>
                     <td class="hide-sm">
@@ -229,157 +229,11 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
-    <script>
-
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
-        const numAuthors = document.getElementById('numauthors')
-        const minBooksEl = document.getElementById('MinBooks')
-        const maxBooksEl = document.getElementById('MaxBooks')
-        const searchEl = document.getElementById('Search');
-        const filterInputEl = document.getElementById('authorFilter');
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case '@DataItems.DataOwner': location.reload(); break;
-                case '@DataItems.Book':
-                    if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let rows = document.querySelectorAll('[@DataItems.bookAttribute]')
-                        rows.forEach(row => {
-                            let authorId = row.getAttribute('data-updatebooks')
-
-                            fetch(`/api/authors/updatebooks/${authorId}/${data.owner}`, {
-                                method: 'get',
-                            }).then((response) => {
-                                return response.json()
-                            }).then((numbooks) => {
-                                let numauthors = parseInt(numAuthors.textContent, 10)
-                                let minBooks = parseInt(minBooksEl.value, 10)
-                                let maxBooks = parseInt(maxBooksEl.value, 10)
-
-                                if((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks))   {
-                                    row.querySelector("a.numbooks").textContent = numbooks
-                                    row.removeAttribute("data-updatebooks")
-                                }
-                                else {
-                                    row.parentNode.removeChild(row)
-                                    numAuthors.textContent = --numauthors
-                                }
-                            });
-                        })
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        location.reload()
-                    }
-
-                    break;
-                case '@DataItems.Author':
-                    if (data.action == '@DataActions.Added') {
-                        AddAuthor(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        DeleteAuthor(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Updated') {
-                        UpdateAuthor(data.id, data.owner);
-                    }
-                    break;
-                case '@DataItems.BooksAuthorsLink':
-                    const row = document.getElementById(`AuthorId${data.id}`)
-                    if(row != null) {
-                        row.setAttribute('data-updatebooks', data.id)
-                    }
-                    break;
-                default:
-            };
-        };
-
-        function AuthorFilterChanged() {
-            displayBusyIndicator();
-            document.getElementById('theForm').submit()
-        }
-
-        function AddAuthor(id, owner) {
-            const tbody = document.getElementById('tblAuthors').tBodies[0]
-
-            let authorFilter = filterInputEl.value
-            let minBooks = minBooksEl.value
-            let maxBooks = maxBooksEl.value
-
-            let num = parseInt(numAuthors.textContent, 10)
-
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
-                 method: 'post',
-                 headers: {
-                     "Content-type": "application/json",
-                     "RequestVerificationToken" :token
-                 }
-             }).then((response) => {
-                 return response.json()
-             }).then((isVisible) => {
-                    if(isVisible) {
-                        const row = tbody.insertRow(0)
-                        row.id = `AuthorId${id}`
-                        fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
-                        .then(response => {
-                            return response.text()
-                        }).then((html) => {
-                            row.innerHTML = html
-                        });
-                        numAuthors.textContent = ++num
-                    }
-             })
-        }
-
-        function DeleteAuthor(id, owner) {
-            const row = document.getElementById(`AuthorId${id}`)
-            let num = parseInt(numAuthors.textContent, 10)
-
-            if (row != null) {
-                row.parentNode.removeChild(row)
-                numAuthors.textContent = --num
-            }
-        }
-
-        function UpdateAuthor(id, owner) {
-            let rowid = `AuthorId${id}`
-            let row = document.getElementById(rowid)
-            let num = parseInt(numAuthors.textContent, 10)
-
-            let authorFilter = filterInputEl.value
-            let minBooks = minBooksEl.value
-            let maxBooks = maxBooksEl.value
-
-            fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
-                 method: 'post',
-                 headers: {
-                     "Content-type": "application/json",
-                     "RequestVerificationToken" :token
-                 }
-             }).then((response) => {
-                 return response.json()
-             }).then((isVisible) => {
-                    if(isVisible) {
-                        if (row == null) {
-                            row = tbody.insertRow(0)
-                            row.id = rowid
-                            numAuthors.textContent = ++num
-                        }
-                        fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
-                        .then(response => {
-                            return response.text()
-                        }).then((html) => {
-                            row.innerHTML = html
-                        });
-                    }
-                    else {
-                        row.parentNode.removeChild(row)
-                        numAuthors.textContent = --num
-                    }
-             })
-        }
-
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/authors_index.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/authors_index.min.js" asp-append-version="true"></script>
+    </environment>
 
 }

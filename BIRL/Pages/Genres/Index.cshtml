@@ -120,94 +120,10 @@
     </div>
 </div>
 @section Scripts {
-    <script>
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
-        const numGenres = document.getElementById('numgenres')
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case '@DataItems.DataOwner': location.reload(); break;
-                case '@DataItems.Book':
-
-                    if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let rows = document.querySelectorAll('[@DataItems.bookAttribute]')
-                        rows.forEach(row => {
-                            let genreId = row.getAttribute('@DataItems.bookAttribute')
-
-                             fetch(`/api/genres/updatebooks/${genreId}/${data.owner}`, {
-                                method: 'get',
-                            }).then((response) => {
-                                return response.json()
-                            }).then((numbooks) => {
-                                row.querySelector("a.numbooks").textContent = numbooks
-                                row.removeAttribute('@DataItems.bookAttribute')
-                            });
-                       })
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        location.reload()
-                    }
-
-                    break;
-                case '@DataItems.Genre':
-                    if (data.action == '@DataActions.Added') {
-                        AddGenre(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        DeleteGenre(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Updated') {
-                        UpdateGenre(data.id, data.owner);
-                    }
-                    break;
-                case '@DataItems.BooksGenresLink':
-                    const row = document.getElementById(`GenreId${data.id}`)
-                    if(row != null) {
-                       row.setAttribute('@DataItems.bookAttribute', data.id)
-                    }
-                    break;
-                default:
-            };
-        };
-
-        function AddGenre(id, owner) {
-            const tbody = document.getElementById('tblGenres').tBodies[0]
-            let num = parseInt(numGenres.textContent, 10)
-
-            const row = tbody.insertRow(0)
-            row.id = `GenreId${id}`
-            fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
-            .then(response => {
-                return response.text()
-            }).then((html) => {
-                row.innerHTML = html
-            })
-            numGenres.textContent = ++num
-        }
-
-        function UpdateGenre(id, owner) {
-            const row = document.getElementById(`GenreId${id}`)
-
-            if (row != null) {
-                fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
-                .then(response => {
-                    return response.text()
-                }).then((html) => {
-                    row.innerHTML= html
-                })
-            }
-        }
-
-        function DeleteGenre(id, owner) {
-            const row = document.getElementById(`GenreId${id}`)
-            let num = parseInt(numGenres.textContent, 10)
-
-            if (row != null) {
-               row.parentNode.removeChild(row)
-               numGenres.textContent = --num
-            }
-        }
-
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/genres_index.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/genres_index.min.js" asp-append-version="true"></script>
+    </environment>
 }

@@ -4,5 +4,35 @@
     "inputFiles": [
       "wwwroot/js/site.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/authors_index.min.js",
+    "inputFiles": [
+      "wwwroot/js/authors_index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/authors_edit.min.js",
+    "inputFiles": [
+      "wwwroot/js/authors_edit.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/booklists_index.min.js",
+    "inputFiles": [
+      "wwwroot/js/booklists_index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/genres_index.min.js",
+    "inputFiles": [
+      "wwwroot/js/genres_index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/books_index.min.js",
+    "inputFiles": [
+      "wwwroot/js/books_index.js"
+    ]
   }
 ]

@@ -18,31 +18,14 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
+    <environment include="Development">
+        <script type="module" src="~/js/authors_edit.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/authors_edit.min.js" asp-append-version="true"></script>
+    </environment>
+
     <script>
-
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel')
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            if (data.item == '@DataItems.Book') {
-                ShowNumBooks()
-            }
-        }
-
-        function ShowNumBooks() {
-            let theLink = document.getElementById('numBooks')
-            let ownerId = document.getElementById('Author_OwnerId').value
-            let authorId = document.getElementById('Author_AuthorId').value
-
-            fetch(`/api/authors/updatebooks/${authorId}/${ownerId}`, {
-                method: 'get',
-            }).then((response) => {
-                return response.text()
-            }).then((numbooks) => {
-                theLink.textContent = numbooks
-            });
-        }
-
         window.addEventListener("beforeunload", BeforeWeGo);
     </script>
 

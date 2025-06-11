@@ -136,97 +136,10 @@
     </div>
 </div>
 @section Scripts {
-    <script>
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
-        const numLists = document.getElementById('numlists')
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case '@DataItems.DataOwner': location.reload(); break;
-                case '@DataItems.Book':
-
-                    if (data.action == '@DataActions.Added' || data.action == '@DataActions.Updated') {
-                        let rows = document.querySelectorAll('[@DataItems.bookAttribute]')
-                        rows.forEach(row => {
-                            let theRow = $(this)
-                            let listId = row.getAttribute('@DataItems.bookAttribute')
-
-                             fetch(`/api/lists/updatebooks/${listId}/${data.owner}`, {
-                                method: 'get',
-                            }).then((response) => {
-                                return response.json()
-                            }).then((numbooks) => {
-                                row.querySelector("a.numbooks").textContent = numbooks
-                                row.removeAttribute('@DataItems.bookAttribute')
-                            });
-                       })
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        location.reload()
-                    }
-
-                    break;
-                case '@DataItems.Booklist':
-                    if (data.action == '@DataActions.Added') {
-                        AddBooklist(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Deleted') {
-                        DeleteBooklist(data.id, data.owner);
-                    }
-                    else if (data.action == '@DataActions.Updated') {
-                        UpdateBooklist(data.id, data.owner);
-                    }
-                    break;
-                case '@DataItems.BooksListsLink':
-                    const row = document.getElementById(`ListID${data.id}`)
-                    if(row != null) {
-                        row.setAttribute('@DataItems.bookAttribute', data.id)
-                    }
-                    break;
-                default:
-            };
-        };
-
-        function AddBooklist(id, owner) {
-            const tbody = document.getElementById('tblBookList').tBodies[0]
-            let num = parseInt(numLists.textContent, 10)
-
-            const row = tbody.insertRow(0)
-            row.id = `ListID${id}`
-            fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
-            .then(response => {
-                return response.text()
-            }).then((html) => {
-                row.innerHTML = html
-            })
-           numLists.textContent = ++num
-        }
-
-        function UpdateBooklist(id, owner) {
-            const row = document.getElementById(`ListID${id}`)
-
-            if (row != null) {
-                fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
-                .then(response => {
-                    return response.text()
-                }).then((html) => {
-                    row.innerHTML = html
-                })
-            }
-        }
-
-        function DeleteBooklist(id, owner) {
-            const row = document.getElementById(`ListID${id}`)
-            let num = parseInt(numLists.textContent, 10)
-
-            if (row != null) {
-                row.parentNode.removeChild(row)
-                numLists.textContent = --num
-           }
-        }
-
-
-    </script>
-
+    <environment include="Development">
+        <script type="module" src="~/js/booklists_index.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/booklists_index.min.js" asp-append-version="true"></script>
+    </environment>
 }

@@ -1,0 +1,84 @@
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions } from "./globals.js"
+
+const bcDataChanged = new BroadcastChannel(broadcastChannel);
+
+let numGenres = document.getElementById('numgenres');
+
+bcDataChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as BIRLMessage;
+    switch (data.item) {
+        case dataItems.DataOwner:
+            location.reload();
+            break;
+        case dataItems.Book:
+            if (data.action == dataActions.Added || data.action == dataActions.Updated) {
+                let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                rows.forEach(row => {
+                    fetch(`/api/genres/updatebooks/${row.dataset.updatebooks}/${data.owner}`, {
+                        method: 'get',
+                    }).then((response) => {
+                        return response.json();
+                    }).then((numbooks) => {
+                        row.querySelector("a.numbooks").textContent = numbooks;
+                        row.removeAttribute(dataItems.BookAttribute);
+                    });
+                });
+            }
+            else if (data.action == dataActions.Deleted) {
+                location.reload();
+            }
+            break;
+        case dataItems.Genre:
+            if (data.action == dataActions.Added) {
+                AddGenre(data.id, data.owner);
+            }
+            else if (data.action == dataActions.Deleted) {
+                DeleteGenre(data.id, data.owner);
+            }
+            else if (data.action == dataActions.Updated) {
+                UpdateGenre(data.id, data.owner);
+            }
+            break;
+        case dataItems.BooksGenresLink:
+            const row = document.getElementById(`GenreId${data.id}`) as HTMLTableRowElement;
+            if (row != null) {
+                row.setAttribute(dataItems.BookAttribute, data.id.toString());
+            }
+            break;
+        default:
+    }
+    ;
+};
+function AddGenre(id, owner) {
+    const myTable = document.getElementById('tblGenres') as HTMLTableElement;
+    const tbody = myTable.tBodies[0];
+    let num = parseInt(numGenres.textContent);
+    const row = tbody.insertRow(0);
+    row.id = `GenreId${id}`;
+    fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
+        .then(response => {
+            return response.text();
+        }).then((html) => {
+            row.innerHTML = html;
+        });
+    numGenres.textContent = (++num).toString();
+}
+function UpdateGenre(id, owner) {
+    const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
+    if (row != null) {
+        fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
+            .then(response => {
+                return response.text();
+            }).then((html) => {
+                row.innerHTML = html;
+            });
+    }
+}
+function DeleteGenre(id, owner) {
+    const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
+    let num = parseInt(numGenres.textContent);
+    if (row != null) {
+        row.remove();
+        numGenres.textContent = (--num).toString();
+    }
+}

@@ -1,0 +1,154 @@
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions } from "./globals.js"
+
+const bcDataChanged = new BroadcastChannel(broadcastChannel);
+
+const numAuthors = document.getElementById('numauthors')
+const minBooksEl = document.getElementById('MinBooks') as HTMLInputElement
+const maxBooksEl = document.getElementById('MaxBooks') as HTMLInputElement
+const searchEl = document.getElementById('Search') as HTMLInputElement
+const filterInputEl = document.getElementById('authorFilter') as HTMLInputElement
+const tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement
+const token = tokenEl.value
+
+const authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement
+const form = document.getElementById('theForm') as HTMLFormElement
+authorFilterEl.addEventListener("change", () => {
+    form.submit()
+})
+
+bcDataChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as BIRLMessage;
+    switch (data.item) {
+        case dataItems.DataOwner: location.reload(); break;
+        case dataItems.Book:
+            if (data.action == dataActions.Added || data.action == dataActions.Updated) {
+                let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                rows.forEach(row => {
+                    fetch(`/api/authors/updatebooks/${row.dataset.updatebooks}/${data.owner}`, {
+                        method: 'get',
+                    }).then((response) => {
+                        return response.json()
+                    }).then((numbooks) => {
+                        let numauthors = parseInt(numAuthors.textContent)
+                        let minBooks = parseInt(minBooksEl.value)
+                        let maxBooks = parseInt(maxBooksEl.value)
+
+                        if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
+                            row.querySelector('a.numbooks').textContent = numbooks
+                            row.removeAttribute(dataItems.BookAttribute)
+                        }
+                        else {
+                            row.remove()
+                            numAuthors.textContent = (--numauthors).toString()
+                        }
+                    });
+                })
+            }
+            else if (data.action == dataActions.Deleted) {
+                location.reload()
+            }
+
+            break;
+        case dataItems.Author:
+            if (data.action == dataActions.Added) {
+                AddAuthor(data.id, data.owner);
+            }
+            else if (data.action == dataActions.Deleted) {
+                DeleteAuthor(data.id, data.owner);
+            }
+            else if (data.action == dataActions.Updated) {
+                UpdateAuthor(data.id, data.owner);
+            }
+            break;
+        case dataItems.BooksAuthorsLink:
+            const row = document.getElementById(`AuthorId${data.id}`) as HTMLTableRowElement
+            if (row != null) {
+                row.setAttribute(dataItems.BookAttribute, data.id.toString())
+            }
+            break;
+        default:
+    };
+};
+
+function AddAuthor(id: number, owner: string) {
+    const myTable = document.getElementById('tblAuthors') as HTMLTableElement
+    const tbody = myTable.tBodies[0]
+
+    const authorFilter = filterInputEl.value
+    let minBooks = minBooksEl.value
+    let maxBooks = maxBooksEl.value
+
+    let num = parseInt(numAuthors.textContent)
+
+    fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
+        method: 'post',
+        headers: {
+            "Content-type": "application/json",
+            "RequestVerificationToken": token
+        }
+    }).then((response) => {
+        return response.json()
+    }).then((isVisible) => {
+        if (isVisible) {
+            const row = tbody.insertRow(0)
+            row.id = `AuthorId${id}`
+            fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+                .then(response => {
+                    return response.text()
+                }).then((html) => {
+                    row.innerHTML = html
+                });
+            numAuthors.textContent = (++num).toString()
+        }
+    })
+}
+
+function DeleteAuthor(id: number, owner: string) {
+    const row = document.getElementById(`AuthorId${id}`)
+    let num = parseInt(numAuthors.textContent)
+
+    if (row != null) {
+        row.remove()
+        numAuthors.textContent = (--num).toString()
+    }
+}
+
+function UpdateAuthor(id: number, owner: string) {
+    let rowid = `AuthorId${id}`
+    let row = document.getElementById(rowid) as HTMLTableRowElement
+    const myTable = document.getElementById('tblAuthors') as HTMLTableElement
+    const tbody = myTable.tBodies[0]
+    let num = parseInt(numAuthors.textContent)
+
+    const authorFilter = filterInputEl.value
+    let minBooks = minBooksEl.value
+    let maxBooks = maxBooksEl.value
+
+    fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
+        method: 'post',
+        headers: {
+            "Content-type": "application/json",
+            "RequestVerificationToken": token
+        }
+    }).then((response) => {
+        return response.json()
+    }).then((isVisible) => {
+        if (isVisible) {
+            if (row == null) {
+                row = tbody.insertRow(0)
+                row.id = rowid
+                numAuthors.textContent = (++num).toString()
+            }
+            fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+                .then(response => {
+                    return response.text()
+                }).then((html) => {
+                    row.innerHTML = html
+                });
+        }
+        else {
+            row.remove()
+            numAuthors.textContent = (--num).toString()
+        }
+    })
+}

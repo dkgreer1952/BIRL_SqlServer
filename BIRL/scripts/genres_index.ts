@@ -33,7 +33,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 AddGenre(data.id, data.owner);
             }
             else if (data.action == dataActions.Deleted) {
-                DeleteGenre(data.id, data.owner);
+                DeleteGenre(data.id);
             }
             else if (data.action == dataActions.Updated) {
                 UpdateGenre(data.id, data.owner);
@@ -49,7 +49,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
     ;
 };
-function AddGenre(id, owner) {
+function AddGenre(id: number, owner: string) {
     const myTable = document.getElementById('tblGenres') as HTMLTableElement;
     const tbody = myTable.tBodies[0];
     let num = parseInt(numGenres.textContent);
@@ -63,7 +63,7 @@ function AddGenre(id, owner) {
         });
     numGenres.textContent = (++num).toString();
 }
-function UpdateGenre(id, owner) {
+function UpdateGenre(id: number, owner: string) {
     const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
     if (row != null) {
         fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
@@ -74,7 +74,7 @@ function UpdateGenre(id, owner) {
             });
     }
 }
-function DeleteGenre(id, owner) {
+function DeleteGenre(id: number) {
     const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
     let num = parseInt(numGenres.textContent);
     if (row != null) {

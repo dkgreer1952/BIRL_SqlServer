@@ -33,7 +33,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 AddBooklist(data.id, data.owner);
             }
             else if (data.action == dataActions.Deleted) {
-                DeleteBooklist(data.id, data.owner);
+                DeleteBooklist(data.id);
             }
             else if (data.action == dataActions.Updated) {
                 UpdateBooklist(data.id, data.owner);
@@ -49,7 +49,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
     ;
 };
-function AddBooklist(id, owner) {
+function AddBooklist(id: number, owner: string) {
     const myTable = document.getElementById('tblBookList') as HTMLTableElement;
     const tbody = myTable.tBodies[0];
     let num = parseInt(numLists.textContent);
@@ -63,7 +63,7 @@ function AddBooklist(id, owner) {
         });
     numLists.textContent = (++num).toString();
 }
-function UpdateBooklist(id, owner) {
+function UpdateBooklist(id: number, owner: string) {
     const row = document.getElementById(`ListID${id}`) as HTMLTableRowElement;
     if (row != null) {
         fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
@@ -74,7 +74,7 @@ function UpdateBooklist(id, owner) {
             });
     }
 }
-function DeleteBooklist(id, owner) {
+function DeleteBooklist(id: number) {
     const row = document.getElementById(`ListID${id}`) as HTMLTableRowElement;
     let num = parseInt(numLists.textContent);
     if (row != null) {

@@ -125,8 +125,8 @@
                             <span asp-validation-for="Book.Read"></span>
                         </div>
                         <div class="input-group input-group-sm flex-nowrap p-1">
-                            <input asp-for="@Model.Book.Isbn" oninput="ISBNChanged();" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
-                            <button id="btnSearchISBN" type="submit" class="btn searchButton" tabindex="12" disabled onclick="SearchISBN();" asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
+                            <input asp-for="@Model.Book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
+                            <button id="btnSearchISBN" type="submit" class="btn searchButton" tabindex="12" disabled asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
                         </div>
                         <div class="px-1">
                             <span asp-validation-for="Book.Isbn"></span>
@@ -145,7 +145,7 @@
                                 <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
-                                        <span id="btnSearchAuthors" role="button" onclick="ShowAuthorsList()" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
+                                        <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
                                     </div>
                                     <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
                                 </td>
@@ -208,7 +208,7 @@
                     @for (int i = 0; i < Model.Volumes.Length; i++)
                     {
                         <tr>
-                            <td><input type="radio" asp-for="SelectedVolume" onclick="EnableAssignVolume()" value="@i" class="form-check-input" /></td>
+                            <td><input type="radio" asp-for="SelectedVolume" value="@i" class="form-check-input" /></td>
                             <td style="width:20%;">@Model.Volumes[i].Title</td>
                             <td>@Model.Volumes[i].Published</td>
                             <td style="width:10%;">

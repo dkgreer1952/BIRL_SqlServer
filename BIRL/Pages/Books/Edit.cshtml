@@ -9,7 +9,13 @@
 }
 <partial name="_BaseBooksPagePartial" />
 @section Scripts {
-    <partial name="_BaseBooksPageScriptsPartial" />
+    <environment include="Development">
+        <script type="module" src="~/js/books_addedit.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/books_addedit.min.js" asp-append-version="true"></script>
+    </environment>
+
     <partial name="_ValidationScriptsPartial" />
 }
 

@@ -1,0 +1,236 @@
+﻿import { broadcastChannel, dataItems, dataActions } from "./globals.js";
+const bcDataChanged = new BroadcastChannel(broadcastChannel);
+export { };
+
+declare global {
+    function BookFilterChanged(): void
+    function appendAlert(message: string, type: string): void
+    function GetToast(element: any): any
+    function GetTooltip(element: any): any
+}
+
+const searchEl = document.getElementById('Search') as HTMLInputElement
+const modelvalsEl = document.getElementById('modelvals')
+const descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement
+const tblBooks = document.getElementById('tblBooks') as HTMLTableElement
+
+const confirm = 'Confirm: Clear Filter?'
+
+const clearFilterEl = document.getElementById('clearfilter')
+
+clearFilterEl.addEventListener("click", () => {
+    const clearFilter = document.getElementById('clearfilter')
+    const btnClear = document.getElementById('btnClear')
+    if (clearFilter.textContent == confirm) {
+        btnClear.click()
+        BookFilterChanged()
+    }
+    else {
+        clearFilter.textContent = confirm
+        setTimeout(function () { clearFilter.textContent = 'Clear Filter' }, 3000)
+    }
+})
+function BookFilterChanged() {
+    bcDataChanged.postMessage({ item: dataItems.FilterGroup, action: dataActions.Updated });
+}
+
+const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
+
+const appendAlert = (message: string, type: string) => {
+    if (!document.getElementById('sqlAlert')) {
+        alertPlaceholder.innerHTML = [
+            `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">`,
+            `   <button id='copySql' type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" ><i class="fa-regular fa-copy fa-lg"></i></button>`,
+            `   <pre id="sqlMessage">${message}</pre>`,
+            '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+            '</div>'
+        ].join('')
+
+        const sqlAlert = document.getElementById('sqlAlert')
+        if (sqlAlert) {
+            sqlAlert.addEventListener('closed.bs.alert', event => {
+                document.getElementById('Search').focus()
+            })
+        }
+    }
+
+    const copySqlEl = document.getElementById('copySql')
+    copySqlEl.addEventListener("click", () => {
+        const theTextItem = document.getElementById("sqlMessage")
+        navigator.clipboard.writeText(theTextItem.textContent)
+
+        const theToast = GetToast(document.getElementById('clipboardToast'))
+
+        theToast.show()
+
+    })
+}
+
+//Set global scope delegates so they can be reached from inline click handlers
+window.BookFilterChanged = BookFilterChanged
+window.appendAlert = appendAlert
+
+document.addEventListener("DOMContentLoaded", () => {
+    ActivateTooltips()
+});
+
+bcDataChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data;
+    switch (data.item) {
+        case dataItems.DataOwner:
+        case dataItems.Configuration: location.reload(); break;
+        case dataItems.Book:
+            if (data.action == dataActions.Added) {
+                AddBook(data.id, data.owner)
+            }
+            else if (data.action == dataActions.Updated) {
+                UpdateBook(data.id, data.owner)
+            }
+            else if (data.action == dataActions.Deleted) {
+                DeleteBook(data.id, data.owner)
+            }
+            ShowHeaderRow(data.owner)
+            break;
+        case dataItems.Author:
+            if (data.action == dataActions.Updated) {
+                UpdateAuthor(data.id, data.owner)
+            }
+            else if (data.action == dataActions.Deleted) {
+                DeleteAuthor(data.id, data.owner)
+            }
+            break;
+        case dataItems.Genre:
+            if (data.action == dataActions.Updated) {
+                UpdateGenre(data.id, data.owner)
+            }
+            else if (data.action == dataActions.Deleted) {
+                DeleteGenre(data.id, data.owner)
+            }
+            break;
+        case dataItems.Booklist:
+            if (data.action == dataActions.Deleted || data.action == dataActions.Updated) {
+                location.reload()
+            }
+            break;
+        default:
+    }
+}
+
+
+function DeleteAuthor(id, owner) {
+    let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
+    authors.forEach(author => author.remove())
+}
+
+function UpdateAuthor(id, owner) {
+    fetch(`/api/books/authorname/${id}/${owner}`, {
+        method: 'get',
+    }).then((response) => {
+        return response.text()
+    }).then((name) => {
+        let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
+        authors.forEach(author => {
+            let authorAnchor = author.querySelector('a')
+            authorAnchor.textContent = name
+            let authorWiki = author.querySelector('button')
+            authorWiki.setAttribute('onclick', `WikiName('${name}')`)
+        })
+    });
+}
+
+function DeleteGenre(id, owner) {
+    let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
+    genres.forEach(genre => genre.remove())
+}
+
+function UpdateGenre(id, owner) {
+    fetch(`/api/books/genrename/${id}/${owner}`, {
+        method: 'get',
+    }).then((response) => {
+        return response.text()
+    }).then((name) => {
+        let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
+        genres.forEach(genre => genre.textContent = name)
+    });
+}
+
+function AddBook(id, owner) {
+    let rowid = `BookId${id}`
+    const btnSql = document.getElementById('btnSql')
+    let numbooks = parseInt(btnSql.textContent, 10)
+    fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+        .then((response) => {
+            return response.json()
+        }).then((IsVisible) => {
+            if (IsVisible) {
+                const theRow = tblBooks.tBodies[0].insertRow(0)
+                theRow.id = rowid
+                fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`)
+                    .then(response => {
+                        return response.text()
+                    }).then((html) => {
+                        theRow.innerHTML = html;
+                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if (theDescription != null) {
+                            GetTooltip(theDescription)
+                        }
+                    });
+                btnSql.textContent = (++numbooks).toString()
+            }
+        });
+}
+
+function UpdateBook(id, owner) {
+    const rowid = `BookId${id}`
+    let theRow = document.getElementById(rowid)
+    const btnSql = document.getElementById('btnSql')
+    let numbooks = parseInt(btnSql.textContent, 10)
+    fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+        .then((response) => {
+            return response.json()
+        }).then((IsVisible) => {
+            if (IsVisible) {
+                if (theRow == null) {
+                    theRow = tblBooks.tBodies[0].insertRow(0)
+                    theRow.id = rowid
+                    btnSql.textContent = (++numbooks).toString()
+                }
+                fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`)
+                    .then(response => {
+                        return response.text()
+                    }).then((html) => {
+                        theRow.innerHTML = html;
+                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if (theDescription != null) {
+                            GetTooltip(theDescription)
+                        }
+                    });
+            }
+            else if (theRow != null) {
+                theRow.remove()
+                btnSql.textContent = (--numbooks).toString()
+            }
+        });
+}
+
+function DeleteBook(id, owner) {
+    const theRow = document.getElementById(`BookId${id}`)
+    const btnSql = document.getElementById('btnSql')
+    let numbooks = parseInt(btnSql.textContent, 10)
+
+    if (theRow != null) {
+        theRow.remove()
+        btnSql.textContent = (--numbooks).toString()
+    }
+}
+
+function ShowHeaderRow(owner) {
+    if (modelvalsEl.dataset.columncounts == 'True') {
+        fetch(`?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+            .then(response => {
+                return response.text()
+            }).then((html) => {
+                (document.getElementById('tblHeader') as HTMLTableElement).tHead.innerHTML = html
+            });
+    }
+}

@@ -112,9 +112,18 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (ev
     }
 });
 
+//Bootstrap wrappers to be called as globals from Typescript modules
 function ActivateTooltips() {
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
     tooltipTriggerList.forEach(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+}
+
+function GetToast(element) {
+    return bootstrap.Toast.getOrCreateInstance(element)
+}
+
+function GetTooltip(element) {
+    return new bootstrap.Tooltip(element)
 }
 
 function WikiName(AuthorName) {

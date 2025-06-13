@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage } from "./globals.js";
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data;
+    const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
         case dataItems.DataOwner:
         case dataItems.Configuration: location.reload(); break;
@@ -87,7 +87,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 UpdateBook(data.id, data.owner)
             }
             else if (data.action == dataActions.Deleted) {
-                DeleteBook(data.id, data.owner)
+                DeleteBook(data.id)
             }
             ShowHeaderRow(data.owner)
             break;
@@ -96,7 +96,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 UpdateAuthor(data.id, data.owner)
             }
             else if (data.action == dataActions.Deleted) {
-                DeleteAuthor(data.id, data.owner)
+                DeleteAuthor(data.id)
             }
             break;
         case dataItems.Genre:
@@ -104,7 +104,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 UpdateGenre(data.id, data.owner)
             }
             else if (data.action == dataActions.Deleted) {
-                DeleteGenre(data.id, data.owner)
+                DeleteGenre(data.id)
             }
             break;
         case dataItems.Booklist:
@@ -117,12 +117,12 @@ bcDataChanged.onmessage = (messageEvent) => {
 }
 
 
-function DeleteAuthor(id, owner) {
+function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
     authors.forEach(author => author.remove())
 }
 
-function UpdateAuthor(id, owner) {
+function UpdateAuthor(id: number, owner: string) {
     fetch(`/api/books/authorname/${id}/${owner}`, {
         method: 'get',
     }).then((response) => {
@@ -138,12 +138,12 @@ function UpdateAuthor(id, owner) {
     });
 }
 
-function DeleteGenre(id, owner) {
+function DeleteGenre(id: number) {
     let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
     genres.forEach(genre => genre.remove())
 }
 
-function UpdateGenre(id, owner) {
+function UpdateGenre(id: number, owner: string) {
     fetch(`/api/books/genrename/${id}/${owner}`, {
         method: 'get',
     }).then((response) => {
@@ -154,7 +154,7 @@ function UpdateGenre(id, owner) {
     });
 }
 
-function AddBook(id, owner) {
+function AddBook(id: number, owner: string) {
     let rowid = `BookId${id}`
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
@@ -180,7 +180,7 @@ function AddBook(id, owner) {
         });
 }
 
-function UpdateBook(id, owner) {
+function UpdateBook(id: number, owner: string) {
     const rowid = `BookId${id}`
     let theRow = document.getElementById(rowid)
     const btnSql = document.getElementById('btnSql')
@@ -213,7 +213,7 @@ function UpdateBook(id, owner) {
         });
 }
 
-function DeleteBook(id, owner) {
+function DeleteBook(id: number) {
     const theRow = document.getElementById(`BookId${id}`)
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
@@ -224,7 +224,7 @@ function DeleteBook(id, owner) {
     }
 }
 
-function ShowHeaderRow(owner) {
+function ShowHeaderRow(owner: string) {
     if (modelvalsEl.dataset.columncounts == 'True') {
         fetch(`?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
             .then(response => {

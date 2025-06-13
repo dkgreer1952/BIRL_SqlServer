@@ -2,22 +2,12 @@
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
+//These are in site.js
 declare global {
     function setDirty(): void
     function notLeaving(): void
     function ActivateTooltips(): void
     function BeforeWeGo(): void
-
-    function AssignAuthor(DataOwner: string): void
-    function UnassignAuthor(id: number, DataOwner: string): void
-    function AssignList(DataOwner: string): void
-    function UnassignList(id: number, DataOwner: string): void
-    function RankChanged(value: string, listid: number, DataOwner: string): void
-    function AssignGenre(DataOwner: string): void
-    function UnassignGenre(id: number, DataOwner: string): void
-    function filterLists(): void
-    function filterGenres(): void
-    function SortAssignedLists(Col: string) : void
 }
 
 const isbn = document.getElementById('Book_Isbn') as HTMLInputElement
@@ -72,16 +62,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("beforeunload", BeforeWeGo);
 
-    window.AssignAuthor = AssignAuthor
-    window.UnassignAuthor = UnassignAuthor
-    window.AssignList = AssignList
-    window.UnassignList = UnassignList
-    window.AssignGenre = AssignGenre
-    window.UnassignGenre = UnassignGenre
-    window.filterLists = filterLists
-    window.filterGenres = filterGenres
-    window.RankChanged = RankChanged
-    window.SortAssignedLists = SortAssignedLists
+    //Attach these functions to the global scope so they can be called from inline event functions
+
+    (window as any).AssignAuthor = AssignAuthor;
+    (window as any).UnassignAuthor = UnassignAuthor;
+    (window as any).AssignList = AssignList;
+    (window as any).UnassignList = UnassignList;
+    (window as any).AssignGenre = AssignGenre;
+    (window as any).UnassignGenre = UnassignGenre;
+    (window as any).filterLists = filterLists;
+    (window as any).filterGenres = filterGenres;
+    (window as any).RankChanged = RankChanged;
+    (window as any).SortAssignedLists = SortAssignedLists;
 
     setAssignedListsHeight()
 

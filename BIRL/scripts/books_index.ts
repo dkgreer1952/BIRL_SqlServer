@@ -2,9 +2,8 @@
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
+//These are in site.js
 declare global {
-    function BookFilterChanged(): void
-    function appendAlert(message: string, type: string): void
     function GetToast(element: any): any
     function GetTooltip(element: any): any
 }
@@ -66,9 +65,9 @@ const appendAlert = (message: string, type: string) => {
     })
 }
 
-//Set global scope delegates so they can be reached from inline click handlers
-window.BookFilterChanged = BookFilterChanged
-window.appendAlert = appendAlert
+//Attach these functions to the global scope so they can be called from inline event functions
+(window as any).BookFilterChanged = BookFilterChanged;
+(window as any).appendAlert = appendAlert;
 
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()

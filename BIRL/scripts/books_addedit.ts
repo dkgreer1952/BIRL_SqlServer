@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage } from "./globals.js";
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
@@ -16,15 +16,14 @@ const authorPattern = document.getElementById('AuthorPattern') as HTMLInputEleme
 const btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement
 const listPattern = document.getElementById('filterlists') as HTMLInputElement
 const genrePattern = document.getElementById('filtergenres') as HTMLInputElement
-const tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement
-const token = tokenEl.value;
+const token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value
 const assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement
 
 const filterListsEl = document.getElementById("filterlists") as HTMLInputElement
 const filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data
+    const data = messageEvent.data as BIRLMessage
     switch (data.item) {
         case dataItems.Author: RefreshAuthors(data.action); break;
         case dataItems.Booklist: RefreshLists(data.action); break;
@@ -33,50 +32,10 @@ bcDataChanged.onmessage = (messageEvent) => {
     };
 }
 
+//Listeners
+
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
-
-    if (isbn.value.trim() != '') {
-        btnSearchISBN.disabled = false
-    };
-
-    authorPattern.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === 'Tab') {
-            btnSearchAuthors.click()
-            return false
-        }
-    })
-
-    listPattern.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-            document.getElementById('SelectedListId').focus()
-            return false
-        }
-
-    })
-
-    genrePattern.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-            document.getElementById('SelectedGenreId').focus()
-            return false
-        }
-
-    })
-
-    window.addEventListener("beforeunload", BeforeWeGo);
-
-    //Attach these functions to the global scope so they can be called from inline event functions
-
-    (window as any).AssignAuthor = AssignAuthor;
-    (window as any).UnassignAuthor = UnassignAuthor;
-    (window as any).AssignList = AssignList;
-    (window as any).UnassignList = UnassignList;
-    (window as any).AssignGenre = AssignGenre;
-    (window as any).UnassignGenre = UnassignGenre;
-    (window as any).filterLists = filterLists;
-    (window as any).filterGenres = filterGenres;
-    (window as any).RankChanged = RankChanged;
-    (window as any).SortAssignedLists = SortAssignedLists;
 
     setAssignedListsHeight()
 
@@ -84,15 +43,32 @@ document.addEventListener("DOMContentLoaded", () => {
     ShowGenresList()
 });
 
-function setAssignedListsHeight() {
-    const theTable = document.getElementById('tblBookList') as HTMLTableElement
-    const assignedLists = theTable.tBodies[0]
-    const maxRows = 8
-    if (assignedLists.rows.length > maxRows) {
-        assignedLists.style.height = `${(maxRows * 2.125)}rem`
-        assignedLists.style.resize = 'vertical'
+if (isbn.value.trim() != '') {
+    btnSearchISBN.disabled = false
+};
+
+authorPattern.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === 'Tab') {
+        btnSearchAuthors.click()
+        return false
     }
-}
+})
+
+listPattern.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        document.getElementById('SelectedListId').focus()
+        return false
+    }
+
+})
+
+genrePattern.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        document.getElementById('SelectedGenreId').focus()
+        return false
+    }
+
+})
 
 isbn.addEventListener("input", () => {
     setDirty()
@@ -123,6 +99,35 @@ radios.forEach(btn => {
         assignVolBtn.disabled = false
     })
 })
+
+btnSearchAuthors.addEventListener('click', ShowAuthorsList)
+
+window.addEventListener("beforeunload", BeforeWeGo);
+
+//end listeners
+
+//Attach these functions to the global scope so they can be called from inline event functions
+
+(window as any).AssignAuthor = AssignAuthor;
+(window as any).UnassignAuthor = UnassignAuthor;
+(window as any).AssignList = AssignList;
+(window as any).UnassignList = UnassignList;
+(window as any).AssignGenre = AssignGenre;
+(window as any).UnassignGenre = UnassignGenre;
+(window as any).filterLists = filterLists;
+(window as any).filterGenres = filterGenres;
+(window as any).RankChanged = RankChanged;
+(window as any).SortAssignedLists = SortAssignedLists;
+
+function setAssignedListsHeight() {
+    const theTable = document.getElementById('tblBookList') as HTMLTableElement
+    const assignedLists = theTable.tBodies[0]
+    const maxRows = 8
+    if (assignedLists.rows.length > maxRows) {
+        assignedLists.style.height = `${(maxRows * 2.125)}rem`
+        assignedLists.style.resize = 'vertical'
+    }
+}
 
 function AssignAuthor(DataOwner: string) {
     const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
@@ -336,13 +341,10 @@ function RefreshGenres(action: string) {
         ShowGenresList();
     });
 }
-
-btnSearchAuthors.addEventListener('click', ShowAuthorsList)
 function ShowAuthorsList() {
-    let pattern = (document.getElementById('AuthorPattern') as HTMLInputElement).value;
     const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
 
-    fetch(`?handler=AuthorsPartial&authorPattern=${pattern}`, {
+    fetch(`?handler=AuthorsPartial&authorPattern=${authorPattern.value}`, {
         method: 'post',
         headers: {
             "Content-type": "application/json",

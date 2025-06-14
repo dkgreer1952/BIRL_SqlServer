@@ -20,6 +20,9 @@ const tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as
 const token = tokenEl.value;
 const assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement
 
+const filterListsEl = document.getElementById("filterlists") as HTMLInputElement
+const filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement
+
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data
     switch (data.item) {
@@ -289,6 +292,7 @@ function AssignGenre(DataOwner: string) {
         ShowAssignedGenres();
         ShowGenresList();
         setDirty();
+        filterGenresEl.value = '';
         bcDataChanged.postMessage({ item: dataItems.BooksGenresLink, action: dataActions.Added, id: selectedGenreEl.value, owner: `${DataOwner}` });
     });
 }
@@ -469,14 +473,10 @@ function ShowAssignedGenres() {
 }
 
 function filterLists() {
-    console.log("filterLists")
-    var input, filter, select, options, i;
-    input = document.getElementById("filterlists");
-    filter = input.value.toUpperCase();
-    select = document.getElementById("SelectedListId");
-    options = select.getElementsByTagName("option");
+    const filter = filterListsEl.value.toUpperCase();
+    const options = document.getElementById("SelectedListId").getElementsByTagName("option");
 
-    for (i = 0; i < options.length; i++) {
+    for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {
             options[i].style.display = "";
         } else {
@@ -486,13 +486,10 @@ function filterLists() {
 }
 
 function filterGenres() {
-    var input, filter, select, options, i;
-    input = document.getElementById("filtergenres");
-    filter = input.value.toUpperCase();
-    select = document.getElementById("SelectedGenreId");
-    options = select.getElementsByTagName("option");
+    const filter = filterGenresEl.value.toUpperCase();
+    const options = document.getElementById("SelectedGenreId").getElementsByTagName("option");
 
-    for (i = 0; i < options.length; i++) {
+    for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {
             options[i].style.display = "";
         } else {

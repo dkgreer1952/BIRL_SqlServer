@@ -18,8 +18,8 @@
         <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
         <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
         <div class="fixed-headers">
-            <button type="submit" onclick="notLeaving();" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
-            <button type="button" onclick="Cancel();" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
+            <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
             @if ((string)ViewData["Mode"] == "Edit")
             {
                 <div class="record-date">
@@ -163,7 +163,7 @@
                                             @author
                                             <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
                                         </td>
-                                        <td><button type="submit" onclick="notLeaving();" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
+                                        <td><button type="submit" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
                                     </tr>
                                     id++;
                                 }
@@ -240,7 +240,7 @@
                             }
                     }
                 </table>
-                <button type="submit" id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" onclick="notLeaving();" title="Assign selected volume">Assign</button>
+                <button type="submit" id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" title="Assign selected volume">Assign</button>
             </div>
         }
         <div class="form-floating border-thin">

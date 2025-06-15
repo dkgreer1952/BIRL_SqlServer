@@ -6,6 +6,7 @@ export { };
 declare global {
     function setDirty(): void
     function notLeaving(): void
+    function Cancel(): void
     function ActivateTooltips(): void
     function BeforeWeGo(): void
 }
@@ -51,12 +52,22 @@ document.addEventListener("DOMContentLoaded", () => {
         input.addEventListener("change", setDirty)
     })
 
+    const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+    submitBtns.forEach(btn => {
+        btn.addEventListener('click', notLeaving)
+    })
+
+    const cancelBtns = document.querySelectorAll(`button.btn-cancel`) as NodeListOf<HTMLButtonElement>
+    cancelBtns.forEach(btn => {
+        btn.addEventListener('click', Cancel)
+    })
+
 });
 
 function AddAssignedAuthorListeners() {
     const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
     authorBtns.forEach(btn => {
-        btn.addEventListener('click', () =>  UnassignAuthor(parseInt(btn.dataset.authorid), btn.dataset.owner))
+        btn.addEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid), btn.dataset.owner))
     })
 }
 

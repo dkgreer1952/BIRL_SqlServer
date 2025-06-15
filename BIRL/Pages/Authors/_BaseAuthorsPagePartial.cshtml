@@ -39,7 +39,7 @@
         </div>
         <div class="clearfix">
             <div class="form-floating float-start">
-                <input asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" oninput="setDirty()" style="width:235px;" class="@elementclass" />
+                <input asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" style="width:235px;" class="@elementclass" />
                 <label asp-for="Author.AuthorName" class="@labelclass"></label>
                 <span asp-validation-for="Author.AuthorName"></span>
             </div>
@@ -61,16 +61,16 @@
             </div>
         </div>
         <div class="form-floating">
-            <input asp-for="Author.Aka" tabindex="2" oninput="setDirty()" style="width:235px;" class="@elementclass" />
+            <input asp-for="Author.Aka" tabindex="2" style="width:235px;" class="@elementclass" />
             <label asp-for="Author.Aka" class="@labelclass"></label>
         </div>
         <div class="clearfix">
             <div class="form-floating float-start">
-                <input asp-for="Author.Born" tabindex="3" oninput="setDirty();" style="width:100px;" class="@elementclass" />
+                <input asp-for="Author.Born" tabindex="3" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Born" class="@labelclass"></label>
             </div>
             <div class="form-floating">
-                <input asp-for="Author.Died" tabindex="4" oninput="setDirty();" style="width:100px;" class="@elementclass" />
+                <input asp-for="Author.Died" tabindex="4" style="width:100px;" class="@elementclass" />
                 <label asp-for="Author.Died" class="@labelclass"></label>
             </div>
         </div>
@@ -100,17 +100,17 @@
             }
         }
         <div class="form-floating">
-            <textarea asp-for="Author.Description" tabindex="4" oninput="setDirty();" style="height:200px;" class="@elementclass"></textarea>
+            <textarea asp-for="Author.Description" tabindex="4" style="height:200px;" class="@elementclass"></textarea>
             <label asp-for="Author.Description" class="@labelclass"></label>
         </div>
         <span asp-validation-for="Author.Description"></span>
         <div class="mt-2">
-            <button type="submit" asp-page-handler="Save" tabindex="5" onclick="notLeaving();"
+            <button type="submit" asp-page-handler="Save" tabindex="5" 
                     class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
                 Save
             </button>
-            <button type="button" tabindex="6" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-            <button type="submit" asp-page-handler="DeleteReferences" tabindex="7" onclick="notLeaving();" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
+            <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" asp-page-handler="DeleteReferences" tabindex="7" class="btn btn-danger btn-sm rounded me-2" title="Remove references">
                 [X]
             </button>
         </div>

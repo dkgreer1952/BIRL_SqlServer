@@ -9,8 +9,12 @@
 <partial name="_AddEditBooklistPartial" />
 
 @section Scripts {
-<script>
-        window.addEventListener("beforeunload", BeforeWeGo);
-</script>
-<partial name="_ValidationScriptsPartial" />
+    <environment include="Development">
+        <script type="module" src="~/js/booklists_edit.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/booklists_edit.min.js" asp-append-version="true"></script>
+    </environment>
+
+    <partial name="_ValidationScriptsPartial" />
 }

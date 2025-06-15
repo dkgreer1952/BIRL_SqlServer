@@ -40,5 +40,17 @@
     "inputFiles": [
       "wwwroot/js/books_addedit.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/booklists_edit.min.js",
+    "inputFiles": [
+      "wwwroot/js/booklists_edit.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/genres_edit.min.js",
+    "inputFiles": [
+      "wwwroot/js/genres_edit.js"
+    ]
   }
 ]

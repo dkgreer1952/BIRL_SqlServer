@@ -53,7 +53,7 @@
         <div class="row">
             <div class="col">
                 <div class="form-floating">
-                    <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" oninput="setDirty();" />
+                    <input asp-for="booklist.ListName" autofocus="autofocus" tabindex="1" class="@elementclass" style="width:9em;" />
                     <label asp-for="booklist.ListName" class="@labelclass"></label>
                     <span asp-validation-for="booklist.ListName"></span>
                 </div>
@@ -70,18 +70,18 @@
             </div>
         </div>
         <div class="form-floating">
-            <input asp-for="booklist.Description" tabindex="2" oninput="setDirty();" style="max-width:400px;" class="@elementclass" />
+            <input asp-for="booklist.Description" tabindex="2" style="max-width:400px;" class="@elementclass" />
             <label asp-for="booklist.Description" class="@labelclass"></label>
         </div>
         <span asp-validation-for="booklist.Description"></span>
         <div class="form-floating">
-            <input asp-for="booklist.ListUrl" tabindex="3" oninput="setDirty();" class="@elementclass" />
+            <input asp-for="booklist.ListUrl" tabindex="3" class="@elementclass" />
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
         <span asp-validation-for="booklist.ListUrl"></span>
         <div class="mt-2">
-            <button type="submit" tabindex="4" onclick="notLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
-            <button type="button" tabindex="5" onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
+            <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
     </form>
 </div>

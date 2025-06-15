@@ -65,12 +65,16 @@ const appendAlert = (message: string, type: string) => {
     })
 }
 
-//Attach these functions to the global scope so they can be called from inline event functions
-(window as any).BookFilterChanged = BookFilterChanged;
-(window as any).appendAlert = appendAlert;
-
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
+
+    const btnSql = document.getElementById('btnSql')
+    btnSql.addEventListener('click', () => appendAlert(btnSql.dataset.sqlinfo, 'info'))
+
+    const btnFilters = document.querySelectorAll(`button[data-filter]`) as NodeListOf<HTMLButtonElement>
+    btnFilters.forEach(btn => {
+        btn.addEventListener('click', BookFilterChanged)
+    })
 });
 
 bcDataChanged.onmessage = (messageEvent) => {

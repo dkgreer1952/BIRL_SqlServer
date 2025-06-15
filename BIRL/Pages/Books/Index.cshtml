@@ -196,7 +196,7 @@
                     <span asp-validation-for="Search" class="text-start"></span>
                 </td>
                 <td class="text-center hide-md">
-                    <span id="btnSql" class="badge text-bg-info rounded-pill" role="button" onclick="appendAlert(`@Model.SqlAndParams`, `info`)" title="Show SQL">@Model.NumBooks</span>
+                    <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks</span>
                 </td>
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
@@ -297,11 +297,11 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         @if (Model.chkQueries)
                                         {
-                                            <button type="submit" class="btn" onclick="BookFilterChanged()" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                            <button type="submit" data-filter class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="btn" onclick="BookFilterChanged()" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                            <button type="submit" data-filter class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>

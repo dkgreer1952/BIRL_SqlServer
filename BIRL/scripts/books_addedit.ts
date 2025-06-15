@@ -41,7 +41,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ShowListsList()
     ShowGenresList()
+
+    AddAssignedAuthorListeners()
+    AddAssignedListListeners()
+    AddAssignedGenreListeners()
+
+    const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
+    inputEls.forEach(input => {
+        input.addEventListener("change", setDirty)
+    })
+
 });
+
+function AddAssignedAuthorListeners() {
+    const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
+    authorBtns.forEach(btn => {
+        btn.addEventListener('click', () =>  UnassignAuthor(parseInt(btn.dataset.authorid), btn.dataset.owner))
+    })
+}
+
+function AddAssignedListListeners() {
+    const listBtns = document.querySelectorAll(`button[data-listid]`) as NodeListOf<HTMLButtonElement>
+    listBtns.forEach(btn => btn.addEventListener('click', () => UnassignList(parseInt(btn.dataset.listid), btn.dataset.owner)));
+
+    const rankEls = document.querySelectorAll(`[data-ranklist]`) as NodeListOf<HTMLInputElement>
+    rankEls.forEach(rankEl => {
+        rankEl.addEventListener("change", () => {
+            setDirty()
+            RankChanged(rankEl.value, parseInt(rankEl.dataset.ranklist), rankEl.dataset.owner)
+        })
+    })
+
+    const sortName = document.getElementById('listname') as HTMLElement
+    const sortDate = document.getElementById('listdate') as HTMLElement
+    sortName.addEventListener('click', () => SortAssignedLists('Name'))
+    sortDate.addEventListener('click', () => SortAssignedLists('Date'))
+
+}
+
+function AddAssignedGenreListeners() {
+    const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
+    genreBtns.forEach(btn => btn.addEventListener('click', () => UnassignGenre(parseInt(btn.dataset.genreid), btn.dataset.owner)));
+}
 
 if (isbn.value.trim() != '') {
     btnSearchISBN.disabled = false
@@ -105,20 +146,6 @@ btnSearchAuthors.addEventListener('click', ShowAuthorsList)
 window.addEventListener("beforeunload", BeforeWeGo);
 
 //end listeners
-
-//Attach these functions to the global scope so they can be called from inline event functions
-
-(window as any).AssignAuthor = AssignAuthor;
-(window as any).UnassignAuthor = UnassignAuthor;
-(window as any).AssignList = AssignList;
-(window as any).UnassignList = UnassignList;
-(window as any).AssignGenre = AssignGenre;
-(window as any).UnassignGenre = UnassignGenre;
-(window as any).filterLists = filterLists;
-(window as any).filterGenres = filterGenres;
-(window as any).RankChanged = RankChanged;
-(window as any).SortAssignedLists = SortAssignedLists;
-
 function setAssignedListsHeight() {
     const theTable = document.getElementById('tblBookList') as HTMLTableElement
     const assignedLists = theTable.tBodies[0]
@@ -356,6 +383,9 @@ function ShowAuthorsList() {
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         document.getElementById('SelectedAuthorId').focus()
+
+        const authorsList = document.getElementById('SelectedAuthorId')
+        authorsList.addEventListener('change', () => AssignAuthor(authorsList.dataset.owner))
     });
 }
 
@@ -373,6 +403,7 @@ function ShowAssignedAuthors() {
         return response.text()
     }).then((html) => {
         document.getElementById('assignedAuthors_placeholder').innerHTML = html
+        AddAssignedAuthorListeners()
     });
 }
 
@@ -390,6 +421,9 @@ function ShowListsList() {
         return response.text()
     }).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
+        const listsList = document.getElementById('SelectedListId');
+        listsList.addEventListener('change', () => AssignList(listsList.dataset.owner))
+        listsList.addEventListener('focus', filterLists)
     });
 }
 
@@ -420,6 +454,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
             focusEl.focus()
         }
 
+        AddAssignedListListeners()
         ActivateTooltips()
     });
 }
@@ -454,6 +489,10 @@ function ShowGenresList() {
         return response.text()
     }).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
+        const genresList = document.getElementById('SelectedGenreId');
+        genresList.addEventListener('change', () => AssignGenre(genresList.dataset.owner))
+        genresList.addEventListener('focus', filterGenres)
+
     });
 }
 
@@ -471,6 +510,7 @@ function ShowAssignedGenres() {
         return response.text()
     }).then((html) => {
         document.getElementById('assignedGenres_placeholder').innerHTML = html
+        AddAssignedGenreListeners()
     });
 }
 

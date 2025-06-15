@@ -72,7 +72,7 @@
                             <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="d-inline form-control-plaintext" />
                         }
                         <div class="form-floating">
-                            <textarea asp-for="Book.Title" oninput="setDirty();" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
+                            <textarea asp-for="Book.Title" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                             <label asp-for="Book.Title" class="@labelclass"></label>
                             <button type="button" onclick="GoodReads(document.getElementById('Book_Title').value)" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
                                     title="Look up on Goodreads">
@@ -83,43 +83,43 @@
                             <span asp-validation-for="Book.Title"></span>
                         </div>
                         <div class="form-floating float-start" style="max-width:120px;">
-                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" oninput="setDirty();" tabindex="2" class="@elementclass" />
+                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="2" class="@elementclass" />
                             <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                         </div>
                         <div class="form-floating float-start" style="max-width:120px;">
-                            <input asp-for="Book.Published" value="@Model.Book?.Published" oninput="setDirty();" tabindex="3" class="@elementclass" />
+                            <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="3" class="@elementclass" />
                             <label asp-for="Book.Published" class="@labelclass"></label>
                         </div>
                         <div class="form-floating" style="max-width:170px;">
-                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" oninput="setDirty();" tabindex="4" class="@elementclass" />
+                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="4" class="@elementclass" />
                             <label asp-for="Book.Edition" class="@labelclass"></label>
                         </div>
                         <div class="p-1">
                             <div class='form-check form-check-inline ms-2'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkHardcover" onclick="setDirty();" tabindex="5" />
+                                <input class="form-check-input" type="checkbox" asp-for="chkHardcover" tabindex="5" />
                                 <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
                             </div>
                             <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkPaperback" onclick="setDirty();" tabindex="6" />
+                                <input class="form-check-input" type="checkbox" asp-for="chkPaperback" tabindex="6" />
                                 <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
                             </div>
                             <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkKindle" onclick="setDirty();" tabindex="7" />
+                                <input class="form-check-input" type="checkbox" asp-for="chkKindle" tabindex="7" />
                                 <label class="form-check-label" asp-for="chkKindle">Kindle</label>
                             </div>
                             <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkNook" onclick="setDirty();" tabindex="8" />
+                                <input class="form-check-input" type="checkbox" asp-for="chkNook" tabindex="8" />
                                 <label class="form-check-label" asp-for="chkNook">Nook</label>
                             </div>
                         </div>
                         <div class="form-floating float-start">
-                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" oninput="setDirty();" tabindex="9" style="width:130px;" class="@elementclass" />
+                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" tabindex="9" style="width:130px;" class="@elementclass" />
                             <label asp-for="AcquiredStr" class="@labelclass"></label>
                             <span asp-validation-for="AcquiredStr"></span>
                             <span asp-validation-for="Book.Acquired"></span>
                         </div>
                         <div class="form-floating">
-                            <input asp-for="ReadStr" value="@Model.ReadStr" oninput="setDirty();" tabindex="10" style="width:130px;" class="@elementclass" />
+                            <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="10" style="width:130px;" class="@elementclass" />
                             <label asp-for="ReadStr" class="@labelclass"></label>
                             <span asp-validation-for="ReadStr"></span>
                             <span asp-validation-for="Book.Read"></span>
@@ -244,12 +244,12 @@
             </div>
         }
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Description" oninput="setDirty();" style="height:150px;" tabindex="20" class="@elementclass"></textarea>
+            <textarea asp-for="Book.Description" style="height:150px;" tabindex="20" class="@elementclass"></textarea>
             <label asp-for="Book.Description" class="@labelclass"></label>
             <span asp-validation-for="Book.Description"></span>
         </div>
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Comments" oninput="setDirty();" style="height:50px;" tabindex="21" class="@elementclass"></textarea>
+            <textarea asp-for="Book.Comments" style="height:50px;" tabindex="21" class="@elementclass"></textarea>
             <label asp-for="Book.Comments" class="@labelclass"></label>
         </div>
     </form>

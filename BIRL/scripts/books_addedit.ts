@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     AddAssignedListListeners()
     AddAssignedGenreListeners()
 
-    const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
+    const inputEls = document.querySelectorAll('input:not(#AuthorPattern):not(#filterlists):not(#filtergenres), textarea') as NodeListOf<HTMLInputElement>
     inputEls.forEach(input => {
         input.addEventListener("change", setDirty)
     })
@@ -146,8 +146,8 @@ btnSearchISBN.addEventListener("click", () => {
 //is initially disabled, as no volume is yet selected.
 //Enable it when one of the volumes is selected with the radio button on its left.
 const radios = document.querySelectorAll("input[type='radio']") as NodeListOf<HTMLInputElement>
-radios.forEach(btn => {
-    btn.addEventListener("click", () => {
+radios.forEach(radio => {
+    radio.addEventListener("click", () => {
         assignVolBtn.disabled = false
     })
 })
@@ -188,7 +188,7 @@ function AssignAuthor(DataOwner: string) {
             ShowAssignedAuthors();
             ShowAuthorsList();
             setDirty();
-            bcDataChanged.postMessage({ item: dataItems.BooksAuthorsLink, action: dataActions.Added, id: selectedAuthorEl.value, owner: `${DataOwner}` });
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, parseInt(selectedAuthorEl.value), DataOwner));
         });
     }
     catch (error) {
@@ -212,7 +212,7 @@ function UnassignAuthor(id: number, DataOwner: string) {
         ShowAssignedAuthors();
         ShowAuthorsList();
         setDirty();
-        bcDataChanged.postMessage({ item: dataItems.BooksAuthorsLink, action: dataActions.Deleted, id: id, owner: `${DataOwner}` });
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, DataOwner));
     });
 }
 
@@ -253,7 +253,7 @@ function AssignList(DataOwner: string) {
         ShowAssignedLists();
         ShowListsList();
         setDirty();
-        bcDataChanged.postMessage({ item: dataItems.BooksListsLink, action: dataActions.Added, id: selectedListEl.value, owner: `${DataOwner}` });
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, parseInt(selectedListEl.value), DataOwner));
     });
 }
 
@@ -273,7 +273,7 @@ function UnassignList(id: number, DataOwner: string) {
         ShowAssignedLists();
         ShowListsList();
         setDirty();
-        bcDataChanged.postMessage({ item: dataItems.BooksListsLink, action: dataActions.Deleted, id: id, owner: `${DataOwner}` });
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, DataOwner));
     });
 }
 
@@ -336,7 +336,7 @@ function AssignGenre(DataOwner: string) {
         ShowGenresList();
         setDirty();
         filterGenresEl.value = '';
-        bcDataChanged.postMessage({ item: dataItems.BooksGenresLink, action: dataActions.Added, id: selectedGenreEl.value, owner: `${DataOwner}` });
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, parseInt(selectedGenreEl.value), DataOwner));
     });
 }
 
@@ -356,7 +356,7 @@ function UnassignGenre(id: number, DataOwner: string) {
         ShowAssignedGenres();
         ShowGenresList();
         setDirty();
-        bcDataChanged.postMessage({ item: dataItems.BooksGenresLink, action: dataActions.Deleted, id: id, owner: `${DataOwner}` });
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, DataOwner));
     });
 }
 

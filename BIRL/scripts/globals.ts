@@ -20,7 +20,7 @@ class BIRLMessage {
     action: string
     id: number
     owner: string
-    constructor(item: string, action: string, id: number, owner: string) {
+    constructor(item: string, action: string, id?: number, owner?: string) {
         this.item = item;
         this.action = action;
         this.id = id;

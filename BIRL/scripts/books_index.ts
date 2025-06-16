@@ -30,7 +30,7 @@ clearFilterEl.addEventListener("click", () => {
     }
 })
 function BookFilterChanged() {
-    bcDataChanged.postMessage({ item: dataItems.FilterGroup, action: dataActions.Updated });
+    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
 }
 
 const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')

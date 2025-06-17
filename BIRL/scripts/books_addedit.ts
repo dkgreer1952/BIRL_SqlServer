@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         input.addEventListener("change", setDirty)
     })
 
-    const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#btnDefault)`) as NodeListOf<HTMLButtonElement>
+    const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
     submitBtns.forEach(btn => {
         btn.addEventListener('click', notLeaving)
     })

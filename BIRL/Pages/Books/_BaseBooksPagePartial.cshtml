@@ -12,7 +12,7 @@
 
 <div>
     <form method="post" id="formBook" autocomplete="off" style="width:100%; overflow:hidden;">
-        <button hidden id="btnDefault" type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
+        <button hidden disabled type=submit></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
         <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />

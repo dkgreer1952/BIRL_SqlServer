@@ -13,7 +13,7 @@
         </span>
     </div>
     <form method="post" autocomplete="off">
-        <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
+        <button hidden disabled type=submit ></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="genre.CreateDate" value="@Model.genre.CreateDate" />
         <input type="hidden" asp-for="genre.Moddate" value="@Model.genre.Moddate" />

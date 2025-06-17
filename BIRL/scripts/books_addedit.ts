@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         input.addEventListener("change", setDirty)
     })
 
-    const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+    const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#btnDefault)`) as NodeListOf<HTMLButtonElement>
     submitBtns.forEach(btn => {
         btn.addEventListener('click', notLeaving)
     })
@@ -61,6 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelBtns.forEach(btn => {
         btn.addEventListener('click', Cancel)
     })
+
+    window.addEventListener("beforeunload", BeforeWeGo);
 
 });
 
@@ -100,8 +102,8 @@ if (isbn.value.trim() != '') {
 };
 
 authorPattern.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === 'Tab') {
-        btnSearchAuthors.click()
+    if (e.key === 'Enter') {
+        ShowAuthorsList()
         return false
     }
 })
@@ -154,7 +156,6 @@ radios.forEach(radio => {
 
 btnSearchAuthors.addEventListener('click', ShowAuthorsList)
 
-window.addEventListener("beforeunload", BeforeWeGo);
 
 //end listeners
 function setAssignedListsHeight() {
@@ -188,6 +189,7 @@ function AssignAuthor(DataOwner: string) {
             ShowAssignedAuthors();
             ShowAuthorsList();
             setDirty();
+            authorPattern.value = ''
             bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, parseInt(selectedAuthorEl.value), DataOwner));
         });
     }
@@ -253,6 +255,7 @@ function AssignList(DataOwner: string) {
         ShowAssignedLists();
         ShowListsList();
         setDirty();
+        filterListsEl.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, parseInt(selectedListEl.value), DataOwner));
     });
 }

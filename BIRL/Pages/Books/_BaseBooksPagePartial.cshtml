@@ -12,7 +12,7 @@
 
 <div>
     <form method="post" id="formBook" autocomplete="off" style="width:100%; overflow:hidden;">
-        <button hidden type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
+        <button hidden id="btnDefault" type=submit onclick="return false;"></button> @* Disable Enter to submit on form *@
         <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
         <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
         <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
@@ -145,7 +145,7 @@
                                 <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
-                                        <span id="btnSearchAuthors" role="button" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></span>
+                                        <button type="button" id="btnSearchAuthors" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></button>
                                     </div>
                                     <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
                                 </td>

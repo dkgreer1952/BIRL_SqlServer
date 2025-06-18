@@ -102,37 +102,38 @@ if (isbn.value.trim() != '') {
 };
 
 authorPattern.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' || e.key === 'Tab') {
         ShowAuthorsList()
-        return false
+        e.preventDefault()
     }
 })
 
 listPattern.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedListId').focus()
-        return false
     }
-
+    else if (e.key === 'Tab') {
+        document.getElementById('SelectedListId').focus()
+        e.preventDefault()
+    }
 })
 
 genrePattern.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedGenreId').focus()
-        return false
+    }
+    else if (e.key === 'Tab') {
+        document.getElementById('SelectedGenreId').focus()
+        e.preventDefault()
     }
 
 })
 
 isbn.addEventListener("input", () => {
-    setDirty()
-
     btnSearchISBN.disabled = isbn.value.trim() != '' ? false : true
 })
 
 btnSearchISBN.addEventListener("click", () => {
-    notLeaving()
-
     // If no Title has yet been entered,
     // put a placeholder in the Title field to appease the Title Required client-side validation.
     // The search should return the proper Title and replace the placeholder.
@@ -396,10 +397,9 @@ function ShowAuthorsList() {
         return response.text()
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
-        document.getElementById('SelectedAuthorId').focus()
-
-        const authorsList = document.getElementById('SelectedAuthorId')
+        const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
         authorsList.addEventListener('change', () => AssignAuthor(authorsList.dataset.owner))
+        authorsList.focus()
     });
 }
 

@@ -102,7 +102,10 @@ if (isbn.value.trim() != '') {
 };
 
 authorPattern.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === 'Tab') {
+    if (e.key === 'Enter') {
+        ShowAuthorsList()
+    }
+    else if (e.key === 'Tab' && !e.shiftKey) {
         ShowAuthorsList()
         e.preventDefault()
     }
@@ -112,21 +115,12 @@ listPattern.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedListId').focus()
     }
-    else if (e.key === 'Tab') {
-        document.getElementById('SelectedListId').focus()
-        e.preventDefault()
-    }
 })
 
 genrePattern.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedGenreId').focus()
     }
-    else if (e.key === 'Tab') {
-        document.getElementById('SelectedGenreId').focus()
-        e.preventDefault()
-    }
-
 })
 
 isbn.addEventListener("input", () => {

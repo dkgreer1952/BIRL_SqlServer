@@ -20,6 +20,10 @@ const genrePattern = document.getElementById('filtergenres') as HTMLInputElement
 const token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value
 const assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement
 
+const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
+const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
+const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
+
 const filterListsEl = document.getElementById("filterlists") as HTMLInputElement
 const filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement
 
@@ -151,7 +155,6 @@ radios.forEach(radio => {
 
 btnSearchAuthors.addEventListener('click', ShowAuthorsList)
 
-
 //end listeners
 function setAssignedListsHeight() {
     const theTable = document.getElementById('tblBookList') as HTMLTableElement
@@ -163,12 +166,10 @@ function setAssignedListsHeight() {
     }
 }
 
-function AssignAuthor(DataOwner: string) {
-    const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
-    const selectedAuthorEl = document.getElementById('SelectedAuthorId') as HTMLInputElement
+function AssignAuthor(AuthorId: number, DataOwner: string) {
 
     try {
-        fetch(`/api/books/addauthor/${selectedAuthorEl.value}/${DataOwner}`, {
+        fetch(`/api/books/addauthor/${AuthorId}/${DataOwner}`, {
             method: 'put',
             headers: {
                 "Content-type": "application/json",
@@ -185,7 +186,7 @@ function AssignAuthor(DataOwner: string) {
             ShowAuthorsList();
             setDirty();
             authorPattern.value = ''
-            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, parseInt(selectedAuthorEl.value), DataOwner));
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, DataOwner))
         });
     }
     catch (error) {
@@ -194,7 +195,6 @@ function AssignAuthor(DataOwner: string) {
 }
 
 function UnassignAuthor(id: number, DataOwner: string) {
-    const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
 
     fetch(`/api/books/removeauthor/${id}/${DataOwner}`, {
         method: 'delete',
@@ -209,12 +209,11 @@ function UnassignAuthor(id: number, DataOwner: string) {
         ShowAssignedAuthors();
         ShowAuthorsList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, DataOwner));
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, DataOwner))
     });
 }
 
 function RefreshAuthors(action: string) {
-    const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
 
     fetch('/api/books/refreshauthors', {
         method: 'post',
@@ -233,11 +232,9 @@ function RefreshAuthors(action: string) {
     });
 }
 
-function AssignList(DataOwner: string) {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
-    const selectedListEl = document.getElementById('SelectedListId') as HTMLInputElement
+function AssignList(ListId: number, DataOwner: string) {
 
-    fetch(`/api/books/addlist/${selectedListEl.value}/${DataOwner}`, {
+    fetch(`/api/books/addlist/${ListId}/${DataOwner}`, {
         method: 'put',
         headers: {
             "Content-type": "application/json",
@@ -251,12 +248,11 @@ function AssignList(DataOwner: string) {
         ShowListsList();
         setDirty();
         filterListsEl.value = ''
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, parseInt(selectedListEl.value), DataOwner));
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, DataOwner))
     });
 }
 
 function UnassignList(id: number, DataOwner: string) {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
 
     fetch(`/api/books/removelist/${id}/${DataOwner}`, {
         method: 'delete',
@@ -271,12 +267,11 @@ function UnassignList(id: number, DataOwner: string) {
         ShowAssignedLists();
         ShowListsList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, DataOwner));
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, DataOwner))
     });
 }
 
 function RankChanged(value: string, listid: number, DataOwner: string) {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
     let rank = parseInt(value)
 
     if (isNaN(rank)) {
@@ -297,7 +292,6 @@ function RankChanged(value: string, listid: number, DataOwner: string) {
 }
 
 function RefreshLists(action: string) {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
 
     fetch('/api/books/refreshlists', {
         method: 'post',
@@ -316,11 +310,9 @@ function RefreshLists(action: string) {
     });
 }
 
-function AssignGenre(DataOwner: string) {
-    const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
-    const selectedGenreEl = document.getElementById('SelectedGenreId') as HTMLInputElement
+function AssignGenre(GenreId: number, DataOwner: string) {
 
-    fetch(`/api/books/addgenre/${selectedGenreEl.value}/${DataOwner}`, {
+    fetch(`/api/books/addgenre/${GenreId}/${DataOwner}`, {
         method: 'put',
         headers: {
             "Content-type": "application/json",
@@ -334,12 +326,11 @@ function AssignGenre(DataOwner: string) {
         ShowGenresList();
         setDirty();
         filterGenresEl.value = '';
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, parseInt(selectedGenreEl.value), DataOwner));
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, DataOwner))
     });
 }
 
 function UnassignGenre(id: number, DataOwner: string) {
-    const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
 
     fetch(`/api/books/removegenre/${id}/${DataOwner}`, {
         method: 'delete',
@@ -354,12 +345,11 @@ function UnassignGenre(id: number, DataOwner: string) {
         ShowAssignedGenres();
         ShowGenresList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, DataOwner));
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, DataOwner))
     });
 }
 
 function RefreshGenres(action: string) {
-    const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
 
     fetch('/api/books/refreshgenres', {
         method: 'post',
@@ -378,7 +368,6 @@ function RefreshGenres(action: string) {
     });
 }
 function ShowAuthorsList() {
-    const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
 
     fetch(`?handler=AuthorsPartial&authorPattern=${authorPattern.value}`, {
         method: 'post',
@@ -392,13 +381,12 @@ function ShowAuthorsList() {
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
-        authorsList.addEventListener('change', () => AssignAuthor(authorsList.dataset.owner))
+        authorsList.addEventListener('change', () => AssignAuthor(parseInt(authorsList.value), authorsList.dataset.owner))
         authorsList.focus()
     });
 }
 
 function ShowAssignedAuthors() {
-    const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
 
     fetch('?handler=AssignedAuthorsPartial', {
         method: 'post',
@@ -416,7 +404,6 @@ function ShowAssignedAuthors() {
 }
 
 function ShowListsList() {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
 
     fetch('?handler=ListsPartial', {
         method: 'post',
@@ -429,14 +416,13 @@ function ShowListsList() {
         return response.text()
     }).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
-        const listsList = document.getElementById('SelectedListId');
-        listsList.addEventListener('change', () => AssignList(listsList.dataset.owner))
+        const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
+        listsList.addEventListener('change', () => AssignList(parseInt(listsList.value), listsList.dataset.owner))
         listsList.addEventListener('focus', filterLists)
     });
 }
 
 function ShowAssignedLists(SortCol?: string, SortDir?: string) {
-    const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
 
     fetch(`?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`, {
         method: 'post',
@@ -484,7 +470,6 @@ function SortAssignedLists(Col: string) {
 }
 
 function ShowGenresList() {
-    const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
 
     fetch('?handler=GenresPartial', {
         method: 'post',
@@ -497,15 +482,14 @@ function ShowGenresList() {
         return response.text()
     }).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
-        const genresList = document.getElementById('SelectedGenreId');
-        genresList.addEventListener('change', () => AssignGenre(genresList.dataset.owner))
+        const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
+        genresList.addEventListener('change', () => AssignGenre(parseInt(genresList.value), genresList.dataset.owner))
         genresList.addEventListener('focus', filterGenres)
 
     });
 }
 
 function ShowAssignedGenres() {
-    const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
 
     fetch('?handler=AssignedGenresPartial', {
         method: 'post',

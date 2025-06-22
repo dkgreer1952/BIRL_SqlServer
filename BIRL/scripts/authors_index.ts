@@ -1,4 +1,8 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype } from "./globals.js"
+
+declare global {
+    function displayBusyIndicator(): void
+}
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
@@ -14,6 +18,16 @@ const authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElem
 const form = document.getElementById('theForm') as HTMLFormElement
 authorFilterEl.addEventListener("change", () => {
     form.submit()
+})
+
+const btnSearchIn = document.querySelectorAll('button.dropdown-item') as NodeListOf<HTMLButtonElement>
+btnSearchIn.forEach(btn => {
+    btn.addEventListener('click', displayBusyIndicator)
+})
+
+const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
+btnWikis.forEach(btnWiki => {
+    btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
 })
 
 bcDataChanged.onmessage = (messageEvent) => {
@@ -83,7 +97,7 @@ function AddAuthor(id: number, owner: string) {
     fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
         method: 'post',
         headers: {
-            "Content-type": "application/json",
+            "Content-type": jsontype,
             "RequestVerificationToken": token
         }
     }).then((response) => {
@@ -127,7 +141,7 @@ function UpdateAuthor(id: number, owner: string) {
     fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
         method: 'post',
         headers: {
-            "Content-type": "application/json",
+            "Content-type": jsontype,
             "RequestVerificationToken": token
         }
     }).then((response) => {

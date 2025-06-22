@@ -17,11 +17,11 @@
 <td>
     @if (!string.IsNullOrEmpty(Model.Description))
     {
-        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@Model.FirstAuthorName`);" data-bs-title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
+        <span class="link-span" data-authorname="@Model.FirstAuthorName" data-bs-title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
     }
     else
     {
-        <span class="link-span" onclick="GoodReads(`@Model.Title`, `@Model.FirstAuthorName`);" title="Look up on Goodreads">@Model.Title</span>
+        <span class="link-span" data-authorname="@Model.FirstAuthorName" title="Look up on Goodreads">@Model.Title</span>
     }
 </td>
 <td>
@@ -31,7 +31,7 @@
         dBook["AuthorID"] = author.AuthorID.ToString();
         dBook["Genreid"] = "";
         <div data-authorid="@author.AuthorID" class="clearfix">
-            <button type="button" class="btn-wiki float-end" onclick="WikiName(`@author.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+            <button type="button" class="btn-wiki float-end" data-authorid="@author.AuthorName" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorName</a>
         </div>
     }

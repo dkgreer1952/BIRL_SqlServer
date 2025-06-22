@@ -6,6 +6,8 @@ export { };
 declare global {
     function GetToast(element: any): any
     function GetTooltip(element: any): any
+    function WikiName(AuthorName: string): void
+    function GoodReads(title: string, AuthorName: string): void
 }
 
 const searchEl = document.getElementById('Search') as HTMLInputElement
@@ -68,12 +70,27 @@ const appendAlert = (message: string, type: string) => {
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
 
+    const btnSearchIn = document.querySelectorAll('button.dropdown-item') as NodeListOf<HTMLButtonElement>
+    btnSearchIn.forEach(btn => {
+        btn.addEventListener('click', displayBusyIndicator)
+    })
+
     const btnSql = document.getElementById('btnSql')
     btnSql.addEventListener('click', () => appendAlert(btnSql.dataset.sqlinfo, 'info'))
 
     const btnFilters = document.querySelectorAll(`button[data-filter]`) as NodeListOf<HTMLButtonElement>
     btnFilters.forEach(btn => {
         btn.addEventListener('click', BookFilterChanged)
+    })
+
+    const bookTitles = document.querySelectorAll('span.link-span') as NodeListOf<HTMLSpanElement>
+    bookTitles.forEach(bookTitle => {
+        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
+    })
+
+    const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
+    btnWikis.forEach(btnWiki => {
+        btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
     })
 });
 
@@ -136,7 +153,8 @@ function UpdateAuthor(id: number, owner: string) {
             let authorAnchor = author.querySelector('a')
             authorAnchor.textContent = name
             let authorWiki = author.querySelector('button')
-            authorWiki.setAttribute('onclick', `WikiName('${name}')`)
+            authorWiki.dataset.author = name
+            authorWiki.addEventListener('click', () => WikiName(name))
         })
     });
 }
@@ -173,6 +191,12 @@ function AddBook(id: number, owner: string) {
                         return response.text()
                     }).then((html) => {
                         theRow.innerHTML = html;
+                        const bookTitle = theRow.querySelector('span') as HTMLSpanElement
+                        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
+                        const btnWikis = theRow.querySelectorAll('button') as NodeListOf<HTMLButtonElement>
+                        btnWikis.forEach(btnWiki => {
+                            btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
+                        })
                         const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)
@@ -203,6 +227,12 @@ function UpdateBook(id: number, owner: string) {
                         return response.text()
                     }).then((html) => {
                         theRow.innerHTML = html;
+                        const bookTitle = theRow.querySelector('span') as HTMLSpanElement
+                        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
+                        const btnWikis = theRow.querySelectorAll('button') as NodeListOf<HTMLButtonElement>
+                        btnWikis.forEach(btnWiki => {
+                            btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
+                        })
                         const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)

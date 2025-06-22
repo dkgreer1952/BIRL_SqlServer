@@ -141,12 +141,12 @@
                             <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control" style="flex: 0 200px;" /><input type="hidden" />
                             <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn="" onclick="displayBusyIndicator();">Search</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorID</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.AuthorName</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Born</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Died</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description onclick="displayBusyIndicator();">@AuthorsModel.SearchCol.Description</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID>@AuthorsModel.SearchCol.AuthorID</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName>@AuthorsModel.SearchCol.AuthorName</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born>@AuthorsModel.SearchCol.Born</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died>@AuthorsModel.SearchCol.Died</button>
+                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description>@AuthorsModel.SearchCol.Description</button>
                             </div>
                         </div>
                     </td>

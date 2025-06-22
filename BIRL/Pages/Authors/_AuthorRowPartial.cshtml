@@ -14,7 +14,7 @@
 </td>
 <td>
     <div class="clearfix">
-        <button type="button" class="btn-wiki float-end" onclick="WikiName(`@Model.AuthorName`);" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
+        <button type="button" class="btn-wiki float-end" data-author="@Model.AuthorName" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
         @Model.AuthorName
         @if (!string.IsNullOrEmpty(Model.Aka))
         {

@@ -169,12 +169,12 @@
                             <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" />
                             <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <button class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">Search</button>
-                                <button class="dropdown-item" asp-page-handler="Search" onclick="displayBusyIndicator();">BookId</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title" onclick="displayBusyIndicator();">Title</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author" onclick="displayBusyIndicator();">Author</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate" onclick="displayBusyIndicator();">ModDate</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate" onclick="displayBusyIndicator();">CreateDate</button>
+                                <button class="dropdown-item" asp-page-handler="Search">Search</button>
+                                <button class="dropdown-item" asp-page-handler="Search">BookId</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
+                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
                             </div>
                         </div>
                         <span asp-validation-for="Search"></span>
@@ -267,7 +267,7 @@
                 <tr>
                     <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@book.BookId</a></td>
                     <td>
-                        <span class="link-span" onclick="GoodReads(`@book.Title`, `@book.FirstAuthorName`);" title="Look up on Goodreads">@book.Title</span>
+                        <span class="link-span" data-authorname="@book.FirstAuthorName" title="Look up on Goodreads">@book.Title</span>
                     </td>
                     <td class="hide-sm">
                         @foreach (var author in book.Authors)
@@ -312,6 +312,16 @@
     <script>
 
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
+
+        const btnSearchIn = document.querySelectorAll('button.dropdown-item')
+        btnSearchIn.forEach(btn => {
+            btn.addEventListener('click', displayBusyIndicator)
+        })
+
+        const bookTitles = document.querySelectorAll('span.link-span')
+        bookTitles.forEach(bookTitle => {
+            bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
+        })
 
         function AllListsChanged() {
             if (document.getElementById('chkAllLists').checked) {

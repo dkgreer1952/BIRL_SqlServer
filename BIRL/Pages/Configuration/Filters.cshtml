@@ -72,9 +72,9 @@
             <partial name="_BasePagePartial" />
             <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
             <div class="float-start">
-                <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="notLeaving();" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+                <button type="submit" id="btnConfigSave" asp-page-handler="Save" class="btn btn-primary btn-sm btn-save rounded">Save</button>
                 <button type="button" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddGroup" onclick="notLeaving();" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
+                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddGroup" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
             </div>
             @if (User.IsInRole(Constants.AdministratorsRole))
             {
@@ -129,11 +129,11 @@
                                         @if (Model.Groups[g].GroupId == 1)
                                         {
                                             <div class="float-end">
-                                                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId onclick="notLeaving();" title="Add Filter"><i class="fa-solid fa-filter"></i></button>
+                                                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId title="Add Filter"><i class="fa-solid fa-filter"></i></button>
                                             </div>
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-50 mb-2">
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
-                                                <input asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
+                                                <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
                                                 <span asp-validation-for="@Model.Groups[g].GroupName"></span>
                                             </div>
 
@@ -142,22 +142,22 @@
                                         {
                                             string visibleClass = Model.Groups[g].GroupId == Model.currentBookFilter?.GroupId ? "invisible" : string.Empty;
                                             <div class="float-end">
-                                                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId onclick="notLeaving();" title="Add Filter"><i class="fa-solid fa-filter"></i></button>
+                                                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId title="Add Filter"><i class="fa-solid fa-filter"></i></button>
                                                 <a class="@visibleClass" asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon"><use href="#trash"></use></svg></a>
                                             </div>
                                             <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
                                                 <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
-                                                <input asp-for="@Model.Groups[g].SortOrder" min="1" oninput="setDirty();" class="form-control rounded nospinner" style="flex:0 60px;">
+                                                <input asp-for="@Model.Groups[g].SortOrder" min="1" class="form-control rounded nospinner" style="flex:0 60px;">
                                                 <span asp-validation-for="@Model.Groups[g].SortOrder"></span>
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
                                                 @if (string.IsNullOrEmpty(@Model.Groups[g].GroupName))
                                                 {
-                                                    <input autofocus asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
-                                                    <button type="submit" class="border-0 bg-transparent text-success" onclick="notLeaving()" asp-page-handler="Refresh" title="Add Group"><i class="fa-solid fa-check fa-2x"></i></button>
+                                                    <input autofocus asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
+                                                    <button type="submit" class="border-0 bg-transparent text-success" asp-page-handler="Refresh" title="Add Group"><i class="fa-solid fa-check fa-2x"></i></button>
                                                 }
                                                 else
                                                 {
-                                                    <input asp-for="@Model.Groups[g].GroupName" oninput="setDirty();" class="form-control rounded" style="flex:0 200px;">
+                                                    <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
                                                 }
                                                 <span asp-validation-for="@Model.Groups[g].GroupName"></span>
                                             </div>
@@ -194,36 +194,36 @@
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId">
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].ModDate" />
                                                         <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].CreateDate" />
-                                                        <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" aria-label="@selectLabel" onchange="setDirty();" class="form-select form-select-sm @visibleClass"></select></td>
+                                                        <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" aria-label="@selectLabel" class="form-select form-select-sm @visibleClass"></select></td>
                                                         <td>
-                                                            <input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" aria-label="@sortLabel" min="1" class="form-control form-control-sm rounded nospinner">
+                                                            <input asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" aria-label="@sortLabel" min="1" class="form-control form-control-sm rounded nospinner">
                                                             <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].SortOrder"></span>
                                                         </td>
                                                         <td>
                                                             @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Description))
                                                             {
-                                                                <input autofocus oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" aria-label="@descLabel" class="form-control form-control-sm rounded" />
+                                                                <input autofocus asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" aria-label="@descLabel" class="form-control form-control-sm rounded" />
                                                             }
                                                             else
                                                             {
-                                                                <input oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" class="form-control form-control-sm rounded" />
+                                                                <input asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" class="form-control form-control-sm rounded" />
                                                             }
                                                             <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Description"></span>
                                                         </td>
                                                         <td>
                                                             @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Query))
                                                             {
-                                                                <textarea autofocus oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
+                                                                <textarea autofocus asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
                                                             }
                                                             else
                                                             {
-                                                                <textarea oninput="setDirty();" asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
+                                                                <textarea asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
                                                             }
                                                             <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query"></span>
                                                         </td>
                                                         <td class="align-middle">
-                                                            <button type="submit" class="btn-trash ms-1 @visibleClass" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter" onclick="notLeaving();"><svg class="icon"><use href="#trash"></use></svg></button>
-                                                            <button type="button" class="border-0 bg-transparent" onclick="copyToClipboard(@g,@f)" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
+                                                            <button type="submit" class="btn-trash ms-1 @visibleClass" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter"><svg class="icon"><use href="#trash"></use></svg></button>
+                                                            <button type="button" class="border-0 bg-transparent" data-group="@g" data-filter="@f" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
                                                         </td>
                                                     </tr>
                                                 }
@@ -266,13 +266,28 @@
             }
         }
 
+        const submitBtns = document.querySelectorAll(`button[type="submit"]`)
+        submitBtns.forEach(btn => {
+            btn.addEventListener('click', notLeaving)
+        })
+
+        const btnCopy = document.querySelectorAll(`[data-group]`)
+        btnCopy.forEach(btn => {
+            btn.addEventListener('click', () => copyToClipboard(btn.dataset.group, btn.dataset.filter))
+        })
+
+        const inputEls = document.querySelectorAll('input, textarea, select')
+        inputEls.forEach(input => {
+            input.addEventListener("change", setDirty)
+        })
+
         function copyToClipboard(GroupId, QueryId) {
 
-            let id = `Groups_${GroupId}__LstFilterEx_${QueryId}__Query`
+            const id = `Groups_${GroupId}__LstFilterEx_${QueryId}__Query`
 
             const elem = document.getElementById(id)
 
-            if (elem) {
+            if (elem != null) {
                 navigator.clipboard.writeText(elem.value)
 
                 const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))

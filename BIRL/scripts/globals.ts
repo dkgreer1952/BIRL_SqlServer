@@ -1,4 +1,5 @@
 ﻿const broadcastChannel = 'DataChanged'
+const jsontype = 'application/json'
 
 enum dataItems {
     DataOwner = "DataOwner",
@@ -33,4 +34,4 @@ enum dataActions {
     Deleted = "Deleted"
 }
 
-export { broadcastChannel, BIRLMessage, dataItems, dataActions }
+export { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype }

@@ -273,7 +273,7 @@ function RankChanged(value: string, listid: number) {
     let url = `/api/books/rankchanged/${listid}/${ownerId}`
     const rank = parseInt(value)
 
-    if (!isNaN(rank)) {
+    if (!isNaN(rank) && rank > 0) {
         url += `/${rank}`
     }
 

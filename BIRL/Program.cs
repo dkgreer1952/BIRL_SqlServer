@@ -192,7 +192,7 @@ bookGrp.MapDelete("/removelist/{id:min(1)}/{DataOwner}", (int id, string DataOwn
 });
 
 //Called from _BaseBooksPageScriptsPartial during List rank change
-bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:int?}", (int id, string Ownerid, int? rank, [FromBody] List<Booklist> AssignedLists) =>
+bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:min(1)?}", (int id, string Ownerid, int? rank, [FromBody] List<Booklist> AssignedLists) =>
 {
     if (AssignedLists.Find(l => l.Listid == id && l.Ownerid == Ownerid) is Booklist theList)
     {

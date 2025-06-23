@@ -82,8 +82,10 @@ function AddAssignedListListeners() {
     const rankEls = document.querySelectorAll(`[data-ranklist]`) as NodeListOf<HTMLInputElement>
     rankEls.forEach(rankEl => {
         rankEl.addEventListener("change", () => {
-            setDirty()
-            RankChanged(rankEl.value, parseInt(rankEl.dataset.ranklist))
+            if (rankEl.reportValidity()) {
+                setDirty()
+                RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
+            }
         })
     })
 
@@ -269,11 +271,10 @@ function UnassignList(id: number) {
     });
 }
 
-function RankChanged(value: string, listid: number) {
+function RankChanged(rank: number, listid: number) {
     let url = `/api/books/rankchanged/${listid}/${ownerId}`
-    const rank = parseInt(value)
 
-    if (!isNaN(rank) && rank > 0) {
+    if (!isNaN(rank)) {
         url += `/${rank}`
     }
 

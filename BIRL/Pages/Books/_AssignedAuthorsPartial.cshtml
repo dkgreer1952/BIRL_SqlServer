@@ -17,7 +17,7 @@
                 <td style="width:90%;">
                     <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].Name</a>
                 </td>
-                <td class="text-end"><button type="button" data-authorid="@Model[a].Id" data-owner="@Model[a].OwnerId" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel" ><svg class="icon"><use href="#trash"></use></svg></button></td>
+                <td class="text-end"><button type="button" data-authorid="@Model[a].Id" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel" ><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

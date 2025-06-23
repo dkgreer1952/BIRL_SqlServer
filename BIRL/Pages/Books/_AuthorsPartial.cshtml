@@ -1,5 +1,5 @@
 ﻿@using BIRL.Pages.Books
 @model BaseBooksPageModel
-<select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" data-owner="@Model.DataOwner" aria-label="Unassigned authors" tabindex="15" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
+<select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" aria-label="Unassigned authors" tabindex="15" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
     <option value=0>---</option>
 </select>

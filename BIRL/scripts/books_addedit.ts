@@ -11,6 +11,7 @@ declare global {
     function BeforeWeGo(): void
 }
 
+const ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value
 const isbn = document.getElementById('Book_Isbn') as HTMLInputElement
 const btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement
 const authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement
@@ -70,19 +71,19 @@ document.addEventListener("DOMContentLoaded", () => {
 function AddAssignedAuthorListeners() {
     const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
     authorBtns.forEach(btn => {
-        btn.addEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid), btn.dataset.owner))
+        btn.addEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid)))
     })
 }
 
 function AddAssignedListListeners() {
     const listBtns = document.querySelectorAll(`button[data-listid]`) as NodeListOf<HTMLButtonElement>
-    listBtns.forEach(btn => btn.addEventListener('click', () => UnassignList(parseInt(btn.dataset.listid), btn.dataset.owner)));
+    listBtns.forEach(btn => btn.addEventListener('click', () => UnassignList(parseInt(btn.dataset.listid))));
 
     const rankEls = document.querySelectorAll(`[data-ranklist]`) as NodeListOf<HTMLInputElement>
     rankEls.forEach(rankEl => {
         rankEl.addEventListener("change", () => {
             setDirty()
-            RankChanged(rankEl.value, parseInt(rankEl.dataset.ranklist), rankEl.dataset.owner)
+            RankChanged(rankEl.value, parseInt(rankEl.dataset.ranklist))
         })
     })
 
@@ -95,7 +96,7 @@ function AddAssignedListListeners() {
 
 function AddAssignedGenreListeners() {
     const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
-    genreBtns.forEach(btn => btn.addEventListener('click', () => UnassignGenre(parseInt(btn.dataset.genreid), btn.dataset.owner)));
+    genreBtns.forEach(btn => btn.addEventListener('click', () => UnassignGenre(parseInt(btn.dataset.genreid))));
 }
 
 if (isbn.value.trim() != '') {
@@ -163,10 +164,10 @@ function setAssignedListsHeight() {
     }
 }
 
-function AssignAuthor(AuthorId: number, DataOwner: string) {
+function AssignAuthor(AuthorId: number) {
 
     try {
-        fetch(`/api/books/addauthor/${AuthorId}/${DataOwner}`, {
+        fetch(`/api/books/addauthor/${AuthorId}/${ownerId}`, {
             method: 'put',
             headers: {
                 "Content-type": jsontype,
@@ -183,7 +184,7 @@ function AssignAuthor(AuthorId: number, DataOwner: string) {
             ShowAuthorsList();
             setDirty();
             authorPattern.value = ''
-            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, DataOwner))
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
         });
     }
     catch (error) {
@@ -191,9 +192,9 @@ function AssignAuthor(AuthorId: number, DataOwner: string) {
     }
 }
 
-function UnassignAuthor(id: number, DataOwner: string) {
+function UnassignAuthor(id: number) {
 
-    fetch(`/api/books/removeauthor/${id}/${DataOwner}`, {
+    fetch(`/api/books/removeauthor/${id}/${ownerId}`, {
         method: 'delete',
         headers: {
             "Content-type": jsontype,
@@ -206,7 +207,7 @@ function UnassignAuthor(id: number, DataOwner: string) {
         ShowAssignedAuthors();
         ShowAuthorsList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, DataOwner))
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
     });
 }
 
@@ -229,9 +230,9 @@ function RefreshAuthors(action: string) {
     });
 }
 
-function AssignList(ListId: number, DataOwner: string) {
+function AssignList(ListId: number) {
 
-    fetch(`/api/books/addlist/${ListId}/${DataOwner}`, {
+    fetch(`/api/books/addlist/${ListId}/${ownerId}`, {
         method: 'put',
         headers: {
             "Content-type": jsontype,
@@ -245,13 +246,13 @@ function AssignList(ListId: number, DataOwner: string) {
         ShowListsList();
         setDirty();
         filterListsEl.value = ''
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, DataOwner))
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, ownerId))
     });
 }
 
-function UnassignList(id: number, DataOwner: string) {
+function UnassignList(id: number) {
 
-    fetch(`/api/books/removelist/${id}/${DataOwner}`, {
+    fetch(`/api/books/removelist/${id}/${ownerId}`, {
         method: 'delete',
         headers: {
             "Content-type": jsontype,
@@ -264,12 +265,12 @@ function UnassignList(id: number, DataOwner: string) {
         ShowAssignedLists();
         ShowListsList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, DataOwner))
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
     });
 }
 
-function RankChanged(value: string, listid: number, DataOwner: string) {
-    let url = `/api/books/rankchanged/${listid}/${DataOwner}`
+function RankChanged(value: string, listid: number) {
+    let url = `/api/books/rankchanged/${listid}/${ownerId}`
     const rank = parseInt(value)
 
     if (!isNaN(rank)) {
@@ -308,9 +309,9 @@ function RefreshLists(action: string) {
     });
 }
 
-function AssignGenre(GenreId: number, DataOwner: string) {
+function AssignGenre(GenreId: number) {
 
-    fetch(`/api/books/addgenre/${GenreId}/${DataOwner}`, {
+    fetch(`/api/books/addgenre/${GenreId}/${ownerId}`, {
         method: 'put',
         headers: {
             "Content-type": jsontype,
@@ -324,13 +325,13 @@ function AssignGenre(GenreId: number, DataOwner: string) {
         ShowGenresList();
         setDirty();
         filterGenresEl.value = '';
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, DataOwner))
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, ownerId))
     });
 }
 
-function UnassignGenre(id: number, DataOwner: string) {
+function UnassignGenre(id: number) {
 
-    fetch(`/api/books/removegenre/${id}/${DataOwner}`, {
+    fetch(`/api/books/removegenre/${id}/${ownerId}`, {
         method: 'delete',
         headers: {
             "Content-type": jsontype,
@@ -343,7 +344,7 @@ function UnassignGenre(id: number, DataOwner: string) {
         ShowAssignedGenres();
         ShowGenresList();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, DataOwner))
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, ownerId))
     });
 }
 
@@ -379,7 +380,7 @@ function ShowAuthorsList() {
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
-        authorsList.addEventListener('change', () => AssignAuthor(parseInt(authorsList.value), authorsList.dataset.owner))
+        authorsList.addEventListener('change', () => AssignAuthor(parseInt(authorsList.value)))
         authorsList.focus()
     });
 }
@@ -415,7 +416,7 @@ function ShowListsList() {
     }).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
         const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
-        listsList.addEventListener('change', () => AssignList(parseInt(listsList.value), listsList.dataset.owner))
+        listsList.addEventListener('change', () => AssignList(parseInt(listsList.value)))
         listsList.addEventListener('focus', filterLists)
     });
 }
@@ -481,7 +482,7 @@ function ShowGenresList() {
     }).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
         const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
-        genresList.addEventListener('change', () => AssignGenre(parseInt(genresList.value), genresList.dataset.owner))
+        genresList.addEventListener('change', () => AssignGenre(parseInt(genresList.value)))
         genresList.addEventListener('focus', filterGenres)
 
     });

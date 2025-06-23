@@ -9,7 +9,7 @@
                 <td style="width:90%;">
                     @Model[i].GenreName
                 </td>
-                <td class="text-end"><button type="button" data-genreid="@Model[i].GenreId" data-owner="@Model[i].OwnerId" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre" ><svg class="icon"><use href="#trash"></use></svg></button></td>
+                <td class="text-end"><button type="button" data-genreid="@Model[i].GenreId" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre" ><svg class="icon"><use href="#trash"></use></svg></button></td>
             </tr>
         }
     }

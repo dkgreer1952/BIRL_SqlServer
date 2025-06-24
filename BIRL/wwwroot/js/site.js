@@ -62,6 +62,7 @@ function hideBusyIndicator() {
     document.querySelector('.loading').style.display = 'none'
 }
 function Cancel() {
+    Leaving = true
     window.close();
 };
 function saveLocal(key, item) {

@@ -82,8 +82,8 @@ function AddAssignedListListeners() {
     const rankEls = document.querySelectorAll(`[data-ranklist]`) as NodeListOf<HTMLInputElement>
     rankEls.forEach(rankEl => {
         rankEl.addEventListener("change", () => {
+            setDirty()
             if (rankEl.reportValidity()) {
-                setDirty()
                 RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
             }
         })
@@ -285,9 +285,17 @@ function RankChanged(rank: number, listid: number) {
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        return Promise.reject(response)
     }).then((data) => {
         assignedListsInput.value = data;
+    })
+        .catch((response) => {
+            //Likely constraint violation on the rank parameter. See comment on the rankchanged function in Program.cs  
+            console.log(response)
+            alert(`Call to url: ${response.url} failed`)
     });
 }
 

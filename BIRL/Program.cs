@@ -192,6 +192,7 @@ bookGrp.MapDelete("/removelist/{id:min(1)}/{DataOwner}", (int id, string DataOwn
 });
 
 //Called from _BaseBooksPageScriptsPartial during List rank change
+//Note: min(1) constraint on rank route parameter is a backstop to, and should match, min="1" constraint on the input in _AssignedListsPartial.cshtml
 bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:min(1)?}", (int id, string Ownerid, int? rank, [FromBody] List<Booklist> AssignedLists) =>
 {
     if (AssignedLists.Find(l => l.Listid == id && l.Ownerid == Ownerid) is Booklist theList)

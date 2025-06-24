@@ -65,6 +65,7 @@
 
 <div>
     <form method="post">
+        <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input hidden asp-for="currentBookFilter.GroupId" />
         <input hidden asp-for="currentBookFilter.FilterId" />

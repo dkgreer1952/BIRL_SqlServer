@@ -8,7 +8,7 @@ public class BCMessage
 {
     public string Item { get; set; }
     public string Action { get; set; }
-    public int Id { get; set; }
+    public int? Id { get; set; }
     public string Owner { get; set; }
     public string Message { get; set; }
 }

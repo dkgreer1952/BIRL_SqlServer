@@ -17,6 +17,7 @@
     </style>
 }
 <form method="post">
+    <button hidden disabled type=submit>Disable Enter to submit</button>
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />

@@ -94,27 +94,42 @@ function AddAuthor(id: number, owner: string) {
 
     let num = parseInt(numAuthors.textContent)
 
-    fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
+    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
+
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
             "RequestVerificationToken": token
         }
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((isVisible) => {
         if (isVisible) {
             const row = tbody.insertRow(0)
             row.id = `AuthorId${id}`
-            fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+            const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
+            fetch(url)
                 .then(response => {
-                    return response.text()
+                    if (response.ok) {
+                        return response.text()
+                    }
+                    throw new Error(`${url} failed with status code: ${response.status}`)
                 }).then((html) => {
                     row.innerHTML = html
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
                 });
             numAuthors.textContent = (++num).toString()
         }
-    })
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
 }
 
 function DeleteAuthor(id: number, owner: string) {
@@ -138,14 +153,19 @@ function UpdateAuthor(id: number, owner: string) {
     let minBooks = minBooksEl.value
     let maxBooks = maxBooksEl.value
 
-    fetch(`?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`, {
+    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}` 
+
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
             "RequestVerificationToken": token
         }
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
@@ -153,16 +173,26 @@ function UpdateAuthor(id: number, owner: string) {
                 row.id = rowid
                 numAuthors.textContent = (++num).toString()
             }
-            fetch(`?handler=AuthorRowPartial&id=${id}&owner=${owner}`)
+            const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
+            fetch(url)
                 .then(response => {
-                    return response.text()
+                    if (response.ok) {
+                        return response.text()
+                    }
+                    throw new Error(`${url} failed with status code: ${response.status}`)
                 }).then((html) => {
                     row.innerHTML = html
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
                 });
         }
         else {
             row.remove()
             numAuthors.textContent = (--num).toString()
         }
-    })
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
 }

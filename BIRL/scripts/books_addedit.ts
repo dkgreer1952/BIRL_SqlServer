@@ -167,81 +167,94 @@ function setAssignedListsHeight() {
 }
 
 function AssignAuthor(AuthorId: number) {
-
-    try {
-        fetch(`/api/books/addauthor/${AuthorId}/${ownerId}`, {
-            method: 'put',
-            headers: {
-                "Content-type": jsontype,
-            },
-            body: assignedAuthorsInput.value
-        }).then((response) => {
-            if (!response.ok) {
-                throw new Error(`AssignAuthor failed: ${response.status}`)
-            }
-            return response.json()
-        }).then((data) => {
-            assignedAuthorsInput.value = data;
-            ShowAssignedAuthors();
-            ShowAuthorsList();
-            setDirty();
-            authorPattern.value = ''
-            bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
-        });
-    }
-    catch (error) {
-        console.error(error.message)
-    }
-}
-
-function UnassignAuthor(id: number) {
-
-    fetch(`/api/books/removeauthor/${id}/${ownerId}`, {
-        method: 'delete',
+    const url = `/api/books/addauthor/${AuthorId}/${ownerId}`
+    fetch(url, {
+        method: 'put',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
     }).then((response) => {
+        if (!response.ok) {
+            throw new Error(`AssignAuthor failed: ${response.status}`)
+        }
         return response.json()
     }).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
         ShowAuthorsList();
         setDirty();
+        authorPattern.value = ''
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+}
+
+function UnassignAuthor(id: number) {
+    const url = `/api/books/removeauthor/${id}/${ownerId}`
+    fetch(url, {
+        method: 'delete',
+        headers: {
+            "Content-type": jsontype,
+        },
+        body: assignedAuthorsInput.value
+    }).then((response) => {
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
+    }).then((data) => {
+        assignedAuthorsInput.value = data;
+        ShowAssignedAuthors();
+        ShowAuthorsList();
+        setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function RefreshAuthors(action: string) {
-
-    fetch('/api/books/refreshauthors', {
+    const url = '/api/books/refreshauthors'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedAuthorsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedAuthors();
         }
         ShowAuthorsList();
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function AssignList(ListId: number) {
-
-    fetch(`/api/books/addlist/${ListId}/${ownerId}`, {
+    const url = `/api/books/addlist/${ListId}/${ownerId}`
+    fetch(url, {
         method: 'put',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
@@ -249,25 +262,34 @@ function AssignList(ListId: number) {
         setDirty();
         filterListsEl.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function UnassignList(id: number) {
-
-    fetch(`/api/books/removelist/${id}/${ownerId}`, {
+    const url = `/api/books/removelist/${id}/${ownerId}`
+    fetch(url, {
         method: 'delete',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
         ShowListsList();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
@@ -288,46 +310,53 @@ function RankChanged(rank: number, listid: number) {
         if (response.ok) {
             return response.json()
         }
-        return Promise.reject(response)
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedListsInput.value = data;
-    })
-        .catch((response) => {
-            //Likely constraint violation on the rank parameter. See comment on the rankchanged function in Program.cs  
-            console.log(response)
-            alert(`Call to url: ${response.url} failed`)
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function RefreshLists(action: string) {
-
-    fetch('/api/books/refreshlists', {
+    const url = '/api/books/refreshlists'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedListsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedLists();
         }
         ShowListsList()
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function AssignGenre(GenreId: number) {
-
-    fetch(`/api/books/addgenre/${GenreId}/${ownerId}`, {
+    const url = `/api/books/addgenre/${GenreId}/${ownerId}`
+    fetch(url, {
         method: 'put',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
@@ -335,49 +364,64 @@ function AssignGenre(GenreId: number) {
         setDirty();
         filterGenresEl.value = '';
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function UnassignGenre(id: number) {
-
-    fetch(`/api/books/removegenre/${id}/${ownerId}`, {
+    const url = `/api/books/removegenre/${id}/${ownerId}`
+    fetch(url, {
         method: 'delete',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
         ShowGenresList();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, ownerId))
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function RefreshGenres(action: string) {
-
-    fetch('/api/books/refreshgenres', {
+    const url = '/api/books/refreshgenres'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
     }).then((response) => {
-        return response.json()
+        if (response.ok) {
+            return response.json()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((data) => {
         assignedGenresInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedGenres();
         }
         ShowGenresList();
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 function ShowAuthorsList() {
-
-    fetch(`?handler=AuthorsPartial&authorPattern=${authorPattern.value}`, {
+    const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -385,18 +429,24 @@ function ShowAuthorsList() {
         },
         body: assignedAuthorsInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
         authorsList.addEventListener('change', () => AssignAuthor(parseInt(authorsList.value)))
         authorsList.focus()
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function ShowAssignedAuthors() {
-
-    fetch('?handler=AssignedAuthorsPartial', {
+    const url = '?handler=AssignedAuthorsPartial'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -404,16 +454,22 @@ function ShowAssignedAuthors() {
         },
         body: assignedAuthorsInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('assignedAuthors_placeholder').innerHTML = html
         AddAssignedAuthorListeners()
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function ShowListsList() {
-
-    fetch('?handler=ListsPartial', {
+    const url = '?handler=ListsPartial'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -421,18 +477,24 @@ function ShowListsList() {
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
         const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
         listsList.addEventListener('change', () => AssignList(parseInt(listsList.value)))
         listsList.addEventListener('focus', filterLists)
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function ShowAssignedLists(SortCol?: string, SortDir?: string) {
-
-    fetch(`?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`, {
+    const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -440,7 +502,10 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         },
         body: assignedListsInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('assignedLists_placeholder').innerHTML = html
         if (SortCol == 'Date') {
@@ -458,6 +523,9 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
 
         AddAssignedListListeners()
         ActivateTooltips()
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
@@ -478,8 +546,8 @@ function SortAssignedLists(Col: string) {
 }
 
 function ShowGenresList() {
-
-    fetch('?handler=GenresPartial', {
+    const url = '?handler=GenresPartial'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -487,19 +555,25 @@ function ShowGenresList() {
         },
         body: assignedGenresInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
         const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
         genresList.addEventListener('change', () => AssignGenre(parseInt(genresList.value)))
         genresList.addEventListener('focus', filterGenres)
 
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function ShowAssignedGenres() {
-
-    fetch('?handler=AssignedGenresPartial', {
+    const url = '?handler=AssignedGenresPartial'
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -507,10 +581,16 @@ function ShowAssignedGenres() {
         },
         body: assignedGenresInput.value
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((html) => {
         document.getElementById('assignedGenres_placeholder').innerHTML = html
         AddAssignedGenreListeners()
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 

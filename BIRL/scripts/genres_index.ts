@@ -13,14 +13,22 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                let url
                 rows.forEach(row => {
-                    fetch(`/api/genres/updatebooks/${row.dataset.updatebooks}/${data.owner}`, {
+                    url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${data.owner}`
+                    fetch(url, {
                         method: 'get',
                     }).then((response) => {
-                        return response.json();
+                        if (response.ok) {
+                            return response.json();
+                        }
+                        throw new Error(`${url} failed with status code: ${response.status}`)
                     }).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
                     });
                 });
             }
@@ -55,22 +63,36 @@ function AddGenre(id: number, owner: string) {
     let num = parseInt(numGenres.textContent);
     const row = tbody.insertRow(0);
     row.id = `GenreId${id}`;
-    fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
+    const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
+    fetch(url)
         .then(response => {
-            return response.text();
+            if (response.ok) {
+                return response.text();
+            }
+            throw new Error(`${url} failed with status code: ${response.status}`)
         }).then((html) => {
             row.innerHTML = html;
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
         });
     numGenres.textContent = (++num).toString();
 }
 function UpdateGenre(id: number, owner: string) {
     const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
+    const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
-        fetch(`?handler=GenreRowPartial&id=${id}&owner=${owner}`)
+        fetch(url)
             .then(response => {
-                return response.text();
+                if (response.ok) {
+                    return response.text();
+                }
+                throw new Error(`${url} failed with status code: ${response.status}`)
             }).then((html) => {
                 row.innerHTML = html;
+            }).catch((error) => {
+                console.error(error)
+                alert(error)
             });
     }
 }

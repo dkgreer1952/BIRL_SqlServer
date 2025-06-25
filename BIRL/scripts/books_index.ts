@@ -136,17 +136,20 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
 }
 
-
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
     authors.forEach(author => author.remove())
 }
 
 function UpdateAuthor(id: number, owner: string) {
-    fetch(`/api/books/authorname/${id}/${owner}`, {
+    const url = `/api/books/authorname/${id}/${owner}`
+    fetch(url, {
         method: 'get',
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
@@ -156,6 +159,9 @@ function UpdateAuthor(id: number, owner: string) {
             authorWiki.dataset.author = name
             authorWiki.addEventListener('click', () => WikiName(name))
         })
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
@@ -165,30 +171,45 @@ function DeleteGenre(id: number) {
 }
 
 function UpdateGenre(id: number, owner: string) {
-    fetch(`/api/books/genrename/${id}/${owner}`, {
+    const url = `/api/books/genrename/${id}/${owner}`
+    fetch(url, {
         method: 'get',
     }).then((response) => {
-        return response.text()
+        if (response.ok) {
+            return response.text()
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((name) => {
         let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
         genres.forEach(genre => genre.textContent = name)
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }
 
 function AddBook(id: number, owner: string) {
+    const url = `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
     let rowid = `BookId${id}`
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
-    fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+    fetch(url)
         .then((response) => {
-            return response.json()
+            if (response.ok) {
+                return response.json()
+            }
+            throw new Error(`${url} failed with status code: ${response.status}`)
         }).then((IsVisible) => {
             if (IsVisible) {
                 const theRow = tblBooks.tBodies[0].insertRow(0)
                 theRow.id = rowid
-                fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`)
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
+                fetch(url)
                     .then(response => {
-                        return response.text()
+                        if (response.ok) {
+                            return response.text()
+                        }
+                        throw new Error(`${url} failed with status code: ${response.status}`)
                     }).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
@@ -201,20 +222,30 @@ function AddBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
                     });
                 btnSql.textContent = (++numbooks).toString()
             }
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
         });
 }
 
 function UpdateBook(id: number, owner: string) {
+    const url = `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
     const rowid = `BookId${id}`
     let theRow = document.getElementById(rowid)
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
-    fetch(`?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+    fetch(url)
         .then((response) => {
-            return response.json()
+            if (response.ok) {
+                return response.json()
+            }
+            throw new Error(`${url} failed with status code: ${response.status}`)
         }).then((IsVisible) => {
             if (IsVisible) {
                 if (theRow == null) {
@@ -222,9 +253,13 @@ function UpdateBook(id: number, owner: string) {
                     theRow.id = rowid
                     btnSql.textContent = (++numbooks).toString()
                 }
-                fetch(`?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`)
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
+                fetch(url)
                     .then(response => {
-                        return response.text()
+                        if (response.ok) {
+                            return response.text()
+                        }
+                        throw new Error(`${url} failed with status code: ${response.status}`)
                     }).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
@@ -237,12 +272,18 @@ function UpdateBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
                     });
             }
             else if (theRow != null) {
                 theRow.remove()
                 btnSql.textContent = (--numbooks).toString()
             }
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
         });
 }
 
@@ -258,12 +299,19 @@ function DeleteBook(id: number) {
 }
 
 function ShowHeaderRow(owner: string) {
+    const url = `?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
     if (modelvalsEl.dataset.columncounts == 'True') {
-        fetch(`?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`)
+        fetch(url)
             .then(response => {
-                return response.text()
+                if (response.ok) {
+                    return response.text()
+                }
+                throw new Error(`${url} failed with status code: ${response.status}`)
             }).then((html) => {
                 (document.getElementById('tblHeader') as HTMLTableElement).tHead.innerHTML = html
+            }).catch((error) => {
+                console.error(error)
+                alert(error)
             });
     }
 }

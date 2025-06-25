@@ -13,14 +13,22 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                let url
                 rows.forEach(row => {
-                    fetch(`/api/lists/updatebooks/${row.dataset.updatebooks}/${data.owner}`, {
+                    url = `/api/lists/updatebooks/${row.dataset.updatebooks}/${data.owner}`
+                    fetch(url, {
                         method: 'get',
                     }).then((response) => {
-                        return response.json();
+                        if (response.ok) {
+                            return response.json();
+                        }
+                        throw new Error(`${url} failed with status code: ${response.status}`)
                     }).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
                     });
                 });
             }
@@ -55,22 +63,36 @@ function AddBooklist(id: number, owner: string) {
     let num = parseInt(numLists.textContent);
     const row = tbody.insertRow(0);
     row.id = `ListID${id}`;
-    fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
+    const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
+    fetch(url)
         .then(response => {
-            return response.text();
+            if (response.ok) {
+                return response.text();
+            }
+            throw new Error(`${url} failed with status code: ${response.status}`)
         }).then((html) => {
             row.innerHTML = html;
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
         });
     numLists.textContent = (++num).toString();
 }
 function UpdateBooklist(id: number, owner: string) {
     const row = document.getElementById(`ListID${id}`) as HTMLTableRowElement;
+    const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
-        fetch(`?handler=BooklistRowPartial&id=${id}&owner=${owner}`)
+        fetch(url)
             .then(response => {
-                return response.text();
+                if (response.ok) {
+                    return response.text();
+                }
+                throw new Error(`${url} failed with status code: ${response.status}`)
             }).then((html) => {
                 row.innerHTML = html;
+            }).catch((error) => {
+                console.error(error)
+                alert(error)
             });
     }
 }

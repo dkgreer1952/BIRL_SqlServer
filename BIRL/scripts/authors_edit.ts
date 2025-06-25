@@ -31,11 +31,18 @@ function ShowNumBooks() {
     const theLink = document.getElementById('numBooks') as HTMLAnchorElement;
     const ownerEl = document.getElementById('Author_Ownerid') as HTMLInputElement;
     const authorEl = document.getElementById('Author_Authorid') as HTMLInputElement;
-    fetch(`/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`, {
+    const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
+    fetch(url, {
         method: 'get',
     }).then((response) => {
-        return response.text();
+        if (response.ok) {
+            return response.text();
+        }
+        throw new Error(`${url} failed with status code: ${response.status}`)
     }).then((numbooks) => {
         theLink.textContent = numbooks;
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
     });
 }

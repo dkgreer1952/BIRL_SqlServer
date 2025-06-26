@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype, FetchError } from "./globals.js"
 
 declare global {
     function displayBusyIndicator(): void
@@ -106,7 +106,7 @@ function AddAuthor(id: number, owner: string) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((isVisible) => {
         if (isVisible) {
             const row = tbody.insertRow(0)
@@ -117,7 +117,7 @@ function AddAuthor(id: number, owner: string) {
                     if (response.ok) {
                         return response.text()
                     }
-                    throw new Error(`${url} failed with status code: ${response.status}`)
+                    return Promise.reject(FetchError(url, response.status))
                 }).then((html) => {
                     row.innerHTML = html
                 }).catch((error) => {
@@ -165,7 +165,7 @@ function UpdateAuthor(id: number, owner: string) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
@@ -179,7 +179,7 @@ function UpdateAuthor(id: number, owner: string) {
                     if (response.ok) {
                         return response.text()
                     }
-                    throw new Error(`${url} failed with status code: ${response.status}`)
+                    return Promise.reject(FetchError(url, response.status))
                 }).then((html) => {
                     row.innerHTML = html
                 }).catch((error) => {

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
@@ -22,7 +22,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                         if (response.ok) {
                             return response.json();
                         }
-                        throw new Error(`${url} failed with status code: ${response.status}`)
+                        return Promise.reject(FetchError(url, response.status))
                     }).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
@@ -69,7 +69,7 @@ function AddBooklist(id: number, owner: string) {
             if (response.ok) {
                 return response.text();
             }
-            throw new Error(`${url} failed with status code: ${response.status}`)
+            return Promise.reject(FetchError(url, response.status))
         }).then((html) => {
             row.innerHTML = html;
         }).catch((error) => {
@@ -87,7 +87,7 @@ function UpdateBooklist(id: number, owner: string) {
                 if (response.ok) {
                     return response.text();
                 }
-                throw new Error(`${url} failed with status code: ${response.status}`)
+                return Promise.reject(FetchError(url, response.status))
             }).then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, jsontype } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, jsontype, FetchError } from "./globals.js";
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
@@ -175,10 +175,10 @@ function AssignAuthor(AuthorId: number) {
         },
         body: assignedAuthorsInput.value
     }).then((response) => {
-        if (!response.ok) {
-            throw new Error(`AssignAuthor failed: ${response.status}`)
+        if (response.ok) {
+            return response.json()
         }
-        return response.json()
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
@@ -204,7 +204,7 @@ function UnassignAuthor(id: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
@@ -229,7 +229,7 @@ function RefreshAuthors(action: string) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedAuthorsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -254,7 +254,7 @@ function AssignList(ListId: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
@@ -280,7 +280,7 @@ function UnassignList(id: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
@@ -310,7 +310,7 @@ function RankChanged(rank: number, listid: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedListsInput.value = data;
     }).catch((error) => {
@@ -331,7 +331,7 @@ function RefreshLists(action: string) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedListsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -356,7 +356,7 @@ function AssignGenre(GenreId: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
@@ -382,7 +382,7 @@ function UnassignGenre(id: number) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
@@ -407,7 +407,7 @@ function RefreshGenres(action: string) {
         if (response.ok) {
             return response.json()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((data) => {
         assignedGenresInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -432,7 +432,7 @@ function ShowAuthorsList() {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
@@ -457,7 +457,7 @@ function ShowAssignedAuthors() {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('assignedAuthors_placeholder').innerHTML = html
         AddAssignedAuthorListeners()
@@ -480,7 +480,7 @@ function ShowListsList() {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
         const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
@@ -505,7 +505,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('assignedLists_placeholder').innerHTML = html
         if (SortCol == 'Date') {
@@ -558,7 +558,7 @@ function ShowGenresList() {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
         const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
@@ -584,7 +584,7 @@ function ShowAssignedGenres() {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((html) => {
         document.getElementById('assignedGenres_placeholder').innerHTML = html
         AddAssignedGenreListeners()

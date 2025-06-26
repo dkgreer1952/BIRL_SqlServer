@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
@@ -38,7 +38,7 @@ function ShowNumBooks() {
         if (response.ok) {
             return response.text();
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((numbooks) => {
         theLink.textContent = numbooks;
     }).catch((error) => {

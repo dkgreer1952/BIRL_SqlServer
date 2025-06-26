@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, FetchError } from "./globals.js";
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 export { };
 
@@ -149,7 +149,7 @@ function UpdateAuthor(id: number, owner: string) {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
@@ -178,7 +178,7 @@ function UpdateGenre(id: number, owner: string) {
         if (response.ok) {
             return response.text()
         }
-        throw new Error(`${url} failed with status code: ${response.status}`)
+        return Promise.reject(FetchError(url, response.status))
     }).then((name) => {
         let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
         genres.forEach(genre => genre.textContent = name)
@@ -198,7 +198,7 @@ function AddBook(id: number, owner: string) {
             if (response.ok) {
                 return response.json()
             }
-            throw new Error(`${url} failed with status code: ${response.status}`)
+            return Promise.reject(FetchError(url, response.status))
         }).then((IsVisible) => {
             if (IsVisible) {
                 const theRow = tblBooks.tBodies[0].insertRow(0)
@@ -209,7 +209,7 @@ function AddBook(id: number, owner: string) {
                         if (response.ok) {
                             return response.text()
                         }
-                        throw new Error(`${url} failed with status code: ${response.status}`)
+                        return Promise.reject(FetchError(url, response.status))
                     }).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
@@ -245,7 +245,7 @@ function UpdateBook(id: number, owner: string) {
             if (response.ok) {
                 return response.json()
             }
-            throw new Error(`${url} failed with status code: ${response.status}`)
+            return Promise.reject(FetchError(url, response.status))
         }).then((IsVisible) => {
             if (IsVisible) {
                 if (theRow == null) {
@@ -259,7 +259,7 @@ function UpdateBook(id: number, owner: string) {
                         if (response.ok) {
                             return response.text()
                         }
-                        throw new Error(`${url} failed with status code: ${response.status}`)
+                        return Promise.reject(FetchError(url, response.status))
                     }).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
@@ -306,7 +306,7 @@ function ShowHeaderRow(owner: string) {
                 if (response.ok) {
                     return response.text()
                 }
-                throw new Error(`${url} failed with status code: ${response.status}`)
+                return Promise.reject(FetchError(url, response.status))
             }).then((html) => {
                 (document.getElementById('tblHeader') as HTMLTableElement).tHead.innerHTML = html
             }).catch((error) => {

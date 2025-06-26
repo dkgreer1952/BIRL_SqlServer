@@ -18,12 +18,8 @@ bcDataChanged.onmessage = (messageEvent) => {
                     url = `/api/lists/updatebooks/${row.dataset.updatebooks}/${data.owner}`
                     fetch(url, {
                         method: 'get',
-                    }).then((response) => {
-                        if (response.ok) {
-                            return response.json();
-                        }
-                        return Promise.reject(FetchError(url, response.status))
-                    }).then((numbooks) => {
+                    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                    ).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
                     }).catch((error) => {
@@ -65,12 +61,8 @@ function AddBooklist(id: number, owner: string) {
     row.id = `ListID${id}`;
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     fetch(url)
-        .then(response => {
-            if (response.ok) {
-                return response.text();
-            }
-            return Promise.reject(FetchError(url, response.status))
-        }).then((html) => {
+        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        ).then((html) => {
             row.innerHTML = html;
         }).catch((error) => {
             console.error(error)
@@ -83,12 +75,8 @@ function UpdateBooklist(id: number, owner: string) {
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
         fetch(url)
-            .then(response => {
-                if (response.ok) {
-                    return response.text();
-                }
-                return Promise.reject(FetchError(url, response.status))
-            }).then((html) => {
+            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+            ).then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {
                 console.error(error)

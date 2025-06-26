@@ -37,12 +37,13 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                let url
                 rows.forEach(row => {
-                    fetch(`/api/authors/updatebooks/${row.dataset.updatebooks}/${data.owner}`, {
+                    url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${data.owner}`
+                    fetch(url, {
                         method: 'get',
-                    }).then((response) => {
-                        return response.json()
-                    }).then((numbooks) => {
+                    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                    ).then((numbooks) => {
                         let numauthors = parseInt(numAuthors.textContent)
                         let minBooks = parseInt(minBooksEl.value)
                         let maxBooks = parseInt(maxBooksEl.value)
@@ -55,6 +56,9 @@ bcDataChanged.onmessage = (messageEvent) => {
                             row.remove()
                             numAuthors.textContent = (--numauthors).toString()
                         }
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
                     });
                 })
             }
@@ -102,23 +106,15 @@ function AddAuthor(id: number, owner: string) {
             "Content-type": jsontype,
             "RequestVerificationToken": token
         }
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((isVisible) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((isVisible) => {
         if (isVisible) {
             const row = tbody.insertRow(0)
             row.id = `AuthorId${id}`
             const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
             fetch(url)
-                .then(response => {
-                    if (response.ok) {
-                        return response.text()
-                    }
-                    return Promise.reject(FetchError(url, response.status))
-                }).then((html) => {
+                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                ).then((html) => {
                     row.innerHTML = html
                 }).catch((error) => {
                     console.error(error)
@@ -153,7 +149,7 @@ function UpdateAuthor(id: number, owner: string) {
     let minBooks = minBooksEl.value
     let maxBooks = maxBooksEl.value
 
-    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}` 
+    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
 
     fetch(url, {
         method: 'post',
@@ -161,12 +157,8 @@ function UpdateAuthor(id: number, owner: string) {
             "Content-type": jsontype,
             "RequestVerificationToken": token
         }
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((isVisible) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
                 row = tbody.insertRow(0)
@@ -175,12 +167,8 @@ function UpdateAuthor(id: number, owner: string) {
             }
             const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
             fetch(url)
-                .then(response => {
-                    if (response.ok) {
-                        return response.text()
-                    }
-                    return Promise.reject(FetchError(url, response.status))
-                }).then((html) => {
+                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                ).then((html) => {
                     row.innerHTML = html
                 }).catch((error) => {
                     console.error(error)

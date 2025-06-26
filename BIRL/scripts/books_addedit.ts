@@ -174,12 +174,8 @@ function AssignAuthor(AuthorId: number) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
         ShowAuthorsList();
@@ -200,12 +196,8 @@ function UnassignAuthor(id: number) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
         ShowAuthorsList();
@@ -225,12 +217,8 @@ function RefreshAuthors(action: string) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedAuthorsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedAuthors();
@@ -250,12 +238,8 @@ function AssignList(ListId: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
         ShowListsList();
@@ -276,12 +260,8 @@ function UnassignList(id: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists();
         ShowListsList();
@@ -306,12 +286,8 @@ function RankChanged(rank: number, listid: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedListsInput.value = data;
     }).catch((error) => {
         console.error(error)
@@ -327,12 +303,8 @@ function RefreshLists(action: string) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedListsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedLists();
@@ -352,12 +324,8 @@ function AssignGenre(GenreId: number) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
         ShowGenresList();
@@ -378,12 +346,8 @@ function UnassignGenre(id: number) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
         ShowGenresList();
@@ -403,12 +367,8 @@ function RefreshGenres(action: string) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.json()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((data) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((data) => {
         assignedGenresInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedGenres();
@@ -428,12 +388,8 @@ function ShowAuthorsList() {
             "RequestVerificationToken": token
         },
         body: assignedAuthorsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('AuthorsPlaceholder').innerHTML = html
         const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
         authorsList.addEventListener('change', () => AssignAuthor(parseInt(authorsList.value)))
@@ -453,12 +409,8 @@ function ShowAssignedAuthors() {
             "RequestVerificationToken": token
         },
         body: assignedAuthorsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('assignedAuthors_placeholder').innerHTML = html
         AddAssignedAuthorListeners()
     }).catch((error) => {
@@ -476,12 +428,8 @@ function ShowListsList() {
             "RequestVerificationToken": token
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('ListsPlaceholder').innerHTML = html
         const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
         listsList.addEventListener('change', () => AssignList(parseInt(listsList.value)))
@@ -501,12 +449,8 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
             "RequestVerificationToken": token
         },
         body: assignedListsInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('assignedLists_placeholder').innerHTML = html
         if (SortCol == 'Date') {
             document.getElementById('listdate').className += SortDir == 'Asc' ? 'up' : 'down'
@@ -554,12 +498,8 @@ function ShowGenresList() {
             "RequestVerificationToken": token
         },
         body: assignedGenresInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('GenresPlaceholder').innerHTML = html
         const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
         genresList.addEventListener('change', () => AssignGenre(parseInt(genresList.value)))
@@ -580,12 +520,8 @@ function ShowAssignedGenres() {
             "RequestVerificationToken": token
         },
         body: assignedGenresInput.value
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((html) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((html) => {
         document.getElementById('assignedGenres_placeholder').innerHTML = html
         AddAssignedGenreListeners()
     }).catch((error) => {

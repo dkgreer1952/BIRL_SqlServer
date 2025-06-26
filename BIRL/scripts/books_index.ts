@@ -32,7 +32,7 @@ clearFilterEl.addEventListener("click", () => {
     }
 })
 function BookFilterChanged() {
-    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
 }
 
 const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
@@ -145,12 +145,8 @@ function UpdateAuthor(id: number, owner: string) {
     const url = `/api/books/authorname/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((name) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
             let authorAnchor = author.querySelector('a')
@@ -174,12 +170,8 @@ function UpdateGenre(id: number, owner: string) {
     const url = `/api/books/genrename/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => {
-        if (response.ok) {
-            return response.text()
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((name) => {
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((name) => {
         let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
         genres.forEach(genre => genre.textContent = name)
     }).catch((error) => {
@@ -194,23 +186,15 @@ function AddBook(id: number, owner: string) {
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
     fetch(url)
-        .then((response) => {
-            if (response.ok) {
-                return response.json()
-            }
-            return Promise.reject(FetchError(url, response.status))
-        }).then((IsVisible) => {
+        .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+        ).then((IsVisible) => {
             if (IsVisible) {
                 const theRow = tblBooks.tBodies[0].insertRow(0)
                 theRow.id = rowid
                 const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
                 fetch(url)
-                    .then(response => {
-                        if (response.ok) {
-                            return response.text()
-                        }
-                        return Promise.reject(FetchError(url, response.status))
-                    }).then((html) => {
+                    .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                    ).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
                         bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
@@ -241,12 +225,8 @@ function UpdateBook(id: number, owner: string) {
     const btnSql = document.getElementById('btnSql')
     let numbooks = parseInt(btnSql.textContent, 10)
     fetch(url)
-        .then((response) => {
-            if (response.ok) {
-                return response.json()
-            }
-            return Promise.reject(FetchError(url, response.status))
-        }).then((IsVisible) => {
+        .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+        ).then((IsVisible) => {
             if (IsVisible) {
                 if (theRow == null) {
                     theRow = tblBooks.tBodies[0].insertRow(0)
@@ -255,12 +235,8 @@ function UpdateBook(id: number, owner: string) {
                 }
                 const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
                 fetch(url)
-                    .then(response => {
-                        if (response.ok) {
-                            return response.text()
-                        }
-                        return Promise.reject(FetchError(url, response.status))
-                    }).then((html) => {
+                    .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                    ).then((html) => {
                         theRow.innerHTML = html;
                         const bookTitle = theRow.querySelector('span') as HTMLSpanElement
                         bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
@@ -302,12 +278,8 @@ function ShowHeaderRow(owner: string) {
     const url = `?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
     if (modelvalsEl.dataset.columncounts == 'True') {
         fetch(url)
-            .then(response => {
-                if (response.ok) {
-                    return response.text()
-                }
-                return Promise.reject(FetchError(url, response.status))
-            }).then((html) => {
+            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+            ).then((html) => {
                 (document.getElementById('tblHeader') as HTMLTableElement).tHead.innerHTML = html
             }).catch((error) => {
                 console.error(error)

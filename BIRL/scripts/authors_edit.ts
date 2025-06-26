@@ -29,17 +29,13 @@ cancelBtns.forEach(btn => {
 
 function ShowNumBooks() {
     const theLink = document.getElementById('numBooks') as HTMLAnchorElement;
-    const ownerEl = document.getElementById('Author_Ownerid') as HTMLInputElement;
-    const authorEl = document.getElementById('Author_Authorid') as HTMLInputElement;
+    const ownerEl = document.getElementById('Author_OwnerId') as HTMLInputElement;
+    const authorEl = document.getElementById('Author_AuthorId') as HTMLInputElement;
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
     fetch(url, {
         method: 'get',
-    }).then((response) => {
-        if (response.ok) {
-            return response.text();
-        }
-        return Promise.reject(FetchError(url, response.status))
-    }).then((numbooks) => {
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((numbooks) => {
         theLink.textContent = numbooks;
     }).catch((error) => {
         console.error(error)

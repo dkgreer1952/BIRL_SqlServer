@@ -37,7 +37,7 @@
                 <td></td>
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkDescriptions" onclick="setDirty();" />
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkDescriptions" />
                         <label class="form-check-label" asp-for="chkDescriptions">Include popup descriptions on titles</label>
                     </div>
                 </td>
@@ -47,7 +47,7 @@
                 <td></td>
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkQueries" onclick="setDirty();" />
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkQueries" />
                         <label class="form-check-label" asp-for="chkQueries">Include popup Queries on Filters</label>
                     </div>
                 </td>
@@ -57,7 +57,7 @@
                 <td></td>
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkBookCover" onclick="setDirty();" />
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkBookCover" />
                         <label class="form-check-label" asp-for="chkBookCover">Show book covers</label>
                     </div>
                 </td>
@@ -67,7 +67,7 @@
                 <td></td>
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="ShowColumnCounts" onclick="setDirty();" />
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="ShowColumnCounts" />
                         <label class="form-check-label" asp-for="ShowColumnCounts"></label>
                     </div>
                 </td>
@@ -88,7 +88,7 @@
                 <tr>
                     <td><label asp-for="Banner"></label></td>
                     <td colspan="2">
-                        <input asp-for="Banner" tabindex="28" oninput="setDirty();" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
+                        <input asp-for="Banner" tabindex="28" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
                     </td>
                 </tr>
             }
@@ -98,6 +98,9 @@
 </form>
 @section Scripts {
     <script>
+        const inputs = document.querySelectorAll('input')
+        inputs.forEach(input => input.addEventListener('change', setDirty))
+
         window.addEventListener("beforeunload", BeforeWeGo);
     </script>
 }

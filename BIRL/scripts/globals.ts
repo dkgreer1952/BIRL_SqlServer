@@ -1,19 +1,25 @@
 ﻿const broadcastChannel = 'DataChanged'
 const jsontype = 'application/json'
 
-enum dataItems {
-    DataOwner = "DataOwner",
-    Book = "Book",
-    Author = "Author",
-    Booklist = "Booklist",
-    Genre = "Genre",
-    Configuration = "Configuration",
-    FilterGroup = "FilterGroup",
-    BooksAuthorsLink = "BooksAuthorsLink",
-    BooksListsLink = "BooksListsLink",
-    BooksGenresLink = "BooksGenresLink",
-    BookAttribute = "data-updatebooks"
-}
+const dataItems = Object.freeze({
+    DataOwner: "DataOwner",
+    Book: "Book",
+    Author: "Author",
+    Booklist: "Booklist",
+    Genre: "Genre",
+    Configuration: "Configuration",
+    FilterGroup: "FilterGroup",
+    BooksAuthorsLink: "BooksAuthorsLink",
+    BooksListsLink: "BooksListsLink",
+    BooksGenresLink: "BooksGenresLink",
+    BookAttribute: "data-updatebooks"
+})
+
+const dataActions = Object.freeze({
+    Added: 'Added',
+    Updated: 'Updated',
+    Deleted: 'Deleted'
+})
 
 class BIRLMessage {
 
@@ -27,11 +33,6 @@ class BIRLMessage {
         this.id = id;
         this.owner = owner;
     }
-}
-enum dataActions {
-    Added = "Added",
-    Updated = "Updated",
-    Deleted = "Deleted"
 }
 
 function FetchError(url: string, status: number): string {

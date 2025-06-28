@@ -1,9 +1,5 @@
 ﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype, FetchError } from "./globals.js"
 
-declare global {
-    function displayBusyIndicator(): void
-}
-
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
 numAuthors = document.getElementById('numauthors'),

@@ -5,7 +5,6 @@ declare global {
     function setDirty(): void
     function notLeaving(): void
     function Cancel(): void
-    function ActivateTooltips(): void
     function BeforeWeGo(): void
 }
 

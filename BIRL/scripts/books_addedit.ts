@@ -1,6 +1,4 @@
 ﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, jsontype, FetchError } from "./globals.js";
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
-export { };
 
 //These are in site.js
 declare global {
@@ -11,22 +9,23 @@ declare global {
     function BeforeWeGo(): void
 }
 
-const ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value
-const isbn = document.getElementById('Book_Isbn') as HTMLInputElement
-const btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement
-const authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement
-const btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement
-const listPattern = document.getElementById('filterlists') as HTMLInputElement
-const genrePattern = document.getElementById('filtergenres') as HTMLInputElement
-const token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value
-const assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement
+const bcDataChanged = new BroadcastChannel(broadcastChannel),
+ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value,
+isbn = document.getElementById('Book_Isbn') as HTMLInputElement,
+btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement,
+authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement,
+btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement,
+listPattern = document.getElementById('filterlists') as HTMLInputElement,
+genrePattern = document.getElementById('filtergenres') as HTMLInputElement,
+token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value,
+assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement,
 
-const assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement
-const assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement
-const assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement
+assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement,
+assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement,
+assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement,
 
-const filterListsEl = document.getElementById("filterlists") as HTMLInputElement
-const filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement
+filterListsEl = document.getElementById("filterlists") as HTMLInputElement,
+filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement;
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
@@ -128,7 +127,7 @@ genrePattern.addEventListener('keydown', function (e) {
 })
 
 isbn.addEventListener("input", () => {
-    btnSearchISBN.disabled = isbn.value.trim() != '' ? false : true
+    btnSearchISBN.disabled = isbn.value.trim() == ''
 })
 
 btnSearchISBN.addEventListener("click", () => {
@@ -379,6 +378,7 @@ function RefreshGenres(action: string) {
         alert(error)
     });
 }
+
 function ShowAuthorsList() {
     const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
     fetch(url, {
@@ -473,9 +473,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     });
 }
 
-let AssignedListsSortCol = 'Name';
-let AssignedListsSortDir = 'Asc';
-
+let AssignedListsSortCol = 'Name', AssignedListsSortDir = 'Asc';
 function SortAssignedLists(Col: string) {
 
     if (AssignedListsSortCol == Col) {

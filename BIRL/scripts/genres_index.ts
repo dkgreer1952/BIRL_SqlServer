@@ -1,8 +1,8 @@
 ﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
+const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
-let numGenres = document.getElementById('numgenres');
+numGenres = document.getElementById('numgenres');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;

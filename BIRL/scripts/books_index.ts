@@ -1,6 +1,4 @@
 ﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, FetchError } from "./globals.js";
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
-export { };
 
 //These are in site.js
 declare global {
@@ -10,14 +8,15 @@ declare global {
     function GoodReads(title: string, AuthorName: string): void
 }
 
-const searchEl = document.getElementById('Search') as HTMLInputElement
-const modelvalsEl = document.getElementById('modelvals')
-const descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement
-const tblBooks = document.getElementById('tblBooks') as HTMLTableElement
+const bcDataChanged = new BroadcastChannel(broadcastChannel),
+searchEl = document.getElementById('Search') as HTMLInputElement,
+modelvalsEl = document.getElementById('modelvals'),
+descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement,
+tblBooks = document.getElementById('tblBooks') as HTMLTableElement,
 
-const confirm = 'Confirm: Clear Filter?'
+confirm = 'Confirm: Clear Filter?',
 
-const clearFilterEl = document.getElementById('clearfilter')
+clearFilterEl = document.getElementById('clearfilter');
 
 clearFilterEl.addEventListener("click", () => {
     const clearFilter = document.getElementById('clearfilter')

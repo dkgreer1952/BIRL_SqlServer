@@ -4,18 +4,18 @@ declare global {
     function displayBusyIndicator(): void
 }
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
+const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
-const numAuthors = document.getElementById('numauthors')
-const minBooksEl = document.getElementById('MinBooks') as HTMLInputElement
-const maxBooksEl = document.getElementById('MaxBooks') as HTMLInputElement
-const searchEl = document.getElementById('Search') as HTMLInputElement
-const filterInputEl = document.getElementById('authorFilter') as HTMLInputElement
-const tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement
-const token = tokenEl.value
+numAuthors = document.getElementById('numauthors'),
+minBooksEl = document.getElementById('MinBooks') as HTMLInputElement,
+maxBooksEl = document.getElementById('MaxBooks') as HTMLInputElement,
+searchEl = document.getElementById('Search') as HTMLInputElement,
+filterInputEl = document.getElementById('authorFilter') as HTMLInputElement,
+tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement,
+token = tokenEl.value,
+authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement,
+    form = document.getElementById('theForm') as HTMLFormElement
 
-const authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement
-const form = document.getElementById('theForm') as HTMLFormElement
 authorFilterEl.addEventListener("change", () => {
     form.submit()
 })

@@ -13,13 +13,13 @@ const dataItems = Object.freeze({
     BooksListsLink: "BooksListsLink",
     BooksGenresLink: "BooksGenresLink",
     BookAttribute: "data-updatebooks"
-})
+}),
 
-const dataActions = Object.freeze({
-    Added: 'Added',
-    Updated: 'Updated',
-    Deleted: 'Deleted'
-})
+    dataActions = Object.freeze({
+        Added: 'Added',
+        Updated: 'Updated',
+        Deleted: 'Deleted'
+    });
 
 class BIRLMessage {
 

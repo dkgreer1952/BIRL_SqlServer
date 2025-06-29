@@ -11,14 +11,14 @@ declare global {
 }
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
-searchEl = document.getElementById('Search') as HTMLInputElement,
-modelvalsEl = document.getElementById('modelvals'),
-descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement,
-tblBooks = document.getElementById('tblBooks') as HTMLTableElement,
+    searchEl = document.getElementById('Search') as HTMLInputElement,
+    modelvalsEl = document.getElementById('modelvals'),
+    descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement,
+    tblBooks = document.getElementById('tblBooks') as HTMLTableElement,
 
-confirm = 'Confirm: Clear Filter?',
+    confirm = 'Confirm: Clear Filter?',
 
-clearFilterEl = document.getElementById('clearfilter');
+    clearFilterEl = document.getElementById('clearfilter');
 
 clearFilterEl.addEventListener("click", () => {
     const clearFilter = document.getElementById('clearfilter')
@@ -40,13 +40,12 @@ const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
 
 const appendAlert = (message: string, type: string) => {
     if (!document.getElementById('sqlAlert')) {
-        alertPlaceholder.innerHTML = [
-            `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">`,
-            `   <button id='copySql' type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" ><i class="fa-regular fa-copy fa-lg"></i></button>`,
-            `   <pre id="sqlMessage">${message}</pre>`,
-            '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
-            '</div>'
-        ].join('')
+        alertPlaceholder.innerHTML =
+            `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">
+               <button id='copySql' type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" ><i class="fa-regular fa-copy fa-lg"></i></button>
+               <pre id="sqlMessage">${message}</pre>
+               <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>`;
 
         const sqlAlert = document.getElementById('sqlAlert')
         if (sqlAlert) {
@@ -54,45 +53,41 @@ const appendAlert = (message: string, type: string) => {
                 document.getElementById('Search').focus()
             })
         }
+
+        const copySqlEl = document.getElementById('copySql')
+        copySqlEl.addEventListener("click", () => {
+            const theTextItem = document.getElementById("sqlMessage")
+            navigator.clipboard.writeText(theTextItem.textContent)
+
+            const theToast = GetToast(document.getElementById('clipboardToast'))
+
+            theToast.show()
+
+        })
     }
-
-    const copySqlEl = document.getElementById('copySql')
-    copySqlEl.addEventListener("click", () => {
-        const theTextItem = document.getElementById("sqlMessage")
-        navigator.clipboard.writeText(theTextItem.textContent)
-
-        const theToast = GetToast(document.getElementById('clipboardToast'))
-
-        theToast.show()
-
-    })
+    else {
+        //The alert is already showing. Dismiss it. (btnSql toggle)
+        (document.querySelector(`button[data-bs-dismiss="alert"]`) as HTMLButtonElement).click()
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
 
     const btnSearchIn = document.querySelectorAll('button.dropdown-item') as NodeListOf<HTMLButtonElement>
-    btnSearchIn.forEach(btn => {
-        btn.addEventListener('click', displayBusyIndicator)
-    })
+    btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
 
     const btnSql = document.getElementById('btnSql')
     btnSql.addEventListener('click', () => appendAlert(btnSql.dataset.sqlinfo, 'info'))
 
     const btnFilters = document.querySelectorAll(`button[data-filter]`) as NodeListOf<HTMLButtonElement>
-    btnFilters.forEach(btn => {
-        btn.addEventListener('click', BookFilterChanged)
-    })
+    btnFilters.forEach(btn => btn.addEventListener('click', BookFilterChanged))
 
     const bookTitles = document.querySelectorAll('span.link-span') as NodeListOf<HTMLSpanElement>
-    bookTitles.forEach(bookTitle => {
-        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
-    })
+    bookTitles.forEach(bookTitle => bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname)))
 
     const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
-    btnWikis.forEach(btnWiki => {
-        btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
-    })
+    btnWikis.forEach(btnWiki => btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author)))
 });
 
 bcDataChanged.onmessage = (messageEvent) => {

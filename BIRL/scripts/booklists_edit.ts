@@ -1,4 +1,4 @@
-﻿import "./globals.js";
+﻿export { }
 
 window.addEventListener("beforeunload", BeforeWeGo);
 

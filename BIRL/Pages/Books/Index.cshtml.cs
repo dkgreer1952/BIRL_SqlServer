@@ -145,30 +145,32 @@ public static class BIRLBooksView
 {
     public static string GetSql(string Filter, string Sort, bool bGetDescriptions)
     {
+        StringBuilder Cols = new(
+           "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, HARDCOVER, PAPERBACK, KINDLE, NOOK,\n" +
+           "ACQUIRED, [READ], FIRSTPUBLISHED, PUBLISHED, ISBN, NUMLISTS, OWNERID");
+
+        if (bGetDescriptions)
+        {
+            Cols.Append(", DESCRIPTION");
+        }
+
         string sql;
-        string Cols = bGetDescriptions ? "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, " +
-            "HARDCOVER, PAPERBACK, KINDLE, NOOK, ACQUIRED, [READ], FIRSTPUBLISHED, PUBLISHED, " +
-            "DESCRIPTION, ISBN, NUMLISTS, OWNERID"
-            :
-            "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, " +
-            "HARDCOVER, PAPERBACK, KINDLE, NOOK, ACQUIRED, [READ], FIRSTPUBLISHED, PUBLISHED, " +
-            "ISBN, NUMLISTS, OWNERID";
 
         if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select {Cols} from BIRL_TITLESANDAUTHORS where {Filter}\r\norder by {Sort} offset 0 rows";
+            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\nwhere {Filter}\norder by {Sort} offset 0 rows";
         }
         else if (!string.IsNullOrEmpty(Filter) && string.IsNullOrEmpty(Sort))
         {
-            sql = $"select {Cols} from BIRL_TITLESANDAUTHORS where {Filter}";
+            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\nwhere {Filter}";
         }
         else if (string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
         {
-            sql = $"select {Cols} from BIRL_TITLESANDAUTHORS\r\norder by {Sort} offset 0 rows";
+            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\norder by {Sort} offset 0 rows";
         }
         else
         {
-            sql = $"select {Cols} from BIRL_TITLESANDAUTHORS";
+            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS";
         }
 
         return sql;

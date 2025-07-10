@@ -90,7 +90,7 @@
         }
 
         [data-bs-theme]:not([data-bs-theme=dark]) .old-list {
-            background-color: var(--bs-primary);
+            background-color: lightyellow;
         }
 
         [data-bs-theme=dark] .old-list {
@@ -99,7 +99,6 @@
 
         .old-list {
             display: none;
-            color: var(--bs-light);
         }
 
         .menu {
@@ -313,10 +312,8 @@
 
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
-        const btnSearchIn = document.querySelectorAll('button.dropdown-item')
-        btnSearchIn.forEach(btn => {
-            btn.addEventListener('click', displayBusyIndicator)
-        })
+        const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)')
+        btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
 
         const bookTitles = document.querySelectorAll('span.link-span')
         bookTitles.forEach(bookTitle => {

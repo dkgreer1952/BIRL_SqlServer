@@ -16,10 +16,8 @@ authorFilterEl.addEventListener("change", () => {
     form.submit()
 })
 
-const btnSearchIn = document.querySelectorAll('button.dropdown-item') as NodeListOf<HTMLButtonElement>
-btnSearchIn.forEach(btn => {
-    btn.addEventListener('click', displayBusyIndicator)
-})
+const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
+btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
 
 const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
 btnWikis.forEach(btnWiki => {

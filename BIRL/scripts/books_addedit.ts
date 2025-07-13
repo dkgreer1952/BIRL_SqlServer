@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, jsontype, FetchError } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, FetchError } from "./globals.js";
 
 //These are in site.js
 declare global {
@@ -9,22 +9,23 @@ declare global {
 }
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
-ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value,
-isbn = document.getElementById('Book_Isbn') as HTMLInputElement,
-btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement,
-authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement,
-btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement,
-listPattern = document.getElementById('filterlists') as HTMLInputElement,
-genrePattern = document.getElementById('filtergenres') as HTMLInputElement,
-token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value,
-assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement,
+    ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value,
+    isbn = document.getElementById('Book_Isbn') as HTMLInputElement,
+    btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement,
+    authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement,
+    btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement,
+    listPattern = document.getElementById('filterlists') as HTMLInputElement,
+    genrePattern = document.getElementById('filtergenres') as HTMLInputElement,
+    token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value,
+    assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement,
 
-assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement,
-assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement,
-assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement,
+    assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement,
+    assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement,
+    assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement,
 
-filterListsEl = document.getElementById("filterlists") as HTMLInputElement,
-filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement;
+    filterListsEl = document.getElementById("filterlists") as HTMLInputElement,
+    filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement,
+    jsontype = 'application/json';
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage

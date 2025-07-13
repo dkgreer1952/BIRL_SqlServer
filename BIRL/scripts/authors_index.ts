@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype, FetchError } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
@@ -7,8 +7,6 @@ minBooksEl = document.getElementById('MinBooks') as HTMLInputElement,
 maxBooksEl = document.getElementById('MaxBooks') as HTMLInputElement,
 searchEl = document.getElementById('Search') as HTMLInputElement,
 filterInputEl = document.getElementById('authorFilter') as HTMLInputElement,
-tokenEl = document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement,
-token = tokenEl.value,
 authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement,
     form = document.getElementById('theForm') as HTMLFormElement
 
@@ -94,13 +92,7 @@ function AddAuthor(id: number, owner: string) {
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
 
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        }
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((isVisible) => {
         if (isVisible) {
             const row = tbody.insertRow(0)
@@ -145,13 +137,7 @@ function UpdateAuthor(id: number, owner: string) {
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
 
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        }
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
@@ -170,7 +156,9 @@ function UpdateAuthor(id: number, owner: string) {
                 });
         }
         else {
-            row.remove()
+            if (row != null) {
+                row.remove()
+            }
             numAuthors.textContent = (--num).toString()
         }
     }).catch((error) => {

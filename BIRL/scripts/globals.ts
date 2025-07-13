@@ -1,5 +1,4 @@
 ﻿const broadcastChannel = 'DataChanged'
-const jsontype = 'application/json'
 
 const dataItems = Object.freeze({
     DataOwner: "DataOwner",
@@ -39,4 +38,4 @@ function FetchError(url: string, status: number): string {
     return `${url} failed with status code: ${status}`
 }
 
-export { broadcastChannel, BIRLMessage, dataItems, dataActions, jsontype, FetchError }
+export { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError }

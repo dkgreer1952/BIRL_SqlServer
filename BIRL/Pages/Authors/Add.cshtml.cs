@@ -9,6 +9,8 @@ public class AddModel : BaseAuthorsPageModel
     public void OnGet()
     {
         Author.OwnerId = ConfigOwner;
+
+        _logger.LogInformation("AddAuthor opened");
     }
     public async Task<IActionResult> OnPostSave()
     {

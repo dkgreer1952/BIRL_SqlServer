@@ -11,6 +11,8 @@ public class AddModel : BasePageModel
     public Genre genre { get; set; }
     public void OnGet()
     {
+        _logger.LogInformation("AddGenre opened");
+
         genre.OwnerId = ConfigOwner;
     }
 
@@ -56,7 +58,7 @@ public class AddModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Genre, Action = DataActions.Added, Id = genre.GenreId, Owner = genre.OwnerId, Message = genre.GenreName });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage { Item = DataItems.Genre, Action = DataActions.Added, Id = genre.GenreId, Owner = genre.OwnerId, Message = genre.GenreName });
     }
 
 }

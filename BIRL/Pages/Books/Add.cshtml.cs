@@ -9,12 +9,13 @@ public class AddModel : BaseBooksPageModel
 
     public IActionResult OnGet()
     {
+        _logger.LogInformation("AddBook opened");
+
         Book.OwnerId = ConfigOwner;
 
         chkBookCover = _options.BookCover;
 
         return Page();
-
     }
     public async Task<IActionResult> OnPostSaveAsync()
     {
@@ -66,6 +67,7 @@ public class AddModel : BaseBooksPageModel
 
             //Add the author links
 
+            if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
             foreach (var author in AssignedAuthors)
             {
                 _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
@@ -78,6 +80,7 @@ public class AddModel : BaseBooksPageModel
 
             //Add the Booklists
 
+            if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
             {
                 _context.BooksListsLinks.Add(new BooksListsLink
@@ -93,6 +96,7 @@ public class AddModel : BaseBooksPageModel
 
             //Add Genre links
 
+            if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
             foreach (var genre in AssignedGenres)
             {
                 _context.BooksGenreLinks.Add(new BooksGenreLink
@@ -105,6 +109,8 @@ public class AddModel : BaseBooksPageModel
 
 
             await _context.SaveChangesAsync();
+
+            _logger.LogInformation("BookId: {id} saved", Book.BookId);
         }
         catch (DbUpdateException ex)
         {
@@ -136,7 +142,7 @@ public class AddModel : BaseBooksPageModel
 
         string title = idx == -1 ? Book.Title : Book.Title[..(idx - 1)];
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Book, Action = DataActions.Added, Id = Book.BookId, Owner = Book.OwnerId, Message = title });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage { Item = DataItems.Book, Action = DataActions.Added, Id = Book.BookId, Owner = Book.OwnerId, Message = title });
     }
 }
 

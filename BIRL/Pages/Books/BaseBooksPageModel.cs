@@ -152,6 +152,10 @@ public partial class BaseBooksPageModel : BasePageModel
     //Handlers for UI element interactions
     #region Handlers
 
+    //In the View handlers below, the choice to use POST requests over GET is driven by the potentially large inbound json data,
+    //particularly in the case of AssignedListsPartial.  POST has no limits on request data, whereas GET does.
+    //Thus for consistency, all these handlers use POST.
+
     #region Authors
     public PartialViewResult OnPostAssignedAuthorsPartial([FromBody] List<Authors> authors)
     {

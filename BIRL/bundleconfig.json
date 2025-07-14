@@ -42,15 +42,9 @@
     ]
   },
   {
-    "outputFileName": "wwwroot/js/booklists_edit.min.js",
+    "outputFileName": "wwwroot/js/add_edit.min.js",
     "inputFiles": [
-      "wwwroot/js/booklists_edit.js"
-    ]
-  },
-  {
-    "outputFileName": "wwwroot/js/genres_edit.min.js",
-    "inputFiles": [
-      "wwwroot/js/genres_edit.js"
+      "wwwroot/js/add_edit.js"
     ]
   }
 ]

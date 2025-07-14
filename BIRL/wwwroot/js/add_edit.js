@@ -1,6 +1,6 @@
 ﻿window.addEventListener("beforeunload", BeforeWeGo)
 
-document.querySelectorAll('input, textarea').forEach(input => {
+document.querySelectorAll('input, select').forEach(input => {
     input.addEventListener("change", setDirty)
 })
 

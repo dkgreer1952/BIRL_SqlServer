@@ -29,6 +29,7 @@ public class Booklist
     public DateTime? CreateDate { get; set; }
 }
 
+//Manually synchronize Author class in globals.ts with this class
 public class Authors
 {
     public int Id { get; set; }

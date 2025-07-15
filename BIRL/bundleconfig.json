@@ -46,5 +46,11 @@
     "inputFiles": [
       "wwwroot/js/add_edit.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/send_confirm.min.js",
+    "inputFiles": [
+      "wwwroot/js/send_confirm.js"
+    ]
   }
 ]

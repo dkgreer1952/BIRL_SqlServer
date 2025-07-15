@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages;
 
+//Manually synchronize BIRLMessage class in globals.ts
 public class BCMessage
 {
     public string Item { get; set; }
@@ -12,6 +13,7 @@ public class BCMessage
     public string Owner { get; set; }
     public string Message { get; set; }
 }
+//Manually synchronize dataItems class in globals.ts
 public static class DataItems
 {
     public const string broadcastChannel = "DataChanged"; //Broadcast Channel name
@@ -27,6 +29,7 @@ public static class DataItems
     public const string BooksGenresLink = "BooksGenresLink";
     public const string bookAttribute = "data-updatebooks";
 }
+//Manually synchronize dataActions class in globals.ts
 public static class DataActions
 {
     public const string Added = "Added";

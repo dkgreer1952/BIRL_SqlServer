@@ -1,5 +1,6 @@
 ﻿const broadcastChannel = 'DataChanged'
 
+//Manually synchronize dataItems with DataItems in BasePageModel.cs
 const dataItems = Object.freeze({
     DataOwner: "DataOwner",
     Book: "Book",
@@ -14,6 +15,7 @@ const dataItems = Object.freeze({
     BookAttribute: "data-updatebooks"
 }),
 
+//Manually synchronize dataActions with DataActions in BasePageModel.cs
     dataActions = Object.freeze({
         Added: 'Added',
         Updated: 'Updated',
@@ -34,8 +36,21 @@ class BIRLMessage {
     }
 }
 
+//Manually synchronize with Author class in BaseBooksPageModel.cs
+class Author {
+    Id: number
+    Name: string
+    OwnerId: string
+
+    constructor(Id: number, Name: string, OwnerId: string) {
+        this.Id = Id;
+        this.Name = Name;
+        this.OwnerId = OwnerId;
+    }
+}
+
 function FetchError(url: string, status: number): string {
     return `${url} failed with status code: ${status}`
 }
 
-export { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError }
+export { broadcastChannel, BIRLMessage, Author, dataItems, dataActions, FetchError }

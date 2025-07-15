@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, FetchError } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, Author, FetchError } from "./globals.js";
 
 //These are in site.js
 declare global {
@@ -64,10 +64,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)
 
     document.getElementById('btnGoodReads').addEventListener('click', () => {
-        const json = (document.getElementById('jsonAssignedAuthors') as HTMLInputElement).value.trim()
         let AuthorName: string;
         try {
-            let authorArray = JSON.parse(json)
+            let authorArray = JSON.parse((document.getElementById('jsonAssignedAuthors') as HTMLInputElement).value.trim())
             if (authorArray.length > 0) {
                 AuthorName = authorArray[0].Name
             }

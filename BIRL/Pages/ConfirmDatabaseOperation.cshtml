@@ -7,7 +7,7 @@
     var Owner = RouteData.Values[nameof(BCMessage.Owner)];
     var Message = RouteData.Values[nameof(BCMessage.Message)];
 }
-<div>
+<div id="confirm" data-item="@Item" data-action="@Action" data-id="@Id" data-owner="@Owner">
     @{
         <div class="alert alert-success fs-4 text-center" role="alert">
             @Item @Id @Action
@@ -19,14 +19,10 @@
     }
 </div>
 @section Scripts {
-        <script>
-            let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
-
-        document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage({ item: '@Item', action: '@Action', id: '@Id', owner: '@Owner' });
-
-            setTimeout(function () { window.close(); }, 1000);
-         });
-
-        </script>
-        }
+    <environment include="Development">
+        <script type="module" src="~/js/send_confirm.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/send_confirm.min.js" asp-append-version="true"></script>
+    </environment>
+}

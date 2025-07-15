@@ -74,7 +74,7 @@
                         <div class="form-floating">
                             <textarea asp-for="Book.Title" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
                             <label asp-for="Book.Title" class="@labelclass"></label>
-                            <button type="button" onclick="GoodReads(document.getElementById('Book_Title').value)" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
+                            <button type="button" id="btnGoodReads" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
                                     title="Look up on Goodreads">
                                 <i class="fa-brands fa-goodreads-g fa-2x"></i>
                             </button>

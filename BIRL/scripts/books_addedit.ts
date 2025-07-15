@@ -63,6 +63,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)
 
+    document.getElementById('btnGoodReads').addEventListener('click', () => {
+        const json = (document.getElementById('jsonAssignedAuthors') as HTMLInputElement).value.trim()
+        let AuthorName: string;
+        try {
+            let authorArray = JSON.parse(json)
+            if (authorArray.length > 0) {
+                AuthorName = authorArray[0].Name
+            }
+        }
+        catch (e) { }
+
+        GoodReads((document.getElementById('Book_Title') as HTMLInputElement).value, AuthorName)
+    })
+
     window.addEventListener("beforeunload", BeforeWeGo);
 
 });

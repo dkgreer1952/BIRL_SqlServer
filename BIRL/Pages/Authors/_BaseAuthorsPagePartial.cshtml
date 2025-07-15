@@ -44,7 +44,7 @@
                 <span asp-validation-for="Author.AuthorName"></span>
             </div>
             <div style="padding-top:10px; padding-bottom:10px;">
-                <button type="button" onclick="WikiName(document.getElementById('Author_AuthorName').value)" class="btn btn-info btn-sm rounded" title="Look up author on Wikipedia">
+                <button type="button" id="btnWiki" class="btn btn-info btn-sm rounded" title="Look up author on Wikipedia">
                     <i class="fa-brands fa-wikipedia-w fa-2x"></i>
                 </button>
                 @if ((string)ViewData["Mode"] == "Edit")

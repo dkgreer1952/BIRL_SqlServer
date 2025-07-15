@@ -27,6 +27,11 @@ cancelBtns.forEach(btn => {
     btn.addEventListener('click', Cancel)
 })
 
+const WikiBtn = document.getElementById('btnWiki') as HTMLButtonElement
+WikiBtn.addEventListener("click", () => {
+    WikiName((document.getElementById('Author_AuthorName') as HTMLInputElement).value)
+})
+
 function ShowNumBooks() {
     const theLink = document.getElementById('numBooks') as HTMLAnchorElement;
     const ownerEl = document.getElementById('Author_OwnerId') as HTMLInputElement;

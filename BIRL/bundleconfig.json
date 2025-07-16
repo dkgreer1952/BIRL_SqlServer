@@ -52,5 +52,11 @@
     "inputFiles": [
       "wwwroot/js/send_confirm.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/log_edit.min.js",
+    "inputFiles": [
+      "wwwroot/js/log_edit.js"
+    ]
   }
 ]

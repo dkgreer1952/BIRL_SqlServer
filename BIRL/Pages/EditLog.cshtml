@@ -31,21 +31,27 @@
             }
         </div>
         <div class="form-floating mb-1">
-            <textarea asp-for="TheEntry.Entry" style="height:200px;" class="@elementclass" oninput="setDirty();" autofocus placeholder="EntryText"></textarea>
+            <textarea asp-for="TheEntry.Entry" style="height:200px;" class="@elementclass" autofocus placeholder="EntryText"></textarea>
             <label asp-for="TheEntry.Entry" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">
-            <textarea asp-for="TheEntry.Status" style="height:200px;" class="@elementclass" oninput="setDirty();" placeholder="StatusText"></textarea>
+            <textarea asp-for="TheEntry.Status" style="height:200px;" class="@elementclass" placeholder="StatusText"></textarea>
             <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
-            <button type="submit" asp-page-handler="Delete" tabindex="5" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">
-                Delete
-            </button>
+            <button type="submit" asp-page-handler="Delete" tabindex="5" class="btn btn-danger btn-sm btn-delete rounded me-2 float-end">Delete</button>
         }
-        <button type="submit" tabindex="4" onclick="notLeaving();" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
-        <button type="submit" asp-page-handler="Cancel" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+        <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
+        <button type="button" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
     </form>
 
 </div>
+@section Scripts {
+    <environment include="Development">
+        <script src="~/js/log_edit.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/js/log_edit.min.js" asp-append-version="true"></script>
+    </environment>
+}

@@ -58,11 +58,6 @@ public class EditLogModel(BIRLContext context, IConfiguration configuration, IAu
         return LocalRedirect("~/");
     }
 
-    public LocalRedirectResult OnPostCancel()
-    {
-        return LocalRedirect("~/");
-    }
-
     public async Task<IActionResult> OnPostDeleteAsync()
     {
         if (!ModelState.IsValid)

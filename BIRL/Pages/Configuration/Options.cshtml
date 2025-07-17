@@ -22,8 +22,8 @@
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">
-            <button type="submit" id="btnConfigSave" asp-page-handler="Save" onclick="notLeaving()" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-            <button type="button" onclick="Cancel();" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" id="btnConfigSave" asp-page-handler="Save" class="btn btn-primary btn-sm btn-save rounded">Save</button>
+            <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
@@ -98,8 +98,9 @@
 </form>
 @section Scripts {
     <script>
-        const inputs = document.querySelectorAll('input')
-        inputs.forEach(input => input.addEventListener('change', setDirty))
+        document.querySelectorAll('input').forEach(input => input.addEventListener('change', setDirty))
+        document.getElementById('btnConfigSave').addEventListener('click', notLeaving)
+        document.querySelector('button.btn-cancel').addEventListener('click', Cancel)
 
         window.addEventListener("beforeunload", BeforeWeGo);
     </script>

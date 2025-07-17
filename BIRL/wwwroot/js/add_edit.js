@@ -4,10 +4,6 @@ document.querySelectorAll('input, select').forEach(input => {
     input.addEventListener("change", setDirty)
 })
 
-document.querySelectorAll(`button[type="submit"]`).forEach(btn => {
-    btn.addEventListener('click', notLeaving)
-})
+document.querySelector(`button.btn-save`).addEventListener('click', notLeaving)
 
-document.querySelectorAll(`button.btn-cancel`).forEach(btn => {
-    btn.addEventListener('click', Cancel)
-})
+document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)

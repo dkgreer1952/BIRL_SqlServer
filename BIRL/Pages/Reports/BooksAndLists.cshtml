@@ -159,7 +159,7 @@
                 <tr>
                     <td>
                         <div class='form-check form-switch form-check-inline checkbox-lg'>
-                            <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" onchange="AllListsChanged()" />
+                            <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" />
                             <label class="form-check-label" asp-for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
                         </div>
                     </td>
@@ -320,8 +320,9 @@
             bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
         })
 
-        function AllListsChanged() {
-            if (document.getElementById('chkAllLists').checked) {
+        const chkBox = document.getElementById('chkAllLists')
+        chkBox.addEventListener('change', () => {
+            if (chkBox.checked) {
                 let oldLists = document.querySelectorAll('.old-list')
                 oldLists.forEach(list => {
                     list.style.display = 'table-row'
@@ -335,7 +336,7 @@
                 })
                 document.getElementById('heading').textContent = 'Books and Recent Lists'
             }
-        }
+        })
 
         document.addEventListener("DOMContentLoaded", () => {
             ActivateTooltips()

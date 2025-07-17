@@ -52,7 +52,7 @@
         <form method="post" id="theForm" class="text-center">
             <div>
                 <label asp-for="Media"></label>
-                <select asp-for="Media" asp-items="Html.GetEnumSelectList<MediaType>()" onchange="SubmitForm();" style="width:7rem;" class="form-select form-select-sm d-inline" aria-label="Media"></select>
+                <select asp-for="Media" asp-items="Html.GetEnumSelectList<MediaType>()" style="width:7rem;" class="form-select form-select-sm d-inline" aria-label="Media"></select>
             </div>
         </form>
     </div>
@@ -108,8 +108,11 @@
             };
         };
 
-        function SubmitForm() {
-            document.getElementById('theForm').submit();
+        const select = document.getElementById('Media')
+        if(select != null) {
+            select.addEventListener('change', () => {
+                document.getElementById('theForm').submit();
+            })
         }
 
     </script>

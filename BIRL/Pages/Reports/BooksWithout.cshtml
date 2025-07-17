@@ -67,7 +67,7 @@
         <form method="get" id="theForm">
             <div class="d-flex justify-content-center">
                 <div class="form-floating">
-                    <select onchange="SubmitForm();" asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Books Without" style="width:9em;">
+                    <select asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Books Without" style="width:10em;">
                     </select>
                     <label class="form-label col-form-label-sm" asp-for="refDataType"></label>
                 </div>
@@ -116,8 +116,11 @@
             };
         };
 
-        function SubmitForm() {
-            document.getElementById('theForm').submit();
+        const select = document.getElementById('refDataType')
+        if(select != null) {
+            select.addEventListener('change', () => {
+                document.getElementById('theForm').submit();
+            })
         }
 
     </script>

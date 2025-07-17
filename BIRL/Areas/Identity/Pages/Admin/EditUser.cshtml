@@ -11,61 +11,64 @@
 <div>
 
     <form id="formedituser" method="post" class="" style="width:50%; margin-left:auto; margin-right:auto;">
+        <input id="IsDirty" hidden />
         <h2>Edit User</h2>
         <hr />
         <div class="row">
             <div class="col-md-6">
                 <div class="form-floating">
-                    <input asp-for="Input.UserName" class="form-control" placeholder="UserName" />
-                    <label asp-for="Input.UserName" class="form-label"></label>
-                    <span asp-validation-for="Input.UserName"></span>
+                    <input asp-for="user.UserName" class="form-control" placeholder="UserName" />
+                    <label asp-for="user.UserName" class="form-label"></label>
+                    <span asp-validation-for="user.UserName"></span>
                 </div>
                 <div class="form-floating">
-                    <input type="email" asp-for="Input.Email" class="form-control" placeholder="Email" />
-                    <label asp-for="Input.Email" class="form-label"></label>
-                    <span asp-validation-for="Input.Email"></span>
+                    <input type="email" asp-for="user.Email" class="form-control" placeholder="Email" />
+                    <label asp-for="user.Email" class="form-label"></label>
+                    <span asp-validation-for="user.Email"></span>
                 </div>
                 <div class="form-floating">
-                    <input type="tel" asp-for="Input.Phone" class="form-control" placeholder="Phone" />
-                    <label asp-for="Input.Phone" class="form-label"></label>
-                    <span asp-validation-for="Input.Phone"></span>
+                    <input type="tel" asp-for="user.Phone" class="form-control" placeholder="Phone" />
+                    <label asp-for="user.Phone" class="form-label"></label>
+                    <span asp-validation-for="user.Phone"></span>
                 </div>
                 <div class="form-floating">
-                    <input type="password" asp-for="Input.Password" class="form-control" placeholder="Password" />
-                    <label asp-for="Input.Password" class="form-label"></label>
-                    <span asp-validation-for="Input.Password"></span>
+                    <input type="password" asp-for="user.Password" class="form-control" placeholder="Password" />
+                    <label asp-for="user.Password" class="form-label"></label>
+                    <span asp-validation-for="user.Password"></span>
                 </div>
                 <div class="form-floating">
-                    <input type="password" asp-for="Input.ConfirmPassword" class="form-control" placeholder="Password" />
-                    <label asp-for="Input.ConfirmPassword" class="form-label"></label>
-                    <span asp-validation-for="Input.ConfirmPassword"></span>
+                    <input type="password" asp-for="user.ConfirmPassword" class="form-control" placeholder="Password" />
+                    <label asp-for="user.ConfirmPassword" class="form-label"></label>
+                    <span asp-validation-for="user.ConfirmPassword"></span>
                 </div>
                 <div class='form-check checkbox-lg'>
-                    <input class="form-check-input" asp-for="Input.chkIsLocked" />
-                    <label class="form-check-label" asp-for="Input.chkIsLocked">Lock account</label>
+                    <input class="form-check-input" asp-for="user.chkIsLocked" />
+                    <label class="form-check-label" asp-for="user.chkIsLocked">Lock account</label>
                 </div>
             </div>
             <div class="col-md-6">
                 <h5>Role Membership</h5>
                 <div class='form-check checkbox-lg'>
-                    <input class="form-check-input" type="checkbox" asp-for="Input.chkInAdministrators" />
-                    <label class="form-check-label" asp-for="Input.chkInAdministrators">@Constants.AdministratorsRole</label>
+                    <input class="form-check-input" type="checkbox" asp-for="user.chkInAdministrators" />
+                    <label class="form-check-label" asp-for="user.chkInAdministrators">@Constants.AdministratorsRole</label>
                 </div>
                 <div class='form-check checkbox-lg'>
-                    <input class="form-check-input" type="checkbox" asp-for="Input.chkInManagers" />
-                    <label class="form-check-label" asp-for="Input.chkInManagers">@Constants.ManagersRole</label>
+                    <input class="form-check-input" type="checkbox" asp-for="user.chkInManagers" />
+                    <label class="form-check-label" asp-for="user.chkInManagers">@Constants.ManagersRole</label>
                 </div>
             </div>
         </div>
         <button type="submit" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-        <span onclick="Cancel();" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</span>
+        <button type="button" class="btn btn-primary btn-sm btn-cancel rounded" role="button">Cancel</button>
     </form>
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-<script>
-    function Cancel() {
-        window.location = '..';
-    };
-</script>
+
+    <environment include="Development">
+        <script src="~/js/user_edit.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/js/user_edit.min.js" asp-append-version="true"></script>
+    </environment>
 }

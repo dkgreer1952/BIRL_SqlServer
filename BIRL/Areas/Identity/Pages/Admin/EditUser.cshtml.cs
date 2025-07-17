@@ -1,49 +1,4 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace BIRL.Areas.Identity.Pages.Admin;
-
-[Authorize(Roles = Constants.AdministratorsRole)]
-public class UserModel
-{
-    [Required]
-    [Display(Name = "UserName")]
-    public string UserName { get; set; }
-
-    [EmailAddress]
-    [Display(Name = "Email")]
-    public string Email { get; set; }
-
-    /*
-    \s*?                             #Eat leading whitespace
-    \(*? ([0 - 9]{3})\)*?            #Area code, parentheses optional
-    ([-. ])*?([0 - 9]{3})([-. ])*?   #Prefix, -, ., or space optional
-    ([0 - 9]{4})                     #suffix
-    |(\d*)                           #or all numeric
-    \s *?                            #Eat trailing whitespace
-    (? !.)                           #Fail if too long";
-    */
-
-    [Phone]
-    [RegularExpression(@"^\s*?\(*?([0-9]{3})\)*?([-. ])*?([0-9]{3})([-. ])*?([0-9]{4})|(\d*)\s*?(?!.)", ErrorMessage = "Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX, or all numeric")]
-    [Display(Name = "Phone number")]
-    public string Phone { get; set; }
-
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
-    [DataType(DataType.Password)]
-    [Display(Name = "Password")]
-    public string Password { get; set; }
-
-    [DataType(DataType.Password)]
-    [Display(Name = "Confirm password")]
-    [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
-    public string ConfirmPassword { get; set; }
-    public bool chkInAdministrators { get; set; }
-    public bool chkInManagers { get; set; }
-
-    [Display(Name = "Account Locked")]
-    public bool chkIsLocked { get; set; }
-
-}
 
 [Authorize(Roles = Constants.AdministratorsRole)]
 public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
@@ -51,7 +6,7 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
     private readonly UserManager<IdentityUser> _userManager = userManager;
 
     [BindProperty(SupportsGet = true)]
-    public UserModel Input { get; set; }
+    public User user { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public string UserId { get; set; }
@@ -62,16 +17,16 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
 
         if (User != null)
         {
-            Input.UserName = EditUser.UserName;
-            Input.Email = EditUser.Email;
-            Input.Phone = EditUser.PhoneNumber;
+            user.UserName = EditUser.UserName;
+            user.Email = EditUser.Email;
+            user.Phone = EditUser.PhoneNumber;
         }
 
         var UserRoles = _userManager.GetRolesAsync(EditUser).Result;
 
-        Input.chkInAdministrators = UserRoles.Contains(Constants.AdministratorsRole);
-        Input.chkInManagers = UserRoles.Contains(Constants.ManagersRole);
-        Input.chkIsLocked = _userManager.IsLockedOutAsync(EditUser).Result;
+        user.chkInAdministrators = UserRoles.Contains(Constants.AdministratorsRole);
+        user.chkInManagers = UserRoles.Contains(Constants.ManagersRole);
+        user.chkIsLocked = _userManager.IsLockedOutAsync(EditUser).Result;
 
         return Page();
     }
@@ -89,48 +44,48 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
         {
             var UserRoles = _userManager.GetRolesAsync(EditUser).Result;
 
-            var result = await _userManager.SetUserNameAsync(EditUser, Input.UserName);
+            var result = await _userManager.SetUserNameAsync(EditUser, user.UserName);
 
             if (result.Succeeded)
             {
-                var emailcode = await _userManager.GenerateChangeEmailTokenAsync(EditUser, Input.Email);
-                result = await _userManager.ChangeEmailAsync(EditUser, Input.Email, emailcode);
+                var emailcode = await _userManager.GenerateChangeEmailTokenAsync(EditUser, user.Email);
+                result = await _userManager.ChangeEmailAsync(EditUser, user.Email, emailcode);
             }
 
             if (result.Succeeded)
             {
-                var phonecode = await _userManager.GenerateChangePhoneNumberTokenAsync(EditUser, Input.Phone);
-                result = await _userManager.ChangePhoneNumberAsync(EditUser, Input.Phone, phonecode);
+                var phonecode = await _userManager.GenerateChangePhoneNumberTokenAsync(EditUser, user.Phone);
+                result = await _userManager.ChangePhoneNumberAsync(EditUser, user.Phone, phonecode);
             }
 
 
             if (result.Succeeded)
             {
 
-                if (!string.IsNullOrEmpty(Input.Password))
+                if (!string.IsNullOrEmpty(user.Password))
                 {
                     var ResetCode = await _userManager.GeneratePasswordResetTokenAsync(EditUser);
 
-                    result = await _userManager.ResetPasswordAsync(EditUser, ResetCode, Input.Password);
+                    result = await _userManager.ResetPasswordAsync(EditUser, ResetCode, user.Password);
                 }
             }
 
             if (result.Succeeded)
             {
-                if (UserRoles.Contains(Constants.AdministratorsRole) && !Input.chkInAdministrators)
+                if (UserRoles.Contains(Constants.AdministratorsRole) && !user.chkInAdministrators)
                 {
                     result = await _userManager.RemoveFromRoleAsync(EditUser, Constants.AdministratorsRole);
                 }
-                else if (!UserRoles.Contains(Constants.AdministratorsRole) && Input.chkInAdministrators)
+                else if (!UserRoles.Contains(Constants.AdministratorsRole) && user.chkInAdministrators)
                 {
                     result = await _userManager.AddToRoleAsync(EditUser, Constants.AdministratorsRole);
                 }
 
-                if (UserRoles.Contains(Constants.ManagersRole) && !Input.chkInManagers)
+                if (UserRoles.Contains(Constants.ManagersRole) && !user.chkInManagers)
                 {
                     result = await _userManager.RemoveFromRoleAsync(EditUser, Constants.ManagersRole);
                 }
-                else if (!UserRoles.Contains(Constants.ManagersRole) && Input.chkInManagers)
+                else if (!UserRoles.Contains(Constants.ManagersRole) && user.chkInManagers)
                 {
                     result = await _userManager.AddToRoleAsync(EditUser, Constants.ManagersRole);
                 }
@@ -138,7 +93,7 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
 
             if (result.Succeeded)
             {
-                if (Input.chkIsLocked)
+                if (user.chkIsLocked)
                 {
                     //User is being deliberately locked out (account disabled).
                     result = await _userManager.SetLockoutEndDateAsync(EditUser, DateTime.Now.AddYears(10));

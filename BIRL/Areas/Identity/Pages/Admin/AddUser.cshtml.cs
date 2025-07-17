@@ -2,9 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Areas.Identity.Pages.Admin;
 
-[Authorize(Roles = Constants.AdministratorsRole)]
-public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext context) : PageModel
+public class User
 {
+
     [BindProperty(SupportsGet = true)]
     [Required]
     [Display(Name = "UserName")]
@@ -27,14 +27,12 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
 
     [Phone]
     [RegularExpression(@"^\s*?\(*?([0-9]{3})\)*?([-. ])*?([0-9]{3})([-. ])*?([0-9]{4})|(\d*)\s*?(?!.)", ErrorMessage = "Phone should be XXX-XXX-XXXX or XXX.XXX.XXXX or (XXX) XXX-XXXX, or all numeric")]
-    [BindProperty(SupportsGet = true)]
     [Display(Name = "Phone number")]
     public string Phone { get; set; }
 
     [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
     [DataType(DataType.Password)]
     [Required]
-    [BindProperty(SupportsGet = true)]
     [Display(Name = "Password")]
     public string Password { get; set; }
 
@@ -43,14 +41,22 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
     [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
     public string ConfirmPassword { get; set; }
 
-    [BindProperty(SupportsGet = true)]
     public bool chkInAdministrators { get; set; }
-
-    [BindProperty(SupportsGet = true)]
     public bool chkInManagers { get; set; }
 
+    [Display(Name = "Account Locked")]
+    public bool chkIsLocked { get; set; }
+
+}
+
+[Authorize(Roles = Constants.AdministratorsRole)]
+public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext context) : PageModel
+{
     private readonly UserManager<IdentityUser> _userManager = userManager;
     private readonly BIRLContext _context = context;
+
+    [BindProperty(SupportsGet = true)]
+    public User user { get; set; }
 
     public void OnGet()
     {
@@ -63,34 +69,34 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
             return Page();
         }
 
-        var user = new IdentityUser { UserName = UserName, Email = Email };
+        var newUser = new IdentityUser { UserName = user.UserName, Email = user.Email };
 
         if (user != null)
         {
-            var result = await _userManager.CreateAsync(user, Password);
+            var result = await _userManager.CreateAsync(newUser, user.Password);
 
             if (result.Succeeded)
             {
-                var emailcode = await _userManager.GenerateChangeEmailTokenAsync(user, Email);
-                result = await _userManager.ChangeEmailAsync(user, Email, emailcode);
+                var emailcode = await _userManager.GenerateChangeEmailTokenAsync(newUser, user.Email);
+                result = await _userManager.ChangeEmailAsync(newUser, user.Email, emailcode);
             }
 
             if (result.Succeeded)
             {
-                var phonecode = await _userManager.GenerateChangePhoneNumberTokenAsync(user, Phone);
-                result = await _userManager.ChangePhoneNumberAsync(user, Phone, phonecode);
+                var phonecode = await _userManager.GenerateChangePhoneNumberTokenAsync(newUser, user.Phone);
+                result = await _userManager.ChangePhoneNumberAsync(newUser, user.Phone, phonecode);
             }
 
             if (result.Succeeded)
             {
-                if (chkInAdministrators)
+                if (user.chkInAdministrators)
                 {
-                    result = await _userManager.AddToRoleAsync(user, Constants.AdministratorsRole);
+                    result = await _userManager.AddToRoleAsync(newUser, Constants.AdministratorsRole);
                 }
 
-                if (chkInManagers)
+                if (user.chkInManagers)
                 {
-                    result = await _userManager.AddToRoleAsync(user, Constants.ManagersRole);
+                    result = await _userManager.AddToRoleAsync(newUser, Constants.ManagersRole);
                 }
             }
 
@@ -111,7 +117,7 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
 
             try
             {
-                SeedUserData.Initialize(_context, user.NormalizedUserName).Wait();
+                SeedUserData.Initialize(_context, newUser.NormalizedUserName).Wait();
             }
             catch (Exception)
             {
@@ -121,7 +127,7 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
         }
         else
         {
-            ModelState.AddModelError(string.Empty, $"Could not create user: {UserName}");
+            ModelState.AddModelError(string.Empty, $"Could not create user: {user.UserName}");
             return Page();
         }
 

@@ -58,5 +58,11 @@
     "inputFiles": [
       "wwwroot/js/log_edit.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/user_edit.min.js",
+    "inputFiles": [
+      "wwwroot/js/user_edit.js"
+    ]
   }
 ]

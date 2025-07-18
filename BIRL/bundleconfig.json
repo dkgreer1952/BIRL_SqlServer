@@ -64,5 +64,11 @@
     "inputFiles": [
       "wwwroot/js/user_edit.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cancel.min.js",
+    "inputFiles": [
+      "wwwroot/js/cancel.js"
+    ]
   }
 ]

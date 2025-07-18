@@ -40,8 +40,17 @@
             </div>
             <div class="mt-2">
                 <button type="submit" tabindex="4" class="btn btn-danger btn-sm btn-delete rounded me-2">Delete</button>
-                <button type="button" tabindex="5" onclick="Cancel()" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+                <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
             </div>
         </form>
     </div>
 </div>
+@section Scripts
+{
+    <environment include="Development">
+        <script src="~/js/cancel.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/js/cancel.min.js" asp-append-version="true"></script>
+    </environment>
+}

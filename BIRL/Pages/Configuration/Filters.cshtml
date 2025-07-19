@@ -273,30 +273,36 @@
 
         document.querySelector('button.btn-cancel').addEventListener('click', Cancel)
 
-        const btnCopy = document.querySelectorAll(`[data-group]`)
-        btnCopy.forEach(btn => {
-            btn.addEventListener('click', () => copyToClipboard(btn.dataset.group, btn.dataset.filter))
-        })
-
         const inputEls = document.querySelectorAll('input, textarea, select')
         inputEls.forEach(input => {
             input.addEventListener("change", setDirty)
         })
 
-        function copyToClipboard(GroupId, QueryId) {
+        //Use event delegation to copy any filter query with a single listener and handler
+        //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-            const id = `Groups_${GroupId}__LstFilterEx_${QueryId}__Query`
+        function accordionClicked(evt) {
+           const btn = evt.target.closest(`button[data-group]`)
+           if(btn != null) {
+               const group = btn.dataset.group
+               const filter = btn.dataset.filter
+               if(group != null && filter != null) {
+                    const id = `Groups_${group}__LstFilterEx_${filter}__Query`
+                    const elem = document.getElementById(id)
 
-            const elem = document.getElementById(id)
+                    if (elem != null) {
+                        evt.stopPropagation();
+                        navigator.clipboard.writeText(elem.value)
 
-            if (elem != null) {
-                navigator.clipboard.writeText(elem.value)
+                        const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
 
-                const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
-
-                theToast.show()
-            }
+                        theToast.show()
+                    }
+               }
+           }
         }
+
+        document.getElementById('accordionPanelsStayOpen').addEventListener('click', accordionClicked)
 
         window.addEventListener("beforeunload", BeforeWeGo);
     </script>

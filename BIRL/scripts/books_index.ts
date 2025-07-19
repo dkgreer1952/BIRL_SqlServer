@@ -71,6 +71,33 @@ const appendAlert = (message: string, type: string) => {
     }
 }
 
+//Use event delegation to process any click in the books table with a single listener and handler
+//https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
+
+function BooksClicked(evt) {
+    let btn: HTMLButtonElement;
+    const nodeName = (evt.target.nodeName as string).toLowerCase()
+    const el = evt.target as HTMLElement
+    switch (nodeName) {
+        case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
+        default:
+            btn = el.closest(`button[data-author]`);
+            if (btn != null) {
+                evt.stopPropagation();
+                WikiName(btn.dataset.author);
+            }
+    }
+}
+
+function FilterClicked(evt) {
+    const el = evt.target as HTMLElement
+    const btn = el.closest(`button[data-filter]`) as HTMLButtonElement;
+    if (btn != null) {
+        evt.stopPropagation();
+        BookFilterChanged()
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
 
@@ -80,14 +107,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSql = document.getElementById('btnSql')
     btnSql.addEventListener('click', () => appendAlert(btnSql.dataset.sqlinfo, 'info'))
 
-    const btnFilters = document.querySelectorAll(`button[data-filter]`) as NodeListOf<HTMLButtonElement>
-    btnFilters.forEach(btn => btn.addEventListener('click', BookFilterChanged))
+    document.getElementById('accordionPanelsStayOpen').addEventListener('click', FilterClicked)
 
-    const bookTitles = document.querySelectorAll('span.link-span') as NodeListOf<HTMLSpanElement>
-    bookTitles.forEach(bookTitle => bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname)))
-
-    const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
-    btnWikis.forEach(btnWiki => btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author)))
+    document.getElementById('tblBooks').addEventListener('click', BooksClicked)
 });
 
 bcDataChanged.onmessage = (messageEvent) => {
@@ -192,12 +214,6 @@ function AddBook(id: number, owner: string) {
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {
                         theRow.innerHTML = html;
-                        const bookTitle = theRow.querySelector('span') as HTMLSpanElement
-                        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
-                        const btnWikis = theRow.querySelectorAll('button') as NodeListOf<HTMLButtonElement>
-                        btnWikis.forEach(btnWiki => {
-                            btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
-                        })
                         const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)
@@ -234,12 +250,6 @@ function UpdateBook(id: number, owner: string) {
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {
                         theRow.innerHTML = html;
-                        const bookTitle = theRow.querySelector('span') as HTMLSpanElement
-                        bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
-                        const btnWikis = theRow.querySelectorAll('button') as NodeListOf<HTMLButtonElement>
-                        btnWikis.forEach(btnWiki => {
-                            btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
-                        })
                         const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)

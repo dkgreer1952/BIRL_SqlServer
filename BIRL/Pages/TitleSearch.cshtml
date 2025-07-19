@@ -254,14 +254,22 @@
             authorEl.value = ''
         }
 
-        document.querySelectorAll('span.link-span').forEach(span => span.addEventListener('click', () => {
-            navigator.clipboard.writeText(span.textContent)
+        //Use event delegation to copy any ISBN with a single listener and handler
+        //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-            const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
+        function CopyIsbn(evt) {
+            const nodeName = evt.target.nodeName.toLowerCase()
+            if(nodeName === 'span') {
+                evt.stopPropagation();
+                navigator.clipboard.writeText(evt.target.textContent)
 
-            theToast.show()
+                const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
 
-        }))
+                theToast.show()
+            }
+        }
+
+        document.getElementById('tblBooks').addEventListener('click', CopyIsbn)
     </script>
 
     <partial name="_ValidationScriptsPartial" />

@@ -17,10 +17,17 @@ authorFilterEl.addEventListener("change", () => {
 const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
 btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
 
-const btnWikis = document.querySelectorAll(`button.btn-wiki`) as NodeListOf<HTMLButtonElement>
-btnWikis.forEach(btnWiki => {
-    btnWiki.addEventListener('click', () => WikiName(btnWiki.dataset.author))
-})
+function AuthorsClicked(evt) {
+    const el = evt.target as HTMLElement
+    const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
+
+    if (btn != null) {
+        evt.stopPropagation();
+        WikiName(btn.dataset.author)
+    }
+}
+
+document.getElementById('tblAuthors').addEventListener('click', AuthorsClicked)
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;

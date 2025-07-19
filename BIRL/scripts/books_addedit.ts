@@ -85,30 +85,30 @@ function AddAssignedAuthorListeners() {
         btn.addEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid)))
     })
 }
-function HandleUnassignList() {
-    UnassignList(parseInt(this.dataset.listid))
-}
-function HandleRankChanged() {
-    setDirty()
-    if (this.reportValidity()) {
-        RankChanged(parseInt(this.value), parseInt(this.dataset.ranklist))
+function ListRankChanged(evt) {
+    const rankEl = evt.target as HTMLInputElement
+    if (rankEl.reportValidity()) {
+        evt.stopPropagation();
+        RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
     }
 }
 
+function ListUnassigned(evt) {
+    const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
+    if (btn != null) {
+        evt.stopPropagation();
+        UnassignList(parseInt(btn.dataset.listid))
+    }
+}
 function AddAssignedListListeners() {
-    const listBtns = document.querySelectorAll(`button[data-listid]`) as NodeListOf<HTMLButtonElement>
-    listBtns.forEach(btn => btn.addEventListener('click', HandleUnassignList));
-
-    const rankEls = document.querySelectorAll(`[data-ranklist]`) as NodeListOf<HTMLInputElement>
-    rankEls.forEach(rankEl => {
-        rankEl.addEventListener("change", HandleRankChanged)
-    })
+    const listTbl = document.getElementById('tblBookList') as HTMLTableElement
+    listTbl.addEventListener('change', ListRankChanged)
+    listTbl.addEventListener('click', ListUnassigned)
 
     const sortName = document.getElementById('listname') as HTMLElement
     const sortDate = document.getElementById('listdate') as HTMLElement
     sortName.addEventListener('click', () => SortAssignedLists('Name'))
     sortDate.addEventListener('click', () => SortAssignedLists('Date'))
-
 }
 
 function AddAssignedGenreListeners() {

@@ -85,10 +85,16 @@ function AddAssignedAuthorListeners() {
         btn.addEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid)))
     })
 }
+function RemoveAssignedAuthorListeners() {
+    const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
+    authorBtns.forEach(btn => {
+        btn.removeEventListener('click', () => UnassignAuthor(parseInt(btn.dataset.authorid)))
+    })
+}
+
 function ListRankChanged(evt) {
     const rankEl = evt.target as HTMLInputElement
     if (rankEl.reportValidity()) {
-        evt.stopPropagation();
         RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
     }
 }
@@ -96,7 +102,6 @@ function ListRankChanged(evt) {
 function ListUnassigned(evt) {
     const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        evt.stopPropagation();
         UnassignList(parseInt(btn.dataset.listid))
     }
 }
@@ -111,9 +116,27 @@ function AddAssignedListListeners() {
     sortDate.addEventListener('click', () => SortAssignedLists('Date'))
 }
 
+function RemoveAssignedListListeners() {
+    const tblBookList = document.getElementById('tblBookList') as HTMLTableElement
+    if (tblBookList != null) {
+        const sortName = document.getElementById('listname') as HTMLElement
+        const sortDate = document.getElementById('listdate') as HTMLElement
+
+        tblBookList.removeEventListener('change', ListRankChanged)
+        tblBookList.removeEventListener('click', ListUnassigned)
+        sortName.removeEventListener('click', () => SortAssignedLists('Name'))
+        sortDate.removeEventListener('click', () => SortAssignedLists('Date'))
+    }
+}
+
 function AddAssignedGenreListeners() {
     const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
     genreBtns.forEach(btn => btn.addEventListener('click', () => UnassignGenre(parseInt(btn.dataset.genreid))));
+}
+
+function RemoveAssignedGenreListeners() {
+    const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
+    genreBtns.forEach(btn => btn.removeEventListener('click', () => UnassignGenre(parseInt(btn.dataset.genreid))));
 }
 
 if (isbn.value.trim() != '') {
@@ -396,6 +419,10 @@ function RefreshGenres(action: string) {
 }
 
 function ShowAuthorsList() {
+    let authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
+    if (authorsList != null) {
+        authorsList.removeEventListener('change', () => AssignAuthor(parseInt(authorsList.value)))
+    }
     const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
     fetch(url, {
         method: 'post',
@@ -417,6 +444,7 @@ function ShowAuthorsList() {
 }
 
 function ShowAssignedAuthors() {
+    RemoveAssignedAuthorListeners()
     const url = '?handler=AssignedAuthorsPartial'
     fetch(url, {
         method: 'post',
@@ -436,6 +464,11 @@ function ShowAssignedAuthors() {
 }
 
 function ShowListsList() {
+    let listsList = document.getElementById('SelectedListId') as HTMLSelectElement
+    if (listsList != null) {
+        listsList.removeEventListener('change', () => AssignList(parseInt(listsList.value)))
+        listsList.removeEventListener('focus', filterLists)
+    }
     const url = '?handler=ListsPartial'
     fetch(url, {
         method: 'post',
@@ -457,6 +490,7 @@ function ShowListsList() {
 }
 
 function ShowAssignedLists(SortCol?: string, SortDir?: string) {
+    RemoveAssignedListListeners()
     const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
     fetch(url, {
         method: 'post',
@@ -504,6 +538,11 @@ function SortAssignedLists(Col: string) {
 }
 
 function ShowGenresList() {
+    let genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
+    if (genresList != null) {
+        genresList.removeEventListener('change', () => AssignGenre(parseInt(genresList.value)))
+        genresList.removeEventListener('focus', filterGenres)
+    }
     const url = '?handler=GenresPartial'
     fetch(url, {
         method: 'post',
@@ -526,6 +565,7 @@ function ShowGenresList() {
 }
 
 function ShowAssignedGenres() {
+    RemoveAssignedGenreListeners()
     const url = '?handler=AssignedGenresPartial'
     fetch(url, {
         method: 'post',

@@ -260,7 +260,6 @@
         function CopyIsbn(evt) {
             const nodeName = evt.target.nodeName.toLowerCase()
             if(nodeName === 'span') {
-                evt.stopPropagation();
                 navigator.clipboard.writeText(evt.target.textContent)
 
                 const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))

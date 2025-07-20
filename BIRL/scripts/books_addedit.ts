@@ -79,20 +79,19 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("beforeunload", BeforeWeGo);
 
 });
-function UnassignAuthorEvt() {
-    UnassignAuthor(parseInt(this.dataset.authorid))
+function UnassignAuthorEvt(evt) {
+    const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
+    if (btnRemove != null) {
+        UnassignAuthor(parseInt(btnRemove.dataset.authorid))
+    }
 }
 function AddAssignedAuthorListeners() {
-    const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
-    authorBtns.forEach(btn => {
-        btn.addEventListener('click', UnassignAuthorEvt)
-    })
+    const authorsTbl = document.getElementById('tblAuthors') as HTMLTableElement
+    authorsTbl.addEventListener('click', UnassignAuthorEvt)
 }
 function RemoveAssignedAuthorListeners() {
-    const authorBtns = document.querySelectorAll(`button[data-authorid]`) as NodeListOf<HTMLButtonElement>
-    authorBtns.forEach(btn => {
-        btn.removeEventListener('click', UnassignAuthorEvt)
-    })
+    const authorsTbl = document.getElementById('tblAuthors') as HTMLTableElement
+    authorsTbl.removeEventListener('click', UnassignAuthorEvt)
 }
 
 function ListRankChanged(evt) {
@@ -134,17 +133,20 @@ function RemoveAssignedListListeners() {
         sortDate.removeEventListener('click', () => SortAssignedLists('Date'))
     }
 }
-function UnassignGenreEvt() {
-    UnassignGenre(parseInt(this.dataset.genreid))
+function UnassignGenreEvt(evt) {
+    const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
+    if (btnRemove != null) {
+        UnassignGenre(parseInt(btnRemove.dataset.genreid))
+    }
 }
 function AddAssignedGenreListeners() {
-    const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
-    genreBtns.forEach(btn => btn.addEventListener('click', UnassignGenreEvt));
+    const tblGenres = document.getElementById('tblGenres') as HTMLTableElement
+    tblGenres.addEventListener('click', UnassignGenreEvt)
 }
 
 function RemoveAssignedGenreListeners() {
-    const genreBtns = document.querySelectorAll(`button[data-genreid]`) as NodeListOf<HTMLButtonElement>
-    genreBtns.forEach(btn => btn.removeEventListener('click', UnassignGenreEvt));
+    const tblGenres = document.getElementById('tblGenres') as HTMLTableElement
+    tblGenres.removeEventListener('click', UnassignGenreEvt)
 }
 
 if (isbn.value.trim() != '') {

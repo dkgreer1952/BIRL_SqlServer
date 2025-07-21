@@ -141,7 +141,9 @@
                                 <th>Unassigned Authors</th>
                             </tr>
                             <tr>
-                                <td id="assignedAuthors_placeholder" class="assigned"><partial name="_AssignedAuthorsPartial" for="AssignedAuthors" /></td>
+                                <td class="assigned">
+                                    <table id="tblAuthors"><partial name="_AssignedAuthorsPartial" for="AssignedAuthors" /></table>
+                                </td>
                                 <td class="unassigned">
                                     <div class="input-group input-group-sm flex-nowrap">
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
@@ -175,7 +177,21 @@
                                 <th>Unassigned Book Lists</th>
                             </tr>
                             <tr>
-                                <td id="assignedLists_placeholder" class="assigned"><partial name="_AssignedListsPartial" for="AssignedLists" /></td>
+                                <td class="assigned">
+                                    <table id="tblBookList" class="w-100">
+                                        <thead>
+                                            <tr>
+                                                <th><button id="listname" type="button">Name</button></th>
+                                                <th>Rank</th>
+                                                <th><button id="listdate" type="button">Date</button></th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <partial name="_AssignedListsPartial" for="AssignedLists" />
+                                        </tbody>
+                                    </table>
+                                </td>
                                 <td class="unassigned">
                                     <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="16" aria-label="Filter Lists" />
                                     <span id="ListsPlaceholder" class="unassigned"></span>
@@ -188,7 +204,7 @@
                                 <th>Unassigned Genres</th>
                             </tr>
                             <tr>
-                                <td id="assignedGenres_placeholder" class="assigned"><partial name="_AssignedGenresPartial" for="AssignedGenres" /></td>
+                                <td class="assigned"><table id="tblGenres"><partial name="_AssignedGenresPartial" for="AssignedGenres" /></table></td>
                                 <td class="unassigned">
                                     <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="18" aria-label="Filter Genres" />
                                     <span id="GenresPlaceholder" class="unassigned"></span>

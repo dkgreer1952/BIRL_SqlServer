@@ -1,34 +1,22 @@
 ﻿@using BIRL.Pages.Books
 @model List<Booklist>
-<table id="tblBookList" class="w-100">
-    <thead>
+@if (Model is not null)
+{
+    for (int l = 0; l < Model.Count; l++)
+    {
         <tr>
-            <th><button id="listname" type="button">Name</button></th>
-            <th>Rank</th>
-            <th><button id="listdate" type="button">Date</button></th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model is not null)
-        {
-            for (int l = 0; l < Model.Count; l++)
-            {
-                <tr>
-                    @{
-                        string placeholder = Model[l].Added ? "Added" : string.Empty;
-                        string focusme = Model[l].FocusMe ? "data-focus" : string.Empty;
-                        string rank_label = Model[l].ListName + " Rank";
-                        string deleteLabel = "Unassign " + Model[l].ListName;
-                    }
-                    <td>
-                        <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
-                    </td>
-                    <td><input type="number" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" @focusme value="@Model[l].Rank" /></td>
-                    <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
-                    <td><button type="button" data-listid="@Model[l].Listid" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list"><svg class="icon"><use href="#trash"></use></svg></button></td>
-                </tr>
+            @{
+                string placeholder = Model[l].Added ? "Added" : string.Empty;
+                string focusme = Model[l].FocusMe ? "data-focus" : string.Empty;
+                string rank_label = Model[l].ListName + " Rank";
+                string deleteLabel = "Unassign " + Model[l].ListName;
             }
-        }
-    </tbody>
-</table>
+            <td>
+                <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
+            </td>
+            <td><input type="number" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" @focusme value="@Model[l].Rank" /></td>
+            <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
+            <td><button type="button" data-listid="@Model[l].Listid" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list"><svg class="icon"><use href="#trash"></use></svg></button></td>
+        </tr>
+    }
+}

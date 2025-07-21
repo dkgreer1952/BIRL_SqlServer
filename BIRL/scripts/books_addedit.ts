@@ -19,9 +19,19 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel),
     token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value,
     assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement,
 
+    authorsPlaceholder = document.getElementById('AuthorsPlaceholder') as HTMLSpanElement,
+    listsPlaceholder = document.getElementById('ListsPlaceholder') as HTMLSpanElement,
+    genresPlaceholder = document.getElementById('GenresPlaceholder') as HTMLSpanElement,
     assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement,
     assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement,
     assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement,
+
+    tblLists = (document.getElementById('tblBookList') as HTMLTableElement).tBodies[0],
+    tblGenres = document.getElementById('tblGenres') as HTMLTableElement,
+    tblAuthors = document.getElementById('tblAuthors') as HTMLTableElement,
+
+    nameHeader = document.getElementById('listname') as HTMLInputElement,
+    dateHeader = document.getElementById('listdate') as HTMLInputElement,
 
     filterListsEl = document.getElementById("filterlists") as HTMLInputElement,
     filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement,
@@ -47,9 +57,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ShowListsList()
     ShowGenresList()
 
-    AddAssignedAuthorListeners()
-    AddAssignedListListeners()
-    AddAssignedGenreListeners()
+    tblAuthors.addEventListener('click', UnassignAuthorEvt)
+
+    authorsPlaceholder.addEventListener('change', AuthorSelectedEvt)
+    listsPlaceholder.addEventListener('change', ListSelectedEvt)
+    listPattern.addEventListener('blur', filterLists)
+
+    tblLists.addEventListener('change', ListRankChanged)
+    tblLists.addEventListener('click', ListUnassigned)
+
+    nameHeader.addEventListener('click', SortEvt)
+    dateHeader.addEventListener('click', SortEvt)
+
+    genresPlaceholder.addEventListener('change', GenreSelectedEvt)
+    genrePattern.addEventListener('blur', filterGenres)
+
+    tblGenres.addEventListener('click', UnassignGenreEvt)
 
     const inputEls = document.querySelectorAll('input:not(#AuthorPattern):not(#filterlists):not(#filtergenres), textarea') as NodeListOf<HTMLInputElement>
     inputEls.forEach(input => {
@@ -66,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('btnGoodReads').addEventListener('click', () => {
         let AuthorName: string;
         try {
-            let authorArray = JSON.parse((document.getElementById('jsonAssignedAuthors') as HTMLInputElement).value.trim())
+            let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
             if (authorArray.length > 0) {
                 AuthorName = authorArray[0].Name
             }
@@ -79,19 +102,12 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("beforeunload", BeforeWeGo);
 
 });
+
 function UnassignAuthorEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
     if (btnRemove != null) {
         UnassignAuthor(parseInt(btnRemove.dataset.authorid))
     }
-}
-function AddAssignedAuthorListeners() {
-    const authorsTbl = document.getElementById('tblAuthors') as HTMLTableElement
-    authorsTbl.addEventListener('click', UnassignAuthorEvt)
-}
-function RemoveAssignedAuthorListeners() {
-    const authorsTbl = document.getElementById('tblAuthors') as HTMLTableElement
-    authorsTbl.removeEventListener('click', UnassignAuthorEvt)
 }
 
 function ListRankChanged(evt) {
@@ -107,46 +123,15 @@ function ListUnassigned(evt) {
         UnassignList(parseInt(btn.dataset.listid))
     }
 }
+
 function SortEvt() {
     SortAssignedLists(this.textContent)
-}
-function AddAssignedListListeners() {
-    const listTbl = document.getElementById('tblBookList') as HTMLTableElement
-    listTbl.addEventListener('change', ListRankChanged)
-    listTbl.addEventListener('click', ListUnassigned)
-
-    const sortName = document.getElementById('listname') as HTMLElement
-    const sortDate = document.getElementById('listdate') as HTMLElement
-    sortName.addEventListener('click', SortEvt)
-    sortDate.addEventListener('click', SortEvt)
-}
-
-function RemoveAssignedListListeners() {
-    const tblBookList = document.getElementById('tblBookList') as HTMLTableElement
-    if (tblBookList != null) {
-        const sortName = document.getElementById('listname') as HTMLElement
-        const sortDate = document.getElementById('listdate') as HTMLElement
-
-        tblBookList.removeEventListener('change', ListRankChanged)
-        tblBookList.removeEventListener('click', ListUnassigned)
-        sortName.removeEventListener('click', () => SortAssignedLists('Name'))
-        sortDate.removeEventListener('click', () => SortAssignedLists('Date'))
-    }
 }
 function UnassignGenreEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
     if (btnRemove != null) {
         UnassignGenre(parseInt(btnRemove.dataset.genreid))
     }
-}
-function AddAssignedGenreListeners() {
-    const tblGenres = document.getElementById('tblGenres') as HTMLTableElement
-    tblGenres.addEventListener('click', UnassignGenreEvt)
-}
-
-function RemoveAssignedGenreListeners() {
-    const tblGenres = document.getElementById('tblGenres') as HTMLTableElement
-    tblGenres.removeEventListener('click', UnassignGenreEvt)
 }
 
 if (isbn.value.trim() != '') {
@@ -427,14 +412,14 @@ function RefreshGenres(action: string) {
         alert(error)
     });
 }
-function AuthorSelectedEvt() {
-    AssignAuthor(parseInt(this.value))
+
+function AuthorSelectedEvt(evt) {
+    const select = evt.target.closest('select')
+    if (select != null) {
+        AssignAuthor(parseInt(select.value))
+    }
 }
 function ShowAuthorsList() {
-    let authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
-    if (authorsList != null) {
-        authorsList.removeEventListener('change', AuthorSelectedEvt)
-    }
     const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
     fetch(url, {
         method: 'post',
@@ -445,10 +430,8 @@ function ShowAuthorsList() {
         body: assignedAuthorsInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('AuthorsPlaceholder').innerHTML = html
-        const authorsList = document.getElementById('SelectedAuthorId') as HTMLSelectElement
-        authorsList.addEventListener('change', AuthorSelectedEvt)
-        authorsList.focus()
+        authorsPlaceholder.innerHTML = html
+        document.getElementById('SelectedAuthorId').focus()
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -456,7 +439,6 @@ function ShowAuthorsList() {
 }
 
 function ShowAssignedAuthors() {
-    RemoveAssignedAuthorListeners()
     const url = '?handler=AssignedAuthorsPartial'
     fetch(url, {
         method: 'post',
@@ -467,23 +449,20 @@ function ShowAssignedAuthors() {
         body: assignedAuthorsInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('assignedAuthors_placeholder').innerHTML = html
-        AddAssignedAuthorListeners()
+        tblAuthors.innerHTML = html
     }).catch((error) => {
         console.error(error)
         alert(error)
     });
 }
 
-function ListSelectedEvt() {
-    AssignList(parseInt(this.value))
+function ListSelectedEvt(evt) {
+    const select = evt.target.closest('select')
+    if (select != null) {
+        AssignList(parseInt(select.value))
+    }
 }
 function ShowListsList() {
-    let listsList = document.getElementById('SelectedListId') as HTMLSelectElement
-    if (listsList != null) {
-        listsList.removeEventListener('change', ListSelectedEvt)
-        listsList.removeEventListener('focus', filterLists)
-    }
     const url = '?handler=ListsPartial'
     fetch(url, {
         method: 'post',
@@ -494,10 +473,7 @@ function ShowListsList() {
         body: assignedListsInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('ListsPlaceholder').innerHTML = html
-        const listsList = document.getElementById('SelectedListId') as HTMLSelectElement
-        listsList.addEventListener('change', ListSelectedEvt)
-        listsList.addEventListener('focus', filterLists)
+        listsPlaceholder.innerHTML = html
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -505,7 +481,6 @@ function ShowListsList() {
 }
 
 function ShowAssignedLists(SortCol?: string, SortDir?: string) {
-    RemoveAssignedListListeners()
     const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
     fetch(url, {
         method: 'post',
@@ -516,12 +491,13 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         body: assignedListsInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('assignedLists_placeholder').innerHTML = html
+        tblLists.innerHTML = html
+        nameHeader.className = null; dateHeader.className = null;
         if (SortCol == 'Date') {
-            document.getElementById('listdate').className += SortDir == 'Asc' ? 'up' : 'down'
+            dateHeader.className = SortDir == 'Asc' ? 'up' : 'down'
         }
         else if (SortCol == 'Name') {
-            document.getElementById('listname').className += SortDir == 'Asc' ? 'up' : 'down'
+            nameHeader.className = SortDir == 'Asc' ? 'up' : 'down'
         }
         setAssignedListsHeight()
         let focusEl = document.querySelector('input[data-focus]') as HTMLInputElement
@@ -530,7 +506,6 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
             focusEl.focus()
         }
 
-        AddAssignedListListeners()
         ActivateTooltips()
     }).catch((error) => {
         console.error(error)
@@ -540,7 +515,6 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
 
 let AssignedListsSortCol = 'Name', AssignedListsSortDir = 'Asc';
 function SortAssignedLists(Col: string) {
-
     if (AssignedListsSortCol == Col) {
         AssignedListsSortDir = AssignedListsSortDir == 'Asc' ? 'Desc' : 'Asc'
     }
@@ -551,15 +525,14 @@ function SortAssignedLists(Col: string) {
 
     ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
 }
-function GenreSelectedEvt() {
-    AssignGenre(parseInt(this.value))
+
+function GenreSelectedEvt(evt) {
+    const select = evt.target.closest('select')
+    if (select != null) {
+        AssignGenre(parseInt(select.value))
+    }
 }
 function ShowGenresList() {
-    let genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
-    if (genresList != null) {
-        genresList.removeEventListener('change', GenreSelectedEvt)
-        genresList.removeEventListener('focus', filterGenres)
-    }
     const url = '?handler=GenresPartial'
     fetch(url, {
         method: 'post',
@@ -570,11 +543,7 @@ function ShowGenresList() {
         body: assignedGenresInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('GenresPlaceholder').innerHTML = html
-        const genresList = document.getElementById('SelectedGenreId') as HTMLSelectElement
-        genresList.addEventListener('change', GenreSelectedEvt)
-        genresList.addEventListener('focus', filterGenres)
-
+        genresPlaceholder.innerHTML = html
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -582,7 +551,6 @@ function ShowGenresList() {
 }
 
 function ShowAssignedGenres() {
-    RemoveAssignedGenreListeners()
     const url = '?handler=AssignedGenresPartial'
     fetch(url, {
         method: 'post',
@@ -593,8 +561,7 @@ function ShowAssignedGenres() {
         body: assignedGenresInput.value
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
-        document.getElementById('assignedGenres_placeholder').innerHTML = html
-        AddAssignedGenreListeners()
+        tblGenres.innerHTML = html
     }).catch((error) => {
         console.error(error)
         alert(error)

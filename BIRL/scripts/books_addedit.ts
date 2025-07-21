@@ -414,10 +414,7 @@ function RefreshGenres(action: string) {
 }
 
 function AuthorSelectedEvt(evt) {
-    const select = evt.target.closest('select')
-    if (select != null) {
-        AssignAuthor(parseInt(select.value))
-    }
+    AssignAuthor(parseInt(evt.target.value))
 }
 function ShowAuthorsList() {
     const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
@@ -457,10 +454,7 @@ function ShowAssignedAuthors() {
 }
 
 function ListSelectedEvt(evt) {
-    const select = evt.target.closest('select')
-    if (select != null) {
-        AssignList(parseInt(select.value))
-    }
+    AssignList(parseInt(evt.target.value))
 }
 function ShowListsList() {
     const url = '?handler=ListsPartial'
@@ -527,10 +521,7 @@ function SortAssignedLists(Col: string) {
 }
 
 function GenreSelectedEvt(evt) {
-    const select = evt.target.closest('select')
-    if (select != null) {
-        AssignGenre(parseInt(select.value))
-    }
+    AssignGenre(parseInt(evt.target.value))
 }
 function ShowGenresList() {
     const url = '?handler=GenresPartial'

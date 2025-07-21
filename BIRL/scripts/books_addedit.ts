@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
     listsPlaceholder.addEventListener('change', ListSelectedEvt)
     listPattern.addEventListener('blur', filterLists)
 
-    tblLists.addEventListener('change', ListRankChanged)
-    tblLists.addEventListener('click', ListUnassigned)
+    tblLists.addEventListener('click', ListUnassigned);
+    tblLists.addEventListener('change', ListRankChanged); //Monitor dynamic rank inputs for changes
 
     nameHeader.addEventListener('click', SortEvt)
     dateHeader.addEventListener('click', SortEvt)
@@ -74,7 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tblGenres.addEventListener('click', UnassignGenreEvt)
 
-    const inputEls = document.querySelectorAll('input:not(#AuthorPattern):not(#filterlists):not(#filtergenres), textarea') as NodeListOf<HTMLInputElement>
+    //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
+    const inputEls = document.querySelectorAll('input:not(#AuthorPattern):not(#filterlists):not(#filtergenres):not([data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
     inputEls.forEach(input => {
         input.addEventListener("change", setDirty)
     })
@@ -113,6 +114,7 @@ function UnassignAuthorEvt(evt) {
 function ListRankChanged(evt) {
     const rankEl = evt.target as HTMLInputElement
     if (rankEl.reportValidity()) {
+        setDirty()
         RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
     }
 }

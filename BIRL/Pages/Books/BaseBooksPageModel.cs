@@ -8,7 +8,7 @@ public class Booklist
 {
     public Booklist() { }
 
-    public Booklist(List inList, int? inRank, DateTime? createDate, bool bAdded, bool focusme)
+    public Booklist(List inList, int? inRank, DateTime? createDate, bool bAdded)
     {
         Listid = inList.ListId;
         ListName = inList.ListName;
@@ -16,7 +16,6 @@ public class Booklist
         Rank = inRank;
         Ownerid = inList.OwnerId;
         Added = bAdded;
-        FocusMe = focusme;
         CreateDate = createDate;
     }
     public int Listid { get; set; }
@@ -25,7 +24,6 @@ public class Booklist
     public int? Rank { get; set; }
     public string Ownerid { get; set; }
     public bool Added { get; set; }
-    public bool FocusMe { get; set; }
     public DateTime? CreateDate { get; set; }
 }
 

@@ -23,7 +23,7 @@ public class EditModel : BaseBooksPageModel
         var qryAssignedLists = from l in _context.BooksListsLinks.Include(l => l.List)
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
-                               select new Booklist(l.List, l.Rank, l.CreateDate.Date, false, false);
+                               select new Booklist(l.List, l.Rank, l.CreateDate.Date, false);
 
         AssignedLists = await qryAssignedLists.AsNoTracking().ToListAsync();
 

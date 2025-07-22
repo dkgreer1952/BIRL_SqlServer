@@ -47,8 +47,6 @@ bcDataChanged.onmessage = (messageEvent) => {
     };
 }
 
-//Listeners
-
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
 
@@ -57,83 +55,56 @@ document.addEventListener("DOMContentLoaded", () => {
     ShowListsList()
     ShowGenresList()
 
-    tblAuthors.addEventListener('click', UnassignAuthorEvt)
-
-    authorsPlaceholder.addEventListener('change', AuthorSelectedEvt)
-    listsPlaceholder.addEventListener('change', ListSelectedEvt)
-    listPattern.addEventListener('blur', filterLists)
-
-    tblLists.addEventListener('click', ListUnassigned);
-    tblLists.addEventListener('change', ListRankChanged); //Monitor dynamic rank inputs for changes
-
-    nameHeader.addEventListener('click', SortEvt)
-    dateHeader.addEventListener('click', SortEvt)
-
-    genresPlaceholder.addEventListener('change', GenreSelectedEvt)
-    genrePattern.addEventListener('blur', filterGenres)
-
-    tblGenres.addEventListener('click', UnassignGenreEvt)
-
-    //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-    const inputEls = document.querySelectorAll('input:not(#AuthorPattern):not(#filterlists):not(#filtergenres):not([data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
-    inputEls.forEach(input => {
-        input.addEventListener("change", setDirty)
-    })
-
-    const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
-    submitBtns.forEach(btn => {
-        btn.addEventListener('click', notLeaving)
-    })
-
-    document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)
-
-    document.getElementById('btnGoodReads').addEventListener('click', () => {
-        let AuthorName: string;
-        try {
-            let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
-            if (authorArray.length > 0) {
-                AuthorName = authorArray[0].Name
-            }
-        }
-        catch (e) { }
-
-        GoodReads((document.getElementById('Book_Title') as HTMLInputElement).value, AuthorName)
-    })
 
     window.addEventListener("beforeunload", BeforeWeGo);
 
 });
 
-function UnassignAuthorEvt(evt) {
-    const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
-    if (btnRemove != null) {
-        UnassignAuthor(parseInt(btnRemove.dataset.authorid))
-    }
-}
+//Listeners
 
-function ListRankChanged(evt) {
-    const rankEl = evt.target as HTMLInputElement
-    if (rankEl.reportValidity()) {
-        setDirty()
-        RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
-    }
-}
+tblAuthors.addEventListener('click', UnassignAuthorEvt)
+tblLists.addEventListener('click', UnassignListEvt)
+tblLists.addEventListener('change', ListRankChanged); //Monitor dynamic rank inputs for changes
+tblGenres.addEventListener('click', UnassignGenreEvt)
 
-function ListUnassigned(evt) {
-    const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
-    if (btn != null) {
-        UnassignList(parseInt(btn.dataset.listid))
+authorsPlaceholder.addEventListener('change', AuthorSelectedEvt)
+listsPlaceholder.addEventListener('change', ListSelectedEvt)
+genresPlaceholder.addEventListener('change', GenreSelectedEvt)
+
+listPattern.addEventListener('blur', filterLists)
+genrePattern.addEventListener('blur', filterGenres)
+
+nameHeader.addEventListener('click', SortEvt)
+dateHeader.addEventListener('click', SortEvt)
+
+//Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
+const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
+inputEls.forEach(input => {
+    input.addEventListener("change", setDirty)
+})
+
+const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+submitBtns.forEach(btn => {
+    btn.addEventListener('click', notLeaving)
+})
+
+document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)
+
+document.getElementById('btnGoodReads').addEventListener('click', () => {
+    let AuthorName: string;
+    try {
+        let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
+        if (authorArray.length > 0) {
+            AuthorName = authorArray[0].Name
+        }
     }
-}
+    catch (e) { }
+
+    GoodReads((document.getElementById('Book_Title') as HTMLInputElement).value, AuthorName)
+})
 
 function SortEvt() {
     SortAssignedLists(this.textContent)
-}
-function UnassignGenreEvt(evt) {
-    const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
-    if (btnRemove != null) {
-        UnassignGenre(parseInt(btnRemove.dataset.genreid))
-    }
 }
 
 if (isbn.value.trim() != '') {
@@ -201,6 +172,9 @@ function setAssignedListsHeight() {
     }
 }
 
+function AuthorSelectedEvt(evt) {
+    AssignAuthor(parseInt(evt.target.value))
+}
 function AssignAuthor(AuthorId: number) {
     const url = `/api/books/addauthor/${AuthorId}/${ownerId}`
     fetch(url, {
@@ -223,6 +197,12 @@ function AssignAuthor(AuthorId: number) {
     });
 }
 
+function UnassignAuthorEvt(evt) {
+    const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
+    if (btnRemove != null) {
+        UnassignAuthor(parseInt(btnRemove.dataset.authorid))
+    }
+}
 function UnassignAuthor(id: number) {
     const url = `/api/books/removeauthor/${id}/${ownerId}`
     fetch(url, {
@@ -265,7 +245,12 @@ function RefreshAuthors(action: string) {
     });
 }
 
+let focusList = 0;
+function ListSelectedEvt(evt) {
+    AssignList(parseInt(evt.target.value))
+}
 function AssignList(ListId: number) {
+    focusList = ListId
     const url = `/api/books/addlist/${ListId}/${ownerId}`
     fetch(url, {
         method: 'put',
@@ -287,6 +272,12 @@ function AssignList(ListId: number) {
     });
 }
 
+function UnassignListEvt(evt) {
+    const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
+    if (btn != null) {
+        UnassignList(parseInt(btn.dataset.listid))
+    }
+}
 function UnassignList(id: number) {
     const url = `/api/books/removelist/${id}/${ownerId}`
     fetch(url, {
@@ -308,6 +299,13 @@ function UnassignList(id: number) {
     });
 }
 
+function ListRankChanged(evt) {
+    const rankEl = evt.target as HTMLInputElement
+    if (rankEl.reportValidity()) {
+        setDirty()
+        RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
+    }
+}
 function RankChanged(rank: number, listid: number) {
     let url = `/api/books/rankchanged/${listid}/${ownerId}`
 
@@ -351,6 +349,9 @@ function RefreshLists(action: string) {
     });
 }
 
+function GenreSelectedEvt(evt) {
+    AssignGenre(parseInt(evt.target.value))
+}
 function AssignGenre(GenreId: number) {
     const url = `/api/books/addgenre/${GenreId}/${ownerId}`
     fetch(url, {
@@ -373,6 +374,12 @@ function AssignGenre(GenreId: number) {
     });
 }
 
+function UnassignGenreEvt(evt) {
+    const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
+    if (btnRemove != null) {
+        UnassignGenre(parseInt(btnRemove.dataset.genreid))
+    }
+}
 function UnassignGenre(id: number) {
     const url = `/api/books/removegenre/${id}/${ownerId}`
     fetch(url, {
@@ -415,9 +422,6 @@ function RefreshGenres(action: string) {
     });
 }
 
-function AuthorSelectedEvt(evt) {
-    AssignAuthor(parseInt(evt.target.value))
-}
 function ShowAuthorsList() {
     const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
     fetch(url, {
@@ -453,10 +457,6 @@ function ShowAssignedAuthors() {
         console.error(error)
         alert(error)
     });
-}
-
-function ListSelectedEvt(evt) {
-    AssignList(parseInt(evt.target.value))
 }
 function ShowListsList() {
     const url = '?handler=ListsPartial'
@@ -496,12 +496,13 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
             nameHeader.className = SortDir == 'Asc' ? 'up' : 'down'
         }
         setAssignedListsHeight()
-        let focusEl = document.querySelector('input[data-focus]') as HTMLInputElement
-        if (focusEl != null) {
-            focusEl.scrollIntoView(true)
-            focusEl.focus()
+        if (focusList > 0) {
+            const el = document.querySelector(`input[data-ranklist="${focusList}"]`) as HTMLInputElement
+            if (el != null) {
+                el.focus()
+                focusList = 0
+            }
         }
-
         ActivateTooltips()
     }).catch((error) => {
         console.error(error)
@@ -520,10 +521,6 @@ function SortAssignedLists(Col: string) {
     }
 
     ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
-}
-
-function GenreSelectedEvt(evt) {
-    AssignGenre(parseInt(evt.target.value))
 }
 function ShowGenresList() {
     const url = '?handler=GenresPartial'

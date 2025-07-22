@@ -175,7 +175,7 @@ bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [F
 
     if (context.Lists.Find(id, DataOwner) is List theList)
     {
-        AssignedLists.Add(new(theList, null, null, true, true));
+        AssignedLists.Add(new(theList, null, null, true));
 
         AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
     }
@@ -198,7 +198,6 @@ bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:min(1)?}", (int id, str
     if (AssignedLists.Find(l => l.Listid == id && l.Ownerid == Ownerid) is Booklist theList)
     {
         theList.Rank = rank;
-        theList.FocusMe = false;
     }
 
     return Results.Ok(JsonSerializer.Serialize(AssignedLists));

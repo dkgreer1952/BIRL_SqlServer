@@ -7,14 +7,13 @@
         <tr>
             @{
                 string placeholder = Model[l].Added ? "Added" : string.Empty;
-                string focusme = Model[l].FocusMe ? "data-focus" : string.Empty;
                 string rank_label = Model[l].ListName + " Rank";
                 string deleteLabel = "Unassign " + Model[l].ListName;
             }
             <td>
                 <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
             </td>
-            <td><input type="number" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" @focusme value="@Model[l].Rank" /></td>
+            <td><input type="number" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" value="@Model[l].Rank" /></td>
             <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
             <td><button type="button" data-listid="@Model[l].Listid" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list"><svg class="icon"><use href="#trash"></use></svg></button></td>
         </tr>

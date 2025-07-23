@@ -159,7 +159,7 @@ radios.forEach(radio => {
     })
 })
 
-btnSearchAuthors.addEventListener('click', ShowAuthorsList)
+btnSearchAuthors.addEventListener('click', () => ShowAuthorsList())
 
 //end listeners
 function setAssignedListsHeight() {
@@ -187,7 +187,7 @@ function AssignAuthor(AuthorId: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        ShowAuthorsList();
+        ShowAuthorsList(false);
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
@@ -215,7 +215,7 @@ function UnassignAuthor(id: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        ShowAuthorsList();
+        ShowAuthorsList(false);
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
@@ -422,8 +422,9 @@ function RefreshGenres(action: string) {
     });
 }
 
-function ShowAuthorsList() {
-    const url = `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
+function ShowAuthorsList(showList?: boolean) {
+    let url: string
+    url = showList == false ? '?handler=AuthorsPartial&clearList=true' : `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
     fetch(url, {
         method: 'post',
         headers: {

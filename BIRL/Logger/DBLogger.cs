@@ -63,7 +63,14 @@ Func<DBLoggerOptions> getCurrentConfig) : ILogger
             Source = exception?.Source,
             Stacktrace = exception?.StackTrace
         });
-        context.SaveChanges();
+        try
+        {
+            context.SaveChanges();
+        }
+        catch (Exception e)
+        {
+            //Couldn't log to the database. Swallow the execption and move on.
+        }
     }
 }
 

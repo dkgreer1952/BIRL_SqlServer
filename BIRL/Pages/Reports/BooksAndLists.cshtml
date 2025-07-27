@@ -253,7 +253,7 @@
         </table>
     </div>
     <div class="scroll-area">
-        <table class="table table-sm table-striped books-lists">
+        <table id="tblBooks" class="table table-sm table-striped books-lists">
             @foreach (var book in Model.books)
             {
                 dBook["BookID"] = book.BookId.ToString();
@@ -312,13 +312,17 @@
 
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
+        function BooksClicked(evt) {
+            const el = evt.target.closest(`span.link-span`)
+            if(el != null) {
+                GoodReads(el.textContent, el.dataset.authorname)
+            }
+        }
+
+        document.getElementById('tblBooks').addEventListener('click', BooksClicked)
+
         const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)')
         btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
-
-        const bookTitles = document.querySelectorAll('span.link-span')
-        bookTitles.forEach(bookTitle => {
-            bookTitle.addEventListener('click', () => GoodReads(bookTitle.textContent, bookTitle.dataset.authorname))
-        })
 
         const chkBox = document.getElementById('chkAllLists')
         chkBox.addEventListener('change', () => {

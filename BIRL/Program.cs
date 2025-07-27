@@ -82,6 +82,13 @@ await using (var scope = app.Services.CreateAsyncScope())
 
     try
     {
+        using var context = services.GetRequiredService<BIRLContext>();
+
+        if (!context.Database.CanConnect())
+        {
+            await app.StopAsync(); //Database is down!  Eject! Eject!
+        }
+
         BIRLRoles.Initialize(services, "BIRLAdminchangeme2!").Wait();
 
         SeedData.Initialize(services).Wait();

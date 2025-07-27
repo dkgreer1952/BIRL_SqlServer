@@ -1164,8 +1164,7 @@ public partial class BooksModel : BasePageModel
         }
         catch (DbException ex)
         {
-            ShowError(ex.Message, ex.InnerException?.Message);
-            return Page();
+            throw new Exception(ex.Message);
         }
 
         //Fetch the data

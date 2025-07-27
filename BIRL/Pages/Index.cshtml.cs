@@ -30,50 +30,57 @@ public class IndexModel : BasePageModel
         if (!string.IsNullOrEmpty(ErrorMsg))
             return;
 
-        if (DataOwner is not null)
+        try
         {
-            if (!DataOwner.Equals("All"))
+            if (DataOwner is not null)
             {
-                IQueryable<Book> books = _context.Books.Where(b => b.OwnerId.Equals(DataOwner));
-
-                NumBooks = books.Count();
-                NumAuthors = _context.Authors.Count(o => o.OwnerId.Equals(DataOwner));
-                NumLists = _context.Lists.Count(o => o.OwnerId.Equals(DataOwner));
-                NumGenres = _context.Genres.Count(o => o.OwnerId.Equals(DataOwner));
-
-                double ownedBooks = books.Count(b => b.Acquired.HasValue);
-                double percent = 0;
-
-                if (ownedBooks > 0)
+                if (!DataOwner.Equals("All"))
                 {
-                    double readBooks = books.Count(r => r.Read.HasValue);
-                    percent = readBooks / ownedBooks * 100.0;
-                }
-                ReadPercentage = $"{percent:F1}%";
+                    IQueryable<Book> books = _context.Books.Where(b => b.OwnerId.Equals(DataOwner));
 
-                dtRecentActivity = books.Max(b => (DateTime?)b.ModDate);
+                    NumBooks = books.Count();
+                    NumAuthors = _context.Authors.Count(o => o.OwnerId.Equals(DataOwner));
+                    NumLists = _context.Lists.Count(o => o.OwnerId.Equals(DataOwner));
+                    NumGenres = _context.Genres.Count(o => o.OwnerId.Equals(DataOwner));
+
+                    double ownedBooks = books.Count(b => b.Acquired.HasValue);
+                    double percent = 0;
+
+                    if (ownedBooks > 0)
+                    {
+                        double readBooks = books.Count(r => r.Read.HasValue);
+                        percent = readBooks / ownedBooks * 100.0;
+                    }
+                    ReadPercentage = $"{percent:F1}%";
+
+                    dtRecentActivity = books.Max(b => (DateTime?)b.ModDate);
+                }
+                else
+                {
+                    NumBooks = _context.Books.Count();
+                    NumAuthors = _context.Authors.Count();
+                    NumLists = _context.Lists.Count();
+                    NumGenres = _context.Genres.Count();
+                }
             }
             else
             {
-                NumBooks = _context.Books.Count();
-                NumAuthors = _context.Authors.Count();
-                NumLists = _context.Lists.Count();
-                NumGenres = _context.Genres.Count();
+                NumBooks = NumAuthors = NumLists = NumGenres = 0;
             }
+
+            var qryDataOwner = from o in _context.Options
+                               where o.ConfigCategory.Equals("FILTER") && o.ConfigKey.Equals("BOOKS")
+                               orderby o.OwnerId
+                               select o.OwnerId;
+
+            DataOwners = new SelectList(qryDataOwner.ToList());
+
+            TheLog = [.. _context.ActivityLogs.OrderByDescending(l => l.LogDate)];
         }
-        else
+        catch (Exception ex)
         {
-            NumBooks = NumAuthors = NumLists = NumGenres = 0;
+            throw new Exception(ex.Message);
         }
-
-        var qryDataOwner = from o in _context.Options
-                           where o.ConfigCategory.Equals("FILTER") && o.ConfigKey.Equals("BOOKS")
-                           orderby o.OwnerId
-                           select o.OwnerId;
-
-        DataOwners = new SelectList(qryDataOwner.ToList());
-
-        TheLog = [.. _context.ActivityLogs.OrderByDescending(l => l.LogDate)];
 
     }
 

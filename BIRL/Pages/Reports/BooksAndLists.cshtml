@@ -313,10 +313,7 @@
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
         function BooksClicked(evt) {
-            const el = evt.target.closest(`span.link-span`)
-            if(el != null) {
-                GoodReads(el.textContent, el.dataset.authorname)
-            }
+            GoodReads(evt.target.textContent, evt.target.dataset.authorname)
         }
 
         document.getElementById('tblBooks').addEventListener('click', BooksClicked)

@@ -75,13 +75,11 @@ const appendAlert = (message: string, type: string) => {
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
 function BooksClicked(evt) {
-    let btn: HTMLButtonElement;
-    const nodeName = (evt.target.nodeName as string).toLowerCase()
-    const el = evt.target as HTMLElement
+    const nodeName = evt.target.nodeName.toLowerCase(), el = evt.target as HTMLElement
     switch (nodeName) {
         case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
         default:
-            btn = el.closest(`button[data-author]`);
+            const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
             if (btn != null) {
                 WikiName(btn.dataset.author);
             }
@@ -89,8 +87,7 @@ function BooksClicked(evt) {
 }
 
 function FilterClicked(evt) {
-    const el = evt.target as HTMLElement
-    const btn = el.closest(`button[data-filter]`) as HTMLButtonElement;
+    const btn = evt.target.closest(`button[data-filter]`) as HTMLButtonElement;
     if (btn != null) {
         BookFilterChanged()
     }

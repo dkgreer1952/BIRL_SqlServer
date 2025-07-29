@@ -178,8 +178,8 @@
                         </div>
                         <span asp-validation-for="Search"></span>
                     </td>
-                    <td class="hide-sm">
-                        <div id="modGroup">
+                    <td>
+                        <div id="modGroup" class="hide-lg">
                             <label asp-for="OldListAge" class="d-inline me-1" data-bs-title=@ListAgeTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
                             <input asp-for="OldListAge" min="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
 
@@ -313,7 +313,10 @@
         let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
 
         function BooksClicked(evt) {
-            GoodReads(evt.target.textContent, evt.target.dataset.authorname)
+            const el = evt.target.closest(`span[data-authorname]`)
+            if(el != null) {
+                GoodReads(el.textContent, el.dataset.authorname)
+            }
         }
 
         document.getElementById('tblBooks').addEventListener('click', BooksClicked)

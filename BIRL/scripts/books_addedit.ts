@@ -477,7 +477,12 @@ function ShowListsList() {
     });
 }
 
+let AssignedListsSortCol :string, AssignedListsSortDir : string;
+
 function ShowAssignedLists(SortCol?: string, SortDir?: string) {
+    if (SortCol == null && SortDir == null) {
+        AssignedListsSortCol = 'Name'; AssignedListsSortDir = 'Asc'; //reset to initial values
+    }
     const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
     fetch(url, {
         method: 'post',
@@ -489,12 +494,14 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
         tblLists.innerHTML = html
-        nameHeader.className = null; dateHeader.className = null;
+        tblLists.scrollTo({ top: 0 })
+        nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
+        const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {
-            dateHeader.className = SortDir == 'Asc' ? 'up' : 'down'
+            dateHeader.className = className; //Append sort direction indicator to Date header
         }
         else if (SortCol == 'Name') {
-            nameHeader.className = SortDir == 'Asc' ? 'up' : 'down'
+            nameHeader.className = className; //Append sort direction indicator to Name header
         }
         setAssignedListsHeight()
         if (focusList > 0) {
@@ -511,14 +518,13 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     });
 }
 
-let AssignedListsSortCol = 'Name', AssignedListsSortDir = 'Asc';
 function SortAssignedLists(Col: string) {
     if (AssignedListsSortCol == Col) {
-        AssignedListsSortDir = AssignedListsSortDir == 'Asc' ? 'Desc' : 'Asc'
+        AssignedListsSortDir = AssignedListsSortDir == 'Asc' ? 'Desc' : 'Asc' //Toggle sort direction indicator
     }
     else {
         AssignedListsSortCol = Col
-        AssignedListsSortDir = Col == 'Name' ? 'Asc' : 'Desc'
+        AssignedListsSortDir = Col == 'Name' ? 'Asc' : 'Desc' //Set initial sort direction to Asc for Name, Desc for Date
     }
 
     ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)

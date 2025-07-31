@@ -494,7 +494,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
         tblLists.innerHTML = html
-        tblLists.scrollTo({ top: 0 })
+        tblLists.scrollTo(0,0)
         nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {

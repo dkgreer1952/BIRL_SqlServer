@@ -252,58 +252,14 @@
 </div>
 
 @section Scripts {
-    <script>
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel')
+    <environment include="Development">
+        <script type="module" src="~/js/filters.js"></script>
+        <script src="~/js/cancel.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/filters.min.js" asp-append-version="true"></script>
+        <script src="~/js/cancel.min.js"></script>
+    </environment>
 
-        document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage({ item: '@DataItems.Configuration' })
-        })
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            switch (data.item) {
-                case '@DataItems.FilterGroup': setTimeout(function () { location.reload(); }, 1000); break;
-                default:
-            }
-        }
-
-        document.querySelectorAll(`button[type="submit"]`).forEach(btn => {
-            btn.addEventListener('click', notLeaving)
-        })
-
-        document.querySelector('button.btn-cancel').addEventListener('click', Cancel)
-
-        const inputEls = document.querySelectorAll('input, textarea, select')
-        inputEls.forEach(input => {
-            input.addEventListener("change", setDirty)
-        })
-
-        //Use event delegation to copy any filter query with a single listener and handler
-        //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
-
-        function accordionClicked(evt) {
-           const btn = evt.target.closest(`button[data-group]`)
-           if(btn != null) {
-               const group = btn.dataset.group
-               const filter = btn.dataset.filter
-               if(group != null && filter != null) {
-                    const id = `Groups_${group}__LstFilterEx_${filter}__Query`
-                    const elem = document.getElementById(id)
-
-                    if (elem != null) {
-                        navigator.clipboard.writeText(elem.value)
-
-                        const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
-
-                        theToast.show()
-                    }
-               }
-           }
-        }
-
-        document.getElementById('accordionPanelsStayOpen').addEventListener('click', accordionClicked)
-
-        window.addEventListener("beforeunload", BeforeWeGo);
-    </script>
     <partial name="_ValidationScriptsPartial" />
 }

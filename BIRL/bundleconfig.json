@@ -70,5 +70,11 @@
     "inputFiles": [
       "wwwroot/js/cancel.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/filters.min.js",
+    "inputFiles": [
+      "wwwroot/js/filters.js"
+    ]
   }
 ]

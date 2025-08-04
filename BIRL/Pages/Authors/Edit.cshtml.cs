@@ -104,7 +104,7 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Author, Action = DataActions.Updated, Id = Author.AuthorId, Owner = Author.OwnerId, Message = Author.AuthorName });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Author, DataActions.Updated, Author.AuthorId, Author.OwnerId, Author.AuthorName));
     }
 
     private List<ErrorType> HandleAuthorConcurrency(EntityEntry entry)

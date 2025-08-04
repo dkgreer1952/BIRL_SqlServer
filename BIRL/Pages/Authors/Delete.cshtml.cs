@@ -50,6 +50,6 @@ public class DeleteModel : BasePageModel
 
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage { Item = DataItems.Author, Action = DataActions.Deleted, Id = Author.AuthorId, Owner = Author.OwnerId, Message = Author.AuthorName });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Author, DataActions.Deleted, Author.AuthorId, Author.OwnerId, Author.AuthorName));
     }
 }

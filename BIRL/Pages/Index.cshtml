@@ -182,11 +182,12 @@
 </footer>
 
 @section Scripts {
-    <script>
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
+    <script type="module">
+        import { broadcastChannel, dataItems, BIRLMessage } from "/js/globals.js"
+        const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
         document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage({ item: '@DataItems.DataOwner' });
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
 
             const select = document.getElementById('DataOwner')
             if(select != null) {
@@ -199,8 +200,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case '@DataItems.Configuration': location.reload(); break;
-                default:
+                case dataItems.Configuration: location.reload(); break;
             };
         };
 

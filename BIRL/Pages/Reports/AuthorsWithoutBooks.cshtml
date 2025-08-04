@@ -79,15 +79,15 @@
 </div>
 @section Scripts {
 
-    <script>
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
+    <script type="module">
+        import { broadcastChannel, dataItems } from "/js/globals.js"
+        const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case '@DataItems.Book':
-                case '@DataItems.DataOwner': location.reload(); break;
-                default:
+                case dataItems.Book:
+                case dataItems.DataOwner: location.reload(); break;
             };
         };
 

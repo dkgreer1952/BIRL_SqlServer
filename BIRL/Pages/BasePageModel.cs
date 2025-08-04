@@ -12,6 +12,14 @@ public class BCMessage
     public int? Id { get; set; }
     public string Owner { get; set; }
     public string Message { get; set; }
+    public BCMessage(string item, string action, int? id = null, string owner = null, string message = null)
+    {
+        Item = item;
+        Action = action;
+        Id = id;
+        Owner = owner;
+        Message = message;
+    }
 }
 //Manually synchronize dataItems class in globals.ts
 public static class DataItems

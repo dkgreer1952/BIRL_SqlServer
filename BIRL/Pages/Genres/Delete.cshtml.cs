@@ -59,7 +59,7 @@ public class DeleteModel : BasePageModel
             _logger.LogError(ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new  BCMessage { Item = DataItems.Genre, Action = DataActions.Deleted, Id = genre.GenreId, Owner = genre.OwnerId, Message = genre.GenreName });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Genre, DataActions.Deleted, genre.GenreId, genre.OwnerId, genre.GenreName));
     }
 
 }

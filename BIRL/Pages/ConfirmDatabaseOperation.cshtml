@@ -1,11 +1,11 @@
 ﻿@page "{Item}/{Action}/{Id?}/{Owner?}/{Message?}"
 @{
     ViewData["Title"] = "Confirmed";
-    var Item = RouteData.Values[nameof(BCMessage.Item)];
-    var Action = RouteData.Values[nameof(BCMessage.Action)];
-    var Id = RouteData.Values[nameof(BCMessage.Id)];
-    var Owner = RouteData.Values[nameof(BCMessage.Owner)];
-    var Message = RouteData.Values[nameof(BCMessage.Message)];
+    var Item = RouteData.Values["Item"];
+    var Action = RouteData.Values["Action"];
+    var Id = RouteData.Values["Id"];
+    var Owner = RouteData.Values["Owner"];
+    var Message = RouteData.Values["Message"];
 }
 <div id="confirm" data-item="@Item" data-action="@Action" data-id="@Id" data-owner="@Owner">
     @{

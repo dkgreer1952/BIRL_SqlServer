@@ -134,24 +134,24 @@
     <table class="table table-sm the-table mb-0">
         @{
             Dictionary<string, string> d1 = new()
-        {
-        {"FetchAll", Model.FetchAll.ToString() },
-        {"HaveType", Model.HaveType.ToString() },
-        {"ReadType", Model.ReadType.ToString() },
-        {"MinLists", Model.MinLists.ToString() },
-        {"MaxLists", Model.MaxLists.ToString() },
-        {"sortOrder", "" }
-        };
+                {
+                {"FetchAll", Model.FetchAll.ToString() },
+                {"HaveType", Model.HaveType.ToString() },
+                {"ReadType", Model.ReadType.ToString() },
+                {"MinLists", Model.MinLists.ToString() },
+                {"MaxLists", Model.MaxLists.ToString() },
+                {"sortOrder", "" }
+                };
             Dictionary<string, string> dBook = new()
-        {
-        {"BookID", ""},
-        {"OwnerId", "" }
-        };
+                {
+                {"BookID", ""},
+                {"OwnerId", "" }
+                };
             Dictionary<string, string> dAuthorBooks = new()
-        {
-        {"AuthorID", ""},
-        {"OwnerId", ""}
-        };
+                {
+                {"AuthorID", ""},
+                {"OwnerId", ""}
+                };
         }
         <tr>
             @{
@@ -202,49 +202,51 @@
 <div class="scroll-area">
     <partial name="_BasePagePartial" />
     <table id="tblReport" class="table table-sm table-striped the-table">
-        @foreach (var item in Model.Items)
+        @if (Model.Items != null)
         {
-            dBook["BookID"] = item.Bookid.ToString();
-            dBook["OwnerId"] = item.Ownerid;
+            foreach (var item in Model.Items)
+            {
+                dBook["BookID"] = item.Bookid.ToString();
+                dBook["OwnerId"] = item.Ownerid;
 
-            dAuthorBooks["OwnerId"] = item.Ownerid;
+                dAuthorBooks["OwnerId"] = item.Ownerid;
 
-            <tr>
-                <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
-                <td>@item.Title</td>
-                <td>
-                    @foreach (var author in item.authors)
-                    {
-                        dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
-                        <div>
-                            <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
-                        </div>
-                    }
-                </td>
-                <td class="hide-sm">@item.Firstpublished</td>
-                <td>@item.Numlists</td>
-                <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
-                <td class="hide-md">@item.Read?.ToString(StringOps.DateFormat)</td>
-            </tr>
+                <tr>
+                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="_blank" title="Edit">@item.Bookid</a></td>
+                    <td>@item.Title</td>
+                    <td>
+                        @foreach (var author in item.authors)
+                        {
+                            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+                            <div>
+                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                            </div>
+                        }
+                    </td>
+                    <td class="hide-sm">@item.Firstpublished</td>
+                    <td>@item.Numlists</td>
+                    <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
+                    <td class="hide-md">@item.Read?.ToString(StringOps.DateFormat)</td>
+                </tr>
 
+            }
         }
     </table>
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
-    <script>
-
-        let bcDataChanged = new BroadcastChannel('@DataItems.broadcastChannel');
+    <script type="module">
+        import { broadcastChannel, dataItems } from "/js/globals.js"
+        const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case '@DataItems.DataOwner':
-                case '@DataItems.Booklist':
-                case '@DataItems.Book':
-                case '@DataItems.Author': location.reload(); break;
-                default:
+                case dataItems.DataOwner:
+                case dataItems.Booklist:
+                case dataItems.Book:
+                case dataItems.Author: location.reload(); break;
             };
         };
 

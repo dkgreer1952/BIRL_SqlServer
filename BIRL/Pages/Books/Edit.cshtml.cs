@@ -181,7 +181,7 @@ public class EditModel : BaseBooksPageModel
 
         string title = idx == -1 ? Book.Title : Book.Title.Substring(0, idx - 1);
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage { Item = DataItems.Book, Action = DataActions.Updated, Id = Book.BookId, Owner = Book.OwnerId, Message = title });
+        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Book, DataActions.Updated, Book.BookId, Book.OwnerId, title));
 
     }
 

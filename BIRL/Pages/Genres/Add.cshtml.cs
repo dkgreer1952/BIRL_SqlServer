@@ -58,7 +58,7 @@ public class AddModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Genre, DataActions.Added, genre.GenreId, genre.OwnerId, genre.GenreName));
+        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Genre, DataActions.Added, genre.GenreId, genre.OwnerId, genre.GenreName));
     }
 
 }

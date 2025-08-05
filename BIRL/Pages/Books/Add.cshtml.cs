@@ -142,7 +142,7 @@ public class AddModel : BaseBooksPageModel
 
         string title = idx == -1 ? Book.Title : Book.Title[..(idx - 1)];
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Book, DataActions.Added, Book.BookId, Book.OwnerId, title));
+        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Book, DataActions.Added, Book.BookId, Book.OwnerId, title));
     }
 }
 

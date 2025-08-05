@@ -8,15 +8,13 @@
     var Message = RouteData.Values["Message"];
 }
 <div id="confirm" data-item="@Item" data-action="@Action" data-id="@Id" data-owner="@Owner">
-    @{
-        <div class="alert alert-success fs-4 text-center" role="alert">
-            @Item @Id @Action
-            @if (@Message != null)
-            {
-                <div class="text-center">@Message</div>
-            }
-        </div>
-    }
+    <div class="alert alert-success fs-4 text-center" role="alert">
+        @Item @Id @Action
+        @if (Message != null)
+        {
+            <div class="text-center">@Message</div>
+        }
+    </div>
 </div>
 @section Scripts {
     <environment include="Development">

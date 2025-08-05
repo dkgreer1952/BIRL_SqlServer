@@ -57,7 +57,7 @@ public class AddModel : BaseAuthorsPageModel
             return Page();
         }
 
-        return RedirectToPage("/ConfirmDatabaseOperation", new BCMessage(DataItems.Author, DataActions.Added, Author.AuthorId, Author.OwnerId, Author.AuthorName));
+        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Author, DataActions.Added, Author.AuthorId, Author.OwnerId, Author.AuthorName));
 
     }
 }

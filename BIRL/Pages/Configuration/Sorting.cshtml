@@ -79,11 +79,11 @@
 </form>
 @section Scripts {
     <script>
-        document.querySelectorAll('textarea').forEach(textArea => textArea.addEventListener('change', setDirty))
+         document.querySelectorAll('textarea').forEach(textArea => textArea.onchange = setDirty)
 
-        document.querySelector('button.btn-save').addEventListener('click', notLeaving)
-        document.querySelector('button.btn-cancel').addEventListener('click', Cancel)
+         document.querySelector('button.btn-save').onclick = notLeaving
+         document.querySelector('button.btn-cancel').onclick = Cancel
 
-        window.addEventListener("beforeunload", BeforeWeGo);
+        window.onbeforeunload = BeforeWeGo
     </script>
 }

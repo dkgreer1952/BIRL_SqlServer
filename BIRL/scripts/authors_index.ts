@@ -10,23 +10,20 @@ filterInputEl = document.getElementById('authorFilter') as HTMLInputElement,
 authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement,
     form = document.getElementById('theForm') as HTMLFormElement
 
-authorFilterEl.addEventListener("change", () => {
+authorFilterEl.onchange = () => {
     form.submit()
-})
+}
 
 const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
-btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
+btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
 
-function AuthorsClicked(evt) {
-    const el = evt.target as HTMLElement
-    const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
+document.getElementById('tblAuthors').onclick = (evt) => {
+    const btn = (evt.target as HTMLElement).closest(`button[data-author]`) as HTMLButtonElement;
 
     if (btn != null) {
         WikiName(btn.dataset.author)
     }
 }
-
-document.getElementById('tblAuthors').addEventListener('click', AuthorsClicked)
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;

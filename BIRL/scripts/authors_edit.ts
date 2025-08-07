@@ -10,27 +10,21 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
 };
 
-window.addEventListener("beforeunload", BeforeWeGo);
+window.onbeforeunload = BeforeWeGo;
 
 const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
-inputEls.forEach(input => {
-    input.addEventListener("change", setDirty)
-})
+inputEls.forEach(input => input.onchange = setDirty)
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
-submitBtns.forEach(btn => {
-    btn.addEventListener('click', notLeaving)
-})
+submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-const cancelBtns = document.querySelectorAll(`button.btn-cancel`) as NodeListOf<HTMLButtonElement>
-cancelBtns.forEach(btn => {
-    btn.addEventListener('click', Cancel)
-})
+const cancelBtn = document.querySelector('button.btn-cancel') as HTMLButtonElement
+cancelBtn.onclick = Cancel
 
 const WikiBtn = document.getElementById('btnWiki') as HTMLButtonElement
-WikiBtn.addEventListener("click", () => {
-    WikiName((document.getElementById('Author_AuthorName') as HTMLInputElement).value)
-})
+WikiBtn.onclick = () => {
+    WikiName((document.getElementById('Author_Authorname') as HTMLInputElement).value)
+}
 
 function ShowNumBooks() {
     const theLink = document.getElementById('numBooks') as HTMLAnchorElement;

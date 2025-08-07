@@ -116,12 +116,7 @@
             };
         };
 
-        const select = document.getElementById('refDataType')
-        if(select != null) {
-            select.addEventListener('change', () => {
-                document.getElementById('theForm').submit();
-            })
-        }
+        document.getElementById('refDataType').onchange = () => document.getElementById('theForm').submit();
 
     </script>
 }

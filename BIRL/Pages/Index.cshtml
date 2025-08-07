@@ -191,9 +191,7 @@
 
             const select = document.getElementById('DataOwner')
             if(select != null) {
-                select.addEventListener('change', () => {
-                    document.getElementById('theForm').submit();
-                })
+                select.onchange = () =>  document.getElementById('theForm').submit();
             }
         });
 

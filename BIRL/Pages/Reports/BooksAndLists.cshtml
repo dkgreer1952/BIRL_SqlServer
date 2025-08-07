@@ -320,28 +320,24 @@
             }
         }
 
-        document.getElementById('tblBooks').addEventListener('click', BooksClicked)
+        document.getElementById('tblBooks').onclick = BooksClicked
 
         const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)')
-        btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
+        btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
 
         const chkBox = document.getElementById('chkAllLists')
-        chkBox.addEventListener('change', () => {
+        chkBox.onchange = () => {
             if (chkBox.checked) {
                 let oldLists = document.querySelectorAll('.old-list')
-                oldLists.forEach(list => {
-                    list.style.display = 'table-row'
-                })
+                oldLists.forEach(list => list.style.display = 'table-row')
                 document.getElementById('heading').textContent = 'Books and All Lists'
             }
             else {
                 let oldLists = document.querySelectorAll('.old-list')
-                oldLists.forEach(list => {
-                    list.style.display = 'none'
-                })
+                oldLists.forEach(list => list.style.display = 'none')
                 document.getElementById('heading').textContent = 'Books and Recent Lists'
             }
-        })
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
             ActivateTooltips()

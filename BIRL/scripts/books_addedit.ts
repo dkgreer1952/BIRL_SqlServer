@@ -47,50 +47,53 @@ bcDataChanged.onmessage = (messageEvent) => {
     };
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function Initialize() {
     ActivateTooltips()
 
     setAssignedListsHeight()
 
     ShowListsList()
     ShowGenresList()
+}
 
-
-    window.addEventListener("beforeunload", BeforeWeGo);
-
-});
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
 
 //Listeners
+window.onbeforeunload = BeforeWeGo;
 
-tblAuthors.addEventListener('click', UnassignAuthorEvt)
-tblLists.addEventListener('click', UnassignListEvt)
-tblLists.addEventListener('change', ListRankChanged); //Monitor dynamic rank inputs for changes
-tblGenres.addEventListener('click', UnassignGenreEvt)
+tblAuthors.onclick = UnassignAuthorEvt
+tblLists.onclick = UnassignListEvt
+tblLists.onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
+tblGenres.onclick = UnassignGenreEvt
 
-authorsPlaceholder.addEventListener('change', AuthorSelectedEvt)
-listsPlaceholder.addEventListener('change', ListSelectedEvt)
-genresPlaceholder.addEventListener('change', GenreSelectedEvt)
+authorsPlaceholder.onchange = AuthorSelectedEvt
+listsPlaceholder.onchange = ListSelectedEvt
+genresPlaceholder.onchange = GenreSelectedEvt
 
-listPattern.addEventListener('blur', filterLists)
-genrePattern.addEventListener('blur', filterGenres)
+listPattern.onblur = filterLists
+genrePattern.onblur = filterGenres
 
-nameHeader.addEventListener('click', SortEvt)
-dateHeader.addEventListener('click', SortEvt)
+nameHeader.onclick = SortEvt
+dateHeader.onclick = SortEvt
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
 const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
-inputEls.forEach(input => {
-    input.addEventListener("change", setDirty)
-})
+inputEls.forEach(input => input.onchange = setDirty)
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
-submitBtns.forEach(btn => {
-    btn.addEventListener('click', notLeaving)
-})
+submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-document.querySelector(`button.btn-cancel`).addEventListener('click', Cancel)
+const cancelBtn = document.querySelector(`button.btn-cancel`) as HTMLButtonElement
+cancelBtn.onclick = Cancel
 
-document.getElementById('btnGoodReads').addEventListener('click', () => {
+document.getElementById('btnGoodReads').onclick = () => {
     let AuthorName: string;
     try {
         let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
@@ -101,7 +104,7 @@ document.getElementById('btnGoodReads').addEventListener('click', () => {
     catch (e) { }
 
     GoodReads((document.getElementById('Book_Title') as HTMLInputElement).value, AuthorName)
-})
+}
 
 function SortEvt() {
     SortAssignedLists(this.textContent)
@@ -111,7 +114,7 @@ if (isbn.value.trim() != '') {
     btnSearchISBN.disabled = false
 };
 
-authorPattern.addEventListener('keydown', function (e) {
+authorPattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
         ShowAuthorsList()
     }
@@ -119,25 +122,25 @@ authorPattern.addEventListener('keydown', function (e) {
         ShowAuthorsList()
         e.preventDefault()
     }
-})
+}
 
-listPattern.addEventListener('keydown', function (e) {
+listPattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedListId').focus()
     }
-})
+}
 
-genrePattern.addEventListener('keydown', function (e) {
+genrePattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
         document.getElementById('SelectedGenreId').focus()
     }
-})
+}
 
-isbn.addEventListener("input", () => {
+isbn.oninput = () => {
     btnSearchISBN.disabled = isbn.value.trim() == ''
-})
+}
 
-btnSearchISBN.addEventListener("click", () => {
+btnSearchISBN.onclick = () => {
     // If no Title has yet been entered,
     // put a placeholder in the Title field to appease the Title Required client-side validation.
     // The search should return the proper Title and replace the placeholder.
@@ -147,19 +150,19 @@ btnSearchISBN.addEventListener("click", () => {
     if (bookTitle.value.trim() == '') {
         bookTitle.value = 'Searching for Title'
     }
-})
+}
 
 //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
 //is initially disabled, as no volume is yet selected.
 //Enable it when one of the volumes is selected with the radio button on its left.
 const radios = document.querySelectorAll("input[type='radio']") as NodeListOf<HTMLInputElement>
 radios.forEach(radio => {
-    radio.addEventListener("click", () => {
+    radio.onclick = () => {
         assignVolBtn.disabled = false
-    })
+    }
 })
 
-btnSearchAuthors.addEventListener('click', () => ShowAuthorsList())
+btnSearchAuthors.onclick = () => ShowAuthorsList()
 
 //end listeners
 function setAssignedListsHeight() {

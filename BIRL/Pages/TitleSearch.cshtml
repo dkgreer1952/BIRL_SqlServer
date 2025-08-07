@@ -240,9 +240,9 @@
         const isbnEl = document.getElementById('ISBN')
 
         document.addEventListener("DOMContentLoaded", () => {
-          titleEl.addEventListener('focus', TitleSearch)
-          authorEl.addEventListener('focus', TitleSearch)
-          isbnEl.addEventListener('focus', ISBNSearch)
+          titleEl.onfocus = TitleSearch
+          authorEl.onfocus = TitleSearch
+          isbnEl.onfocus = ISBNSearch
         })
 
         function TitleSearch() {
@@ -268,7 +268,7 @@
             }
         }
 
-        document.getElementById('tblBooks').addEventListener('click', CopyIsbn)
+        document.getElementById('tblBooks').onclick = CopyIsbn
     </script>
 
     <partial name="_ValidationScriptsPartial" />

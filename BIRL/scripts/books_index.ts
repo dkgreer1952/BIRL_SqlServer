@@ -20,7 +20,7 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
     clearFilterEl = document.getElementById('clearfilter');
 
-clearFilterEl.addEventListener("click", () => {
+clearFilterEl.onclick = () => {
     const clearFilter = document.getElementById('clearfilter')
     const btnClear = document.getElementById('btnClear')
     if (clearFilter.textContent == confirm) {
@@ -31,7 +31,7 @@ clearFilterEl.addEventListener("click", () => {
         clearFilter.textContent = confirm
         setTimeout(function () { clearFilter.textContent = 'Clear Filter' }, 3000)
     }
-})
+}
 function BookFilterChanged() {
     bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
 }
@@ -43,7 +43,7 @@ const appendAlert = (message: string, type: string) => {
         alertPlaceholder.innerHTML =
             `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">
                <button id='copySql' type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" ><i class="fa-regular fa-copy fa-lg"></i></button>
-               <pre id="sqlMessage">${message}</pre>
+               <pre>${message}</pre>
                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>`;
 
@@ -54,16 +54,13 @@ const appendAlert = (message: string, type: string) => {
             })
         }
 
-        const copySqlEl = document.getElementById('copySql')
-        copySqlEl.addEventListener("click", () => {
-            const theTextItem = document.getElementById("sqlMessage")
-            navigator.clipboard.writeText(theTextItem.textContent)
+        document.getElementById('copySql').onclick = () => {
+            navigator.clipboard.writeText(message)
 
             const theToast = GetToast(document.getElementById('clipboardToast'))
 
             theToast.show()
-
-        })
+        }
     }
     else {
         //The alert is already showing. Dismiss it. (btnSql toggle)
@@ -93,19 +90,28 @@ function FilterClicked(evt) {
     }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function Initialize() {
     ActivateTooltips()
 
     const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
-    btnSearchIn.forEach(btn => btn.addEventListener('click', displayBusyIndicator))
+    btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
 
     const btnSql = document.getElementById('btnSql')
-    btnSql.addEventListener('click', () => appendAlert(btnSql.dataset.sqlinfo, 'info'))
+    btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 
-    document.getElementById('accordionPanelsStayOpen').addEventListener('click', FilterClicked)
+    document.getElementById('accordionPanelsStayOpen').onclick = FilterClicked
 
-    document.getElementById('tblBooks').addEventListener('click', BooksClicked)
-});
+    document.getElementById('tblBooks').onclick = BooksClicked
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
@@ -166,7 +172,7 @@ function UpdateAuthor(id: number, owner: string) {
             authorAnchor.textContent = name
             let authorWiki = author.querySelector('button')
             authorWiki.dataset.author = name
-            authorWiki.addEventListener('click', () => WikiName(name))
+            authorWiki.onclick = () => WikiName(name)
         })
     }).catch((error) => {
         console.error(error)

@@ -2,10 +2,6 @@
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
-document.addEventListener("DOMContentLoaded", () => {
-    bcDataChanged.postMessage(new BIRLMessage(dataItems.Configuration))
-});
-
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
@@ -13,13 +9,11 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
 }
 
-document.querySelectorAll(`button[type="submit"]`).forEach(btn => {
-    btn.addEventListener('click', notLeaving)
-})
+const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-document.querySelectorAll('input, textarea, select').forEach(input => {
-    input.addEventListener("change", setDirty)
-})
+const inputs = document.querySelectorAll('input, textarea, select') as NodeListOf<HTMLInputElement>
+inputs.forEach(input => input.onchange = setDirty)
 
 //Use event delegation to copy any filter query with a single listener and handler
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
@@ -44,6 +38,6 @@ function accordionClicked(evt) {
     }
 }
 
-document.getElementById('accordionPanelsStayOpen').addEventListener('click', accordionClicked)
+document.getElementById('accordionPanelsStayOpen').onclick = accordionClicked
 
-window.addEventListener("beforeunload", BeforeWeGo);
+window.onbeforeunload = BeforeWeGo

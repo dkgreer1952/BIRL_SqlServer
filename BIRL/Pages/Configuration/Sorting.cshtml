@@ -34,7 +34,7 @@
     </div>
     <div style="width:95%; position: relative; top: 3rem;" class="mx-auto">
         <h5>Books Column Sort Options</h5>
-        <table id="tblSort" class="sorting rounded-table border-shadow">
+        <table class="sorting rounded-table border-shadow">
             <thead>
                 <tr>
                     <th style="width:10%"></th>
@@ -79,7 +79,7 @@
 </form>
 @section Scripts {
     <script>
-        document.getElementById("tblSort").tBodies[0].onchange = setDirty
+        document.querySelector('table.sorting').tBodies[0].onchange = setDirty
         document.querySelector('button.btn-save').onclick = notLeaving
         document.querySelector('button.btn-cancel').onclick = Cancel
 

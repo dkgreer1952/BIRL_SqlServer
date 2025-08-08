@@ -98,7 +98,7 @@
 </form>
 @section Scripts {
     <script>
-        document.querySelectorAll('input').forEach(input => input.onchange = setDirty)
+        document.querySelector('table.options').onchange = setDirty
         document.getElementById('btnConfigSave').onclick = notLeaving
         document.querySelector('button.btn-cancel').onclick = Cancel
 

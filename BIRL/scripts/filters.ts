@@ -18,8 +18,8 @@ inputs.forEach(input => input.onchange = setDirty)
 //Use event delegation to copy any filter query with a single listener and handler
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-function accordionClicked(evt) {
-    const btn = evt.target.closest(`button[data-group]`)
+document.getElementById('accordionPanelsStayOpen').onclick = (evt) => {
+    const btn = (evt.target as HTMLElement).closest(`button[data-group]`) as HTMLButtonElement
     if (btn != null) {
         const group = btn.dataset.group
         const filter = btn.dataset.filter
@@ -37,7 +37,5 @@ function accordionClicked(evt) {
         }
     }
 }
-
-document.getElementById('accordionPanelsStayOpen').onclick = accordionClicked
 
 window.onbeforeunload = BeforeWeGo

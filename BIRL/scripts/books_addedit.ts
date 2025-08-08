@@ -1,13 +1,5 @@
 ﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, Author, FetchError } from "./globals.js";
 
-//These are in site.js
-declare global {
-    function setDirty(): void
-    function notLeaving(): void
-    function Cancel(): void
-    function BeforeWeGo(): void
-}
-
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
     ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value,
     isbn = document.getElementById('Book_Isbn') as HTMLInputElement,
@@ -37,6 +29,8 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel),
     filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement,
     jsontype = 'application/json';
 
+//Listeners
+
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
@@ -65,7 +59,6 @@ else {
     Initialize()
 }
 
-//Listeners
 window.onbeforeunload = BeforeWeGo;
 
 tblAuthors.onclick = UnassignAuthorEvt
@@ -166,12 +159,10 @@ btnSearchAuthors.onclick = () => ShowAuthorsList()
 
 //end listeners
 function setAssignedListsHeight() {
-    const theTable = document.getElementById('tblBookList') as HTMLTableElement
-    const assignedLists = theTable.tBodies[0]
     const maxRows = 8
-    if (assignedLists.rows.length > maxRows) {
-        assignedLists.style.height = `${(maxRows * 2.125)}rem`
-        assignedLists.style.resize = 'vertical'
+    if (tblLists.rows.length > maxRows) {
+        tblLists.style.height = `${(maxRows * 2.125)}rem`
+        tblLists.style.resize = 'vertical'
     }
 }
 

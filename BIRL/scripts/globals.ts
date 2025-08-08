@@ -1,5 +1,19 @@
 ﻿const broadcastChannel = 'DataChanged'
 
+//These are in site.js
+declare global {
+    function setDirty(): void
+    function notLeaving(): void
+    function Cancel(): void
+    function BeforeWeGo(): void
+    function GetToast(element: any): any
+    function GetTooltip(element: any): any
+    function ActivateTooltips(): void
+    function WikiName(AuthorName: string): void
+    function GoodReads(title: string, AuthorName: string): void
+    function displayBusyIndicator(): void
+}
+
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 const dataItems = Object.freeze({
     DataOwner: "DataOwner",

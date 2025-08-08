@@ -2,6 +2,8 @@
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
+const accordion = document.getElementById('accordionPanelsStayOpen')
+
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
@@ -12,13 +14,12 @@ bcDataChanged.onmessage = (messageEvent) => {
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-const inputs = document.querySelectorAll('input, textarea, select') as NodeListOf<HTMLInputElement>
-inputs.forEach(input => input.onchange = setDirty)
-
 //Use event delegation to copy any filter query with a single listener and handler
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-document.getElementById('accordionPanelsStayOpen').onclick = (evt) => {
+accordion.onchange = setDirty
+
+accordion.onclick = (evt) => {
     const btn = (evt.target as HTMLElement).closest(`button[data-group]`) as HTMLButtonElement
     if (btn != null) {
         const group = btn.dataset.group

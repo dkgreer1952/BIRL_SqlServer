@@ -2,7 +2,7 @@
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
-const accordion = document.getElementById('accordionPanelsStayOpen')
+const accordion = document.getElementById('filtersAccordion')
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
@@ -22,19 +22,14 @@ accordion.onchange = setDirty
 accordion.onclick = (evt) => {
     const btn = (evt.target as HTMLElement).closest(`button[data-group]`) as HTMLButtonElement
     if (btn != null) {
-        const group = btn.dataset.group
-        const filter = btn.dataset.filter
-        if (group != null && filter != null) {
-            const id = `Groups_${group}__LstFilterEx_${filter}__Query`
-            const elem = document.getElementById(id) as HTMLTextAreaElement
+        const elem = btn.parentElement.previousElementSibling.firstElementChild as HTMLTextAreaElement
 
-            if (elem != null) {
-                navigator.clipboard.writeText(elem.value)
+        if (elem != null) {
+            navigator.clipboard.writeText(elem.value)
 
-                const theToast = GetToast(document.getElementById('clipboardToast'))
+            const theToast = GetToast(document.getElementById('clipboardToast'))
 
-                theToast.show()
-            }
+            theToast.show()
         }
     }
 }

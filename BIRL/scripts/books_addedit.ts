@@ -158,11 +158,22 @@ radios.forEach(radio => {
 btnSearchAuthors.onclick = () => ShowAuthorsList()
 
 //end listeners
-function setAssignedListsHeight() {
-    const maxRows = 8
-    if (tblLists.rows.length > maxRows) {
-        tblLists.style.height = `${(maxRows * 2.125)}rem`
-        tblLists.style.resize = 'vertical'
+
+//Called at page load, and whenever a list is added or removed
+function setAssignedListsHeight(changed?: boolean) {
+    if (tblLists.rows.length > 0) {
+        const rowHeight = tblLists.rows[0].getBoundingClientRect().height
+        const maxRows = 8, minHeight = maxRows * rowHeight + 3  //3px padding on bottom row
+        if (tblLists.rows.length > maxRows) {
+            if (!changed || tblLists.offsetHeight < minHeight) {
+                tblLists.style.height = `${minHeight}px`
+            }
+            tblLists.style.resize = 'vertical'
+        }
+        else {
+            tblLists.style.height = `${(tblLists.rows.length * rowHeight) + 3}px`
+            tblLists.style.resize = 'none'
+        }
     }
 }
 
@@ -255,7 +266,7 @@ function AssignList(ListId: number) {
     }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((data) => {
         assignedListsInput.value = data;
-        ShowAssignedLists();
+        ShowAssignedLists().then(() => setAssignedListsHeight(true))
         ShowListsList();
         setDirty();
         filterListsEl.value = ''
@@ -283,7 +294,7 @@ function UnassignList(id: number) {
     }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((data) => {
         assignedListsInput.value = data;
-        ShowAssignedLists();
+        ShowAssignedLists().then(() => setAssignedListsHeight(true))
         ShowListsList();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
@@ -471,14 +482,13 @@ function ShowListsList() {
     });
 }
 
-let AssignedListsSortCol :string, AssignedListsSortDir : string;
-
-function ShowAssignedLists(SortCol?: string, SortDir?: string) {
+let AssignedListsSortCol: string, AssignedListsSortDir: string;
+async function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     if (SortCol == null && SortDir == null) {
         AssignedListsSortCol = 'Name'; AssignedListsSortDir = 'Asc'; //reset to initial values
     }
     const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
-    fetch(url, {
+    await fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -488,7 +498,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
         tblLists.innerHTML = html
-        tblLists.scrollTo(0,0)
+        tblLists.scrollTo(0, 0)
         nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {
@@ -497,7 +507,6 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         else if (SortCol == 'Name') {
             nameHeader.className = className; //Append sort direction indicator to Name header
         }
-        setAssignedListsHeight()
         if (focusList > 0) {
             const el = document.querySelector(`input[data-ranklist="${focusList}"]`) as HTMLInputElement
             if (el != null) {

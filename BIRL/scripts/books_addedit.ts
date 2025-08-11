@@ -80,9 +80,10 @@ dateHeader.onclick = SortEvt
 const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
 inputEls.forEach(input => input.onchange = setDirty)
 
-const saveBtn = document.querySelector('button.btn-save') as HTMLButtonElement
+const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+submitBtns.forEach(btn => btn.onclick = notLeaving)
+
 const cancelBtn = document.querySelector(`button.btn-cancel`) as HTMLButtonElement
-saveBtn.onclick = notLeaving
 cancelBtn.onclick = Cancel
 
 document.getElementById('btnGoodReads').onclick = () => {
@@ -130,15 +131,14 @@ genrePattern.onkeydown = function (e) {
 
 isbn.oninput = () => {
     btnSearchISBN.disabled = isbn.value.trim() == ''
-    if (!btnSearchISBN.disabled) {
-        btnSearchISBN.onclick = notLeaving
-    }
 }
 
 btnSearchISBN.onclick = () => {
     // If no Title has yet been entered,
     // put a placeholder in the Title field to appease the Title Required client-side validation.
     // The search should return the proper Title and replace the placeholder.
+
+    notLeaving()
 
     const bookTitle = document.getElementById('Book_Title') as HTMLInputElement
 
@@ -153,7 +153,7 @@ btnSearchISBN.onclick = () => {
 const radios = document.querySelectorAll("input[type='radio']") as NodeListOf<HTMLInputElement>
 radios.forEach(radio => {
     radio.onclick = () => {
-        assignVolBtn.disabled = false; assignVolBtn.onclick = notLeaving;
+        assignVolBtn.disabled = false
     }
 })
 

@@ -80,7 +80,7 @@ dateHeader.onclick = SortEvt
 const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
 inputEls.forEach(input => input.onchange = setDirty)
 
-const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#logout,#btnSearchISBN`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 const cancelBtn = document.querySelector(`button.btn-cancel`) as HTMLButtonElement

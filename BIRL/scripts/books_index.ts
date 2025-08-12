@@ -1,18 +1,18 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, FetchError } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, getElementById, FetchError } from "./globals.js";
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
-    searchEl = document.getElementById('Search') as HTMLInputElement,
-    modelvalsEl = document.getElementById('modelvals'),
-    descriptionsEl = document.getElementById('chkDescriptions') as HTMLInputElement,
-    tblBooks = document.getElementById('tblBooks') as HTMLTableElement,
+    searchEl = getElementById<HTMLInputElement>('Search'),
+    modelvalsEl = getElementById('modelvals'),
+    descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
+    tblBooks = getElementById<HTMLTableElement>('tblBooks'),
 
     confirm = 'Confirm: Clear Filter?',
 
-    clearFilterEl = document.getElementById('clearfilter');
+    clearFilterEl = getElementById('clearfilter');
 
 clearFilterEl.onclick = () => {
-    const clearFilter = document.getElementById('clearfilter')
-    const btnClear = document.getElementById('btnClear')
+    const clearFilter = getElementById('clearfilter')
+    const btnClear = getElementById('btnClear')
     if (clearFilter.textContent == confirm) {
         btnClear.click()
         BookFilterChanged()
@@ -26,10 +26,10 @@ function BookFilterChanged() {
     bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
 }
 
-const alertPlaceholder = document.getElementById('sqlinfoPlaceholder')
+const alertPlaceholder = getElementById('sqlinfoPlaceholder')
 
 const appendAlert = (message: string, type: string) => {
-    if (!document.getElementById('sqlAlert')) {
+    if (!getElementById('sqlAlert')) {
         alertPlaceholder.innerHTML =
             `<div id="sqlAlert" class="alert alert-${type} alert-dismissible" role="alert">
                <button id='copySql' type="button" class="float-end  border-0 bg-transparent d-print-none" title="Copy to clipboard" ><i class="fa-regular fa-copy fa-lg"></i></button>
@@ -37,24 +37,24 @@ const appendAlert = (message: string, type: string) => {
                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>`;
 
-        const sqlAlert = document.getElementById('sqlAlert')
+        const sqlAlert = getElementById('sqlAlert')
         if (sqlAlert) {
             sqlAlert.addEventListener('closed.bs.alert', event => {
-                document.getElementById('Search').focus()
+                getElementById('Search').focus()
             })
         }
 
-        document.getElementById('copySql').onclick = () => {
+        getElementById('copySql').onclick = () => {
             navigator.clipboard.writeText(message)
 
-            const theToast = GetToast(document.getElementById('clipboardToast'))
+            const theToast = GetToast(getElementById('clipboardToast'))
 
             theToast.show()
         }
     }
     else {
         //The alert is already showing. Dismiss it. (btnSql toggle)
-        (document.querySelector(`button[data-bs-dismiss="alert"]`) as HTMLButtonElement).click()
+        document.querySelector<HTMLButtonElement>(`button[data-bs-dismiss="alert"]`).click()
     }
 }
 
@@ -277,7 +277,7 @@ function ShowHeaderRow(owner: string) {
         fetch(url)
             .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
             ).then((html) => {
-                (document.getElementById('tblHeader') as HTMLTableElement).tHead.innerHTML = html
+                getElementById<HTMLTableElement>('tblHeader').tHead.innerHTML = html
             }).catch((error) => {
                 console.error(error)
                 alert(error)

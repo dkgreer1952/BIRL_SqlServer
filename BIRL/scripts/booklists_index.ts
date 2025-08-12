@@ -1,8 +1,8 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, getElementById, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
-numLists = document.getElementById('numlists');
+    numLists = getElementById('numlists');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
@@ -44,7 +44,7 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         case dataItems.BooksListsLink:
-            const row = document.getElementById(`ListID${data.id}`) as HTMLTableRowElement;
+            const row = getElementById<HTMLTableRowElement>(`ListID${data.id}`);
             if (row != null) {
                 row.setAttribute(dataItems.BookAttribute, data.id.toString());
             }
@@ -54,8 +54,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     ;
 };
 function AddBooklist(id: number, owner: string) {
-    const myTable = document.getElementById('tblBookList') as HTMLTableElement;
-    const tbody = myTable.tBodies[0];
+    const tbody = getElementById<HTMLTableElement>('tblBookList').tBodies[0];
     let num = parseInt(numLists.textContent);
     const row = tbody.insertRow(0);
     row.id = `ListID${id}`;
@@ -71,7 +70,7 @@ function AddBooklist(id: number, owner: string) {
     numLists.textContent = (++num).toString();
 }
 function UpdateBooklist(id: number, owner: string) {
-    const row = document.getElementById(`ListID${id}`) as HTMLTableRowElement;
+    const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
         fetch(url)
@@ -85,7 +84,7 @@ function UpdateBooklist(id: number, owner: string) {
     }
 }
 function DeleteBooklist(id: number) {
-    const row = document.getElementById(`ListID${id}`) as HTMLTableRowElement;
+    const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
     let num = parseInt(numLists.textContent);
     if (row != null) {
         row.remove();

@@ -1,14 +1,14 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, getElementById, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
-numAuthors = document.getElementById('numauthors'),
-minBooksEl = document.getElementById('MinBooks') as HTMLInputElement,
-maxBooksEl = document.getElementById('MaxBooks') as HTMLInputElement,
-searchEl = document.getElementById('Search') as HTMLInputElement,
-filterInputEl = document.getElementById('authorFilter') as HTMLInputElement,
-authorFilterEl = document.getElementById('authorFilter') as HTMLSelectElement,
-    form = document.getElementById('theForm') as HTMLFormElement
+    numAuthors = getElementById('numauthors'),
+    minBooksEl = getElementById<HTMLInputElement>('MinBooks'),
+    maxBooksEl = getElementById<HTMLInputElement>('MaxBooks'),
+    searchEl = getElementById<HTMLInputElement>('Search'),
+    filterInputEl = getElementById<HTMLInputElement>('authorFilter'),
+    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter'),
+    form = getElementById<HTMLFormElement>('theForm');
 
 authorFilterEl.onchange = () => {
     form.submit()
@@ -74,7 +74,7 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         case dataItems.BooksAuthorsLink:
-            const row = document.getElementById(`AuthorId${data.id}`) as HTMLTableRowElement
+            const row = getElementById<HTMLTableRowElement>(`AuthorId${data.id}`) 
             if (row != null) {
                 row.setAttribute(dataItems.BookAttribute, data.id.toString())
             }
@@ -84,8 +84,7 @@ bcDataChanged.onmessage = (messageEvent) => {
 };
 
 function AddAuthor(id: number, owner: string) {
-    const myTable = document.getElementById('tblAuthors') as HTMLTableElement
-    const tbody = myTable.tBodies[0]
+    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
 
     const authorFilter = filterInputEl.value
     let minBooks = minBooksEl.value
@@ -118,7 +117,7 @@ function AddAuthor(id: number, owner: string) {
 }
 
 function DeleteAuthor(id: number, owner: string) {
-    const row = document.getElementById(`AuthorId${id}`)
+    const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`)
     let num = parseInt(numAuthors.textContent)
 
     if (row != null) {
@@ -129,9 +128,8 @@ function DeleteAuthor(id: number, owner: string) {
 
 function UpdateAuthor(id: number, owner: string) {
     let rowid = `AuthorId${id}`
-    let row = document.getElementById(rowid) as HTMLTableRowElement
-    const myTable = document.getElementById('tblAuthors') as HTMLTableElement
-    const tbody = myTable.tBodies[0]
+    let row = getElementById<HTMLTableRowElement>(rowid)
+    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
     let num = parseInt(numAuthors.textContent)
 
     const authorFilter = filterInputEl.value

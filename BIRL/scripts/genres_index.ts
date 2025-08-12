@@ -1,8 +1,8 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, getElementById, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
 
-numGenres = document.getElementById('numgenres');
+numGenres = getElementById('numgenres');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
@@ -44,7 +44,7 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         case dataItems.BooksGenresLink:
-            const row = document.getElementById(`GenreId${data.id}`) as HTMLTableRowElement;
+            const row = getElementById<HTMLTableRowElement>(`GenreId${data.id}`);
             if (row != null) {
                 row.setAttribute(dataItems.BookAttribute, data.id.toString());
             }
@@ -54,8 +54,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     ;
 };
 function AddGenre(id: number, owner: string) {
-    const myTable = document.getElementById('tblGenres') as HTMLTableElement;
-    const tbody = myTable.tBodies[0];
+    const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];
     let num = parseInt(numGenres.textContent);
     const row = tbody.insertRow(0);
     row.id = `GenreId${id}`;
@@ -71,7 +70,7 @@ function AddGenre(id: number, owner: string) {
     numGenres.textContent = (++num).toString();
 }
 function UpdateGenre(id: number, owner: string) {
-    const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
+    const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
         fetch(url)
@@ -85,7 +84,7 @@ function UpdateGenre(id: number, owner: string) {
     }
 }
 function DeleteGenre(id: number) {
-    const row = document.getElementById(`GenreId${id}`) as HTMLTableRowElement;
+    const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
     let num = parseInt(numGenres.textContent);
     if (row != null) {
         row.remove();

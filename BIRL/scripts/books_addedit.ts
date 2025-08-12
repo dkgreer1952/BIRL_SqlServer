@@ -1,32 +1,33 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, Author, FetchError } from "./globals.js";
+﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, Author, getElementById, FetchError } from "./globals.js";
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
-    ownerId = (document.getElementById('Book_OwnerId') as HTMLInputElement).value,
-    isbn = document.getElementById('Book_Isbn') as HTMLInputElement,
-    btnSearchISBN = document.getElementById('btnSearchISBN') as HTMLButtonElement,
-    authorPattern = document.getElementById('AuthorPattern') as HTMLInputElement,
-    btnSearchAuthors = document.getElementById('btnSearchAuthors') as HTMLButtonElement,
-    listPattern = document.getElementById('filterlists') as HTMLInputElement,
-    genrePattern = document.getElementById('filtergenres') as HTMLInputElement,
-    token = (document.querySelector('[name="__RequestVerificationToken"]') as HTMLInputElement).value,
-    assignVolBtn = document.getElementById('assignVolume') as HTMLButtonElement,
+    ownerId = getElementById<HTMLInputElement>('Book_OwnerId').value,
+    bookTitle = getElementById<HTMLInputElement>('Book_Title'),
+    isbn = getElementById<HTMLInputElement>('Book_Isbn'),
+    btnSearchISBN = getElementById<HTMLButtonElement>('btnSearchISBN'),
+    authorPattern = getElementById<HTMLInputElement>('AuthorPattern'),
+    btnSearchAuthors = getElementById<HTMLButtonElement>('btnSearchAuthors'),
+    listPattern = getElementById<HTMLInputElement>('filterlists'),
+    genrePattern = getElementById<HTMLInputElement>('filtergenres'),
+    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value,
+    assignVolBtn = getElementById<HTMLButtonElement>('assignVolume'),
 
-    authorsPlaceholder = document.getElementById('AuthorsPlaceholder') as HTMLSpanElement,
-    listsPlaceholder = document.getElementById('ListsPlaceholder') as HTMLSpanElement,
-    genresPlaceholder = document.getElementById('GenresPlaceholder') as HTMLSpanElement,
-    assignedAuthorsInput = document.getElementById('jsonAssignedAuthors') as HTMLInputElement,
-    assignedListsInput = document.getElementById('jsonAssignedLists') as HTMLInputElement,
-    assignedGenresInput = document.getElementById('jsonAssignedGenres') as HTMLInputElement,
+    authorsPlaceholder = getElementById<HTMLSpanElement>('AuthorsPlaceholder'),
+    listsPlaceholder = getElementById<HTMLSpanElement>('ListsPlaceholder'),
+    genresPlaceholder = getElementById<HTMLSpanElement>('GenresPlaceholder'),
+    assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors'),
+    assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists'),
+    assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres'),
 
-    tblLists = (document.getElementById('tblBookList') as HTMLTableElement).tBodies[0],
-    tblGenres = document.getElementById('tblGenres') as HTMLTableElement,
-    tblAuthors = document.getElementById('tblAuthors') as HTMLTableElement,
+    tblLists = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
+    tblGenres = getElementById<HTMLTableElement>('tblGenres'),
+    tblAuthors = getElementById<HTMLTableElement>('tblAuthors'),
 
-    nameHeader = document.getElementById('listname') as HTMLInputElement,
-    dateHeader = document.getElementById('listdate') as HTMLInputElement,
+    nameHeader = getElementById<HTMLButtonElement>('listname'),
+    dateHeader = getElementById<HTMLButtonElement>('listdate'),
 
-    filterListsEl = document.getElementById("filterlists") as HTMLInputElement,
-    filterGenresEl = document.getElementById("filtergenres") as HTMLInputElement,
+    filterListsEl = getElementById<HTMLInputElement>("filterlists"),
+    filterGenresEl = getElementById<HTMLInputElement>("filtergenres"),
     jsontype = 'application/json';
 
 //Listeners
@@ -43,11 +44,10 @@ bcDataChanged.onmessage = (messageEvent) => {
 
 function Initialize() {
     ActivateTooltips()
-
     setAssignedListsHeight()
-
     ShowListsList()
     ShowGenresList()
+    btnSearchISBN.disabled = (isbn.value.trim() === '')
 }
 
 if (document.readyState === 'loading') {
@@ -83,10 +83,9 @@ inputEls.forEach(input => input.onchange = setDirty)
 const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#logout,#btnSearchISBN`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-const cancelBtn = document.querySelector(`button.btn-cancel`) as HTMLButtonElement
-cancelBtn.onclick = Cancel
+document.querySelector<HTMLButtonElement>(`button.btn-cancel`).onclick = Cancel
 
-document.getElementById('btnGoodReads').onclick = () => {
+getElementById<HTMLButtonElement>('btnGoodReads').onclick = () => {
     let AuthorName: string;
     try {
         let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
@@ -96,16 +95,12 @@ document.getElementById('btnGoodReads').onclick = () => {
     }
     catch (e) { }
 
-    GoodReads((document.getElementById('Book_Title') as HTMLInputElement).value, AuthorName)
+    GoodReads(bookTitle.value, AuthorName)
 }
 
 function SortEvt() {
     SortAssignedLists(this.textContent)
 }
-
-if (isbn.value.trim() != '') {
-    btnSearchISBN.disabled = false
-};
 
 authorPattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
@@ -140,22 +135,17 @@ btnSearchISBN.onclick = () => {
 
     notLeaving()
 
-    const bookTitle = document.getElementById('Book_Title') as HTMLInputElement
-
-    if (bookTitle.value.trim() == '') {
+    if (bookTitle.value.trim() === '') {
         bookTitle.value = 'Searching for Title'
     }
 }
+
 
 //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
 //is initially disabled, as no volume is yet selected.
 //Enable it when one of the volumes is selected with the radio button on its left.
 const radios = document.querySelectorAll("input[type='radio']") as NodeListOf<HTMLInputElement>
-radios.forEach(radio => {
-    radio.onclick = () => {
-        assignVolBtn.disabled = false
-    }
-})
+radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
 
 btnSearchAuthors.onclick = () => ShowAuthorsList()
 

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, FetchError } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage, dataItems, getElementById, FetchError } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
@@ -18,18 +18,16 @@ inputEls.forEach(input => input.onchange = setDirty)
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-const cancelBtn = document.querySelector('button.btn-cancel') as HTMLButtonElement
-cancelBtn.onclick = Cancel
+document.querySelector<HTMLButtonElement>('button.btn-cancel').onclick = Cancel
 
-const WikiBtn = document.getElementById('btnWiki') as HTMLButtonElement
-WikiBtn.onclick = () => {
-    WikiName((document.getElementById('Author_Authorname') as HTMLInputElement).value)
+getElementById<HTMLButtonElement>('btnWiki').onclick = () => {
+    WikiName(getElementById<HTMLInputElement>('Author_Authorname').value)
 }
 
 function ShowNumBooks() {
-    const theLink = document.getElementById('numBooks') as HTMLAnchorElement;
-    const ownerEl = document.getElementById('Author_OwnerId') as HTMLInputElement;
-    const authorEl = document.getElementById('Author_AuthorId') as HTMLInputElement;
+    const theLink = getElementById<HTMLAnchorElement>('numBooks');
+    const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid');
+    const authorEl = getElementById<HTMLInputElement>('Author_Authorid');
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
     fetch(url, {
         method: 'get',

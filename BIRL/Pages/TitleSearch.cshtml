@@ -258,9 +258,9 @@
         //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
         function CopyIsbn(evt) {
-            const nodeName = evt.target.nodeName.toLowerCase()
-            if(nodeName === 'span') {
-                navigator.clipboard.writeText(evt.target.textContent)
+            const isbnEl = evt.target.closest('span')
+            if(isbnEl != null) {
+                navigator.clipboard.writeText(isbnEl.textContent)
 
                 const theToast = bootstrap.Toast.getOrCreateInstance(document.getElementById('clipboardToast'))
 

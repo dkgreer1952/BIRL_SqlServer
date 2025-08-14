@@ -52,7 +52,7 @@ public class BasePageModel : PageModel
     protected readonly AppSettings _settings;
     protected readonly IAuthorizationService _authorizationService;
     protected readonly ILogger _logger;
-    private readonly string _cookieDataOwner;
+    public readonly string _cookieDataOwner;
     protected IOptionsValues _options;
     protected const string ConfirmPage = "/ConfirmDatabaseOperation";
 
@@ -112,24 +112,16 @@ public class BasePageModel : PageModel
 
         var cDataOwner = Request.Cookies[_cookieDataOwner];
 
-        var cookieDataOwnerOptions = new CookieOptions
-        {
-            Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
-        };
-
         if (string.IsNullOrEmpty(cDataOwner))
         {
             cDataOwner = User.Identity.Name.ToUpper();
-            Response.Cookies.Append(_cookieDataOwner, cDataOwner, cookieDataOwnerOptions);
+            Response.Cookies.Append(_cookieDataOwner, cDataOwner, new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(_settings.DataOwnerExpiration)
+            });
         }
 
         DataOwner ??= cDataOwner;
-
-        if (cDataOwner != DataOwner)
-        {
-            //Update the cookie
-            Response.Cookies.Append(_cookieDataOwner, DataOwner, cookieDataOwnerOptions);
-        }
 
         if (User.IsInRole(Constants.AdministratorsRole))
         {

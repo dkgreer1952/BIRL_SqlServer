@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{DataOwner?}"
 @model IndexModel
 @{
     ViewData["Title"] = "BIRL";
@@ -129,16 +129,14 @@
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
         {
             <div style="width:300px;" class="mx-auto">
-                <form method="post" id="theForm">
-                    <div class="row g-1 m-1">
-                        <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
-                        <div class="col">
-                            <select asp-for="DataOwner" asp-items="Model.DataOwners" class="form-select form-select-sm" style="width:12em;">
-                                @*<option value="All">All</option>*@
-                            </select>
-                        </div>
+                <div class="row g-1 m-1">
+                    <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
+                    <div class="col">
+                        <select asp-for="DataOwner" asp-items="Model.DataOwners" data-cookie-name="@Model._cookieDataOwner" data-cookie-exp="@Model.CookieExp" class="form-select form-select-sm" style="width:12em;">
+                            @*<option value="All">All</option>*@
+                        </select>
                     </div>
-                </form>
+                </div>
             </div>
             <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
                 <table id="tblLog" class="table table-sm table-striped table-borderless the-table fixed_headers">
@@ -186,14 +184,18 @@
         import { broadcastChannel, dataItems, BIRLMessage } from "/js/globals.js"
         const bcDataChanged = new BroadcastChannel(broadcastChannel);
 
-        document.addEventListener("DOMContentLoaded", () =>  {
-            bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
+        const select = document.getElementById('DataOwner')
+        if(select != null) {
+            select.onchange = () =>  {
+                location.href=`${select.value}`
 
-            const select = document.getElementById('DataOwner')
-            if(select != null) {
-                select.onchange = () =>  document.getElementById('theForm').submit();
+                let now = new Date();
+                now.setTime(now.getTime() + parseInt(select.dataset.cookieExp));
+                document.cookie = `${select.dataset.cookieName}=${select.value};expires=${now.toUTCString()};path=/`
+
+                bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
             }
-        });
+        }
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;

@@ -119,6 +119,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
+                case dataItems.Configuration: setBanner(); break;
                 case dataItems.DataOwner:
                 case dataItems.Author:
                 case dataItems.Book: location.reload(); break;

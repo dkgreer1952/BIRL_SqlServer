@@ -79,10 +79,10 @@
             StringBuilder borderClass = new();
 
             Dictionary<string, string> dBook = new()
-        {
-        {"BookID", ""},
-        {"OwnerId", "" }
-        };
+                {
+                {"BookID", ""},
+                {"OwnerId", "" }
+                };
         }
         @foreach (var item in Model.Items)
         {
@@ -124,6 +124,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
+                case dataItems.Configuration: setBanner(); break;
                 case dataItems.DataOwner:
                 case dataItems.Book:
                 case dataItems.Author: location.reload(); break;

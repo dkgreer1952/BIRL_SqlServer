@@ -56,17 +56,18 @@
     </style>
 }
 
-    <div>
-        <h1 class="text-center text-primary">Authors Without Books</h1>
+<div>
+    <partial name="_BasePagePartial" />
+    <h1 class="text-center text-primary">Authors Without Books</h1>
 
-        <table id="tblAuthors" class="table table-sm table-striped table-borderless the-table fixed_headers">
-            <thead>
-                <tr>
-                    <th>AuthorID</th>
-                    <th>Name</th>
-                </tr>
-            </thead>
-            <tbody>
+    <table id="tblAuthors" class="table table-sm table-striped table-borderless the-table fixed_headers">
+        <thead>
+            <tr>
+                <th>AuthorID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
             @foreach (var author in Model.Authors)
             {
                 <tr>
@@ -86,6 +87,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
+                case dataItems.Configuration: setBanner(); break;
                 case dataItems.Book:
                 case dataItems.DataOwner: location.reload(); break;
             };

@@ -200,7 +200,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case dataItems.Configuration: location.reload(); break;
+                case dataItems.Configuration: setBanner(); break;
             };
         };
 

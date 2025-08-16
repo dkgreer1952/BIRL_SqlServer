@@ -134,35 +134,26 @@ public class BasePageModel : PageModel
             ConfigOwner = User.Identity.Name.ToUpper();
         }
 
-        //Banner initialization
-
-        var cBanner = Request.Cookies[OptionsConfig.BannerKey];
-
-        if (string.IsNullOrEmpty(cBanner))
-        {
-            var cookieBannerOptions = new CookieOptions
-            {
-                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
-            };
-
-            var options = HttpContext.RequestServices.GetRequiredService<IOptionsValues>();
-            var banner = options.Banner;
-
-            if (banner != null)
-            {
-                Response.Cookies.Append(OptionsConfig.BannerKey, banner, cookieBannerOptions);
-            }
-            else
-            {
-                Response.Cookies.Append(OptionsConfig.BannerKey, OptionsConfig.NoBanner, cookieBannerOptions);
-            }
-        }
-
         if (_options != null)
         {
             _options.Initialize(ConfigOwner);
-        }
 
+            //Banner initialization
+            var cBanner = Request.Cookies[OptionsConfig.BannerKey];
+
+            if (string.IsNullOrEmpty(cBanner))
+            {
+                var banner = _options.Banner;
+
+                if (!string.IsNullOrEmpty(banner))
+                {
+                    Response.Cookies.Append(OptionsConfig.BannerKey, banner, new CookieOptions
+                    {
+                        Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
+                    });
+                }
+            }
+        }
     }
     protected void SetDirty()
     {

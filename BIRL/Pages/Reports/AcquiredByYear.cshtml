@@ -1,4 +1,4 @@
-﻿@page "{sortOrder?}"
+﻿@page "{Media=Any}/{sortOrder?}"
 @model BIRL.Pages.Reports.AcquiredByYearModel
 @{
     ViewData["Title"] = "Acquired by Year";
@@ -49,12 +49,10 @@
 <div class="fixed-headers">
     <div class="the-table">
         <h3 class="text-center text-primary">Acquired by Year</h3>
-        <form method="post" id="theForm" class="text-center">
-            <div>
-                <label asp-for="Media"></label>
-                <select asp-for="Media" asp-items="Html.GetEnumSelectList<MediaType>()" style="width:7rem;" class="form-select form-select-sm d-inline" aria-label="Media"></select>
-            </div>
-        </form>
+        <div>
+            <label asp-for="Media"></label>
+            <select asp-for="Media" asp-items="Html.GetEnumSelectList<MediaType>()" style="width:7rem;" class="form-select form-select-sm d-inline" aria-label="Media"></select>
+        </div>
     </div>
     <table class="table table-sm the-table mb-0">
         <tr>
@@ -72,11 +70,11 @@
     <table id="tblReport" class="table table-sm table-striped the-table">
         @{
             Dictionary<string, string> dAcquired = new()
-        {
-        {"YearAcquired", "" },
-        {"Media", ""},
-        {"OwnerId", "" }
-        };
+                {
+                {"YearAcquired", "" },
+                {"Media", ""},
+                {"OwnerId", "" }
+                };
 
         }
         @foreach (var item in Model.Items)
@@ -102,6 +100,7 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
+                case dataItems.Configuration: setBanner(); break;
                 case dataItems.DataOwner:
                 case dataItems.Book: location.reload(); break;
             };
@@ -110,8 +109,8 @@
         const select = document.getElementById('Media')
         if(select != null) {
             select.onchange = () => {
-                document.getElementById('theForm').submit();
-            })
+                location.href = '/Reports/AcquiredByYear/' + select.options[select.value].text;
+            }
         }
 
     </script>

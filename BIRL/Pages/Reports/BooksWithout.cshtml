@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{refDataType=Authors}"
 @model BIRL.Pages.Reports.BooksWithoutModel
 @{
     ViewData["Title"] = "Books Without...";
@@ -63,16 +63,15 @@
 }
 
 <div>
+    <partial name="_BasePagePartial" />
     <div class="w-100">
-        <form method="get" id="theForm">
-            <div class="d-flex justify-content-center">
-                <div class="form-floating">
-                    <select asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Books Without" style="width:10em;">
-                    </select>
-                    <label class="form-label col-form-label-sm" asp-for="refDataType"></label>
-                </div>
+        <div class="d-flex justify-content-center">
+            <div class="form-floating">
+                <select asp-for="refDataType" asp-items="Html.GetEnumSelectList<RefDataType>()" class="form-select form-select-sm" aria-label="Books Without" style="width:10em;">
+                </select>
+                <label class="form-label col-form-label-sm" asp-for="refDataType"></label>
             </div>
-        </form>
+        </div>
     </div>
 
     <table id="tblAuthors" class="table table-sm table-striped table-borderless the-table fixed_headers">
@@ -85,10 +84,10 @@
         <tbody>
             @{
                 Dictionary<string, string> dBook = new()
-            {
-            {"BookID", ""},
-            {"OwnerId", Model.DataOwner }
-            };
+                        {
+                        {"BookID", ""},
+                        {"OwnerId", Model.DataOwner }
+                        };
 
             }
             @foreach (var book in Model.Books)
@@ -111,12 +110,18 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
+                case dataItems.Configuration: setBanner(); break;
                 case dataItems.Book:
                 case dataItems.DataOwner: location.reload(); break;
             };
         };
 
-        document.getElementById('refDataType').onchange = () => document.getElementById('theForm').submit();
+        const select = document.getElementById('refDataType')
+        if(select != null) {
+            select.onchange = () => {
+                location.href = '/Reports/BooksWithout/' + select.options[select.value].text;
+            }
+        }
 
     </script>
 }

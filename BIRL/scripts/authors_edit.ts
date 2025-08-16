@@ -5,8 +5,9 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel);
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
 
-    if (data.item == dataItems.Book) {
-        ShowNumBooks();
+    switch (data.item) {
+        case dataItems.Configuration: setBanner(); break;
+        case dataItems.Book: ShowNumBooks(); break;
     }
 };
 

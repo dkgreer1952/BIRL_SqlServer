@@ -7,6 +7,7 @@ const accordion = document.getElementById('filtersAccordion')
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
+        case dataItems.Configuration: setBanner(); break;
         case dataItems.FilterGroup: setTimeout(function () { location.reload(); }, 1000); break;
     }
 }

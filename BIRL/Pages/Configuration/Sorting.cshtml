@@ -78,7 +78,18 @@
     </div>
 </form>
 @section Scripts {
-    <script>
+    <script type="module">
+
+        import { broadcastChannel, dataItems, BIRLMessage } from "/js/globals.js"
+        const bcDataChanged = new BroadcastChannel(broadcastChannel);
+
+        bcDataChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data;
+            switch (data.item) {
+                case dataItems.Configuration: setBanner(); break; //For Banner changes
+            };
+        };
+
         document.querySelector('table.sorting').tBodies[0].onchange = setDirty
         document.querySelector('button.btn-save').onclick = notLeaving
         document.querySelector('button.btn-cancel').onclick = Cancel

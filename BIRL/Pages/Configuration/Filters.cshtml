@@ -62,7 +62,10 @@
         <use href="/lib/fonts/sprites/regular.svg#copy"></use>
     </svg>
 </div>
-
+@if (HttpContext.Request.Method == HttpMethods.Post)
+{
+    <div id="IsPostBack"></div>
+}
 <div>
     <form method="post">
         <button hidden disabled type=submit>Disable Enter to submit</button>

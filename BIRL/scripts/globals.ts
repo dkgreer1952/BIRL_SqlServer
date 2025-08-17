@@ -1,8 +1,9 @@
 ﻿const broadcastChannel = 'DataChanged'
+const configChannel = 'ConfigChanged'
 
 //These are in site.js
 declare global {
-    function setDirty(): void
+    function setDirty(dirty?: boolean): void
     function notLeaving(): void
     function Cancel(): void
     function setBanner(): void
@@ -16,19 +17,31 @@ declare global {
 }
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
-const dataItems = Object.freeze({
+const
+    dataItems = Object.freeze({
     DataOwner: "DataOwner",
     Book: "Book",
     Author: "Author",
     Booklist: "Booklist",
     Genre: "Genre",
-    Configuration: "Configuration",
     FilterGroup: "FilterGroup",
     BooksAuthorsLink: "BooksAuthorsLink",
     BooksListsLink: "BooksListsLink",
     BooksGenresLink: "BooksGenresLink",
     BookAttribute: "data-updatebooks"
 }),
+
+    configItems = Object.freeze({
+        MaxAuthors: "MaxAuthors",
+        MaxBooks: "MaxBooks",
+        QueryPopup: "QueryPopup",
+        DescPopup: "DescPopup",
+        BookCover: "BookCover",
+        Banner: "Banner",
+        ShowColumnCounts: "ShowColumnCounts",
+        Sorting: "Sorting",
+        Filters: "Filters"
+    }),
 
     //Manually synchronize dataActions with DataActions in BasePageModel.cs
     dataActions = Object.freeze({
@@ -47,6 +60,20 @@ class BIRLMessage {
         this.item = item;
         this.action = action;
         this.id = id;
+        this.owner = owner;
+    }
+}
+
+class ConfigMessage {
+    item: string
+    checked: boolean
+    value: string
+    owner: string
+
+    constructor(item: string, checked?: boolean, value?: string, owner?: string) {
+        this.item = item;
+        this.checked = checked;
+        this.value = value;
         this.owner = owner;
     }
 }
@@ -71,4 +98,4 @@ function getElementById<T extends HTMLElement>(id: string): T | null {
     return document.getElementById(id) as T | null;
 }
 
-export { broadcastChannel, BIRLMessage, Author, dataItems, dataActions, getElementById, FetchError }
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, Author, dataItems, configItems, dataActions, getElementById, FetchError }

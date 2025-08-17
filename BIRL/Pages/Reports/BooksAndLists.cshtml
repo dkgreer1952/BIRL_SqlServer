@@ -310,8 +310,10 @@
 @section Scripts {
     <script type="module">
 
-        import { broadcastChannel, dataItems } from "/js/globals.js"
-        const bcDataChanged = new BroadcastChannel(broadcastChannel);
+        import { broadcastChannel, configChannel, dataItems, configItems } from "/js/globals.js"
+        const
+        bcDataChanged = new BroadcastChannel(broadcastChannel),
+        bcConfigChanged = new BroadcastChannel(configChannel);
 
         function BooksClicked(evt) {
             const el = evt.target.closest(`span[data-authorname]`)
@@ -346,7 +348,6 @@
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case dataItems.Configuration: setBanner(); break;
                 case dataItems.DataOwner:
                 case dataItems.Author:
                 case dataItems.Booklist:
@@ -355,6 +356,12 @@
             };
         };
 
+        bcConfigChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.item) {
+                case configItems.Banner: setBanner(); break;
+            };
+        };
 
     </script>
 

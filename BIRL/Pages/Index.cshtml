@@ -181,8 +181,9 @@
 
 @section Scripts {
     <script type="module">
-        import { broadcastChannel, dataItems, BIRLMessage } from "/js/globals.js"
+        import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage } from "/js/globals.js"
         const bcDataChanged = new BroadcastChannel(broadcastChannel);
+        const bcConfigChanged = new BroadcastChannel(configChannel);
 
         const select = document.getElementById('DataOwner')
         if(select != null) {
@@ -197,10 +198,10 @@
             }
         }
 
-        bcDataChanged.onmessage = (messageEvent) => {
+        bcConfigChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case dataItems.Configuration: setBanner(); break;
+                case configItems.Banner: setBanner(); break;
             };
         };
 

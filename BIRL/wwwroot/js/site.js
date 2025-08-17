@@ -33,10 +33,10 @@ function setBanner() {
     }
 }
 
-function setDirty() {
+function setDirty(dirty=true) {
     const elem = document.getElementById('IsDirty')
     if (elem != null) {
-        elem.checked = true
+        elem.checked = dirty
     }
 };
 

@@ -1,13 +1,14 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, getElementById, FetchError } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, FetchError } from "./globals.js"
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel),
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
 
     numLists = getElementById('numlists');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
-        case dataItems.Configuration: setBanner(); break;
         case dataItems.DataOwner: location.reload(); break;
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
@@ -52,6 +53,14 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
     ;
 };
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.Banner: setBanner(); break;
+    };
+};
+
 function AddBooklist(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblBookList').tBodies[0];
     let num = parseInt(numLists.textContent);

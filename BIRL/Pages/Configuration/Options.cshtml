@@ -16,6 +16,10 @@
             }
     </style>
 }
+@if (HttpContext.Request.Method == HttpMethods.Post)
+{
+    <div id="IsPostBack" data-owner="@Model.ConfigOwner"></div>
+}
 <form method="post">
     <button hidden disabled type=submit>Disable Enter to submit</button>
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
@@ -38,6 +42,7 @@
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
                         <input class="form-check-input" role="switch" type="checkbox" asp-for="chkDescriptions" />
+                        <input hidden type="checkbox" asp-for="chkDescriptionsOriginal" />
                         <label class="form-check-label" asp-for="chkDescriptions"></label>
                     </div>
                 </td>
@@ -48,6 +53,7 @@
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
                         <input class="form-check-input" role="switch" type="checkbox" asp-for="chkQueries" />
+                        <input hidden type="checkbox" asp-for="chkQueriesOriginal" />
                         <label class="form-check-label" asp-for="chkQueries"></label>
                     </div>
                 </td>
@@ -58,6 +64,7 @@
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
                         <input class="form-check-input" role="switch" type="checkbox" asp-for="chkBookCover" />
+                        <input hidden type="checkbox" asp-for="chkBookCoverOriginal" />
                         <label class="form-check-label" asp-for="chkBookCover"></label>
                     </div>
                 </td>
@@ -67,20 +74,25 @@
                 <td></td>
                 <td>
                     <div class='form-check form-switch checkbox-lg'>
-                        <input class="form-check-input" role="switch" type="checkbox" asp-for="ShowColumnCounts" />
-                        <label class="form-check-label" asp-for="ShowColumnCounts"></label>
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkColumnCounts" />
+                        <input hidden type="checkbox" asp-for="chkColumnCountsOriginal" />
+                        <label class="form-check-label" asp-for="chkColumnCounts"></label>
                     </div>
                 </td>
                 <td></td>
             </tr>
             <tr>
                 <td><label asp-for="MaxAuthorsFetch"></label></td>
-                <td><input asp-for="MaxAuthorsFetch" class="form-control form-control-sm rounded nospinner" style="width: 5em;" /></td>
+                <td>
+                    <input asp-for="MaxAuthorsFetch" class="form-control form-control-sm rounded nospinner" style="width: 5em;" />
+                    <input hidden asp-for="MaxAuthorsFetchOriginal" />
+                </td>
             </tr>
             <tr>
                 <td><label asp-for="MaxBooksFetch"></label></td>
                 <td>
                     <input asp-for="MaxBooksFetch" class="form-control form-control-sm rounded nospinner" style="width:5em;" />
+                    <input hidden asp-for="MaxBooksFetchOriginal" />
                 </td>
             </tr>
             @if (User.IsInRole(Constants.AdministratorsRole))
@@ -89,6 +101,7 @@
                     <td><label asp-for="Banner"></label></td>
                     <td colspan="2">
                         <input asp-for="Banner" tabindex="28" maxlength="2048" class="form-control form-control-sm rounded" class="form-control form-control-sm rounded" style="width: 75%;" />
+                        <input hidden asp-for="BannerOriginal" />
                     </td>
                 </tr>
             }
@@ -97,11 +110,10 @@
     <p>&nbsp;</p>
 </form>
 @section Scripts {
-    <script>
-        document.querySelector('table.options').onchange = setDirty
-        document.getElementById('btnConfigSave').onclick = notLeaving
-        document.querySelector('button.btn-cancel').onclick = Cancel
-
-        window.onbeforeunload = BeforeWeGo
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/options.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/options.min.js" asp-append-version="true"></script>
+    </environment>
 }

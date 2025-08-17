@@ -16,7 +16,10 @@
             }
     </style>
 }
-
+@if (HttpContext.Request.Method == HttpMethods.Post)
+{
+    <div id="IsPostBack"></div>
+}
 <form method="post">
     <button hidden disabled type=submit>Disable Enter to submit</button>
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
@@ -80,15 +83,34 @@
 @section Scripts {
     <script type="module">
 
-        import { broadcastChannel, dataItems, BIRLMessage } from "/js/globals.js"
-        const bcDataChanged = new BroadcastChannel(broadcastChannel);
+        import { configChannel, ConfigMessage, configItems } from "/js/globals.js"
+        const bcConfigChanged = new BroadcastChannel(configChannel);
 
-        bcDataChanged.onmessage = (messageEvent) => {
+        bcConfigChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case dataItems.Configuration: setBanner(); break; //For Banner changes
+                case configItems.Banner: setBanner(); break;
             };
         };
+
+        function Initialize() {
+            if (document.getElementById('IsPostBack')) {
+                setDirty(false);
+
+                bcConfigChanged.postMessage(new ConfigMessage(configItems.Sorting));
+
+                setTimeout(function () { self.close(); }, 1000); //Allow time to send the messages
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            // Loading hasn't finished yet
+            document.addEventListener("DOMContentLoaded", Initialize)
+        }
+        else {
+            // `DOMContentLoaded` has already fired
+            Initialize()
+        }
 
         document.querySelector('table.sorting').tBodies[0].onchange = setDirty
         document.querySelector('button.btn-save').onclick = notLeaving

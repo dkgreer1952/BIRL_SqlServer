@@ -114,15 +114,22 @@
 
     <script type="module">
         import { broadcastChannel, dataItems } from "/js/globals.js"
-        const bcDataChanged = new BroadcastChannel(broadcastChannel);
+        const bcDataChanged = new BroadcastChannel(broadcastChannel),
+        bcConfigChanged = new BroadcastChannel(configChannel);
 
         bcDataChanged.onmessage = (messageEvent) => {
             const data = messageEvent.data;
             switch (data.item) {
-                case dataItems.Configuration: setBanner(); break;
                 case dataItems.DataOwner:
                 case dataItems.Author:
                 case dataItems.Book: location.reload(); break;
+            };
+        };
+
+        bcConfigChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.item) {
+                case configItems.Banner: setBanner(); break;
             };
         };
 

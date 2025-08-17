@@ -1,20 +1,27 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, getElementById, FetchError } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, FetchError, ConfigMessage } from "./globals.js"
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
+const bcConfigChanged = new BroadcastChannel(configChannel);
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
 
     switch (data.item) {
-        case dataItems.Configuration: setBanner(); break;
         case dataItems.Book: ShowNumBooks(); break;
     }
+};
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.Banner: setBanner(); break;
+    };
 };
 
 window.onbeforeunload = BeforeWeGo;
 
 const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
-inputEls.forEach(input => input.onchange = setDirty)
+inputEls.forEach(input => input.onchange = () => setDirty())
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)

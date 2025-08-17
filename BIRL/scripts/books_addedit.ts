@@ -1,6 +1,8 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, Author, getElementById, FetchError } from "./globals.js";
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError } from "./globals.js";
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel),
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
     ownerId = getElementById<HTMLInputElement>('Book_OwnerId').value,
     bookTitle = getElementById<HTMLInputElement>('Book_Title'),
     isbn = getElementById<HTMLInputElement>('Book_Isbn'),
@@ -35,13 +37,20 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel),
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
-        case dataItems.Configuration: setBanner(); break;
         case dataItems.Author: RefreshAuthors(data.action); break;
         case dataItems.Booklist: RefreshLists(data.action); break;
         case dataItems.Genre: RefreshGenres(data.action); break;
         default:
     };
 }
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.BookCover: location.reload(); break;
+        case configItems.Banner: setBanner(); break;
+    };
+};
 
 function Initialize() {
     ActivateTooltips()
@@ -79,7 +88,7 @@ dateHeader.onclick = SortEvt
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
 const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
-inputEls.forEach(input => input.onchange = setDirty)
+inputEls.forEach(input => input.onchange = () => setDirty())
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#logout,#btnSearchISBN`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)

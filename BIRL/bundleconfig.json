@@ -76,5 +76,11 @@
     "inputFiles": [
       "wwwroot/js/filters.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/options.min.js",
+    "inputFiles": [
+      "wwwroot/js/options.js"
+    ]
   }
 ]

@@ -643,41 +643,48 @@ public class OptionsModel : BasePageModel
     #region Properties
     [Display(Name = "Show popup descriptions on titles")]
     public bool chkDescriptions { get; set; }
+    public bool chkDescriptionsOriginal { get; private set; }
 
     [Display(Name = "Show popup Queries on Filters")]
     public bool chkQueries { get; set; }
+    public bool chkQueriesOriginal { get; private set; }
 
     [Display(Name = "Show book covers")]
     public bool chkBookCover { get; set; }
+    public bool chkBookCoverOriginal { get; private set; }
 
     [Display(Name = "Max Authors Fetch")]
     public int? MaxAuthorsFetch { get; set; }
+    public int? MaxAuthorsFetchOriginal { get; private set; }
 
     [Display(Name = "Max Books Fetch")]
     public int? MaxBooksFetch { get; set; }
+    public int? MaxBooksFetchOriginal { get; private set; }
     public string Banner { get; set; }
+    public string BannerOriginal { get; private set; }
 
     [Display(Name = "Show Column Counts")]
-    public bool ShowColumnCounts { get; set; }
+    public bool chkColumnCounts { get; set; }
+    public bool chkColumnCountsOriginal { get; private set; }
     #endregion
 
     public IActionResult OnGet()
     {
         //Options
 
-        chkDescriptions = _options.DescPopup;
+        chkDescriptionsOriginal = chkDescriptions = _options.DescPopup;
 
-        chkQueries = _options.QueryPopup;
+        chkQueriesOriginal = chkQueries = _options.QueryPopup;
 
-        chkBookCover = _options.BookCover;
+        chkBookCoverOriginal = chkBookCover = _options.BookCover;
 
-        MaxAuthorsFetch = _options.MaxAuthors;
+        MaxAuthorsFetchOriginal = MaxAuthorsFetch = _options.MaxAuthors;
 
-        MaxBooksFetch = _options.MaxBooks;
+        MaxBooksFetchOriginal = MaxBooksFetch = _options.MaxBooks;
 
-        Banner = _options.Banner;
+        BannerOriginal = Banner = _options.Banner;
 
-        ShowColumnCounts = _options.ShowColumnCounts;
+        chkColumnCountsOriginal = chkColumnCounts = _options.ShowColumnCounts;
 
         return Page();
 
@@ -695,7 +702,7 @@ public class OptionsModel : BasePageModel
             _options.MaxAuthors = MaxAuthorsFetch;
             _options.MaxBooks = MaxBooksFetch;
             _options.Banner = Banner;
-            _options.ShowColumnCounts = ShowColumnCounts;
+            _options.ShowColumnCounts = chkColumnCounts;
 
             if (!string.IsNullOrEmpty(Banner))
             {
@@ -738,6 +745,6 @@ public class OptionsModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Configuration, DataActions.Updated));
+        return Page();
     }
 }

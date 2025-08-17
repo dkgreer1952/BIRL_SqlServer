@@ -1,6 +1,8 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems, dataActions, getElementById, FetchError } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, FetchError } from "./globals.js"
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel),
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
 
     numAuthors = getElementById('numauthors'),
     minBooksEl = getElementById<HTMLInputElement>('MinBooks'),
@@ -28,7 +30,6 @@ document.getElementById('tblAuthors').onclick = (evt) => {
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
-        case dataItems.Configuration:
         case dataItems.DataOwner: location.reload(); break;
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
@@ -81,6 +82,14 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         default:
+    };
+};
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.Banner: setBanner(); break;
+        case configItems.MaxAuthors: location.reload(); break;
     };
 };
 

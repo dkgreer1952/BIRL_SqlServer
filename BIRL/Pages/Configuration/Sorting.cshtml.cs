@@ -73,7 +73,7 @@ public class SortingModel : BasePageModel
             return Page();
         }
 
-        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Configuration, DataActions.Updated));
+        return Page();
     }
 
 }

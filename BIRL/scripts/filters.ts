@@ -1,16 +1,24 @@
-﻿import { broadcastChannel, BIRLMessage, dataItems } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems } from "./globals.js"
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
 
-const accordion = document.getElementById('filtersAccordion')
+    accordion = document.getElementById('filtersAccordion');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage
     switch (data.item) {
-        case dataItems.Configuration: setBanner(); break;
         case dataItems.FilterGroup: setTimeout(function () { location.reload(); }, 1000); break;
     }
-}
+};
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.Banner: setBanner(); break;
+    };
+};
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
 submitBtns.forEach(btn => btn.onclick = notLeaving)
@@ -18,7 +26,7 @@ submitBtns.forEach(btn => btn.onclick = notLeaving)
 //Use event delegation to copy any filter query with a single listener and handler
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-accordion.onchange = setDirty
+accordion.onchange = () => setDirty();
 
 accordion.onclick = (evt) => {
     const btn = (evt.target as HTMLElement).closest(`button[data-group]`) as HTMLButtonElement
@@ -33,6 +41,25 @@ accordion.onclick = (evt) => {
             theToast.show()
         }
     }
+}
+
+function Initialize() {
+    if (document.getElementById('IsPostBack')) {
+        setDirty(false);
+
+        bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters));
+
+        setTimeout(function () { self.close(); }, 1000); //Allow time to send the messages
+    }
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
 }
 
 window.onbeforeunload = BeforeWeGo

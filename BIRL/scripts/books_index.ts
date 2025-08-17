@@ -1,6 +1,8 @@
-﻿import { broadcastChannel, dataItems, dataActions, BIRLMessage, getElementById, FetchError } from "./globals.js";
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, FetchError } from "./globals.js";
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel),
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
     searchEl = getElementById<HTMLInputElement>('Search'),
     modelvalsEl = getElementById('modelvals'),
     descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
@@ -107,7 +109,6 @@ bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
         case dataItems.DataOwner:
-        case dataItems.Configuration: location.reload(); break;
         case dataItems.Book:
             if (data.action == dataActions.Added) {
                 AddBook(data.id, data.owner)
@@ -144,6 +145,19 @@ bcDataChanged.onmessage = (messageEvent) => {
         default:
     }
 }
+
+bcConfigChanged.onmessage = (messageEvent) => {
+    const data = messageEvent.data as ConfigMessage;
+    switch (data.item) {
+        case configItems.DescPopup:
+        case configItems.QueryPopup:
+        case configItems.MaxBooks:
+        case configItems.Sorting:
+        case configItems.Filters: location.href = '/Books'; break;
+        case configItems.ShowColumnCounts: ShowHeaderRow(data.owner); break;
+        case configItems.Banner: setBanner(); break;
+    };
+};
 
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)

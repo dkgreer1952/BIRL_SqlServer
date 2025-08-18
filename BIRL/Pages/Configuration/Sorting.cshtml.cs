@@ -8,6 +8,7 @@ public class SortingModel : BasePageModel
     public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<SortingModel> logger)
         : base(context, configuration, authorizationService, logger) { }
     public List<Sort> SortList { get; set; }
+    public bool IsSaved { get; set; }
     public async Task<IActionResult> OnGetAsync()
     {
         //If you're not an Administrator, you can only edit your own sorting values
@@ -50,6 +51,8 @@ public class SortingModel : BasePageModel
             }
 
             await _context.SaveChangesAsync();
+
+            IsSaved = true;
         }
         catch (DbUpdateException ex)
         {

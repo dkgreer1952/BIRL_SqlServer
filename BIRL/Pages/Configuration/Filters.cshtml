@@ -62,7 +62,7 @@
         <use href="/lib/fonts/sprites/regular.svg#copy"></use>
     </svg>
 </div>
-@if (HttpContext.Request.Method == HttpMethods.Post)
+@if (Model.IsSaved)
 {
     <div id="IsPostBack"></div>
 }
@@ -70,6 +70,7 @@
     <form method="post">
         <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
+        <input hidden type="checkbox" asp-for="IsSaved" />
         <input hidden asp-for="currentBookFilter.GroupId" />
         <input hidden asp-for="currentBookFilter.FilterId" />
         <div class="fixed-headers">

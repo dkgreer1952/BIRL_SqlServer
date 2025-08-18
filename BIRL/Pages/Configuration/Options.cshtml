@@ -16,13 +16,14 @@
             }
     </style>
 }
-@if (HttpContext.Request.Method == HttpMethods.Post)
+@if (Model.IsSaved)
 {
     <div id="IsPostBack" data-owner="@Model.ConfigOwner"></div>
 }
 <form method="post">
     <button hidden disabled type=submit>Disable Enter to submit</button>
     <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
+    <input hidden type="checkbox" asp-for="IsSaved" />
     <div class="fixed-headers mt-1">
         <partial name="_BasePagePartial" />
         <div class="float-start">

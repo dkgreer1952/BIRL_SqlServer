@@ -641,6 +641,9 @@ public class OptionsModel : BasePageModel
     }
 
     #region Properties
+
+    public bool IsSaved { get; set; }
+
     [Display(Name = "Show popup descriptions on titles")]
     public bool chkDescriptions { get; set; }
     public bool chkDescriptionsOriginal { get; private set; }
@@ -716,6 +719,7 @@ public class OptionsModel : BasePageModel
                 Response.Cookies.Delete(OptionsConfig.BannerKey);
             }
 
+            IsSaved = true;
         }
         catch (DbUpdateException ex)
         {

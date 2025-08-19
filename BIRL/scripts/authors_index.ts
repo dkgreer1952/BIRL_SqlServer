@@ -30,7 +30,7 @@ document.getElementById('tblAuthors').onclick = (evt) => {
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
-        case dataItems.DataOwner: location.reload(); break;
+        case dataItems.DataOwner: location.href = '/Authors'; break;
         case dataItems.Book:
             if (data.action == dataActions.Added || data.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;

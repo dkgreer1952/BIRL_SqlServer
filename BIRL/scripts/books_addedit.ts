@@ -45,19 +45,20 @@ bcDataChanged.onmessage = (messageEvent) => {
 }
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as ConfigMessage;
-    switch (data.item) {
-        case configItems.BookCover: location.reload(); break;
+    const configMsg = messageEvent.data as ConfigMessage;
+    switch (configMsg.item) {
+        case configItems.BookCover: ShowBookcover(configMsg.checked); break;
         case configItems.Banner: setBanner(); break;
     };
 };
 
 function Initialize() {
-    ActivateTooltips()
-    setAssignedListsHeight()
-    ShowListsList()
-    ShowGenresList()
-    btnSearchISBN.disabled = (isbn.value.trim() === '')
+    ShowBookcover();
+    ActivateTooltips();
+    setAssignedListsHeight();
+    ShowListsList();
+    ShowGenresList();
+    btnSearchISBN.disabled = (isbn.value.trim() === '');
 }
 
 if (document.readyState === 'loading') {
@@ -568,6 +569,18 @@ function ShowAssignedGenres() {
         console.error(error)
         alert(error)
     });
+}
+function ShowBookcover(show?: boolean) {
+    const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder');
+    const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl').value;
+    const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl').value;
+    if (show == null) {
+        show = bookCover.dataset.showBookcover == "true";
+    }
+    bookCover.innerHTML = (show && previewUrl.trim().length > 0) ?
+        `<a href="${previewUrl}" target = "_blank" title = "Preview Book" rel = "noreferrer nofollow noopener external" >
+                <img style="border-style:outset; width:132px; height:200px;" alt = "Bookcover" src = "${thumbnailUrl}" /></a>`
+        : '';
 }
 
 function filterLists() {

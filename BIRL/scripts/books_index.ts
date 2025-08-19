@@ -108,7 +108,7 @@ else {
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
-        case dataItems.DataOwner:
+        case dataItems.DataOwner: location.href = '/Books'; break;
         case dataItems.Book:
             if (data.action == dataActions.Added) {
                 AddBook(data.id, data.owner)

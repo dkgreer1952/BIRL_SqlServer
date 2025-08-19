@@ -48,15 +48,7 @@
                 <partial name="_BasePagePartial" />
                 <div class="col-md border-thin">
                     <div class="m-2">
-                        @if (Model.chkBookCover && @Model.Book?.PreviewUrl is not null)
-                        {
-                            <div class="hide-sm float-end">
-                                <a href="@Model.Book?.PreviewUrl" target="_blank" title="Preview Book"
-                                   rel="noreferrer nofollow noopener external">
-                                    <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="@Model.Book.ThumbnailUrl" />
-                                </a>
-                            </div>
-                        }
+                        <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover.ToString().ToLower()"></div>
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
                             <label asp-for="Book.OwnerId" class="@labelclass me-1"></label>

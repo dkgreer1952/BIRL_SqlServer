@@ -188,13 +188,13 @@
         const select = document.getElementById('DataOwner')
         if(select != null) {
             select.onchange = () =>  {
-                location.href=`${select.value}`
-
                 let now = new Date();
                 now.setTime(now.getTime() + parseInt(select.dataset.cookieExp));
                 document.cookie = `${select.dataset.cookieName}=${select.value};expires=${now.toUTCString()};path=/`
 
                 bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
+
+                location.href=`${select.value}`
             }
         }
 

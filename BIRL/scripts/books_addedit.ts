@@ -35,11 +35,11 @@ const
 //Listeners
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as BIRLMessage
-    switch (data.item) {
-        case dataItems.Author: RefreshAuthors(data.action); break;
-        case dataItems.Booklist: RefreshLists(data.action); break;
-        case dataItems.Genre: RefreshGenres(data.action); break;
+    const birlMsg = messageEvent.data as BIRLMessage
+    switch (birlMsg.item) {
+        case dataItems.Author: RefreshAuthors(birlMsg.action); break;
+        case dataItems.Booklist: RefreshLists(birlMsg.action); break;
+        case dataItems.Genre: RefreshGenres(birlMsg.action); break;
         default:
     };
 }

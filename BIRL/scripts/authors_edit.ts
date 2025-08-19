@@ -4,16 +4,15 @@ const bcDataChanged = new BroadcastChannel(broadcastChannel);
 const bcConfigChanged = new BroadcastChannel(configChannel);
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as BIRLMessage
-
-    switch (data.item) {
+    const birlMsg = messageEvent.data as BIRLMessage
+    switch (birlMsg.item) {
         case dataItems.Book: ShowNumBooks(); break;
     }
 };
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as ConfigMessage;
-    switch (data.item) {
+    const configMsg = messageEvent.data as ConfigMessage;
+    switch (configMsg.item) {
         case configItems.Banner: setBanner(); break;
     };
 };

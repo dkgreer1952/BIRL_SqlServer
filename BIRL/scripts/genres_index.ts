@@ -7,15 +7,15 @@ const
 numGenres = getElementById('numgenres');
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as BIRLMessage;
-    switch (data.item) {
+    const birlMsg = messageEvent.data as BIRLMessage;
+    switch (birlMsg.item) {
         case dataItems.DataOwner: location.href = '/Genres'; break;
         case dataItems.Book:
-            if (data.action == dataActions.Added || data.action == dataActions.Updated) {
+            if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
                 let url
                 rows.forEach(row => {
-                    url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${data.owner}`
+                    url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                     fetch(url, {
                         method: 'get',
                     }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
@@ -28,25 +28,25 @@ bcDataChanged.onmessage = (messageEvent) => {
                     });
                 });
             }
-            else if (data.action == dataActions.Deleted) {
+            else if (birlMsg.action == dataActions.Deleted) {
                 location.reload();
             }
             break;
         case dataItems.Genre:
-            if (data.action == dataActions.Added) {
-                AddGenre(data.id, data.owner);
+            if (birlMsg.action == dataActions.Added) {
+                AddGenre(birlMsg.id, birlMsg.owner);
             }
-            else if (data.action == dataActions.Deleted) {
-                DeleteGenre(data.id);
+            else if (birlMsg.action == dataActions.Deleted) {
+                DeleteGenre(birlMsg.id);
             }
-            else if (data.action == dataActions.Updated) {
-                UpdateGenre(data.id, data.owner);
+            else if (birlMsg.action == dataActions.Updated) {
+                UpdateGenre(birlMsg.id, birlMsg.owner);
             }
             break;
         case dataItems.BooksGenresLink:
-            const row = getElementById<HTMLTableRowElement>(`GenreId${data.id}`);
+            const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
             if (row != null) {
-                row.setAttribute(dataItems.BookAttribute, data.id.toString());
+                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
             }
             break;
         default:
@@ -55,8 +55,8 @@ bcDataChanged.onmessage = (messageEvent) => {
 };
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as ConfigMessage;
-    switch (data.item) {
+    const configMsg = messageEvent.data as ConfigMessage;
+    switch (configMsg.item) {
         case configItems.Banner: setBanner(); break;
     };
 };

@@ -106,39 +106,39 @@ else {
 }
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as BIRLMessage;
-    switch (data.item) {
+    const birlMsg = messageEvent.data as BIRLMessage;
+    switch (birlMsg.item) {
         case dataItems.DataOwner: location.href = '/Books'; break;
         case dataItems.Book:
-            if (data.action == dataActions.Added) {
-                AddBook(data.id, data.owner)
+            if (birlMsg.action == dataActions.Added) {
+                AddBook(birlMsg.id, birlMsg.owner)
             }
-            else if (data.action == dataActions.Updated) {
-                UpdateBook(data.id, data.owner)
+            else if (birlMsg.action == dataActions.Updated) {
+                UpdateBook(birlMsg.id, birlMsg.owner)
             }
-            else if (data.action == dataActions.Deleted) {
-                DeleteBook(data.id)
+            else if (birlMsg.action == dataActions.Deleted) {
+                DeleteBook(birlMsg.id)
             }
-            ShowHeaderRow(data.owner)
+            ShowHeaderRow(birlMsg.owner)
             break;
         case dataItems.Author:
-            if (data.action == dataActions.Updated) {
-                UpdateAuthor(data.id, data.owner)
+            if (birlMsg.action == dataActions.Updated) {
+                UpdateAuthor(birlMsg.id, birlMsg.owner)
             }
-            else if (data.action == dataActions.Deleted) {
-                DeleteAuthor(data.id)
+            else if (birlMsg.action == dataActions.Deleted) {
+                DeleteAuthor(birlMsg.id)
             }
             break;
         case dataItems.Genre:
-            if (data.action == dataActions.Updated) {
-                UpdateGenre(data.id, data.owner)
+            if (birlMsg.action == dataActions.Updated) {
+                UpdateGenre(birlMsg.id, birlMsg.owner)
             }
-            else if (data.action == dataActions.Deleted) {
-                DeleteGenre(data.id)
+            else if (birlMsg.action == dataActions.Deleted) {
+                DeleteGenre(birlMsg.id)
             }
             break;
         case dataItems.Booklist:
-            if (data.action == dataActions.Deleted || data.action == dataActions.Updated) {
+            if (birlMsg.action == dataActions.Deleted || birlMsg.action == dataActions.Updated) {
                 location.reload()
             }
             break;
@@ -147,14 +147,14 @@ bcDataChanged.onmessage = (messageEvent) => {
 }
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as ConfigMessage;
-    switch (data.item) {
+    const configMsg = messageEvent.data as ConfigMessage;
+    switch (configMsg.item) {
         case configItems.DescPopup:
         case configItems.QueryPopup:
         case configItems.MaxBooks:
         case configItems.Sorting:
         case configItems.Filters: location.href = '/Books'; break;
-        case configItems.ShowColumnCounts: ShowHeaderRow(data.owner); break;
+        case configItems.ShowColumnCounts: ShowHeaderRow(configMsg.owner); break;
         case configItems.Banner: setBanner(); break;
     };
 };

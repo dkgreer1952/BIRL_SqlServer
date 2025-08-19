@@ -28,15 +28,15 @@ document.getElementById('tblAuthors').onclick = (evt) => {
 }
 
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as BIRLMessage;
-    switch (data.item) {
+    const birlMsg = messageEvent.data as BIRLMessage;
+    switch (birlMsg.item) {
         case dataItems.DataOwner: location.href = '/Authors'; break;
         case dataItems.Book:
-            if (data.action == dataActions.Added || data.action == dataActions.Updated) {
+            if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
                 let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
                 let url
                 rows.forEach(row => {
-                    url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${data.owner}`
+                    url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                     fetch(url, {
                         method: 'get',
                     }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
@@ -59,26 +59,26 @@ bcDataChanged.onmessage = (messageEvent) => {
                     });
                 })
             }
-            else if (data.action == dataActions.Deleted) {
+            else if (birlMsg.action == dataActions.Deleted) {
                 location.reload()
             }
 
             break;
         case dataItems.Author:
-            if (data.action == dataActions.Added) {
-                AddAuthor(data.id, data.owner);
+            if (birlMsg.action == dataActions.Added) {
+                AddAuthor(birlMsg.id, birlMsg.owner);
             }
-            else if (data.action == dataActions.Deleted) {
-                DeleteAuthor(data.id, data.owner);
+            else if (birlMsg.action == dataActions.Deleted) {
+                DeleteAuthor(birlMsg.id, birlMsg.owner);
             }
-            else if (data.action == dataActions.Updated) {
-                UpdateAuthor(data.id, data.owner);
+            else if (birlMsg.action == dataActions.Updated) {
+                UpdateAuthor(birlMsg.id, birlMsg.owner);
             }
             break;
         case dataItems.BooksAuthorsLink:
-            const row = getElementById<HTMLTableRowElement>(`AuthorId${data.id}`) 
+            const row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)
             if (row != null) {
-                row.setAttribute(dataItems.BookAttribute, data.id.toString())
+                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString())
             }
             break;
         default:
@@ -86,10 +86,10 @@ bcDataChanged.onmessage = (messageEvent) => {
 };
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data as ConfigMessage;
-    switch (data.item) {
+    const configMsg = messageEvent.data as ConfigMessage;
+    switch (configMsg.item) {
         case configItems.Banner: setBanner(); break;
-        case configItems.MaxAuthors: location.reload(); break;
+        case configItems.MaxAuthors: location.href = "/Authors"; break;
     };
 };
 

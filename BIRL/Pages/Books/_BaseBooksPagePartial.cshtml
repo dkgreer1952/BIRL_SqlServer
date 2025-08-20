@@ -48,7 +48,7 @@
                 <partial name="_BasePagePartial" />
                 <div class="col-md border-thin">
                     <div class="m-2">
-                        <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover.ToString().ToLower()"></div>
+                        <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover"></div>
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                         {
                             <label asp-for="Book.OwnerId" class="@labelclass me-1"></label>

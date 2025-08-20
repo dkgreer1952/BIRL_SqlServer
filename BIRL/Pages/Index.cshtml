@@ -1,4 +1,4 @@
-﻿@page "{DataOwner?}"
+﻿@page
 @model IndexModel
 @{
     ViewData["Title"] = "BIRL";
@@ -132,7 +132,7 @@
                 <div class="row g-1 m-1">
                     <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
                     <div class="col">
-                        <select asp-for="DataOwner" asp-items="Model.DataOwners" data-cookie-name="@Model._cookieDataOwner" data-cookie-exp="@Model.CookieExp" class="form-select form-select-sm" style="width:12em;">
+                        <select asp-for="DataOwner" asp-items="Model.DataOwners" data-cookie-name="@Model.CookieName" data-cookie-exp="@Model.CookieExp" class="form-select form-select-sm" style="width:12em;">
                             @*<option value="All">All</option>*@
                         </select>
                     </div>
@@ -181,20 +181,16 @@
 
 @section Scripts {
     <script type="module">
-        import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage } from "/js/globals.js"
+        import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, setCookie } from "/js/globals.js"
         const bcDataChanged = new BroadcastChannel(broadcastChannel);
         const bcConfigChanged = new BroadcastChannel(configChannel);
 
         const select = document.getElementById('DataOwner')
         if(select != null) {
             select.onchange = () =>  {
-                let now = new Date();
-                now.setTime(now.getTime() + parseInt(select.dataset.cookieExp));
-                document.cookie = `${select.dataset.cookieName}=${select.value};expires=${now.toUTCString()};path=/`
-
+                setCookie(select.dataset.cookieName, select.value, select.dataset.cookieExp);
                 bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
-
-                location.href=`${select.value}`
+                location.reload();
             }
         }
 

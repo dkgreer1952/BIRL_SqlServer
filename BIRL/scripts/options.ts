@@ -17,7 +17,6 @@ function Initialize() {
         chkBoxes.forEach(chkBox => {
             origVal = getElementById<HTMLInputElement>(`${chkBox.id + 'Original'}`).checked
             if (chkBox.checked != origVal) {
-                console.log(`chkBox id: ${chkBox.id} changed from ${origVal} to ${chkBox.checked}`);
                 switch (chkBox.id) {
                     case 'chkDescriptions': bcConfigChanged.postMessage(new ConfigMessage(configItems.DescPopup, chkBox.checked)); break;
                     case 'chkQueries': bcConfigChanged.postMessage(new ConfigMessage(configItems.QueryPopup , chkBox.checked)); break;
@@ -31,7 +30,6 @@ function Initialize() {
         inputs.forEach(input => {
             origVal = getElementById<HTMLInputElement>(`${input.id + 'Original'}`).value
             if (input.value != origVal) {
-                console.log(`input id: ${input.id} changed from ${origVal} to ${input.value}`);
                 switch (input.id) {
                     case 'MaxAuthorsFetch': bcConfigChanged.postMessage(new ConfigMessage(configItems.MaxAuthors, false, input.value)); break;
                     case 'MaxBooksFetch': bcConfigChanged.postMessage(new ConfigMessage(configItems.MaxBooks, false, input.value)); break;

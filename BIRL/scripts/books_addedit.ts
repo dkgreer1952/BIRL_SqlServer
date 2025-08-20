@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError } from "./globals.js";
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError, parseBool } from "./globals.js";
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -575,7 +575,7 @@ function ShowBookcover(show?: boolean) {
     const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl').value;
     const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl').value;
     if (show == null) {
-        show = bookCover.dataset.showBookcover == "true";
+        show = parseBool(bookCover.dataset.showBookcover);
     }
     bookCover.innerHTML = (show && previewUrl.trim().length > 0) ?
         `<a href="${previewUrl}" target = "_blank" title = "Preview Book" rel = "noreferrer nofollow noopener external" >

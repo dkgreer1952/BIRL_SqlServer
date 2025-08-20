@@ -207,7 +207,7 @@ function AddBook(id: number, owner: string) {
     const url = `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
     let rowid = `BookId${id}`
     const btnSql = document.getElementById('btnSql')
-    let numbooks = parseInt(btnSql.textContent, 10)
+    let numbooks = +btnSql.textContent
     fetch(url)
         .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
         ).then((IsVisible) => {
@@ -240,7 +240,7 @@ function UpdateBook(id: number, owner: string) {
     const rowid = `BookId${id}`
     let theRow = document.getElementById(rowid)
     const btnSql = document.getElementById('btnSql')
-    let numbooks = parseInt(btnSql.textContent, 10)
+    let numbooks = +btnSql.textContent
     fetch(url)
         .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
         ).then((IsVisible) => {
@@ -277,7 +277,7 @@ function UpdateBook(id: number, owner: string) {
 function DeleteBook(id: number) {
     const theRow = document.getElementById(`BookId${id}`)
     const btnSql = document.getElementById('btnSql')
-    let numbooks = parseInt(btnSql.textContent, 10)
+    let numbooks = +btnSql.textContent
 
     if (theRow != null) {
         theRow.remove()

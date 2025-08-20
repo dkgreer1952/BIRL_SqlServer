@@ -63,7 +63,7 @@ bcConfigChanged.onmessage = (messageEvent) => {
 
 function AddBooklist(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblBookList').tBodies[0];
-    let num = parseInt(numLists.textContent);
+    let num = +numLists.textContent;
     const row = tbody.insertRow(0);
     row.id = `ListID${id}`;
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
@@ -93,7 +93,7 @@ function UpdateBooklist(id: number, owner: string) {
 }
 function DeleteBooklist(id: number) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
-    let num = parseInt(numLists.textContent);
+    let num = +numLists.textContent;
     if (row != null) {
         row.remove();
         numLists.textContent = (--num).toString();

@@ -63,7 +63,7 @@ bcConfigChanged.onmessage = (messageEvent) => {
 
 function AddGenre(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];
-    let num = parseInt(numGenres.textContent);
+    let num = +numGenres.textContent;
     const row = tbody.insertRow(0);
     row.id = `GenreId${id}`;
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
@@ -93,7 +93,7 @@ function UpdateGenre(id: number, owner: string) {
 }
 function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
-    let num = parseInt(numGenres.textContent);
+    let num = +numGenres.textContent;
     if (row != null) {
         row.remove();
         numGenres.textContent = (--num).toString();

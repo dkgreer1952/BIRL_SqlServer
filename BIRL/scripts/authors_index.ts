@@ -41,9 +41,9 @@ bcDataChanged.onmessage = (messageEvent) => {
                         method: 'get',
                     }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
                     ).then((numbooks) => {
-                        let numauthors = parseInt(numAuthors.textContent)
-                        let minBooks = parseInt(minBooksEl.value)
-                        let maxBooks = parseInt(maxBooksEl.value)
+                        let numauthors = +numAuthors.textContent;
+                        let minBooks = parseInt(minBooksEl.value);
+                        let maxBooks = parseInt(maxBooksEl.value);
 
                         if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
                             row.querySelector('a.numbooks').textContent = numbooks
@@ -100,7 +100,7 @@ function AddAuthor(id: number, owner: string) {
     let minBooks = minBooksEl.value
     let maxBooks = maxBooksEl.value
 
-    let num = parseInt(numAuthors.textContent)
+    let num = +numAuthors.textContent;
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
 
@@ -127,24 +127,24 @@ function AddAuthor(id: number, owner: string) {
 }
 
 function DeleteAuthor(id: number, owner: string) {
-    const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`)
-    let num = parseInt(numAuthors.textContent)
+    const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`);
+    let num = +numAuthors.textContent;
 
     if (row != null) {
-        row.remove()
-        numAuthors.textContent = (--num).toString()
+        row.remove();
+        numAuthors.textContent = (--num).toString();
     }
 }
 
 function UpdateAuthor(id: number, owner: string) {
-    let rowid = `AuthorId${id}`
-    let row = getElementById<HTMLTableRowElement>(rowid)
-    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
-    let num = parseInt(numAuthors.textContent)
+    let rowid = `AuthorId${id}`;
+    let row = getElementById<HTMLTableRowElement>(rowid);
+    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0];
+    let num = +numAuthors.textContent;
 
-    const authorFilter = filterInputEl.value
-    let minBooks = minBooksEl.value
-    let maxBooks = maxBooksEl.value
+    const authorFilter = filterInputEl.value;
+    let minBooks = minBooksEl.value;
+    let maxBooks = maxBooksEl.value;
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
 
@@ -168,9 +168,9 @@ function UpdateAuthor(id: number, owner: string) {
         }
         else {
             if (row != null) {
-                row.remove()
+                row.remove();
             }
-            numAuthors.textContent = (--num).toString()
+            numAuthors.textContent = (--num).toString();
         }
     }).catch((error) => {
         console.error(error)

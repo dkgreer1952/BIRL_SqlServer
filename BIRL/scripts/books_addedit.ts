@@ -181,7 +181,7 @@ function setAssignedListsHeight(changed?: boolean) {
 }
 
 function AuthorSelectedEvt(evt) {
-    AssignAuthor(parseInt(evt.target.value))
+    AssignAuthor(+evt.target.value)
 }
 function AssignAuthor(AuthorId: number) {
     const url = `/api/books/addauthor/${AuthorId}/${ownerId}`
@@ -208,7 +208,7 @@ function AssignAuthor(AuthorId: number) {
 function UnassignAuthorEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignAuthor(parseInt(btnRemove.dataset.authorid))
+        UnassignAuthor(+btnRemove.dataset.authorid)
     }
 }
 function UnassignAuthor(id: number) {
@@ -255,7 +255,7 @@ function RefreshAuthors(action: string) {
 
 let focusList = 0;
 function ListSelectedEvt(evt) {
-    AssignList(parseInt(evt.target.value))
+    AssignList(+evt.target.value)
 }
 function AssignList(ListId: number) {
     focusList = ListId
@@ -283,7 +283,7 @@ function AssignList(ListId: number) {
 function UnassignListEvt(evt) {
     const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        UnassignList(parseInt(btn.dataset.listid))
+        UnassignList(+btn.dataset.listid)
     }
 }
 function UnassignList(id: number) {
@@ -311,7 +311,7 @@ function ListRankChanged(evt) {
     const rankEl = evt.target as HTMLInputElement
     if (rankEl.reportValidity()) {
         setDirty()
-        RankChanged(parseInt(rankEl.value), parseInt(rankEl.dataset.ranklist))
+        RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist)
     }
 }
 function RankChanged(rank: number, listid: number) {
@@ -358,7 +358,7 @@ function RefreshLists(action: string) {
 }
 
 function GenreSelectedEvt(evt) {
-    AssignGenre(parseInt(evt.target.value))
+    AssignGenre(evt.target.value)
 }
 function AssignGenre(GenreId: number) {
     const url = `/api/books/addgenre/${GenreId}/${ownerId}`
@@ -385,7 +385,7 @@ function AssignGenre(GenreId: number) {
 function UnassignGenreEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignGenre(parseInt(btnRemove.dataset.genreid))
+        UnassignGenre(+btnRemove.dataset.genreid)
     }
 }
 function UnassignGenre(id: number) {

@@ -285,6 +285,16 @@ bookGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [Fro
 
     return Results.Text(genre?.GenreName);
 });
+//Called from Configuration/Filters.cshtml to get the current BookFilter
+bookGrp.MapGet("/filter/{OwnerId}", (string OwnerId, [FromServices] IOptionsValues options) =>
+{
+    options.Initialize(OwnerId);
+
+    var filter = options.BookFilter;
+
+    return filter != null ? Results.Ok(filter) : Results.NoContent();
+
+});
 
 //Called from Authors/Index.cshtml to update the number of books for each author
 authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, [FromServices] BIRLContext context) =>

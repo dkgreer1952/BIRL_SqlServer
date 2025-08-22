@@ -49,12 +49,9 @@ public class FiltersModel : BasePageModel
     public bool IsSaved { get; set; }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
-    public OptionBookFilter currentBookFilter { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
     {
-        currentBookFilter = _options.BookFilter;
-
         //If you're not an Administrator, you can only edit your own filters
 
         Groups = [];
@@ -266,14 +263,7 @@ public class FiltersModel : BasePageModel
     }
     public void OnPostDeleteFilter(int GroupId, int FilterId)
     {
-        if (currentBookFilter.GroupId == GroupId && currentBookFilter.FilterId == FilterId)
-        {
-            //The delete button has been removed for the active filter,
-            //so we should never come here, but leaving this code as a backstop.
-
-            ShowError("Cannot delete the currently active filter.");
-        }
-        else if (Groups.Find(g => g.GroupId == GroupId) is GroupEx group)
+        if (Groups.Find(g => g.GroupId == GroupId) is GroupEx group)
         {
             if (group.LstFilterEx.Find(f => f.FilterId == FilterId) is FilterEx filter)
             {

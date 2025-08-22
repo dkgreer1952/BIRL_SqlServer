@@ -14,6 +14,7 @@ declare global {
     function WikiName(AuthorName: string): void
     function GoodReads(title: string, AuthorName: string): void
     function displayBusyIndicator(): void
+    function getCookie(cname: string): string
 }
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs

@@ -17,7 +17,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 //This message is sent by the Books page when a new filter is selected,
                 //but before the selection is written to the database.
                 //Allow time for the write before calling setCurrentBookFilter
-                setTimeout(function () { setCurrentBookFilter() }, 1000);
+                setTimeout(function () { setCurrentBookFilter() }, 500);
             }
             break;
     }
@@ -53,6 +53,14 @@ accordion.onclick = (evt) => {
     }
 }
 
+/*
+*   If the Books page is currently using a filter, this page may not change the group
+*   to which the filter is assigned, nor may the filter be deleted.  
+*   Additionally, the filter's parent group may not be deleted.
+*   Doing so would "orphan" the Books page filter, however, the filter description and/or query
+*   may be edited while the Books page is using it. The Books page will be reloaded
+*   using the updated query.
+*/
 function setCurrentBookFilter() {
     const owner = getCookie('BIRL_DataOwner');
 
@@ -63,25 +71,35 @@ function setCurrentBookFilter() {
     }).then((response) => response.ok ? response.text() : Promise.reject("Could not get filter")
     ).then((response) => {
         //Make everything visible
-        let invisibles = document.querySelectorAll('*.invisible') as NodeListOf<HTMLElement>
+        let invisibles = document.querySelectorAll('*.invisible') as NodeListOf<HTMLElement>;
         invisibles.forEach(el => {
             el.classList.remove('invisible')
         })
 
+        //Clear the original filter row indicator
+        document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
+
         if (response != '') {
             //There's a filter
             const filter = JSON.parse(response);
-            const collapse = document.getElementById(`collapse${filter.groupId}`);
-            const deleteLink = collapse.querySelector('a');
-            deleteLink?.classList.add('invisible');
+            const collapseId = `collapse${filter.groupId}`;
+            const collapse = document.getElementById(collapseId);
+            collapse.classList.add('show'); //Expand the accordion for this group
+            document.querySelector(`button[data-bs-target="#${collapseId}"]`).classList.remove('collapsed'); //Flip the expansion button to expanded
+
+            //Prevent parent group deletion
+            collapse.querySelector('a')?.classList.add('invisible');
 
             //locate the filter row
-            const currentRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`) as HTMLTableRowElement
+            const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`) as HTMLTableRowElement;
 
-            if (currentRow != null) {
-                //Disappear the select element and delete button
-                invisibles = currentRow.querySelectorAll(`select,button[type="submit"]`);
+            if (filterRow != null) {
+                //Disappear the filter's select element and delete button
+                invisibles = filterRow.querySelectorAll(`select,button.btn-trash`);
                 invisibles.forEach(el => el.classList.add('invisible'));
+
+                //Set the indicator on this row
+                filterRow.classList.add('currentrow');
             }
         }
     }).catch((error) => {

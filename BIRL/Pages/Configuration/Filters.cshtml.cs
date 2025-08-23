@@ -233,6 +233,7 @@ public class FiltersModel : BasePageModel
         Groups.Insert(0, new()
         {
             GroupId = nextGroupId++,
+            GroupName = "Rename Me",
             OwnerId = ConfigOwner,
             SortOrder = 50
         });
@@ -243,10 +244,6 @@ public class FiltersModel : BasePageModel
 
         ModelState.Clear();
 
-    }
-    public void OnPostRefresh()
-    {
-        RebuildGroupSelects();
     }
     private void RebuildGroupSelects()
     {

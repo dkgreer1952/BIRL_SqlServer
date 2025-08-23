@@ -52,6 +52,10 @@
                 width: 4em;
             }
 
+        .currentrow {
+            border: solid 3px var(--bs-focus-ring-color);
+        }
+
     </style>
 }
 <div class="d-none">
@@ -88,10 +92,10 @@
             <input type="hidden" asp-for="@Model.nextGroupId" />
             @{
                 var dGroup = new Dictionary<string, string>
-            {
-            {"OwnerId", Model.ConfigOwner},
-            {"GroupId", "0"}
-            };
+                        {
+                        {"OwnerId", Model.ConfigOwner},
+                        {"GroupId", "0"}
+                        };
                 <div class="accordion" id="filtersAccordion">
                     @for (int g = 0; g < Model.Groups.Count; g++)
                     {
@@ -152,21 +156,13 @@
                                                 <input asp-for="@Model.Groups[g].SortOrder" min="1" class="form-control rounded nospinner" style="flex:0 60px;">
                                                 <span asp-validation-for="@Model.Groups[g].SortOrder"></span>
                                                 <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
-                                                @if (string.IsNullOrEmpty(@Model.Groups[g].GroupName))
-                                                {
-                                                    <input autofocus asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
-                                                    <button type="submit" class="border-0 bg-transparent text-success" asp-page-handler="Refresh" title="Add Group"><i class="fa-solid fa-check fa-2x"></i></button>
-                                                }
-                                                else
-                                                {
-                                                    <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
-                                                }
+                                                <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
                                                 <span asp-validation-for="@Model.Groups[g].GroupName"></span>
                                             </div>
                                         }
                                     </div>
                                     <div>
-                                        <table class="filters rounded-table border-shadow mb-2">
+                                        <table class="filters mb-2">
                                             <tr>
                                                 <th>Group</th>
                                                 <th>@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</th>
@@ -176,10 +172,10 @@
                                             </tr>
                                             @{
                                                 var dFilter = new Dictionary<string, string>
-                                                {
-                                                {"GroupId", Model.Groups[g].GroupId.ToString()},
-                                                {"FilterId", "0"}
-                                                };
+                                                                        {
+                                                                        {"GroupId", Model.Groups[g].GroupId.ToString()},
+                                                                        {"FilterId", "0"}
+                                                                        };
                                                 for (int f = 0; f < (Model.Groups[g].LstFilterEx?.Count ?? 0); f++)
                                                 {
                                                     string rowId = $"filterRowId_{Model.Groups[g].GroupId}_{Model.Groups[g].LstFilterEx[f].FilterId}";

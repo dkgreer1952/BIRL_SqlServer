@@ -19,7 +19,7 @@
     </environment>
 
     <link rel="preload" href="/images/BookTurningPages2.gif" as="image" type="image/gif" />
-    <link rel="icon" href="~/favicon.ico"/>
+    <link rel="icon" href="~/favicon.ico" />
 
     @RenderSection("styles", false)
 </head>
@@ -27,17 +27,14 @@
     <script>
         function getTheme() {
             let theme = localStorage.getItem('Theme');
-            if (theme == null) {
-                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-
+            theme ??= window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             return theme;
         };
 
         document.documentElement.setAttribute('data-bs-theme', getTheme());
     </script>
     <header>
-        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary d-print-none" data-bs-theme="dark" >
+        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top bg-primary d-print-none" data-bs-theme="dark">
             <div class="container-fluid mx-2">
                 <a class="navbar-brand text-shadow" asp-area="" asp-page="/Index">
                     <img src="~/images/Book-Stack.svg" alt="Book Stack Logo" width="32" height="32" class="me-1" />BIRL

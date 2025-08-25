@@ -32,7 +32,7 @@ function setBanner() {
     }
 }
 
-function setDirty(dirty=true) {
+function setDirty(dirty = true) {
     const elem = document.getElementById('IsDirty')
     if (elem != null) {
         elem.checked = dirty
@@ -125,6 +125,16 @@ function GetToast(element) {
 
 function GetTooltip(element) {
     return new bootstrap.Tooltip(element)
+}
+
+function AccordionCollapse(element, collapse = true) {
+    let bsCollapse = bootstrap.Collapse.getOrCreateInstance(element, {toggle: false})
+    if (collapse) {
+        bsCollapse?.hide();
+    }
+    else {
+        bsCollapse?.show();
+    }
 }
 
 function WikiName(AuthorName) {

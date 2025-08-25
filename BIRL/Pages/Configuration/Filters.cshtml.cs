@@ -225,6 +225,8 @@ public class FiltersModel : BasePageModel
             return Page();
         }
 
+        RebuildGroupSelects();
+
         return Page();
     }
 

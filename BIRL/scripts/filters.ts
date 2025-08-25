@@ -84,8 +84,8 @@ function setCurrentBookFilter() {
             const filter = JSON.parse(response);
             const collapseId = `collapse${filter.groupId}`;
             const collapse = document.getElementById(collapseId);
-            collapse.classList.add('show'); //Expand the accordion for this group
-            document.querySelector(`button[data-bs-target="#${collapseId}"]`).classList.remove('collapsed'); //Flip the expansion button to expanded
+            //collapse.classList.add('show'); //Expand the accordion for this group
+            //document.querySelector(`button[data-bs-target="#${collapseId}"]`).classList.remove('collapsed'); //Flip the expansion button to expanded
 
             //Prevent parent group deletion
             collapse.querySelector('a')?.classList.add('invisible');

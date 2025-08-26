@@ -83,6 +83,17 @@
                 <td></td>
             </tr>
             <tr>
+                <td></td>
+                <td>
+                    <div class='form-check form-switch checkbox-lg'>
+                        <input class="form-check-input" role="switch" type="checkbox" asp-for="chkShowFilterGroup" />
+                        <input hidden type="checkbox" asp-for="chkShowFilterGroupOriginal" />
+                        <label class="form-check-label" asp-for="chkShowFilterGroup"></label>
+                    </div>
+                </td>
+                <td></td>
+            </tr>
+            <tr>
                 <td><label asp-for="MaxAuthorsFetch"></label></td>
                 <td>
                     <input asp-for="MaxAuthorsFetch" class="form-control form-control-sm rounded nospinner" style="width: 5em;" />

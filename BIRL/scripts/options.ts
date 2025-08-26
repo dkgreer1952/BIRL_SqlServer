@@ -19,10 +19,11 @@ function Initialize() {
             if (chkBox.checked != origVal) {
                 switch (chkBox.id) {
                     case 'chkDescriptions': bcConfigChanged.postMessage(new ConfigMessage(configItems.DescPopup, chkBox.checked)); break;
-                    case 'chkQueries': bcConfigChanged.postMessage(new ConfigMessage(configItems.QueryPopup , chkBox.checked)); break;
+                    case 'chkQueries': bcConfigChanged.postMessage(new ConfigMessage(configItems.QueryPopup, chkBox.checked)); break;
                     case 'chkBookCover': bcConfigChanged.postMessage(new ConfigMessage(configItems.BookCover, chkBox.checked)); break;
+                    case 'chkShowFilterGroup': bcConfigChanged.postMessage(new ConfigMessage(configItems.ShowFilterGroup, chkBox.checked)); break;
                     case 'chkColumnCounts': bcConfigChanged.postMessage(new ConfigMessage(configItems.ShowColumnCounts, chkBox.checked, null, postBack.dataset.owner)); break;
-              };
+                };
             }
         });
 

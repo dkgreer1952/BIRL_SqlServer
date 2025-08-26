@@ -1,10 +1,12 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool } from "./globals.js"
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
     accordion = document.getElementById('filtersAccordion');
+
+let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`).dataset.showFilterGroup);
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
@@ -26,6 +28,7 @@ bcDataChanged.onmessage = (messageEvent) => {
 bcConfigChanged.onmessage = (messageEvent) => {
     const configMsg = messageEvent.data as ConfigMessage;
     switch (configMsg.item) {
+        case configItems.ShowFilterGroup: showGroup = configMsg.checked; setCurrentBookFilter(); break;
         case configItems.Banner: setBanner(); break;
     };
 };
@@ -82,7 +85,9 @@ function setCurrentBookFilter() {
             const filter = JSON.parse(response);
             const collapseId = `collapse${filter.groupId}`;
             const collapse = document.getElementById(collapseId);
-            //GetCollapse(collapse).show(); //Expand the accordion for this group
+            if (showGroup) {
+                GetCollapse(collapse).show(); //Expand the accordion for this group
+            }
 
             //Prevent parent group deletion
             collapse.querySelector('a')?.classList.add('invisible');

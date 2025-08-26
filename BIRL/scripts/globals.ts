@@ -41,6 +41,7 @@ const
         BookCover: "BookCover",
         Banner: "Banner",
         ShowColumnCounts: "ShowColumnCounts",
+        ShowFilterGroup: "ShowFilterGroup",
         Sorting: "Sorting",
         Filters: "Filters"
     }),

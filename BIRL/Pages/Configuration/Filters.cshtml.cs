@@ -47,11 +47,14 @@ public class FiltersModel : BasePageModel
         _options = options;
     }
     public bool IsSaved { get; set; }
+    public bool chkShowFilterGroup { get; private set; }
     public List<GroupEx> Groups { get; set; }
     public int nextGroupId { get; set; }
 
     public async Task<IActionResult> OnGetAsync()
     {
+        chkShowFilterGroup = _options.ShowFilterGroup;
+
         //If you're not an Administrator, you can only edit your own filters
 
         Groups = [];

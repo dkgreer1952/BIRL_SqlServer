@@ -88,7 +88,7 @@
                 <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
             }
         </div>
-        <div style="top:2rem; position:relative; margin:10px;">
+        <div style="top:2rem; position:relative; margin:10px;" data-show-filter-group="@Model.chkShowFilterGroup">
             <input type="hidden" asp-for="@Model.nextGroupId" />
             @{
                 var dGroup = new Dictionary<string, string>

@@ -297,11 +297,11 @@
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         @if (Model.chkQueries)
                                         {
-                                            <button type="submit" data-filter class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {
-                                            <button type="submit" data-filter class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>

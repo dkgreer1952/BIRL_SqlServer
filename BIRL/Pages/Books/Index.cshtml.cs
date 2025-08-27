@@ -1034,7 +1034,7 @@ public partial class BooksModel : BasePageModel
         _options.BookFilter = GroupId == 0 && FilterId == 0 ? null : new() { GroupId = GroupId, FilterId = FilterId };
 
         //Employ PRG pattern to avoid form resubmit on reload
-        return RedirectToPage("./Index", new { OwnerId = (string)null }); //Remove any existing route parameters
+        return RedirectToPage("./Index", new { BookFilterChanged = true }); //Pass indicator to JavaScipt Initialize function to notify other tabs
     }
     public async Task<IActionResult> OnGetAsync()
     {

@@ -75,13 +75,6 @@ function BooksClicked(evt) {
     }
 }
 
-function FilterClicked(evt) {
-    const btn = evt.target.closest(`button[data-filter]`) as HTMLButtonElement;
-    if (btn != null) {
-        BookFilterChanged()
-    }
-}
-
 function Initialize() {
     ActivateTooltips()
 
@@ -91,9 +84,13 @@ function Initialize() {
     const btnSql = document.getElementById('btnSql')
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 
-    document.getElementById('accordionPanelsStayOpen').onclick = FilterClicked
-
     document.getElementById('tblBooks').onclick = BooksClicked
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('BookFilterChanged')) { //Set only by OnPostFilter
+        BookFilterChanged();
+    }
 }
 
 if (document.readyState === 'loading') {

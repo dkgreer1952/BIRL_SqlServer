@@ -16,10 +16,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                 location.reload();
             }
             else {
-                //This message is sent by the Books page when a new filter is selected,
-                //but before the selection is written to the database.
-                //Allow time for the write before calling setCurrentBookFilter
-                setTimeout(function () { setCurrentBookFilter() }, 500);
+                setCurrentBookFilter();
             }
             break;
     }

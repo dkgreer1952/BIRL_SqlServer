@@ -39,12 +39,12 @@ submitBtns.forEach(btn => btn.onclick = notLeaving)
 accordion.onchange = () => setDirty();
 
 accordion.onclick = (evt) => {
-    const btn = (evt.target as HTMLElement).closest(`button[data-group]`) as HTMLButtonElement
+    const btn = (evt.target as HTMLElement).closest(`button[data-group]`)
     if (btn != null) {
-        const elem = btn.parentElement.previousElementSibling.firstElementChild as HTMLTextAreaElement
+        const query = btn.parentElement.previousElementSibling.firstElementChild as HTMLTextAreaElement
 
-        if (elem != null) {
-            navigator.clipboard.writeText(elem.value)
+        if (query != null) {
+            navigator.clipboard.writeText(query.value)
 
             GetToast(document.getElementById('clipboardToast')).show()
         }
@@ -69,7 +69,7 @@ function setCurrentBookFilter() {
     }).then((response) => response.ok ? response.text() : Promise.reject("Could not get filter")
     ).then((response) => {
         //Make everything visible
-        let invisibles = document.querySelectorAll('*.invisible') as NodeListOf<HTMLElement>;
+        let invisibles = document.querySelectorAll('*.invisible');
         invisibles.forEach(el => {
             el.classList.remove('invisible')
         })
@@ -80,8 +80,7 @@ function setCurrentBookFilter() {
         if (response != '') {
             //There's a filter
             const filter = JSON.parse(response);
-            const collapseId = `collapse${filter.groupId}`;
-            const collapse = document.getElementById(collapseId);
+            const collapse = document.getElementById(`collapse${filter.groupId}`);
             if (showGroup) {
                 GetCollapse(collapse).show(); //Expand the accordion for this group
             }
@@ -90,12 +89,11 @@ function setCurrentBookFilter() {
             collapse.querySelector('a')?.classList.add('invisible');
 
             //locate the filter row
-            const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`) as HTMLTableRowElement;
+            const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);
 
             if (filterRow != null) {
                 //Disappear the filter's select element and delete button
-                invisibles = filterRow.querySelectorAll(`select,button.btn-trash`);
-                invisibles.forEach(el => el.classList.add('invisible'));
+                filterRow.querySelectorAll(`select,button.btn-trash`).forEach(el => el.classList.add('invisible'));
 
                 //Set the indicator on this row
                 filterRow.classList.add('currentrow');

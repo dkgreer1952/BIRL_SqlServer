@@ -107,7 +107,7 @@ function setCookie(name: string, val: string, expMins: number) {
 }
 
 function parseBool(val: string): boolean {
-    return val.trim().toLowerCase() === 'true';
+    return val?.trim().toLowerCase() === 'true';
 }
 
 export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, Author, dataItems, configItems, dataActions, getElementById, FetchError, setCookie, parseBool }

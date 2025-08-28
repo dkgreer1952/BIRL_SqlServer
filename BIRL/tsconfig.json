@@ -4,7 +4,8 @@
     "noEmitOnError": true,
     "removeComments": false,
     "sourceMap": true,
-    "target": "es6",
+    "target": "es2024",
+    "module": "esnext",
     "outDir": "wwwroot/js"
   },
   "exclude": [

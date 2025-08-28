@@ -39,7 +39,7 @@ function Initialize() {
             }
         })
 
-        setTimeout(function () { self.close(); }, 1000); //Allow time to send the messages
+        self.close();
     }
 }
 

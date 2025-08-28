@@ -110,7 +110,7 @@ function Initialize() {
 
         bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters));
 
-        setTimeout(function () { self.close(); }, 1000); //Allow time to send the messages
+        self.close();
     }
     else {
         setCurrentBookFilter();

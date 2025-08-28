@@ -491,7 +491,7 @@ async function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         AssignedListsSortCol = 'Name'; AssignedListsSortDir = 'Asc'; //reset to initial values
     }
     const url = `?handler=AssignedListsPartial&SortCol=${SortCol}&SortDir=${SortDir}`
-    fetch(url, {
+    await fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,

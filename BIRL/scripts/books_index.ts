@@ -7,25 +7,18 @@ const
     modelvalsEl = getElementById('modelvals'),
     descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
+    btnClear = getElementById('btnClear') as HTMLButtonElement,
+    clearText = 'Clear Filter',
+    confirm = 'Confirm: Clear Filter?';
 
-    confirm = 'Confirm: Clear Filter?',
+btnClear.textContent = clearText;
 
-    clearFilterEl = getElementById('clearfilter');
-
-clearFilterEl.onclick = () => {
-    const clearFilter = getElementById('clearfilter')
-    const btnClear = getElementById('btnClear')
-    if (clearFilter.textContent == confirm) {
-        btnClear.click()
-        BookFilterChanged()
+btnClear.onclick = (evt) => {
+    if (btnClear.textContent != confirm) {
+        evt.preventDefault(); //Don't post the Filter change until the user confirms the clear
+        btnClear.textContent = confirm;
+        setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
     }
-    else {
-        clearFilter.textContent = confirm
-        setTimeout(function () { clearFilter.textContent = 'Clear Filter' }, 3000)
-    }
-}
-function BookFilterChanged() {
-    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
 }
 
 const alertPlaceholder = getElementById('sqlinfoPlaceholder')
@@ -60,21 +53,6 @@ const appendAlert = (message: string, type: string) => {
     }
 }
 
-//Use event delegation to process any click in the books table with a single listener and handler
-//https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
-
-function BooksClicked(evt) {
-    const nodeName = evt.target.nodeName.toLowerCase(), el = evt.target as HTMLElement
-    switch (nodeName) {
-        case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
-        default:
-            const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
-            if (btn != null) {
-                WikiName(btn.dataset.author);
-            }
-    }
-}
-
 function Initialize() {
     ActivateTooltips()
 
@@ -84,12 +62,25 @@ function Initialize() {
     const btnSql = document.getElementById('btnSql')
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 
-    document.getElementById('tblBooks').onclick = BooksClicked
+    //Use event delegation to process any click in the books table with a single listener and handler
+    //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
+
+    document.getElementById('tblBooks').onclick = (evt) => {
+        const el = evt.target as HTMLElement, nodeName = el.nodeName.toLowerCase();
+        switch (nodeName) {
+            case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
+            default:
+                const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
+                if (btn != null) {
+                    WikiName(btn.dataset.author);
+                }
+        }
+    }
 
     const params = new URLSearchParams(window.location.search);
 
     if (params.get('BookFilterChanged')) { //Set only by OnPostFilter
-        BookFilterChanged();
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
     }
 }
 

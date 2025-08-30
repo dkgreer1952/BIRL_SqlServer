@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool } from "./globals.js"
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, FetchError } from "./globals.js"
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -63,11 +63,11 @@ function setCurrentBookFilter() {
     const owner = getCookie('BIRL_DataOwner');
 
     //Get the current Books filter, if any, from the database
-
-    fetch(`/api/books/filter/${owner}`, {
+    const url = `/api/books/filter/${owner}`;
+    fetch(url, {
         method: 'get'
-    }).then((response) => response.ok ? response.text() : Promise.reject("Could not get filter")
-    ).then((response) => {
+    }).then((response) => response.ok ? response.status == 204 ? null : response.json() : Promise.reject(FetchError(url, response.status)))
+        .then((filter) => {
         //Make everything visible
         let invisibles = document.querySelectorAll('*.invisible');
         invisibles.forEach(el => {
@@ -77,9 +77,8 @@ function setCurrentBookFilter() {
         //Clear the original filter row indicator
         document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
 
-        if (response != '') {
+        if (filter) {
             //There's a filter
-            const filter = JSON.parse(response);
             const collapse = document.getElementById(`collapse${filter.groupId}`);
             if (showGroup) {
                 GetCollapse(collapse).show(); //Expand the accordion for this group
@@ -101,6 +100,7 @@ function setCurrentBookFilter() {
         }
     }).catch((error) => {
         console.error(error)
+        alert(error)
     });
 }
 

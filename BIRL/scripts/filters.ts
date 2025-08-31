@@ -3,20 +3,23 @@
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-
-    accordion = document.getElementById('filtersAccordion');
+    accordion = document.getElementById('filtersAccordion'),
+    dataOwner = getCookie('BIRL_DataOwner');
 
 let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`).dataset.showFilterGroup);
+let openGroup: any;
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
     switch (birlMsg.item) {
         case dataItems.FilterGroup:
-            if (birlMsg.action == dataActions.Deleted) {
-                location.reload();
-            }
-            else {
-                setCurrentBookFilter();
+            if (getCookie('BIRL_DataOwner') == dataOwner) { //If the DataOwner has changed since this page was loaded, ignore this message
+                if (birlMsg.action == dataActions.Deleted) {
+                    location.reload();
+                }
+                else {
+                    setCurrentBookFilter();
+                }
             }
             break;
     }
@@ -60,10 +63,9 @@ accordion.onclick = (evt) => {
 *   using the updated query.
 */
 function setCurrentBookFilter() {
-    const owner = getCookie('BIRL_DataOwner');
 
     //Get the current Books filter, if any, from the database
-    const url = `/api/books/filter/${owner}`;
+    const url = `/api/books/filter/${dataOwner}`;
     fetch(url, {
         method: 'get'
     }).then((response) => response.ok ? response.status == 204 ? null : response.json() : Promise.reject(FetchError(url, response.status)))
@@ -79,13 +81,18 @@ function setCurrentBookFilter() {
 
         if (filter) {
             //There's a filter
-            const collapse = document.getElementById(`collapse${filter.groupId}`);
+            const collapseEl = document.getElementById(`collapse${filter.groupId}`);
             if (showGroup) {
-                GetCollapse(collapse).show(); //Expand the accordion for this group
+                const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
+                if (collapseObj != openGroup) {
+                    openGroup?.hide(); //Collapse any previously opened group
+                    openGroup = collapseObj;
+                }
+                collapseObj.show();  //Expand the accordion for this group
             }
 
             //Prevent parent group deletion
-            collapse.querySelector('a')?.classList.add('invisible');
+            collapseEl.querySelector('a')?.classList.add('invisible');
 
             //locate the filter row
             const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);

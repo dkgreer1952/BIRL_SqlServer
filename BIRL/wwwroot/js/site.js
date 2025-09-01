@@ -115,8 +115,8 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (ev
 
 //Bootstrap wrappers to be called as globals from Typescript modules
 function ActivateTooltips() {
-    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    tooltipTriggerList.forEach(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        .forEach(tooltipTriggerEl => bootstrap.Tooltip.getOrCreateInstance(tooltipTriggerEl))
 }
 
 function GetToast(element) {

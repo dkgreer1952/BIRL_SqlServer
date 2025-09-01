@@ -82,5 +82,11 @@
     "inputFiles": [
       "wwwroot/js/options.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/globals.min.js",
+    "inputFiles": [
+      "wwwroot/js/globals.js"
+    ]
   }
 ]

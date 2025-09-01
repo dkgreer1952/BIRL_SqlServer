@@ -84,7 +84,7 @@
 @section Scripts {
     <script type="module">
 
-        import { configChannel, ConfigMessage, configItems } from "/js/globals.js"
+        import { configChannel, ConfigMessage, configItems } from 'globals'
         const bcConfigChanged = new BroadcastChannel(configChannel);
 
         bcConfigChanged.onmessage = (messageEvent) => {

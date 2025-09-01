@@ -1,4 +1,4 @@
-﻿import { configChannel, configItems, ConfigMessage, getElementById } from "./globals.js"
+﻿import { configChannel, configItems, ConfigMessage, getElementById } from 'globals'
 
 const bcConfigChanged = new BroadcastChannel(configChannel);
 

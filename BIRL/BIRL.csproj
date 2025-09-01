@@ -52,6 +52,7 @@
 		<Content Remove="wwwroot\js\filters.js.map" />
 		<Content Remove="wwwroot\js\genres_index.js" />
 		<Content Remove="wwwroot\js\genres_index.js.map" />
+		<Content Remove="wwwroot\js\globals.js" />
 		<Content Remove="wwwroot\js\log_edit.js" />
 		<Content Remove="wwwroot\js\options.js" />
 		<Content Remove="wwwroot\js\options.js.map" />
@@ -122,6 +123,7 @@
 		<None Include="wwwroot\js\filters.js.map" />
 		<None Include="wwwroot\js\genres_index.js" />
 		<None Include="wwwroot\js\genres_index.js.map" />
+		<None Include="wwwroot\js\globals.js" />
 		<None Include="wwwroot\js\log_edit.js" />
 		<None Include="wwwroot\js\options.js" />
 		<None Include="wwwroot\js\options.js.map" />

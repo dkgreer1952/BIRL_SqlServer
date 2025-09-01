@@ -15,7 +15,7 @@ function getCookie(cname) {
     for (let cookie of cookies) {
         const [key, value] = cookie.split('=');
         if (key === cname) {
-            result = decodeURIComponent(value);
+            result = decodeURIComponent(value); break;
         }
     };
 

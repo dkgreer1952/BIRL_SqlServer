@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, BIRLMessage } from "./globals.js"
+﻿import { broadcastChannel, BIRLMessage } from 'globals'
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel);
 

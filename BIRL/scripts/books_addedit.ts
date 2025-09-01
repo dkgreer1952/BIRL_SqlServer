@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError, parseBool } from "./globals.js";
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError, parseBool } from 'globals';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),

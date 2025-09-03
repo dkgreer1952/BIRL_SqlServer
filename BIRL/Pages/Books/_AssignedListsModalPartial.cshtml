@@ -1,0 +1,13 @@
+﻿@using BIRL.Pages.Books
+@model List<Booklist>
+@if (Model is not null)
+{
+    for (int l = 0; l < Model.Count; l++)
+    {
+        <tr>
+            <td>@Model[l].ListName</td>
+            <td>@Model[l].Rank</td>
+            <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
+        </tr>
+    }
+}

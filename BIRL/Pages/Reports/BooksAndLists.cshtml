@@ -285,19 +285,11 @@
                             {
                                 @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListAge)
                                 {
-                                    <tr>
-                                        @{
-                                            RenderRow(list);
-                                        }
-                                    </tr>
+                                    <tr>@{RenderRow(list);}</tr>
                                 }
                                 else
                                 {
-                                    <tr class="old-list">
-                                        @{
-                                            RenderRow(list);
-                                        }
-                                    </tr>
+                                    <tr class="old-list">@{RenderRow(list);}</tr>
                                 }
                             }
                         </table>

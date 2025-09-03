@@ -130,6 +130,9 @@ function GetTooltip(element) {
 function GetCollapse(element) {
     return bootstrap.Collapse.getOrCreateInstance(element, {toggle: false})
 }
+function GetModal(element) {
+    return bootstrap.Modal.getOrCreateInstance(element)
+}
 
 function WikiName(AuthorName) {
     const url = 'https:////en.wikipedia.org/wiki/';

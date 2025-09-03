@@ -1309,6 +1309,17 @@ public partial class BooksModel : BasePageModel
 
         return default;
     }
+    public PartialViewResult OnPostAssignedListsPartial(int id, string owner)
+    {
+        var qryAssignedLists = from l in _context.BooksListsLinks.Include(l => l.List)
+                               where l.BookId.Equals(id) && l.OwnerId.Equals(owner)
+                               orderby l.List.ListName
+                               select new Booklist(l.List, l.Rank, l.CreateDate.Date, false);
+
+        var assignedLists = qryAssignedLists.AsNoTracking().ToList();
+
+        return Partial("_AssignedListsModalPartial", assignedLists);
+    }
     public IActionResult OnGetApplyFilter(int Bookid, string owner, string search, string searchIn)
     {
         OwnerId = owner;

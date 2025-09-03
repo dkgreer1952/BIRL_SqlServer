@@ -51,7 +51,7 @@
     @Model.Firstpublished
 </td>
 <td class="hide-sm">
-    <a asp-page="/Reports/BooksAndLists" asp-route-BookID="@Model.Bookid" target="_blank" title="Lists info">@Model.Numlists</a>
+    <button type="button" class="btn" data-show-lists="@Model.Bookid">@Model.Numlists</button>
 </td>
 <td class="hide-md">
     @Model.Hardcover

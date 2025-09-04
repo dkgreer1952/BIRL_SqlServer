@@ -7,6 +7,9 @@ const
     modelvalsEl = getElementById('modelvals'),
     descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
+    modalLists = document.getElementById('modalLists'),
+    modalListsTitle = modalLists.querySelector('*.modal-title'),
+    listsBody = (document.getElementById('tblBookList') as HTMLTableElement).tBodies[0],
     btnClear = getElementById('btnClear') as HTMLButtonElement,
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
@@ -96,13 +99,10 @@ else {
     Initialize()
 }
 function ShowBookLists(bookid: number) {
-    const owner = getCookie('BIRL_DataOwner');
-    const theModal = document.getElementById('modalLists');
-    theModal.querySelector('*.modal-title').textContent = `Lists for book id ${bookid}`;
-    const tbl = document.getElementById('tblBookList') as HTMLTableElement;
+    modalListsTitle.textContent = `Lists for book id ${bookid}`;
 
     //Fetch the lists for this book
-    const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${owner}`;
+    const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${getCookie('BIRL_DataOwner')}`;
     return fetch(url, {
         method: 'post',
         headers: {
@@ -111,9 +111,9 @@ function ShowBookLists(bookid: number) {
         },
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status)))
         .then((html) => {
-            tbl.tBodies[0].innerHTML = html;
-            GetModal(theModal).show()
-
+            listsBody.innerHTML = html;
+            GetModal(modalLists).show()
+            listsBody.scrollTo(0, 0);
         }).catch((error) => {
             console.error(error);
             alert(error);

@@ -320,6 +320,22 @@ genreGrp.MapGet("/updatebooks/{GenreId:min(1)}/{Ownerid}", (int GenreId, string 
     return Results.Ok(NumBooks);
 });
 
+apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (string OwnerId, int oldListAge, int? maxModAge, [FromServices] IOptionsValues options) =>
+{
+    options.Initialize(OwnerId);
+
+    try
+    {
+        options.MaxModAge = maxModAge;
+        options.OldListAge = oldListAge;
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(detail: ex.Message, statusCode: 500);
+    }
+
+    return Results.NoContent();
+});
 #endregion
 
 //app.MapStaticAssets();

@@ -37,6 +37,10 @@
         --bs-table-bg: var(--bs-primary-bg-subtle);
     }
 
+    .modal {
+        --bs-modal-bg: var(--bs-primary-bg-subtle);
+    }
+
     .searchButton {
         color: wheat;
         background-color: var(--bs-info);

@@ -88,5 +88,11 @@
     "inputFiles": [
       "wwwroot/js/globals.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/booksandlists.min.js",
+    "inputFiles": [
+      "wwwroot/js/booksandlists.js"
+    ]
   }
 ]

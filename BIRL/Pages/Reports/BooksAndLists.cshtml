@@ -120,10 +120,6 @@
 
     </style>
 }
-@{
-    string BookAgeTitle = $"Show books modified in the last {@Model.maxModAge} days";
-    string ListAgeTitle = $"Lists are considered recent if assigned within {@Model.OldListAge} days of Book moddate";
-}
 
 @functions {
     //Note: No tag helpers may be used here, unless this function is changed to return async Task
@@ -133,7 +129,7 @@
         string ListTarget = $"ListBookTab{list.ListId}";
 
         <td>
-            <a href="@href" target="@ListTarget" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-container="td">@list.ListName</a>
+            <a href="@href" target="@ListTarget" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-container="td">@list.ListName</a>
         </td>
         <td>
             @list.CreateDate.ToString(StringOps.DateFormat)
@@ -179,17 +175,7 @@
                         <span asp-validation-for="Search"></span>
                     </td>
                     <td>
-                        <div id="modGroup" class="hide-lg">
-                            <label asp-for="OldListAge" class="d-inline me-1" data-bs-title=@ListAgeTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
-                            <input asp-for="OldListAge" min="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-
-                            @if (string.IsNullOrEmpty(Model.Search))
-                            {
-                                <label asp-for="maxModAge" class="d-inline me-1" data-bs-title=@BookAgeTitle data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"></label>
-                                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
-                            }
-                            <button class="btn btn-primary btn-sm btn-save" asp-page-handler="SaveAge" title="Save Age"></button>
-                        </div>
+                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalSettings">Settings</button>
                     </td>
                 </tr>
             </table>
@@ -197,23 +183,23 @@
 
         @{
             var dBook = new Dictionary<string, string>
-        {
-        {"BookID", ""},
-        {"OwnerId", "" }
-        };
+                {
+                {"BookID", ""},
+                {"OwnerId", "" }
+                };
             var dAuthorBooks = new Dictionary<string, string>
-        {
-        {"AuthorID", ""},
-        {"OwnerId", ""}
-        };
+                {
+                {"AuthorID", ""},
+                {"OwnerId", ""}
+                };
             var d1 = new Dictionary<string, string>
-        {
-        {"chkAllLists", Model.chkAllLists.ToString()},
-        {"Search", Model.Search},
-        {"SearchIn", Model.SearchIn},
-        {"maxModAge", Model.maxModAge.ToString()},
-        {"sortOrder", ""}
-        };
+                {
+                {"chkAllLists", Model.chkAllLists.ToString()},
+                {"Search", Model.Search},
+                {"SearchIn", Model.SearchIn},
+                {"maxModAge", Model.maxModAge.ToString()},
+                {"sortOrder", ""}
+                };
             StringBuilder EditTarget = new();
         }
         <table class="table table-sm books-lists mb-0">
@@ -221,13 +207,13 @@
                 @{
                     d1["sortOrder"] = Model.BookIDSort;
                 }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksAndListsModel.BookID_Asc_Sort, BooksAndListsModel.BookID_Desc_Sort )>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksAndListsModel.BookID_Asc_Sort, BooksAndListsModel.BookID_Desc_Sort)>
                     <a asp-page="./BooksAndLists" asp-all-route-data="d1">ID</a>
                 </th>
                 @{
                     d1["sortOrder"] = Model.TitleSort;
                 }
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksAndListsModel.Title_Asc_Sort, BooksAndListsModel.Title_Desc_Sort )>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksAndListsModel.Title_Asc_Sort, BooksAndListsModel.Title_Desc_Sort)>
                     <a asp-page="./BooksAndLists" asp-all-route-data="d1">Title</a>
                 </th>
                 @{
@@ -285,11 +271,19 @@
                             {
                                 @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListAge)
                                 {
-                                    <tr>@{RenderRow(list);}</tr>
+                                    <tr>
+                                        @{
+                                            RenderRow(list);
+                                        }
+                                    </tr>
                                 }
                                 else
                                 {
-                                    <tr class="old-list">@{RenderRow(list);}</tr>
+                                    <tr class="old-list">
+                                        @{
+                                            RenderRow(list);
+                                        }
+                                    </tr>
                                 }
                             }
                         </table>
@@ -298,64 +292,54 @@
             }
         </table>
     </div>
+    <div class="modal" id="modalSettings" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Settings</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="w-100 mx-auto">
+                        <tr>
+                            <td class="text-end">
+                                <label asp-for="maxModAge" class="d-inline me-1"></label>
+                            </td>
+                            <td>
+                                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-end">
+                                <label asp-for="OldListAge" class="d-inline me-1"></label>
+                            </td>
+                            <td>
+                                <input asp-for="OldListAge" min="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-end">
+                                <span id="invalid" class="field-validation-error"></span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-save">Save</button>
+                    <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 @section Scripts {
-    <script type="module">
 
-        import { broadcastChannel, configChannel, dataItems, configItems } from 'globals'
-        const
-        bcDataChanged = new BroadcastChannel(broadcastChannel),
-        bcConfigChanged = new BroadcastChannel(configChannel);
-
-        function BooksClicked(evt) {
-            const el = evt.target.closest(`span[data-authorname]`)
-            if(el != null) {
-                GoodReads(el.textContent, el.dataset.authorname)
-            }
-        }
-
-        document.getElementById('tblBooks').onclick = BooksClicked
-
-        const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)')
-        btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
-
-        const chkBox = document.getElementById('chkAllLists')
-        chkBox.onchange = () => {
-            if (chkBox.checked) {
-                let oldLists = document.querySelectorAll('.old-list')
-                oldLists.forEach(list => list.style.display = 'table-row')
-                document.getElementById('heading').textContent = 'Books and All Lists'
-            }
-            else {
-                let oldLists = document.querySelectorAll('.old-list')
-                oldLists.forEach(list => list.style.display = 'none')
-                document.getElementById('heading').textContent = 'Books and Recent Lists'
-            }
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            ActivateTooltips()
-        });
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case dataItems.DataOwner:
-                case dataItems.Author:
-                case dataItems.Booklist:
-                case dataItems.Book: location.reload(); break;
-                default:
-            };
-        };
-
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
-
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/booksandlists.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/booksandlists.min.js" asp-append-version="true"></script>
+    </environment>
 
     <partial name="_ValidationScriptsPartial" />
 }

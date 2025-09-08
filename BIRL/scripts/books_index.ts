@@ -180,7 +180,7 @@ function DeleteAuthor(id: number) {
 }
 
 function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/books/authorname/${id}/${owner}`
+    const url = `/api/authors/authorname/${id}/${owner}`
     fetch(url, {
         method: 'get',
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
@@ -205,7 +205,7 @@ function DeleteGenre(id: number) {
 }
 
 function UpdateGenre(id: number, owner: string) {
-    const url = `/api/books/genrename/${id}/${owner}`
+    const url = `/api/genres/genrename/${id}/${owner}`
     fetch(url, {
         method: 'get',
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))

@@ -120,29 +120,6 @@
 
     </style>
 }
-
-@functions {
-    //Note: No tag helpers may be used here, unless this function is changed to return async Task
-    private void RenderRow(BookList list)
-    {
-        string href = $"/Books/{list.OwnerId}/0/0/{list.ListId}"; //Must match the /Books/Index.cshtml routing template
-        string ListTarget = $"ListBookTab{list.ListId}";
-
-        <td>
-            <a href="@href" target="@ListTarget" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-container="td">@list.ListName</a>
-        </td>
-        <td>
-            @list.CreateDate.ToString(StringOps.DateFormat)
-        </td>
-        <td class="hide-md">
-            @if (list.ModDate.Date > list.CreateDate.Date)
-            {
-                @list.ModDate.ToString(StringOps.DateFormat)
-            }
-        </td>
-        <td>@list.Rank</td>
-    }
-}
 <div class="books-lists-container">
     <div class="fixed-headers">
 
@@ -182,16 +159,8 @@
         </form>
 
         @{
-            var dBook = new Dictionary<string, string>
-                {
-                {"BookID", ""},
-                {"OwnerId", "" }
-                };
-            var dAuthorBooks = new Dictionary<string, string>
-                {
-                {"AuthorID", ""},
-                {"OwnerId", ""}
-                };
+            ViewData["OldListAge"] = Model.OldListAge; //Pass this to _BooksAndListsRowPartial
+
             var d1 = new Dictionary<string, string>
                 {
                 {"chkAllLists", Model.chkAllLists.ToString()},
@@ -200,7 +169,6 @@
                 {"maxModAge", Model.maxModAge.ToString()},
                 {"sortOrder", ""}
                 };
-            StringBuilder EditTarget = new();
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -242,53 +210,7 @@
         <table id="tblBooks" class="table table-sm table-striped books-lists">
             @foreach (var book in Model.books)
             {
-                dBook["BookID"] = book.BookId.ToString();
-                dBook["OwnerId"] = book.OwnerId;
-
-                dAuthorBooks["OwnerId"] = book.OwnerId;
-
-                EditTarget.Clear().Append($"EditBookTab{book.BookId}");
-
-                <tr>
-                    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@book.BookId</a></td>
-                    <td>
-                        <span class="link-span" data-authorname="@book.FirstAuthorName" title="Look up on Goodreads">@book.Title</span>
-                    </td>
-                    <td class="hide-sm">
-                        @foreach (var author in book.Authors)
-                        {
-                            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
-                            <div>
-                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
-                            </div>
-                        }
-                    </td>
-                    <td class="hide-sm">@book.Book_CreateDate.ToString(StringOps.DateFormat)</td>
-                    <td class="hide-sm">@book.Book_Moddate.ToString(StringOps.DateFormat)</td>
-                    <td>
-                        <table class="list-table">
-                            @foreach (var list in book.Book_List)
-                            {
-                                @if ((book.Book_Moddate - list.CreateDate).Days <= Model.OldListAge)
-                                {
-                                    <tr>
-                                        @{
-                                            RenderRow(list);
-                                        }
-                                    </tr>
-                                }
-                                else
-                                {
-                                    <tr class="old-list">
-                                        @{
-                                            RenderRow(list);
-                                        }
-                                    </tr>
-                                }
-                            }
-                        </table>
-                    </td>
-                </tr>
+                <partial name="_BooksAndListsRowPartial" model="book" />
             }
         </table>
     </div>

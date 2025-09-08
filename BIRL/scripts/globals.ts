@@ -9,7 +9,7 @@ declare global {
     function setBanner(): void
     function BeforeWeGo(): void
     function GetToast(element: any): any
-    function GetTooltip(element: any): any
+    function GetTooltip(element: any, create?: boolean): any
     function GetCollapse(element: HTMLElement): any
     function GetModal(element: HTMLElement): any
     function ActivateTooltips(): void

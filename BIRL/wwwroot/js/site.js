@@ -123,8 +123,8 @@ function GetToast(element) {
     return bootstrap.Toast.getOrCreateInstance(element)
 }
 
-function GetTooltip(element) {
-    return new bootstrap.getOrCreateInstance(element)
+function GetTooltip(element, create = false) {
+    return create ? new bootstrap.Tooltip(element) : bootstrap.Tooltip.getOrCreateInstance(element)
 }
 
 function GetCollapse(element) {

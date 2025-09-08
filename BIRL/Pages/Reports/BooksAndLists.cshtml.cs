@@ -373,5 +373,40 @@ public partial class BooksAndListsModel : BasePageModel
     {
         return LocalRedirect($"~/Reports/BooksAndLists?Search={Search}&SearchIn={SearchIn}");
     }
+    public PartialViewResult OnGetBookRowPartial(int id, string owner)
+    {
+        IQueryable<BooksAndLists> qryBook = from books in _context.Books.AsSplitQuery()
+                                            where books.BookId == id && books.OwnerId == owner
+                                            select new BooksAndLists
+                                            {
+                                                BookId = books.BookId,
+                                                OwnerId = books.OwnerId,
+                                                Title = books.Title,
+                                                Authors = books.BooksAuthorsLinks.Select(l =>
+                                                new Author
+                                                {
+                                                    AuthorId = l.AuthorId,
+                                                    AuthorName = l.Author.AuthorName,
+                                                    OwnerId = l.OwnerId
+                                                }).OrderBy(a => a.AuthorName).ToArray(),
+                                                Book_CreateDate = books.CreateDate.Date,
+                                                Book_Moddate = books.ModDate.Date,
+                                                Book_List = books.BooksListsLinks
+                                               .OrderByDescending(l => l.CreateDate.Date).ThenBy(l => l.List.ListName).Select(l =>
+                                               new BookList
+                                               {
+                                                   ListId = l.ListId,
+                                                   ListName = l.List.ListName,
+                                                   Description = l.List.Description,
+                                                   CreateDate = l.CreateDate.Date,
+                                                   ModDate = l.Moddate.Date,
+                                                   Rank = l.Rank,
+                                                   OwnerId = l.OwnerId
+                                               }).ToArray()
+                                            };
 
+        var book = qryBook.AsNoTracking().FirstOrDefault();
+
+        return Partial("_BooksAndListsRowPartial", book);
+    }
 }

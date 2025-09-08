@@ -1,0 +1,84 @@
+﻿@model BooksAndLists
+@functions {
+    //Note: No tag helpers may be used here, unless this function is changed to return async Task
+    private void RenderRow(BookList list)
+    {
+        string href = $"/Books/{list.OwnerId}/0/0/{list.ListId}"; //Must match the /Books/Index.cshtml routing template
+        string ListTarget = $"ListBookTab{list.ListId}";
+
+        <td>
+            <a href="@href" target="@ListTarget" data-listid="@list.ListId" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-container="td">@list.ListName</a>
+        </td>
+        <td>
+            @list.CreateDate.ToString(StringOps.DateFormat)
+        </td>
+        <td class="hide-md">
+            @if (list.ModDate.Date > list.CreateDate.Date)
+            {
+                @list.ModDate.ToString(StringOps.DateFormat)
+            }
+        </td>
+        <td>@list.Rank</td>
+    }
+}
+
+@{
+    string age = ViewData["OldListAge"]?.ToString();
+    int OldListAge = age != null ? int.Parse(age) : 2;
+
+    var dBook = new Dictionary<string, string>
+                {
+                {"BookID", Model.BookId.ToString()},
+                {"OwnerId", Model.OwnerId }
+                };
+
+    var dAuthorBooks = new Dictionary<string, string>
+                {
+                {"AuthorID", ""},
+                {"OwnerId", Model.OwnerId}
+                };
+
+    string rowid = $"BookId{Model.BookId}";
+    string EditTarget = $"EditBookTab{Model.BookId}";
+}
+
+<tr id="@rowid">
+    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@Model.BookId</a></td>
+    <td>
+        <span class="link-span" data-authorname="@Model.FirstAuthorName" title="Look up on Goodreads">@Model.Title</span>
+    </td>
+    <td class="hide-sm">
+        @foreach (var author in Model.Authors)
+        {
+            dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
+            <div>
+                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" data-authorid="@author.AuthorId.ToString()" target="_blank" title="Books by this author">@author.AuthorName</a>
+            </div>
+        }
+    </td>
+    <td class="hide-sm">@Model.Book_CreateDate.ToString(StringOps.DateFormat)</td>
+    <td class="hide-sm">@Model.Book_Moddate.ToString(StringOps.DateFormat)</td>
+    <td>
+        <table class="list-table">
+            @foreach (var list in Model.Book_List)
+            {
+                @if ((Model.Book_Moddate - list.CreateDate).Days <= OldListAge)
+                {
+                    <tr>
+                        @{
+                            RenderRow(list);
+                        }
+                    </tr>
+                }
+                else
+                {
+                    <tr class="old-list">
+                        @{
+                            RenderRow(list);
+                        }
+                    </tr>
+                }
+            }
+        </table>
+    </td>
+</tr>

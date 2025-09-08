@@ -1,9 +1,7 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, FetchError } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, FetchError, dataActions, BIRLMessage } from 'globals'
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    labelOldListAge = document.querySelector(`[for="OldListAge"]`),
-    labelMaxModAge = document.querySelector(`[for="maxModAge"]`),
     maxModAgeEl = getElementById<HTMLInputElement>('maxModAge'),
     oldListAgeEl = getElementById<HTMLInputElement>('OldListAge');
 
@@ -49,7 +47,8 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
         });
     }
     else {
-        getElementById('invalid').textContent = `${labelOldListAge.textContent} must be >= to 1`;
+        const labelOldListAge = document.querySelector(`[for="OldListAge"]`).textContent;
+        getElementById('invalid').textContent = `${labelOldListAge} must be >= to 1`;
     }
 }
 
@@ -57,13 +56,100 @@ document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
 });
 
+
+function UpdateAuthor(id: number, owner: string) {
+    const url = `/api/authors/authorname/${id}/${owner}`
+    fetch(url, {
+        method: 'get',
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    ).then((name) => {
+        let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
+        authors.forEach(author => {
+            author.textContent = name
+        })
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+}
+function DeleteAuthor(id: number) {
+    let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
+    authors.forEach(author => {
+        author.parentElement.remove();
+    })
+}
+function UpdateList(id: number, owner: string) {
+    const url = `/api/lists/list/${id}/${owner}`
+    fetch(url, {
+        method: 'get',
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((listJson) => {
+        let lists = document.querySelectorAll<HTMLAnchorElement>(`*[data-listid="${id}"]`)
+        lists.forEach(list => {
+            list.textContent = listJson.listname;
+            list.dataset.bsTitle = listJson.description;
+            GetTooltip(list, true); //Replace any existing tooltip
+        })
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+}
+
+function DeleteList(id: number) {
+    let lists = document.querySelectorAll(`*[data-listid="${id}"]`)
+    lists.forEach(list => {
+        const row = list.closest('tr');
+        if (row != null) {
+            row.remove();
+        }
+    })
+}
+
+function UpdateBook(id: number, owner: string) {
+    const row = getElementById<HTMLTableRowElement>(`BookId${id}`);
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}`
+    fetch(url)
+        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        ).then((html) => {
+            row.innerHTML = html;
+            ActivateTooltips();
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
+}
+
+function DeleteBook(id: number) {
+    const row = getElementById<HTMLTableRowElement>(`BookId${id}`);
+    if (row != null) {
+        row.remove();
+    }
+}
+
 bcDataChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data;
+    const data = messageEvent.data as BIRLMessage;
     switch (data.item) {
-        case dataItems.DataOwner:
+        case dataItems.DataOwner: location.reload(); break;
+        case dataItems.Book:
+            switch (data.action) {
+                case dataActions.Added: location.reload(); break;
+                case dataActions.Updated: UpdateBook(data.id, data.owner); break;
+                case dataActions.Deleted: DeleteBook(data.id); break;
+            }
+            break;
         case dataItems.Author:
+            switch (data.action) {
+                case dataActions.Updated: UpdateAuthor(data.id, data.owner); break;
+                case dataActions.Deleted: DeleteAuthor(data.id); break;
+            }
+            break;
         case dataItems.Booklist:
-        case dataItems.Book: location.reload(); break;
+            switch (data.action) {
+                case dataActions.Updated: UpdateList(data.id, data.owner); break;
+                case dataActions.Deleted: DeleteList(data.id); break;
+            }
+            break;
     };
 };
 

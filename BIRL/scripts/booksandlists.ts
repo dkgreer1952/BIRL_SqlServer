@@ -125,6 +125,7 @@ function UpdateBook(id: number, owner: string) {
                         listRow.style.display = 'table-row'
                     }
                 }
+                GetTooltip(listRow.querySelector(`[data-bs-title]`));
             })
         }).catch((error) => {
             console.error(error)

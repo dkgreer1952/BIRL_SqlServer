@@ -1,4 +1,4 @@
-﻿@model BooksAndLists
+﻿@model BookRow
 @functions {
     //Note: No tag helpers may be used here, unless this function is changed to return async Task
     private void RenderRow(BookList list)
@@ -23,34 +23,29 @@
 }
 
 @{
-    //OldListAge will be passed in by BooksAndLists.cshtml, but not by OnGetBookRowPartial called from UpdateBook script
-    //In the latter case, UpdateBook will be responsible for setting the list rows display characteristics based on age
-    string age = ViewData["OldListAge"]?.ToString();
-    int? OldListAge = age == null ? null : int.Parse(age);
-
     var dBook = new Dictionary<string, string>
                 {
-                {"BookID", Model.BookId.ToString()},
-                {"OwnerId", Model.OwnerId }
+                {"BookID", Model.RowModel.BookId.ToString()},
+                {"OwnerId", Model.RowModel.OwnerId }
                 };
 
     var dAuthorBooks = new Dictionary<string, string>
                 {
                 {"AuthorID", ""},
-                {"OwnerId", Model.OwnerId}
+                {"OwnerId", Model.RowModel.OwnerId}
                 };
 
-    string rowid = $"BookId{Model.BookId}";
-    string EditTarget = $"EditBookTab{Model.BookId}";
+    string rowid = $"BookId{Model.RowModel.BookId}";
+    string EditTarget = $"EditBookTab{Model.RowModel.BookId}";
 }
 
 <tr id="@rowid">
-    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@Model.BookId</a></td>
+    <td><a asp-page="/Books/Edit" asp-all-route-data="dBook" target="@EditTarget" title="Edit">@Model.RowModel.BookId</a></td>
     <td>
-        <span class="link-span" data-authorname="@Model.FirstAuthorName" title="Look up on Goodreads">@Model.Title</span>
+        <span class="link-span" data-authorname="@Model.RowModel.FirstAuthorName" title="Look up on Goodreads">@Model.RowModel.Title</span>
     </td>
     <td class="hide-sm">
-        @foreach (var author in Model.Authors)
+        @foreach (var author in Model.RowModel.Authors)
         {
             dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
             <div>
@@ -58,16 +53,16 @@
             </div>
         }
     </td>
-    <td class="hide-sm">@Model.Book_CreateDate.ToString(StringOps.DateFormat)</td>
-    <td class="hide-sm">@Model.Book_Moddate.ToString(StringOps.DateFormat)</td>
+    <td class="hide-sm">@Model.RowModel.Book_CreateDate.ToString(StringOps.DateFormat)</td>
+    <td class="hide-sm">@Model.RowModel.Book_Moddate.ToString(StringOps.DateFormat)</td>
     <td>
         <table class="list-table">
-            @foreach (var list in Model.Book_List)
+            @foreach (var list in Model.RowModel.Book_List)
             {
-                var Age = (Model.Book_Moddate - list.CreateDate).Days;
-                @if (OldListAge.HasValue && Age > OldListAge) //We've been invoked from BooksAndLists.cshtml
+                var Age = (Model.RowModel.Book_Moddate - list.CreateDate).Days;
+                @if (Age > Model.OldListAge)
                 {
-                    <tr data-age="@Age" class="old-list">
+                    <tr class="old-list">
                         @{
                             RenderRow(list);
                         }
@@ -75,7 +70,7 @@
                 }
                 else
                 {
-                    <tr data-age="@Age">
+                    <tr>
                         @{
                             RenderRow(list);
                         }

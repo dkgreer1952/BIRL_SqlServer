@@ -159,8 +159,6 @@
         </form>
 
         @{
-            ViewData["OldListAge"] = Model.OldListAge; //Pass this to _BooksAndListsRowPartial
-
             var d1 = new Dictionary<string, string>
                 {
                 {"chkAllLists", Model.chkAllLists.ToString()},
@@ -169,6 +167,11 @@
                 {"maxModAge", Model.maxModAge.ToString()},
                 {"sortOrder", ""}
                 };
+
+            BookRow rowModel = new()
+            {
+                OldListAge = Model.OldListAge
+            };
         }
         <table class="table table-sm books-lists mb-0">
             <tr>
@@ -210,7 +213,8 @@
         <table id="tblBooks" class="table table-sm table-striped books-lists" data-old-list-age="@Model.OldListAge">
             @foreach (var book in Model.books)
             {
-                <partial name="_BooksAndListsRowPartial" model="book" />
+                rowModel.RowModel = book;
+                <partial name="_BooksAndListsRowPartial" model="rowModel" />
             }
         </table>
     </div>

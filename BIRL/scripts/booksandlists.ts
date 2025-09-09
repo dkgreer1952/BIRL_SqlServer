@@ -106,11 +106,34 @@ function DeleteList(id: number) {
     })
 }
 
+function AddBook(id: number, owner: string) {
+    const booksTbl = getElementById<HTMLTableElement>('tblBooks');
+    const bookRow = booksTbl.insertRow(0);
+    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
+    fetch(url)
+        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        ).then((html) => {
+            bookRow.innerHTML = html;
+
+            const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table');
+            for (const listRow of listTbl.rows) {
+                if (chkBox.checked) {
+                    listRow.style.display = 'table-row'
+                }
+                GetTooltip(listRow.querySelector(`[data-bs-title]`));
+            }
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
+
+}
+
 function UpdateBook(id: number, owner: string) {
     const bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`);
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
-    const oldListAge = parseInt(oldListAgeEl.dataset.oldListAge);
-    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAge}`
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
     fetch(url)
         .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
         ).then((html) => {
@@ -142,7 +165,7 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.DataOwner: location.reload(); break;
         case dataItems.Book:
             switch (data.action) {
-                case dataActions.Added: location.reload(); break;
+                case dataActions.Added: AddBook(data.id, data.owner); break;
                 case dataActions.Updated: UpdateBook(data.id, data.owner); break;
                 case dataActions.Deleted: DeleteBook(data.id); break;
             }

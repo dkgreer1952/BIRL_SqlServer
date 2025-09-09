@@ -23,8 +23,10 @@
 }
 
 @{
+    //OldListAge will be passed in by BooksAndLists.cshtml, but not by OnGetBookRowPartial called from UpdateBook script
+    //In the latter case, UpdateBook will be responsible for setting the list rows display characteristics based on age
     string age = ViewData["OldListAge"]?.ToString();
-    int OldListAge = age != null ? int.Parse(age) : 2;
+    int? OldListAge = age == null ? null : int.Parse(age);
 
     var dBook = new Dictionary<string, string>
                 {
@@ -62,9 +64,10 @@
         <table class="list-table">
             @foreach (var list in Model.Book_List)
             {
-                @if ((Model.Book_Moddate - list.CreateDate).Days <= OldListAge)
+                var Age = (Model.Book_Moddate - list.CreateDate).Days;
+                @if (OldListAge.HasValue && Age > OldListAge) //We've been invoked from BooksAndLists.cshtml
                 {
-                    <tr>
+                    <tr data-age="@Age" class="old-list">
                         @{
                             RenderRow(list);
                         }
@@ -72,7 +75,7 @@
                 }
                 else
                 {
-                    <tr class="old-list">
+                    <tr data-age="@Age">
                         @{
                             RenderRow(list);
                         }

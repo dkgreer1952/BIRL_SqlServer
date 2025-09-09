@@ -109,11 +109,23 @@ function DeleteList(id: number) {
 function UpdateBook(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`BookId${id}`);
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}`
+    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
+    const oldListAge = parseInt(oldListAgeEl.dataset.oldListAge);
     fetch(url)
         .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
         ).then((html) => {
             row.innerHTML = html;
-            ActivateTooltips();
+
+            const listRows = row.querySelectorAll<HTMLTableRowElement>(`tr[data-age]`);
+            listRows.forEach(listRow => {
+                const listAge = parseInt(listRow.dataset.age);
+                if (listAge > oldListAge) {
+                    listRow.classList.add('old-list');
+                    if (chkBox.checked) {
+                        listRow.style.display = 'table-row'
+                    }
+                }
+            })
         }).catch((error) => {
             console.error(error)
             alert(error)

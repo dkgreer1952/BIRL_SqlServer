@@ -9,7 +9,6 @@ using BIRL;
 using BIRL.Pages.Books;
 using IdentitySample.Logger;
 using Microsoft.Extensions.Logging.EventLog;
-using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -146,7 +145,7 @@ bookGrp.MapPut("/addauthor/{id:min(1)}/{DataOwner}", (int id, string DataOwner, 
         AssignedAuthors.Sort((a, b) => a.Name.CompareTo(b.Name));
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
+    return Results.Ok(AssignedAuthors);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Author unassignment
@@ -154,7 +153,7 @@ bookGrp.MapDelete("/removeauthor/{id:min(1)}/{DataOwner}", (int id, string DataO
 {
     AssignedAuthors.Remove(AssignedAuthors.Find(a => a.Id == id && a.OwnerId == DataOwner));
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
+    return Results.Ok(AssignedAuthors);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Author refresh
@@ -172,7 +171,7 @@ bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [F
         }
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedAuthors));
+    return Results.Ok(AssignedAuthors);
 });
 
 //Called from _BaseBooksPageScriptsPartial during List assignment
@@ -187,7 +186,7 @@ bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [F
         AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
+    return Results.Ok(AssignedLists);
 });
 
 //Called from _BaseBooksPageScriptsPartial during List unassignment
@@ -195,7 +194,7 @@ bookGrp.MapDelete("/removelist/{id:min(1)}/{DataOwner}", (int id, string DataOwn
 {
     AssignedLists.Remove(AssignedLists.Find(l => l.Listid.Equals(id) && l.Ownerid.Equals(DataOwner)));
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
+    return Results.Ok(AssignedLists);
 });
 
 //Called from _BaseBooksPageScriptsPartial during List rank change
@@ -207,7 +206,7 @@ bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:min(1)?}", (int id, str
         theList.Rank = rank;
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
+    return Results.Ok(AssignedLists);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Lists refresh
@@ -226,7 +225,7 @@ bookGrp.MapPost("/refreshlists", ([FromBody] List<Booklist> AssignedLists, [From
         }
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedLists));
+    return Results.Ok(AssignedLists);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre assignment
@@ -241,7 +240,7 @@ bookGrp.MapPut("/addgenre/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [
         AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
+    return Results.Ok(AssignedGenres);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre unassignment
@@ -249,7 +248,7 @@ bookGrp.MapDelete("/removegenre/{id:min(1)}/{DataOwner}", (int id, string DataOw
 {
     AssignedGenres.Remove(AssignedGenres.Find(g => g.GenreId.Equals(id) && g.OwnerId.Equals(DataOwner)));
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
+    return Results.Ok(AssignedGenres);
 });
 
 //Called from _BaseBooksPageScriptsPartial during Genre refresh
@@ -267,7 +266,7 @@ bookGrp.MapPost("/refreshgenres", ([FromBody] List<Genre> AssignedGenres, [FromS
         }
     }
 
-    return Results.Ok(JsonSerializer.Serialize(AssignedGenres));
+    return Results.Ok(AssignedGenres);
 });
 
 //Called from Books/Index.cshtml to get name of the author
@@ -291,7 +290,7 @@ listGrp.MapGet("/list/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServ
 {
     var list = context.Lists.Find(Id, OwnerId);
 
-    return Results.Json(list);
+    return Results.Ok(list);
 });
 
 //Called from Booklists/Index.cshtml to update the number of books for each list

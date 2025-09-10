@@ -138,11 +138,20 @@ public partial class BaseBooksPageModel : BasePageModel
 
     protected void RebuildAssignments()
     {
-        AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors);
+        //The serialization of the content in these json* properties was done by the Response.Ok functions in the
+        //Minimal API functions in Program.cs.  Response.Ok produces different case for property names
+        //than JsonSerializer.Deserialize normally expects, thus set the deserialization to be case-insensitive here.
 
-        AssignedLists = string.IsNullOrEmpty(jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists);
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
 
-        AssignedGenres = string.IsNullOrEmpty(jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(jsonAssignedGenres);
+        AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors, options);
+
+        AssignedLists = string.IsNullOrEmpty(jsonAssignedLists) ? [] : JsonSerializer.Deserialize<List<Booklist>>(jsonAssignedLists, options);
+
+        AssignedGenres = string.IsNullOrEmpty(jsonAssignedGenres) ? [] : JsonSerializer.Deserialize<List<Genre>>(jsonAssignedGenres, options);
 
     }
 

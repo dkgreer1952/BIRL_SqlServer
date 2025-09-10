@@ -101,7 +101,7 @@ getElementById<HTMLButtonElement>('btnGoodReads').onclick = () => {
     try {
         let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
         if (authorArray.length > 0) {
-            AuthorName = authorArray[0].Name
+            AuthorName = authorArray[0].name
         }
     }
     catch (e) { }

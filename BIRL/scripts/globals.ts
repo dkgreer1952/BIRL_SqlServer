@@ -84,14 +84,14 @@ class ConfigMessage {
 
 //Manually synchronize with Author class in BaseBooksPageModel.cs
 class Author {
-    Id: number
-    Name: string
-    OwnerId: string
+    id: number
+    name: string
+    ownerId: string
 
-    constructor(Id: number, Name: string, OwnerId: string) {
-        this.Id = Id;
-        this.Name = Name;
-        this.OwnerId = OwnerId;
+    constructor(id: number, name: string, ownerId: string) {
+        this.id = id;
+        this.name = name;
+        this.ownerId = ownerId;
     }
 }
 

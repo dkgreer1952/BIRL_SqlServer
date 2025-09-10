@@ -51,6 +51,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
     private const string ShowFilterGroupKey = "ShowFilterGroup";
     private const string BannerKey = "BANNER";
     private const string ShowColumnCountsKey = "ShowColumnCounts";
+    private readonly JsonSerializerOptions options = new(JsonSerializerDefaults.Web);
 
     public void Initialize(string Owner)
     {
@@ -359,7 +360,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 
             if (!string.IsNullOrEmpty(json))
             {
-                return (JsonSerializer.Deserialize<OptionBookFilter>(json) is OptionBookFilter bookFilter) ? bookFilter : null;
+                return (JsonSerializer.Deserialize<OptionBookFilter>(json, options) is OptionBookFilter bookFilter) ? bookFilter : null;
             }
             else return null;
         }
@@ -381,7 +382,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 
             if (bookFilter is not null)
             {
-                bookFilter.ConfigValue = value != null ? JsonSerializer.Serialize(value) : null;
+                bookFilter.ConfigValue = value != null ? JsonSerializer.Serialize(value, options) : null;
                 if (_context.Entry(bookFilter).State == EntityState.Modified)
                 {
                     bookFilter.ModDate = DateTime.Now;
@@ -393,7 +394,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                 {
                     ConfigCategory = FilterCategory,
                     ConfigKey = BooksKey,
-                    ConfigValue = JsonSerializer.Serialize(value),
+                    ConfigValue = JsonSerializer.Serialize(value, options),
                     OwnerId = _owner
                 });
             }

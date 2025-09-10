@@ -142,10 +142,7 @@ public partial class BaseBooksPageModel : BasePageModel
         //Minimal API functions in Program.cs.  Response.Ok produces different case for property names
         //than JsonSerializer.Deserialize normally expects, thus set the deserialization to be case-insensitive here.
 
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true
-        };
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 
         AssignedAuthors = string.IsNullOrEmpty(jsonAssignedAuthors) ? [] : JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors, options);
 
@@ -309,9 +306,11 @@ public partial class BaseBooksPageModel : BasePageModel
 
         _context.SaveChanges();
 
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
         if (!string.IsNullOrEmpty(jsonAssignedAuthors))
         {
-            AssignedAuthors = JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors);
+            AssignedAuthors = JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors, options);
         }
         else
         {
@@ -364,6 +363,8 @@ public partial class BaseBooksPageModel : BasePageModel
     }
     public async Task<IActionResult> OnPostAssignVolumeAsync()
     {
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
         RebuildAssignments();
 
         BookInfo volume = null;
@@ -474,7 +475,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                     }
                                     );
 
-                                    jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
+                                    jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors, options);
                                 }
                             }
                             else
@@ -502,7 +503,7 @@ public partial class BaseBooksPageModel : BasePageModel
                         if (ExistingGenre is not null) //Found it.  Assign it
                         {
                             AssignedGenres.Add(ExistingGenre);
-                            jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
+                            jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres, options);
                         }
                         //If not found, do nothing
                     }

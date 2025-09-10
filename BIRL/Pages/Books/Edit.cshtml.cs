@@ -11,6 +11,8 @@ public class EditModel : BaseBooksPageModel
 
     private async Task GetAssignmentsAsync()
     {
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+
         var qryAssignedAuthors = from l in _context.BooksAuthorsLinks.Include(a => a.Author)
                                  where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                  orderby l.Author.AuthorName
@@ -18,7 +20,7 @@ public class EditModel : BaseBooksPageModel
 
         AssignedAuthors = await qryAssignedAuthors.AsNoTracking().ToListAsync();
 
-        jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
+        jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors, options);
 
         var qryAssignedLists = from l in _context.BooksListsLinks.Include(l => l.List)
                                where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
@@ -27,7 +29,7 @@ public class EditModel : BaseBooksPageModel
 
         AssignedLists = await qryAssignedLists.AsNoTracking().ToListAsync();
 
-        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists);
+        jsonAssignedLists = JsonSerializer.Serialize(AssignedLists, options);
 
         var qryAssignedGenres = from g in _context.BooksGenreLinks.Include(g => g.Genre)
                                 where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
@@ -36,7 +38,7 @@ public class EditModel : BaseBooksPageModel
 
         AssignedGenres = await qryAssignedGenres.AsNoTracking().ToListAsync();
 
-        jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres);
+        jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres, options);
 
     }
 

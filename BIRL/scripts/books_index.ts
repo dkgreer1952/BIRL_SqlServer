@@ -90,7 +90,13 @@ function Initialize() {
         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
     }
 
-    UpdateColumnCounts(getCookie('BIRL_DataOwner'));
+    //Column counts are visible by default.  If this option is off, explicitly hide them.
+    if (!showcounts) {
+        const countEls = document.querySelectorAll<HTMLSpanElement>('*.header-count');
+        countEls.forEach(span => {
+            span.classList.add('invisible')
+        })
+    }
 }
 
 if (document.readyState === 'loading') {
@@ -306,7 +312,7 @@ function DeleteBook(id: number) {
 }
 
 function UpdateColumnCounts(owner: string) {
-    const countEls = document.querySelectorAll<HTMLSpanElement>('#numHardcover,#numPaperback,#numKindle,#numNook,#numAcquired,#numRead');
+    const countEls = document.querySelectorAll<HTMLSpanElement>('*.header-count');
     if (showcounts) {
         const url = `?handler=ColumnCounts&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
         fetch(url)

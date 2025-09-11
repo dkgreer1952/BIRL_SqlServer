@@ -3,9 +3,18 @@ let Leaving = true;
 let WikiWindow;
 let GoogleWindow;
 
-document.addEventListener("DOMContentLoaded", () => {
+function globalInit() {
     setBanner()
-})
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", globalInit)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    globalInit()
+}
 
 function getCookie(cname) {
 

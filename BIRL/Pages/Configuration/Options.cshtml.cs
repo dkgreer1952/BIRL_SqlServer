@@ -204,9 +204,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                            && o.OwnerId.Equals(_owner)
                                            select o;
 
-            var popup = qryPopup.FirstOrDefault();
-
-            if (popup is not null)
+            if (qryPopup.FirstOrDefault() is Options popup)
             {
                 popup.ConfigValue = value ? "X" : null;
                 if (_context.Entry(popup).State == EntityState.Modified)
@@ -260,9 +258,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                            && o.OwnerId.Equals(_owner)
                                            select o;
 
-            var popup = qryPopup.FirstOrDefault();
-
-            if (popup is not null)
+            if (qryPopup.FirstOrDefault() is Options popup)
             {
                 popup.ConfigValue = value ? "X" : null;
                 if (_context.Entry(popup).State == EntityState.Modified)
@@ -316,9 +312,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                                && o.OwnerId.Equals(_owner)
                                                select o;
 
-            var bookcover = qryBookCover.FirstOrDefault();
-
-            if (bookcover is not null)
+            if (qryBookCover.FirstOrDefault() is Options bookcover)
             {
                 bookcover.ConfigValue = value ? "X" : null;
                 if (_context.Entry(bookcover).State == EntityState.Modified)
@@ -378,9 +372,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                                 && o.OwnerId.Equals(_owner)
                                                 select o;
 
-            var bookFilter = qryBookFilter.FirstOrDefault();
-
-            if (bookFilter is not null)
+            if (qryBookFilter.FirstOrDefault() is Options bookFilter)
             {
                 bookFilter.ConfigValue = value != null ? JsonSerializer.Serialize(value, options) : null;
                 if (_context.Entry(bookFilter).State == EntityState.Modified)
@@ -400,7 +392,6 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
             }
 
             _context.SaveChanges();
-
         }
     }
     public FilterType CurrentFilter
@@ -577,14 +568,12 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                                  && o.OwnerId.Equals(_owner)
                                                  select o;
 
-            var showFilterGroup = qryFilterGroup.FirstOrDefault();
-
-            if (showFilterGroup is not null)
+            if (qryFilterGroup.FirstOrDefault() is Options showFilterGroup)
             {
                 showFilterGroup.ConfigValue = value ? "X" : null;
                 if (_context.Entry(showFilterGroup).State == EntityState.Modified)
                 {
-                    //bookcover.Moddate = DateTime.Now;
+                    showFilterGroup.ModDate = DateTime.Now;
                 }
             }
             else
@@ -602,7 +591,6 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 
         }
     }
-
     public string Banner
     {
         get
@@ -624,9 +612,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                             && o.OwnerId.Equals("ALL")
                                             select o;
 
-            var banner = qryBanner.FirstOrDefault();
-
-            if (banner is not null)
+            if (qryBanner.FirstOrDefault() is Options banner)
             {
                 banner.ConfigValue = value;
                 if (_context.Entry(banner).State == EntityState.Modified)
@@ -693,7 +679,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                 {
                     ConfigCategory = OptionCategory,
                     ConfigKey = ShowColumnCountsKey,
-                    ConfigValue = value.ToString(),
+                    ConfigValue = "X",
                     OwnerId = _owner
                 });
             }

@@ -209,7 +209,6 @@
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
         <input type="checkbox" asp-for=chkDescriptions hidden />
-        <div id="modelvals" data-columncounts="@Model.columnCounts.ShowColumnCounts"></div>
         <table class="w-100  fs-5">
             <tr>
                 <td class="text-nowrap" style="width: 8%">
@@ -273,7 +272,7 @@
             <use href="/lib/fonts/sprites/brands.svg#wikipedia-w"></use>
         </svg>
     </div>
-    <table id="tblHeader" class="table table-sm mx-auto book_headers mb-0">
+    <table id="tblHeader" class="table table-sm mx-auto book_headers mb-0" data-columncounts="@Model.columnCounts.ShowColumnCounts">
         <thead>
             <partial name="_BookHeaderRowPartial" />
         </thead>

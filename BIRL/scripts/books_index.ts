@@ -1,10 +1,9 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, FetchError } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, FetchError, parseBool } from 'globals';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     searchEl = getElementById<HTMLInputElement>('Search'),
-    modelvalsEl = getElementById('modelvals'),
     descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
     modalLists = document.getElementById('modalLists'),
@@ -15,6 +14,8 @@ const
     confirm = 'Confirm: Clear Filter?',
     jsontype = 'application/json',
     token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
+
+let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
 
 btnClear.textContent = clearText;
 
@@ -88,6 +89,8 @@ function Initialize() {
     if (params.get('BookFilterChanged')) { //Set only by OnPostFilter
         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
     }
+
+    UpdateColumnCounts(getCookie('BIRL_DataOwner'));
 }
 
 if (document.readyState === 'loading') {
@@ -133,8 +136,8 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             else if (birlMsg.action == dataActions.Deleted) {
                 DeleteBook(birlMsg.id)
+                UpdateColumnCounts(birlMsg.owner)
             }
-            ShowHeaderRow(birlMsg.owner)
             break;
         case dataItems.Author:
             if (birlMsg.action == dataActions.Updated) {
@@ -169,7 +172,7 @@ bcConfigChanged.onmessage = (messageEvent) => {
         case configItems.MaxBooks:
         case configItems.Sorting:
         case configItems.Filters: location.href = '/Books'; break;
-        case configItems.ShowColumnCounts: ShowHeaderRow(configMsg.owner); break;
+        case configItems.ShowColumnCounts: showcounts = configMsg.checked; UpdateColumnCounts(configMsg.owner); break;
         case configItems.Banner: setBanner(); break;
     };
 };
@@ -238,7 +241,8 @@ function AddBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                    }).catch((error) => {
+                        UpdateColumnCounts(owner)
+                   }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });
@@ -274,7 +278,8 @@ function UpdateBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                    }).catch((error) => {
+                        UpdateColumnCounts(owner)
+                   }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });
@@ -300,16 +305,31 @@ function DeleteBook(id: number) {
     }
 }
 
-function ShowHeaderRow(owner: string) {
-    const url = `?handler=BookHeaderRowPartial&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
-    if (modelvalsEl.dataset.columncounts == 'True') {
+function UpdateColumnCounts(owner: string) {
+    const countEls = document.querySelectorAll<HTMLSpanElement>('#numHardcover,#numPaperback,#numKindle,#numNook,#numAcquired,#numRead');
+    if (showcounts) {
+        const url = `?handler=ColumnCounts&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
         fetch(url)
-            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-            ).then((html) => {
-                getElementById<HTMLTableElement>('tblHeader').tHead.innerHTML = html
+            .then(response => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+            ).then((data) => {
+                document.getElementById("numHardcover").textContent = data.numHardcover
+                document.getElementById("numPaperback").textContent = data.numPaperback
+                document.getElementById("numKindle").textContent = data.numKindle
+                document.getElementById("numNook").textContent = data.numNook
+                document.getElementById("numAcquired").textContent = data.numAcquired
+                document.getElementById("numRead").textContent = data.numRead
+
+                countEls.forEach(span => {
+                    span.classList.remove('invisible');
+                })
             }).catch((error) => {
                 console.error(error)
                 alert(error)
             });
+    }
+    else {
+        countEls.forEach(span => {
+            span.classList.add('invisible');
+        })
     }
 }

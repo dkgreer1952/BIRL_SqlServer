@@ -773,17 +773,10 @@ public class OptionsModel : BasePageModel
             _options.Banner = Banner;
             _options.ShowColumnCounts = chkColumnCounts;
 
-            if (!string.IsNullOrEmpty(Banner))
+            Response.Cookies.Append(OptionsConfig.BannerKey, Banner ?? "None", new CookieOptions
             {
-                Response.Cookies.Append(OptionsConfig.BannerKey, Banner, new CookieOptions
-                {
-                    Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
-                });
-            }
-            else
-            {
-                Response.Cookies.Delete(OptionsConfig.BannerKey);
-            }
+                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
+            });
 
             IsSaved = true;
         }

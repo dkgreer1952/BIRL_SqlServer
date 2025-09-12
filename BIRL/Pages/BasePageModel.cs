@@ -101,6 +101,21 @@ public class BasePageModel : PageModel
     }
     private void InitPage()
     {
+        //Banner initialization
+        //If there's no Banner cookie, create one having the value found in the options table.
+        //If the options table has no value for the banner, set the cookie to the magic string: None
+        //The string None is used by the setBanner function in site.js to determine whether
+        //to write the banner to the DOM, or remove it.  In this manner, we avoid hitting
+        //the database to fetch the banner on every page load.
+
+        if (string.IsNullOrEmpty(Request.Cookies[OptionsConfig.BannerKey]))
+        {
+            Response.Cookies.Append(OptionsConfig.BannerKey, _options.Banner ?? "None", new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
+            });
+        }
+
         //DataOwner initialization
 
         if (User.Identity.Name is null) //User logged out. Expire the cookie
@@ -133,26 +148,8 @@ public class BasePageModel : PageModel
             ConfigOwner = User.Identity.Name.ToUpper();
         }
 
-        if (_options != null)
-        {
-            _options.Initialize(ConfigOwner);
+        _options.Initialize(ConfigOwner);
 
-            //Banner initialization
-            var cBanner = Request.Cookies[OptionsConfig.BannerKey];
-
-            if (string.IsNullOrEmpty(cBanner))
-            {
-                var banner = _options.Banner;
-
-                if (!string.IsNullOrEmpty(banner))
-                {
-                    Response.Cookies.Append(OptionsConfig.BannerKey, banner, new CookieOptions
-                    {
-                        Expires = DateTime.Now.AddMinutes(_settings.BannerExpiration)
-                    });
-                }
-            }
-        }
     }
     protected void SetDirty()
     {

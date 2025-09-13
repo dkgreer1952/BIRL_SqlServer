@@ -5,8 +5,8 @@ namespace BIRL.Pages.Booklists;
 
 public class AddModel : BooklistBasePageModel
 {
-    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AddModel> logger)
-        : base(context, configuration, authorizationService, logger) { }
+    public AddModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<AddModel> logger)
+        : base(context, configuration, authorizationService, options, logger) { }
     public IActionResult OnGet()
     {
         _logger.LogInformation("AddBooklist opened");

@@ -6,8 +6,8 @@ namespace BIRL.Pages.Genres;
 
 public class EditModel : BasePageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger)
-        : base(context, configuration, authorizationService, logger) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<EditModel> logger)
+        : base(context, configuration, authorizationService, options, logger) { }
 
     [BindProperty(SupportsGet = true)]
     public Genre genre { get; set; }

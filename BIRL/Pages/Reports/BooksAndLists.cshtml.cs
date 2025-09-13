@@ -65,7 +65,7 @@ public partial class BooksAndListsModel : BasePageModel
     public string sortOrder { get; set; }
 
     public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksAndListsModel> logger, IOptionsValues options)
-        : base(context, configuration, authorizationService, logger)
+        : base(context, configuration, authorizationService, options, logger)
     {
         _options = options;
     }

@@ -1400,7 +1400,7 @@ public class BooksExport
 public class ExportModel : BasePageModel
 {
     public ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<ExportModel> logger, IOptionsValues options)
-        : base(context, configuration, authorizationService, logger)
+        : base(context, configuration, authorizationService, options, logger)
     {
         _options = options;
     }

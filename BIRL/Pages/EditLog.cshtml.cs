@@ -1,7 +1,7 @@
 namespace BIRL.Pages;
 
-public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditLogModel> logger)
-    : BasePageModel(context, configuration, authorizationService, logger)
+public class EditLogModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<EditLogModel> logger)
+    : BasePageModel(context, configuration, authorizationService, options, logger)
 {
     [BindProperty]
     public ActivityLog TheEntry { get; set; }

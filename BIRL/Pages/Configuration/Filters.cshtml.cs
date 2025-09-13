@@ -42,7 +42,7 @@ public class FilterEx : Filters
 public class FiltersModel : BasePageModel
 {
     public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<FiltersModel> logger, IOptionsValues options)
-        : base(context, configuration, authorizationService, logger)
+        : base(context, configuration, authorizationService, options, logger)
     {
         _options = options;
     }

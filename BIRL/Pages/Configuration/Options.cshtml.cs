@@ -694,7 +694,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 public class OptionsModel : BasePageModel
 {
     public OptionsModel(BIRLContext _context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<OptionsModel> logger, IOptionsValues options)
-        : base(_context, configuration, authorizationService, logger)
+        : base(_context, configuration, authorizationService, options, logger)
     {
         _options = options;
     }

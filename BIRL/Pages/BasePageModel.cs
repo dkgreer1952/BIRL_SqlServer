@@ -65,12 +65,13 @@ public class BasePageModel : PageModel
 
     public static readonly string[] rowStyle = ["row0", "row1"];
 
-    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger logger) : base()
+    public BasePageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger logger) : base()
     {
         _context = context;
         _configuration = configuration;
         _settings = _configuration.GetSection("AppSettings").Get<AppSettings>();
         _authorizationService = authorizationService;
+        _options = options;
         _logger = logger;
 
         _cookieDataOwner = "BIRL_DataOwner";

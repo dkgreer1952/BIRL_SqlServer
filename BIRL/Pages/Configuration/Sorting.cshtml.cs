@@ -5,8 +5,8 @@ namespace BIRL.Pages.Configuration;
 [BindProperties]
 public class SortingModel : BasePageModel
 {
-    public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<SortingModel> logger)
-        : base(context, configuration, authorizationService, logger) { }
+    public SortingModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<SortingModel> logger)
+        : base(context, configuration, authorizationService, options, logger) { }
     public List<Sort> SortList { get; set; }
     public bool IsSaved { get; set; }
     public async Task<IActionResult> OnGetAsync()

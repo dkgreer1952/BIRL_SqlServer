@@ -456,7 +456,7 @@ public partial class BooksModel : BasePageModel
 
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksModel> logger, IOptionsValues options)
-        : base(context, configuration, authorizationService, logger)
+        : base(context, configuration, authorizationService, options, logger)
     {
         Query.cmdParams = [];
         _options = options;

@@ -7,8 +7,8 @@ namespace BIRL.Pages.Authors;
 
 public class EditModel : BaseAuthorsPageModel
 {
-    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger)
-        : base(context, configuration, authorizationService, logger) { }
+    public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<EditModel> logger)
+        : base(context, configuration, authorizationService, options, logger) { }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
         _logger.LogInformation("Edit Author id={id}, owner={owner}", AuthorId, OwnerId);

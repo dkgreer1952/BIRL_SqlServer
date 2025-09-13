@@ -11,8 +11,8 @@ public class DuplicateIsbnItem
 
 public class DuplicateISBNsModel : BasePageModel
 {
-    public DuplicateISBNsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<DuplicateISBNsModel> logger)
-        : base(context, configuration, authorizationService, logger) { }
+    public DuplicateISBNsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<DuplicateISBNsModel> logger)
+        : base(context, configuration, authorizationService, options, logger) { }
 
     public List<DuplicateIsbnItem> Items;
 

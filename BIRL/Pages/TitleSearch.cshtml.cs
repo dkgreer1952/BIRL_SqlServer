@@ -14,11 +14,17 @@ public class SearchResult
 
 [AllowAnonymous]
 [BindProperties]
-public class TitleSearchModel(BIRLContext context,
-IConfiguration configuration,
-    IAuthorizationService authorizationService, IOptionsValues options, ILogger<TitleSearchModel> logger)
-    : BasePageModel(context, configuration, authorizationService, options, logger)
+public class TitleSearchModel : BasePageModel
 {
+    public TitleSearchModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService,
+        IOptionsValues options, ILogger<TitleSearchModel> logger)
+        : base(context, configuration, authorizationService, options, logger)
+    {
+        TitleSort = Title_Asc_Sort;
+        ISBNSort = ISBN_Asc_Sort;
+        AuthorSort = Author_Asc_Sort;
+    }
+
     public const string Title_Asc_Sort = "Title_Asc_Sort";
     public const string Title_Desc_Sort = "Title_Desc_Sort";
     public const string ISBN_Asc_Sort = "ISBN_Asc_Sort";

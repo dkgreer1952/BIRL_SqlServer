@@ -29,6 +29,9 @@ public partial class List
 
     [Timestamp]
     public byte[] ChangeCheck { get; set; }
+    public int? Importance { get; set; }
+
+    public string Comments { get; set; }
 
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
 }

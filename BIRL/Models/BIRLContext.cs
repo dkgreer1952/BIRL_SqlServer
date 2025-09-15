@@ -346,34 +346,36 @@ public partial class BIRLContext : DbContext
         {
             entity.HasKey(e => new { e.ListId, e.OwnerId });
 
+            entity.HasIndex(e => new { e.ListName, e.OwnerId }, "UK_ListName").IsUnique();
+
             entity.Property(e => e.OwnerId).HasMaxLength(256);
-
-            entity.Property(e => e.CreateDate).HasColumnType("datetime")
-                            .HasDefaultValueSql("(getdate())");
-
-
+            entity.Property(e => e.ChangeCheck)
+                .IsRequired()
+                .IsRowVersion()
+                .IsConcurrencyToken();
+            entity.Property(e => e.Comments)
+                .HasMaxLength(2048)
+                .IsUnicode(false);
+            entity.Property(e => e.CreateDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
                 .IsUnicode(false);
-
             entity.Property(e => e.ListName)
                 .IsRequired()
                 .HasMaxLength(10)
                 .IsUnicode(false);
-
             entity.Property(e => e.ListUrl)
                 .HasMaxLength(255)
                 .IsUnicode(false)
                 .HasColumnName("ListURL");
-
-            entity.Property(e => e.Moddate).HasColumnType("datetime")
-                            .HasDefaultValueSql("(getdate())");
-
+            entity.Property(e => e.Moddate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
             entity.Property(e => e.Status)
                 .HasMaxLength(25)
-                .IsUnicode(false)
-                .HasColumnName("Status");
-
+                .IsUnicode(false);
         });
 
         modelBuilder.Entity<Sort>(entity =>

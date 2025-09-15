@@ -36,20 +36,25 @@
                 }
 
                 .booklist td:nth-child(3), .booklist th:nth-child(3) {
-                    width: 50%;
+                    width: 40%;
                 }
 
                 .booklist td:nth-child(4), .booklist th:nth-child(4) {
-                    width: 12%;
+                    width: 15%;
                     text-align: center;
                 }
 
                 .booklist td:nth-child(5), .booklist th:nth-child(5) {
-                    width: 10%;
-                    text-align: right;
+                    width: 15%;
+                    text-align: center;
                 }
 
                 .booklist td:nth-child(6), .booklist th:nth-child(6) {
+                    width: 12%;
+                    text-align: right;
+                }
+
+                .booklist td:nth-child(7), .booklist th:nth-child(7) {
                     width: 5%;
                     text-align: right;
                 }
@@ -103,6 +108,9 @@
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Description_Asc_Sort, IndexModel.Description_Desc_Sort)>
                         <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
+                    </th>
+                    <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Importance_Asc_Sort, IndexModel.Importance_Desc_Sort) hide-sm">
+                        <a asp-page="./Index" asp-route-sortOrder="@Model.ImportanceSort">Importance</a>
                     </th>
                     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Completed_Asc_Sort, IndexModel.Completed_Desc_Sort) hide-sm">
                         <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">Completed</a>

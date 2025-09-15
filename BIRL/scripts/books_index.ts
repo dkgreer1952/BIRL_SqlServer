@@ -112,7 +112,7 @@ function ShowBookLists(bookid: number) {
 
     //Fetch the lists for this book
     const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${getCookie('BIRL_DataOwner')}`;
-    return fetch(url, {
+    fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype,

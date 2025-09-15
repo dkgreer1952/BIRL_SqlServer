@@ -60,6 +60,13 @@
             </div>
             <div class="col">
                 <div class="form-floating">
+                    <input asp-for="booklist.Importance" class="d-inline form-control form-control-sm d-inline rounded nospinner" style="width:100px;" />
+                    <label asp-for="booklist.Importance" class="@labelclass me-1"></label>
+                </div>
+                <span asp-validation-for="booklist.Importance"></span>
+            </div>
+            <div class="col">
+                <div class="form-floating">
                     <select asp-for="booklist.Status" asp-items="Model.statusList" class="form-select form-select-sm rounded" aria-label="Have" style="width:8em; display:inline;">
                         <option>No</option>
                         <option>Yes</option>
@@ -79,6 +86,10 @@
             <label asp-for="booklist.ListUrl" class="@labelclass"></label>
         </div>
         <span asp-validation-for="booklist.ListUrl"></span>
+        <div class="form-floating">
+            <textarea asp-for=booklist.Comments" style="height:100px;" tabindex="21" class="@elementclass"></textarea>
+            <label asp-for="booklist.Comments" class="@labelclass"></label>
+        </div>
         <div class="mt-2">
             <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
             <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>

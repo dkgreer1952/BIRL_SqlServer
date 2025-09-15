@@ -16,6 +16,7 @@
 <td>
     <a href="@Model.Listurl" rel="noreferrer nofollow noopener external" target="_blank">@Model.Description</a>
 </td>
+<td class="hide-sm">@Model.Importance</td>
 <td class="hide-sm">@Model.Completed</td>
 <td>
     <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBooklist" title="View these books" target="_blank">@Model.NumBooks</a>

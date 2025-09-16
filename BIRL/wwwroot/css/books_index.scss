@@ -1,0 +1,203 @@
+﻿[data-bs-theme]:not([data-bs-theme=dark]) .offcanvas {
+    --bs-offcanvas-bg: var(--bs-primary-border-subtle);
+}
+
+.btn-group {
+    display: block;  
+}
+
+.btn-group .btn:before {
+    content: "· ";
+    font-size: large;
+}
+
+.btn-group .btn {
+    display: block;
+    text-align: left;
+    text-indent: -1em;
+}
+
+/* Rank column is hidden by default.  It is shown only when Booklist is passed */
+th.rank, td.rank {
+    display: none;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    visibility: collapse;
+}
+
+thead th {
+    vertical-align: bottom;
+}
+
+.book_headers {
+    width: 100%;
+    table-layout: fixed;
+
+    th {
+        border-bottom: solid 2px;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 3em;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 12em;
+    }
+
+    td:nth-child(2) > a {
+        white-space: pre-line;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        width: 8em;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 7em;
+    }
+
+    td:nth-child(5), th:nth-child(5) {
+        width: 6em;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    td:nth-child(6), th:nth-child(6) {
+        width: 3em;
+        text-align: right;
+        padding-right: 1em;
+    }
+
+    td:nth-child(7), th:nth-child(7) {
+        width: 1.5em;
+        text-align: center;
+    }
+
+    td:nth-child(7) {
+        border-left: 1px solid;
+    }
+
+    td:nth-child(8), th:nth-child(8) {
+        width: 1.5em;
+        text-align: center;
+    }
+
+    td:nth-child(8) {
+        border-left: 1px solid;
+    }
+
+    td:nth-child(9), th:nth-child(9) {
+        width: 1.5em;
+        text-align: center;
+    }
+
+    td:nth-child(9) {
+        border-left: 1px solid;
+    }
+
+    td:nth-child(10), th:nth-child(10) {
+        width: 1.5em;
+        text-align: center;
+    }
+
+    td:nth-child(10) {
+        border-left: 1px solid;
+        border-right: 1px solid;
+    }
+
+    td:nth-child(11), th:nth-child(11) {
+        width: 5em;
+        text-align: center;
+    }
+
+    td:nth-child(12), th:nth-child(12) {
+        width: 5em;
+        text-align: center;
+    }
+
+    td:nth-child(13), th:nth-child(13) {
+        width: 3em;
+        text-align: right;
+        padding-right: 10px;
+    }
+
+    td:nth-child(14), th:nth-child(14) {
+        width: 1.5em;
+        text-align: right;
+    }
+}
+
+.scroll-area {
+    position: relative;
+    top: 5rem;
+    z-index: 1;
+}
+
+@media (min-width: 576px) {
+    .scroll-area {
+        top: 6rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .scroll-area {
+        top: 6.8rem;
+    }
+}
+
+.header-count {
+    font-size: smaller;
+    font-weight: 400;
+}
+
+#btnSql:after {
+    content: " Books";
+}
+
+#tblBookList {
+    width: 100%;
+    table-layout: fixed;
+    overflow: scroll;
+
+    thead tr {
+        display: block;
+        border-bottom: solid var(--bs-border-color) 2px;
+        width: 92%;
+    }
+
+    tbody {
+        display: block;
+        overflow: auto;
+        vertical-align: text-top;
+        max-height: 13.5em;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 10em;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 7em;
+        text-align: right;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        text-align: center;
+        width: 10em;
+    }
+
+    tr:last-child td {
+        padding-bottom: 3px;
+    }
+}
+
+[data-show-lists] {
+    color: inherit;
+
+    &:hover {
+        color: var(--bs-link-hover-color);
+    }
+}
+

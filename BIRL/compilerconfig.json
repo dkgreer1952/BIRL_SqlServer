@@ -2,4 +2,13 @@
   {
     "outputFile": "wwwroot/css/site.css",
     "inputFile": "wwwroot/css/site.scss"
-  }]
+  },
+  {
+    "outputFile": "wwwroot/css/books_index.css",
+    "inputFile": "wwwroot/css/books_index.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/books_addedit.css",
+    "inputFile": "wwwroot/css/books_addedit.scss"
+  }
+]

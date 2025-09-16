@@ -34,6 +34,10 @@
 		<Content Remove="bundleconfig.json" />
 		<Content Remove="compilerconfig.json" />
 		<Content Remove="libman.json" />
+		<Content Remove="wwwroot\css\books_addedit.css" />
+		<Content Remove="wwwroot\css\books_addedit.scss" />
+		<Content Remove="wwwroot\css\books_index.css" />
+		<Content Remove="wwwroot\css\books_index.scss" />
 		<Content Remove="wwwroot\css\site.css" />
 		<Content Remove="wwwroot\css\site.scss" />
 		<Content Remove="wwwroot\js\add_edit.js" />
@@ -107,6 +111,10 @@
 		<None Include="compilerconfig.json" />
 		<None Include="D:\Core\BIRL_SqlServer\BIRL\.editorconfig" />
 		<None Include="libman.json" />
+		<None Include="wwwroot\css\books_addedit.css" />
+		<None Include="wwwroot\css\books_addedit.scss" />
+		<None Include="wwwroot\css\books_index.css" />
+		<None Include="wwwroot\css\books_index.scss" />
 		<None Include="wwwroot\css\site.css" />
 		<None Include="wwwroot\css\site.scss" />
 		<None Include="wwwroot\js\add_edit.js" />

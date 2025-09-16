@@ -5,7 +5,12 @@
     ViewData["Mode"] = "Edit";
 }
 @section styles {
-    <partial name="_BaseBooksPageStylesPartial" />
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/books_addedit.css" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/books_addedit.min.css" asp-append-version="true" />
+    </environment>
 }
 <partial name="_BaseBooksPagePartial" />
 @section Scripts {

@@ -408,3 +408,7 @@ FodyWeavers.xsd
 /BIRL/wwwroot/js/booksandlists.js
 /BIRL/wwwroot/js/booksandlists.js.map
 /BIRL/wwwroot/js/booksandlists.min.js
+/BIRL/wwwroot/css/books_index.css
+/BIRL/wwwroot/css/books_index.min.css
+/BIRL/wwwroot/css/books_addedit.css
+/BIRL/wwwroot/css/books_addedit.min.css

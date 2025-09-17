@@ -133,17 +133,17 @@
                         </h2>
                         <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
                             <div class="accordion-body">
-                                <div class="btn-group">
+                                <div class="filter">
                                     @foreach (var filter in group.Filters)
                                     {
                                         dFilter["FilterId"] = filter.FilterId.ToString();
                                         @if (Model.chkQueries)
                                         {
-                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                            <button type="submit" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="btn" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                            <button type="submit" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
                                         }
                                     }
                                 </div>

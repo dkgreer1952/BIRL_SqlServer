@@ -2,19 +2,18 @@
     --bs-offcanvas-bg: var(--bs-primary-border-subtle);
 }
 
-.btn-group {
-    display: block;  
-}
+.filter {
+    button {
+        display: block;
+        background: none;
+        border: none;
+        color: var(--bs-accordion-active-color);
 
-.btn-group .btn:before {
-    content: "· ";
-    font-size: large;
-}
-
-.btn-group .btn {
-    display: block;
-    text-align: left;
-    text-indent: -1em;
+        &:before {
+            content: "· ";
+            font-size: large;
+        }
+    }
 }
 
 /* Rank column is hidden by default.  It is shown only when Booklist is passed */
@@ -135,15 +134,13 @@ thead th {
     z-index: 1;
 }
 
-@media (min-width: 576px) {
-    .scroll-area {
-        top: 6rem;
-    }
-}
+$breakpoints: (768px:6.8rem, 576px:6rem);
 
-@media (min-width: 768px) {
-    .scroll-area {
-        top: 6.8rem;
+@each $size, $top in $breakpoints {
+    @media (min-width: $size) {
+        .scroll-area {
+            top: $top;
+        }
     }
 }
 

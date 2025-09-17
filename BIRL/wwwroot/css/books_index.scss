@@ -7,7 +7,10 @@
         display: block;
         background: none;
         border: none;
-        color: var(--bs-accordion-active-color);
+
+        [data-bs-theme=light] {
+            color: var(--bs-accordion-active-color);
+        }
 
         &:before {
             content: "· ";
@@ -15,7 +18,6 @@
         }
     }
 }
-
 /* Rank column is hidden by default.  It is shown only when Booklist is passed */
 th.rank, td.rank {
     display: none;
@@ -197,4 +199,3 @@ $breakpoints: (768px:6.8rem, 576px:6rem);
         color: var(--bs-link-hover-color);
     }
 }
-

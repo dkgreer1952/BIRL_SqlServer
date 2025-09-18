@@ -2,22 +2,21 @@
     --bs-offcanvas-bg: var(--bs-primary-border-subtle);
 }
 
-.filter {
-    button {
-        display: block;
-        background: none;
-        border: none;
+button.filter {
+    display: block;
+    background: none;
+    border: none;
 
-        [data-bs-theme=light] {
-            color: var(--bs-accordion-active-color);
-        }
+    &:before {
+        content: "· ";
+        font-size: large;
+    }
 
-        &:before {
-            content: "· ";
-            font-size: large;
-        }
+    [data-bs-theme=light] {
+        color: var(--bs-accordion-active-color);
     }
 }
+
 /* Rank column is hidden by default.  It is shown only when Booklist is passed */
 th.rank, td.rank {
     display: none;
@@ -134,9 +133,10 @@ thead th {
     position: relative;
     top: 5rem;
     z-index: 1;
+    top: 4.5rem;
 }
 
-$breakpoints: (768px:6.8rem, 576px:6rem);
+$breakpoints: (768px:6.5rem, 576px:6.5rem);
 
 @each $size, $top in $breakpoints {
     @media (min-width: $size) {

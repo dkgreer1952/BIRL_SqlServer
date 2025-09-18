@@ -102,7 +102,7 @@
         </tbody>
     </table>
 </div>
-<div class="offcanvas offcanvas-start" tabindex="-1" id="filterMenu" aria-labelledby="filterMenuLabel">
+<div class="offcanvas offcanvas-start" style="width: 500px;" tabindex="-1" id="filterMenu" aria-labelledby="filterMenuLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="offcanvasExampleLabel">Filters</h5>
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -111,10 +111,10 @@
         <form method="post">
             @{
                 Dictionary<string, string> dFilter = new()
-            {
-            {"GroupId", "0"},
-            {"FilterId", "0"}
-            };
+                        {
+                        {"GroupId", "0"},
+                        {"FilterId", "0"}
+                        };
             }
             <div class="accordion" id="accordionPanelsStayOpen">
                 @foreach (var group in Model.groupsFilters)
@@ -133,20 +133,18 @@
                         </h2>
                         <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
                             <div class="accordion-body">
-                                <div class="filter">
-                                    @foreach (var filter in group.Filters)
+                                @foreach (var filter in group.Filters)
+                                {
+                                    dFilter["FilterId"] = filter.FilterId.ToString();
+                                    @if (Model.chkQueries)
                                     {
-                                        dFilter["FilterId"] = filter.FilterId.ToString();
-                                        @if (Model.chkQueries)
-                                        {
-                                            <button type="submit" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
-                                        }
-                                        else
-                                        {
-                                            <button type="submit" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
-                                        }
+                                        <button type="submit" class="filter" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
                                     }
-                                </div>
+                                    else
+                                    {
+                                        <button type="submit" class="filter" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
+                                    }
+                                }
                             </div>
                         </div>
                     </div>

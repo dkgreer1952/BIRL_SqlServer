@@ -11,6 +11,8 @@
     transform: scale($grow);
 }
 
+$background-color: var(--bs-primary-bg-subtle);
+
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
     --bs-border-color: var(--bs-primary-border-subtle);
@@ -34,11 +36,11 @@
     }
 
     .table {
-        --bs-table-bg: var(--bs-primary-bg-subtle);
+        --bs-table-bg: $background-color;
     }
 
     .modal {
-        --bs-modal-bg: var(--bs-primary-bg-subtle);
+        --bs-modal-bg: $background-color;
     }
 
     .searchButton {
@@ -57,7 +59,7 @@
 
 
     .fixed-headers {
-        background: var(--bs-primary-bg-subtle);
+        background: $background-color;
     }
 
     .tooltip {
@@ -69,13 +71,13 @@
     }
 
     body {
-        background-color: var(--bs-primary-bg-subtle);
+        background-color: $background-color;
     }
     /* Customize the scroll bar */
     ::-webkit-scrollbar {
         /* Track */
         &-track {
-            background: var(--bs-primary-bg-subtle);
+            background: $background-color;
         }
         /* Handle */
         &-thumb {
@@ -159,10 +161,10 @@
         }
         /* Handle */
         &-thumb {
-            background: rgba(#fff, 1);
+            background: rgba(#fff, .8);
             /* Handle on hover */
             &:hover {
-                background-color: rgba(#fff, .8);
+                background-color: rgba(#fff, 1);
             }
         }
     }
@@ -245,7 +247,7 @@ input[type=number].nospinner {
     text-overflow: unset; /* Prevent floating labels from truncating and displaying ellipses */
 }
 
-$floating-label-color:  rgba(var(--bs-body-color-rgb), 0.85); /* Override Bootstrap to make floating labels just a shade darker */
+$floating-label-color: var(--bs-gray-700); /* Override Bootstrap to make floating labels just a shade darker */
 
 .form-floating > .form-select ~ label {
     color: $floating-label-color;

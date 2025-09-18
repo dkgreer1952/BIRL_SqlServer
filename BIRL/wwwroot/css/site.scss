@@ -11,10 +11,10 @@
     transform: scale($grow);
 }
 
-$background-color: var(--bs-primary-bg-subtle);
 
 /* Non-dark theme styles (Could be other than light, i.e. custom) */
 [data-bs-theme]:not([data-bs-theme=dark]) {
+    $background-color: var(--bs-primary-bg-subtle);
     --bs-border-color: var(--bs-primary-border-subtle);
 
     .dropdown-menu {
@@ -36,11 +36,11 @@ $background-color: var(--bs-primary-bg-subtle);
     }
 
     .table {
-        --bs-table-bg: $background-color;
+        --bs-table-bg: #{$background-color};
     }
 
     .modal {
-        --bs-modal-bg: $background-color;
+        --bs-modal-bg: #{$background-color};
     }
 
     .searchButton {
@@ -59,7 +59,7 @@ $background-color: var(--bs-primary-bg-subtle);
 
 
     .fixed-headers {
-        background: $background-color;
+        background: #{$background-color};
     }
 
     .tooltip {
@@ -71,13 +71,13 @@ $background-color: var(--bs-primary-bg-subtle);
     }
 
     body {
-        background-color: $background-color;
+        background-color: #{$background-color};
     }
     /* Customize the scroll bar */
     ::-webkit-scrollbar {
         /* Track */
         &-track {
-            background: $background-color;
+            background: #{$background-color};
         }
         /* Handle */
         &-thumb {
@@ -250,14 +250,14 @@ input[type=number].nospinner {
 $floating-label-color: var(--bs-gray-700); /* Override Bootstrap to make floating labels just a shade darker */
 
 .form-floating > .form-select ~ label {
-    color: $floating-label-color;
+    color: #{$floating-label-color};
 }
 
 .form-floating > .form-control {
     &:focus ~ label,
     &:not(:placeholder-shown) ~ label,
     &-plaintext ~ label {
-        color: $floating-label-color; 
+        color: #{$floating-label-color}; 
     }
 }
 

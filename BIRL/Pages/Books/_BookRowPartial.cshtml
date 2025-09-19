@@ -83,6 +83,10 @@
         <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.List.Rank</a>
     </td>
 }
+else
+{
+    <td class="hide-xxl"></td>
+}
 @{
     dBook["BookID"] = Model.Bookid.ToString();
     dBook["AuthorID"] = "";

@@ -334,7 +334,7 @@ public partial class BooksModel : BasePageModel
         public const string Title = "Title";
         public const string Author = "Author";
         public const string Genre = "Genre";
-        public const string FirstPublished = "Published";
+        public const string FirstPublished = "First Published";
         public const string Acquired = "Acquired";
         public const string Comments = "Comments";
         public const string Description = "Description";
@@ -1239,8 +1239,20 @@ public partial class BooksModel : BasePageModel
     }
     public IActionResult OnPost()
     {
+        //Here if performing a search.  Reset any existing routing.
+
         //Employ PRG pattern to avoid form resubmit on refresh
-        return RedirectToPage($"/Books/Index", new { Search, SearchIn });
+        //https://en.wikipedia.org/wiki/Post/Redirect/Get
+        return RedirectToPage($"/Books/Index", new
+        {
+            OwnerId = DataOwner,
+            AuthorID = (int?)null,
+            Genreid = (int?)null,
+            Listid = (int?)null,
+            YearAcquired = (int?)null,
+            Search,
+            SearchIn
+        });
     }
     public IActionResult OnGetColumnCounts(string owner, string search, string searchIn)
     {
@@ -1267,7 +1279,7 @@ public partial class BooksModel : BasePageModel
 
         return new JsonResult(columnCounts);
     }
-    public PartialViewResult OnGetBookRowPartial(int id, string owner, bool bDescriptions, bool isSearch)
+    public PartialViewResult OnGetBookRowPartial(int id, string owner, bool bDescriptions)
     {
         if (_context.BirlTitlesAndAuthors
             .Where(b => b.OwnerId == owner && b.BookId == id).FirstOrDefault() is BirlTitlesAndAuthor theBook)
@@ -1294,7 +1306,7 @@ public partial class BooksModel : BasePageModel
             book.Authors = qryAuthorsAndBooks.ToList();
             book.Genres = qryGenresAndBooks.ToList();
 
-            if (!isSearch && Listid != 0)
+            if (Listid != 0)
             {
                 var qryListsAndBooks = _context.BooksListsLinks.AsNoTracking()
                                        .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid)

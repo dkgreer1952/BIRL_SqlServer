@@ -1,0 +1,76 @@
+﻿.authors-container {
+    --thewidth: 70em;
+    max-width: var(--thewidth);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fixed-headers {
+    max-width: var(--thewidth);
+}
+
+.scroll-area {
+    position: relative;
+    top: 5rem;
+    z-index: 1;
+}
+
+@media (min-width: 576px) {
+    .scroll-area {
+        top: 4.8rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .scroll-area {
+        top: 5.1rem;
+    }
+}
+
+.authors {
+    width: 100%;
+    table-layout: fixed;
+
+    th {
+        border-bottom: solid 2px;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 5%;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 20%;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        width: 8%;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 8%;
+    }
+
+    td:nth-child(5), th:nth-child(5) {
+        width: 48%;
+    }
+
+    td:nth-child(5) {
+        white-space: pre-line;
+    }
+
+    td:nth-child(6), th:nth-child(6) {
+        width: 8%;
+        text-align: right;
+    }
+
+    td:nth-child(7), th:nth-child(7) {
+        width: 3%;
+        text-align: right;
+    }
+}
+
+#numauthors:after {
+    content: " Authors";
+}

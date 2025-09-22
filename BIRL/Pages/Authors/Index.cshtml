@@ -5,90 +5,12 @@
     ViewData["Title"] = "Authors";
 }
 @section styles {
-    <style>
-
-        .authors-container {
-            --thewidth: 70em;
-            max-width: var(--thewidth);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .fixed-headers {
-            max-width: var(--thewidth);
-        }
-
-        .scroll-area {
-            position: relative;
-            top: 5rem;
-            z-index: 1;
-        }
-
-        @@media (min-width: 576px) {
-            .scroll-area {
-                top: 4.8rem;
-            }
-        }
-
-        @@media (min-width: 768px) {
-            .scroll-area {
-                top: 5.1rem;
-            }
-        }
-
-        .authors {
-            width: 100%;
-            table-layout: fixed;
-        }
-
-            .authors th {
-                border-bottom: solid 2px;
-            }
-
-                .authors td:nth-child(1), .authors th:nth-child(1) {
-                    width: 5%;
-                }
-
-                .authors td:nth-child(2), .authors th:nth-child(2) {
-                    width: 20%;
-                }
-
-                .authors td:nth-child(3), .authors th:nth-child(3) {
-                    width: 8%;
-                }
-
-                .authors td:nth-child(4), .authors th:nth-child(4) {
-                    width: 8%;
-                }
-
-                .authors td:nth-child(5), .authors th:nth-child(5) {
-                    width: 48%;
-                }
-
-            .authors td:nth-child(5) {
-                white-space: pre-line;
-            }
-
-            .authors td:nth-child(6), .authors th:nth-child(6) {
-                width: 8%;
-                text-align: right;
-            }
-
-            .authors td:nth-child(7), .authors th:nth-child(7) {
-                width: 3%;
-                text-align: right;
-            }
-
-        #tbl .btn-primary {
-            color: var(--bs-btn-color);
-        }
-
-        #numauthors:after {
-            content: " Authors";
-        }
-
-    </style>
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/authors_index.css" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/authors_index.min.css" asp-append-version="true" />
+    </environment>
 }
 
 <div class="d-none">

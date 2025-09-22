@@ -10,5 +10,9 @@
   {
     "outputFile": "wwwroot/css/books_addedit.css",
     "inputFile": "wwwroot/css/books_addedit.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/authors_index.css",
+    "inputFile": "wwwroot/css/authors_index.scss"
   }
 ]

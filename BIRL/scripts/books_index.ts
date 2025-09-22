@@ -62,9 +62,6 @@ const appendAlert = (message: string, type: string) => {
 function Initialize() {
     ActivateTooltips()
 
-    const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
-    btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
-
     const btnSql = document.getElementById('btnSql')
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 

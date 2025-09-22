@@ -16,9 +16,6 @@ authorFilterEl.onchange = () => {
     form.submit()
 }
 
-const btnSearchIn = document.querySelectorAll('button.dropdown-item:not(button.btn-theme)') as NodeListOf<HTMLButtonElement>
-btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
-
 document.getElementById('tblAuthors').onclick = (evt) => {
     const btn = (evt.target as HTMLElement).closest(`button[data-author]`) as HTMLButtonElement;
 

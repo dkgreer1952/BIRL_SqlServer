@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{authorFilter?}"
 @using System.Text;
 @model BIRL.Pages.Authors.AuthorsModel
 @{
@@ -104,7 +104,6 @@
     <div class="fixed-headers">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
-            <input type="checkbox" class="d-none" asp-for="IsSearch" aria-label="Fetch all authors" />
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner";
             }
@@ -162,7 +161,6 @@
                     var d1 = new Dictionary<string, string>
                 {
                 {"sortOrder", ""},
-                {"IsSearch", Model.IsSearch.ToString()},
                 {"authorFilter", Model.authorFilter.ToString()},
                 {"MinBooks", Model.MinBooks.ToString()},
                 {"MaxBooks", Model.MaxBooks.ToString()},

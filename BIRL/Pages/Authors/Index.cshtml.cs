@@ -1,7 +1,6 @@
 using BIRL.Pages.Reports;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
-using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
@@ -68,9 +67,6 @@ public partial class AuthorsModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public bool IsSearch { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public AuthorFilterType authorFilter { get; set; }
@@ -157,8 +153,6 @@ public partial class AuthorsModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            IsSearch = true;
-
             IQueryable<AuthorItem> qryIds()
             {
                 string[] arIds = Search.Split(separators, StringSplitOptions.TrimEntries);
@@ -258,7 +252,7 @@ public partial class AuthorsModel : BasePageModel
 
         //End sorting
 
-        Stopwatch stopWatch;
+        bool IsSearch = authorFilter != AuthorFilterType.All || MaxBooks.HasValue || MinBooks.HasValue || !string.IsNullOrEmpty(Search);
 
         if (authorFilter == AuthorFilterType.References)
         {
@@ -268,10 +262,8 @@ public partial class AuthorsModel : BasePageModel
             * then filter the List using a regular expression.
             */
 
-            stopWatch = Stopwatch.StartNew();
             var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
             .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
-            stopWatch.Stop();
             authors = [.. AuthorList];
         }
         else
@@ -279,27 +271,20 @@ public partial class AuthorsModel : BasePageModel
 
             if (authorFilter == AuthorFilterType.NoDescription)
             {
-                IsSearch = true;
                 qryAuthors = qryAuthors.Where(a => string.IsNullOrEmpty(a.Description));
             }
 
-            if (IsSearch) //Search requested
-            {
-                stopWatch = Stopwatch.StartNew();
-                authors = await qryAuthors.AsNoTracking().ToArrayAsync();
-                stopWatch.Stop();
-            }
-            else //Initial get. Cap the records fetched.
-            {
-                int? MaxAuthors = _options.MaxAuthors;
+            int? MaxAuthors = _options.MaxAuthors;
 
-                stopWatch = Stopwatch.StartNew();
-                authors = MaxAuthors.HasValue ? await qryAuthors.AsNoTracking().Take(MaxAuthors.Value).ToArrayAsync() : await qryAuthors.AsNoTracking().ToArrayAsync();
-                stopWatch.Stop();
+            if (IsSearch || !MaxAuthors.HasValue)
+            {
+                authors = await qryAuthors.AsNoTracking().ToArrayAsync();
+            }
+            else //Not a search, and max records fetch specified
+            {
+                authors = await qryAuthors.AsNoTracking().Take(MaxAuthors.Value).ToArrayAsync();
             }
         }
-
-        _logger.LogInformation("OnGet Authors:\n{sql}\nExecution time: {elapsed} ms", qryAuthors.ToQueryString(), stopWatch.ElapsedMilliseconds);
 
         NumAuthors = authors.Length;
 
@@ -358,21 +343,25 @@ public partial class AuthorsModel : BasePageModel
 
         return Partial("_AuthorRowPartial", qryAuthor.AsNoTracking().FirstOrDefault());
     }
-    public async Task<IActionResult> OnPostAsync()
+    public IActionResult OnPost()
     {
-        IsSearch = false;
-
         if (MinBooks.HasValue && MaxBooks.HasValue && MaxBooks < MinBooks)
         {
             ModelState.AddModelError("MaxBooks", "Max must be >= Min books");
             return Page();
         }
-        return await OnGetAsync();
+
+        return RedirectToPage($"/Authors/Index", new
+        {
+            authorFilter,
+            MinBooks,
+            MaxBooks,
+            Search,
+            SearchIn
+        });
     }
     public async Task<IActionResult> OnPostExportAsync()
     {
-        IsSearch = false;
-
         //Build and return an Excel spreadsheet
 
         if (DataOwner.Equals("All"))

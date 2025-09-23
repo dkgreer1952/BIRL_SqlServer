@@ -11,9 +11,7 @@ const
     listsBody = (document.getElementById('tblBookList') as HTMLTableElement).tBodies[0],
     btnClear = getElementById('btnClear') as HTMLButtonElement,
     clearText = 'Clear Filter',
-    confirm = 'Confirm: Clear Filter?',
-    jsontype = 'application/json',
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
+    confirm = 'Confirm: Clear Filter?';
 
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
 
@@ -109,13 +107,7 @@ function ShowBookLists(bookid: number) {
 
     //Fetch the lists for this book
     const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${getCookie('BIRL_DataOwner')}`;
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        },
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status)))
+    fetch(url).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status)))
         .then((html) => {
             listsBody.innerHTML = html;
             GetModal(modalLists).show()

@@ -194,6 +194,7 @@ $breakpoints: (768px:6.5rem, 576px:6.5rem);
 
 [data-show-lists] {
     color: inherit;
+    border: none;
 
     &:hover {
         color: var(--bs-link-hover-color);

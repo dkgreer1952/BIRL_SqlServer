@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, FetchError, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, ColumnCounts, getElementById, FetchError, parseBool } from 'globals';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -8,8 +8,8 @@ const
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
     modalLists = document.getElementById('modalLists'),
     modalListsTitle = modalLists.querySelector('*.modal-title'),
-    listsBody = (document.getElementById('tblBookList') as HTMLTableElement).tBodies[0],
-    btnClear = getElementById('btnClear') as HTMLButtonElement,
+    listsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
+    btnClear = getElementById<HTMLButtonElement>('btnClear'),
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?';
 
@@ -110,8 +110,8 @@ function ShowBookLists(bookid: number) {
     fetch(url).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status)))
         .then((html) => {
             listsBody.innerHTML = html;
-            GetModal(modalLists).show()
             listsBody.scrollTo(0, 0);
+            GetModal(modalLists).show()
         }).catch((error) => {
             console.error(error);
             alert(error);
@@ -307,12 +307,13 @@ function UpdateColumnCounts(owner: string) {
         fetch(url)
             .then(response => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
             ).then((data) => {
-                document.getElementById("numHardcover").textContent = data.numHardcover
-                document.getElementById("numPaperback").textContent = data.numPaperback
-                document.getElementById("numKindle").textContent = data.numKindle
-                document.getElementById("numNook").textContent = data.numNook
-                document.getElementById("numAcquired").textContent = data.numAcquired
-                document.getElementById("numRead").textContent = data.numRead
+                const counts = data as ColumnCounts;
+                document.getElementById("numHardcover").textContent = counts.numHardcover.toString()
+                document.getElementById("numPaperback").textContent = counts.numPaperback.toString()
+                document.getElementById("numKindle").textContent = counts.numKindle.toString()
+                document.getElementById("numNook").textContent = counts.numNook.toString()
+                document.getElementById("numAcquired").textContent = counts.numAcquired.toString()
+                document.getElementById("numRead").textContent = counts.numRead.toString()
 
                 countEls.forEach(span => {
                     span.classList.remove('invisible');

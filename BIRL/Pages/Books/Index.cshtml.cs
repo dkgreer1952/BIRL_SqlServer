@@ -313,6 +313,7 @@ internal static class SortDir
     public static readonly string Desc = "DESC";
 }
 
+//Manually synchronize this class with the ColumnCounts class in globals.ts
 public class ColumnCounts
 {
     public bool ShowColumnCounts { get; set; }

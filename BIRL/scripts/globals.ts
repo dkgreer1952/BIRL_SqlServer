@@ -82,7 +82,27 @@ class ConfigMessage {
     }
 }
 
-//Manually synchronize with Author class in BaseBooksPageModel.cs
+//Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
+class ColumnCounts {
+    showColumnCounts: boolean
+    numHardcover: number
+    numPaperback: number
+    numKindle: number
+    numNook: number
+    numAcquired: number
+    numRead: number
+    constructor(showColumnCounts: boolean, numHardcover: number, numPaperback: number, numKindle: number, numNook: number, numAcquired: number, numRead: number) {
+        this.showColumnCounts = showColumnCounts;
+        this.numHardcover = numHardcover;
+        this.numPaperback = numPaperback;
+        this.numKindle = numKindle;
+        this.numNook = numNook;
+        this.numAcquired = numAcquired;
+        this.numRead = numRead;
+    }
+}
+
+//Manually synchronize with Author class in Books.BaseBooksPageModel.cs
 class Author {
     id: number
     name: string
@@ -111,4 +131,4 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, Author, dataItems, configItems, dataActions, getElementById, FetchError, setCookie, parseBool }
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, ColumnCounts, Author, dataItems, configItems, dataActions, getElementById, FetchError, setCookie, parseBool }

@@ -414,3 +414,7 @@ FodyWeavers.xsd
 /BIRL/wwwroot/css/books_addedit.min.css
 /BIRL/wwwroot/css/authors_index.css
 /BIRL/wwwroot/css/authors_index.min.css
+/BIRL/wwwroot/css/booklists_index.css
+/BIRL/wwwroot/css/booklists_index.min.css
+/BIRL/wwwroot/css/genres_index.css
+/BIRL/wwwroot/css/genres_index.min.css

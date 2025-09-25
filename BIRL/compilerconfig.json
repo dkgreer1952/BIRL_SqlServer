@@ -22,5 +22,9 @@
   {
     "outputFile": "wwwroot/css/genres_index.css",
     "inputFile": "wwwroot/css/genres_index.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/booksandlists.css",
+    "inputFile": "wwwroot/css/booksandlists.scss"
   }
 ]

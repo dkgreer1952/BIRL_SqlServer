@@ -1,0 +1,112 @@
+﻿.books-lists-container {
+    --thewidth: 85em;
+    max-width: var(--thewidth);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fixed-headers {
+    max-width: var(--thewidth);
+}
+
+.scroll-area {
+    position: relative;
+    top: 6.5rem;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .scroll-area {
+        top: 7.5rem;
+    }
+}
+
+.books-lists {
+    width: 100%;
+    table-layout: fixed;
+
+    th {
+        border-bottom: solid 2px;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 2%;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 5%;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 5%;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        width: 5%;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 4%;
+    }
+
+    td:nth-child(5), th:nth-child(5) {
+        width: 4%;
+    }
+
+    td:nth-child(6), th:nth-child(6) {
+        width: 12%;
+    }
+}
+
+.list-table {
+    td:nth-child(1), th:nth-child(1) {
+        width: 8em;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 8em;
+        text-align: center;
+    }
+
+    td:nth-child(3), th:nth-child(4) {
+        width: 8em;
+        text-align: center;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 5em;
+        text-align: right;
+    }
+}
+
+
+[data-bs-theme]:not([data-bs-theme=dark]) .old-list {
+    background-color: lightyellow;
+}
+
+[data-bs-theme=dark] .old-list {
+    background-color: var(--bs-dark-bg-subtle);
+}
+
+.old-list {
+    display: none;
+}
+
+.menu {
+    width: 100%;
+    table-layout: fixed;
+
+    td:nth-child(1), td:nth-child(2), td:nth-child(3) {
+        width: 30%;
+    }
+
+    td:nth-child(2) {
+        text-align: center;
+    }
+
+    td:nth-child(3) {
+        text-align: right;
+    }
+}
+

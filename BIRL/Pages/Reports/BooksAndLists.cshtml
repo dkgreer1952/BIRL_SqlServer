@@ -6,119 +6,12 @@
 }
 <partial name="_BasePagePartial" />
 @section styles {
-    <style>
-        .books-lists-container {
-            --thewidth: 85em;
-            max-width: var(--thewidth);
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .fixed-headers {
-            max-width: var(--thewidth);
-        }
-
-        .scroll-area {
-            position: relative;
-            top: 6.5rem;
-            z-index: 1;
-        }
-
-        @@media (min-width: 576px) {
-            .scroll-area {
-                top: 6.5rem;
-            }
-        }
-
-        @@media (min-width: 768px) {
-            .scroll-area {
-                top: 8rem;
-            }
-        }
-
-        .books-lists {
-            width: 100%;
-            table-layout: fixed;
-        }
-
-            .books-lists th {
-                border-bottom: solid 2px;
-            }
-
-                .books-lists td:nth-child(1), .books-lists th:nth-child(1) {
-                    width: 2%;
-                }
-
-                .books-lists td:nth-child(2), .books-lists th:nth-child(2) {
-                    width: 5%;
-                }
-
-                .books-lists td:nth-child(3), .books-lists th:nth-child(3) {
-                    width: 5%;
-                }
-
-                .books-lists td:nth-child(4), .books-lists th:nth-child(4) {
-                    width: 4%;
-                }
-
-                .books-lists td:nth-child(5), .books-lists th:nth-child(5) {
-                    width: 4%;
-                }
-
-                .books-lists td:nth-child(6), .books-lists th:nth-child(6) {
-                    width: 12%;
-                }
-
-        .list-table td:nth-child(1), .list-table th:nth-child(1) {
-            width: 8em;
-        }
-
-        .list-table td:nth-child(2), .list-table th:nth-child(2) {
-            width: 8em;
-            text-align: center;
-        }
-
-        .list-table td:nth-child(3), .list-table th:nth-child(4) {
-            width: 8em;
-            text-align: center;
-        }
-
-        .list-table td:nth-child(4), .list-table th:nth-child(4) {
-            width: 5em;
-            text-align: right;
-        }
-
-        [data-bs-theme]:not([data-bs-theme=dark]) .old-list {
-            background-color: lightyellow;
-        }
-
-        [data-bs-theme=dark] .old-list {
-            background-color: var(--bs-dark-bg-subtle);
-        }
-
-        .old-list {
-            display: none;
-        }
-
-        .menu {
-            width: 100%;
-            table-layout: fixed;
-        }
-
-            .menu td:nth-child(1), td:nth-child(2), td:nth-child(3) {
-                width: 30%;
-            }
-
-            .menu td:nth-child(2) {
-                text-align: center;
-            }
-
-            .menu td:nth-child(3) {
-                text-align: right;
-            }
-
-    </style>
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/booksandlists.css" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/booksandlists.min.css" asp-append-version="true" />
+    </environment>
 }
 <div class="books-lists-container">
     <div class="fixed-headers">

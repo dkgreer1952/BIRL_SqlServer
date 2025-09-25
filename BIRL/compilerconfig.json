@@ -14,5 +14,13 @@
   {
     "outputFile": "wwwroot/css/authors_index.css",
     "inputFile": "wwwroot/css/authors_index.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/booklists_index.css",
+    "inputFile": "wwwroot/css/booklists_index.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/genres_index.css",
+    "inputFile": "wwwroot/css/genres_index.scss"
   }
 ]

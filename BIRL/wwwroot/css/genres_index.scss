@@ -1,0 +1,48 @@
+﻿.genre-container {
+    --thewidth: 35em;
+    width: 100%;
+    max-width: var(--thewidth);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fixed-headers {
+    max-width: var(--thewidth);
+}
+
+.genre-table {
+    width: 100%;
+    table-layout: fixed;
+
+    th {
+        border-bottom: solid 2px;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 10%;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 60%;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        width: 20%;
+        text-align: right;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 5%;
+        text-align: right;
+    }
+}
+
+.scroll-area {
+    position: relative;
+    top: 4.2rem;
+    z-index: 1;
+}
+
+#numgenres:after {
+    content: " Genres";
+}

@@ -1,0 +1,62 @@
+﻿.booklist-container {
+    --thewidth: 70em;
+    width: 100%;
+    max-width: var(--thewidth);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fixed-headers {
+    max-width: var(--thewidth);
+}
+
+.booklist {
+    width: 100%;
+    table-layout: fixed;
+
+    th {
+        border-bottom: solid 2px;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 6%;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 15%;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        width: 40%;
+    }
+
+    td:nth-child(4), th:nth-child(4) {
+        width: 15%;
+        text-align: center;
+    }
+
+    td:nth-child(5), th:nth-child(5) {
+        width: 15%;
+        text-align: center;
+    }
+
+    td:nth-child(6), th:nth-child(6) {
+        width: 12%;
+        text-align: right;
+    }
+
+    td:nth-child(7), th:nth-child(7) {
+        width: 5%;
+        text-align: right;
+    }
+}
+
+.scroll-area {
+    position: relative;
+    top: 4.2rem;
+    z-index: 1;
+}
+
+#numlists:after {
+    content: " Book Lists";
+}

@@ -15,14 +15,14 @@
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
         <input type="checkbox" asp-for=chkDescriptions hidden />
-        <table class="w-100  fs-5">
+        <table class="w-100">
             <tr>
                 <td class="text-nowrap" style="width: 8%">
                     <a asp-page="./Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span></a>
                     <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
                     <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" title="Select filter" aria-controls="filterMenu"><i class="fa-solid fa-filter"></i></button>
                 </td>
-                <td class="text-center text-nowrap" style="width: 40%">
+                <td class="text-center text-nowrap fs-5" style="width: 40%">
                     @if (!string.IsNullOrEmpty(Model.FilterDescription))
                     {
                         <span class="badge text-bg-info rounded-pill mt-1 d-inline-block text-truncate" style="max-width:99%;">@Model.FilterDescription</span>
@@ -43,7 +43,7 @@
                 <td class="text-nowrap hide-sm">
                     <div class="input-group input-group-sm flex-nowrap my-1">
                         @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
-                        <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control" aria-label="Search criteria" /><input type="hidden" />
+                        <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />
                         <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
                             <i class="fa-solid fa-search"></i>
                         </button>

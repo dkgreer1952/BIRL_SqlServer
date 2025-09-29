@@ -200,3 +200,32 @@ $breakpoints: (768px:6.5rem, 576px:6.5rem);
         color: var(--bs-link-hover-color);
     }
 }
+
+#tblHeading {
+    width: 100%;
+
+    @media(min-width: 766px) {
+        table-layout: fixed;
+    }
+
+    td {
+
+        &:nth-child(1) {
+            width: 250px;
+        }
+
+        &:nth-child(2) {
+            width: 40%;
+            text-align: center;
+        }
+
+        &:nth-child(3) {
+            width: 150px;
+        }
+
+        &:nth-child(4) {
+            width: 30%;
+            text-align: right;
+        }
+    }
+}

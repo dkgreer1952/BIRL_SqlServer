@@ -18,8 +18,8 @@
         <table id="tblHeading">
             <tr>
                 <td class="text-nowrap">
-                    <a asp-page="./Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-book-medical"></i><span class="ms-1">Add Book</span></a>
-                    <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-user-plus"></i><span class="ms-1">Add Author</span></a>
+                    <a asp-page="./Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span></a>
+                    <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
                     <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" title="Select filter" aria-controls="filterMenu"><i class="fa-solid fa-filter"></i></button>
                 </td>
                 <td>
@@ -38,7 +38,7 @@
                     }
                     <span asp-validation-for="Search" class="text-start"></span>
                 </td>
-                <td class="hide-md">
+                <td class="hide-sm">
                     <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks</span>
                 </td>
                 <td class="hide-sm">

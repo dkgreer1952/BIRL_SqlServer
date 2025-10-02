@@ -26,5 +26,9 @@
   {
     "outputFile": "wwwroot/css/booksandlists.css",
     "inputFile": "wwwroot/css/booksandlists.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/booksbylists.css",
+    "inputFile": "wwwroot/css/booksbylists.scss"
   }
 ]

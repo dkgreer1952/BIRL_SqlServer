@@ -2,6 +2,7 @@
     Book Inventory and Reading List (BIRL) stylesheet
     Author: Keith Greer
 */
+@import "breakpoints";
 
 @mixin scale($grow) {
     -o-transform: scale($grow);
@@ -302,7 +303,7 @@ html {
     min-height: 100%;
 }
 
-@media (min-width: 768px) {
+@include media-breakpoint-up(md) {
     html {
         font-size: 14px;
         position: relative;
@@ -393,6 +394,9 @@ span.link-span {
     }
 }
 
+.form-check-input[type=checkbox] {
+    @include scale(1.5);
+}
 
 $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
 
@@ -405,10 +409,8 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
     }
 }
 
-$breakpoints: ("xxl":1399.98px, "xl":1199.98px, "lg":991.98px, "md": 767.98px, "sm": 575.98px);
-
-@each $size, $bp in $breakpoints {
-    @media (max-width: $bp) {
+@each $size, $bp in $grid-breakpoints {
+    @include media-breakpoint-down($size) {
         .hide-#{$size} {
             display: none;
             width: 0;
@@ -418,7 +420,6 @@ $breakpoints: ("xxl":1399.98px, "xl":1199.98px, "lg":991.98px, "md": 767.98px, "
         }
     }
 }
-
 
 /* Ascending / Descending indicators */
 
@@ -494,7 +495,7 @@ table caption {
     }
 }
 
-@media (min-width: 768px) {
+@include media-breakpoint-up(md) {
     .fixed-headers {
         top: 3.2rem;
     }
@@ -535,7 +536,7 @@ table caption {
     }
 }
 
-@media (min-width: 768px) {
+@include media-breakpoint-up(md) {
     .ExcelButton {
         height: 32px;
     }

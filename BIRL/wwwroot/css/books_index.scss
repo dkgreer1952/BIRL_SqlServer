@@ -1,4 +1,6 @@
-﻿[data-bs-theme]:not([data-bs-theme=dark]) .offcanvas {
+﻿@import "breakpoints";
+
+[data-bs-theme]:not([data-bs-theme=dark]) .offcanvas {
     --bs-offcanvas-bg: var(--bs-primary-border-subtle);
 }
 
@@ -134,15 +136,9 @@ thead th {
     top: 5rem;
     z-index: 1;
     top: 4.5rem;
-}
 
-$breakpoints: (768px:6.5rem, 576px:6.5rem);
-
-@each $size, $top in $breakpoints {
-    @media (min-width: $size) {
-        .scroll-area {
-            top: $top;
-        }
+    @include media-breakpoint-up(sm) {
+        top: 6.5rem;
     }
 }
 
@@ -209,7 +205,7 @@ $breakpoints: (768px:6.5rem, 576px:6.5rem);
         &:nth-child(1) {
             width: 100px;
 
-            @media(min-width: 768px) {
+            @include media-breakpoint-up(md) {
                 width: 250px;
             }
         }

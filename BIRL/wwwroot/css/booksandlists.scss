@@ -1,4 +1,6 @@
-﻿.books-lists-container {
+﻿@import "breakpoints";
+
+.books-lists-container {
     --thewidth: 85em;
     max-width: var(--thewidth);
     width: 100%;
@@ -14,10 +16,8 @@
     position: relative;
     top: 6.5rem;
     z-index: 1;
-}
 
-@media (min-width: 768px) {
-    .scroll-area {
+    @include media-breakpoint-up(md) {
         top: 7.5rem;
     }
 }

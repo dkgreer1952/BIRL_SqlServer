@@ -1,4 +1,6 @@
-﻿.authors-container {
+﻿@import "breakpoints";
+
+.authors-container {
     --thewidth: 70em;
     max-width: var(--thewidth);
     width: 100%;
@@ -14,16 +16,12 @@
     position: relative;
     top: 5rem;
     z-index: 1;
-}
 
-@media (min-width: 576px) {
-    .scroll-area {
+    @include media-breakpoint-up(sm) {
         top: 4.8rem;
     }
-}
 
-@media (min-width: 768px) {
-    .scroll-area {
+    @include media-breakpoint-up(md) {
         top: 5.1rem;
     }
 }

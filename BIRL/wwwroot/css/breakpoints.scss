@@ -1,17 +1,17 @@
-﻿$grid-breakpoints: ( xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px );
+﻿$breakpoints: ( xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px );
 
-@function breakpoint-min($name, $breakpoints: $grid-breakpoints) {
+@function breakpoint-min($name) {
     $min: map-get($breakpoints, $name);
-    @return if($min != 0, $min, null);
+    @return if($min and $min > 0, $min, null);
 }
 
-@function breakpoint-max($name, $breakpoints: $grid-breakpoints) {
+@function breakpoint-max($name) {
     $max: map-get($breakpoints, $name);
     @return if($max and $max > 0, $max - .02, null);
 }
 
-@mixin media-breakpoint-up($name, $breakpoints: $grid-breakpoints) {
-    $min: breakpoint-min($name, $breakpoints);
+@mixin media-breakpoint-up($name) {
+    $min: breakpoint-min($name);
 
     @if $min {
         @media (min-width: $min) {
@@ -23,8 +23,8 @@
     }
 }
 
-@mixin media-breakpoint-down($name, $breakpoints: $grid-breakpoints) {
-    $max: breakpoint-max($name, $breakpoints);
+@mixin media-breakpoint-down($name) {
+    $max: breakpoint-max($name);
 
     @if $max {
         @media (max-width: $max) {

@@ -24,7 +24,12 @@
 </td>
 <td class="hide-sm">@Model.Born</td>
 <td class="hide-sm">@Model.Died</td>
-<td class="hide-md"><div>@Model.Description</div></td>
+<td class="hide-md">
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <div>@Model.Description</div>
+    }
+</td>
 <td>
     <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@Model.NumBooks</a>
 </td>

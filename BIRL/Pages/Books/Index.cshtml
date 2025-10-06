@@ -25,16 +25,16 @@
                 <td>
                     @if (!string.IsNullOrEmpty(Model.FilterDescription))
                     {
-                        <h5 class="d-inline-block text-truncate" style="max-width:99%;">@Model.FilterDescription</h5>
+                        <h5>@Model.FilterDescription</h5>
                     }
                     else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
                     {
-                        <h5 class="d-inline-block text-truncate" style="max-width:99%;">@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
+                        <h5>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
                     }
                     else
                     @* No Filter. FilterName defaults to "None" in IOptionsValues *@
                     {
-                        <h5 class="d-inline-block text-truncate" style="max-width:99%;">@Model.CurrentFilter.FilterName</h5>
+                        <h5>@Model.CurrentFilter.FilterName</h5>
                     }
                     <span asp-validation-for="Search" class="text-start"></span>
                 </td>

@@ -13,8 +13,7 @@
 }
 
 
-/* Non-dark theme styles (Could be other than light, i.e. custom) */
-[data-bs-theme]:not([data-bs-theme=dark]) {
+[data-bs-theme=light] {
     $background-color: var(--bs-primary-bg-subtle);
     --bs-border-color: var(--bs-primary-border-subtle);
 
@@ -66,7 +65,8 @@
     .tooltip {
         --bs-tooltip-bg: var(--bs-primary);
     }
-    /* Override browser auto-fill colors */
+
+    // Override browser auto-fill colors
     input:-webkit-autofill {
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
     }
@@ -74,22 +74,23 @@
     body {
         background-color: #{$background-color};
     }
-    /* Customize the scroll bar */
+    // Customize the scroll bar
     ::-webkit-scrollbar {
-        /* Track */
+        // Track
         &-track {
             background: #{$background-color};
         }
-        /* Handle */
+        // Handle
         &-thumb {
             background: rgba(var(--bs-primary-rgb), .8);
-            /* Handle on hover */
+            // Handle on hover
             &:hover {
                 background-color: rgba(var(--bs-primary-rgb), 1);
             }
         }
     }
-    /* End custom scroll bar styles*/
+    // End custom scroll bar styles
+
     tbody::-webkit-resizer {
         background-color: rgba(var(--bs-primary-rgb), .8);
     }
@@ -155,15 +156,14 @@
     }
 
     ::-webkit-scrollbar {
-        /* Track */
+        // Track
         &-track {
-            box-shadow: inset 0 0 5px grey;
-            border-radius: 10px;
+            background: var(--bs-body-bg);
         }
-        /* Handle */
+        // Handle
         &-thumb {
             background: rgba(#fff, .8);
-            /* Handle on hover */
+            // Handle on hover
             &:hover {
                 background-color: rgba(#fff, 1);
             }
@@ -181,25 +181,22 @@
     --bs-badge-font-size: 1em;
 }
 
-/* Customize the scroll bar */
-/* width */
 ::-webkit-scrollbar {
     width: 20px;
-    /* Track */
+    // Track
     &-track {
         box-shadow: inset 0 0 5px grey;
         border-radius: 10px;
     }
-    /* Handle */
+    // Handle
     &-thumb {
         border-radius: 10px;
-        /* Handle on hover */
+        // Handle on hover
         &:hover {
             cursor: ns-resize
         }
     }
 }
-/* End custom scroll bar styles*/
 
 ::-webkit-resizer {
     background-image: url(../images/grip-lines.svg);
@@ -207,7 +204,7 @@
     background-repeat: no-repeat;
 }
 
-/* Field validation styles */
+// Field validation styles
 .field-validation-error {
     color: red;
     font-weight: bold;
@@ -232,29 +229,28 @@
 .validation-summary-valid span {
     display: none;
 }
-/* End validation styles */
+// End validation styles
 
 .vr {
     background-color: var(--bs-navbar-color);
     opacity: 1;
 }
-
-/* Remove the up/down spinner buttons from number inputs */
+// Remove the up/down spinner buttons from number inputs
 input[type=number].nospinner {
-    -moz-appearance: textfield; /* Firefox */
+    -moz-appearance: textfield; // Firefox
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
-        -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
+        -webkit-appearance: none; // Chrome, Safari, Edge, Opera
         margin: 0;
     }
 }
-/* End spinner customization */
+// End spinner customization
 
 .form-floating > .form-label {
-    text-overflow: unset; /* Prevent floating labels from truncating and displaying ellipses */
+    text-overflow: unset; // Prevent floating labels from truncating and displaying ellipses
 }
 
-$floating-label-color: var(--bs-gray-700); /* Override Bootstrap to make floating labels just a shade darker */
+$floating-label-color: var(--bs-gray-700); // Override Bootstrap to make floating labels just a shade darker
 
 .form-floating > .form-select ~ label {
     color: #{$floating-label-color};
@@ -267,8 +263,7 @@ $floating-label-color: var(--bs-gray-700); /* Override Bootstrap to make floatin
         color: #{$floating-label-color};
     }
 }
-
-/* This is to ensure proper rendering of Font Awesome icons */
+// This is to ensure proper rendering of Font Awesome icons
 
 .icon {
     width: 1em;
@@ -314,8 +309,7 @@ html {
         font-size: 12px;
     }
 }
-
-/*Override bootstrap padding*/
+//Override bootstrap padding
 .container-fluid {
     --bs-gutter-x: 0;
 }
@@ -332,7 +326,7 @@ hr {
 
 th a, td a {
     color: inherit;
-    text-decoration: none; /* Comment out if link underlines are desired in table bodies */
+    text-decoration: none; // Comment out if link underlines are desired in table bodies
 }
 
 td a:hover, span.link-span:hover {
@@ -347,10 +341,9 @@ span.link-span {
     word-wrap: break-word;
     text-align: left;
     vertical-align: top;
-    /*border-bottom: solid 1px;*/ /* Uncomment if simulated link underlines are desired */
+    // border-bottom: solid 1px; // Uncomment if simulated link underlines are desired
 }
-
-/* For reports that require alternating bands */
+// For reports that require alternating bands
 .row0 {
     --bs-table-color-type: var(--bs-table-striped-color);
     --bs-table-bg-type: var(--bs-table-striped-bg);
@@ -371,9 +364,9 @@ span.link-span {
 }
 
 .border-shadow {
-    /*https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow*/
-    /*https://developer.mozilla.org/en-US/docs/Web/CSS/color_value*/
-    /*box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;*/
+    //https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow
+    //https://developer.mozilla.org/en-US/docs/Web/CSS/color_value
+    //box-shadow:-.5px -.5px 0 .5px gray, inset -1px -1px 0 0 gray;
     box-shadow: 10px 10px 5px #888;
 }
 
@@ -421,7 +414,7 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
     }
 }
 
-/* Ascending / Descending indicators */
+// Ascending / Descending indicators
 
 $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha": "\f881", "up-numeric": "\f163", "down-numeric": "\f886");
 
@@ -505,8 +498,7 @@ table caption {
     overflow: hidden;
     padding: 5px;
 }
-
-/* Styled checkbox */
+// Styled checkbox
 .form-check-input {
     cursor: pointer;
 }
@@ -540,7 +532,6 @@ table caption {
     }
 }
 
-
 .record-date {
     font-size: smaller;
     white-space: nowrap;
@@ -562,17 +553,16 @@ table caption {
     margin: 0;
     line-height: 20px;
     text-align: center;
-    /* Starting position */
+    // Starting position
     -moz-transform: translateX(100%);
     -webkit-transform: translateX(100%);
     transform: translateX(100%);
-    /* Apply animation to this element */
+    // Apply animation to this element
     -moz-animation: banner 15s linear infinite;
     -webkit-animation: banner 15s linear infinite;
     animation: banner 15s linear infinite;
 }
-
-/* Move it (define the animation) */
+// Move it (define the animation)
 @-moz-keyframes banner {
     0% {
         -moz-transform: translateX(100%);
@@ -606,8 +596,7 @@ table caption {
         transform: translateX(-100%);
     }
 }
-
-/* Absolute Center Wait Spinner */
+// Absolute Center Wait animation
 .loading {
     position: fixed;
     display: block;
@@ -624,7 +613,7 @@ table caption {
     text-shadow: none;
     background-color: transparent;
     border: 0;
-    /* Transparent Overlay */
+    // Transparent Overlay
     &:before {
         content: '';
         display: block;
@@ -636,120 +625,4 @@ table caption {
         background-color: rgba(0,0,0,0.3);
     }
 }
-
-
-/* Plain gray spinning dots */
-/*        .loading:after {
-            content: '';
-            display: block;
-            font-size: 10px;
-            width: 1em;
-            height: 1em;
-            margin-top: -0.5em;
-            -webkit-animation: spinner 1500ms infinite linear;
-            -moz-animation: spinner 1500ms infinite linear;
-            -ms-animation: spinner 1500ms infinite linear;
-            -o-animation: spinner 1500ms infinite linear;
-            animation: spinner 1500ms infinite linear;
-            border-radius: 0.5em;
-            -webkit-box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.5) -1.5em 0 0 0, rgba(0, 0, 0, 0.5) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
-            box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
-        }
-*/
-/* Color wheel spinner */
-/*        .loading:after {
-            content: '';
-            display: block;
-            font-size: 10px;
-            border: 16px solid #f3f3f3;
-            border-radius: 50%;
-            border-top: 16px solid blue;
-            border-right: 16px solid green;
-            border-bottom: 16px solid red;
-            border-left: 16px solid pink;
-            width: 120px;
-            height: 120px;
-            margin-top: -0.5em;
-            -webkit-animation: spinner 2s infinite linear;
-            -moz-animation: spinner 2s infinite linear;
-            -ms-animation: spinner 2s infinite linear;
-            -o-animation: spinner 2s infinite linear;
-            animation: spinner 2s infinite linear;
-        }
-*/
-/* Animation */
-/*
-@-webkit-keyframes spinner {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -ms-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -ms-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-
-@-moz-keyframes spinner {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -ms-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -ms-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-
-@-o-keyframes spinner {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -ms-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -ms-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes spinner {
-    0% {
-        -webkit-transform: rotate(0deg);
-        -moz-transform: rotate(0deg);
-        -ms-transform: rotate(0deg);
-        -o-transform: rotate(0deg);
-        transform: rotate(0deg);
-    }
-
-    100% {
-        -webkit-transform: rotate(360deg);
-        -moz-transform: rotate(360deg);
-        -ms-transform: rotate(360deg);
-        -o-transform: rotate(360deg);
-        transform: rotate(360deg);
-    }
-}
-*/
-/* End Wait Spinner*/
 

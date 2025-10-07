@@ -14,7 +14,7 @@
 }
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
-        <input type="checkbox" asp-for=chkDescriptions hidden />
+        <input type="checkbox" asp-for=chkDescriptions hidden aria-hidden="true" tabindex="-1" />
         <table id="tblHeading">
             <tr>
                 <td class="text-nowrap">
@@ -62,7 +62,7 @@
                     </div>
                 </td>
                 <td class="hide-lg">
-                    <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" /></button>
+                    <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
                 </td>
             </tr>
         </table>

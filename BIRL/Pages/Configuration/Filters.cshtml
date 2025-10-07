@@ -74,7 +74,7 @@
     <form method="post">
         <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
-        <input hidden type="checkbox" asp-for="IsSaved" />
+        <input hidden type="checkbox" asp-for="IsSaved" tabindex="-1" aria-hidden="true" />
         <div class="fixed-headers">
             <partial name="_BasePagePartial" />
             <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>

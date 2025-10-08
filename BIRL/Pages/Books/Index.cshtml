@@ -14,7 +14,6 @@
 }
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
-        <input type="checkbox" asp-for=chkDescriptions hidden aria-hidden="true" tabindex="-1" />
         <table id="tblHeading">
             <tr>
                 <td class="text-nowrap">
@@ -86,7 +85,7 @@
     </table>
 </div>
 <div class="scroll-area">
-    <table id="tblBooks" class="table table-sm table-striped book_headers">
+    <table id="tblBooks" class="table table-sm table-striped book_headers" data-descriptions="@Model.chkDescriptions">
         <tbody>
             @{
                 StringBuilder RowId = new();

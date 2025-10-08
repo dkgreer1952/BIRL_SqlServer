@@ -4,7 +4,6 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     searchEl = getElementById<HTMLInputElement>('Search'),
-    descriptionsEl = getElementById<HTMLInputElement>('chkDescriptions'),
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
     modalLists = document.getElementById('modalLists'),
     modalListsTitle = modalLists.querySelector('*.modal-title'),
@@ -227,7 +226,7 @@ function AddBook(id: number, owner: string) {
             if (IsVisible) {
                 const theRow = tblBooks.tBodies[0].insertRow(0)
                 theRow.id = rowid
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${parseBool(tblBooks.dataset.descriptions)}`
                 fetch(url)
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {
@@ -264,7 +263,7 @@ function UpdateBook(id: number, owner: string) {
                     theRow.id = rowid
                     btnSql.textContent = (++numbooks).toString()
                 }
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${descriptionsEl.checked}`
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${parseBool(tblBooks.dataset.descriptions)}`
                 fetch(url)
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {

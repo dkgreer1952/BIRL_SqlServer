@@ -59,6 +59,21 @@ const appendAlert = (message: string, type: string) => {
 function Initialize() {
     ActivateTooltips()
 
+    /*
+    Fix following browser dev tools error when closing modal:
+
+    Blocked aria-hidden on an element because its descendant retained focus.
+    The focus must not be hidden from assistive technology users.
+    Avoid using aria-hidden on a focused element or its ancestor.
+    Consider using the inert attribute instead, which will also prevent focus.
+    */
+
+    document.addEventListener('hide.bs.modal', () => {
+        if (document.activeElement) {
+            (document.activeElement as HTMLButtonElement).blur();
+        }
+    });
+
     const btnSql = document.getElementById('btnSql')
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 

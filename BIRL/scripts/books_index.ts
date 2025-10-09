@@ -111,6 +111,8 @@ function ShowBookLists(bookid: number) {
             listsBody.innerHTML = html;
             listsBody.scrollTo(0, 0);
             GetModal(modalLists).show()
+            const tips = listsBody.querySelectorAll(`[data-bs-title]`);
+            tips.forEach(tip => GetTooltip(tip));
         }).catch((error) => {
             console.error(error);
             alert(error);

@@ -7,7 +7,7 @@
         string ListTarget = $"ListBookTab{list.ListId}";
 
         <td>
-            <a href="@href" target="@ListTarget" data-listid="@list.ListId" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-container="td">@list.ListName</a>
+            <a href="@href" target="@ListTarget" data-listid="@list.ListId" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left">@list.ListName</a>
         </td>
         <td>
             @list.CreateDate.ToString(StringOps.DateFormat)

@@ -12,10 +12,19 @@
     transform: scale($grow);
 }
 
-
 [data-bs-theme=light] {
     $background-color: var(--bs-primary-bg-subtle);
     --bs-border-color: var(--bs-primary-border-subtle);
+
+    .navbar {
+        background-color: var(--bs-primary);
+        --bs-navbar-brand-color: var(--bs-light);
+        --bs-navbar-brand-hover-color: var(--bs-link-hover-color);
+    }
+
+    .navbar-nav {
+        --bs-nav-link-color: var(--bs-light);
+    }
 
     .dropdown-menu {
         background-color: var(--bs-primary);
@@ -65,7 +74,6 @@
     .tooltip {
         --bs-tooltip-bg: var(--bs-primary);
     }
-
     // Override browser auto-fill colors
     input:-webkit-autofill {
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
@@ -625,4 +633,3 @@ table caption {
         background-color: rgba(0,0,0,0.3);
     }
 }
-

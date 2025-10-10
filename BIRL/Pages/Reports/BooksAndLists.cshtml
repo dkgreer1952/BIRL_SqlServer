@@ -31,15 +31,15 @@
                     </td>
                     <td>
                         <div class="input-group input-group-sm flex-nowrap justify-content-center">
-                            <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" />
-                            <button class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                            <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" aria-label="Search criteria" />
+                            <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search books"><i class="fa-solid fa-search"></i></button>
                             <div class="dropdown-menu dropdown-menu-end">
-                                <button class="dropdown-item" asp-page-handler="Search">Search</button>
-                                <button class="dropdown-item" asp-page-handler="Search">BookId</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
-                                <button class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search">Search</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search">BookId</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
+                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
                             </div>
                         </div>
                         <span asp-validation-for="Search"></span>
@@ -116,7 +116,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel">Settings</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" tabindex="-1" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <table class="w-100 mx-auto">
@@ -125,7 +125,7 @@
                                 <label asp-for="maxModAge" class="d-inline me-1"></label>
                             </td>
                             <td>
-                                <input asp-for="maxModAge" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                                <input asp-for="maxModAge" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
                             </td>
                         </tr>
                         <tr>
@@ -133,7 +133,7 @@
                                 <label asp-for="OldListAge" class="d-inline me-1"></label>
                             </td>
                             <td>
-                                <input asp-for="OldListAge" min="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                                <input asp-for="OldListAge" min="1" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
                             </td>
                         </tr>
                         <tr>
@@ -144,8 +144,8 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-save">Save</button>
-                    <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-save" tabindex="-1">Save</button>
+                    <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
                 </div>
             </div>
         </div>

@@ -22,9 +22,10 @@
     }
 
     .navbar-toggler {
+        outline: solid 1px var(--bs-border-color);
 
         &:focus {
-            outline: 2px solid var(--bs-light);
+            outline: solid 1px var(--bs-border-color);
             box-shadow: none;
         }
 
@@ -120,6 +121,19 @@
     .navbar {
         background-color: var(--bs-dark-bg-subtle);
         --bs-navbar-brand-color: var(--bs-light);
+    }
+
+    .navbar-toggler {
+        outline: solid 1px var(--bs-border-color);
+
+        &:focus {
+            outline: solid 1px var(--bs-border-color);
+            box-shadow: none;
+        }
+
+        span {
+            color: var(--bs-light);
+        }
     }
 
     .dropdown-item {

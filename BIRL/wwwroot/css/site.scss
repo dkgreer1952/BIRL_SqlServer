@@ -12,6 +12,8 @@
     transform: scale($grow);
 }
 
+$toggler-border: solid 1px var(--bs-border-color);
+
 [data-bs-theme=light] {
     $background-color: var(--bs-primary-bg-subtle);
     --bs-border-color: var(--bs-primary-border-subtle);
@@ -22,10 +24,10 @@
     }
 
     .navbar-toggler {
-        outline: solid 1px var(--bs-border-color);
+        outline: $toggler-border;
 
         &:focus {
-            outline: solid 1px var(--bs-border-color);
+            outline: $toggler-border;
             box-shadow: none;
         }
 
@@ -36,6 +38,10 @@
 
     .navbar-nav {
         --bs-nav-link-color: var(--bs-light);
+    }
+
+    .vr {
+        background-color: var(--bs-light);
     }
 
     .dropdown-menu {
@@ -80,7 +86,7 @@
 
 
     .fixed-headers {
-        background: #{$background-color};
+        background: $background-color;
     }
 
     .tooltip {
@@ -92,13 +98,13 @@
     }
 
     body {
-        background-color: #{$background-color};
+        background-color: $background-color;
     }
     // Customize the scroll bar
     ::-webkit-scrollbar {
         // Track
         &-track {
-            background: #{$background-color};
+            background: $background-color;
         }
         // Handle
         &-thumb {
@@ -124,10 +130,10 @@
     }
 
     .navbar-toggler {
-        outline: solid 1px var(--bs-border-color);
+        outline: $toggler-border;
 
         &:focus {
-            outline: solid 1px var(--bs-border-color);
+            outline: $toggler-border;
             box-shadow: none;
         }
 
@@ -291,14 +297,14 @@ input[type=number].nospinner {
 $floating-label-color: var(--bs-gray-700); // Override Bootstrap to make floating labels just a shade darker
 
 .form-floating > .form-select ~ label {
-    color: #{$floating-label-color};
+    color: $floating-label-color;
 }
 
 .form-floating > .form-control {
     &:focus ~ label,
     &:not(:placeholder-shown) ~ label,
     &-plaintext ~ label {
-        color: #{$floating-label-color};
+        color: $floating-label-color;
     }
 }
 // This is to ensure proper rendering of Font Awesome icons

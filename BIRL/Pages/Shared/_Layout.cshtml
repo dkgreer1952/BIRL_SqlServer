@@ -53,7 +53,7 @@
         document.documentElement.setAttribute('data-bs-theme', getTheme());
     </script>
     <header>
-        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md fixed-top d-print-none">
+        <nav class="navbar navbar-expand-md py-2 navbar-toggleable-md border-bottom fixed-top d-print-none">
             <div class="container-fluid mx-2">
                 <a class="navbar-brand text-shadow" asp-area="" asp-page="/Index">
                     <img src="~/images/Book-Stack.svg" alt="Book Stack Logo" width="32" height="32" class="me-1" />BIRL
@@ -64,7 +64,7 @@
                 </button>
                 <div class="navbar-collapse collapse d-md-inline-flex flex-md-row-reverse">
                     <partial name="_LoginPartial" />
-                    <div class="vr d-none d-md-block"></div>
+                    <div class="vr hide-md"></div>
                     <partial name="_LightDarkPartial" />
                     <div class="navbar-nav flex-grow-1">
                         <a class="nav-link" href="/Books" target="_blank"><i class="fa-solid fa-book me-1"></i>Books</a>

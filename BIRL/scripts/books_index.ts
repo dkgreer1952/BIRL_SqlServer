@@ -70,7 +70,7 @@ function Initialize() {
 
     document.addEventListener('hide.bs.modal', () => {
         if (document.activeElement) {
-            (document.activeElement as HTMLButtonElement).blur();
+            (document.activeElement as HTMLElement).blur();
         }
     });
 

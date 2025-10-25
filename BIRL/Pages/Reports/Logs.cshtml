@@ -72,7 +72,7 @@
                 <th>EventId</th>
                 <th>Message</th>
                 <th>Source</th>
-                <th class="hide-sm">Stacktrace</th>
+                <th class="hide-xxl">Stacktrace</th>
                 <th>LogDate</th>
             </tr>
         </thead>
@@ -86,7 +86,7 @@
                     <td>@log.EventId</td>
                     <td>@log.Message</td>
                     <td>@log.Source</td>
-                    <td class="hide-sm">@log.Stacktrace</td>
+                    <td class="hide-xxl">@log.Stacktrace</td>
                     <td>@log.LogDate</td>
                 </tr>
             }
@@ -94,7 +94,7 @@
     </table>
 </div>
 <form method="post">
-    @if (User.IsInRole(Constants.AdministratorsRole))
+    @if (User.IsInRole(Constants.ManagersRole) || User.IsInRole(Constants.AdministratorsRole))
     {
         <button type="submit" class="btn btn-danger btn-sm rounded" asp-page-handler="ClearLogs">Clear Logs</button>
     }

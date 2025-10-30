@@ -35,3 +35,15 @@
         @content;
     }
 }
+
+@each $size, $bp in $breakpoints {
+    @include media-breakpoint-down($size) {
+        .hide-#{$size} {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
+        }
+    }
+}

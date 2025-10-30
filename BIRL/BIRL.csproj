@@ -46,11 +46,12 @@
 		<Content Remove="wwwroot\css\books_addedit.scss" />
 		<Content Remove="wwwroot\css\books_index.css" />
 		<Content Remove="wwwroot\css\books_index.scss" />
-		<Content Remove="wwwroot\css\breakpoints.scss" />
 		<Content Remove="wwwroot\css\genres_index.css" />
 		<Content Remove="wwwroot\css\genres_index.scss" />
 		<Content Remove="wwwroot\css\site.css" />
 		<Content Remove="wwwroot\css\site.scss" />
+		<Content Remove="wwwroot\css\_breakpoints.scss" />
+		<Content Remove="wwwroot\css\_scrollbar.scss" />
 		<Content Remove="wwwroot\js\add_edit.js" />
 		<Content Remove="wwwroot\js\authors_edit.js" />
 		<Content Remove="wwwroot\js\authors_edit.js.map" />
@@ -134,11 +135,12 @@
 		<None Include="wwwroot\css\books_addedit.scss" />
 		<None Include="wwwroot\css\books_index.css" />
 		<None Include="wwwroot\css\books_index.scss" />
-		<None Include="wwwroot\css\breakpoints.scss" />
+		<None Include="wwwroot\css\_breakpoints.scss" />
 		<None Include="wwwroot\css\genres_index.css" />
 		<None Include="wwwroot\css\genres_index.scss" />
 		<None Include="wwwroot\css\site.css" />
 		<None Include="wwwroot\css\site.scss" />
+		<None Include="wwwroot\css\_scrollbar.scss" />
 		<None Include="wwwroot\js\add_edit.js" />
 		<None Include="wwwroot\js\authors_edit.js" />
 		<None Include="wwwroot\js\authors_edit.js.map" />

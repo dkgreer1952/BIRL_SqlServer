@@ -3,6 +3,7 @@
     Author: Keith Greer
 */
 @import "breakpoints";
+@import "scrollbar";
 
 @mixin scale($grow) {
     -o-transform: scale($grow);
@@ -100,22 +101,6 @@ $toggler-border: solid 1px var(--bs-border-color);
     body {
         background-color: $background-color;
     }
-    // Customize the scroll bar
-    ::-webkit-scrollbar {
-        // Track
-        &-track {
-            background: $background-color;
-        }
-        // Handle
-        &-thumb {
-            background: rgba(var(--bs-primary-rgb), .8);
-            // Handle on hover
-            &:hover {
-                background-color: rgba(var(--bs-primary-rgb), 1);
-            }
-        }
-    }
-    // End custom scroll bar styles
 
     tbody::-webkit-resizer {
         background-color: rgba(var(--bs-primary-rgb), .8);
@@ -199,21 +184,6 @@ $toggler-border: solid 1px var(--bs-border-color);
         background: var(--bs-body-bg);
     }
 
-    ::-webkit-scrollbar {
-        // Track
-        &-track {
-            background: var(--bs-body-bg);
-        }
-        // Handle
-        &-thumb {
-            background: rgba(#fff, .8);
-            // Handle on hover
-            &:hover {
-                background-color: rgba(#fff, 1);
-            }
-        }
-    }
-
     tbody::-webkit-resizer {
         background-color: var(--bs-body-bg);
     }
@@ -223,23 +193,6 @@ $toggler-border: solid 1px var(--bs-border-color);
 //from .75em to 1em
 .badge {
     --bs-badge-font-size: 1em;
-}
-
-::-webkit-scrollbar {
-    width: 20px;
-    // Track
-    &-track {
-        box-shadow: inset 0 0 5px grey;
-        border-radius: 10px;
-    }
-    // Handle
-    &-thumb {
-        border-radius: 10px;
-        // Handle on hover
-        &:hover {
-            cursor: ns-resize
-        }
-    }
 }
 
 ::-webkit-resizer {
@@ -443,18 +396,6 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
         font-size: larger;
         padding-right: 3px;
         content: $glyph;
-    }
-}
-
-@each $size, $bp in $breakpoints {
-    @include media-breakpoint-down($size) {
-        .hide-#{$size} {
-            display: none;
-            width: 0;
-            height: 0;
-            opacity: 0;
-            visibility: collapse;
-        }
     }
 }
 

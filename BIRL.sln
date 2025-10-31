@@ -12,6 +12,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "css", "..\Common\css\css.csproj", "{EF615F28-348C-20E3-F4BF-B60D8DB1210A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,6 +28,10 @@ Global
 		{37CA40F8-8D94-4B4E-96D1-3AF17DA8775E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{37CA40F8-8D94-4B4E-96D1-3AF17DA8775E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{37CA40F8-8D94-4B4E-96D1-3AF17DA8775E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF615F28-348C-20E3-F4BF-B60D8DB1210A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF615F28-348C-20E3-F4BF-B60D8DB1210A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF615F28-348C-20E3-F4BF-B60D8DB1210A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF615F28-348C-20E3-F4BF-B60D8DB1210A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -15,7 +15,7 @@
     },
     "sass": {
       "autoPrefix": "",
-      "loadPaths": "",
+      "loadPaths": "d:/core/common/css",
       "style": "expanded",
       "relativeUrls": true,
       "sourceMap": false

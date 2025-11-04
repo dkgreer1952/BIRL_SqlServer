@@ -60,13 +60,13 @@
     <table class="table table-sm the-table mb-0">
         <tr>
             <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
-                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.ListSort">List Name</a>
+                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.ListSort">Name</a>
             </th>
             <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
                 <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.RankSort">Rank</a>
             </th>
             <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
-                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.NumBooksSort">NumBooks</a>
+                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
             </th>
         </tr>
     </table>

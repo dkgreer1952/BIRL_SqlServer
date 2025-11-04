@@ -1,0 +1,124 @@
+﻿@page "{selectedList=0}/{sortOrder?}"
+@model BIRL.Pages.Reports.BooksByListAndRankModel
+@{
+    ViewData["Title"] = "Books by List and Rank";
+}
+@section styles {
+    <style>
+
+        .the-table {
+            --table-width: 30em; /* Sum of column widths*/
+            max-width: var(--table-width);
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            table-layout: fixed;
+            overflow: hidden;
+        }
+
+            .the-table th {
+                border-bottom: solid 2px;
+            }
+
+                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
+                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+                    width: 30%;
+                }
+
+                .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                    width: 20%;
+                    /* text-align: right; */
+                }
+
+                .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                    width: 20%;
+                    /* text-align: right; */
+                }
+
+        .scroll-area {
+            position: relative;
+            top: 6.5rem;
+            z-index: 1;
+        }
+
+        @@media (min-width: 768px) {
+            .scroll-area {
+                top: 7rem;
+            }
+        }
+
+    </style>
+}
+<div class="fixed-headers">
+    <div class="the-table">
+        <h3 class="text-center text-primary">Books by List and Rank</h3>
+        <select id="selectList" asp-for="selectedList" asp-items="Model.filterList" class="form-select form-select-sm my-1 w-25 mx-auto" >
+            <option value=0>Any</option>
+        </select>
+    </div>
+    <table class="table table-sm the-table mb-0">
+        <tr>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
+                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.ListSort">List Name</a>
+            </th>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
+                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.RankSort">Rank</a>
+            </th>
+            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
+                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.NumBooksSort">NumBooks</a>
+            </th>
+        </tr>
+    </table>
+</div>
+<div class="scroll-area">
+    @if (Model.items is not null)
+    {
+        var dBook = new Dictionary<string, string>
+        {
+        {"OwnerId", Model.DataOwner },
+        {"Listid", ""},
+        {"Rank", ""}
+        };
+
+        <table class="table table-sm table-striped the-table">
+            @foreach (var item in Model.items)
+            {
+                dBook["Listid"] = item.ListId.ToString();
+                dBook["Rank"] = item.Rank.HasValue ? item.Rank.ToString() : "0";
+                <tr>
+                    <td data-bs-title="@item.ListDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.ListName</td>
+                    <td>@item.Rank</td>
+                    <td>
+                        <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.NumBooks</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>
+@section Scripts
+{
+    <script>
+
+        function Initialize() {
+            ActivateTooltips();
+        }
+
+        if (document.readyState === 'loading') {
+            // Loading hasn't finished yet
+            document.addEventListener("DOMContentLoaded", Initialize)
+        }
+        else {
+            // `DOMContentLoaded` has already fired
+            Initialize()
+        }
+
+        const select = document.getElementById('selectList')
+        if(select != null) {
+            select.onchange = () => {
+                location.href = '/Reports/BooksByListAndRank/' + select.value;
+            }
+        }
+    </script>
+}

@@ -893,17 +893,33 @@ public partial class BooksModel : BasePageModel
 
                 if (Rank.HasValue)
                 {
-                    Query.cmdParams.Add(new("@Rank", Rank.Value));
+                    if (Rank.Value > 0)
+                    {
+                        Query.cmdParams.Add(new("@Rank", Rank.Value));
 
-                    Query.cmd = """
-                    BOOKID IN
-                    (
-                        select bookid from bookslistslink where listid = @ListId
-                        and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
-                        and Rank = @Rank
-                    )
-                    and ownerid=@OwnerId
-                    """;
+                        Query.cmd = """
+                        BOOKID IN
+                        (
+                            select bookid from bookslistslink where listid = @ListId
+                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                            and Rank = @Rank
+                        )
+                        and ownerid=@OwnerId
+                        """;
+                    }
+                    else
+                    {
+                        Query.cmd = """
+                        BOOKID IN
+                        (
+                            select bookid from bookslistslink where listid = @ListId
+                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                            and Rank is null
+                        )
+                        and ownerid=@OwnerId
+                        """;
+
+                    }
                 }
                 else
                 {

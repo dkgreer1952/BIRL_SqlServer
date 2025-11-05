@@ -1,4 +1,4 @@
-﻿@page "{selectedList=0}/{sortOrder?}"
+﻿@page "{selectedList=0}/{chkNulls=False}/{sortOrder?}"
 @model BIRL.Pages.Reports.BooksByListAndRankModel
 @{
     ViewData["Title"] = "Books by List and Rank";
@@ -38,13 +38,13 @@
 
         .scroll-area {
             position: relative;
-            top: 6.5rem;
+            top: 7rem;
             z-index: 1;
         }
 
         @@media (min-width: 768px) {
             .scroll-area {
-                top: 7rem;
+                top: 8rem;
             }
         }
 
@@ -53,9 +53,12 @@
 <div class="fixed-headers">
     <div class="the-table">
         <h3 class="text-center text-primary">Books by List and Rank</h3>
-        <select id="selectList" asp-for="selectedList" asp-items="Model.filterList" class="form-select form-select-sm my-1 w-25 mx-auto" >
-            <option value=0>Any</option>
-        </select>
+        <div class="d-flex align-items-center justify-content-center py-1">
+            <select id="selectList" asp-for="selectedList" asp-items="Model.filterList" class="form-select form-select-sm w-25">
+                <option value=0>Any</option>
+            </select>
+            <input type="checkbox" asp-for="chkNulls" class="form-check-input ms-3" data-bs-title="Only records with null rank" data-bs-toggle="tooltip" data-bs-placement="right" />
+        </div>
     </div>
     <table class="table table-sm the-table mb-0">
         <tr>
@@ -72,34 +75,49 @@
     </table>
 </div>
 <div class="scroll-area">
-    @if (Model.items is not null)
-    {
+    <partial name="_BasePagePartial" />
+    @{
         var dBook = new Dictionary<string, string>
         {
         {"OwnerId", Model.DataOwner },
         {"Listid", ""},
         {"Rank", ""}
         };
-
-        <table class="table table-sm table-striped the-table">
-            @foreach (var item in Model.items)
-            {
-                dBook["Listid"] = item.ListId.ToString();
-                dBook["Rank"] = item.Rank.HasValue ? item.Rank.ToString() : "0";
-                <tr>
-                    <td data-bs-title="@item.ListDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.ListName</td>
-                    <td>@item.Rank</td>
-                    <td>
-                        <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.NumBooks</a>
-                    </td>
-                </tr>
-            }
-        </table>
     }
+
+    <table class="table table-sm table-striped the-table">
+        @foreach (var item in Model.items)
+        {
+            dBook["Listid"] = item.ListId.ToString();
+            dBook["Rank"] = item.Rank.HasValue ? item.Rank.ToString() : "0";
+            <tr>
+                <td data-bs-title="@item.ListDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.ListName</td>
+                <td>@item.Rank</td>
+                <td>
+                    <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.NumBooks</a>
+                </td>
+            </tr>
+        }
+    </table>
 </div>
 @section Scripts
 {
-    <script>
+    <script type="module">
+        import { broadcastChannel, configChannel, dataItems, configItems } from 'globals'
+        const
+        bcDataChanged = new BroadcastChannel(broadcastChannel),
+        bcConfigChanged = new BroadcastChannel(configChannel);
+
+        const select = document.getElementById('selectList');
+        const reportUrl = '/Reports/BooksByListAndRank/';
+        const chkNulls = document.getElementById('chkNulls');
+
+        bcConfigChanged.onmessage = (messageEvent) => {
+            const data = messageEvent.data
+            switch (data.item) {
+                case configItems.Banner: setBanner(); break;
+            };
+        };
 
         function Initialize() {
             ActivateTooltips();
@@ -114,11 +132,14 @@
             Initialize()
         }
 
-        const select = document.getElementById('selectList')
-        if(select != null) {
-            select.onchange = () => {
-                location.href = '/Reports/BooksByListAndRank/' + select.value;
-            }
+        select.onchange = () => {
+            location.href = reportUrl + select.value + (chkNulls.checked ? '/True' : '');
+        };
+
+
+        chkNulls.onchange = () => {
+            location.href = reportUrl + select.value + (chkNulls.checked ? '/True' : '');
         }
+
     </script>
 }

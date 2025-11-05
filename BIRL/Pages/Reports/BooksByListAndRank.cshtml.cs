@@ -35,6 +35,9 @@ namespace BIRL.Pages.Reports
         [BindProperty(SupportsGet = true)]
         public int selectedList { get; set; }
 
+        [BindProperty(SupportsGet = true)]
+        public bool chkNulls { get; set; }
+
         public BooksByListAndRankModelItem[] items;
         public async Task<IActionResult> OnGetAsync()
         {
@@ -66,6 +69,11 @@ namespace BIRL.Pages.Reports
             if (selectedList > 0)
             {
                 qryReport = qryReport.Where(l => l.ListId == selectedList);
+            }
+
+            if (chkNulls)
+            {
+                qryReport = qryReport.Where(l => !l.Rank.HasValue);
             }
 
             if (!string.IsNullOrEmpty(sortOrder))

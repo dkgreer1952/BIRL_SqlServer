@@ -14,57 +14,49 @@
 }
 <div class="fixed-headers d-print-none">
     <form method="post" id="formSearch">
-        <table id="tblHeading">
-            <tr>
-                <td class="text-nowrap">
-                    <a asp-page="./Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span></a>
-                    <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded my-1"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
-                    <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" title="Select filter" aria-controls="filterMenu"><i class="fa-solid fa-filter"></i></button>
-                </td>
-                <td>
-                    @if (!string.IsNullOrEmpty(Model.FilterDescription))
-                    {
-                        <h5>@Model.FilterDescription</h5>
-                    }
-                    else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
-                    {
-                        <h5>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
-                    }
-                    else
-                    @* No Filter. FilterName defaults to "None" in IOptionsValues *@
-                    {
-                        <h5>@Model.CurrentFilter.FilterName</h5>
-                    }
-                    <span asp-validation-for="Search" class="text-start"></span>
-                </td>
-                <td class="hide-sm">
-                    <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded-pill" role="button" title="Show SQL">@Model.NumBooks</span>
-                </td>
-                <td class="hide-sm">
-                    <div class="input-group input-group-sm flex-nowrap my-1">
-                        @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
-                        <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />
-                        <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
-                            <i class="fa-solid fa-search"></i>
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn="">@BooksModel.SearchCol.BookID</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Title>@BooksModel.SearchCol.Title</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Author>@BooksModel.SearchCol.Author</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Genre>@BooksModel.SearchCol.Genre</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.FirstPublished>@BooksModel.SearchCol.FirstPublished</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Acquired>@BooksModel.SearchCol.Acquired</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Comments>@BooksModel.SearchCol.Comments</button>
-                            <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Description>@BooksModel.SearchCol.Description</button>
-                        </div>
-                    </div>
-                </td>
-                <td class="hide-lg">
-                    <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
-                </td>
-            </tr>
-        </table>
+        <div id="theHeading" class="d-flex align-items-center justify-content-between py-1">
+            <div class="flex-grow-0 flex-shrink-0 px-2">
+                <a asp-page="./Add" target="_blank" class="btn btn-outline-primary btn-sm rounded"><i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span></a>
+                <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
+                <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" aria-controls="filterMenu" title="Select filter"><i class="fa-solid fa-filter"></i></button>
+            </div>
+            <div class="w-50 text-center px-2">
+                @if (!string.IsNullOrEmpty(Model.FilterDescription))
+                {
+                    <h5>@Model.FilterDescription</h5>
+                }
+                else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
+                {
+                    <h5 style="">@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
+                }
+                else
+                @* No Filter. FilterName defaults to "None" in IOptionsValues *@
+                {
+                    <h5>@Model.CurrentFilter.FilterName</h5>
+                }
+            </div>
+            <span asp-validation-for="Search" class="text-start"></span>
+            <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded px-2" role="button" title="Show SQL">@Model.NumBooks</span>
+            <div class="hide-sm input-group input-group-sm flex-nowrap px-2" style="width:40%;">
+                @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
+                <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />
+                <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn="">@BooksModel.SearchCol.BookID</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Title>@BooksModel.SearchCol.Title</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Author>@BooksModel.SearchCol.Author</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Genre>@BooksModel.SearchCol.Genre</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.FirstPublished>@BooksModel.SearchCol.FirstPublished</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Acquired>@BooksModel.SearchCol.Acquired</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Comments>@BooksModel.SearchCol.Comments</button>
+                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Description>@BooksModel.SearchCol.Description</button>
+                </div>
+            </div>
+            <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" id="btnExcelExport" title="Export to Excel"><img height="32" alt="Excel Export" src="~/images/Excel.ico" /></button>
+        </div>
         <input type="hidden" asp-for="sortOrder" />
         <input type="hidden" asp-for="Rank" />
     </form>

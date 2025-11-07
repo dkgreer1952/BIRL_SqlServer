@@ -71,7 +71,7 @@ public partial class AuthorsModel : BasePageModel
     [BindProperty(SupportsGet = true)]
     public AuthorFilterType authorFilter { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty(SupportsGet = true), Display(Name = "Books")]
     public int? MinBooks { get; set; }
 
     [BindProperty(SupportsGet = true)]

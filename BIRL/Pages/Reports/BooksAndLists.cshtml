@@ -21,34 +21,28 @@
         </h3>
 
         <form method="post" id="theForm">
-            <table class="menu">
-                <tr>
-                    <td>
-                        <div class='form-check form-switch form-check-inline checkbox-lg'>
-                            <input type="checkbox" class="form-check-input" asp-for="chkAllLists" value="@Model.chkAllLists" />
-                            <label class="form-check-label" asp-for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="input-group input-group-sm flex-nowrap justify-content-center">
-                            <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" aria-label="Search criteria" />
-                            <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search books"><i class="fa-solid fa-search"></i></button>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search">Search</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search">BookId</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
-                                <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
-                            </div>
-                        </div>
-                        <span asp-validation-for="Search"></span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalSettings">Settings</button>
-                    </td>
-                </tr>
-            </table>
+            <div class="d-flex align-items-center justify-content-between py-1">
+                <div class='flex-grow-0 flex-shrink-0 form-check form-switch form-check-inline checkbox-lg'>
+                    <input type="checkbox" class="form-check-input" id="chkAllLists" />
+                    <label class="form-check-label" for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
+                </div>
+                <div class="input-group input-group-sm flex-nowrap justify-content-center">
+                    <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" aria-label="Search criteria" />
+                    <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search books"><i class="fa-solid fa-search"></i></button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search">Search</button>
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search">BookId</button>
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
+                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalSettings">Settings</button>
+            </div>
+            <div class="text-center">
+                <span asp-validation-for="Search"></span>
+            </div>
         </form>
 
         @{

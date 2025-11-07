@@ -27,55 +27,41 @@
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
             @{
-                const string intclass = "form-control form-control-sm d-inline rounded nospinner";
+                const string intclass = "form-control form-control-sm d-inline rounded nospinner me-1";
             }
-            <table id="tbl" class="w-100">
-                <tr>
-                    <td>
-                        <a id="btnAddAuthor" class="btn btn-outline-primary btn-sm  rounded" asp-page="./Add" target="_blank">
-                            <i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span>
-                        </a>
-                    </td>
-                    <td class="hide-sm">
-                        <a id="btnAddBook" class="btn btn-outline-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
-                            <i class="fa-solid fa-book-medical"></i><span class="hide-md ms-1">Add Book</span>
-                        </a>
-                    </td>
-                    <td>
-                        <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:11em;">
-                        </select>
-                    </td>
-                    <td class="hide-sm">
-                        <div class="d-inline">
-                            Books
-                            <input asp-for="MinBooks" class=@intclass min="0" style="width:40px;" placeholder="Min" />
-                            <input asp-for="MaxBooks" class=@intclass min="0" style="width:40px;" placeholder="Max" />
-                        </div>
-                        <div><span asp-validation-for="MaxBooks"></span></div>
-                    </td>
-                    <td class="hide-md">
-                        <span id="numauthors" class="badge text-bg-info rounded-pill">@Model.NumAuthors</span>
-                    </td>
-                    <td class="float-end mt-2 me-1">
-                        <div class="input-group input-group-sm flex-nowrap">
-                            @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
-                            <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 200px;" /><input type="hidden" />
-                            <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID>@AuthorsModel.SearchCol.AuthorID</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName>@AuthorsModel.SearchCol.AuthorName</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born>@AuthorsModel.SearchCol.Born</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died>@AuthorsModel.SearchCol.Died</button>
-                                <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description>@AuthorsModel.SearchCol.Description</button>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="hide-lg">
-                        <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
-                    </td>
-                </tr>
-            </table>
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="flex-grow-0 flex-shrink-0 px-2">
+                    <a id="btnAddAuthor" class="btn btn-outline-primary btn-sm  rounded" asp-page="./Add" target="_blank">
+                        <i class="fa-solid fa-user-plus"></i><span class="hide-lg">Add Author</span>
+                    </a>
+                    <a id="btnAddBook" class="hide-sm btn btn-outline-primary btn-sm rounded" asp-page="/Books/Add" target="_blank">
+                        <i class="fa-solid fa-book-medical"></i><span class="hide-lg">Add Book</span>
+                    </a>
+                </div>
+                <select asp-for="authorFilter" asp-items="Html.GetEnumSelectList<AuthorFilterType>()" class="form-select form-select-sm px-2" aria-label="Have" style="width:11em;">
+                </select>
+                <div class="hide-sm flex-grow-0 flex-shrink-0 px-2">
+                    <label asp-for="MinBooks"></label>
+                    <input asp-for="MinBooks" class=@intclass min="0" style="width:45px;" placeholder="Min" />
+                    <input asp-for="MaxBooks" class=@intclass min="0" style="width:45px;" placeholder="Max" />
+                </div>
+                <span id="numauthors" class="hide-md badge text-bg-info rounded-pill px-2">@Model.NumAuthors</span>
+                <div class="input-group input-group-sm flex-nowrap justify-content-end px-2">
+                    @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
+                    <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 90%;" /><input type="hidden" />
+                    <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID>@AuthorsModel.SearchCol.AuthorID</button>
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName>@AuthorsModel.SearchCol.AuthorName</button>
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born>@AuthorsModel.SearchCol.Born</button>
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died>@AuthorsModel.SearchCol.Died</button>
+                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description>@AuthorsModel.SearchCol.Description</button>
+                    </div>
+                </div>
+                <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" ID="btnExcelExport" title="Export to Excel"><img src="~/images/Excel.ico" height="32" alt="Excel Export" /></button>
+            </div>
+            <div class="text-center"><span asp-validation-for="MaxBooks"></span></div>
         </form>
         <table id="tblAuthorsHeader" class="table table-sm authors mb-0">
             <thead>

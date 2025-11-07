@@ -93,20 +93,3 @@
     display: none;
 }
 
-.menu {
-    width: 100%;
-    table-layout: fixed;
-
-    td:nth-child(1), td:nth-child(2), td:nth-child(3) {
-        width: 30%;
-    }
-
-    td:nth-child(2) {
-        text-align: center;
-    }
-
-    td:nth-child(3) {
-        text-align: right;
-    }
-}
-

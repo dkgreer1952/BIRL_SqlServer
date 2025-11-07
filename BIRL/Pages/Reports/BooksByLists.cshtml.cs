@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BIRL.Pages.Reports;
 
 public enum HaveReadType
@@ -44,16 +46,16 @@ public class BooksByListsModel : BasePageModel
     public const string Read_Asc_Sort = "Read_Asc_Sort";
     public const string Read_Desc_Sort = "Read_Desc_Sort";
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty(SupportsGet = true), Display(Name = "Have")]
     public HaveReadType HaveType { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty(SupportsGet = true), Display(Name = "Read")]
     public HaveReadType ReadType { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty(SupportsGet = true), Display(Name = "Lists")]
     public int? MinLists { get; set; }
 
     [BindProperty(SupportsGet = true)]

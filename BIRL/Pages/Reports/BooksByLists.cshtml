@@ -20,40 +20,24 @@
                 <span class="badge text-bg-info rounded-pill">@Model.numBooks Books </span>
             </div>
         </div>
-        <div class="col-md text-center">
+        <div class="col-md">
             <form method="post" id="theForm">
                 <input type="checkbox" asp-for="FetchAll" aria-label="Fetch All" class="d-none" />
                 <input type="hidden" asp-for="sortOrder" />
-                <table class="w-75 mx-auto">
-                    <tr>
-                        <td class="hide-sm text-nowrap">
-                            <div class="d-inline">
-                                <span>Have</span>
-                                <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm d-inline" aria-label="Have" style="width:5.5em;">
-                                </select>
-                            </div>
-                            <div class="d-inline">
-                                <span>Read</span>
-                                <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm d-inline" aria-label="Read" style="width:5.5em;">
-                                </select>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="text-nowrap d-inline">
-                                Lists
-                                <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner d-inline" style="width:40px;" placeholder="Min" />
-                                <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner" style="width:40px;" placeholder="Max" />
-                            </div>
-                            <div><span asp-validation-for="MaxLists"></span></div>
-                        </td>
-                        <td>
-                            <button type="submit" id="btnSearch" class="btn btn-primary btn-sm rounded ms-1" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </td>
-                        <td>
-                            <button type="submit" asp-page-handler="Export" class="ExcelButton hide-lg my-1" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
-                        </td>
-                    </tr>
-                </table>
+                <div class="d-flex align-items-center justify-content-center">
+                    <label asp-for="HaveType"></label>
+                    <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm ms-1 me-1" aria-label="Have" style="width:6em;">
+                    </select>
+                    <label asp-for="ReadType"></label>
+                    <select asp-for="ReadType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm ms-1 me-1" aria-label="Read" style="width:6em;">
+                    </select>
+                    <label asp-for="MinLists"></label>
+                    <input asp-for="MinLists" autofocus min="0" tabindex="1" class="form-control form-control-sm rounded ms-1 me-1 nospinner" style="width:45px;" placeholder="Min" aria-label="MinLists" />
+                    <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded me-1 nospinner" style="width:45px;" placeholder="Max" aria-label="MaxLists" />
+                    <div><span asp-validation-for="MaxLists"></span></div>
+                    <button type="submit" id="btnSearch" class="btn btn-primary btn-sm rounded ms-1" title="Search"><i class="fa-solid fa-magnifying-glass" aria-label="Search"></i></button>
+                    <button type="submit" asp-page-handler="Export" tabindex="4" class="ExcelButton hide-lg" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" aria-label="Export" /></button>
+                </div>
             </form>
         </div>
     </div>

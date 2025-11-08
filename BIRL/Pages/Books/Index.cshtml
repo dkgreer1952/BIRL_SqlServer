@@ -20,21 +20,19 @@
                 <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
                 <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" aria-controls="filterMenu" title="Select filter"><i class="fa-solid fa-filter"></i></button>
             </div>
-            <div class="w-50 text-center px-2">
-                @if (!string.IsNullOrEmpty(Model.FilterDescription))
-                {
-                    <h5>@Model.FilterDescription</h5>
-                }
-                else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
-                {
-                    <h5 style="">@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
-                }
-                else
-                @* No Filter. FilterName defaults to "None" in IOptionsValues *@
-                {
-                    <h5>@Model.CurrentFilter.FilterName</h5>
-                }
-            </div>
+            @if (!string.IsNullOrEmpty(Model.FilterDescription))
+            {
+                <h5>@Model.FilterDescription</h5>
+            }
+            else if (!string.IsNullOrEmpty(@Model.CurrentFilter.GroupName))
+            {
+                <h5>@Model.CurrentFilter.GroupName/@Model.CurrentFilter.FilterName</h5>
+            }
+            else
+            @* No Filter. FilterName defaults to "None" in IOptionsValues *@
+            {
+                <h5>@Model.CurrentFilter.FilterName</h5>
+            }
             <span asp-validation-for="Search" class="text-start"></span>
             <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded px-2" role="button" title="Show SQL">@Model.NumBooks</span>
             <div class="hide-sm input-group input-group-sm flex-nowrap px-2" style="width:40%;">

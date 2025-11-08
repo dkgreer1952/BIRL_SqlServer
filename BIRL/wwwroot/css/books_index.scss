@@ -203,7 +203,8 @@ thead th {
 
     h5 {
         width: 100%;
-        display: inline-block !important;
+        margin: auto;
+        text-align: center;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;

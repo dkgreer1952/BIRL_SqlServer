@@ -197,16 +197,12 @@ thead th {
     }
 }
 
-#theHeading {
-    display: flex;
-    justify-content: center;
-
-    h5 {
-        width: 100%;
-        margin: auto;
-        text-align: center;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+.filter-description {
+    width: 100%;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

@@ -85,7 +85,7 @@ function Initialize() {
         switch (nodeName) {
             case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
             case 'button': ShowBookLists(+el.dataset.showLists); break;
-        default:
+            default:
                 const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
                 if (btn != null) {
                     WikiName(btn.dataset.author);
@@ -147,8 +147,8 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             else if (birlMsg.action == dataActions.Deleted) {
                 DeleteBook(birlMsg.id)
-                UpdateColumnCounts(birlMsg.owner)
             }
+            UpdateColumnCounts(birlMsg.owner)
             break;
         case dataItems.Author:
             if (birlMsg.action == dataActions.Updated) {
@@ -252,8 +252,7 @@ function AddBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                        UpdateColumnCounts(owner)
-                   }).catch((error) => {
+                    }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });
@@ -289,8 +288,7 @@ function UpdateBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                        UpdateColumnCounts(owner)
-                   }).catch((error) => {
+                    }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });

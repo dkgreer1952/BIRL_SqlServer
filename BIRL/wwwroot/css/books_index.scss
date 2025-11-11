@@ -36,6 +36,11 @@ thead th {
     width: 100%;
     table-layout: fixed;
 
+    td, th {
+        overflow: hidden;
+        //border: solid 1px;
+    }
+
     th {
         border-bottom: solid 2px;
     }
@@ -48,28 +53,28 @@ thead th {
         width: 12em;
     }
 
-    td:nth-child(2) > a {
-        white-space: pre-line;
-    }
-
     td:nth-child(3), th:nth-child(3) {
         width: 8em;
+        padding-right: 10px;
     }
 
     td:nth-child(4), th:nth-child(4) {
-        width: 7em;
+        width: 4em;
     }
 
     td:nth-child(5), th:nth-child(5) {
-        width: 6em;
-        overflow: hidden;
+        width: 5em;
         text-align: center;
     }
 
     td:nth-child(6), th:nth-child(6) {
-        width: 5em;
-        text-align: right;
-        padding-right: 1em;
+        width: 4em;
+        text-align: center;
+    }
+
+    td:nth-child(6) button {
+        margin: 0;
+        padding: 0;
     }
 
     td:nth-child(7), th:nth-child(7) {
@@ -126,7 +131,7 @@ thead th {
     }
 
     td:nth-child(14), th:nth-child(14) {
-        width: 1.5em;
+        width: 1em;
         text-align: right;
     }
 }

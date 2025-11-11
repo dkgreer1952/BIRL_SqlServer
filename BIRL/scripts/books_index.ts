@@ -148,7 +148,7 @@ bcDataChanged.onmessage = (messageEvent) => {
             else if (birlMsg.action == dataActions.Deleted) {
                 DeleteBook(birlMsg.id)
             }
-            UpdateColumnCounts(birlMsg.owner)
+            setTimeout(function () { UpdateColumnCounts(birlMsg.owner); }, 500);
             break;
         case dataItems.Author:
             if (birlMsg.action == dataActions.Updated) {

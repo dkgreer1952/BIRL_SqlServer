@@ -46,42 +46,42 @@
         d1["sortOrder"] = @Model.HardcoverSort;
     }
     <th class="hide-md">
-        <div><span id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</span></div>
+        <div id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</div>
         <a asp-page="./Index" asp-all-route-data="d1" title="Hardcover">@Html.DisplayNameFor(model => model.books[0].Hardcover)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.PaperbackSort;
     }
     <th class="hide-md">
-        <div><span id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</span></div>
+        <div id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</div>
         <a asp-page="./Index" asp-all-route-data="d1" title="Paperback">@Html.DisplayNameFor(model => model.books[0].Paperback)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.KindleSort;
     }
     <th class="hide-md">
-        <div><span id="numKindle" class="header-count">@Model.columnCounts.NumKindle</span></div>
+        <div id="numKindle" class="header-count">@Model.columnCounts.NumKindle</div>
         <a asp-page="./Index" asp-all-route-data="d1" title="Kindle">@Html.DisplayNameFor(model => model.books[0].Kindle)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.NookSort;
     }
     <th class="hide-md">
-        <div><span id="numNook" class="header-count">@Model.columnCounts.NumNook</span></div>
+        <div id="numNook" class="header-count">@Model.columnCounts.NumNook</div>
         <a asp-page="./Index" asp-all-route-data="d1" title="Nook">@Html.DisplayNameFor(model => model.books[0].Nook)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.AcquiredSort;
     }
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
-        <div><span id="numAcquired" class="header-count">@Model.columnCounts.NumAcquired</span></div>
+        <div id="numAcquired" class="header-count">@Model.columnCounts.NumAcquired</div>
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Acquired)</a>
     </th>
     @{
         d1["sortOrder"] = @Model.ReadSort;
     }
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-xl">
-        <div><span id="numRead" class="header-count">@Model.columnCounts.NumRead</span></div>
+        <div id="numRead" class="header-count">@Model.columnCounts.NumRead</div>
         <a asp-page="./Index" asp-all-route-data="d1">@Html.DisplayNameFor(model => model.books[0].Read)</a>
     </th>
     @if (Model.Listid != 0)

@@ -315,7 +315,7 @@ function DeleteBook(id: number) {
 }
 
 function UpdateColumnCounts(owner: string) {
-    const countEls = document.querySelectorAll<HTMLSpanElement>('*.header-count');
+    const countEls = document.querySelectorAll<HTMLDivElement>('*.header-count');
     if (showcounts) {
         const url = `?handler=ColumnCounts&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
         fetch(url)
@@ -329,8 +329,8 @@ function UpdateColumnCounts(owner: string) {
                 document.getElementById("numAcquired").textContent = counts.numAcquired.toString()
                 document.getElementById("numRead").textContent = counts.numRead.toString()
 
-                countEls.forEach(span => {
-                    span.classList.remove('invisible');
+                countEls.forEach(el => {
+                    el.classList.remove('invisible');
                 })
             }).catch((error) => {
                 console.error(error)
@@ -338,8 +338,8 @@ function UpdateColumnCounts(owner: string) {
             });
     }
     else {
-        countEls.forEach(span => {
-            span.classList.add('invisible');
+        countEls.forEach(el => {
+            el.classList.add('invisible');
         })
     }
 }

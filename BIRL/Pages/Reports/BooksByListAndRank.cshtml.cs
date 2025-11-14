@@ -1,4 +1,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
+using NPOI.SS.Formula.Functions;
+using NPOI.XWPF.UserModel;
+using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Reports
 {
@@ -43,18 +46,22 @@ namespace BIRL.Pages.Reports
         {
             filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner)).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
 
-            IQueryable<BooksByListAndRankModelItem> qryReport = from l in _context.BooksListsLinks
-                                                                where l.OwnerId.Equals(DataOwner)
-                                                                group l by new { l.ListId, l.Rank, l.OwnerId } into grp
+            IQueryable<BooksByListAndRankModelItem> qryReport = from lists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
+                                                                join listLinks in _context.BooksListsLinks
+                                                                on new { lists.OwnerId, lists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
+                                                                from link in linksGrp.DefaultIfEmpty()
+                                                                select new { lists, link } into listGrp
+                                                                group listGrp by new { listGrp.lists.ListId, listGrp.link.Rank, listGrp.lists.OwnerId } into grp
                                                                 select new
                                                                 {
                                                                     grp.Key.ListId,
                                                                     grp.Key.Rank,
-                                                                    NumBooks = grp.Count(),
+                                                                    NumBooks = grp.Count(g => g.link != null),
                                                                     grp.Key.OwnerId
                                                                 } into grp2
                                                                 join lists in _context.Lists on new { grp2.ListId, grp2.OwnerId } equals new { lists.ListId, lists.OwnerId } into grp3
                                                                 from theJoin in grp3
+                                                                where theJoin.OwnerId.Equals(DataOwner)
                                                                 orderby theJoin.ListName, (grp2.Rank == null) descending, grp2.Rank
                                                                 select new BooksByListAndRankModelItem
                                                                 {
@@ -65,6 +72,24 @@ namespace BIRL.Pages.Reports
                                                                     NumBooks = grp2.NumBooks,
                                                                     OwnerId = grp2.OwnerId
                                                                 };
+            /*
+            Generated SQL:
+            SELECT[l0].[ListName], [l0].[ListId], [l0].[Description] AS[ListDescription], [s].[Rank], [s].[NumBooks], [s].[OwnerId]
+            FROM(
+                SELECT[l].[ListId], [b].[Rank], COUNT(CASE
+                    WHEN[b].[BookId] IS NOT NULL AND[b].[ListId] IS NOT NULL AND[b].[OwnerId] IS NOT NULL THEN 1
+                END) AS[NumBooks], [l].[OwnerId]
+                FROM[Lists] AS[l]
+                LEFT JOIN[BooksListsLink] AS[b] ON[l].[OwnerId] = [b].[OwnerId] AND[l].[ListId] = [b].[ListId]
+                GROUP BY[l].[ListId], [b].[Rank], [l].[OwnerId]
+            ) AS[s]
+            INNER JOIN[Lists] AS[l0] ON[s].[ListId] = [l0].[ListId] AND[s].[OwnerId] = [l0].[OwnerId]
+            WHERE[l0].[OwnerId] = @DataOwner
+            ORDER BY[l0].[ListName], CASE
+                WHEN[s].[Rank] IS NULL THEN CAST(1 AS bit)
+                ELSE CAST(0 AS bit)
+            END DESC, [s].[Rank]
+            */
 
             if (selectedList > 0)
             {

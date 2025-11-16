@@ -159,7 +159,9 @@ function UpdateAuthor(id: number, owner: string) {
                 .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                 ).then((html) => {
                     row.innerHTML = html
-                    tbody.prepend(row);
+                    if (row.parentElement == null) {
+                        tbody.prepend(row);
+                    }
                 }).catch((error) => {
                     console.error(error)
                     alert(error)

@@ -64,13 +64,14 @@ bcConfigChanged.onmessage = (messageEvent) => {
 function AddGenre(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];
     let num = +numGenres.textContent;
-    const row = tbody.insertRow(0);
-    row.id = `GenreId${id}`;
+    const newRow = document.createElement('tr') as HTMLTableRowElement;
+    newRow.id = `GenreId${id}`;
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     fetch(url)
         .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
         ).then((html) => {
-            row.innerHTML = html;
+            newRow.innerHTML = html;
+            tbody.prepend(newRow);
         }).catch((error) => {
             console.error(error)
             alert(error)

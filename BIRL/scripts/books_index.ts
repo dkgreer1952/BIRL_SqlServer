@@ -241,18 +241,21 @@ function AddBook(id: number, owner: string) {
         .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
         ).then((IsVisible) => {
             if (IsVisible) {
-                const theRow = tblBooks.tBodies[0].insertRow(0)
-                theRow.id = rowid
+                //Create a new row off-DOM and populate it
+                const newRow = document.createElement('tr') as HTMLTableRowElement;
+                newRow.id = rowid;
                 const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${parseBool(tblBooks.dataset.descriptions)}&listId=${parseInt(tblBooks.dataset.listId)}`
                 fetch(url)
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {
-                        theRow.innerHTML = html;
-                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        newRow.innerHTML = html;
+                        const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                    }).catch((error) => {
+                        //Insert the off-DOM row at the top
+                        tblBooks.tBodies[0].prepend(newRow);
+                   }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });
@@ -275,7 +278,7 @@ function UpdateBook(id: number, owner: string) {
         ).then((IsVisible) => {
             if (IsVisible) {
                 if (theRow == null) {
-                    theRow = tblBooks.tBodies[0].insertRow(0)
+                    theRow = document.createElement('tr') as HTMLTableRowElement;
                     theRow.id = rowid
                     btnSql.textContent = (++numbooks).toString()
                 }
@@ -288,7 +291,8 @@ function UpdateBook(id: number, owner: string) {
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
-                    }).catch((error) => {
+                        tblBooks.tBodies[0].prepend(theRow);
+                  }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });

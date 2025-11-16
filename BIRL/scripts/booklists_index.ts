@@ -64,13 +64,14 @@ bcConfigChanged.onmessage = (messageEvent) => {
 function AddBooklist(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblBookList').tBodies[0];
     let num = +numLists.textContent;
-    const row = tbody.insertRow(0);
-    row.id = `ListID${id}`;
+    const newRow = document.createElement('tr') as HTMLTableRowElement;
+    newRow.id = `ListID${id}`;
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     fetch(url)
         .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
         ).then((html) => {
-            row.innerHTML = html;
+            newRow.innerHTML = html;
+            tbody.prepend(newRow);
         }).catch((error) => {
             console.error(error)
             alert(error)

@@ -104,13 +104,14 @@ function AddAuthor(id: number, owner: string) {
     fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((isVisible) => {
         if (isVisible) {
-            const row = tbody.insertRow(0)
-            row.id = `AuthorId${id}`
+            const newRow = document.createElement('tr') as HTMLTableRowElement;
+            newRow.id = `AuthorId${id}`
             const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
             fetch(url)
                 .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                 ).then((html) => {
-                    row.innerHTML = html
+                    newRow.innerHTML = html;
+                    tbody.prepend(newRow);
                 }).catch((error) => {
                     console.error(error)
                     alert(error)
@@ -149,7 +150,7 @@ function UpdateAuthor(id: number, owner: string) {
     ).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
-                row = tbody.insertRow(0)
+                row = document.createElement('tr') as HTMLTableRowElement;
                 row.id = rowid
                 numAuthors.textContent = (++num).toString()
             }
@@ -158,6 +159,7 @@ function UpdateAuthor(id: number, owner: string) {
                 .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                 ).then((html) => {
                     row.innerHTML = html
+                    tbody.prepend(row);
                 }).catch((error) => {
                     console.error(error)
                     alert(error)

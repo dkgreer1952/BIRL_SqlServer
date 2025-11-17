@@ -10,7 +10,8 @@ const
     listsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
     btnClear = getElementById<HTMLButtonElement>('btnClear'),
     clearText = 'Clear Filter',
-    confirm = 'Confirm: Clear Filter?';
+    confirm = 'Confirm: Clear Filter?',
+    bDescriptions = parseBool(tblBooks.dataset.descriptions);
 
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
 
@@ -244,7 +245,7 @@ function AddBook(id: number, owner: string) {
                 //Create a new row off-DOM and populate it
                 const newRow = document.createElement('tr') as HTMLTableRowElement;
                 newRow.id = rowid;
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${parseBool(tblBooks.dataset.descriptions)}&listId=${parseInt(tblBooks.dataset.listId)}`
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
                 fetch(url)
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {
@@ -282,7 +283,7 @@ function UpdateBook(id: number, owner: string) {
                     theRow.id = rowid
                     btnSql.textContent = (++numbooks).toString()
                 }
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${parseBool(tblBooks.dataset.descriptions)}&listId=${parseInt(tblBooks.dataset.listId)}`
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
                 fetch(url)
                     .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
                     ).then((html) => {

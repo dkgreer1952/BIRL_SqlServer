@@ -407,7 +407,6 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
     .#{$name}::after {
         font: var(--fa-font-solid);
         content: $glyph;
-        margin-inline-start: 3px;
     }
 }
 

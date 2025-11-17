@@ -79,7 +79,7 @@
     dBook["Listid"] = Model.List.ListId.ToString();
     dBook["Rank"] = Model.List.Rank?.ToString();
 
-    <td>
+    <td class="hide-sm">
         <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@Model.List.Rank</a>
     </td>
 }

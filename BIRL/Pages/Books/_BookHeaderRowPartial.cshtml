@@ -87,7 +87,7 @@
     @if (Model.Listid != 0)
     {
         d1["sortOrder"] = @Model.RankSort;
-        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort)">
+        <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort) hide-sm">
             <a asp-page="./Index" asp-all-route-data="d1">Rank</a>
         </th>
     }

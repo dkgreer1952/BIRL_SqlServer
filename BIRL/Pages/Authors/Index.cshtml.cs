@@ -300,7 +300,7 @@ public partial class AuthorsModel : BasePageModel
         public bool chkRefs { get; set; }
         public bool chkDescription { get; set; }
     }
-    public IActionResult OnGetIsVisible(int AuthorId, string OwnerId, int? MinBooks, int? MaxBooks, string Search, string SearchIn, int authorFilter)
+    public IActionResult OnGetIsVisible(int AuthorId, string OwnerId, string Search, string SearchIn)
     {
         bool isVisible = false;
 
@@ -308,11 +308,11 @@ public partial class AuthorsModel : BasePageModel
 
         if (qry.AsNoTracking().Where(a => a.AuthorId == AuthorId).FirstOrDefault() is AuthorItem author)
         {
-            if (authorFilter == (int)AuthorFilterType.References)
+            if (authorFilter == AuthorFilterType.References)
             {
                 isVisible = !string.IsNullOrEmpty(author?.Description) && RegexReferences().IsMatch(author.Description);
             }
-            else if (authorFilter == (int)AuthorFilterType.NoDescription)
+            else if (authorFilter == AuthorFilterType.NoDescription)
             {
                 isVisible = string.IsNullOrEmpty(author.Description);
             }

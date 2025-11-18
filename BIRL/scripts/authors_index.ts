@@ -8,7 +8,6 @@ const
     minBooksEl = getElementById<HTMLInputElement>('MinBooks'),
     maxBooksEl = getElementById<HTMLInputElement>('MaxBooks'),
     searchEl = getElementById<HTMLInputElement>('Search'),
-    filterInputEl = getElementById<HTMLInputElement>('authorFilter'),
     authorFilterEl = getElementById<HTMLSelectElement>('authorFilter'),
     form = getElementById<HTMLFormElement>('theForm');
 
@@ -26,6 +25,7 @@ document.getElementById('tblAuthors').onclick = (evt) => {
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage;
+
     switch (birlMsg.item) {
         case dataItems.DataOwner: location.href = '/Authors'; break;
         case dataItems.Book:
@@ -73,9 +73,37 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         case dataItems.BooksAuthorsLink:
-            const row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)
+            let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)
             if (row != null) {
                 row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString())
+            }
+            else {
+                //This author is not presently on the screen. Should it be?
+
+                let url = `?handler=IsVisible&AuthorId=${birlMsg.id}&OwnerId=${birlMsg.owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
+                fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                ).then((isVisible) => {
+                    if (isVisible) {
+                        //It should be.  Create and insert it
+                        const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
+                        row = document.createElement('tr') as HTMLTableRowElement;
+                        row.id = `AuthorId${birlMsg.id}`
+                        url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
+                        fetch(url)
+                            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                            ).then((html) => {
+                                row.innerHTML = html;
+                                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                                tbody.prepend(row);
+                            }).catch((error) => {
+                                console.error(error)
+                                alert(error)
+                            });
+                    }
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
+                });
             }
             break;
         default:
@@ -93,13 +121,9 @@ bcConfigChanged.onmessage = (messageEvent) => {
 function AddAuthor(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
 
-    const authorFilter = filterInputEl.value
-    let minBooks = minBooksEl.value
-    let maxBooks = maxBooksEl.value
-
     let num = +numAuthors.textContent;
 
-    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
+    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
 
     fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((isVisible) => {
@@ -140,11 +164,7 @@ function UpdateAuthor(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0];
     let num = +numAuthors.textContent;
 
-    const authorFilter = filterInputEl.value;
-    let minBooks = minBooksEl.value;
-    let maxBooks = maxBooksEl.value;
-
-    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&MinBooks=${minBooks}&MaxBooks=${maxBooks}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}&authorFilter=${authorFilter}`
+    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
 
     fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((isVisible) => {

@@ -40,6 +40,16 @@ public partial class BaseAuthorsPageModel : BasePageModel
     )]
     private static partial Regex RegexReferences();
 
+    private string StripRefs(string instr)
+    {
+        string d1 = StringOps.Process(instr); //Clean up apostrophes and quotes
+
+        QuotesVerified = d1.Count(q => q == '"') % 2 == 0; //Ensure even number of double quotes
+
+        //and delete references outside of quoted strings
+        return QuotesVerified ? RegexReferences().Replace(d1, string.Empty) : d1;
+    }
+
     private void DeleteReferences()
     {
         DeleteReferencesClicked = true;
@@ -52,14 +62,7 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        string d1 = StringOps.Process(Author.Description); //Clean up apostrophes and quotes
-
-        QuotesVerified = d1.Count(q => q == '"') % 2 == 0; //Ensure even number of double quotes
-
-        if (QuotesVerified)
-        {
-            Author.Description = RegexReferences().Replace(d1, string.Empty); //and delete references outside of quoted strings
-        }
+        Author.Description = StripRefs(Author.Description);
 
         if (DescriptionChanged = Author.Description != OriginalDescription)
         {
@@ -72,6 +75,10 @@ public partial class BaseAuthorsPageModel : BasePageModel
         DeleteReferences();
 
         ModelState["Author.Description"].AttemptedValue = Author.Description; //Allow the TextArea to receive the update
+    }
+    public IActionResult OnPostStripRefs([FromBody] string instr)
+    {
+        return new JsonResult(StripRefs(instr));
     }
 
 }

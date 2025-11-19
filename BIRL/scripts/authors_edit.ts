@@ -1,7 +1,10 @@
 ﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, FetchError, ConfigMessage } from 'globals'
 
-const bcDataChanged = new BroadcastChannel(broadcastChannel);
-const bcConfigChanged = new BroadcastChannel(configChannel);
+const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
+    bcConfigChanged = new BroadcastChannel(configChannel),
+    descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description'),
+    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
@@ -17,6 +20,42 @@ bcConfigChanged.onmessage = (messageEvent) => {
     };
 };
 
+async function stripRefs(instr: string) {
+    const url = `?handler=StripRefs`;
+    let outstr = '';
+    await fetch(url, {
+        method: 'post',
+        headers: {
+            "Content-type": 'application/json',
+            "RequestVerificationToken": token
+        },
+        body: JSON.stringify(instr)
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((noRefs) => {
+        outstr = noRefs;
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+    return outstr;
+}
+
+descriptionEl.onpaste = (event) => {
+    event.preventDefault();
+    stripRefs(event.clipboardData.getData('text')).then((noRefs) => {
+        descriptionEl.value = noRefs;
+        setDirty();
+    })
+}
+
+descriptionEl.ondrop = (event) => {
+    event.preventDefault();
+    stripRefs(event.dataTransfer.getData('text')).then((noRefs) => {
+        descriptionEl.value = noRefs;
+        setDirty();
+    })
+}
+
 window.onbeforeunload = BeforeWeGo;
 
 const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
@@ -28,7 +67,7 @@ submitBtns.forEach(btn => btn.onclick = notLeaving)
 document.querySelector<HTMLButtonElement>('button.btn-cancel').onclick = Cancel
 
 getElementById<HTMLButtonElement>('btnWiki').onclick = () => {
-    WikiName(getElementById<HTMLInputElement>('Author_Authorname').value)
+    WikiName(getElementById<HTMLInputElement>('Author_AuthorName').value)
 }
 
 function ShowNumBooks() {
@@ -36,9 +75,7 @@ function ShowNumBooks() {
     const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid');
     const authorEl = getElementById<HTMLInputElement>('Author_Authorid');
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
-    fetch(url, {
-        method: 'get',
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
     ).then((numbooks) => {
         theLink.textContent = numbooks;
     }).catch((error) => {

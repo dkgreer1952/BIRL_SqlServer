@@ -15,7 +15,8 @@ declare global {
     function ActivateTooltips(): void
     function WikiName(AuthorName: string): void
     function GoodReads(title: string, AuthorName: string): void
-    function displayBusyIndicator(): void
+    function BookSearch(title: string, AuthorName: string): void
+   function displayBusyIndicator(): void
     function getCookie(cname: string): string
 }
 

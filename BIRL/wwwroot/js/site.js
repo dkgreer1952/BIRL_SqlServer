@@ -1,7 +1,7 @@
 ﻿
 let Leaving = true;
 let WikiWindow;
-let GoogleWindow;
+let GoodreadsWindow;
 
 function globalInit() {
     setBanner()
@@ -176,9 +176,39 @@ function WikiName(AuthorName) {
 };
 
 function GoodReads(title, AuthorName) {
+    const url = 'https://www.goodreads.com/search?utf8=%E2%9C%93&query=';
+    let Title = title.replace(/\s+|(\r?\n)+/g, "+").replace('&', '%26').replace('#', '%23');
+    let query, lastName;
+
+    if (AuthorName != null && AuthorName.length > 0) {
+        let comma = AuthorName.indexOf(',')
+        lastName = comma != -1 ? AuthorName.substring(0, comma) : AuthorName
+    }
+
+    if (lastName != null && lastName.length > 0) {
+        query = `${Title}%2F${lastName}`;
+    }
+    else {
+        query = Title;
+    }
+
+    if (GoodreadsWindow == null || GoodreadsWindow.closed) {
+        GoodreadsWindow = window.open(url + query);
+    }
+    else {
+        GoodreadsWindow.location = url + query;
+        GoodreadsWindow.focus();
+    }
+    return false;
+
+};
+
+//Google version:
+
+function BookSearch(title, AuthorName) {
     const url = 'https:////www.google.com/search?q='
-    //const url = 'https://www.goodreads.com/search?utf8=%E2%9C%93&query='
-    let Title = encodeURIComponent(title.replace('\n', ' '))
+
+    let Title = encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, "+"));
     let query, lastName;
 
     if (AuthorName != null && AuthorName.length > 0) {
@@ -193,15 +223,15 @@ function GoodReads(title, AuthorName) {
         query = Title;
     }
 
-    query += '+goodreads'
+    query += ' goodreads AI summary'
 
-    if (GoogleWindow == null || GoogleWindow.closed) {
-        GoogleWindow = window.open(url + query);
+    if (GoodreadsWindow == null || GoodreadsWindow.closed) {
+        GoodreadsWindow = window.open(url + query);
     }
     else {
         //This block will never be entered when targeting a Google url as Google returns a closed window
-        GoogleWindow.location = url + query;
-        GoogleWindow.focus();
+        GoodreadsWindow.location = url + query;
+        GoodreadsWindow.focus();
     }
     return false;
 

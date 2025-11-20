@@ -106,7 +106,7 @@ getElementById<HTMLButtonElement>('btnGoodReads').onclick = () => {
     }
     catch (e) { }
 
-    GoodReads(bookTitle.value, AuthorName)
+    BookSearch(bookTitle.value, AuthorName)
 }
 
 function SortEvt() {

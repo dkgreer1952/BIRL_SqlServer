@@ -83,13 +83,20 @@ function Initialize() {
 
     document.getElementById('tblBooks').onclick = (evt) => {
         const el = evt.target as HTMLElement, nodeName = el.nodeName.toLowerCase();
+        let authorEl: HTMLAnchorElement;
+        let bookIdEl: HTMLAnchorElement;
         switch (nodeName) {
-            case 'span': GoodReads(el.textContent, el.dataset.authorname); break;
-            case 'button': ShowBookLists(+el.dataset.showLists); break;
+            case 'span':
+                authorEl = el.parentElement.nextElementSibling.querySelector(`a`);
+                GoodReads(el.textContent, authorEl?.textContent); break;
+            case 'button':
+                bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
+                ShowBookLists(+bookIdEl.textContent); break;
             default:
-                const btn = el.closest(`button[data-author]`) as HTMLButtonElement;
+                const btn = el.closest(`button`) as HTMLButtonElement;
                 if (btn != null) {
-                    WikiName(btn.dataset.author);
+                    authorEl = btn.nextElementSibling as HTMLAnchorElement;
+                    WikiName(authorEl.textContent);
                 }
         }
     }

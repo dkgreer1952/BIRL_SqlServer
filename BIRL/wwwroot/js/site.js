@@ -175,22 +175,21 @@ function WikiName(AuthorName) {
     return false;
 };
 
+function getLastName(authorName) {
+    let lastName = '';
+    if (authorName != null && authorName.length > 0) {
+        const comma = authorName.indexOf(',')
+        lastName = comma != -1 ? authorName.substring(0, comma) : authorName
+    }
+    return lastName;
+}
+
 function GoodReads(title, AuthorName) {
     const url = 'https://www.goodreads.com/search?utf8=%E2%9C%93&query=';
     let Title = title.replace(/\s+|(\r?\n)+/g, "+").replace('&', '%26').replace('#', '%23');
-    let query, lastName;
 
-    if (AuthorName != null && AuthorName.length > 0) {
-        let comma = AuthorName.indexOf(',')
-        lastName = comma != -1 ? AuthorName.substring(0, comma) : AuthorName
-    }
-
-    if (lastName != null && lastName.length > 0) {
-        query = `${Title}%2F${lastName}`;
-    }
-    else {
-        query = Title;
-    }
+    const lastName = getLastName(AuthorName);
+    const query = lastName.length > 0 ? `${Title}%2F${lastName}` : Title;
 
     if (GoodreadsWindow == null || GoodreadsWindow.closed) {
         GoodreadsWindow = window.open(url + query);
@@ -208,22 +207,10 @@ function GoodReads(title, AuthorName) {
 function BookSearch(title, AuthorName) {
     const url = 'https:////www.google.com/search?q='
 
-    let Title = encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, "+"));
-    let query, lastName;
+    let Title = title.replace(/\s+|(\r?\n)+/g, "+").replace('&', '%26').replace('#', '%23');
 
-    if (AuthorName != null && AuthorName.length > 0) {
-        let comma = AuthorName.indexOf(',')
-        lastName = comma != -1 ? AuthorName.substring(0, comma) : AuthorName
-    }
-
-    if (lastName != null && lastName.length > 0) {
-        query = Title + '+' + lastName;
-    }
-    else {
-        query = Title;
-    }
-
-    query += ' goodreads AI summary'
+    const lastName = getLastName(AuthorName);
+    const query = (lastName.length > 0 ? `${Title} ${lastName}` : Title) + ' goodreads AI summary';
 
     if (GoodreadsWindow == null || GoodreadsWindow.closed) {
         GoodreadsWindow = window.open(url + query);

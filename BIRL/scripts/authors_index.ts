@@ -16,10 +16,10 @@ authorFilterEl.onchange = () => {
 }
 
 document.getElementById('tblAuthors').onclick = (evt) => {
-    const btn = (evt.target as HTMLElement).closest(`button[data-author]`) as HTMLButtonElement;
+    const btn = evt.target as HTMLElement;
 
-    if (btn != null) {
-        WikiName(btn.dataset.author)
+    if (btn.classList.contains('btn-wiki')) {
+        WikiName(btn.nextElementSibling.textContent);
     }
 }
 

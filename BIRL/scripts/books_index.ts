@@ -88,16 +88,18 @@ function Initialize() {
         switch (nodeName) {
             case 'span':
                 authorEl = el.parentElement.nextElementSibling.querySelector(`a`);
-                GoodReads(el.textContent, authorEl?.textContent); break;
+                GoodReads(el.textContent, authorEl?.textContent);
+                break;
             case 'button':
-                bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
-                ShowBookLists(+bookIdEl.textContent); break;
-            default:
-                const btn = el.closest(`button`) as HTMLButtonElement;
-                if (btn != null) {
-                    authorEl = btn.nextElementSibling as HTMLAnchorElement;
-                    WikiName(authorEl.textContent);
+                if (el.classList.contains('btn-wiki')) {
+                    WikiName(el.nextElementSibling.textContent);
                 }
+                else {
+                    bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
+                    ShowBookLists(+bookIdEl.textContent);
+                }
+                break;
+            default:
         }
     }
 
@@ -263,7 +265,7 @@ function AddBook(id: number, owner: string) {
                         }
                         //Insert the off-DOM row at the top
                         tblBooks.tBodies[0].prepend(newRow);
-                   }).catch((error) => {
+                    }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });
@@ -302,7 +304,7 @@ function UpdateBook(id: number, owner: string) {
                         if (theRow.parentElement == null) {
                             tblBooks.tBodies[0].prepend(theRow);
                         }
-                  }).catch((error) => {
+                    }).catch((error) => {
                         console.error(error)
                         alert(error)
                     });

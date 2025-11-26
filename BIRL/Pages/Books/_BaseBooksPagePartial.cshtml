@@ -49,42 +49,49 @@
                 <div class="col-md border-thin">
                     <div class="m-2">
                         <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover"></div>
-                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                        {
-                            <label asp-for="Book.OwnerId" class="@labelclass me-1"></label>
-                            <input asp-for="Book.OwnerId" readonly="readonly" class="d-inline form-control-plaintext" style="width:150px;" />
-                        }
-                        else
-                        {
-                            <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
-                        }
-                        @if ((string)ViewData["Mode"] == "Edit")
-                        {
-                            <label asp-for="Book.BookId" class="@labelclass me-1"></label>
-                            <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="d-inline form-control-plaintext" />
-                        }
-                        <div class="form-floating">
-                            <textarea asp-for="Book.Title" autofocus="autofocus" style="width:80%; height:75px; display:inline;" tabindex="1" class="@elementclass"></textarea>
-                            <label asp-for="Book.Title" class="@labelclass"></label>
-                            <button type="button" id="btnGoodReads" class="btn btn-info btn-sm rounded" style="vertical-align:top; margin-top:20px;"
+                        <div class="d-flex align-items-center justify-content-start">
+                            @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                            {
+                                <label asp-for="Book.OwnerId" class="me-1"></label>
+                                <input asp-for="Book.OwnerId" readonly="readonly" class="form-control-plaintext" style="width:150px;" />
+                            }
+                            else
+                            {
+                                <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
+                            }
+                            @if ((string)ViewData["Mode"] == "Edit")
+                            {
+                                <label asp-for="Book.BookId" class="me-1"></label>
+                                <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="form-control-plaintext" />
+                            }
+                        </div>
+                        <div class="d-flex align-items-center justify-content-start">
+                            <div class="form-floating" style="width: 85%;">
+                                <textarea asp-for="Book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
+                                <label asp-for="Book.Title" class="@labelclass"></label>
+                            </div>
+                            <button type="button" id="btnGoodReads" class="btn btn-info btn-sm rounded"
                                     title="Look up using Google">
                                 <i class="fa-brands fa-goodreads-g fa-2x"></i>
                             </button>
+                            <input id="chkBriefSummary" type="checkbox" class="form-check-input ms-2" title="Include Brief Summary" />
                         </div>
                         <div>
                             <span asp-validation-for="Book.Title"></span>
                         </div>
-                        <div class="form-floating float-start" style="max-width:120px;">
-                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="2" class="@elementclass" />
-                            <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
-                        </div>
-                        <div class="form-floating float-start" style="max-width:120px;">
-                            <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="3" class="@elementclass" />
-                            <label asp-for="Book.Published" class="@labelclass"></label>
-                        </div>
-                        <div class="form-floating" style="max-width:170px;">
-                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="4" class="@elementclass" />
-                            <label asp-for="Book.Edition" class="@labelclass"></label>
+                        <div class="d-flex align-items-center justify-content-start">
+                            <div class="form-floating" style="max-width:120px;">
+                                <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="2" class="@elementclass" />
+                                <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
+                            </div>
+                            <div class="form-floating" style="max-width:120px;">
+                                <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="3" class="@elementclass" />
+                                <label asp-for="Book.Published" class="@labelclass"></label>
+                            </div>
+                            <div class="form-floating" style="max-width:170px;">
+                                <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="4" class="@elementclass" />
+                                <label asp-for="Book.Edition" class="@labelclass"></label>
+                            </div>
                         </div>
                         <div class="p-1">
                             <div class='form-check form-check-inline ms-2'>
@@ -104,15 +111,17 @@
                                 <label class="form-check-label" asp-for="chkNook">Nook</label>
                             </div>
                         </div>
-                        <div class="form-floating float-start">
-                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" tabindex="9" style="width:130px;" class="@elementclass" />
-                            <label asp-for="AcquiredStr" class="@labelclass"></label>
-                            <span asp-validation-for="AcquiredStr"></span>
-                       </div>
-                        <div class="form-floating">
-                            <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="10" style="width:130px;" class="@elementclass" />
-                            <label asp-for="ReadStr" class="@labelclass"></label>
-                            <span asp-validation-for="ReadStr"></span>
+                        <div class="d-flex align-items-center justify-content-start">
+                            <div class="form-floating">
+                                <input asp-for="AcquiredStr" value="@Model.AcquiredStr" tabindex="9" style="width:130px;" class="@elementclass" />
+                                <label asp-for="AcquiredStr" class="@labelclass"></label>
+                                <span asp-validation-for="AcquiredStr"></span>
+                            </div>
+                            <div class="form-floating">
+                                <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="10" style="width:130px;" class="@elementclass" />
+                                <label asp-for="ReadStr" class="@labelclass"></label>
+                                <span asp-validation-for="ReadStr"></span>
+                            </div>
                         </div>
                         <div class="input-group input-group-sm flex-nowrap p-1">
                             <input asp-for="@Model.Book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />

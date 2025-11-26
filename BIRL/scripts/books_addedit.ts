@@ -88,7 +88,7 @@ nameHeader.onclick = SortEvt
 dateHeader.onclick = SortEvt
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
+const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
 inputEls.forEach(input => input.onchange = () => setDirty())
 
 const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#logout,#btnSearchISBN`) as NodeListOf<HTMLButtonElement>

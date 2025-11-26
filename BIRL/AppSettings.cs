@@ -21,6 +21,8 @@ public class BIRL_Authentication
 public class BIRL_Google
 {
     public string ApplicationName { get; set; }
+
+    //https://console.cloud.google.com/apis/credentials?project=birl-220011
     public string APIKey { get; set; }
 }
 public class AppSettings

@@ -76,6 +76,8 @@
 		<Content Remove="wwwroot\js\send_confirm.js.map" />
 		<Content Remove="wwwroot\js\site.js" />
 		<Content Remove="wwwroot\js\user_edit.js" />
+		<Content Remove="wwwroot\lib\validation\aspnet-validation.js" />
+		<Content Remove="wwwroot\lib\validation\aspnet-validation.min.js.map" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -162,6 +164,8 @@
 		<None Include="wwwroot\js\send_confirm.js.map" />
 		<None Include="wwwroot\js\site.js" />
 		<None Include="wwwroot\js\user_edit.js" />
+		<None Include="wwwroot\lib\validation\aspnet-validation.js" />
+		<None Include="wwwroot\lib\validation\aspnet-validation.min.js.map" />
 	</ItemGroup>
 
 	<ItemGroup>

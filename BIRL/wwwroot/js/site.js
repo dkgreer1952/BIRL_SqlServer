@@ -211,8 +211,9 @@ function BookSearch(title, AuthorName) {
     const url = 'https:////www.google.com/search?q='
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);
+    const suffix = document.getElementById('chkBriefSummary').checked ? ' brief summary' : ' goodreads';
 
-    const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + ' goodreads AI summary';
+    const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + suffix;
 
     if (GoodreadsWindow == null || GoodreadsWindow.closed) {
         GoodreadsWindow = window.open(url + query);

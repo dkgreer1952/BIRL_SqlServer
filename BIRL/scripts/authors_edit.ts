@@ -39,20 +39,34 @@ async function stripRefs(instr: string) {
     });
     return outstr;
 }
+function pasteText(theText: string) {
+    const start = descriptionEl.selectionStart; // Get caret start position
+    const end = descriptionEl.selectionEnd; // Get caret end position
+
+    // Insert the pasted text at the caret position
+    const before = descriptionEl.value.substring(0, start);
+    const after = descriptionEl.value.substring(end);
+
+    descriptionEl.value = before + theText + after;
+
+    // Move the caret to the end of the inserted text
+    const newCaretPosition = start + theText.length;
+    descriptionEl.setSelectionRange(newCaretPosition, newCaretPosition);
+
+    setDirty();
+}
 
 descriptionEl.onpaste = (event) => {
     event.preventDefault();
     stripRefs(event.clipboardData.getData('text')).then((noRefs) => {
-        descriptionEl.value = noRefs;
-        setDirty();
+        pasteText(noRefs);
     })
 }
 
 descriptionEl.ondrop = (event) => {
     event.preventDefault();
     stripRefs(event.dataTransfer.getData('text')).then((noRefs) => {
-        descriptionEl.value = noRefs;
-        setDirty();
+        pasteText(noRefs);
     })
 }
 

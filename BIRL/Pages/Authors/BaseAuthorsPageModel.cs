@@ -78,7 +78,7 @@ public partial class BaseAuthorsPageModel : BasePageModel
     }
     public IActionResult OnPostStripRefs([FromBody] string instr)
     {
-        return new JsonResult(StripRefs(instr));
+        return Content(StripRefs(instr));
     }
 
 }

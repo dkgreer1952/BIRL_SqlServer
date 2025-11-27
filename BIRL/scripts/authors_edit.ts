@@ -26,11 +26,11 @@ async function stripRefs(instr: string) {
     await fetch(url, {
         method: 'post',
         headers: {
-            "Content-type": 'application/json',
+            "Content-type": 'text/plain',
             "RequestVerificationToken": token
         },
-        body: JSON.stringify(instr)
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+        body: instr
+    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((noRefs) => {
         outstr = noRefs;
     }).catch((error) => {

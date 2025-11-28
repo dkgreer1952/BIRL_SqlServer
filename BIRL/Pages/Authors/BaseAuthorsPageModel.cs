@@ -3,6 +3,36 @@ using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
 
+public static partial class Refs
+{
+    [GeneratedRegex(
+        @"
+        (                                               # begin group
+        \[(\d)+\]                                       # Find all references of the form [d] (d is any number)
+        |                                               # or...
+        \[[a-z]\]                                       # Find all references of the form [c] (c is a single letter)
+        |                                               # or...
+        \[\s*\bcitation\s+\bneeded\b\s*\]               # Find [citation needed]
+        |                                               # or...
+        \[\s*\bcircular\s+\breference\b\s*\]            # Find [circular reference]
+        )                                               # end group
+        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
+        ",
+        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
+    )]
+    private static partial Regex RegexReferences();
+
+    public static (string outstr, bool QuotesVerified) StripRefs(string instr)
+    {
+        string d1 = StringOps.Process(instr); //Clean up apostrophes and quotes
+
+        bool QuotesVerified = d1.Count(q => q == '"') % 2 == 0; //Ensure even number of double quotes
+
+        //and delete references outside of quoted strings
+        return QuotesVerified ? (RegexReferences().Replace(d1, string.Empty), QuotesVerified) : (d1, QuotesVerified);
+    }
+}
+
 public partial class BaseAuthorsPageModel : BasePageModel
 {
     public BaseAuthorsPageModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger logger)
@@ -62,7 +92,11 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
         OriginalDescription = Author.Description;
 
-        Author.Description = StripRefs(Author.Description);
+        var result = Refs.StripRefs(Author.Description);
+
+        Author.Description = result.outstr;
+
+        QuotesVerified = result.QuotesVerified;
 
         if (DescriptionChanged = Author.Description != OriginalDescription)
         {
@@ -76,9 +110,4 @@ public partial class BaseAuthorsPageModel : BasePageModel
 
         ModelState["Author.Description"].AttemptedValue = Author.Description; //Allow the TextArea to receive the update
     }
-    public IActionResult OnPostStripRefs([FromBody] string instr)
-    {
-        return Content(StripRefs(instr));
-    }
-
 }

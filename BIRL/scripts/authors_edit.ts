@@ -21,15 +21,15 @@ bcConfigChanged.onmessage = (messageEvent) => {
 };
 
 async function stripRefs(instr: string) {
-    const url = `?handler=StripRefs`;
+    const url = `/api/authors/striprefs`;
     let outstr = '';
     await fetch(url, {
         method: 'post',
         headers: {
-            "Content-type": 'text/plain',
+            "Content-type": 'application/json',
             "RequestVerificationToken": token
         },
-        body: instr
+        body: JSON.stringify(instr)
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((noRefs) => {
         outstr = noRefs;

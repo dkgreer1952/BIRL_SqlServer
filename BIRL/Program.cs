@@ -6,6 +6,7 @@ global using Microsoft.AspNetCore.Identity;
 global using Microsoft.AspNetCore.Mvc.RazorPages;
 global using Microsoft.EntityFrameworkCore;
 using BIRL;
+using BIRL.Pages.Authors;
 using BIRL.Pages.Books;
 using IdentitySample.Logger;
 using Microsoft.Extensions.Logging.EventLog;
@@ -71,12 +72,7 @@ builder.Services.AddRazorPages()
     .AddViewOptions(options =>
     {
         options.HtmlHelperOptions.ClientValidationEnabled = false;
-    })
-    .AddMvcOptions(options =>
-    {
-        options.InputFormatters.Add(new PlainTextInputFormatter());
     });
-
 
 var app = builder.Build();
 
@@ -288,6 +284,12 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
     int NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId).Count();
 
     return Results.Ok(NumBooks);
+});
+
+//Called from Authors Add or Edit page when pasting into the Description field
+authorGrp.MapPost("/striprefs", ([FromBody] string instr) =>
+{
+    return Results.Content(Refs.StripRefs(instr).outstr);
 });
 
 //Called from BooksAndLists report when a book list has been updated

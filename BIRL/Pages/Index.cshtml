@@ -67,6 +67,10 @@
                 vertical-align: top;
             }
 
+        .text-pre-line {
+            white-space: pre-line;
+        }
+
     </style>
 
 }
@@ -173,10 +177,12 @@
         }
     }
 </div>
-<footer class="text-body-secondary px-2 d-print-none">
+@{
+    string footer = $"©{@DateTime.Now.Year} - by Keith Greer\r\nBuilt on .NET {System.Environment.Version.Major} / Razor";
+}
+<footer class="text-body-secondary px-2 text-pre-line d-print-none">
     <hr />
-    &copy; @DateTime.Now.Year - by Keith Greer<br />
-    Built on .NET 10 / Razor
+    @footer
 </footer>
 
 @section Scripts {

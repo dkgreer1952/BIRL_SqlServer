@@ -3,8 +3,7 @@
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description'),
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
+    descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
@@ -26,8 +25,7 @@ async function stripRefs(instr: string) {
     await fetch(url, {
         method: 'post',
         headers: {
-            "Content-type": 'application/json',
-            "RequestVerificationToken": token
+            "Content-type": 'application/json'
         },
         body: JSON.stringify(instr)
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))

@@ -289,7 +289,7 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
 //Called from Authors Add or Edit page when pasting into the Description field
 authorGrp.MapPost("/striprefs", ([FromBody] string instr) =>
 {
-    return Results.Content(Refs.StripRefs(instr).outstr);
+    return Results.Text(Refs.StripRefs(instr).outstr);
 });
 
 //Called from BooksAndLists report when a book list has been updated

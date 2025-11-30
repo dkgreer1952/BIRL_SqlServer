@@ -243,6 +243,10 @@ input[type=number].nospinner {
 }
 // End spinner customization
 
+.text-pre-line {
+    white-space: pre-line;
+}
+
 .form-floating > .form-label {
     text-overflow: unset; // Prevent floating labels from truncating and displaying ellipses
 }

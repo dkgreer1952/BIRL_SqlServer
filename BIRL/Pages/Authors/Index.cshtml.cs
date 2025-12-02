@@ -79,15 +79,6 @@ public partial class AuthorsModel : BasePageModel
 
     public AuthorItem[] authors = [];
 
-    [GeneratedRegex(
-    @"(\[(\d)+\]|\[[a-z]\]|\[\s*\bcitation\s+\bneeded\b\s*\]|\[\s*\bcircular\s+\breference\b\s*\])         # Find all references
-        (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
-        |                                               # or:
-        [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes
-        ",
-        RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
-    )]
-    private static partial Regex RegexReferences();
     #endregion
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
@@ -263,7 +254,7 @@ public partial class AuthorsModel : BasePageModel
             */
 
             var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
-            .FindAll(a => RegexReferences().Matches(a.Description).Count > 0);
+            .FindAll(a => Refs.RegexReferences().Count(a.Description) > 0);
             authors = [.. AuthorList];
         }
         else
@@ -310,7 +301,7 @@ public partial class AuthorsModel : BasePageModel
         {
             if (authorFilter == AuthorFilterType.References)
             {
-                isVisible = !string.IsNullOrEmpty(author?.Description) && RegexReferences().IsMatch(author.Description);
+                isVisible = !string.IsNullOrEmpty(author?.Description) && Refs.RegexReferences().IsMatch(author.Description);
             }
             else if (authorFilter == AuthorFilterType.NoDescription)
             {

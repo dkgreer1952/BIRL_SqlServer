@@ -17,10 +17,12 @@ public static partial class Refs
         \[\s*\bcircular\s+\breference\b\s*\]            # Find [circular reference]
         )                                               # end group
         (?=(?:[^""]*""[^""]*"")*[^""]*\Z)               # that are NOT inside quoted strings
+        |                                               # or:
+        [`‘’“”]                                         # descriptions containing unicode apostrophes or quotes
         ",
         RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
     )]
-    private static partial Regex RegexReferences();
+    public static partial Regex RegexReferences();
 
     public static (string outstr, bool QuotesVerified) StripRefs(string instr)
     {

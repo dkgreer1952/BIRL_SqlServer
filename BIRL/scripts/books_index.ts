@@ -60,6 +60,13 @@ const appendAlert = (message: string, type: string) => {
 function Initialize() {
     ActivateTooltips()
 
+    //Focus the search box when the tab is clicked
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            searchEl.focus();
+        }
+    });
+
     /*
     Fix following browser dev tools error when closing modal:
 

@@ -11,16 +11,34 @@ const
     authorFilterEl = getElementById<HTMLSelectElement>('authorFilter'),
     form = getElementById<HTMLFormElement>('theForm');
 
-authorFilterEl.onchange = () => {
-    form.submit()
+function Initialize() {
+
+    //Focus the search box when the tab is clicked
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            searchEl.focus();
+        }
+    });
+
+    authorFilterEl.onchange = () => {
+        form.submit()
+    }
+    document.getElementById('tblAuthors').onclick = (evt) => {
+        const btn = evt.target as HTMLElement;
+
+        if (btn.classList.contains('btn-wiki')) {
+            WikiName(btn.nextElementSibling.textContent);
+        }
+    }
 }
 
-document.getElementById('tblAuthors').onclick = (evt) => {
-    const btn = evt.target as HTMLElement;
-
-    if (btn.classList.contains('btn-wiki')) {
-        WikiName(btn.nextElementSibling.textContent);
-    }
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
 }
 
 bcDataChanged.onmessage = (messageEvent) => {

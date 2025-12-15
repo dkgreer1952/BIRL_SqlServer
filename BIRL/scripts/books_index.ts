@@ -98,15 +98,16 @@ function Initialize() {
                 GoodReads(el.textContent, authorEl?.textContent);
                 break;
             case 'button':
-                if (el.classList.contains('btn-wiki')) {
-                    WikiName(el.nextElementSibling.textContent);
-                }
-                else {
-                    bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
-                    ShowBookLists(+bookIdEl.textContent);
-                }
+                bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
+                ShowBookLists(+bookIdEl.textContent);
                 break;
-            default:
+            default:  //Possible a, svg, or use clicked
+                const btn = el.closest(`button`) as HTMLButtonElement;
+                if (btn != null) { //if there was a button parent it's a Wiki button
+                    authorEl = btn.nextElementSibling as HTMLAnchorElement;
+                    WikiName(authorEl.textContent);
+                }
+            //otherwise, a link was clicked. Perform default action
         }
     }
 

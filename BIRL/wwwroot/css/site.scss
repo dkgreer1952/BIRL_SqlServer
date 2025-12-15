@@ -9,7 +9,6 @@
     -o-transform: scale($grow);
     -moz-transform: scale($grow);
     -webkit-transform: scale($grow);
-    -ms-transform: scale($grow);
     transform: scale($grow);
 }
 
@@ -425,6 +424,7 @@ button.btn-wiki {
 
     &:hover {
         fill: var(--bs-link-hover-color);
+        @include scale($grow: 1.1);
     }
 }
 

@@ -16,7 +16,7 @@ namespace BIRL.Pages.Reports
     }
     public class BooksByListAndRankModel : BasePageModel
     {
-        public BooksByListAndRankModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<AcquiredByYearModel> logger)
+        public BooksByListAndRankModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<BooksByListAndRankModel> logger)
             : base(context, configuration, authorizationService, options, logger) { }
 
         public const string List_Asc_Sort = "List_Asc_Sort";

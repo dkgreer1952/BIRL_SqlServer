@@ -4,6 +4,8 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     searchEl = getElementById<HTMLInputElement>('Search'),
+    queryEl = document.getElementById('jsonQuery') as HTMLInputElement,
+    paramsEl = document.getElementById('jsonParams') as HTMLInputElement,
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
     modalLists = document.getElementById('modalLists'),
     modalListsTitle = modalLists.querySelector('*.modal-title'),
@@ -11,7 +13,8 @@ const
     btnClear = getElementById<HTMLButtonElement>('btnClear'),
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
-    bDescriptions = parseBool(tblBooks.dataset.descriptions);
+    bDescriptions = parseBool(tblBooks.dataset.descriptions),
+    jsontype = 'application/json';
 
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
 
@@ -251,80 +254,90 @@ function UpdateGenre(id: number, owner: string) {
 }
 
 function AddBook(id: number, owner: string) {
-    const url = `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
+    const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     let rowid = `BookId${id}`
     const btnSql = document.getElementById('btnSql')
     let numbooks = +btnSql.textContent
-    fetch(url)
-        .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
-        ).then((IsVisible) => {
-            if (IsVisible) {
-                //Create a new row off-DOM and populate it
-                const newRow = document.createElement('tr') as HTMLTableRowElement;
-                newRow.id = rowid;
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-                fetch(url)
-                    .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-                    ).then((html) => {
-                        newRow.innerHTML = html;
-                        const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
-                        if (theDescription != null) {
-                            GetTooltip(theDescription)
-                        }
-                        //Insert the off-DOM row at the top
-                        tblBooks.tBodies[0].prepend(newRow);
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
-                btnSql.textContent = (++numbooks).toString()
-            }
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+    fetch(url, {
+        method: 'post',
+        headers: {
+            "Content-type": jsontype
+        },
+        body: queryEl.value
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((IsVisible) => {
+        if (IsVisible) {
+            //Create a new row off-DOM and populate it
+            const newRow = document.createElement('tr') as HTMLTableRowElement;
+            newRow.id = rowid;
+            const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
+            fetch(url)
+                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                ).then((html) => {
+                    newRow.innerHTML = html;
+                    const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
+                    if (theDescription != null) {
+                        GetTooltip(theDescription)
+                    }
+                    //Insert the off-DOM row at the top
+                    tblBooks.tBodies[0].prepend(newRow);
+                }).catch((error) => {
+                    console.error(error)
+                    alert(`function BookRowPartial: ${error}`)
+                });
+            btnSql.textContent = (++numbooks).toString()
+        }
+    }).catch((error) => {
+        console.error(error)
+        alert(`function AddBook: ${error}`)
+    });
 }
 
 function UpdateBook(id: number, owner: string) {
-    const url = `?handler=ApplyFilter&Bookid=${id}&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
+    const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     const rowid = `BookId${id}`
     let theRow = document.getElementById(rowid)
     const btnSql = document.getElementById('btnSql')
     let numbooks = +btnSql.textContent
-    fetch(url)
-        .then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
-        ).then((IsVisible) => {
-            if (IsVisible) {
-                if (theRow == null) {
-                    theRow = document.createElement('tr') as HTMLTableRowElement;
-                    theRow.id = rowid
-                    btnSql.textContent = (++numbooks).toString()
-                }
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-                fetch(url)
-                    .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-                    ).then((html) => {
-                        theRow.innerHTML = html;
-                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
-                        if (theDescription != null) {
-                            GetTooltip(theDescription)
-                        }
-                        if (theRow.parentElement == null) {
-                            tblBooks.tBodies[0].prepend(theRow);
-                        }
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
+    fetch(url, {
+        method: 'post',
+        headers: {
+            "Content-type": jsontype
+        },
+        body: queryEl.value
+    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    ).then((IsVisible) => {
+        if (IsVisible) {
+            if (theRow == null) {
+                theRow = document.createElement('tr') as HTMLTableRowElement;
+                theRow.id = rowid
+                btnSql.textContent = (++numbooks).toString()
             }
-            else if (theRow != null) {
-                theRow.remove()
-                btnSql.textContent = (--numbooks).toString()
-            }
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+            const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
+            fetch(url)
+                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                ).then((html) => {
+                    theRow.innerHTML = html;
+                    const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                    if (theDescription != null) {
+                        GetTooltip(theDescription)
+                    }
+                    if (theRow.parentElement == null) {
+                        tblBooks.tBodies[0].prepend(theRow);
+                    }
+                }).catch((error) => {
+                    console.error(error)
+                    alert(`function BookRowPartial: ${error}`)
+                });
+        }
+        else if (theRow != null) {
+            theRow.remove()
+            btnSql.textContent = (--numbooks).toString()
+        }
+    }).catch((error) => {
+        console.error(error)
+        alert(`function UpdateBook: ${error}`)
+    });
 }
 
 function DeleteBook(id: number) {
@@ -341,25 +354,30 @@ function DeleteBook(id: number) {
 function UpdateColumnCounts(owner: string) {
     const countEls = document.querySelectorAll<HTMLDivElement>('*.header-count');
     if (showcounts) {
-        const url = `?handler=ColumnCounts&owner=${owner}&search=${searchEl.value}&searchIn=${searchEl.dataset.searchin}`
-        fetch(url)
-            .then(response => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
-            ).then((data) => {
-                const counts = data as ColumnCounts;
-                document.getElementById("numHardcover").textContent = counts.numHardcover.toString()
-                document.getElementById("numPaperback").textContent = counts.numPaperback.toString()
-                document.getElementById("numKindle").textContent = counts.numKindle.toString()
-                document.getElementById("numNook").textContent = counts.numNook.toString()
-                document.getElementById("numAcquired").textContent = counts.numAcquired.toString()
-                document.getElementById("numRead").textContent = counts.numRead.toString()
+        const url = `/api/books/updatecolumncounts/${paramsEl.value}`
+        fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype
+            },
+            body: queryEl.value
+        }).then(response => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+        ).then((data) => {
+            const counts = data as ColumnCounts;
+            document.getElementById("numHardcover").textContent = counts.numHardcover.toString()
+            document.getElementById("numPaperback").textContent = counts.numPaperback.toString()
+            document.getElementById("numKindle").textContent = counts.numKindle.toString()
+            document.getElementById("numNook").textContent = counts.numNook.toString()
+            document.getElementById("numAcquired").textContent = counts.numAcquired.toString()
+            document.getElementById("numRead").textContent = counts.numRead.toString()
 
-                countEls.forEach(el => {
-                    el.classList.remove('invisible');
-                })
-            }).catch((error) => {
-                console.error(error)
-                alert(error)
-            });
+            countEls.forEach(el => {
+                el.classList.remove('invisible');
+            })
+        }).catch((error) => {
+            console.error(error)
+            alert(`function UpdateColumnCounts(${owner}, ${searchEl.value}, ${searchEl.dataset.searchin}) error: ${error}`)
+        });
     }
     else {
         countEls.forEach(el => {

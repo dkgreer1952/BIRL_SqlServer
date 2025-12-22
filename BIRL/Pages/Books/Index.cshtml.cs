@@ -346,12 +346,6 @@ public class BirlParam
     }
 }
 
-[JsonSourceGenerationOptions(WriteIndented = false)]
-[JsonSerializable(typeof(BirlParam[]))]
-internal partial class BirlParamContext : JsonSerializerContext
-{
-}
-
 #endregion
 
 public partial class BooksModel : BasePageModel
@@ -1247,21 +1241,16 @@ public partial class BooksModel : BasePageModel
 
             for (int i = 0; i < sqlParams.Length; i++)
             {
-                var type = sqlParams[i].DbType;
-
-                if(type == DbType.String)
+                switch (sqlParams[i].DbType)
                 {
-                    birlParams[i] = new(sqlParams[i].ParameterName, sqlParams[i].Value.ToString());
-                }
-                else if(type == DbType.Int32)
-                {
-                    birlParams[i] = new(sqlParams[i].ParameterName, (int)sqlParams[i].Value);
+                    case DbType.String: birlParams[i] = new(sqlParams[i].ParameterName, sqlParams[i].Value.ToString()); break;
+                    case DbType.Int32: birlParams[i] = new(sqlParams[i].ParameterName, (int)sqlParams[i].Value); break;
                 }
             }
 
             var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
             jsonQuery = JsonSerializer.Serialize(Sql, options);
-            jsonParams = JsonSerializer.Serialize(birlParams, BirlParamContext.Default.BirlParamArray);
+            jsonParams = JsonSerializer.Serialize(birlParams, options);
 
             //End minimal API code
 

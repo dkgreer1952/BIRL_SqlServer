@@ -375,8 +375,9 @@ function UpdateColumnCounts(owner: string) {
                 el.classList.remove('invisible');
             })
         }).catch((error) => {
-            console.error(error)
-            alert(`function UpdateColumnCounts(${owner}, ${searchEl.value}, ${searchEl.dataset.searchin}) error: ${error}`)
+            const errMsg = `function UpdateColumnCounts: Sql: ${queryEl.value} Parameters: ${paramsEl.value} error: ${error}`;
+            console.error(errMsg)
+            alert(errMsg)
         });
     }
     else {

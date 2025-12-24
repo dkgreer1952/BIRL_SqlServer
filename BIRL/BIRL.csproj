@@ -15,10 +15,10 @@
 		<Company>KG Consulting</Company>
 		<Product>Book Inventory and Reading List</Product>
 		<Description>A management system for tracking book inventory, and reading history and priority.</Description>
-		<Copyright>© 2023 by Keith Greer</Copyright>
+		<Copyright>© 2025 by Keith Greer</Copyright>
 		<PackageIcon>BIRL.png</PackageIcon>
 		<PackageId>BIRL (SQL Server Version)</PackageId>
-		<Version>4.0.0</Version>
+		<Version>4.1.0</Version>
 		<UserSecretsId>3ef0b14e-e8fa-4eb2-85cd-73507e34b273</UserSecretsId>
 		<PackageReleaseNotes>Added hierarchy to filters&lt;/PackageReleaseNotes</PackageReleaseNotes>
 		<Nullable>disable</Nullable>

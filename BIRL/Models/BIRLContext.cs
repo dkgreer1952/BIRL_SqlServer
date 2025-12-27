@@ -27,6 +27,7 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<Filters> Filters { get; set; }
     public virtual DbSet<Genre> Genres { get; set; }
     public virtual DbSet<List> Lists { get; set; }
+    public virtual DbSet<ListsQty> ListsQtys { get; set; }
     public virtual DbSet<Sort> Sort { get; set; }
     public virtual DbSet<Options> Options { get; set; }
 
@@ -376,6 +377,20 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Status)
                 .HasMaxLength(25)
                 .IsUnicode(false);
+        });
+
+        modelBuilder.Entity<ListsQty>(entity =>
+        {
+            entity.HasKey(e => new { e.ListId, e.Rank, e.OwnerId });
+
+            entity.ToTable("Lists_Qty");
+
+            entity.Property(e => e.OwnerId).HasMaxLength(256);
+
+            entity.HasOne(d => d.List).WithMany(p => p.ListsQties)
+                .HasForeignKey(d => new { d.ListId, d.OwnerId })
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Qty_List");
         });
 
         modelBuilder.Entity<Sort>(entity =>

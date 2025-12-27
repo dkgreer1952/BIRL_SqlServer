@@ -1,0 +1,13 @@
+﻿@using BIRL.Pages.Booklists
+@model List<QtyElement>
+@if(Model is not null)
+{
+    for(int q =0; q < Model.Count; q++)
+    {
+        <tr>
+            <td><button type="button" title="Edit" data-list-id="@Model[q].Listid">@Model[q].Rank</button></td>
+            <td>@Model[q].Qty</td>
+            <td><button type="button" class="btn-trash" aria-label="Delete" title="Delete"><svg class="icon"><use href="#trash"></use></svg></button></td>
+        </tr>
+    }
+}

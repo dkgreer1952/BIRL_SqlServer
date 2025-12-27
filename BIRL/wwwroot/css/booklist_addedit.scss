@@ -1,0 +1,51 @@
+﻿#tblQtys {
+    //width: 50%;
+    table-layout: fixed;
+    overflow: scroll;
+    border: solid 2px;
+
+    thead tr {
+        display: block;
+        border-bottom: solid var(--bs-border-color) 2px;
+        width: 92%;
+    }
+
+    tbody {
+        display: block;
+        overflow: auto;
+        vertical-align: text-top;
+        height: 150px;
+        resize: vertical;
+    }
+
+    td, th {
+        //border: solid 1px;
+    }
+
+    button {
+        background: none;
+        border: none;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+        width: 10em;
+    }
+
+    th:nth-child(3) {
+        text-align: end;
+    }
+
+    td:nth-child(2), th:nth-child(2) {
+        width: 7em;
+        text-align: center;
+    }
+
+    td:nth-child(3), th:nth-child(3) {
+        text-align: center;
+        width: 2em;
+    }
+
+    tr:last-child td {
+        padding-bottom: 3px;
+    }
+}

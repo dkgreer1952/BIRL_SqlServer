@@ -7,7 +7,7 @@
     <style>
 
         .the-table {
-            --table-width: 30em; /* Sum of column widths*/
+            --table-width: 33em; /* Sum of column widths*/
             max-width: var(--table-width);
             width: 100%;
             margin-left: auto;
@@ -33,6 +33,11 @@
 
                 .the-table td:nth-child(3), .the-table th:nth-child(3) {
                     width: 20%;
+                    /* text-align: right; */
+                }
+
+                .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                    width: 10%;
                     /* text-align: right; */
                 }
 
@@ -71,6 +76,7 @@
             <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
                 <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
             </th>
+            <th>Qty</th>
         </tr>
     </table>
 </div>
@@ -96,6 +102,7 @@
                 <td>
                     <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.NumBooks</a>
                 </td>
+                <td>@item.Qty</td>
             </tr>
         }
     </table>
@@ -118,6 +125,15 @@
                 case configItems.Banner: setBanner(); break;
             };
         };
+
+        bcDataChanged.onmessage = (messageEvent) => {
+            const birlMsg = messageEvent.data;
+            switch (birlMsg.item) {
+                case dataItems.DataOwner:
+                case dataItems.Book: location.href = reportUrl + select.value + (chkNulls.checked ? '/True' : ''); break;
+                default:
+            }
+        }
 
         function Initialize() {
             ActivateTooltips();

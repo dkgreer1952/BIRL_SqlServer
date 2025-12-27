@@ -4,8 +4,16 @@
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
 }
+
+<div class="d-none">
+    <svg id="trash" fill=var(--bs-danger)>
+        <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
+    </svg>
+</div>
+
 <div style="max-width:600px;" class="mx-auto">
     <form method="post" autocomplete="off">
+        <input hidden asp-for="jsonQtys" />
         <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="booklist.CreateDate" value="@Model.booklist.CreateDate">
@@ -48,6 +56,7 @@
                 {
                     <input type="hidden" asp-for="booklist.OwnerId" />
                 }
+                <input asp-for="booklist.ListId" hidden />
             </div>
         }
         <div class="row">
@@ -90,9 +99,58 @@
             <textarea asp-for=booklist.Comments" style="height:100px;" tabindex="21" class="@elementclass"></textarea>
             <label asp-for="booklist.Comments" class="@labelclass"></label>
         </div>
+        <table id="tblQtys">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Qty</th>
+                    <th><button id="addQty" type="button" title="New Qty">+</button></th>
+                </tr>
+            </thead>
+            <tbody>
+                <partial name="_QtysPartial" for="qtys" />
+            </tbody>
+        </table>
         <div class="mt-2">
             <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
             <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
     </form>
+</div>
+<div class="modal" id="modalQty" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalTitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="w-100 mx-auto">
+                    <tr>
+                        <td class="text-end">
+                            <label for="rank" class="d-inline me-1">Rank</label>
+                        </td>
+                        <td>
+                            <input id="rank" type="number" tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                        </td>
+                        <td class="text-end">
+                            <label for="qty" class="d-inline me-1">Qty</label>
+                        </td>
+                        <td>
+                            <input id="qty" min="1" type="number" tabindex="11" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-end">
+                            <span id="invalid" class="field-validation-error"></span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btnOk" class="btn btn-primary" tabindex="-1">Ok</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
+            </div>
+        </div>
+    </div>
 </div>

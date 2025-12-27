@@ -12,6 +12,7 @@ namespace BIRL.Pages.Reports
         public string ListDescription;
         public int? Rank;
         public int NumBooks;
+        public int? Qty;
         public string OwnerId;
     }
     public class BooksByListAndRankModel : BasePageModel
@@ -70,6 +71,7 @@ namespace BIRL.Pages.Reports
                                                                     ListDescription = theJoin.Description,
                                                                     Rank = grp2.Rank,
                                                                     NumBooks = grp2.NumBooks,
+                                                                    Qty = _context.ListsQtys.Where(q => q.ListId == theJoin.ListId && q.Rank == grp2.Rank).FirstOrDefault().Qty,
                                                                     OwnerId = grp2.OwnerId
                                                                 };
             /*

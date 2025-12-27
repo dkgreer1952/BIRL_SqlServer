@@ -1,26 +1,62 @@
 USE [BIRL]
 GO
-/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 9/15/2025 6:35:54 AM ******/
+/****** Object:  Table [dbo].[Authors]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE TABLE [dbo].[BooksListsLink](
-	[BookId] [int] NOT NULL,
-	[ListId] [int] NOT NULL,
-	[Rank] [int] NULL,
+CREATE TABLE [dbo].[Authors](
+	[AuthorId] [int] NOT NULL,
+	[AuthorName] [nvarchar](255) NOT NULL,
+	[Born] [varchar](25) NULL,
+	[Died] [varchar](25) NULL,
+	[Description] [ntext] NULL,
 	[OwnerId] [nvarchar](256) NOT NULL,
 	[CreateDate] [datetime] NOT NULL,
 	[Moddate] [datetime] NOT NULL,
- CONSTRAINT [PK_BooksListsLink] PRIMARY KEY CLUSTERED 
+	[Aka] [nvarchar](255) NULL,
+	[ChangeCheck] [timestamp] NOT NULL,
+ CONSTRAINT [PK_Authors] PRIMARY KEY CLUSTERED 
+(
+	[AuthorId] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UK_Authors] UNIQUE NONCLUSTERED 
+(
+	[OwnerId] ASC,
+	[AuthorName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[AuthorNameAka]    Script Date: 12/27/2025 3:30:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[AuthorNameAka]
+AS
+SELECT        AuthorId, AuthorName, Aka, OwnerId, CASE WHEN aka IS NULL THEN AuthorName ELSE AuthorName + ' (aka ' + Aka + ')' END AS NameAka
+FROM            dbo.Authors
+GO
+/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 12/27/2025 3:30:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BooksAuthorsLink](
+	[BookId] [int] NOT NULL,
+	[AuthorId] [int] NOT NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+ CONSTRAINT [PK_BooksAuthorsLink] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,
-	[ListId] ASC,
+	[AuthorId] ASC,
 	[OwnerId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Books]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Books]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -53,7 +89,34 @@ CREATE TABLE [dbo].[Books](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdLists]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 12/27/2025 3:30:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[BookIdAuthor]
+AS
+SELECT        TOP (100) PERCENT books.BookId, string_agg(authors.NameAka, '; ') AS AuthorName, authors.OwnerId
+FROM            dbo.AuthorNameAka AS authors INNER JOIN
+                         dbo.BooksAuthorsLink AS link ON authors.AuthorId = link.AuthorId AND authors.OwnerId = link.OwnerId RIGHT OUTER JOIN
+                         dbo.Books AS books ON link.OwnerId = books.OwnerId AND link.BookId = books.BookId
+GROUP BY books.BookId, authors.OwnerId
+GO
+/****** Object:  Table [dbo].[BooksListsLink]    Script Date: 12/27/2025 3:30:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BooksListsLink](
+	[BookId] [int] NOT NULL,
+	[ListId] [int] NOT NULL,
+	[Rank] [int] NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+	[CreateDate] [datetime] NOT NULL,
+	[Moddate] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[BookIdLists]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -65,7 +128,7 @@ FROM            dbo.Books LEFT OUTER JOIN
                          dbo.BooksListsLink ON dbo.Books.OwnerId = dbo.BooksListsLink.OwnerId AND dbo.Books.BookId = dbo.BooksListsLink.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  Table [dbo].[Genres]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Genres]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -89,7 +152,7 @@ CREATE TABLE [dbo].[Genres](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[BooksGenreLink]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -107,7 +170,7 @@ CREATE TABLE [dbo].[BooksGenreLink](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  View [dbo].[BookIdGenre]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  View [dbo].[BookIdGenre]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -120,76 +183,7 @@ FROM            dbo.Genres INNER JOIN
                          dbo.Books ON dbo.BooksGenreLink.OwnerId = dbo.Books.OwnerId AND dbo.BooksGenreLink.BookId = dbo.Books.BookId
 GROUP BY dbo.Books.BookId, dbo.Books.OwnerId
 GO
-/****** Object:  Table [dbo].[BooksAuthorsLink]    Script Date: 9/15/2025 6:35:55 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[BooksAuthorsLink](
-	[BookId] [int] NOT NULL,
-	[AuthorId] [int] NOT NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
- CONSTRAINT [PK_BooksAuthorsLink] PRIMARY KEY CLUSTERED 
-(
-	[BookId] ASC,
-	[AuthorId] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[Authors]    Script Date: 9/15/2025 6:35:55 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Authors](
-	[AuthorId] [int] NOT NULL,
-	[AuthorName] [nvarchar](255) NOT NULL,
-	[Born] [varchar](25) NULL,
-	[Died] [varchar](25) NULL,
-	[Description] [ntext] NULL,
-	[OwnerId] [nvarchar](256) NOT NULL,
-	[CreateDate] [datetime] NOT NULL,
-	[Moddate] [datetime] NOT NULL,
-	[Aka] [nvarchar](255) NULL,
-	[ChangeCheck] [timestamp] NOT NULL,
- CONSTRAINT [PK_Authors] PRIMARY KEY CLUSTERED 
-(
-	[AuthorId] ASC,
-	[OwnerId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
- CONSTRAINT [UK_Authors] UNIQUE NONCLUSTERED 
-(
-	[OwnerId] ASC,
-	[AuthorName] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-GO
-/****** Object:  View [dbo].[AuthorNameAka]    Script Date: 9/15/2025 6:35:55 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE VIEW [dbo].[AuthorNameAka]
-AS
-SELECT        AuthorId, AuthorName, Aka, OwnerId, CASE WHEN aka IS NULL THEN AuthorName ELSE AuthorName + ' (aka ' + Aka + ')' END AS NameAka
-FROM            dbo.Authors
-GO
-/****** Object:  View [dbo].[BookIdAuthor]    Script Date: 9/15/2025 6:35:55 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE VIEW [dbo].[BookIdAuthor]
-AS
-SELECT        TOP (100) PERCENT books.BookId, string_agg(authors.NameAka, '; ') AS AuthorName, authors.OwnerId
-FROM            dbo.AuthorNameAka AS authors INNER JOIN
-                         dbo.BooksAuthorsLink AS link ON authors.AuthorId = link.AuthorId AND authors.OwnerId = link.OwnerId RIGHT OUTER JOIN
-                         dbo.Books AS books ON link.OwnerId = books.OwnerId AND link.BookId = books.BookId
-GROUP BY books.BookId, authors.OwnerId
-GO
-/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  View [dbo].[BIRL_TitlesAndAuthors]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -205,7 +199,7 @@ FROM            dbo.BookIdLists RIGHT OUTER JOIN
                          dbo.BookIdAuthor ON book.BookId = dbo.BookIdAuthor.BookId AND book.OwnerId = dbo.BookIdAuthor.OwnerId LEFT OUTER JOIN
                          dbo.BookIdGenre ON book.BookId = dbo.BookIdGenre.BookId AND book.OwnerId = dbo.BookIdGenre.OwnerId
 GO
-/****** Object:  Table [dbo].[Activity_Log]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Activity_Log]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -222,7 +216,7 @@ CREATE TABLE [dbo].[Activity_Log](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[FilterGroups]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[FilterGroups]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -241,7 +235,7 @@ CREATE TABLE [dbo].[FilterGroups](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Filters]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Filters]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -263,7 +257,7 @@ CREATE TABLE [dbo].[Filters](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Lists]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Lists]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -292,7 +286,25 @@ CREATE TABLE [dbo].[Lists](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Logs]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Lists_Qty]    Script Date: 12/27/2025 3:30:19 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Lists_Qty](
+	[ListId] [int] NOT NULL,
+	[Rank] [int] NOT NULL,
+	[Qty] [int] NULL,
+	[OwnerId] [nvarchar](256) NOT NULL,
+ CONSTRAINT [PK_Lists_Qty] PRIMARY KEY CLUSTERED 
+(
+	[ListId] ASC,
+	[Rank] ASC,
+	[OwnerId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Logs]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -312,7 +324,7 @@ CREATE TABLE [dbo].[Logs](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Options]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Options]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -332,7 +344,7 @@ CREATE TABLE [dbo].[Options](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Sort]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Table [dbo].[Sort]    Script Date: 12/27/2025 3:30:19 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -354,7 +366,7 @@ CREATE TABLE [dbo].[Sort](
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_AuthorNameAsc]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Index [IX_AuthorNameAsc]    Script Date: 12/27/2025 3:30:19 PM ******/
 CREATE NONCLUSTERED INDEX [IX_AuthorNameAsc] ON [dbo].[Authors]
 (
 	[AuthorName] ASC
@@ -362,7 +374,7 @@ CREATE NONCLUSTERED INDEX [IX_AuthorNameAsc] ON [dbo].[Authors]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_AuthorNameDesc]    Script Date: 9/15/2025 6:35:55 AM ******/
+/****** Object:  Index [IX_AuthorNameDesc]    Script Date: 12/27/2025 3:30:19 PM ******/
 CREATE NONCLUSTERED INDEX [IX_AuthorNameDesc] ON [dbo].[Authors]
 (
 	[AuthorName] DESC
@@ -466,6 +478,11 @@ ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[Filters] CHECK CONSTRAINT [FK_Filters_FilterGroups]
 GO
+ALTER TABLE [dbo].[Lists_Qty]  WITH CHECK ADD  CONSTRAINT [FK_Qty_List] FOREIGN KEY([ListId], [OwnerId])
+REFERENCES [dbo].[Lists] ([ListId], [OwnerId])
+GO
+ALTER TABLE [dbo].[Lists_Qty] CHECK CONSTRAINT [FK_Qty_List]
+GO
 ALTER TABLE [dbo].[BooksListsLink]  WITH CHECK ADD  CONSTRAINT [CK_Rank] CHECK  (([Rank]>(0)))
 GO
 ALTER TABLE [dbo].[BooksListsLink] CHECK CONSTRAINT [CK_Rank]
@@ -545,7 +562,7 @@ Begin DesignProperties =
             Begin Extent = 
                Top = 6
                Left = 38
-               Bottom = 136
+               Bottom = 261
                Right = 208
             End
             DisplayFlags = 280
@@ -561,8 +578,8 @@ Begin DesignProperties =
    End
    Begin CriteriaPane = 
       Begin ColumnWidths = 11
-         Column = 3765
-         Alias = 2160
+         Column = 2145
+         Alias = 900
          Table = 1170
          Output = 720
          Append = 1400
@@ -670,7 +687,7 @@ Begin DesignProperties =
                Right = 268
             End
             DisplayFlags = 280
-            TopColumn = 5
+            TopColumn = 8
          End
          Begin Table = "BookIdAuthor"
             Begin Extent = 
@@ -793,32 +810,32 @@ Begin DesignProperties =
          Left = 0
       End
       Begin Tables = 
-         Begin Table = "authors"
-            Begin Extent = 
-               Top = 6
-               Left = 38
-               Bottom = 136
-               Right = 224
-            End
-            DisplayFlags = 280
-            TopColumn = 0
-         End
          Begin Table = "link"
             Begin Extent = 
-               Top = 53
-               Left = 418
-               Bottom = 183
-               Right = 604
+               Top = 6
+               Left = 283
+               Bottom = 152
+               Right = 453
             End
             DisplayFlags = 280
             TopColumn = 0
          End
          Begin Table = "books"
             Begin Extent = 
-               Top = 138
+               Top = 0
+               Left = 491
+               Bottom = 136
+               Right = 663
+            End
+            DisplayFlags = 280
+            TopColumn = 14
+         End
+         Begin Table = "authors"
+            Begin Extent = 
+               Top = 6
                Left = 38
-               Bottom = 268
-               Right = 227
+               Bottom = 136
+               Right = 224
             End
             DisplayFlags = 280
             TopColumn = 0
@@ -833,8 +850,8 @@ Begin DesignProperties =
    End
    Begin CriteriaPane = 
       Begin ColumnWidths = 12
-         Column = 5055
-         Alias = 1905
+         Column = 1440
+         Alias = 900
          Table = 1170
          Output = 720
          Append = 1400

@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Models;
 
@@ -34,4 +36,5 @@ public partial class List
     public string Comments { get; set; }
 
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
+    public virtual ICollection<ListsQty> ListsQties { get; set; } = new List<ListsQty>();
 }

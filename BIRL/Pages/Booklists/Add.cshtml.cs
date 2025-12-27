@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace BIRL.Pages.Booklists;
 
@@ -11,7 +14,9 @@ public class AddModel : BooklistBasePageModel
     {
         _logger.LogInformation("AddBooklist opened");
 
+        var OwnerLists = _context.Lists.Where(q => q.OwnerId == DataOwner);
         booklist.OwnerId = ConfigOwner;
+        booklist.ListId = OwnerLists.Any() ? OwnerLists.Max(b => b.ListId) + 1 : 1;
 
         var qryStatus = from l in _context.Lists
                         where l.OwnerId == ConfigOwner
@@ -25,6 +30,9 @@ public class AddModel : BooklistBasePageModel
         {
             statusList = new SelectList(list);
         }
+
+        qtys = [];
+        jsonQtys = JsonSerializer.Serialize(qtys);
 
         return Page();
     }
@@ -42,6 +50,29 @@ public class AddModel : BooklistBasePageModel
         try
         {
             await _context.Lists.AddAsync(booklist);
+
+            var jsonOptions = new JsonSerializerOptions
+            {
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                WriteIndented = false,
+                PropertyNameCaseInsensitive = true,
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                NumberHandling = JsonNumberHandling.AllowReadingFromString
+            };
+
+            qtys = JsonSerializer.Deserialize<List<QtyElement>>(jsonQtys, jsonOptions);
+
+            foreach (var qty in qtys)
+            {
+                _context.ListsQtys.Add(new()
+                {
+                    ListId = qty.Listid,
+                    Rank = qty.Rank,
+                    Qty = qty.Qty,
+                    OwnerId = qty.Ownerid
+                });
+            }
+
 
             await _context.SaveChangesAsync();
         }

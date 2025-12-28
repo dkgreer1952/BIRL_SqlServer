@@ -111,7 +111,7 @@
                 <partial name="_QtysPartial" for="qtys" />
             </tbody>
         </table>
-        <div class="mt-2">
+        <div class="mt-2 d-flex justify-content-center">
             <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
             <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
@@ -131,13 +131,13 @@
                             <label for="rank" class="d-inline me-1">Rank</label>
                         </td>
                         <td>
-                            <input id="rank" type="number" tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            <input id="rank" type="number" tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
                         </td>
                         <td class="text-end">
                             <label for="qty" class="d-inline me-1">Qty</label>
                         </td>
                         <td>
-                            <input id="qty" min="1" type="number" tabindex="11" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            <input id="qty" type="number" tabindex="11" placeholder="Optional" value="" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
                         </td>
                     </tr>
                     <tr>
@@ -148,8 +148,8 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button type="button" id="btnOk" class="btn btn-primary" tabindex="-1">Ok</button>
-                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
+                <button type="button" id="btnOk" class="btn btn-primary rounded" tabindex="-1">Ok</button>
+                <button type="button" class="btn btn-primary btn-cancel rounded" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
             </div>
         </div>
     </div>

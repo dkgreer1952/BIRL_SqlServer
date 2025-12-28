@@ -2,7 +2,10 @@
     //width: 50%;
     table-layout: fixed;
     overflow: scroll;
-    border: solid 2px;
+    border: solid var(--bs-border-color) 3px;
+    border-style: inset;
+    margin-left: auto;
+    margin-right: auto;
 
     thead tr {
         display: block;

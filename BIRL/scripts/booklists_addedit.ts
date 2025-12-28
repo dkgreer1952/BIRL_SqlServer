@@ -12,7 +12,7 @@ const
     qtyEl = getElementById<HTMLInputElement>('qty'),
     btnOk = getElementById<HTMLButtonElement>('btnOk'),
     token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value
-;
+    ;
 
 function Initialize() {
     tblQtysBody.onclick = TblClicked;
@@ -39,7 +39,8 @@ function TblClicked(evt) {
             deleteQty(+rankBtn.dataset.listId, +rankBtn.textContent);
         }
         else {
-            const qty = +rankBtn.parentElement.nextElementSibling.textContent;
+            let qty = parseInt(rankBtn.parentElement.nextElementSibling.textContent);
+            qty = isNaN(qty) ? null : qty;
             editQty(+rankBtn.dataset.listId, +rankBtn.textContent, qty);
         }
     }
@@ -57,7 +58,7 @@ function ShowQtys() {
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((html) => {
         tblQtysBody.innerHTML = html
-        tblQtysBody.scrollTo(0,0)
+        tblQtysBody.scrollTo(0, 0)
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -98,13 +99,13 @@ function addQty() {
     rankEl.focus();
 }
 
-function editQty(listId: number, rank: number, qty: number) {
+function editQty(listId: number, rank: number, qty?: number) {
     modalTitle.textContent = 'Edit Qty';
     GetModal(modalQty).show();
     qtyEl.focus();
     rankEl.value = rank.toString();
     rankEl.disabled = true;
-    qtyEl.value = qty.toString();
+    qtyEl.value = qty != null ? qty.toString() : '';
 }
 
 function deleteQty(listId: number, rank: number) {

@@ -139,12 +139,12 @@ var genreGrp = apiGrp.MapGroup("/genres");
 
 //Called from books_index.ts when a book is added or updated to update the column header counts on the Books page
 //if this option is on
-bookGrp.MapPost("/updatecolumncounts/{jsonParams}", ( string jsonParams, [FromBody] string sql, [FromServices] BIRLContext context) =>
+bookGrp.MapPost("/updatecolumncounts/{jsonParams}", (string jsonParams, [FromBody] string sql, [FromServices] BIRLContext context) =>
 {
     BirlParam[] birlParams = JsonSerializer.Deserialize<BirlParam[]>(jsonParams);
 
     //Because SqlParameter cannot be safely serialized, re-construct a local array from birlParams and pass it to FromSqlRaw
-    
+
     SqlParameter[] sqlParams = Array.ConvertAll(birlParams, element =>
     {
         return element.pType switch
@@ -381,6 +381,7 @@ listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Own
     return Results.Ok(NumBooks);
 });
 
+//Called from booklists_addedit.ts
 listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (int ListId, string OwnerId, int Rank, int? Qty, [FromBody] List<QtyElement> Qtys) =>
 {
     //Locate the record in Qtys
@@ -399,14 +400,14 @@ listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (i
             Rank = Rank,
             Qty = Qty
         });
+
+        Qtys.Sort((a, b) => a.Rank.CompareTo(b.Rank));
     }
-
-
-    Qtys.Sort((a, b) => a.Rank.CompareTo(b.Rank));
 
     return Results.Ok(Qtys);
 });
 
+//Called from booklists_addedit.ts
 listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, string OwnerId, int Rank, [FromBody] List<QtyElement> Qtys) =>
 {
     //Locate the record in Qtys

@@ -131,13 +131,13 @@
                             <label for="rank" class="d-inline me-1">Rank</label>
                         </td>
                         <td>
-                            <input id="rank" type="number" tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            <input id="rank" type="number" min="1" required tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
                         </td>
                         <td class="text-end">
                             <label for="qty" class="d-inline me-1">Qty</label>
                         </td>
                         <td>
-                            <input id="qty" type="number" tabindex="11" placeholder="Optional" value="" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                            <input id="qty" type="number" min="1" tabindex="11" placeholder="Optional" value="" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
                         </td>
                     </tr>
                     <tr>

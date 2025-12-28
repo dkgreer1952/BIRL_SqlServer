@@ -18,6 +18,8 @@ function Initialize() {
     tblQtysBody.onclick = TblClicked;
     addQtyBtn.onclick = addQty;
     btnOk.onclick = add_update_qtys;
+    rankEl.onblur = inputBlur;
+    qtyEl.onblur = inputBlur;
 }
 
 if (document.readyState === 'loading') {
@@ -28,7 +30,10 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
+function inputBlur(evt) {
+    const el = evt.target as HTMLInputElement;
+    el.reportValidity();
+}
 function TblClicked(evt) {
     let btn = evt.target.closest(`button`) as HTMLButtonElement;
     let rankBtn = btn;
@@ -65,29 +70,31 @@ function ShowQtys() {
     });
 }
 function add_update_qtys() {
-    setDirty();
-    GetModal(modalQty).hide();
+    if (rankEl.checkValidity() && qtyEl.checkValidity()) {
+        setDirty();
+        GetModal(modalQty).hide();
 
-    let url = `/api/lists/updateqtys/${listId}/${ownerId}/${+rankEl.value}`;
-    const qty = parseInt(qtyEl.value);
-    if (!isNaN(qty)) {
-        url += `/${qty}`
+        let url = `/api/lists/updateqtys/${listId}/${ownerId}/${+rankEl.value}`;
+        const qty = parseInt(qtyEl.value);
+        if (!isNaN(qty)) {
+            url += `/${qty}`
+        }
+
+        fetch(url, {
+            method: 'put',
+            headers: {
+                "Content-type": 'application/json',
+            },
+            body: jsonQtys.value
+        }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        ).then((data) => {
+            jsonQtys.value = data
+            ShowQtys();
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
     }
-
-    fetch(url, {
-        method: 'put',
-        headers: {
-            "Content-type": 'application/json',
-        },
-        body: jsonQtys.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-    ).then((data) => {
-        jsonQtys.value = data
-        ShowQtys();
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
 }
 
 function addQty() {

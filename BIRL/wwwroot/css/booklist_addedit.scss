@@ -1,5 +1,4 @@
 ﻿#tblQtys {
-    //width: 50%;
     table-layout: fixed;
     overflow: scroll;
     border: solid var(--bs-border-color) 3px;
@@ -21,10 +20,6 @@
         resize: vertical;
     }
 
-    td, th {
-        //border: solid 1px;
-    }
-
     button {
         background: none;
         border: none;
@@ -32,10 +27,6 @@
 
     td:nth-child(1), th:nth-child(1) {
         width: 10em;
-    }
-
-    th:nth-child(3) {
-        text-align: end;
     }
 
     td:nth-child(2), th:nth-child(2) {
@@ -50,5 +41,16 @@
 
     tr:last-child td {
         padding-bottom: 3px;
+    }
+}
+
+#modalQty {
+
+    input {
+        width: 6em;
+    }
+
+    label {
+        margin-inline: 10px;
     }
 }

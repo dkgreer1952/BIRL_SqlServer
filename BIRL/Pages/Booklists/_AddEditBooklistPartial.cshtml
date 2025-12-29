@@ -125,27 +125,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <table class="w-100 mx-auto">
-                    <tr>
-                        <td class="text-end">
-                            <label for="rank" class="d-inline me-1">Rank</label>
-                        </td>
-                        <td>
-                            <input id="rank" type="number" min="1" required tabindex="10" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
-                        </td>
-                        <td class="text-end">
-                            <label for="qty" class="d-inline me-1">Qty</label>
-                        </td>
-                        <td>
-                            <input id="qty" type="number" min="1" tabindex="11" placeholder="Optional" value="" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 6em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="text-end">
-                            <span id="invalid" class="field-validation-error"></span>
-                        </td>
-                    </tr>
-                </table>
+                <div class="d-flex align-items-center justify-content-center">
+                    <label for="rank">Rank</label>
+                    <input id="rank" type="number" min="1" required tabindex="10" class="form-control form-control-sm rounded nospinner" />
+                    <label for="qty">Qty</label>
+                    <input id="qty" type="number" min="1" tabindex="11" placeholder="Optional" value="" class="form-control form-control-sm rounded nospinner" />
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" id="btnOk" class="btn btn-primary rounded" tabindex="-1">Ok</button>

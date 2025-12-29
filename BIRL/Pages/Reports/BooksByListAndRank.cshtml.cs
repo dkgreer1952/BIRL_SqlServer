@@ -60,7 +60,7 @@ namespace BIRL.Pages.Reports
                                                                     NumBooks = grp.Count(g => g.link != null),
                                                                     grp.Key.OwnerId
                                                                 } into grp2
-                                                                join lists in _context.Lists on new { grp2.ListId, grp2.OwnerId } equals new { lists.ListId, lists.OwnerId } into grp3
+                                                                join lists in _context.Lists.Include(l => l.ListsQtys) on new { grp2.ListId, grp2.OwnerId } equals new { lists.ListId, lists.OwnerId } into grp3
                                                                 from theJoin in grp3
                                                                 where theJoin.OwnerId.Equals(DataOwner)
                                                                 orderby theJoin.ListName, (grp2.Rank == null) descending, grp2.Rank
@@ -71,24 +71,27 @@ namespace BIRL.Pages.Reports
                                                                     ListDescription = theJoin.Description,
                                                                     Rank = grp2.Rank,
                                                                     NumBooks = grp2.NumBooks,
-                                                                    Qty = _context.ListsQtys.Where(q => q.ListId == theJoin.ListId && q.Rank == grp2.Rank).FirstOrDefault().Qty,
+                                                                    Qty = theJoin.ListsQtys.Where(q => q.Rank == grp2.Rank).FirstOrDefault().Qty,
                                                                     OwnerId = grp2.OwnerId
                                                                 };
             /*
             Generated SQL:
-            SELECT[l0].[ListName], [l0].[ListId], [l0].[Description] AS[ListDescription], [s].[Rank], [s].[NumBooks], [s].[OwnerId]
-            FROM(
-                SELECT[l].[ListId], [b].[Rank], COUNT(CASE
-                    WHEN[b].[BookId] IS NOT NULL AND[b].[ListId] IS NOT NULL AND[b].[OwnerId] IS NOT NULL THEN 1
-                END) AS[NumBooks], [l].[OwnerId]
-                FROM[Lists] AS[l]
-                LEFT JOIN[BooksListsLink] AS[b] ON[l].[OwnerId] = [b].[OwnerId] AND[l].[ListId] = [b].[ListId]
-                GROUP BY[l].[ListId], [b].[Rank], [l].[OwnerId]
-            ) AS[s]
-            INNER JOIN[Lists] AS[l0] ON[s].[ListId] = [l0].[ListId] AND[s].[OwnerId] = [l0].[OwnerId]
-            WHERE[l0].[OwnerId] = @DataOwner
-            ORDER BY[l0].[ListName], CASE
-                WHEN[s].[Rank] IS NULL THEN CAST(1 AS bit)
+            SELECT [l0].[ListName], [l0].[ListId], [l0].[Description] AS [ListDescription], [s].[Rank], [s].[NumBooks], (
+                SELECT TOP(1) [l1].[Qty]
+                FROM [Lists_Qty] AS [l1]
+                WHERE [l0].[ListId] = [l1].[ListId] AND [l0].[OwnerId] = [l1].[OwnerId] AND [l1].[Rank] = [s].[Rank]) AS [Qty], [s].[OwnerId]
+            FROM (
+                SELECT [l].[ListId], [b].[Rank], COUNT(CASE
+                    WHEN [b].[BookId] IS NOT NULL AND [b].[ListId] IS NOT NULL AND [b].[OwnerId] IS NOT NULL THEN 1
+                END) AS [NumBooks], [l].[OwnerId]
+                FROM [Lists] AS [l]
+                LEFT JOIN [BooksListsLink] AS [b] ON [l].[OwnerId] = [b].[OwnerId] AND [l].[ListId] = [b].[ListId]
+                GROUP BY [l].[ListId], [b].[Rank], [l].[OwnerId]
+            ) AS [s]
+            INNER JOIN [Lists] AS [l0] ON [s].[ListId] = [l0].[ListId] AND [s].[OwnerId] = [l0].[OwnerId]
+            WHERE [l0].[OwnerId] = @DataOwner
+            ORDER BY [l0].[ListName], CASE
+                WHEN [s].[Rank] IS NULL THEN CAST(1 AS bit)
                 ELSE CAST(0 AS bit)
             END DESC, [s].[Rank]
             */

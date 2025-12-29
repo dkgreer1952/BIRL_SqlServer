@@ -387,7 +387,7 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
 
-            entity.HasOne(d => d.List).WithMany(p => p.ListsQties)
+            entity.HasOne(d => d.List).WithMany(p => p.ListsQtys)
                 .HasForeignKey(d => new { d.ListId, d.OwnerId })
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Qty_List");

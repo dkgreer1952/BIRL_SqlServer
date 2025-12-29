@@ -130,7 +130,8 @@
             const birlMsg = messageEvent.data;
             switch (birlMsg.item) {
                 case dataItems.DataOwner:
-                case dataItems.Book: location.href = reportUrl + select.value + (chkNulls.checked ? '/True' : ''); break;
+                case dataItems.Book: 
+                 case dataItems.Booklist: location.href = reportUrl + select.value + (chkNulls.checked ? '/True' : ''); break;
                 default:
             }
         }

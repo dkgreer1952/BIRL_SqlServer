@@ -36,5 +36,5 @@ public partial class List
     public string Comments { get; set; }
 
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
-    public virtual ICollection<ListsQty> ListsQties { get; set; } = new List<ListsQty>();
+    public virtual ICollection<ListsQty> ListsQtys { get; set; } = new List<ListsQty>();
 }

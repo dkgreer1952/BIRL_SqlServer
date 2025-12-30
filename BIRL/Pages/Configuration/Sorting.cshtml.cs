@@ -38,7 +38,7 @@ public class SortingModel : BasePageModel
 
             foreach (var sort in SortList)
             {
-                if (qrySort.Where(s => s.SortCol == sort.SortCol).FirstOrDefault() is Sort dbSort)
+                if (qrySort.FirstOrDefault(s => s.SortCol == sort.SortCol) is Sort dbSort)
                 {
                     dbSort.AscOrder = sort.AscOrder;
                     dbSort.DescOrder = sort.DescOrder;

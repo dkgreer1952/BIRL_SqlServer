@@ -22,7 +22,7 @@ public class DeleteGroupModel : BasePageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
-        Group = _context.FilterGroups.Where(g => g.OwnerId == OwnerId && g.GroupId == GroupId).FirstOrDefault();
+        Group = _context.FilterGroups.FirstOrDefault(g => g.OwnerId == OwnerId && g.GroupId == GroupId);
 
         return Page();
 

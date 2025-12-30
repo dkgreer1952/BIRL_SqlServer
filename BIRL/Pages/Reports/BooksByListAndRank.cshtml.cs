@@ -71,7 +71,7 @@ namespace BIRL.Pages.Reports
                                                                     ListDescription = theJoin.Description,
                                                                     Rank = grp2.Rank,
                                                                     NumBooks = grp2.NumBooks,
-                                                                    Qty = theJoin.ListsQtys.Where(q => q.Rank == grp2.Rank).FirstOrDefault().Qty,
+                                                                    Qty = theJoin.ListsQtys.FirstOrDefault(q => q.Rank == grp2.Rank).Qty,
                                                                     OwnerId = grp2.OwnerId
                                                                 };
             /*

@@ -385,7 +385,7 @@ listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Own
 listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (int ListId, string OwnerId, int Rank, int? Qty, [FromBody] List<QtyElement> Qtys) =>
 {
     //Locate the record in Qtys
-    var theQty = Qtys.Where(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank).FirstOrDefault();
+    var theQty = Qtys.FirstOrDefault(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank);
 
     if (theQty is not null)
     {
@@ -411,7 +411,7 @@ listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (i
 listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, string OwnerId, int Rank, [FromBody] List<QtyElement> Qtys) =>
 {
     //Locate the record in Qtys
-    var theQty = Qtys.Where(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank).FirstOrDefault();
+    var theQty = Qtys.FirstOrDefault(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank);
 
     if (theQty is not null)
     {

@@ -297,7 +297,7 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qry = GetQuery(OwnerId, MinBooks, MaxBooks, Search, SearchIn);
 
-        if (qry.AsNoTracking().Where(a => a.AuthorId == AuthorId).FirstOrDefault() is AuthorItem author)
+        if (qry.AsNoTracking().FirstOrDefault(a => a.AuthorId == AuthorId) is AuthorItem author)
         {
             if (authorFilter == AuthorFilterType.References)
             {

@@ -439,7 +439,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                                     where x.OwnerId.Equals(Book.OwnerId)
                                                     select x;
 
-                            var ExistingAuthor = await qryExistingAuthor.Where(x => x.AuthorName.Equals(authorSearch)).FirstOrDefaultAsync();
+                            var ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorSearch));
 
                             if (ExistingAuthor == null)
                             {
@@ -448,7 +448,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
                                 authorName = $"{authorLast}, {authorFirst}".Trim();
 
-                                ExistingAuthor = await qryExistingAuthor.Where(x => x.AuthorName.Equals(authorName)).FirstOrDefaultAsync();
+                                ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorName));
 
                                 if (ExistingAuthor == null)
                                 {
@@ -456,7 +456,7 @@ public partial class BaseBooksPageModel : BasePageModel
                                     //be in two parts.
 
                                     authorName = $"{authorMI} {authorLast}, {authorFirst}".Trim();
-                                    ExistingAuthor = await qryExistingAuthor.Where(x => x.AuthorName.Equals(authorName)).FirstOrDefaultAsync();
+                                    ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorName));
                                 }
                             }
 

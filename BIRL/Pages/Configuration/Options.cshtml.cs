@@ -404,12 +404,12 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
 
             if (BookFilter != null)
             {
-                if (_context.FilterGroups.AsNoTracking().Where(g => g.GroupId == BookFilter.GroupId && g.OwnerId == _owner).FirstOrDefault() is FilterGroups group)
+                if (_context.FilterGroups.AsNoTracking().FirstOrDefault(g => g.GroupId == BookFilter.GroupId && g.OwnerId == _owner) is FilterGroups group)
                 {
                     groupName = group.GroupName;
                 }
 
-                if (_context.Filters.AsNoTracking().Where(f => f.FilterId == BookFilter.FilterId && f.GroupId == BookFilter.GroupId && f.OwnerId == _owner).FirstOrDefault() is Filters filter)
+                if (_context.Filters.AsNoTracking().FirstOrDefault(f => f.FilterId == BookFilter.FilterId && f.GroupId == BookFilter.GroupId && f.OwnerId == _owner) is Filters filter)
                 {
                     filterName = filter.Description;
                     filterQuery = filter.Query;
@@ -665,7 +665,7 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
                                              && o.OwnerId.Equals(_owner)
                                              select o;
 
-            if (qryOptions.Where(o => o.ConfigKey == ShowColumnCountsKey).FirstOrDefault() is Options ShowCounts)
+            if (qryOptions.FirstOrDefault(o => o.ConfigKey == ShowColumnCountsKey) is Options ShowCounts)
             {
                 ShowCounts.ConfigValue = value ? "X" : null;
                 if (_context.Entry(ShowCounts).State == EntityState.Modified)

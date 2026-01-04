@@ -114,27 +114,24 @@ public class EditModel : BaseAuthorsPageModel
         var author = entry.Entity as Author ?? throw new NotSupportedException("Don't know how to handle concurrency conflicts for " +
             entry.Metadata.Name);
 
-        var whatTheDatabaseHasNow =
-             _context.Set<Author>().AsNoTracking()
-             .Where(p => p.AuthorId == author.AuthorId && p.OwnerId == author.OwnerId)
-             .SingleOrDefault();
+        var whatTheDatabaseHasNow = _context.Authors.AsNoTracking().FirstOrDefault(p => p.AuthorId == author.AuthorId && p.OwnerId == author.OwnerId);
         if (whatTheDatabaseHasNow == null) //Author was deleted
         {
             return null;
         }
 
-        var otherUserData =
-            _context.Entry(whatTheDatabaseHasNow);
+        var otherUserData = _context.Entry(whatTheDatabaseHasNow);
 
         foreach (var property in entry.Metadata.GetProperties())
         {
-            //var theOriginalValue = entry.Property(property.Name).OriginalValue; //.NET Core bug: returns CurrentValue
+            //var theOriginalValue = entry.Property(property.Name).OriginalValue;
             var otherUserValue = otherUserData.Property(property.Name).CurrentValue;
             var whatIWantedItToBe = entry.Property(property.Name).CurrentValue;
 
             if (property.Name == nameof(author.ChangeCheck))
             {
-                //Sync the concurrency property so the exception is not thrown on next Save
+                //Sync the concurrency property so the exception is not thrown on next Save,
+                //which will then overwrite otherUserData with current entry data
                 entry.Property(property.Name).CurrentValue = otherUserValue;
             }
             else
@@ -143,8 +140,9 @@ public class EditModel : BaseAuthorsPageModel
                 {
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
-                else if (whatIWantedItToBe == null ^ otherUserValue == null)
+                else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
                 {
+                    otherUserValue ??= "null";
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }

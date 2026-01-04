@@ -314,27 +314,24 @@ public class EditModel : BaseBooksPageModel
         var book = entry.Entity as Book ?? throw new NotSupportedException("Don't know how to handle concurrency conflicts for " +
             entry.Metadata.Name);
 
-        var whatTheDatabaseHasNow =
-             _context.Set<Book>().AsNoTracking()
-             .Where(p => p.BookId == book.BookId && p.OwnerId == book.OwnerId)
-             .SingleOrDefault();
+        var whatTheDatabaseHasNow = _context.Books.AsNoTracking().FirstOrDefault(p => p.BookId == book.BookId && p.OwnerId == book.OwnerId);
         if (whatTheDatabaseHasNow == null) //Book was deleted
         {
             return null;
         }
 
-        var otherUserData =
-            _context.Entry(whatTheDatabaseHasNow);
+        var otherUserData = _context.Entry(whatTheDatabaseHasNow);
 
         foreach (var property in entry.Metadata.GetProperties())
         {
-            //var theOriginalValue = entry.Property(property.Name).OriginalValue; //.NET Core bug: returns CurrentValue
+            //var theOriginalValue = entry.Property(property.Name).OriginalValue;
             var otherUserValue = otherUserData.Property(property.Name).CurrentValue;
             var whatIWantedItToBe = entry.Property(property.Name).CurrentValue;
 
             if (property.Name == nameof(book.ChangeCheck))
             {
-                //Sync the concurrency property so the exception is not thrown on next Save
+                //Sync the concurrency property so the exception is not thrown on next Save,
+                //which will then overwrite otherUserData with current entry data
                 entry.Property(property.Name).CurrentValue = otherUserValue;
             }
             else
@@ -345,6 +342,7 @@ public class EditModel : BaseBooksPageModel
                 }
                 else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
                 {
+                    otherUserValue ??= "null";
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }

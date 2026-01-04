@@ -123,27 +123,24 @@ public class EditModel : BasePageModel
         var genre = entry.Entity as Genre ?? throw new NotSupportedException("Don't know how to handle concurrency conflicts for " +
             entry.Metadata.Name);
 
-        var whatTheDatabaseHasNow =
-             _context.Set<Genre>().AsNoTracking()
-             .Where(p => p.GenreId == genre.GenreId && p.OwnerId == genre.OwnerId)
-             .SingleOrDefault();
+        var whatTheDatabaseHasNow = _context.Genres.AsNoTracking().FirstOrDefault(p => p.GenreId == genre.GenreId && p.OwnerId == genre.OwnerId);
         if (whatTheDatabaseHasNow == null) //Genre was deleted
         {
             return null;
         }
 
-        var otherUserData =
-            _context.Entry(whatTheDatabaseHasNow);
+        var otherUserData = _context.Entry(whatTheDatabaseHasNow);
 
         foreach (var property in entry.Metadata.GetProperties())
         {
-            //var theOriginalValue = entry.Property(property.Name).OriginalValue; //.NET Core bug: returns CurrentValue
+            //var theOriginalValue = entry.Property(property.Name).OriginalValue;
             var otherUserValue = otherUserData.Property(property.Name).CurrentValue;
             var whatIWantedItToBe = entry.Property(property.Name).CurrentValue;
 
             if (property.Name == nameof(genre.ChangeCheck))
             {
-                //Sync the concurrency property so the exception is not thrown on next Save
+                //Sync the concurrency property so the exception is not thrown on next Save,
+                //which will then overwrite otherUserData with current entry data
                 entry.Property(property.Name).CurrentValue = otherUserValue;
             }
             else
@@ -154,6 +151,7 @@ public class EditModel : BasePageModel
                 }
                 else if ((whatIWantedItToBe == null ^ otherUserValue == null)) //one is null and the other is not
                 {
+                    otherUserValue ??= "null";
                     errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
                 }
             }

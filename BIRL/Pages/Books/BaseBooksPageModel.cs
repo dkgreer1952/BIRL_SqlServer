@@ -130,7 +130,6 @@ public partial class BaseBooksPageModel : BasePageModel
 
     [BindProperty]
     public string jsonAssignedGenres { get; set; }
-    public bool bLinksChanged { get; set; }
 
     #endregion
 

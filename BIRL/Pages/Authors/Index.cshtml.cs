@@ -4,12 +4,15 @@ using System.Data;
 using System.Text.RegularExpressions;
 
 namespace BIRL.Pages.Authors;
+
 public enum AuthorFilterType
 {
     All,
     References,
     [Display(Name = "No Description")]
-    NoDescription
+    NoDescription,
+    [Display(Name = "No Born")]
+    NoBorn
 }
 
 public class AuthorItem
@@ -142,14 +145,15 @@ public partial class AuthorsModel : BasePageModel
             qryAuthors = qryAuthors.Where(a => a.NumBooks <= MaxBooks);
         }
 
-        if (!string.IsNullOrEmpty(Search))
+        IQueryable<AuthorItem> qryIds()
         {
-            IQueryable<AuthorItem> qryIds()
+            List<int> lstIds = [];
+
+            if (!string.IsNullOrEmpty(Search))
             {
                 string[] arIds = Search.Split(separators, StringSplitOptions.TrimEntries);
 
                 //Build the list of ids
-                List<int> lstIds = [];
 
                 foreach (string id in arIds)
                 {
@@ -158,45 +162,78 @@ public partial class AuthorsModel : BasePageModel
                         lstIds.Add(AuthorID);
                     }
                 }
-
-                return lstIds.Count > 0 ? qryAuthors.Where(a => lstIds.Contains(a.AuthorId)) : qryAuthors;
             }
 
-            IQueryable<AuthorItem> qryBorn()
+            return lstIds.Count > 0 ? qryAuthors.Where(a => lstIds.Contains(a.AuthorId)) : qryAuthors;
+        }
+
+        IQueryable<AuthorItem> qryBorn()
+        {
+            IQueryable<AuthorItem> result;
+
+            if (!string.IsNullOrEmpty(Search))
             {
                 //See if this is a range
                 string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
 
-                return arDates.Length > 1 ?
+                result = arDates.Length > 1 ?
                     qryAuthors.Where(a => a.Born.CompareTo(arDates[0]) >= 0 && a.Born.CompareTo(arDates[1]) <= 0) :
                     qryAuthors.Where(a => a.Born == Search);
             }
+            else
+            {
+                result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Born));
+            }
 
-            IQueryable<AuthorItem> qryDied()
+            return result;
+        }
+
+        IQueryable<AuthorItem> qryDied()
+        {
+            IQueryable<AuthorItem> result;
+
+            if (!string.IsNullOrEmpty(Search))
             {
                 //See if this is a range
                 string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
 
-                return arDates.Length > 1 ?
+                result = arDates.Length > 1 ?
                     qryAuthors.Where(a => a.Died.CompareTo(arDates[0]) >= 0 && a.Died.CompareTo(arDates[1]) <= 0) :
                     qryAuthors.Where(a => a.Died == Search);
             }
-
-            IQueryable<AuthorItem> qryName()
+            else
             {
-                return qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search));
+                result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Died));
             }
 
-            qryAuthors = SearchIn switch
-            {
-                SearchCol.AuthorID => qryIds(),
-                SearchCol.AuthorName => qryName(),
-                SearchCol.Born => qryBorn(),
-                SearchCol.Died => qryDied(),
-                SearchCol.Description => qryAuthors.Where(a => a.Description.Contains(Search)),
-                _ => qryName()
-            };
+            return result;
         }
+
+        IQueryable<AuthorItem> qryName()
+        {
+            return string.IsNullOrEmpty(Search) ?
+                qryAuthors
+                :
+                qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search));
+        }
+
+        IQueryable<AuthorItem> qryDescription()
+        {
+            return string.IsNullOrEmpty(Search) ?
+                qryAuthors.Where(a => string.IsNullOrEmpty(a.Description))
+                :
+                qryAuthors.Where(a => a.Description.Contains(Search));
+        }
+
+        qryAuthors = SearchIn switch
+        {
+            SearchCol.AuthorID => qryIds(),
+            SearchCol.AuthorName => qryName(),
+            SearchCol.Born => qryBorn(),
+            SearchCol.Died => qryDied(),
+            SearchCol.Description => qryDescription(),
+            _ => qryName()
+        };
 
         return qryAuthors;
     }
@@ -243,7 +280,10 @@ public partial class AuthorsModel : BasePageModel
 
         //End sorting
 
-        bool IsSearch = authorFilter != AuthorFilterType.All || MaxBooks.HasValue || MinBooks.HasValue || !string.IsNullOrEmpty(Search);
+        bool IsFiltered =
+            authorFilter != AuthorFilterType.All
+            || MaxBooks.HasValue || MinBooks.HasValue ||
+            !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
 
         if (authorFilter == AuthorFilterType.References)
         {
@@ -259,19 +299,20 @@ public partial class AuthorsModel : BasePageModel
         }
         else
         {
-
-            if (authorFilter == AuthorFilterType.NoDescription)
+            qryAuthors = authorFilter switch
             {
-                qryAuthors = qryAuthors.Where(a => string.IsNullOrEmpty(a.Description));
-            }
+                AuthorFilterType.NoDescription => qryAuthors.Where(a => string.IsNullOrEmpty(a.Description)),
+                AuthorFilterType.NoBorn => qryAuthors.Where(a => string.IsNullOrEmpty(a.Born)),
+                _ => qryAuthors
+            };
 
             int? MaxAuthors = _options.MaxAuthors;
 
-            if (IsSearch || !MaxAuthors.HasValue)
+            if (IsFiltered || !MaxAuthors.HasValue)
             {
                 authors = await qryAuthors.AsNoTracking().ToArrayAsync();
             }
-            else //Not a search, and max records fetch specified
+            else //Not filtered, and max records fetch specified
             {
                 authors = await qryAuthors.AsNoTracking().Take(MaxAuthors.Value).ToArrayAsync();
             }

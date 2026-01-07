@@ -429,8 +429,8 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
-    [GeneratedRegex(@"^(?:\s*(?<bookids>[\d]+)(?:[^\d-]*))+$|^\s*(?<span1>[\d]+)\s*\-\s*(?<span2>[\d]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
-    public static partial Regex RegexBookId();
+    [GeneratedRegex(@"^(?:\s*(?<ids>[\d]+)(?:[^\d>]*))+$|^\s*(?<span1>[\d]+)\s*>\s*(?<span2>[\d]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
+    public static partial Regex RegexId();
 
     public string BookIDSort { get; set; } = BookID_Desc_Sort;
     public string TitleSort { get; set; } = Title_Asc_Sort;
@@ -781,7 +781,7 @@ public partial class BooksModel : BasePageModel
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"{SearchIn} contains: {Search}";
             }
-            else if (RegexBookId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
+            else if (RegexId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
                 if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
                 {
@@ -796,13 +796,13 @@ public partial class BooksModel : BasePageModel
 
                     sbFilter.Append("\n\tbookid between @id1 and @id2");
                 }
-                else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
+                else if (theMatch.Groups["ids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
                 {
                     sbFilter.Append("\n\tbookid in (");
 
                     int BookID;
 
-                    foreach (Capture capture in theMatch.Groups["bookids"].Captures)
+                    foreach (Capture capture in theMatch.Groups["ids"].Captures)
                     {
                         BookID = int.Parse(capture.Value);
 

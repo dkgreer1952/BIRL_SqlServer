@@ -149,7 +149,7 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "ModDate")
                 {
-                    if (!Search.Contains('-'))
+                    if (!Search.Contains('>'))
                     {
                         if (DateTime.TryParse(Search, out DateTime ModDate1))
                         {
@@ -165,7 +165,7 @@ public partial class BooksAndListsModel : BasePageModel
                     }
                     else
                     {
-                        string[] arModDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                        string[] arModDates = Search.Split('>', StringSplitOptions.TrimEntries);
 
                         if (arModDates.Length == 2)
                         {
@@ -207,7 +207,7 @@ public partial class BooksAndListsModel : BasePageModel
                     }
                     else
                     {
-                        string[] arCreateDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                        string[] arCreateDates = Search.Split('>', StringSplitOptions.TrimEntries);
 
                         if (arCreateDates.Length == 2)
                         {
@@ -234,7 +234,7 @@ public partial class BooksAndListsModel : BasePageModel
             }
             else
             {
-                if (Books.BooksModel.RegexBookId().Match(Search) is Match theMatch && theMatch.Success)
+                if (Books.BooksModel.RegexId().Match(Search) is Match theMatch && theMatch.Success)
                 {
                     if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
                     {
@@ -248,11 +248,11 @@ public partial class BooksAndListsModel : BasePageModel
 
                         qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                     }
-                    else if (theMatch.Groups["bookids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
+                    else if (theMatch.Groups["ids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
                     {
                         List<int> BookIDs = [];
 
-                        foreach (Capture capture in theMatch.Groups["bookids"].Captures)
+                        foreach (Capture capture in theMatch.Groups["ids"].Captures)
                         {
                             BookIDs.Add(int.Parse(capture.Value));
                         }
@@ -268,9 +268,9 @@ public partial class BooksAndListsModel : BasePageModel
                 {
                     string[] searchParams;
 
-                    if (Search.Contains('-'))
+                    if (Search.Contains('>'))
                     {
-                        searchParams = Search.Split('-', StringSplitOptions.TrimEntries);
+                        searchParams = Search.Split('>', StringSplitOptions.TrimEntries);
 
                         if (searchParams.Length == 2)
                         {

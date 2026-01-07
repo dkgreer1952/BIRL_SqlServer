@@ -1,3 +1,4 @@
+using BIRL.Pages.Books;
 using BIRL.Pages.Reports;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
@@ -82,6 +83,9 @@ public partial class AuthorsModel : BasePageModel
 
     public AuthorItem[] authors = [];
 
+    [GeneratedRegex(@"^(?:\s*(?<strs>[^>]+)(?:[^>]*))+$|^\s*(?<span1>[^>]+)\s*\>\s*(?<span2>[^>]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
+    public static partial Regex RegexStr();
+
     #endregion
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
@@ -147,24 +151,36 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qryIds()
         {
-            List<int> lstIds = [];
+            IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search))
+            if (BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
             {
-                string[] arIds = Search.Split(separators, StringSplitOptions.TrimEntries);
+                List<int> ids = [];
 
-                //Build the list of ids
-
-                foreach (string id in arIds)
+                if (idMatch.Groups["span1"].Captures.Count != 0) // Id range search
                 {
-                    if (int.TryParse(id, out int AuthorID))
+                    int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
+
+                    if (id1 > id2)
                     {
-                        lstIds.Add(AuthorID);
+                        ModelState.AddModelError("Search", "id1 must be <= id2");
+                        return result;
                     }
+
+                    result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
+                }
+                else //id[<non-digit except dash> id2 ...]
+                {
+                    foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                    {
+                        ids.Add(int.Parse(capture.Value));
+                    }
+
+                    result = qryAuthors.Where(a => ids.Contains(a.AuthorId)).OrderBy(a => a.AuthorId);
                 }
             }
 
-            return lstIds.Count > 0 ? qryAuthors.Where(a => lstIds.Contains(a.AuthorId)) : qryAuthors;
+            return result;
         }
 
         IQueryable<AuthorItem> qryBorn()
@@ -174,7 +190,7 @@ public partial class AuthorsModel : BasePageModel
             if (!string.IsNullOrEmpty(Search))
             {
                 //See if this is a range
-                string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                string[] arDates = Search.Split('>', StringSplitOptions.TrimEntries);
 
                 result = arDates.Length > 1 ?
                     qryAuthors.Where(a => a.Born.CompareTo(arDates[0]) >= 0 && a.Born.CompareTo(arDates[1]) <= 0) :
@@ -195,7 +211,7 @@ public partial class AuthorsModel : BasePageModel
             if (!string.IsNullOrEmpty(Search))
             {
                 //See if this is a range
-                string[] arDates = Search.Split('-', StringSplitOptions.TrimEntries);
+                string[] arDates = Search.Split('>', StringSplitOptions.TrimEntries);
 
                 result = arDates.Length > 1 ?
                     qryAuthors.Where(a => a.Died.CompareTo(arDates[0]) >= 0 && a.Died.CompareTo(arDates[1]) <= 0) :
@@ -211,10 +227,45 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qryName()
         {
-            return string.IsNullOrEmpty(Search) ?
-                qryAuthors
-                :
-                qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search));
+            IQueryable<AuthorItem> result = null;
+
+            if (RegexStr().Match(Search) is Match strMatch && strMatch.Success) //Name search
+            {
+                if (strMatch.Groups["span1"].Captures.Count != 0) // Name range search
+                {
+                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
+
+                    result = qryAuthors.Where(a => a.AuthorName.CompareTo(str1) >= 0 &&
+                    a.AuthorName.Substring(0, str2.Length)
+                    .CompareTo(str2) <= 0).OrderBy(a => a.AuthorName);
+                }
+                else
+                {
+                    string nameSearch = strMatch.Groups["strs"].Captures[0].Value;
+
+                    result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch));
+                }
+            }
+
+            return result;
+        }
+
+        IQueryable<AuthorItem> qryDefault()
+        {
+            IQueryable<AuthorItem> result = null;
+
+            if (string.IsNullOrEmpty(Search))
+            {
+                result = qryAuthors;
+            }
+            else //Infer type of search
+            {
+                result = qryIds();
+                result ??= qryName();
+                result ??= qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search)); //Default search
+            }
+
+            return result;
         }
 
         IQueryable<AuthorItem> qryDescription()
@@ -232,7 +283,7 @@ public partial class AuthorsModel : BasePageModel
             SearchCol.Born => qryBorn(),
             SearchCol.Died => qryDied(),
             SearchCol.Description => qryDescription(),
-            _ => qryName()
+            _ => qryDefault()
         };
 
         return qryAuthors;

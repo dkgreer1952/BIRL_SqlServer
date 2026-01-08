@@ -67,7 +67,6 @@ public partial class BooksAndListsModel : BasePageModel
     public BooksAndListsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksAndListsModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, options, logger)
     {
-        _options = options;
     }
 
     public BooksAndLists[] books = [];
@@ -85,7 +84,7 @@ public partial class BooksAndListsModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string SearchIn { get; set; }
-    public bool chkAllLists { get; set; }
+    //public bool chkAllLists { get; set; }
 
     public async Task<IActionResult> OnGetAsync(int BookID)
     {
@@ -191,7 +190,7 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "CreateDate")
                 {
-                    if (!Search.Contains('-'))
+                    if (!Search.Contains('>'))
                     {
                         if (DateTime.TryParse(Search, out DateTime CreateDateDate1))
                         {
@@ -236,7 +235,7 @@ public partial class BooksAndListsModel : BasePageModel
             {
                 if (Books.BooksModel.RegexId().Match(Search) is Match theMatch && theMatch.Success)
                 {
-                    if (theMatch.Groups["span1"].Captures.Count != 0) // BookId range search
+                    if (theMatch.Groups["span1"].Success) // BookId range search
                     {
                         int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
 
@@ -248,7 +247,7 @@ public partial class BooksAndListsModel : BasePageModel
 
                         qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                     }
-                    else if (theMatch.Groups["ids"].Captures.Count != 0) //id[<non-digit except dash> id2 ...]
+                    else if (theMatch.Groups["ids"].Success) //id[<non-digit except ">"> id2 ...]
                     {
                         List<int> BookIDs = [];
 
@@ -356,24 +355,6 @@ public partial class BooksAndListsModel : BasePageModel
         books = await qryBooks.AsNoTracking().ToArrayAsync();
 
         return Page();
-    }
-
-    public IActionResult OnPostSaveAge()
-    {
-        try
-        {
-            _options.MaxModAge = maxModAge;
-            _options.OldListAge = OldListAge;
-
-        }
-        catch (DbUpdateException ex)
-        {
-            ShowError(ex.Message, ex.InnerException?.Message);
-            _logger.LogError(BIRLEventId.DbUpdateException, ex, ex.Message + " Details: {details}", ex.InnerException?.Message);
-
-            return Page();
-        }
-        return LocalRedirect($"~/Reports/BooksAndLists");
     }
 
     public IActionResult OnPostSearch()

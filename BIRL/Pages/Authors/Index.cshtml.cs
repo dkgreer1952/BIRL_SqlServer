@@ -83,7 +83,7 @@ public partial class AuthorsModel : BasePageModel
 
     public AuthorItem[] authors = [];
 
-    [GeneratedRegex(@"^(?:\s*(?<strs>[^>]+)(?:[^>]*))+$|^\s*(?<span1>[^>]+)\s*\>\s*(?<span2>[^>]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(@"^(?:\s*(?<str>[^>]+)(?:[^>]*))+$|^\s*(?<span1>[^>]+)\s*\>\s*(?<span2>[^>]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
     public static partial Regex RegexStr();
 
     #endregion
@@ -153,11 +153,11 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
+            if (!string.IsNullOrEmpty(Search) && BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
             {
                 List<int> ids = [];
 
-                if (idMatch.Groups["span1"].Captures.Count != 0) // Id range search
+                if (idMatch.Groups["span1"].Success) // Id range search
                 {
                     int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
 
@@ -169,7 +169,7 @@ public partial class AuthorsModel : BasePageModel
 
                     result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
                 }
-                else //id[<non-digit except dash> id2 ...]
+                else //id[<non-digit except ">"> id2 ...]
                 {
                     foreach (Capture capture in idMatch.Groups["ids"].Captures)
                     {
@@ -185,20 +185,26 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qryBorn()
         {
-            IQueryable<AuthorItem> result;
+            IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search))
-            {
-                //See if this is a range
-                string[] arDates = Search.Split('>', StringSplitOptions.TrimEntries);
-
-                result = arDates.Length > 1 ?
-                    qryAuthors.Where(a => a.Born.CompareTo(arDates[0]) >= 0 && a.Born.CompareTo(arDates[1]) <= 0) :
-                    qryAuthors.Where(a => a.Born == Search);
-            }
-            else
+            if (string.IsNullOrEmpty(Search))
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Born));
+            }
+            else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+            {
+                if (strMatch.Groups["span1"].Success) // Range search
+                {
+                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
+
+                    result = qryAuthors.Where(a => a.Born.CompareTo(str1) >= 0 &&
+                    a.Born.Substring(0, str2.Length)
+                    .CompareTo(str2) <= 0);
+                }
+                else
+                {
+                    result = qryAuthors.Where(a => a.Born == strMatch.Groups["str"].Captures[0].Value);
+                }
             }
 
             return result;
@@ -206,20 +212,26 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qryDied()
         {
-            IQueryable<AuthorItem> result;
+            IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search))
-            {
-                //See if this is a range
-                string[] arDates = Search.Split('>', StringSplitOptions.TrimEntries);
-
-                result = arDates.Length > 1 ?
-                    qryAuthors.Where(a => a.Died.CompareTo(arDates[0]) >= 0 && a.Died.CompareTo(arDates[1]) <= 0) :
-                    qryAuthors.Where(a => a.Died == Search);
-            }
-            else
+            if (string.IsNullOrEmpty(Search))
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Died));
+            }
+            else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+            {
+                if (strMatch.Groups["span1"].Success) // Range search
+                {
+                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
+
+                    result = qryAuthors.Where(a => a.Died.CompareTo(str1) >= 0 &&
+                    a.Died.Substring(0, str2.Length)
+                    .CompareTo(str2) <= 0);
+                }
+                else
+                {
+                    result = qryAuthors.Where(a => a.Died == strMatch.Groups["str"].Captures[0].Value);
+                }
             }
 
             return result;
@@ -229,9 +241,9 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (RegexStr().Match(Search) is Match strMatch && strMatch.Success) //Name search
+            if (!string.IsNullOrEmpty(Search) && RegexStr().Match(Search) is Match strMatch && strMatch.Success) //Name search
             {
-                if (strMatch.Groups["span1"].Captures.Count != 0) // Name range search
+                if (strMatch.Groups["span1"].Success) // Name range search
                 {
                     string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
 
@@ -241,13 +253,21 @@ public partial class AuthorsModel : BasePageModel
                 }
                 else
                 {
-                    string nameSearch = strMatch.Groups["strs"].Captures[0].Value;
+                    string nameSearch = strMatch.Groups["str"].Captures[0].Value;
 
                     result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch));
                 }
             }
 
             return result;
+        }
+
+        IQueryable<AuthorItem> qryDescription()
+        {
+            return string.IsNullOrEmpty(Search) ?
+                qryAuthors.Where(a => string.IsNullOrEmpty(a.Description))
+                :
+                qryAuthors.Where(a => a.Description.Contains(Search));
         }
 
         IQueryable<AuthorItem> qryDefault()
@@ -265,18 +285,12 @@ public partial class AuthorsModel : BasePageModel
                 result ??= qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search)); //Default search
             }
 
+            this.SearchIn = null;
+
             return result;
         }
 
-        IQueryable<AuthorItem> qryDescription()
-        {
-            return string.IsNullOrEmpty(Search) ?
-                qryAuthors.Where(a => string.IsNullOrEmpty(a.Description))
-                :
-                qryAuthors.Where(a => a.Description.Contains(Search));
-        }
-
-        qryAuthors = SearchIn switch
+        IQueryable<AuthorItem> qrySearch = SearchIn switch
         {
             SearchCol.AuthorID => qryIds(),
             SearchCol.AuthorName => qryName(),
@@ -286,9 +300,8 @@ public partial class AuthorsModel : BasePageModel
             _ => qryDefault()
         };
 
-        return qryAuthors;
+        return qrySearch == null ? qryDefault() : qrySearch;
     }
-
 
     public async Task<IActionResult> OnGetAsync()
     {
@@ -374,15 +387,6 @@ public partial class AuthorsModel : BasePageModel
         return Page();
     }
 
-    public class IsVisibleParams
-    {
-        public int AuthorId { get; set; }
-        public string OwnerId { get; set; }
-        public string Search { get; set; }
-        public string SearchIn { get; set; }
-        public bool chkRefs { get; set; }
-        public bool chkDescription { get; set; }
-    }
     public IActionResult OnGetIsVisible(int AuthorId, string OwnerId, string Search, string SearchIn)
     {
         bool isVisible = false;
@@ -391,18 +395,13 @@ public partial class AuthorsModel : BasePageModel
 
         if (qry.AsNoTracking().FirstOrDefault(a => a.AuthorId == AuthorId) is AuthorItem author)
         {
-            if (authorFilter == AuthorFilterType.References)
+            isVisible = AuthorFilterType.References switch
             {
-                isVisible = !string.IsNullOrEmpty(author?.Description) && Refs.RegexReferences().IsMatch(author.Description);
-            }
-            else if (authorFilter == AuthorFilterType.NoDescription)
-            {
-                isVisible = string.IsNullOrEmpty(author.Description);
-            }
-            else
-            {
-                isVisible = true;
-            }
+                AuthorFilterType.References => !string.IsNullOrEmpty(author?.Description) && Refs.RegexReferences().IsMatch(author.Description),
+                AuthorFilterType.NoDescription => string.IsNullOrEmpty(author.Description),
+                AuthorFilterType.NoBorn => string.IsNullOrEmpty(author.Born),
+                _ => true
+            };
         }
 
         return new JsonResult(isVisible);

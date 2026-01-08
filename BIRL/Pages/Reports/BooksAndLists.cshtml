@@ -5,6 +5,7 @@
     ViewData["Title"] = "Books and Lists" + Model.PageTitle;
 }
 <partial name="_BasePagePartial" />
+
 @section styles {
     <environment include="Development">
         <link rel="stylesheet" href="~/css/booksandlists.css" asp-append-version="true" />
@@ -48,10 +49,8 @@
         @{
             var d1 = new Dictionary<string, string>
                 {
-                {"chkAllLists", Model.chkAllLists.ToString()},
                 {"Search", Model.Search},
                 {"SearchIn", Model.SearchIn},
-                {"maxModAge", Model.maxModAge.ToString()},
                 {"sortOrder", ""}
                 };
 
@@ -105,46 +104,47 @@
             }
         </table>
     </div>
-    <div class="modal" id="modalSettings" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Settings</h1>
-                    <button type="button" tabindex="-1" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <table class="w-100 mx-auto">
-                        <tr>
-                            <td class="text-end">
-                                <label asp-for="maxModAge" class="d-inline me-1"></label>
-                            </td>
-                            <td>
-                                <input asp-for="maxModAge" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-end">
-                                <label asp-for="OldListAge" class="d-inline me-1"></label>
-                            </td>
-                            <td>
-                                <input asp-for="OldListAge" min="1" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="2" class="text-end">
-                                <span id="invalid" class="field-validation-error"></span>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-save" tabindex="-1">Save</button>
-                    <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
-                </div>
+</div>
+<div class="modal" id="modalSettings" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Settings</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="w-100 mx-auto">
+                    <tr>
+                        <td class="text-end">
+                            <label asp-for="maxModAge" class="d-inline me-1"></label>
+                        </td>
+                        <td>
+                            <input asp-for="maxModAge" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Show books modified within this many days" data-bs-toggle="tooltip" data-bs-placement="right" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label asp-for="OldListAge" class="d-inline me-1"></label>
+                        </td>
+                        <td>
+                            <input asp-for="OldListAge" min="1" tabindex="-1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" data-bs-title="Lists are considered recent if assigned within this many days of Book moddate" data-bs-toggle="tooltip" data-bs-placement="right" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-end">
+                            <span id="invalid" class="field-validation-error"></span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-save" tabindex="-1">Save</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
             </div>
         </div>
     </div>
 </div>
+
 @section Scripts {
 
     <environment include="Development">

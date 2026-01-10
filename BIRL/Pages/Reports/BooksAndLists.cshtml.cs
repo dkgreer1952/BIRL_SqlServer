@@ -1,6 +1,6 @@
-using BIRL.Pages.Authors;
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using static BIRL_Lib.StringOps;
 
 namespace BIRL.Pages.Reports;
 
@@ -137,7 +137,7 @@ public partial class BooksAndListsModel : BasePageModel
             {
                 if (SearchIn == "BookId")
                 {
-                    if (Books.BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success)
+                    if (RegexId().Match(Search) is Match idMatch && idMatch.Success)
                     {
                         if (idMatch.Groups["span1"].Success) // BookId range search
                         {
@@ -187,7 +187,7 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "ModDate")
                 {
-                    if (AuthorsModel.RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                    if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
                     {
                         if (strMatch.Groups["span1"].Success)
                         {
@@ -233,7 +233,7 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "CreateDate")
                 {
-                    if (AuthorsModel.RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                    if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
                     {
                         if (strMatch.Groups["span1"].Success)
                         {
@@ -280,7 +280,7 @@ public partial class BooksAndListsModel : BasePageModel
             }
             else //Inferred search for BookId, ModDate, or Title.
             {
-                if (Books.BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success)
+                if (RegexId().Match(Search) is Match idMatch && idMatch.Success)
                 {
                     if (idMatch.Groups["span1"].Success) // BookId range search
                     {
@@ -310,7 +310,7 @@ public partial class BooksAndListsModel : BasePageModel
                     PageTitle = $" ID: {Search}";
 
                 }
-                else if (AuthorsModel.RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
                 {
                     if (strMatch.Groups["span1"].Success)
                     {

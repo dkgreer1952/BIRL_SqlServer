@@ -1,8 +1,8 @@
-using BIRL.Pages.Books;
 using BIRL.Pages.Reports;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Text.RegularExpressions;
+using static BIRL_Lib.StringOps;
 
 namespace BIRL.Pages.Authors;
 
@@ -83,21 +83,6 @@ public partial class AuthorsModel : BasePageModel
 
     public AuthorItem[] authors = [];
 
-    [GeneratedRegex(
-        @"
-            ^\s*                    #Consume leading whitespace
-            (?<str>[^>]+)           #Capture a string minus any '>' into group str
-            $                       #to end of line (fails match if there's more after '>')
-            |                       #or...
-            ^\s*                    #Consume leading whitespace
-            (?<span1>[^>]+)         #Capture a string minus any '>' into group span1
-            \s*\>\s*                #Consume whitepace, followed by > and more whitespace
-            (?<span2>[^>]+)         #Capture a string minus any '>' into group span2
-            .*$                     #Toss everything to the end of string"
-            , RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace, "en-US"
-        )]
-    public static partial Regex RegexStr();
-
     #endregion
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
@@ -165,7 +150,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search) && BooksModel.RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
+            if (!string.IsNullOrEmpty(Search) && RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
             {
                 List<int> ids = [];
 

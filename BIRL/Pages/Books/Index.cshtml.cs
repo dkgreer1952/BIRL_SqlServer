@@ -429,7 +429,21 @@ public partial class BooksModel : BasePageModel
     [GeneratedRegex(@"^\s*genre\s+not\s+in\s*\((\s*['\-/&\s\d\w]+,?)+\).*$", RegexOptions.IgnoreCase, "en-US")]
     private static partial Regex RegexGenreNotIn();
 
-    [GeneratedRegex(@"^(?:\s*(?<ids>[\d]+)(?:[^\d/\->]*))+$|^\s*(?<span1>[\d]+)\s*>\s*(?<span2>[\d]+)\s*$", RegexOptions.IgnoreCase, "en-US")]
+    [GeneratedRegex(
+        @"^
+            (\s*                    #Consume leading whitespace
+            (?<ids>[\d]+)           #Capture a number into group ids
+            (?:[\s,]*)              #Match, but do not capture, whitespace ',', or '.' optionally, repeatedly
+            )+                      #Get any remaining numbers
+            $                       #to end of line
+            |                       #or...
+            ^\s*                    #Consume leading whitespace
+            (?<span1>[\d]+)         #Capture a number into group span1
+            \s*>\s*                 #Consume whitepace, followed by > and more whitespace
+            (?<span2>[\d]+)         #Capture another number into group span2
+            .*$                     #Toss everything to the end of string"
+            , RegexOptions.IgnorePatternWhitespace, "en-US"
+        )]
     public static partial Regex RegexId();
 
     public string BookIDSort { get; set; } = BookID_Desc_Sort;

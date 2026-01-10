@@ -151,7 +151,7 @@ public partial class BooksAndListsModel : BasePageModel
 
                             qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                         }
-                        else if (idMatch.Groups["ids"].Success) //id[<non-digit except ">"> id2 ...]
+                        else if (idMatch.Groups["ids"].Success)
                         {
                             List<int> BookIDs = [];
 
@@ -202,13 +202,13 @@ public partial class BooksAndListsModel : BasePageModel
                                     return Page();
                                 }
 
-                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2);
+                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
 
                                 PageTitle = $" ModDate: {Search}";
                             }
                             else
                             {
-                                ModelState.AddModelError("Search", "Invalid dates");
+                                ModelState.AddModelError("Search", "Invalid date(s)");
                                 return Page();
                             }
                         }
@@ -248,13 +248,13 @@ public partial class BooksAndListsModel : BasePageModel
                                     return Page();
                                 }
 
-                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date >= dt1 && b.Book_CreateDate.Date <= dt2);
+                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date >= dt1 && b.Book_CreateDate.Date <= dt2).OrderByDescending(b => b.Book_CreateDate.Date);
 
                                 PageTitle = $" CreateDate: {Search}";
                             }
                             else
                             {
-                                ModelState.AddModelError("Search", "Invalid dates");
+                                ModelState.AddModelError("Search", "Invalid date(s)");
                                 return Page();
                             }
                         }
@@ -294,7 +294,7 @@ public partial class BooksAndListsModel : BasePageModel
 
                         qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                     }
-                    else if (idMatch.Groups["ids"].Success) //id[<non-digit except ">"> id2 ...]
+                    else if (idMatch.Groups["ids"].Success)
                     {
                         List<int> BookIDs = [];
 
@@ -325,7 +325,7 @@ public partial class BooksAndListsModel : BasePageModel
                                 return Page();
                             }
 
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2);
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
 
                             PageTitle = $" ModDate: {Search}";
                         }

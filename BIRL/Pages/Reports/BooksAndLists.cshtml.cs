@@ -175,13 +175,13 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 if (SearchIn == "Title")
                 {
-                    qryBooks = qryBooks.Where(b => b.Title.Contains(Search));
+                    qryBooks = qryBooks.Where(b => b.Title.Contains(Search.Trim()));
 
                     PageTitle = $" Title: {Search}";
                 }
                 else if (SearchIn == "Author")
                 {
-                    qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search)));
+                    qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search.Trim())));
 
                     PageTitle = $" Author: {Search}";
                 }
@@ -314,7 +314,7 @@ public partial class BooksAndListsModel : BasePageModel
                 {
                     if (strMatch.Groups["span1"].Success)
                     {
-                        string str1 = strMatch.Groups["span1"].Value; string str2 = strMatch.Groups["span2"].Value;
+                        string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value.Trim();
 
                         //Now see if they're dates
                         if (DateTime.TryParse(str1, out DateTime dt1) && DateTime.TryParse(str2, out DateTime dt2))
@@ -338,7 +338,7 @@ public partial class BooksAndListsModel : BasePageModel
                     }
                     else //Single string
                     {
-                        string str = strMatch.Groups["str"].Captures[0].Value;
+                        string str = strMatch.Groups["str"].Captures[0].Value.Trim();
 
                         //See if it's a date
                         if (DateTime.TryParse(str, out DateTime dt))

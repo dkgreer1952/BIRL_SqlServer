@@ -508,7 +508,7 @@ public partial class BooksModel : BasePageModel
         //In each of these cases, an algorithm is applied to finally produce a BOOKID IN (id1, id2,...)
         //style SQL query that is passed to the dataset for display in the view.
 
-        if (RegexBooklistIntersect().IsMatch(filter))
+        if (RegexBooklistIntersect().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
@@ -539,7 +539,7 @@ public partial class BooksModel : BasePageModel
             if (!string.IsNullOrEmpty(Suffix))
                 result.Append($" {Suffix}");
         }
-        else if (RegexBooklistIn().IsMatch(filter))
+        else if (RegexBooklistIn().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, RankQuery) = ParseFilter(filter);
 
@@ -577,7 +577,7 @@ public partial class BooksModel : BasePageModel
 
             result.Append($") {Suffix}");
         }
-        else if (RegexBooklistNotIn().IsMatch(filter))
+        else if (RegexBooklistNotIn().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
@@ -611,7 +611,7 @@ public partial class BooksModel : BasePageModel
 
             result.Append($")\n   )\n){Suffix}");
         }
-        else if (RegexGenreIntersect().IsMatch(filter))
+        else if (RegexGenreIntersect().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
@@ -643,7 +643,7 @@ public partial class BooksModel : BasePageModel
                 result.Append($" {Suffix}");
 
         }
-        else if (RegexGenreIn().IsMatch(filter))
+        else if (RegexGenreIn().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 
@@ -675,7 +675,7 @@ public partial class BooksModel : BasePageModel
                 $"    ) and Ownerid=BIRL_TITLESANDAUTHORS.OwnerId\n){Suffix}");
 
         }
-        else if (RegexGenreNotIn().IsMatch(filter))
+        else if (RegexGenreNotIn().IsMatch(filter.ToLower()))
         {
             var (DelimitedItems, Suffix, _) = ParseFilter(filter);
 

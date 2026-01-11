@@ -187,94 +187,80 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "ModDate")
                 {
-                    if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                    if (TrySplitStr(Search, out SplitStrType result))
                     {
-                        if (strMatch.Groups["span1"].Success)
+                        //Now see if they're dates
+                        if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
                         {
-                            string str1 = strMatch.Groups["span1"].Value; string str2 = strMatch.Groups["span2"].Value;
-
-                            //Now see if they're dates
-                            if (DateTime.TryParse(str1, out DateTime dt1) && DateTime.TryParse(str2, out DateTime dt2))
+                            if (dt1 > dt2)
                             {
-                                if (dt1 > dt2)
-                                {
-                                    ModelState.AddModelError("Search", "FromDate must be <= ToDate");
-                                    return Page();
-                                }
-
-                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
-
-                                PageTitle = $" ModDate: {Search}";
-                            }
-                            else
-                            {
-                                ModelState.AddModelError("Search", "Invalid date(s)");
-                                return Page();
-                            }
-                        }
-                        else //Single string
-                        {
-                            string str = strMatch.Groups["str"].Captures[0].Value;
-
-                            //See if it's a date
-                            if (DateTime.TryParse(str, out DateTime dt))
-                            {
-                                qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == dt);
-                                PageTitle = $" ModDate: {Search}";
-                            }
-                            else //Not a date
-                            {
-                                ModelState.AddModelError("Search", "Invalid date");
+                                ModelState.AddModelError("Search", "FromDate must be <= ToDate");
                                 return Page();
                             }
 
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
+
+                            PageTitle = $" ModDate: {Search}";
                         }
+                        else
+                        {
+                            ModelState.AddModelError("Search", "Invalid date(s)");
+                            return Page();
+                        }
+                    }
+                    else //Not a span.  Use the Search value instead
+                    {
+                        //See if it's a date
+                        if (DateTime.TryParse(Search, out DateTime dt))
+                        {
+                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == dt);
+                            PageTitle = $" ModDate: {Search}";
+                        }
+                        else //Not a date
+                        {
+                            ModelState.AddModelError("Search", "Invalid date");
+                            return Page();
+                        }
+
                     }
                 }
                 else if (SearchIn == "CreateDate")
                 {
-                    if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                    if (TrySplitStr(Search, out SplitStrType result))
                     {
-                        if (strMatch.Groups["span1"].Success)
+                        //Now see if they're dates
+                        if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
                         {
-                            string str1 = strMatch.Groups["span1"].Value; string str2 = strMatch.Groups["span2"].Value;
-
-                            //Now see if they're dates
-                            if (DateTime.TryParse(str1, out DateTime dt1) && DateTime.TryParse(str2, out DateTime dt2))
+                            if (dt1 > dt2)
                             {
-                                if (dt1 > dt2)
-                                {
-                                    ModelState.AddModelError("Search", "FromDate must be <= ToDate");
-                                    return Page();
-                                }
-
-                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date >= dt1 && b.Book_CreateDate.Date <= dt2).OrderByDescending(b => b.Book_CreateDate.Date);
-
-                                PageTitle = $" CreateDate: {Search}";
-                            }
-                            else
-                            {
-                                ModelState.AddModelError("Search", "Invalid date(s)");
-                                return Page();
-                            }
-                        }
-                        else //Single string
-                        {
-                            string str = strMatch.Groups["str"].Captures[0].Value;
-
-                            //See if it's a date
-                            if (DateTime.TryParse(str, out DateTime dt))
-                            {
-                                qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date == dt);
-                                PageTitle = $" CreateDate: {Search}";
-                            }
-                            else //Not a date
-                            {
-                                ModelState.AddModelError("Search", "Invalid date");
+                                ModelState.AddModelError("Search", "FromDate must be <= ToDate");
                                 return Page();
                             }
 
+                            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date >= dt1 && b.Book_CreateDate.Date <= dt2).OrderByDescending(b => b.Book_CreateDate.Date);
+
+                            PageTitle = $" ModDate: {Search}";
                         }
+                        else
+                        {
+                            ModelState.AddModelError("Search", "Invalid date(s)");
+                            return Page();
+                        }
+                    }
+                    else //Not a span.  Use the Search value instead
+                    {
+                        //See if it's a date
+                        if (DateTime.TryParse(Search, out DateTime dt))
+                        {
+                            qryBooks = qryBooks.Where(b => b.Book_CreateDate.Date == dt);
+                            PageTitle = $" ModDate: {Search}";
+                        }
+                        else //Not a date
+                        {
+                            ModelState.AddModelError("Search", "Invalid date");
+                            return Page();
+                        }
+
                     }
                 }
             }
@@ -310,47 +296,41 @@ public partial class BooksAndListsModel : BasePageModel
                     PageTitle = $" ID: {Search}";
 
                 }
-                else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+                else if (TrySplitStr(Search, out SplitStrType result))
                 {
-                    if (strMatch.Groups["span1"].Success)
+                    //Now see if they're dates
+                    if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
                     {
-                        string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value.Trim();
-
-                        //Now see if they're dates
-                        if (DateTime.TryParse(str1, out DateTime dt1) && DateTime.TryParse(str2, out DateTime dt2))
+                        if (dt1 > dt2)
                         {
-                            if (dt1 > dt2)
-                            {
-                                ModelState.AddModelError("Search", "FromDate must be <= ToDate");
-                                return Page();
-                            }
-
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
-
-                            PageTitle = $" ModDate: {Search}";
+                            ModelState.AddModelError("Search", "FromDate must be <= ToDate");
+                            return Page();
                         }
-                        else //They're not dates
-                        {
-                            //Search by book title range
 
-                            qryBooks = qryBooks.Where(b => b.Title.CompareTo(str1) >= 0 && b.Title.Substring(0, str2.Length).CompareTo(str2) <= 0).OrderBy(b => b.Title);
-                        }
+                        qryBooks = qryBooks.Where(b => b.Book_Moddate.Date >= dt1 && b.Book_Moddate.Date <= dt2).OrderByDescending(b => b.Book_Moddate.Date);
+
+                        PageTitle = $" ModDate: {Search}";
                     }
-                    else //Single string
+                    else //They're not dates
                     {
-                        string str = strMatch.Groups["str"].Captures[0].Value.Trim();
+                        //Search by book title range
 
-                        //See if it's a date
-                        if (DateTime.TryParse(str, out DateTime dt))
-                        {
-                            qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == dt);
-                            PageTitle = $" ModDate: {Search}";
-                        }
-                        else //Not a date.  Default to Title search
-                        {
-                            qryBooks = qryBooks.Where(b => b.Title.Contains(str));
-                        }
+                        qryBooks = qryBooks.Where(b => b.Title.CompareTo(result.span1) >= 0 && b.Title.Substring(0, result.span2.Length).CompareTo(result.span2) <= 0).OrderBy(b => b.Title);
                     }
+                }
+                else
+                {
+                    //See if it's a date
+                    if (DateTime.TryParse(Search, out DateTime dt))
+                    {
+                        qryBooks = qryBooks.Where(b => b.Book_Moddate.Date == dt);
+                        PageTitle = $" ModDate: {Search}";
+                    }
+                    else //Not a date.  Default to Title search
+                    {
+                        qryBooks = qryBooks.Where(b => b.Title.Contains(Search.Trim()));
+                    }
+
                 }
             }
         }

@@ -1,3 +1,4 @@
+global using SplitStrType = (string span1, string span2);
 using BIRL.Pages.Reports;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
@@ -188,20 +189,15 @@ public partial class AuthorsModel : BasePageModel
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Born));
             }
-            else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+            else if (TrySplitStr(Search, out SplitStrType span))
             {
-                if (strMatch.Groups["span1"].Success) // Range search
-                {
-                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
-
-                    result = qryAuthors.Where(a => a.Born.CompareTo(str1) >= 0 &&
-                    a.Born.Substring(0, str2.Length)
-                    .CompareTo(str2) <= 0);
-                }
-                else
-                {
-                    result = qryAuthors.Where(a => a.Born == strMatch.Groups["str"].Captures[0].Value);
-                }
+                result = qryAuthors.Where(a => a.Born.CompareTo(span.span1) >= 0 &&
+                a.Born.Substring(0, span.span2.Length)
+                .CompareTo(span.span2) <= 0).OrderBy(a => a.Born);
+            }
+            else
+            {
+                result = qryAuthors.Where(a => a.Born == Search.Trim());
             }
 
             return result;
@@ -215,20 +211,15 @@ public partial class AuthorsModel : BasePageModel
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Died));
             }
-            else if (RegexStr().Match(Search) is Match strMatch && strMatch.Success)
+            else if (TrySplitStr(Search, out SplitStrType span))
             {
-                if (strMatch.Groups["span1"].Success) // Range search
-                {
-                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
-
-                    result = qryAuthors.Where(a => a.Died.CompareTo(str1) >= 0 &&
-                    a.Died.Substring(0, str2.Length)
-                    .CompareTo(str2) <= 0);
-                }
-                else
-                {
-                    result = qryAuthors.Where(a => a.Died == strMatch.Groups["str"].Captures[0].Value);
-                }
+                result = qryAuthors.Where(a => a.Died.CompareTo(span.span1) >= 0 &&
+                a.Died.Substring(0, span.span2.Length)
+                .CompareTo(span.span2) <= 0).OrderBy(a => a.Died);
+            }
+            else
+            {
+                result = qryAuthors.Where(a => a.Died == Search.Trim());
             }
 
             return result;
@@ -238,22 +229,16 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search) && RegexStr().Match(Search) is Match strMatch && strMatch.Success) //Name search
+            if (!string.IsNullOrEmpty(Search) && TrySplitStr(Search, out SplitStrType span))
             {
-                if (strMatch.Groups["span1"].Success) // Name range search
-                {
-                    string str1 = strMatch.Groups["span1"].Value.Trim(); string str2 = strMatch.Groups["span2"].Value;
-
-                    result = qryAuthors.Where(a => a.AuthorName.CompareTo(str1) >= 0 &&
-                    a.AuthorName.Substring(0, str2.Length)
-                    .CompareTo(str2) <= 0).OrderBy(a => a.AuthorName);
-                }
-                else
-                {
-                    string nameSearch = strMatch.Groups["str"].Captures[0].Value;
-
-                    result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch));
-                }
+                result = qryAuthors.Where(a => a.AuthorName.CompareTo(span.span1) >= 0 &&
+                a.AuthorName.Substring(0, span.span2.Length)
+                .CompareTo(span.span2) <= 0).OrderBy(a => a.AuthorName);
+            }
+            else
+            {
+                string nameSearch = Search.Trim();
+                result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch));
             }
 
             return result;

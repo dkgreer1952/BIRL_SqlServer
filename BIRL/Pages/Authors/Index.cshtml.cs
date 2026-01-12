@@ -1,4 +1,3 @@
-global using SplitStrType = (string span1, string span2);
 using BIRL.Pages.Reports;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
@@ -151,32 +150,36 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search) && RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
+            try
             {
-                List<int> ids = [];
-
-                if (idMatch.Groups["span1"].Success) // Id range search
+                if (RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
                 {
-                    int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
+                    List<int> ids = [];
 
-                    if (id1 > id2)
+                    if (idMatch.Groups["span1"].Success) // Id range search
                     {
-                        ModelState.AddModelError("Search", "id1 must be <= id2");
-                        return result;
-                    }
+                        int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
 
-                    result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
-                }
-                else //id[<non-digit except ">"> id2 ...]
-                {
-                    foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                        if (id1 > id2)
+                        {
+                            ModelState.AddModelError("Search", "id1 must be <= id2");
+                            return result;
+                        }
+
+                        result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
+                    }
+                    else //Collection of discreet ids
                     {
-                        ids.Add(int.Parse(capture.Value));
-                    }
+                        foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                        {
+                            ids.Add(int.Parse(capture.Value));
+                        }
 
-                    result = qryAuthors.Where(a => ids.Contains(a.AuthorId)).OrderBy(a => a.AuthorId);
+                        result = qryAuthors.Where(a => ids.Contains(a.AuthorId)).OrderBy(a => a.AuthorId);
+                    }
                 }
             }
+            catch { }
 
             return result;
         }
@@ -229,7 +232,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search) && TrySplitStr(Search, out SplitStrType span))
+            if (TrySplitStr(Search, out SplitStrType span))
             {
                 result = qryAuthors.Where(a => a.AuthorName.CompareTo(span.span1) >= 0 &&
                 a.AuthorName.Substring(0, span.span2.Length)
@@ -264,7 +267,6 @@ public partial class AuthorsModel : BasePageModel
             {
                 result = qryIds();
                 result ??= qryName();
-                result ??= qryAuthors.Where(a => a.AuthorName.Contains(Search) || a.Aka.Contains(Search)); //Default search
             }
 
             this.SearchIn = null;
@@ -272,7 +274,7 @@ public partial class AuthorsModel : BasePageModel
             return result;
         }
 
-        IQueryable<AuthorItem> qrySearch = SearchIn switch
+        return SearchIn switch
         {
             SearchCol.AuthorID => qryIds(),
             SearchCol.AuthorName => qryName(),
@@ -281,8 +283,6 @@ public partial class AuthorsModel : BasePageModel
             SearchCol.Description => qryDescription(),
             _ => qryDefault()
         };
-
-        return qrySearch == null ? qryDefault() : qrySearch;
     }
 
     public async Task<IActionResult> OnGetAsync()
@@ -365,6 +365,8 @@ public partial class AuthorsModel : BasePageModel
         }
 
         NumAuthors = authors.Length;
+
+        _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
 
         return Page();
     }

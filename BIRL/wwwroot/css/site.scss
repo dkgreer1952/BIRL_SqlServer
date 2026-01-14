@@ -92,6 +92,12 @@ $toggler-border: solid 1px var(--bs-border-color);
     .tooltip {
         --bs-tooltip-bg: var(--bs-primary);
     }
+
+    .custom-popover {
+        --bs-popover-header-bg: var(--bs-primary);
+        --bs-popover-bg: var(--bs-primary);
+    }
+
     // Override browser auto-fill colors
     input:-webkit-autofill {
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
@@ -186,6 +192,20 @@ $toggler-border: solid 1px var(--bs-border-color);
     tbody::-webkit-resizer {
         background-color: var(--bs-body-bg);
     }
+}
+
+.custom-popover {
+    --bs-popover-max-width: 450px;
+    --bs-popover-border-color: var(--bs-white);
+    --bs-popover-header-color: var(--bs-white);
+    --bs-popover-body-color: var(--bs-white);
+}
+
+.help {
+    font-size: large;
+    padding-left: 5px;
+    cursor: help;
+    text-decoration: none;
 }
 
 //Override the default Bootstrap font size for badges

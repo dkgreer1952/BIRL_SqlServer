@@ -52,7 +52,7 @@ public class EditModel : BooklistBasePageModel
                 Rank = q.Rank,
                 Qty = q.Qty,
                 Ownerid = q.OwnerId
-            }).ToListAsync();
+            }).OrderBy(q => q.Rank).ToListAsync();
 
         jsonQtys = JsonSerializer.Serialize(qtys);
 

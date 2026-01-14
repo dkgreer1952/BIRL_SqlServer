@@ -13,6 +13,13 @@
     </environment>
 }
 <div class="fixed-headers d-print-none">
+    @{
+        string searchHelp =
+        "Default search is <strong>Id</strong>, <strong>Title</strong> and <strong>Author</strong><br />" +
+        "All other columns: Use Search button<br />" +
+        "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 < 115<br />" +
+        "<strong>String search (Title or Authors):</strong> Gold <strong>(No string range searches)</strong>";
+    }
     <form method="post" id="formSearch">
         <input hidden asp-for="jsonQuery" />
         <input hidden asp-for="jsonParams" />
@@ -41,6 +48,9 @@
                 <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
                     <i class="fa-solid fa-search"></i>
                 </button>
+                <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
+                   data-bs-title="Search Examples"
+                   data-bs-content="@searchHelp">?</a>
                 <div class="dropdown-menu dropdown-menu-end">
                     <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
                     <button type="submit" class="dropdown-item" asp-route-SearchIn="">@BooksModel.SearchCol.BookID</button>

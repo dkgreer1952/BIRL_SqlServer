@@ -13,6 +13,7 @@ declare global {
     function GetCollapse(element: HTMLElement): any
     function GetModal(element: HTMLElement): any
     function ActivateTooltips(): void
+    function ActivatePopovers(): void
     function WikiName(AuthorName: string): void
     function GoodReads(title: string, AuthorName: string): void
     function BookSearch(title: string, AuthorName: string): void

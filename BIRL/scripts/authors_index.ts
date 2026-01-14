@@ -12,6 +12,7 @@ const
     form = getElementById<HTMLFormElement>('theForm');
 
 function Initialize() {
+    ActivatePopovers();
 
     //Focus the search box when the tab is clicked
     document.addEventListener('visibilitychange', () => {

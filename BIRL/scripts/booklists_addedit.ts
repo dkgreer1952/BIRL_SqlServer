@@ -50,25 +50,6 @@ function TblClicked(evt) {
         }
     }
 }
-
-function ShowQtys() {
-    const url = '?handler=ShowQtysPartial'
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": 'application/json',
-            "RequestVerificationToken": token
-        },
-        body: jsonQtys.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-    ).then((html) => {
-        tblQtysBody.innerHTML = html
-        tblQtysBody.scrollTo(0, 0)
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
-}
 function add_update_qtys() {
     if (rankEl.checkValidity() && qtyEl.checkValidity()) {
         setDirty();
@@ -89,7 +70,53 @@ function add_update_qtys() {
         }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
         ).then((data) => {
             jsonQtys.value = data
-            ShowQtys();
+
+            //See if this was an edit
+            let editRow: HTMLTableRowElement;
+            const editBtns = document.querySelectorAll<HTMLButtonElement>('button[title="Edit"]');
+            editBtns.forEach(btn => {
+                if (btn.textContent === rankEl.value) {
+                    editRow = btn.closest('tr');
+                    return;
+                }
+            })
+
+            if (editRow) {
+                editRow.cells[1].textContent = qtyEl.value; //Update the qty
+            }
+            else { //Add row off-DOM to table body
+
+                const newRow = document.createElement('tr');
+
+                const cell1 = document.createElement('td');
+                cell1.innerHTML = `<button type="button" title="Edit" data-list-id="${listId.toString()}">${rankEl.value}</button>`
+
+                const cell2 = document.createElement('td');
+                cell2.textContent = qtyEl.value;
+
+                const cell3 = document.createElement('td');
+                cell3.innerHTML = `<button type="button" class="btn btn-trash" aria-label="Delete" title="Delete"><svg class="icon"><use href="#trash"></use></svg></button>`
+
+                newRow.appendChild(cell1);
+                newRow.appendChild(cell2);
+                newRow.appendChild(cell3);
+
+                tblQtysBody.appendChild(newRow); //Bring the new row into the DOM
+
+                //Re-sort the rows by Rank to position the new row
+                const rows = Array.from(tblQtysBody.rows);
+
+                rows.sort((a, b) => {
+                    const x = a.cells[0].firstElementChild.textContent;
+                    const y = b.cells[0].firstElementChild.textContent;
+                    return x.localeCompare(y);
+                });
+
+                rows.forEach(row => tblQtysBody.appendChild(row));
+
+                newRow.scrollIntoView();
+            }
+
         }).catch((error) => {
             console.error(error)
             alert(error)
@@ -129,7 +156,18 @@ function deleteQty(listId: number, rank: number) {
     }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
     ).then((data) => {
         jsonQtys.value = data
-        ShowQtys();
+
+        let deleteRow: HTMLTableRowElement;
+        const editBtns = document.querySelectorAll<HTMLButtonElement>('button[title="Edit"');
+        editBtns.forEach(btn => {
+            if (btn.textContent === rank.toString()) {
+                deleteRow = btn.parentElement.parentElement as HTMLTableRowElement;
+                return;
+            }
+        })
+
+        deleteRow?.remove();
+
     }).catch((error) => {
         console.error(error)
         alert(error)

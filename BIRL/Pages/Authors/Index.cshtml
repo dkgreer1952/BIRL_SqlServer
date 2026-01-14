@@ -23,6 +23,13 @@
 </div>
 
 <div class="authors-container">
+    @{
+        string searchHelp =
+        "Default search is <strong>Id</strong> or <strong>Name</strong><br />" +
+        "<strong>Born</strong>, <strong>Died</strong>, or <strong>Description</strong>: Use Search button<br />" +
+        "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 < 115<br />" +
+        "<strong>String search:</strong> Gold <strong>Range:</Strong> ma < ne<br />";
+    }
     <div class="fixed-headers mt-2">
         <form method="post" id="theForm">
             <input type="hidden" asp-for="sortOrder" />
@@ -50,6 +57,9 @@
                     @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                     <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 90%;" /><input type="hidden" />
                     <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                    <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
+                       data-bs-title="Search Examples"
+                       data-bs-content="@searchHelp">?</a>
                     <span class="flex-grow-0 flex-shrink-0 px-2" asp-validation-for="Search"></span>
                     <div class="dropdown-menu dropdown-menu-end">
                         <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>

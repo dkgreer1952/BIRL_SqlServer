@@ -108,7 +108,14 @@
                 </tr>
             </thead>
             <tbody>
-                <partial name="_QtysPartial" for="qtys" />
+                @foreach (var qty in Model.qtys)
+                {
+                    <tr>
+                        <td><button type="button" title="Edit" data-list-id="@qty.Listid">@qty.Rank</button></td>
+                        <td>@qty.Qty</td>
+                        <td><button type="button" class="btn btn-trash" aria-label="Delete" title="Delete"><svg class="icon"><use href="#trash"></use></svg></button></td>
+                    </tr>
+                }
             </tbody>
         </table>
         <div class="mt-2 d-flex justify-content-center">

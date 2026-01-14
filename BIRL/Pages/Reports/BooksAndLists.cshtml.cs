@@ -183,7 +183,16 @@ public partial class BooksAndListsModel : BasePageModel
                 }
                 else if (SearchIn == "Author")
                 {
-                    qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search.Trim())));
+                    if (TrySplitStr(Search, out SplitStrType result))
+                    {
+                        qryBooks = qryBooks.Where(a => a.Authors.Length > 0 && a.Authors[0].AuthorName.CompareTo(result.span1) >= 0
+                        && a.Authors[0].AuthorName.Substring(0, result.span2.Length).CompareTo(result.span2) <= 0)
+                            .OrderBy(a => a.Authors[0].AuthorName).ThenBy(b => b.Title);
+                    }
+                    else
+                    {
+                        qryBooks = qryBooks.Where(b => b.Authors.Select(a => a.AuthorName).Any(c => c.Contains(Search.Trim())));
+                    }
 
                     PageTitle = $" Author: {Search}";
                 }

@@ -127,6 +127,10 @@ function ActivateTooltips() {
     document.querySelectorAll('[data-bs-toggle="tooltip"]')
         .forEach(tooltipTriggerEl => bootstrap.Tooltip.getOrCreateInstance(tooltipTriggerEl))
 }
+function ActivatePopovers() {
+    const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
+    const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl, { trigger: 'focus' }))
+}
 
 function GetToast(element) {
     return bootstrap.Toast.getOrCreateInstance(element)

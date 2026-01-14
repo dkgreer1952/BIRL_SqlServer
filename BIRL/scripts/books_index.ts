@@ -62,6 +62,7 @@ const appendAlert = (message: string, type: string) => {
 
 function Initialize() {
     ActivateTooltips()
+    ActivatePopovers();
 
     //Focus the search box when the tab is clicked
     document.addEventListener('visibilitychange', () => {

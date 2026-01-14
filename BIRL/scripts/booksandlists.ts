@@ -54,6 +54,7 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
 
 document.addEventListener("DOMContentLoaded", () => {
     ActivateTooltips()
+    ActivatePopovers();
 });
 
 

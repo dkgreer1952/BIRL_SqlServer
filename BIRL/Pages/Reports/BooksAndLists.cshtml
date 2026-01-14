@@ -15,6 +15,14 @@
     </environment>
 }
 <div class="books-lists-container">
+    @{
+        string searchHelp =
+        "Default search is <strong>Id</strong>, <strong>ModDate</strong>, or <strong>Title</strong><br />" +
+        "<strong>Author</strong> or <strong>CreateDate</strong>: Use Search button<br />" +
+        "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 < 115<br />" +
+        "<strong>Dates:</strong> 4/25/2025 or 4-25-2025 <strong>Range:</strong> 4/25/2025 < 5/25/2025<br />" +
+        "<strong>String search (Title or Authors):</strong> Gold <strong>Range:</Strong> ma < ne";
+    }
     <div class="fixed-headers">
 
         <h3 id="heading" class="text-center text-primary">
@@ -30,6 +38,9 @@
                 <div class="input-group input-group-sm flex-nowrap justify-content-center">
                     <input type="search" asp-for="Search" autofocus spellcheck="false" value="@Model.Search" class="form-control" style="flex:0 30em;" aria-label="Search criteria" />
                     <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search books"><i class="fa-solid fa-search"></i></button>
+                    <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
+                       data-bs-title="Search Examples"
+                       data-bs-content="@searchHelp">?</a>
                     <div class="dropdown-menu dropdown-menu-end">
                         <button type="submit" class="dropdown-item" asp-page-handler="Search">Search</button>
                         <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="BookId">BookId</button>

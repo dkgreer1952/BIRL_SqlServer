@@ -379,7 +379,7 @@ public partial class AuthorsModel : BasePageModel
 
         if (qry.AsNoTracking().FirstOrDefault(a => a.AuthorId == AuthorId) is AuthorItem author)
         {
-            isVisible = AuthorFilterType.References switch
+            isVisible = authorFilter switch
             {
                 AuthorFilterType.References => !string.IsNullOrEmpty(author?.Description) && Refs.RegexReferences().IsMatch(author.Description),
                 AuthorFilterType.NoDescription => string.IsNullOrEmpty(author.Description),

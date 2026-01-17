@@ -13,32 +13,12 @@
                 OwnerId = user
             });
 
-            context.Options.AddRange(new
+            context.Options.Add(new
             Options
             {
-                ConfigCategory = "FILTER",
-                ConfigKey = "BOOKS",
-                OwnerId = user
-            },
-            new Options
-            {
-                ConfigCategory = "OPTION",
-                ConfigKey = "BookCover",
-                ConfigValue = "X",
-                OwnerId = user
-            },
-            new Options
-            {
-                ConfigCategory = "OPTION",
-                ConfigKey = "DESCPOPUP",
-                ConfigValue = "X",
-                OwnerId = user
-            },
-            new Options
-            {
-                ConfigCategory = "OPTION",
-                ConfigKey = "QUERYPOPUP",
-                ConfigValue = "X",
+                ConfigCategory = OptionsConfig.UserOptionsCategory,
+                ConfigKey = OptionsConfig.UserOptionsKey,
+                ConfigValue = "{}",
                 OwnerId = user
             }
             );

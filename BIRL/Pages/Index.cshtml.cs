@@ -73,7 +73,7 @@ public class IndexModel : BasePageModel
             }
 
             var qryDataOwner = from o in _context.Options
-                               where o.ConfigCategory.Equals("FILTER") && o.ConfigKey.Equals("BOOKS")
+                               where o.ConfigCategory.Equals(OptionsConfig.UserOptionsCategory) && o.ConfigKey.Equals(OptionsConfig.UserOptionsKey)
                                orderby o.OwnerId
                                select o.OwnerId;
 

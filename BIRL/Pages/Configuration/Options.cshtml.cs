@@ -8,12 +8,28 @@ namespace BIRL.Pages.Configuration;
 public static class OptionsConfig
 {
     public const string BannerKey = "Banner";
+    public const string UserOptionsCategory = "OPTIONS";
+    public const string UserOptionsKey = "USER";
 }
 
 public class OptionBookFilter
 {
     public int GroupId { get; set; }
     public int FilterId { get; set; }
+}
+internal class Option
+{
+    public int? MaxAuthors { get; set; }
+    public int? MaxBooks { get; set; }
+    public bool QueryPopup { get; set; }
+    public bool DescPopup { get; set; }
+    public bool BookCover { get; set; }
+    public OptionBookFilter BookFilter { get; set; }
+    public FilterType CurrentFilter { get; set; }
+    public int? MaxModAge { get; set; }
+    public int OldListAge { get; set; }
+    public bool ShowFilterGroup { get; set; }
+    public bool ShowColumnCounts { get; set; }
 }
 
 public interface IOptionsValues
@@ -33,368 +49,145 @@ public interface IOptionsValues
     bool ShowColumnCounts { get; set; }
 }
 
-//This class is registered as a scoped service in Program.cs.
-//An instance of it is passed to the constructor of every page.
-//Initialize is called inside BasePageModel for every Get and Post.
-public sealed class OptionsValues(BIRLContext context) : IOptionsValues
+//This class is registered as a singleton service in Program.cs.
+//The instance of it is passed to the constructor of every page.
+public sealed class OptionsJson([FromServices] IServiceScopeFactory serviceScopeFactory) : IOptionsValues
 {
-    private readonly BIRLContext _context = context;
+    //Because this service runs as a singleton, we cannot simply pass the BIRLContext in the constructor.
+    //The middleware would throw a System.AggregateException, stating that:
+    //Cannot consume scoped service 'BIRL.Models.BIRLContext' from singleton 'BIRL.Pages.Configuration.IOptionsValues'.)'
+    //Thus, we must construct a locally-scoped instance of BIRLContext.
+    //The _context instance will endure for the duration of the program.
+    private readonly BIRLContext _context = serviceScopeFactory.CreateScope().ServiceProvider.GetService<BIRLContext>();
     private string _owner;
-    private const string OptionCategory = "OPTION";
-    private const string FilterCategory = "FILTER1";
-    private const string ExceptionMessage = "OptionsValues not initialized with owner";
-    private const string MaxAuthorsKey = "MaxAuthors";
-    private const string MaxBooksKey = "MaxBooks";
-    private const string QueryPopupKey = "QUERYPOPUP";
-    private const string DescPopupKey = "DESCPOPUP";
-    private const string BookCoverKey = "BookCover";
-    private const string BooksKey = "BOOKS";
-    private const string MaxModAgeKey = "MaxModAge";
-    private const string OldListAgeKey = "OldListAge";
-    private const string ShowFilterGroupKey = "ShowFilterGroup";
-    private const string BannerKey = "BANNER";
-    private const string ShowColumnCountsKey = "ShowColumnCounts";
-    private readonly JsonSerializerOptions options = new(JsonSerializerDefaults.Web);
+    private Option _options;
+    private readonly JsonSerializerOptions sOptions = new(JsonSerializerDefaults.Web);
 
+    void SaveOptions()
+    {
+        string jsonOptions = JsonSerializer.Serialize(_options, sOptions);
+
+        IQueryable<Options> qryOptions = from o in _context.Options
+                                         where o.ConfigCategory.Equals(OptionsConfig.UserOptionsCategory)
+                                         && o.ConfigKey.Equals(OptionsConfig.UserOptionsKey) && o.OwnerId.Equals(_owner)
+                                         select o;
+
+        if (qryOptions.FirstOrDefault() is Options userOptions)
+        {
+            userOptions.ConfigValue = jsonOptions;
+        }
+        else
+        {
+            _context.Options.Add(new()
+            {
+                ConfigCategory = OptionsConfig.UserOptionsCategory,
+                ConfigKey = OptionsConfig.UserOptionsKey,
+                ConfigValue = jsonOptions,
+                OwnerId = _owner
+            });
+        }
+
+        _context.SaveChanges();
+
+    }
+    //Initialize is called inside BasePageModel for every Get and Post.
     public void Initialize(string Owner)
     {
-        _owner = Owner;
+        //If the owner has not changed, do nothing
+        if (Owner != _owner)
+        {
+            //Otherwise, load the new user's options
+            _owner = Owner;
+
+            var qryOptions = from o in _context.Options
+                             where o.ConfigCategory.Equals(OptionsConfig.UserOptionsCategory)
+                             && o.ConfigKey.Equals(OptionsConfig.UserOptionsKey) && o.OwnerId.Equals(_owner)
+                             select o.ConfigValue;
+
+            string jsonOptions = qryOptions.FirstOrDefault();
+
+            jsonOptions ??= "{}";
+
+            _options = JsonSerializer.Deserialize<Option>(jsonOptions, sOptions);
+        }
     }
 
     public int? MaxAuthors
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryMaxAuthors = from o in _context.Options
-                                where o.ConfigCategory.Equals(OptionCategory)
-                                && o.ConfigKey.Equals(MaxAuthorsKey)
-                                && o.OwnerId == _owner
-                                select o.ConfigValue;
-
-            if (int.TryParse(qryMaxAuthors.AsNoTracking().FirstOrDefault(), out int MaxAuthors))
-            {
-                return MaxAuthors;
-            }
-            else return null;
-
+            return _options.MaxAuthors;
         }
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.MaxAuthors = value;
 
-            IQueryable<Options> qryOptions = from o in _context.Options
-                                             where o.ConfigCategory.Equals(OptionCategory)
-                                             && o.ConfigKey.Equals(MaxAuthorsKey)
-                                             && o.OwnerId.Equals(_owner)
-                                             select o;
-
-            if (qryOptions.FirstOrDefault() is Options MaxAuthors)
-            {
-                MaxAuthors.ConfigValue = value.ToString();
-                if (_context.Entry(MaxAuthors).State == EntityState.Modified)
-                {
-                    MaxAuthors.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = MaxAuthorsKey,
-                    ConfigValue = value.ToString(),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public int? MaxBooks
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryMaxBooks = from o in _context.Options
-                              where o.ConfigCategory.Equals(OptionCategory)
-                              && o.ConfigKey.Equals(MaxBooksKey)
-                              && o.OwnerId == _owner
-                              select o.ConfigValue;
-
-            if (int.TryParse(qryMaxBooks.AsNoTracking().FirstOrDefault(), out int MaxBooks))
-            {
-                return MaxBooks;
-            }
-            else return null;
-
+            return _options.MaxBooks;
         }
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.MaxBooks = value;
 
-            IQueryable<Options> qryOptions = from o in _context.Options
-                                             where o.ConfigCategory.Equals(OptionCategory)
-                                             && o.ConfigKey.Equals(MaxBooksKey)
-                                             && o.OwnerId.Equals(_owner)
-                                             select o;
-
-            if (qryOptions.FirstOrDefault() is Options MaxBooks)
-            {
-                MaxBooks.ConfigValue = value.ToString();
-                if (_context.Entry(MaxBooks).State == EntityState.Modified)
-                {
-                    MaxBooks.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = MaxBooksKey,
-                    ConfigValue = value.ToString(),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public bool QueryPopup
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryPopup = from o in _context.Options
-                           where o.ConfigCategory.Equals(OptionCategory)
-                           && o.ConfigKey.Equals(QueryPopupKey)
-                           && o.OwnerId == _owner
-                           select o.ConfigValue;
-
-            return qryPopup.AsNoTracking().FirstOrDefault() == "X";
+            return _options.QueryPopup;
         }
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.QueryPopup = value;
 
-            IQueryable<Options> qryPopup = from o in _context.Options
-                                           where o.ConfigCategory.Equals(OptionCategory)
-                                           && o.ConfigKey.Equals(QueryPopupKey)
-                                           && o.OwnerId.Equals(_owner)
-                                           select o;
-
-            if (qryPopup.FirstOrDefault() is Options popup)
-            {
-                popup.ConfigValue = value ? "X" : null;
-                if (_context.Entry(popup).State == EntityState.Modified)
-                {
-                    popup.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = QueryPopupKey,
-                    ConfigValue = value ? "X" : null,
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
+            SaveOptions();
         }
     }
     public bool DescPopup
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryPopup = from o in _context.Options
-                           where o.ConfigCategory.Equals(OptionCategory)
-                           && o.ConfigKey.Equals(DescPopupKey)
-                           && o.OwnerId == _owner
-                           select o.ConfigValue;
-
-            return qryPopup.AsNoTracking().FirstOrDefault() == "X";
-
+            return _options.DescPopup;
         }
-
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.DescPopup = value;
 
-            IQueryable<Options> qryPopup = from o in _context.Options
-                                           where o.ConfigCategory.Equals(OptionCategory)
-                                           && o.ConfigKey.Equals(DescPopupKey)
-                                           && o.OwnerId.Equals(_owner)
-                                           select o;
-
-            if (qryPopup.FirstOrDefault() is Options popup)
-            {
-                popup.ConfigValue = value ? "X" : null;
-                if (_context.Entry(popup).State == EntityState.Modified)
-                {
-                    popup.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = DescPopupKey,
-                    ConfigValue = value ? "X" : null,
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public bool BookCover
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryBookCover = from o in _context.Options
-                               where o.ConfigCategory.Equals(OptionCategory)
-                               && o.ConfigKey.Equals(BookCoverKey)
-                               && o.OwnerId == _owner
-                               select o.ConfigValue;
-
-            return qryBookCover.AsNoTracking().FirstOrDefault() == "X";
+            return _options.BookCover;
         }
-
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.BookCover = value;
 
-            IQueryable<Options> qryBookCover = from o in _context.Options
-                                               where o.ConfigCategory.Equals(OptionCategory)
-                                               && o.ConfigKey.Equals(BookCoverKey)
-                                               && o.OwnerId.Equals(_owner)
-                                               select o;
-
-            if (qryBookCover.FirstOrDefault() is Options bookcover)
-            {
-                bookcover.ConfigValue = value ? "X" : null;
-                if (_context.Entry(bookcover).State == EntityState.Modified)
-                {
-                    bookcover.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = BookCoverKey,
-                    ConfigValue = value ? "X" : null,
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public OptionBookFilter BookFilter
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryBookFilter = from o in _context.Options
-                                where o.ConfigCategory.Equals(FilterCategory)
-                                && o.ConfigKey.Equals(BooksKey)
-                                && o.OwnerId == _owner
-                                select o.ConfigValue;
-
-            string json = qryBookFilter.AsNoTracking().FirstOrDefault();
-
-            if (!string.IsNullOrEmpty(json))
-            {
-                return (JsonSerializer.Deserialize<OptionBookFilter>(json, options) is OptionBookFilter bookFilter) ? bookFilter : null;
-            }
-            else return null;
+            return _options.BookFilter;
         }
-
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.BookFilter = value;
 
-            IQueryable<Options> qryBookFilter = from o in _context.Options
-                                                where o.ConfigCategory.Equals(FilterCategory)
-                                                && o.ConfigKey.Equals(BooksKey)
-                                                && o.OwnerId.Equals(_owner)
-                                                select o;
-
-            if (qryBookFilter.FirstOrDefault() is Options bookFilter)
-            {
-                bookFilter.ConfigValue = value != null ? JsonSerializer.Serialize(value, options) : null;
-                if (_context.Entry(bookFilter).State == EntityState.Modified)
-                {
-                    bookFilter.ModDate = DateTime.Now;
-                }
-            }
-            else if (value != null)
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = FilterCategory,
-                    ConfigKey = BooksKey,
-                    ConfigValue = JsonSerializer.Serialize(value, options),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
+            SaveOptions();
         }
     }
     public FilterType CurrentFilter
@@ -426,172 +219,39 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryMaxModAge = from o in _context.Options
-                               where o.ConfigCategory.Equals(OptionCategory)
-                               && o.ConfigKey.Equals(MaxModAgeKey)
-                               && o.OwnerId == _owner
-                               select o.ConfigValue;
-
-            if (int.TryParse(qryMaxModAge.AsNoTracking().FirstOrDefault(), out int MaxModAge))
-            {
-                return MaxModAge;
-            }
-            else return null;
-
+            return _options.MaxModAge;
         }
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.MaxModAge = value;
 
-            IQueryable<Options> qryOptions = from o in _context.Options
-                                             where o.ConfigCategory.Equals(OptionCategory)
-                                             && o.ConfigKey.Equals(MaxModAgeKey)
-                                             && o.OwnerId.Equals(_owner)
-                                             select o;
-
-            if (qryOptions.FirstOrDefault() is Options MaxModAge)
-            {
-                MaxModAge.ConfigValue = value.ToString();
-                if (_context.Entry(MaxModAge).State == EntityState.Modified)
-                {
-                    MaxModAge.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = MaxModAgeKey,
-                    ConfigValue = value.ToString(),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public int OldListAge
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryMaxModAge = from o in _context.Options
-                               where o.ConfigCategory.Equals(OptionCategory)
-                               && o.ConfigKey.Equals(OldListAgeKey)
-                               && o.OwnerId == _owner
-                               select o.ConfigValue;
-
-            if (int.TryParse(qryMaxModAge.AsNoTracking().FirstOrDefault(), out int OldListAge))
-            {
-                return OldListAge;
-            }
-            else return 30;
-
+            return _options.OldListAge;
         }
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.OldListAge = value;
 
-            IQueryable<Options> qryOptions = from o in _context.Options
-                                             where o.ConfigCategory.Equals(OptionCategory)
-                                             && o.ConfigKey.Equals(OldListAgeKey)
-                                             && o.OwnerId.Equals(_owner)
-                                             select o;
-
-            if (qryOptions.FirstOrDefault() is Options OldListAge)
-            {
-                OldListAge.ConfigValue = value.ToString();
-                if (_context.Entry(OldListAge).State == EntityState.Modified)
-                {
-                    OldListAge.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = OldListAgeKey,
-                    ConfigValue = value.ToString(),
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
-
     }
     public bool ShowFilterGroup
     {
-
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryFilterGroup = from o in _context.Options
-                                 where o.ConfigCategory.Equals(OptionCategory)
-                                 && o.ConfigKey.Equals(ShowFilterGroupKey)
-                                 && o.OwnerId == _owner
-                                 select o.ConfigValue;
-
-            return qryFilterGroup.AsNoTracking().FirstOrDefault() == "X";
+            return _options.ShowFilterGroup;
         }
-
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.ShowFilterGroup = value;
 
-            IQueryable<Options> qryFilterGroup = from o in _context.Options
-                                                 where o.ConfigCategory.Equals(OptionCategory)
-                                                 && o.ConfigKey.Equals(ShowFilterGroupKey)
-                                                 && o.OwnerId.Equals(_owner)
-                                                 select o;
-
-            if (qryFilterGroup.FirstOrDefault() is Options showFilterGroup)
-            {
-                showFilterGroup.ConfigValue = value ? "X" : null;
-                if (_context.Entry(showFilterGroup).State == EntityState.Modified)
-                {
-                    showFilterGroup.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = ShowFilterGroupKey,
-                    ConfigValue = value ? "X" : null,
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
     public string Banner
@@ -599,8 +259,8 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
         get
         {
             var qryBanner = from o in _context.Options
-                            where o.ConfigCategory.Equals(OptionCategory)
-                            && o.ConfigKey.Equals(BannerKey)
+                            where o.ConfigCategory.Equals("OPTION")
+                            && o.ConfigKey.Equals("BANNER")
                             && o.OwnerId == "ALL"
                             select o.ConfigValue;
 
@@ -610,87 +270,43 @@ public sealed class OptionsValues(BIRLContext context) : IOptionsValues
         set
         {
             IQueryable<Options> qryBanner = from o in _context.Options
-                                            where o.ConfigCategory.Equals(OptionCategory)
-                                            && o.ConfigKey.Equals(BannerKey)
-                                            && o.OwnerId.Equals("ALL")
-                                            select o;
+                                           where o.ConfigCategory.Equals("OPTION")
+                                           && o.ConfigKey.Equals("BANNER")
+                                           && o.OwnerId.Equals("ALL")
+                                           select o;
 
             if (qryBanner.FirstOrDefault() is Options banner)
             {
                 banner.ConfigValue = value;
-                if (_context.Entry(banner).State == EntityState.Modified)
-                {
-                    banner.ModDate = DateTime.Now;
-                }
             }
             else
             {
                 _context.Options.Add(new()
                 {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = BannerKey,
+                    ConfigCategory = "OPTION",
+                    ConfigKey = "BANNER",
                     ConfigValue = value,
                     OwnerId = "ALL"
                 });
             }
 
             _context.SaveChanges();
-
         }
     }
     public bool ShowColumnCounts
     {
         get
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
-
-            var qryOptions = from o in _context.Options
-                             where o.ConfigCategory.Equals(OptionCategory)
-                             && o.ConfigKey.Equals(ShowColumnCountsKey)
-                             && o.OwnerId == _owner
-                             select o.ConfigValue;
-
-            return qryOptions.AsNoTracking().FirstOrDefault() == "X";
+            return _options.ShowColumnCounts;
         }
-
         set
         {
-            if (string.IsNullOrEmpty(_owner))
-            {
-                throw new InvalidOperationException(ExceptionMessage);
-            }
+            _options.ShowColumnCounts = value;
 
-            IQueryable<Options> qryOptions = from o in _context.Options
-                                             where o.ConfigCategory.Equals(OptionCategory)
-                                             && o.OwnerId.Equals(_owner)
-                                             select o;
-
-            if (qryOptions.FirstOrDefault(o => o.ConfigKey == ShowColumnCountsKey) is Options ShowCounts)
-            {
-                ShowCounts.ConfigValue = value ? "X" : null;
-                if (_context.Entry(ShowCounts).State == EntityState.Modified)
-                {
-                    ShowCounts.ModDate = DateTime.Now;
-                }
-            }
-            else
-            {
-                _context.Options.Add(new()
-                {
-                    ConfigCategory = OptionCategory,
-                    ConfigKey = ShowColumnCountsKey,
-                    ConfigValue = "X",
-                    OwnerId = _owner
-                });
-            }
-
-            _context.SaveChanges();
-
+            SaveOptions();
         }
     }
+
 }
 
 [BindProperties]

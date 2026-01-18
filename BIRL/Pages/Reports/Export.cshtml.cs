@@ -1402,7 +1402,6 @@ public class ExportModel : BasePageModel
     public ExportModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<ExportModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, options, logger)
     {
-        _options = options;
     }
 
     private BookEx[] books;

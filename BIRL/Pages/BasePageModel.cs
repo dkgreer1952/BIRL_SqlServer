@@ -52,7 +52,7 @@ public class BasePageModel : PageModel
     protected readonly IAuthorizationService _authorizationService;
     protected readonly ILogger _logger;
     protected readonly string _cookieDataOwner;
-    protected IOptionsValues _options;
+    protected readonly IOptionsValues _options;
     protected const string ConfirmPage = "/ConfirmDatabaseOperation";
 
     [BindProperty(SupportsGet = true)]
@@ -102,6 +102,8 @@ public class BasePageModel : PageModel
     }
     private void InitPage()
     {
+        //_options = HttpContext.RequestServices.GetRequiredService<IOptionsValues>();
+
         //Banner initialization
         //If there's no Banner cookie, create one having the value found in the options table.
         //If the options table has no value for the banner, set the cookie to the magic string: None

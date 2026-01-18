@@ -471,7 +471,6 @@ public partial class BooksModel : BasePageModel
         : base(context, configuration, authorizationService, options, logger)
     {
         Query.cmdParams = [];
-        _options = options;
     }
 
     private string GetSort(string Column, string Dir)

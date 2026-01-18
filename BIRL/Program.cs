@@ -56,7 +56,7 @@ var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSetting
 builder.Services.AddSingleton<IBookService>(o =>
     new BookService(appSettings.Google.ApplicationName, appSettings.Google.APIKey));
 
-builder.Services.AddSingleton<IOptionsValues, OptionsJson>();
+builder.Services.AddScoped<IOptionsValues, OptionsJson>();
 
 #if DEBUG
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

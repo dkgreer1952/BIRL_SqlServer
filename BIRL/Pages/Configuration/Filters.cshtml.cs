@@ -44,7 +44,6 @@ public class FiltersModel : BasePageModel
     public FiltersModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<FiltersModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, options, logger)
     {
-        _options = options;
     }
     public bool IsSaved { get; set; }
     public bool chkShowFilterGroup { get; private set; }

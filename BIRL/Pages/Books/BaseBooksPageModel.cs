@@ -44,7 +44,6 @@ public partial class BaseBooksPageModel : BasePageModel
         IOptionsValues options)
         : base(context, configuration, authorizationService, options, logger)
     {
-        _options = options;
     }
 
     public class DateValidator : ValidationAttribute

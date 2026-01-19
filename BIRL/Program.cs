@@ -110,8 +110,8 @@ var cultureInfo = new CultureInfo("en-US")
 {
     DateTimeFormat =
     {
-        ShortDatePattern = "MM/dd/yyyy",
-        LongDatePattern = "MM/dd/yyyy hh:mm:ss tt"
+        ShortDatePattern = appSettings.ShortDatePattern,
+        LongDatePattern = appSettings.LongDatePattern
     }
 };
 

@@ -31,6 +31,8 @@ public class AppSettings
     public string Version { get; set; }
     public int DataOwnerExpiration { get; set; }
     public int BannerExpiration { get; set; }
+    public string ShortDatePattern { get; set; }
+    public string LongDatePattern { get; set; }
     public BIRL_Authentication Authentication { get; set; }
     public BIRL_Google Google { get; set; }
     public int SessionCacheTimeoutMins { get; set; }

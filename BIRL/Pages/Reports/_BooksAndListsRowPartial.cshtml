@@ -10,12 +10,12 @@
             <a href="@href" target="@ListTarget" data-listid="@list.ListId" data-bs-title="@list.Description" data-bs-toggle="tooltip" data-bs-placement="left">@list.ListName</a>
         </td>
         <td>
-            @list.CreateDate.ToString(StringOps.DateFormat)
+            @list.CreateDate.ToShortDateString()
         </td>
         <td class="hide-md">
             @if (list.ModDate.Date > list.CreateDate.Date)
             {
-                @list.ModDate.ToString(StringOps.DateFormat)
+                @list.ModDate.ToShortDateString()
             }
         </td>
         <td>@list.Rank</td>
@@ -53,8 +53,8 @@
             </div>
         }
     </td>
-    <td class="hide-sm">@Model.RowModel.Book_CreateDate.ToString(StringOps.DateFormat)</td>
-    <td class="hide-sm">@Model.RowModel.Book_Moddate.ToString(StringOps.DateFormat)</td>
+    <td class="hide-sm">@Model.RowModel.Book_CreateDate.ToShortDateString()</td>
+    <td class="hide-sm">@Model.RowModel.Book_Moddate.ToShortDateString()</td>
     <td>
         <table class="list-table">
             @foreach (var list in Model.RowModel.Book_List)

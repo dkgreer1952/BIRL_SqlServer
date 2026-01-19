@@ -13,7 +13,7 @@
         @if ((string)ViewData["Mode"] == "Edit")
         {
             <span class="record-date">
-                Created: @Model.Author?.CreateDate.ToString(StringOps.DateTimeFormat)<br>Modified: @Model.Author?.Moddate.ToString(StringOps.DateTimeFormat)
+                Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()
             </span>
         }
         <div class="d-flex align-items-center justify-content-start ms-2">

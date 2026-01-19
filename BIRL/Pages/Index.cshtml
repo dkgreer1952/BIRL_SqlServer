@@ -112,7 +112,7 @@
             {
                 <tr>
                     <td>Last activity:</td>
-                    <td>@Model.dtRecentActivity?.ToString(StringOps.DateTimeFormat)</td>
+                    <td>@Model.dtRecentActivity?.ToLongDateString()</td>
                 </tr>
             }
         </tbody>
@@ -159,10 +159,10 @@
                                 {
                                     <tr>
                                         <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
-                                        <td>@item.LogDate.ToString(StringOps.DateFormat)</td>
+                                        <td>@item.LogDate.ToShortDateString()</td>
                                         <td class="text-pre-line">@item.Entry</td>
                                         <td class="text-pre-line">@item.Status</td>
-                                        <td>@item.Moddate?.ToString(StringOps.DateFormat)</td>
+                                        <td>@item.Moddate?.ToShortDateString()</td>
                                     </tr>
                                 }
                             }

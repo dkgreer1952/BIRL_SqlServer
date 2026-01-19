@@ -23,7 +23,7 @@
         {
             <div class="clearfix">
                 <span class="record-date">
-                    Created: @Model.booklist?.CreateDate.ToString(StringOps.DateTimeFormat)<br>Modified: @Model.booklist?.Moddate.ToString(StringOps.DateTimeFormat)
+                    Created: @Model.booklist?.CreateDate.ToLongDateString()<br>Modified: @Model.booklist?.Moddate.ToLongDateString()
                 </span>
             </div>
             <div class="row">

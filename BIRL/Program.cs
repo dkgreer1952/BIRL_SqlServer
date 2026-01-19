@@ -12,6 +12,7 @@ using BIRL.Pages.Books;
 using IdentitySample.Logger;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
+using System.Globalization;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -104,6 +105,19 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 }
 
+// Set global culture and date format
+var cultureInfo = new CultureInfo("en-US")
+{
+    DateTimeFormat =
+    {
+        ShortDatePattern = "MM/dd/yyyy",
+        LongDatePattern = "MM/dd/yyyy hh:mm:ss tt"
+    }
+};
+
+// Apply culture globally
+CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -87,8 +87,8 @@ public class EditModel : BaseBooksPageModel
 
         chkBookCover = _options.BookCover;
 
-        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToString(StringOps.DateFormat);
-        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToString(StringOps.DateFormat);
+        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToShortDateString();
+        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToShortDateString();
 
         //Must load the assignments first...
         await GetAssignmentsAsync();

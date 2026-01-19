@@ -135,8 +135,8 @@
                     </td>
                     <td class="hide-sm">@item.Firstpublished</td>
                     <td>@item.Numlists</td>
-                    <td class="hide-md">@item.Acquired?.ToString(StringOps.DateFormat)</td>
-                    <td class="hide-md">@item.Read?.ToString(StringOps.DateFormat)</td>
+                    <td class="hide-md">@item.Acquired?.ToShortDateString()</td>
+                    <td class="hide-md">@item.Read?.ToShortDateString()</td>
                 </tr>
 
             }

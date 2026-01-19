@@ -26,11 +26,11 @@
                     <table>
                         <tr>
                             <td>Created:</td>
-                            <td>@Model.Book?.CreateDate.ToString(StringOps.DateTimeFormat)</td>
+                            <td>@Model.Book?.CreateDate.ToLongDateString()</td>
                         </tr>
                         <tr>
                             <td>Modified:</td>
-                            <td>@Model.Book?.ModDate.ToString(StringOps.DateTimeFormat)</td>
+                            <td>@Model.Book?.ModDate.ToLongDateString()</td>
                         </tr>
                     </table>
                 </div>

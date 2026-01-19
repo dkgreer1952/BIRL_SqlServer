@@ -388,7 +388,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
             if (DateTime.TryParse(volume.Published, out DateTime dtPublished))
             {
-                Book.Published = dtPublished.ToString(StringOps.DateFormat);
+                Book.Published = dtPublished.ToShortDateString();
             }
             else
             {

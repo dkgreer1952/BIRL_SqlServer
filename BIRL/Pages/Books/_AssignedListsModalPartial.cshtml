@@ -7,7 +7,7 @@
         <tr>
             <td data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</td>
             <td>@Model[l].Rank</td>
-            <td>@Model[l]?.CreateDate?.ToString(StringOps.DateFormat)</td>
+            <td>@Model[l]?.CreateDate?.ToShortDateString()</td>
         </tr>
     }
 }

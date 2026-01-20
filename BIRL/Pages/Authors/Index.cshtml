@@ -32,6 +32,7 @@
     }
     <div class="fixed-headers mt-2">
         <form method="post" id="theForm">
+            <button hidden disabled type=submit>Disable Enter to submit</button>
             <input type="hidden" asp-for="sortOrder" />
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner mx-1";
@@ -62,12 +63,12 @@
                        data-bs-content="@searchHelp">?</a>
                     <span class="flex-grow-0 flex-shrink-0 px-2" asp-validation-for="Search"></span>
                     <div class="dropdown-menu dropdown-menu-end">
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorID>@AuthorsModel.SearchCol.AuthorID</button>
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.AuthorName>@AuthorsModel.SearchCol.AuthorName</button>
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Born>@AuthorsModel.SearchCol.Born</button>
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Died>@AuthorsModel.SearchCol.Died</button>
-                        <button type="submit" class="dropdown-item" asp-route-SearchIn=@AuthorsModel.SearchCol.Description>@AuthorsModel.SearchCol.Description</button>
+                        <button type="button" class="dropdown-item" data-search-in>Search</button>
+                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.AuthorID">@AuthorsModel.SearchCol.AuthorID</button>
+                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.AuthorName">@AuthorsModel.SearchCol.AuthorName</button>
+                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Born">@AuthorsModel.SearchCol.Born</button>
+                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Died">@AuthorsModel.SearchCol.Died</button>
+                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Description">@AuthorsModel.SearchCol.Description</button>
                     </div>
                 </div>
                 <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" ID="btnExcelExport" title="Export to Excel"><img src="~/images/Excel.ico" height="32" alt="Excel Export" /></button>

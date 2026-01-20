@@ -86,8 +86,6 @@ public partial class AuthorsModel : BasePageModel
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
     {
-        char[] separators = [',', '|', ';'];
-
         //IQueryable<AuthorItem> qryAuthors = from a in context.Authors.AsNoTracking()
         //                                    orderby a.Moddate descending
         //                                    select new AuthorItem
@@ -325,11 +323,6 @@ public partial class AuthorsModel : BasePageModel
 
         //End sorting
 
-        bool IsFiltered =
-            authorFilter != AuthorFilterType.All
-            || MaxBooks.HasValue || MinBooks.HasValue ||
-            !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
-
         if (authorFilter == AuthorFilterType.References)
         {
             /*
@@ -351,16 +344,17 @@ public partial class AuthorsModel : BasePageModel
                 _ => qryAuthors
             };
 
-            int? MaxAuthors = _options.MaxAuthors;
+            bool IsFiltered =
+                authorFilter != AuthorFilterType.All
+                || MaxBooks.HasValue || MinBooks.HasValue ||
+                !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
 
-            if (IsFiltered || !MaxAuthors.HasValue)
+            if (!IsFiltered && _options.MaxAuthors.HasValue)
             {
-                authors = await qryAuthors.AsNoTracking().ToArrayAsync();
+                qryAuthors = qryAuthors.Take(_options.MaxAuthors.Value);
             }
-            else //Not filtered, and max records fetch specified
-            {
-                authors = await qryAuthors.AsNoTracking().Take(MaxAuthors.Value).ToArrayAsync();
-            }
+
+            authors = await qryAuthors.AsNoTracking().ToArrayAsync();
         }
 
         NumAuthors = authors.Length;
@@ -407,23 +401,6 @@ public partial class AuthorsModel : BasePageModel
                                            };
 
         return Partial("_AuthorRowPartial", qryAuthor.AsNoTracking().FirstOrDefault());
-    }
-    public IActionResult OnPost()
-    {
-        if (MinBooks.HasValue && MaxBooks.HasValue && MaxBooks < MinBooks)
-        {
-            ModelState.AddModelError("MaxBooks", "Max must be >= Min books");
-            return Page();
-        }
-
-        return RedirectToPage($"/Authors/Index", new
-        {
-            authorFilter,
-            MinBooks,
-            MaxBooks,
-            Search,
-            SearchIn
-        });
     }
     public async Task<IActionResult> OnPostExportAsync()
     {

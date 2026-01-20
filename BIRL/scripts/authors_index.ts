@@ -8,8 +8,7 @@ const
     minBooksEl = getElementById<HTMLInputElement>('MinBooks'),
     maxBooksEl = getElementById<HTMLInputElement>('MaxBooks'),
     searchEl = getElementById<HTMLInputElement>('Search'),
-    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter'),
-    form = getElementById<HTMLFormElement>('theForm');
+    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter');
 
 function Initialize() {
     ActivatePopovers();
@@ -22,7 +21,7 @@ function Initialize() {
     });
 
     authorFilterEl.onchange = () => {
-        form.submit()
+        location.href = buildUrl();
     }
     document.getElementById('tblAuthors').onclick = (evt) => {
         const btn = evt.target as HTMLElement;
@@ -31,6 +30,20 @@ function Initialize() {
             WikiName(btn.nextElementSibling.textContent);
         }
     }
+
+    const searchInBtns = document.querySelectorAll<HTMLButtonElement>('button[data-search-in]');
+    searchInBtns.forEach(btn => {
+        btn.onclick = () => search(btn.dataset.searchIn);
+    })
+
+    const inputs = document.querySelectorAll<HTMLInputElement>('input');
+    inputs.forEach(inputEl => {
+        inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                search();
+            }
+        }
+    })
 }
 
 if (document.readyState === 'loading') {
@@ -136,6 +149,33 @@ bcConfigChanged.onmessage = (messageEvent) => {
         case configItems.MaxAuthors: location.href = "/Authors"; break;
     };
 };
+
+function buildUrl(searchIn?: string): string {
+    const url = `/Authors/${authorFilterEl.value}?`;
+    const searchParams = new URLSearchParams();
+
+    if (minBooksEl.value.length > 0) {
+        searchParams.append('MinBooks', minBooksEl.value);
+    }
+
+    if (maxBooksEl.value.length > 0) {
+        searchParams.append('MaxBooks', maxBooksEl.value);
+    }
+
+    if (searchEl.value.length > 0) {
+        searchParams.append('Search', searchEl.value);
+    }
+
+    if (searchIn?.length > 0) {
+        searchParams.append('SearchIn', searchIn);
+    }
+
+    return url + searchParams.toString();
+}
+
+function search(searchIn?: string) {
+    location.href = buildUrl(searchIn);
+}
 
 function AddAuthor(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]

@@ -21,6 +21,7 @@
         "<strong>String search (Title or Authors):</strong> Gold <strong>(No string range searches)</strong>";
     }
     <form method="post" id="formSearch">
+        <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden asp-for="jsonQuery" />
         <input hidden asp-for="jsonParams" />
         <div id="theHeading" class="d-flex align-items-center justify-content-between py-1">
@@ -52,15 +53,15 @@
                    data-bs-title="Search Examples"
                    data-bs-content="@searchHelp">?</a>
                 <div class="dropdown-menu dropdown-menu-end">
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn="">Search</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn="">@BooksModel.SearchCol.BookID</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Title>@BooksModel.SearchCol.Title</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Author>@BooksModel.SearchCol.Author</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Genre>@BooksModel.SearchCol.Genre</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.FirstPublished>@BooksModel.SearchCol.FirstPublished</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Acquired>@BooksModel.SearchCol.Acquired</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Comments>@BooksModel.SearchCol.Comments</button>
-                    <button type="submit" class="dropdown-item" asp-route-SearchIn=@BooksModel.SearchCol.Description>@BooksModel.SearchCol.Description</button>
+                    <button type="button" class="dropdown-item" data-search-in>Search</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.BookID">@BooksModel.SearchCol.BookID</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Title">@BooksModel.SearchCol.Title</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Author">@BooksModel.SearchCol.Author</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Genre">@BooksModel.SearchCol.Genre</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.FirstPublished">@BooksModel.SearchCol.FirstPublished</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Acquired">@BooksModel.SearchCol.Acquired</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Comments">@BooksModel.SearchCol.Comments</button>
+                    <button type="button" class="dropdown-item" data-search-in="@BooksModel.SearchCol.Description">@BooksModel.SearchCol.Description</button>
                 </div>
             </div>
             <span class="flex-grow-0 flex-shrink-0" asp-validation-for="Search"></span>

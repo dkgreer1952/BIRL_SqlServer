@@ -1319,23 +1319,6 @@ public partial class BooksModel : BasePageModel
 
         //end data fetch
     }
-    public IActionResult OnPost()
-    {
-        //Here if performing a search.  Reset any existing routing.
-
-        //Employ PRG pattern to avoid form resubmit on refresh
-        //https://en.wikipedia.org/wiki/Post/Redirect/Get
-        return RedirectToPage($"/Books/Index", new
-        {
-            OwnerId = DataOwner,
-            AuthorID = (int?)null,
-            Genreid = (int?)null,
-            Listid = (int?)null,
-            YearAcquired = (int?)null,
-            Search,
-            SearchIn
-        });
-    }
     public PartialViewResult OnGetBookRowPartial(int id, string owner, bool bDescriptions)
     {
         if (_context.BirlTitlesAndAuthors

@@ -451,8 +451,8 @@ genreGrp.MapGet("/updatebooks/{GenreId:min(1)}/{Ownerid}", (int GenreId, string 
     return Results.Ok(NumBooks);
 });
 
-//Called from Configuration/Filters.cshtml to get the current BookFilter
-apiGrp.MapGet("/filter/{OwnerId}", (string OwnerId, [FromServices] IOptionsValues options) =>
+//Called from filters.ts to get the current BookFilter
+apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsValues options) =>
 {
     options.Initialize(OwnerId);
 
@@ -462,15 +462,35 @@ apiGrp.MapGet("/filter/{OwnerId}", (string OwnerId, [FromServices] IOptionsValue
 
 });
 
+//Called from books_index.ts to save a newly selected filter
+apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] IOptionsValues options) =>
+{
+    try
+    {
+        options.Initialize(OwnerId);
+
+        options.BookFilter = FilterId == 0 && GroupId == 0 ? null : new()
+        {
+            GroupId = GroupId,
+            FilterId = FilterId
+        };
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(detail: ex.Message, statusCode: 500);
+    }
+
+    return Results.NoContent();
+});
+
 //Called from Reports/BooksAndLists.cshtml to save the report settings
 apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (string OwnerId, int oldListAge, int? maxModAge, [FromServices] IOptionsValues options) =>
 {
-    options.Initialize(OwnerId);
 
     try
     {
-        options.MaxModAge = maxModAge;
-        options.OldListAge = oldListAge;
+        options.Initialize(OwnerId);
+        options.MaxModAge = maxModAge; options.OldListAge = oldListAge;
     }
     catch (Exception ex)
     {

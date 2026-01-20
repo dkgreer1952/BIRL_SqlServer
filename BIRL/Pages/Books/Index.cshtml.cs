@@ -1072,13 +1072,6 @@ public partial class BooksModel : BasePageModel
         }
 
     }
-    public IActionResult OnPostFilter(int GroupId, int FilterId)
-    {
-        _options.BookFilter = GroupId == 0 && FilterId == 0 ? null : new() { GroupId = GroupId, FilterId = FilterId };
-
-        //Employ PRG pattern to avoid form resubmit on reload
-        return RedirectToPage("./Index", new { BookFilterChanged = true }); //Pass indicator to JavaScipt Initialize function to notify other tabs
-    }
     public async Task<IActionResult> OnGetAsync()
     {
         if (OwnerId.Equals("*"))

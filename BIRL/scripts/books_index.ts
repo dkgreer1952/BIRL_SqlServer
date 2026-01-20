@@ -26,6 +26,13 @@ btnClear.onclick = (evt) => {
         btnClear.textContent = confirm;
         setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
     }
+    else { //Clear confirmed
+        saveFilter(0, 0)
+            .then(() => {
+                bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+                location.reload();
+            });
+    }
 }
 
 const alertPlaceholder = getElementById('sqlinfoPlaceholder')
@@ -115,12 +122,6 @@ function Initialize() {
         }
     }
 
-    const params = new URLSearchParams(window.location.search);
-
-    if (params.get('BookFilterChanged')) { //Set only by OnPostFilter
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated))
-    }
-
     //Column counts are visible by default.  If this option is off, explicitly hide them.
     if (!showcounts) {
         const countEls = document.querySelectorAll<HTMLSpanElement>('*.header-count');
@@ -142,8 +143,38 @@ function Initialize() {
             }
         }
     })
-
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('button.filter');
+    filterBtns.forEach(btn => {
+        btn.onclick = () => {
+            //Persist the selected filter
+            saveFilter(+btn.dataset.groupId, +btn.dataset.filterId)
+                .then((response) => response.ok ? response : Promise.reject("Filter not saved")
+                ).then(() => {
+                    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+                    location.reload();
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
+                });
+        }
+    })
 }
+
+async function saveFilter(groupId: number, filterId: number) {
+    let result;
+    const url = `/api/savefilter/${getCookie('BIRL_DataOwner')}/${groupId}/${filterId}`
+    await fetch(url, {
+        method: 'put'
+    }).then((response) => response.ok ? response : Promise.reject(FetchError(url, response.status))
+    ).then((out) => {
+        result = out;
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+    return result;
+}
+
 function buildUrl(searchIn?: string): string {
     const url = `/Books/?`;
     const searchParams = new URLSearchParams();

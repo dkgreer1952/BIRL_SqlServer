@@ -111,49 +111,42 @@
     </div>
     <div class="offcanvas-body">
         <form method="post">
-            @{
-                Dictionary<string, string> dFilter = new()
-                        {
-                        {"GroupId", "0"},
-                        {"FilterId", "0"}
-                        };
-            }
             <div class="accordion" id="accordionPanelsStayOpen">
-                @foreach (var group in Model.groupsFilters)
+                @if (Model.groupsFilters != null)
                 {
-                    string idHeading = "heading" + group.GroupId.ToString();
-                    string idCollapse = "collapse" + group.GroupId.ToString();
-                    string collapseTarget = "#" + idCollapse;
+                    foreach (var group in Model.groupsFilters)
+                    {
+                        string idHeading = "heading" + group.GroupId.ToString();
+                        string idCollapse = "collapse" + group.GroupId.ToString();
+                        string collapseTarget = "#" + idCollapse;
 
-                    dFilter["GroupId"] = group.GroupId.ToString();
-
-                    <div class="accordion-item">
-                        <h2 class="accordion-header" id=@idHeading>
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
-                                @group.GroupName
-                            </button>
-                        </h2>
-                        <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
-                            <div class="accordion-body">
-                                @foreach (var filter in group.Filters)
-                                {
-                                    dFilter["FilterId"] = filter.FilterId.ToString();
-                                    @if (Model.chkQueries)
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id=@idHeading>
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
+                                    @group.GroupName
+                                </button>
+                            </h2>
+                            <div id=@idCollapse class="accordion-collapse collapse" aria-labelledby=@idHeading>
+                                <div class="accordion-body">
+                                    @foreach (var filter in group.Filters)
                                     {
-                                        <button type="submit" class="filter" asp-page-handler="Filter" asp-all-route-data="dFilter" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                        if (Model.chkQueries)
+                                        {
+                                            <button type="button" class="filter" data-group-id="@group.GroupId" data-filter-id="@filter.FilterId" title="@filter.Query" data-bs-toggle="tooltip" data-bs-placement="right">@filter.Description</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="filter" data-group-id="@group.GroupId" data-filter-id="@filter.FilterId">@filter.Description</button>
+                                        }
                                     }
-                                    else
-                                    {
-                                        <button type="submit" class="filter" asp-page-handler="Filter" asp-all-route-data="dFilter">@filter.Description</button>
-                                    }
-                                }
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    }
                 }
             </div>
             <div>
-                <button type="submit" id="btnClear" class=" btn text-danger fw-bold" asp-page-handler="Filter" aria-label="Clear filter"></button>
+                <button type="button" id="btnClear" class="btn text-danger fw-bold" aria-label="Clear filter"></button>
             </div>
         </form>
     </div>

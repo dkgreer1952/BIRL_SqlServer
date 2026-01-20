@@ -65,7 +65,7 @@ accordion.onclick = (evt) => {
 function setCurrentBookFilter() {
 
     //Get the current Books filter, if any, from the database
-    const url = `/api/filter/${dataOwner}`;
+    const url = `/api/getfilter/${dataOwner}`;
     fetch(url, {
         method: 'get'
     }).then((response) => response.ok ? response.status == 204 ? null : response.json() : Promise.reject(FetchError(url, response.status)))

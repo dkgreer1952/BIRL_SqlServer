@@ -151,7 +151,7 @@ bcConfigChanged.onmessage = (messageEvent) => {
 };
 
 function buildUrl(searchIn?: string): string {
-    const url = `/Authors/${authorFilterEl.value}?`;
+    const url = `/Authors/${authorFilterEl.value}`;
     const searchParams = new URLSearchParams();
 
     if (minBooksEl.value.length > 0) {
@@ -170,7 +170,7 @@ function buildUrl(searchIn?: string): string {
         searchParams.append('SearchIn', searchIn);
     }
 
-    return url + searchParams.toString();
+    return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
 function search(searchIn?: string) {

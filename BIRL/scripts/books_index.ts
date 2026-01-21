@@ -176,7 +176,7 @@ async function saveFilter(groupId: number, filterId: number) {
 }
 
 function buildUrl(searchIn?: string): string {
-    const url = `/Books/?`;
+    const url = `/Books`;
     const searchParams = new URLSearchParams();
 
     if (searchEl.value.length > 0) {
@@ -187,7 +187,7 @@ function buildUrl(searchIn?: string): string {
         searchParams.append('SearchIn', searchIn);
     }
 
-    return url + searchParams.toString();
+    return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
 

@@ -196,19 +196,6 @@ public class BooksByListsModel : BasePageModel
 
         return Page();
     }
-
-    public async Task<IActionResult> OnPost()
-    {
-        FetchAll = true;
-
-        if (MinLists.HasValue && MaxLists.HasValue && MaxLists < MinLists)
-        {
-            ModelState.AddModelError("MaxLists", "Max must be >= Min lists");
-            return Page();
-        }
-        return await OnGetAsync();
-    }
-
     public async Task<IActionResult> OnPostExport()
     {
         FetchAll = true;

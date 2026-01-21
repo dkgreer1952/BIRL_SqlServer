@@ -30,6 +30,7 @@
         </h3>
 
         <form method="post" id="theForm">
+            <button hidden disabled type=submit>Disable Enter to submit</button>
             <div class="d-flex align-items-center justify-content-between py-1">
                 <div class='flex-grow-0 flex-shrink-0 form-check form-switch form-check-inline checkbox-lg'>
                     <input type="checkbox" class="form-check-input" id="chkAllLists" />
@@ -42,12 +43,12 @@
                        data-bs-title="Search Examples"
                        data-bs-content="@searchHelp">?</a>
                     <div class="dropdown-menu dropdown-menu-end">
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search">Search</button>
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="BookId">BookId</button>
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Title">Title</button>
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="Author">Author</button>
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="ModDate">ModDate</button>
-                        <button type="submit" class="dropdown-item" asp-page-handler="Search" asp-route-SearchIn="CreateDate">CreateDate</button>
+                        <button type="button" class="dropdown-item" data-search-in>Search</button>
+                        <button type="button" class="dropdown-item" data-search-in="BookId">BookId</button>
+                        <button type="button" class="dropdown-item" data-search-in="Title">Title</button>
+                        <button type="button" class="dropdown-item" data-search-in="Author">Author</button>
+                        <button type="button" class="dropdown-item" data-search-in="ModDate">ModDate</button>
+                        <button type="button" class="dropdown-item" data-search-in="CreateDate">CreateDate</button>
                     </div>
                 </div>
                 <span id="numbooks" class="hide-md badge text-bg-info rounded-pill mx-2">@Model.NumBooks</span>

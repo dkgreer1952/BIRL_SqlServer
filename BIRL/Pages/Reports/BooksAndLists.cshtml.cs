@@ -386,10 +386,6 @@ public partial class BooksAndListsModel : BasePageModel
         return Page();
     }
 
-    public IActionResult OnPostSearch()
-    {
-        return LocalRedirect($"~/Reports/BooksAndLists?Search={Search}&SearchIn={SearchIn}");
-    }
     public PartialViewResult OnGetBookRowPartial(int id, string owner, int oldListAge)
     {
         IQueryable<BooksAndLists> qryBook = from books in _context.Books.AsSplitQuery()

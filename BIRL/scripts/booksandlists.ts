@@ -3,7 +3,8 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     maxModAgeEl = getElementById<HTMLInputElement>('maxModAge'),
-    oldListAgeEl = getElementById<HTMLInputElement>('OldListAge');
+    oldListAgeEl = getElementById<HTMLInputElement>('OldListAge'),
+    searchEl = getElementById<HTMLInputElement>('Search');
 
 function BooksClicked(evt) {
     const el = evt.target.closest(`span[data-authorname]`)
@@ -52,10 +53,51 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
     }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    ActivateTooltips()
+function Initialize() {
+    ActivateTooltips();
     ActivatePopovers();
-});
+
+    const searchInBtns = document.querySelectorAll<HTMLButtonElement>('button[data-search-in]');
+    searchInBtns.forEach(btn => {
+        btn.onclick = () => search(btn.dataset.searchIn);
+    })
+
+    const inputs = document.querySelectorAll<HTMLInputElement>('input');
+    inputs.forEach(inputEl => {
+        inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                search();
+            }
+        }
+    })
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
+function buildUrl(searchIn?: string): string {
+    const url = `/Reports/BooksAndLists`;
+    const searchParams = new URLSearchParams();
+
+    if (searchEl.value.length > 0) {
+        searchParams.append('Search', searchEl.value);
+    }
+
+    if (searchIn?.length > 0) {
+        searchParams.append('SearchIn', searchIn);
+    }
+
+    return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
+}
+
+function search(searchIn?: string) {
+    location.href = buildUrl(searchIn);
+}
 
 
 function UpdateAuthor(id: number, owner: string) {

@@ -143,21 +143,28 @@ function Initialize() {
             }
         }
     })
-    const filterBtns = document.querySelectorAll<HTMLButtonElement>('button.filter');
-    filterBtns.forEach(btn => {
-        btn.onclick = () => {
+
+    const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
+    filterParent.addEventListener('click', filterClicked);
+
+    //Single listener for all filter buttons
+    function filterClicked(evt) {
+        const btn = evt.target.closest('button.filter');
+        if (btn) {
+            displayBusyIndicator();
             //Persist the selected filter
             saveFilter(+btn.dataset.groupId, +btn.dataset.filterId)
                 .then((response) => response.ok ? response : Promise.reject("Filter not saved")
                 ).then(() => {
                     bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
-                    location.reload();
+                    location.reload(); //with new filter
                 }).catch((error) => {
                     console.error(error)
                     alert(error)
                 });
         }
-    })
+    }
+
 }
 
 async function saveFilter(groupId: number, filterId: number) {

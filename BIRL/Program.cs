@@ -465,19 +465,20 @@ apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsVa
 //Called from books_index.ts to save a newly selected filter
 apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] IOptionsValues options) =>
 {
+    if (GroupId < 0 || FilterId < 0)
+    {
+        return Results.BadRequest("GroupId and FilterId must be >= 0");
+    }
+
     try
     {
         options.Initialize(OwnerId);
 
-        options.BookFilter = FilterId == 0 && GroupId == 0 ? null : new()
-        {
-            GroupId = GroupId,
-            FilterId = FilterId
-        };
+        options.BookFilter = FilterId == 0 || GroupId == 0 ? null : new(GroupId, FilterId);
     }
     catch (Exception ex)
     {
-        return Results.Problem(detail: ex.Message, statusCode: 500);
+        return Results.InternalServerError(ex.Message);
     }
 
     return Results.NoContent();
@@ -494,7 +495,7 @@ apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (strin
     }
     catch (Exception ex)
     {
-        return Results.Problem(detail: ex.Message, statusCode: 500);
+        return Results.InternalServerError(ex.Message);
     }
 
     return Results.NoContent();

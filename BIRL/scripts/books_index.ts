@@ -144,35 +144,46 @@ function Initialize() {
         }
     })
 
-    const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
-    filterParent.addEventListener('click', filterClicked);
-
     //Single listener for all filter buttons
-    function filterClicked(evt) {
+    const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
+    filterParent.onclick = (evt: any) => {
         const btn = evt.target.closest('button.filter');
         if (btn) {
             displayBusyIndicator();
-            //Persist the selected filter
             saveFilter(+btn.dataset.groupId, +btn.dataset.filterId)
-                .then((response) => response.ok ? response : Promise.reject("Filter not saved")
-                ).then(() => {
-                    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
-                    location.reload(); //with new filter
-                }).catch((error) => {
-                    console.error(error)
-                    alert(error)
-                });
+                .then((response) => {
+                    if (response.ok) {
+                        bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+                        location.reload(); //with new filter
+                    }
+                    //No need to catch and report errors, as saveFilter will have already reported them
+                })
         }
     }
 
-}
+} //Initialize
 
 async function saveFilter(groupId: number, filterId: number) {
-    let result;
+    let result = new Response(null, { status: 500, statusText: "Filter not saved" });
     const url = `/api/savefilter/${getCookie('BIRL_DataOwner')}/${groupId}/${filterId}`
     await fetch(url, {
         method: 'put'
-    }).then((response) => response.ok ? response : Promise.reject(FetchError(url, response.status))
+    }).then((response) => {
+        if (response.ok) {
+            return response;
+        }
+        else {
+            // check if there was JSON
+            const contentType = response.headers.get('Content-Type')
+            if (contentType && contentType.includes('application/json')) {
+                // return a rejected Promise that includes the JSON
+                return response.json().then((json) => Promise.reject(json))
+            }
+            // no JSON, just throw an error
+            return Promise.reject(FetchError(url, response.status)
+            )
+        }
+    }
     ).then((out) => {
         result = out;
     }).catch((error) => {

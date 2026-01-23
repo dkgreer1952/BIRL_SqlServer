@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, FetchError } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -18,7 +18,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                     url = `/api/lists/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                     fetch(url, {
                         method: 'get',
-                    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                     ).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
@@ -68,7 +68,7 @@ function AddBooklist(id: number, owner: string) {
     newRow.id = `ListID${id}`;
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     fetch(url)
-        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
@@ -83,7 +83,7 @@ function UpdateBooklist(id: number, owner: string) {
     const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
         fetch(url)
-            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+            .then(response => response.ok ? response.text() : rejectPromise(response, url)
             ).then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {

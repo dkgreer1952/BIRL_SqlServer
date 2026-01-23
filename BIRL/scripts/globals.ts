@@ -4,6 +4,7 @@ const configChannel = 'ConfigChanged'
 //These are in site.js
 declare global {
     function setDirty(dirty?: boolean): void
+    function isDirty(): boolean
     function notLeaving(): void
     function Cancel(): void
     function setBanner(): void
@@ -17,24 +18,24 @@ declare global {
     function WikiName(AuthorName: string): void
     function GoodReads(title: string, AuthorName: string): void
     function BookSearch(title: string, AuthorName: string): void
-   function displayBusyIndicator(): void
+    function displayBusyIndicator(): void
     function getCookie(cname: string): string
 }
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 const
     dataItems = Object.freeze({
-    DataOwner: "DataOwner",
-    Book: "Book",
-    Author: "Author",
-    Booklist: "Booklist",
-    Genre: "Genre",
-    FilterGroup: "FilterGroup",
-    BooksAuthorsLink: "BooksAuthorsLink",
-    BooksListsLink: "BooksListsLink",
-    BooksGenresLink: "BooksGenresLink",
-    BookAttribute: "data-updatebooks"
-}),
+        DataOwner: "DataOwner",
+        Book: "Book",
+        Author: "Author",
+        Booklist: "Booklist",
+        Genre: "Genre",
+        FilterGroup: "FilterGroup",
+        BooksAuthorsLink: "BooksAuthorsLink",
+        BooksListsLink: "BooksListsLink",
+        BooksGenresLink: "BooksGenresLink",
+        BookAttribute: "data-updatebooks"
+    }),
 
     configItems = Object.freeze({
         MaxAuthors: "MaxAuthors",
@@ -116,13 +117,21 @@ class Author {
         this.ownerId = ownerId;
     }
 }
-
-function FetchError(url: string, status: number): string {
-    return `${url} failed with status code: ${status}`
+function rejectPromise(response: Response, url: string) {
+    // check if there was JSON
+    const contentType = response.headers.get('Content-Type')
+    if (contentType && contentType.includes('application/json')) {
+        // return a rejected Promise that includes the JSON
+        return response.json().then((json) => Promise.reject(json))
+    }
+    // no JSON, return standard error
+    return Promise.reject(`${url} failed with status code: ${response.status}`)
 }
+
 function getElementById<T extends HTMLElement>(id: string): T | null {
     return document.getElementById(id) as T | null;
 }
+
 function setCookie(name: string, val: string, expMins: number) {
     let cookieExp = new Date(); //current date/time
     cookieExp.setTime(cookieExp.getTime() + expMins * 60000); //ms
@@ -133,4 +142,4 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, ColumnCounts, Author, dataItems, configItems, dataActions, getElementById, FetchError, setCookie, parseBool }
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, ColumnCounts, Author, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool }

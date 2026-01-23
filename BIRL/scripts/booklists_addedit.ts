@@ -1,4 +1,4 @@
-﻿import { getElementById, FetchError } from "globals";
+﻿import { getElementById, rejectPromise } from "globals";
 
 const
     jsonQtys = getElementById<HTMLInputElement>('jsonQtys'),
@@ -30,10 +30,12 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
 function inputBlur(evt) {
     const el = evt.target as HTMLInputElement;
     el.reportValidity();
 }
+
 function TblClicked(evt) {
     let btn = evt.target.closest(`button`) as HTMLButtonElement;
     let rankBtn = btn;
@@ -67,7 +69,7 @@ function add_update_qtys() {
                 "Content-type": 'application/json',
             },
             body: jsonQtys.value
-        }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
         ).then((data) => {
             jsonQtys.value = data
 
@@ -153,7 +155,7 @@ function deleteQty(listId: number, rank: number) {
             "Content-type": 'application/json',
         },
         body: jsonQtys.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         jsonQtys.value = data
 

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, FetchError } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -25,6 +25,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     }
 }
 
+
 bcConfigChanged.onmessage = (messageEvent) => {
     const configMsg = messageEvent.data as ConfigMessage;
     switch (configMsg.item) {
@@ -49,7 +50,7 @@ accordion.onclick = (evt) => {
         if (query != null) {
             navigator.clipboard.writeText(query.value)
 
-            GetToast(document.getElementById('clipboardToast')).show()
+            GetToast(document.getElementById('clipboardToast')).show();
         }
     }
 }
@@ -68,8 +69,9 @@ function setCurrentBookFilter() {
     const url = `/api/getfilter/${dataOwner}`;
     fetch(url, {
         method: 'get'
-    }).then((response) => response.ok ? response.status == 204 ? null : response.json() : Promise.reject(FetchError(url, response.status)))
-        .then((filter) => {
+    }).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
+    .then((filter) => {
+
         //Make everything visible
         let invisibles = document.querySelectorAll('*.invisible');
         invisibles.forEach(el => {

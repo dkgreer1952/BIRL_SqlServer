@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, FetchError } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -55,6 +55,7 @@ else {
     Initialize()
 }
 
+
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage;
 
@@ -68,7 +69,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                     url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                     fetch(url, {
                         method: 'get',
-                    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                     ).then((numbooks) => {
                         let numauthors = +numAuthors.textContent;
                         let minBooks = parseInt(minBooksEl.value);
@@ -105,15 +106,15 @@ bcDataChanged.onmessage = (messageEvent) => {
             }
             break;
         case dataItems.BooksAuthorsLink:
-            let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)
+            let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`);
             if (row != null) {
-                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString())
+                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
             }
             else {
                 //This author is not presently on the screen. Should it be?
 
                 let url = `?handler=IsVisible&AuthorId=${birlMsg.id}&OwnerId=${birlMsg.owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
-                fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                 ).then((isVisible) => {
                     if (isVisible) {
                         //It should be.  Create and insert it
@@ -122,7 +123,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                         row.id = `AuthorId${birlMsg.id}`
                         url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
                         fetch(url)
-                            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                            .then(response => response.ok ? response.text() : rejectPromise(response, url)
                             ).then((html) => {
                                 row.innerHTML = html;
                                 row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
@@ -173,6 +174,7 @@ function buildUrl(searchIn?: string): string {
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
+
 function search(searchIn?: string) {
     location.href = buildUrl(searchIn);
 }
@@ -184,14 +186,14 @@ function AddAuthor(id: number, owner: string) {
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
 
-    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((isVisible) => {
         if (isVisible) {
             const newRow = document.createElement('tr') as HTMLTableRowElement;
             newRow.id = `AuthorId${id}`
             const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
             fetch(url)
-                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                .then(response => response.ok ? response.text() : rejectPromise(response, url)
                 ).then((html) => {
                     newRow.innerHTML = html;
                     tbody.prepend(newRow);
@@ -225,7 +227,7 @@ function UpdateAuthor(id: number, owner: string) {
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
 
-    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
@@ -235,7 +237,7 @@ function UpdateAuthor(id: number, owner: string) {
             }
             const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
             fetch(url)
-                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                .then(response => response.ok ? response.text() : rejectPromise(response, url)
                 ).then((html) => {
                     row.innerHTML = html
                     if (row.parentElement == null) {

@@ -487,7 +487,6 @@ apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string Owne
 //Called from Reports/BooksAndLists.cshtml to save the report settings
 apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (string OwnerId, int oldListAge, int? maxModAge, [FromServices] IOptionsValues options) =>
 {
-
     try
     {
         options.Initialize(OwnerId);

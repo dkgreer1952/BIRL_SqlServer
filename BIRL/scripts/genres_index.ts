@@ -1,10 +1,10 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, FetchError } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-numGenres = getElementById('numgenres');
+    numGenres = getElementById('numgenres');
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage;
@@ -18,7 +18,7 @@ bcDataChanged.onmessage = (messageEvent) => {
                     url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                     fetch(url, {
                         method: 'get',
-                    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+                    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                     ).then((numbooks) => {
                         row.querySelector("a.numbooks").textContent = numbooks;
                         row.removeAttribute(dataItems.BookAttribute);
@@ -68,7 +68,7 @@ function AddGenre(id: number, owner: string) {
     newRow.id = `GenreId${id}`;
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     fetch(url)
-        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
@@ -83,7 +83,7 @@ function UpdateGenre(id: number, owner: string) {
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
         fetch(url)
-            .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+            .then(response => response.ok ? response.text() : rejectPromise(response, url)
             ).then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {

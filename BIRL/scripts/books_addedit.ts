@@ -1,8 +1,9 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, FetchError, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, rejectPromise, parseBool } from 'globals';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
+
     ownerId = getElementById<HTMLInputElement>('Book_OwnerId').value,
     bookTitle = getElementById<HTMLInputElement>('Book_Title'),
     isbn = getElementById<HTMLInputElement>('Book_Isbn'),
@@ -151,7 +152,6 @@ btnSearchISBN.onclick = () => {
     }
 }
 
-
 //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
 //is initially disabled, as no volume is yet selected.
 //Enable it when one of the volumes is selected with the radio button on its left.
@@ -191,7 +191,7 @@ function AssignAuthor(AuthorId: number) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
@@ -219,12 +219,13 @@ function UnassignAuthor(id: number) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
         ShowAuthorsList(false);
         setDirty();
+        authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
         console.error(error)
@@ -240,7 +241,7 @@ function RefreshAuthors(action: string) {
             "Content-type": jsontype,
         },
         body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedAuthorsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -266,7 +267,7 @@ function AssignList(ListId: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight(true))
@@ -294,7 +295,7 @@ function UnassignList(id: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight(true))
@@ -327,7 +328,7 @@ function RankChanged(rank: number, listid: number) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
     }).catch((error) => {
@@ -344,7 +345,7 @@ function RefreshLists(action: string) {
             "Content-type": jsontype,
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -358,7 +359,7 @@ function RefreshLists(action: string) {
 }
 
 function GenreSelectedEvt(evt) {
-    AssignGenre(evt.target.value)
+    AssignGenre(+evt.target.value)
 }
 function AssignGenre(GenreId: number) {
     const url = `/api/books/addgenre/${GenreId}/${ownerId}`
@@ -368,7 +369,7 @@ function AssignGenre(GenreId: number) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
@@ -396,7 +397,7 @@ function UnassignGenre(id: number) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
@@ -417,7 +418,7 @@ function RefreshGenres(action: string) {
             "Content-type": jsontype,
         },
         body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedGenresInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
@@ -440,7 +441,7 @@ function ShowAuthorsList(showList?: boolean) {
             "RequestVerificationToken": token
         },
         body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         authorsPlaceholder.innerHTML = html
         document.getElementById('SelectedAuthorId').focus()
@@ -459,7 +460,7 @@ function ShowAssignedAuthors() {
             "RequestVerificationToken": token
         },
         body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         tblAuthors.innerHTML = html
     }).catch((error) => {
@@ -476,7 +477,7 @@ function ShowListsList() {
             "RequestVerificationToken": token
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         listsPlaceholder.innerHTML = html
     }).catch((error) => {
@@ -498,7 +499,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
             "RequestVerificationToken": token
         },
         body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         tblLists.innerHTML = html
         tblLists.scrollTo(0, 0)
@@ -544,7 +545,7 @@ function ShowGenresList() {
             "RequestVerificationToken": token
         },
         body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         genresPlaceholder.innerHTML = html
     }).catch((error) => {
@@ -562,7 +563,7 @@ function ShowAssignedGenres() {
             "RequestVerificationToken": token
         },
         body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         tblGenres.innerHTML = html
     }).catch((error) => {
@@ -570,6 +571,7 @@ function ShowAssignedGenres() {
         alert(error)
     });
 }
+
 function ShowBookcover(show?: boolean) {
     const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder');
     const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl').value;

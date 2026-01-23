@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, ColumnCounts, getElementById, FetchError, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, ColumnCounts, getElementById, rejectPromise, parseBool } from 'globals';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -57,7 +57,6 @@ const appendAlert = (message: string, type: string) => {
             navigator.clipboard.writeText(message)
 
             const theToast = GetToast(getElementById('clipboardToast'))
-
             theToast.show()
         }
     }
@@ -66,6 +65,7 @@ const appendAlert = (message: string, type: string) => {
         document.querySelector<HTMLButtonElement>(`button[data-bs-dismiss="alert"]`).click()
     }
 }
+
 
 function Initialize() {
     ActivateTooltips()
@@ -112,7 +112,7 @@ function Initialize() {
                 bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
                 ShowBookLists(+bookIdEl.textContent);
                 break;
-            default:  //Possible a, svg, or use clicked
+            default: //Possible a, svg, or use clicked
                 const btn = el.closest(`button`) as HTMLButtonElement;
                 if (btn != null) { //if there was a button parent it's a Wiki button
                     authorEl = btn.nextElementSibling as HTMLAnchorElement;
@@ -173,15 +173,7 @@ async function saveFilter(groupId: number, filterId: number) {
             return response;
         }
         else {
-            // check if there was JSON
-            const contentType = response.headers.get('Content-Type')
-            if (contentType && contentType.includes('application/json')) {
-                // return a rejected Promise that includes the JSON
-                return response.json().then((json) => Promise.reject(json))
-            }
-            // no JSON, just throw an error
-            return Promise.reject(FetchError(url, response.status)
-            )
+            return rejectPromise(response, url);
         }
     }
     ).then((out) => {
@@ -221,12 +213,13 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
 function ShowBookLists(bookid: number) {
     modalListsTitle.textContent = `Lists for book id ${bookid}`;
 
     //Fetch the lists for this book
     const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${getCookie('BIRL_DataOwner')}`;
-    fetch(url).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status)))
+    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url))
         .then((html) => {
             listsBody.innerHTML = html;
             listsBody.scrollTo(0, 0);
@@ -238,6 +231,7 @@ function ShowBookLists(bookid: number) {
             alert(error);
         });
 }
+
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage;
@@ -302,7 +296,7 @@ function UpdateAuthor(id: number, owner: string) {
     const url = `/api/authors/authorname/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
@@ -327,7 +321,7 @@ function UpdateGenre(id: number, owner: string) {
     const url = `/api/genres/genrename/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
         let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
         genres.forEach(genre => genre.textContent = name)
@@ -348,7 +342,7 @@ function AddBook(id: number, owner: string) {
             "Content-type": jsontype
         },
         body: queryEl.value
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((IsVisible) => {
         if (IsVisible) {
             //Create a new row off-DOM and populate it
@@ -356,7 +350,7 @@ function AddBook(id: number, owner: string) {
             newRow.id = rowid;
             const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
             fetch(url)
-                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                .then(response => response.ok ? response.text() : rejectPromise(response, url)
                 ).then((html) => {
                     newRow.innerHTML = html;
                     const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
@@ -389,7 +383,7 @@ function UpdateBook(id: number, owner: string) {
             "Content-type": jsontype
         },
         body: queryEl.value
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((IsVisible) => {
         if (IsVisible) {
             if (theRow == null) {
@@ -399,7 +393,7 @@ function UpdateBook(id: number, owner: string) {
             }
             const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
             fetch(url)
-                .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+                .then(response => response.ok ? response.text() : rejectPromise(response, url)
                 ).then((html) => {
                     theRow.innerHTML = html;
                     const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
@@ -445,7 +439,7 @@ function UpdateColumnCounts(owner: string) {
                 "Content-type": jsontype
             },
             body: queryEl.value
-        }).then(response => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+        }).then(response => response.ok ? response.json() : rejectPromise(response, url)
         ).then((data) => {
             const counts = data as ColumnCounts;
             document.getElementById("numHardcover").textContent = counts.numHardcover.toString()

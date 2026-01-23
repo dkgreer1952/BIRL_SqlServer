@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, FetchError, dataActions, BIRLMessage } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage } from 'globals'
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
@@ -35,14 +35,19 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
     let oldListAge = parseInt(oldListAgeEl.value);
     if (!isNaN(oldListAge) && oldListAge > 0) {
         //Persist the values
-        const url = `/api/listsreport/${getCookie('BIRL_DataOwner')}/${oldListAge}/${maxModAgeEl.value}`
+        const url = `/api/listsreport/${getCookie('BIRL_DataOwner') }/${oldListAge}/${maxModAgeEl.value}`
         fetch(url, {
             method: 'put'
-        }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
-        ).then(() => {
-            location.reload();
-            document.querySelector<HTMLButtonElement>(`*.btn-close`).click();
-        }).catch((error) => {
+        }).then((response) => {
+            if (response.ok) {
+                location.reload();
+                document.querySelector<HTMLButtonElement>(`*.btn-close`).click();
+            }
+            else {
+                return rejectPromise(response, url);
+            }
+        }
+        ).catch((error) => {
             console.error(error)
             alert(error)
         });
@@ -80,6 +85,7 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
 function buildUrl(searchIn?: string): string {
     const url = `/Reports/BooksAndLists`;
     const searchParams = new URLSearchParams();
@@ -95,16 +101,16 @@ function buildUrl(searchIn?: string): string {
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
+
 function search(searchIn?: string) {
     location.href = buildUrl(searchIn);
 }
-
 
 function UpdateAuthor(id: number, owner: string) {
     const url = `/api/authors/authorname/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
@@ -115,6 +121,7 @@ function UpdateAuthor(id: number, owner: string) {
         alert(error)
     });
 }
+
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
     authors.forEach(author => {
@@ -125,7 +132,7 @@ function UpdateList(id: number, owner: string) {
     const url = `/api/lists/list/${id}/${owner}`
     fetch(url, {
         method: 'get',
-    }).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((listJson) => {
         let lists = document.querySelectorAll<HTMLAnchorElement>(`*[data-listid="${id}"]`)
         lists.forEach(list => {
@@ -155,7 +162,7 @@ function AddBook(id: number, owner: string) {
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
     fetch(url)
-        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             bookRow.innerHTML = html;
             booksTbl.prepend(bookRow);
@@ -178,7 +185,7 @@ function UpdateBook(id: number, owner: string) {
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
     fetch(url)
-        .then(response => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+        .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             bookRow.innerHTML = html;
 

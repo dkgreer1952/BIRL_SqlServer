@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, FetchError, ConfigMessage } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -28,7 +28,7 @@ async function stripRefs(instr: string) {
             "Content-type": 'application/json'
         },
         body: JSON.stringify(instr)
-    }).then((response) => response.ok ? response.text() : Promise.reject(FetchError(url, response.status))
+    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((noRefs) => {
         outstr = noRefs;
     }).catch((error) => {
@@ -87,11 +87,12 @@ function ShowNumBooks() {
     const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid');
     const authorEl = getElementById<HTMLInputElement>('Author_Authorid');
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
-    fetch(url).then((response) => response.ok ? response.json() : Promise.reject(FetchError(url, response.status))
-    ).then((numbooks) => {
-        theLink.textContent = numbooks;
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+    fetch(url)
+        .then((response) => response.ok ? response.json() : rejectPromise(response, url)
+        ).then((numbooks) => {
+            theLink.textContent = numbooks;
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
 }

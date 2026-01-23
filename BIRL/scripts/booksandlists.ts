@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage } from 'globals'
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
@@ -236,7 +236,7 @@ bcDataChanged.onmessage = (messageEvent) => {
 };
 
 bcConfigChanged.onmessage = (messageEvent) => {
-    const data = messageEvent.data
+    const data = messageEvent.data as ConfigMessage
     switch (data.item) {
         case configItems.Banner: setBanner(); break;
     };

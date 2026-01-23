@@ -100,5 +100,11 @@
     "inputFiles": [
       "wwwroot/js/booklists_addedit.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/booksbylists.min.js",
+    "inputFiles": [
+      "wwwroot/js/booksbylists.js"
+    ]
   }
 ]

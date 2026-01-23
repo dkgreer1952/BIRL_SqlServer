@@ -147,76 +147,10 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 
-    <script type="module">
-        import { broadcastChannel, configChannel, dataItems, configItems } from 'globals'
-        const bcDataChanged = new BroadcastChannel(broadcastChannel),
-        bcConfigChanged = new BroadcastChannel(configChannel);
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case dataItems.DataOwner:
-                case dataItems.Booklist:
-                case dataItems.Book:
-                case dataItems.Author: location.reload(); break;
-            };
-        };
-
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
-        const
-            haveEl = document.getElementById('HaveType'),
-            readEl = document.getElementById('ReadType'),
-            minListsEl = document.getElementById('MinLists'),
-            maxListsEl = document.getElementById('MaxLists');
-
-        function buildUrl() {
-            const url = `/Reports/BooksByLists/${haveEl.value}/${readEl.value}/true`;
-            const searchParams = new URLSearchParams();
-
-            if (minListsEl.value.length > 0) {
-                searchParams.append('MinLists', minListsEl.value);
-            }
-
-            if (maxListsEl.value.length > 0) {
-                searchParams.append('MaxLists', maxListsEl.value);
-            }
-
-            return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
-        }
-
-
-        function search() {
-            location.href = buildUrl();
-        }
-
-        function Initialize() {
-
-            const inputs = document.querySelectorAll('input[type="number"');
-            inputs.forEach(inputEl => {
-                inputEl.onkeydown = (e) => {
-                    if (e.key === 'Enter') {
-                        search();
-                    }
-                }
-            });
-
-            const btnSearch = document.getElementById('btnSearch');
-            btnSearch.onclick = search
-        }
-
-        if (document.readyState === 'loading') {
-            // Loading hasn't finished yet
-            document.addEventListener("DOMContentLoaded", Initialize)
-        }
-        else {
-            // `DOMContentLoaded` has already fired
-            Initialize()
-        }
-
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/booksbylists.js" asp-append-version="true"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/booksbylists.min.js" asp-append-version="true"></script>
+    </environment>
 }

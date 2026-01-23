@@ -23,7 +23,6 @@
         <div class="col-md">
             <form method="post" id="theForm">
                 <button hidden disabled type=submit>Disable Enter to submit</button>
-                <input type="checkbox" asp-for="FetchAll" aria-label="Fetch All" class="d-none" />
                 <input type="hidden" asp-for="sortOrder" />
                 <div class="d-flex align-items-center justify-content-center">
                     <label asp-for="HaveType"></label>
@@ -46,7 +45,6 @@
         @{
             Dictionary<string, string> d1 = new()
                 {
-                {"FetchAll", Model.FetchAll.ToString() },
                 {"HaveType", Model.HaveType.ToString() },
                 {"ReadType", Model.ReadType.ToString() },
                 {"MinLists", Model.MinLists.ToString() },

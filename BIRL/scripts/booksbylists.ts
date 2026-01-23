@@ -47,7 +47,7 @@ function search() {
 
 function Initialize() {
 
-    const inputs = document.querySelectorAll<HTMLInputElement>('input[type="number"');
+    const inputs = document.querySelectorAll<HTMLInputElement>('input[type="number"]');
     inputs.forEach(inputEl => {
         inputEl.onkeydown = (e) => {
             if (e.key === 'Enter') {
@@ -56,7 +56,7 @@ function Initialize() {
         }
     });
 
-    const btnSearch = document.getElementById('btnSearch');
+    const btnSearch = getElementById<HTMLButtonElement>('btnSearch');
     btnSearch.onclick = search
 }
 

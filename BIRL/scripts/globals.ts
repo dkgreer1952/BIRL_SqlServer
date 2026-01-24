@@ -1,4 +1,6 @@
-﻿const broadcastChannel = 'DataChanged'
+﻿//Manual versioning is necessary due to framework limitations
+//v1.2: When changes are made to this file, update the version here and in _Layout in the importmap
+const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
 
 //These are in site.js
@@ -84,39 +86,6 @@ class ConfigMessage {
         this.owner = owner;
     }
 }
-
-//Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
-class ColumnCounts {
-    showColumnCounts: boolean
-    numHardcover: number
-    numPaperback: number
-    numKindle: number
-    numNook: number
-    numAcquired: number
-    numRead: number
-    constructor(showColumnCounts: boolean, numHardcover: number, numPaperback: number, numKindle: number, numNook: number, numAcquired: number, numRead: number) {
-        this.showColumnCounts = showColumnCounts;
-        this.numHardcover = numHardcover;
-        this.numPaperback = numPaperback;
-        this.numKindle = numKindle;
-        this.numNook = numNook;
-        this.numAcquired = numAcquired;
-        this.numRead = numRead;
-    }
-}
-
-//Manually synchronize with Author class in Books.BaseBooksPageModel.cs
-class Author {
-    id: number
-    name: string
-    ownerId: string
-
-    constructor(id: number, name: string, ownerId: string) {
-        this.id = id;
-        this.name = name;
-        this.ownerId = ownerId;
-    }
-}
 function rejectPromise(response: Response, url: string) {
     // check if there was JSON
     const contentType = response.headers.get('Content-Type')
@@ -142,4 +111,4 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, ColumnCounts, Author, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool }
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool }

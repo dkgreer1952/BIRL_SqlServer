@@ -1,4 +1,24 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, ColumnCounts, getElementById, rejectPromise, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+
+//Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
+class ColumnCounts {
+    showColumnCounts: boolean
+    numHardcover: number
+    numPaperback: number
+    numKindle: number
+    numNook: number
+    numAcquired: number
+    numRead: number
+    constructor(showColumnCounts: boolean, numHardcover: number, numPaperback: number, numKindle: number, numNook: number, numAcquired: number, numRead: number) {
+        this.showColumnCounts = showColumnCounts;
+        this.numHardcover = numHardcover;
+        this.numPaperback = numPaperback;
+        this.numKindle = numKindle;
+        this.numNook = numNook;
+        this.numAcquired = numAcquired;
+        this.numRead = numRead;
+    }
+}
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -124,9 +144,9 @@ function Initialize() {
 
     //Column counts are visible by default.  If this option is off, explicitly hide them.
     if (!showcounts) {
-        const countEls = document.querySelectorAll<HTMLSpanElement>('*.header-count');
-        countEls.forEach(span => {
-            span.classList.add('invisible')
+        const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
+        countEls.forEach(el => {
+            el.classList.add('invisible')
         })
     }
 
@@ -147,9 +167,8 @@ function Initialize() {
     //Single listener for all filter buttons
     const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
     filterParent.onclick = (evt: any) => {
-        const btn = evt.target.closest('button.filter');
+        const btn = evt.target.closest('button.filter') as HTMLButtonElement;
         if (btn) {
-            displayBusyIndicator();
             saveFilter(+btn.dataset.groupId, +btn.dataset.filterId)
                 .then((response) => {
                     if (response.ok) {
@@ -430,7 +449,7 @@ function DeleteBook(id: number) {
 }
 
 function UpdateColumnCounts(owner: string) {
-    const countEls = document.querySelectorAll<HTMLDivElement>('*.header-count');
+    const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
     if (showcounts) {
         const url = `/api/books/updatecolumncounts/${paramsEl.value}`
         fetch(url, {

@@ -1,4 +1,17 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, Author, getElementById, rejectPromise, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+
+//Manually synchronize with Author class in Books.BaseBooksPageModel.cs
+class Author {
+    id: number
+    name: string
+    ownerId: string
+
+    constructor(id: number, name: string, ownerId: string) {
+        this.id = id;
+        this.name = name;
+        this.ownerId = ownerId;
+    }
+}
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),

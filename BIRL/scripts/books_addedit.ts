@@ -162,7 +162,7 @@ btnSearchISBN.onclick = () => {
 //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
 //is initially disabled, as no volume is yet selected.
 //Enable it when one of the volumes is selected with the radio button on its left.
-const radios = document.querySelectorAll("input[type='radio']") as NodeListOf<HTMLInputElement>
+const radios = document.querySelectorAll<HTMLInputElement>("input[type='radio']")
 radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
 
 btnSearchAuthors.onclick = () => ShowAuthorsList()

@@ -52,7 +52,7 @@ function Initialize() {
             case dataItems.DataOwner: location.href = '/Authors'; break;
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                    let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
                     let url
                     rows.forEach(row => {
                         url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`

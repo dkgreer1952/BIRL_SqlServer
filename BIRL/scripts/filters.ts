@@ -34,7 +34,7 @@ bcConfigChanged.onmessage = (messageEvent) => {
     };
 };
 
-const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 //Use event delegation to copy any filter query with a single listener and handler

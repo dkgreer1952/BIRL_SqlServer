@@ -12,7 +12,7 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.DataOwner: location.href = '/Genres'; break;
         case dataItems.Book:
             if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
                 let url
                 rows.forEach(row => {
                     url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`

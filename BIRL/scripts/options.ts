@@ -12,7 +12,7 @@ function Initialize() {
     const postBack = document.getElementById('IsPostBack');
     if (postBack) {
         setDirty(false);
-        const chkBoxes = document.querySelectorAll(`input[type="checkbox"]:not([hidden])`) as NodeListOf<HTMLInputElement>;
+        const chkBoxes = document.querySelectorAll<HTMLInputElement>(`input[type="checkbox"]:not([hidden])`);
         let origVal;
         chkBoxes.forEach(chkBox => {
             origVal = getElementById<HTMLInputElement>(`${chkBox.id + 'Original'}`).checked
@@ -27,7 +27,7 @@ function Initialize() {
             }
         });
 
-        const inputs = document.querySelectorAll(`input[id]:not([type="checkbox"],[hidden])`) as NodeListOf<HTMLInputElement>;
+        const inputs = document.querySelectorAll<HTMLInputElement>(`input[id]:not([type="checkbox"],[hidden])`);
         inputs.forEach(input => {
             origVal = getElementById<HTMLInputElement>(`${input.id + 'Original'}`).value
             if (input.value != origVal) {

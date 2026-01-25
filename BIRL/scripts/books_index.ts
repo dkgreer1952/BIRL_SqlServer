@@ -9,25 +9,17 @@ class ColumnCounts {
     numNook: number
     numAcquired: number
     numRead: number
-    constructor(showColumnCounts: boolean, numHardcover: number, numPaperback: number, numKindle: number, numNook: number, numAcquired: number, numRead: number) {
-        this.showColumnCounts = showColumnCounts;
-        this.numHardcover = numHardcover;
-        this.numPaperback = numPaperback;
-        this.numKindle = numKindle;
-        this.numNook = numNook;
-        this.numAcquired = numAcquired;
-        this.numRead = numRead;
-    }
 }
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
+    btnSql = document.getElementById('btnSql'),
     searchEl = getElementById<HTMLInputElement>('Search'),
-    queryEl = document.getElementById('jsonQuery') as HTMLInputElement,
-    paramsEl = document.getElementById('jsonParams') as HTMLInputElement,
+    queryEl = getElementById<HTMLInputElement>('jsonQuery'),
+    paramsEl = getElementById<HTMLInputElement>('jsonParams'),
     tblBooks = getElementById<HTMLTableElement>('tblBooks'),
-    modalLists = document.getElementById('modalLists'),
+    modalLists = getElementById('modalLists'),
     modalListsTitle = modalLists.querySelector('*.modal-title'),
     listsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
     btnClear = getElementById<HTMLButtonElement>('btnClear'),
@@ -39,21 +31,6 @@ const
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
 
 btnClear.textContent = clearText;
-
-btnClear.onclick = (evt) => {
-    if (btnClear.textContent != confirm) {
-        evt.preventDefault(); //Don't post the Filter change until the user confirms the clear
-        btnClear.textContent = confirm;
-        setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
-    }
-    else { //Clear confirmed
-        saveFilter(0, 0)
-            .then(() => {
-                bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
-                location.reload();
-            });
-    }
-}
 
 const alertPlaceholder = getElementById('sqlinfoPlaceholder')
 
@@ -69,7 +46,7 @@ const appendAlert = (message: string, type: string) => {
         const sqlAlert = getElementById('sqlAlert')
         if (sqlAlert) {
             sqlAlert.addEventListener('closed.bs.alert', event => {
-                getElementById('Search').focus()
+                searchEl.focus()
             })
         }
 
@@ -85,7 +62,6 @@ const appendAlert = (message: string, type: string) => {
         document.querySelector<HTMLButtonElement>(`button[data-bs-dismiss="alert"]`).click()
     }
 }
-
 
 function Initialize() {
     ActivateTooltips()
@@ -113,7 +89,6 @@ function Initialize() {
         }
     });
 
-    const btnSql = document.getElementById('btnSql')
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
 
     //Use event delegation to process any click in the books table with a single listener and handler
@@ -142,6 +117,21 @@ function Initialize() {
         }
     }
 
+    btnClear.onclick = (evt) => {
+        if (btnClear.textContent != confirm) {
+            evt.preventDefault(); //Don't post the Filter change until the user confirms the clear
+            btnClear.textContent = confirm;
+            setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
+        }
+        else { //Clear confirmed
+            saveFilter(0, 0)
+                .then(() => {
+                    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+                    location.reload();
+                });
+        }
+    }
+
     //Column counts are visible by default.  If this option is off, explicitly hide them.
     if (!showcounts) {
         const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
@@ -155,14 +145,11 @@ function Initialize() {
         btn.onclick = () => search(btn.dataset.searchIn);
     })
 
-    const inputs = document.querySelectorAll<HTMLInputElement>('input');
-    inputs.forEach(inputEl => {
-        inputEl.onkeydown = (e) => {
-            if (e.key === 'Enter') {
-                search();
-            }
+    searchEl.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            search();
         }
-    })
+    }
 
     //Single listener for all filter buttons
     const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
@@ -180,7 +167,70 @@ function Initialize() {
         }
     }
 
+    bcDataChanged.onmessage = (messageEvent) => {
+        const birlMsg = messageEvent.data as BIRLMessage;
+        switch (birlMsg.item) {
+            case dataItems.DataOwner: location.href = '/Books'; break;
+            case dataItems.Book:
+                if (birlMsg.action == dataActions.Added) {
+                    AddBook(birlMsg.id, birlMsg.owner)
+                }
+                else if (birlMsg.action == dataActions.Updated) {
+                    UpdateBook(birlMsg.id, birlMsg.owner)
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    DeleteBook(birlMsg.id)
+                }
+                setTimeout(function () { UpdateColumnCounts(birlMsg.owner); }, 500);
+                break;
+            case dataItems.Author:
+                if (birlMsg.action == dataActions.Updated) {
+                    UpdateAuthor(birlMsg.id, birlMsg.owner)
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    DeleteAuthor(birlMsg.id)
+                }
+                break;
+            case dataItems.Genre:
+                if (birlMsg.action == dataActions.Updated) {
+                    UpdateGenre(birlMsg.id, birlMsg.owner)
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    DeleteGenre(birlMsg.id)
+                }
+                break;
+            case dataItems.Booklist:
+                if (birlMsg.action == dataActions.Deleted || birlMsg.action == dataActions.Updated) {
+                    location.reload()
+                }
+                break;
+            default:
+        }
+    }
+
+    bcConfigChanged.onmessage = (messageEvent) => {
+        const configMsg = messageEvent.data as ConfigMessage;
+        switch (configMsg.item) {
+            case configItems.DescPopup:
+            case configItems.QueryPopup:
+            case configItems.MaxBooks:
+            case configItems.Sorting:
+            case configItems.Filters: location.href = '/Books'; break;
+            case configItems.ShowColumnCounts: showcounts = configMsg.checked; UpdateColumnCounts(configMsg.owner); break;
+            case configItems.Banner: setBanner(); break;
+        };
+    };
+
 } //Initialize
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
 
 async function saveFilter(groupId: number, filterId: number) {
     let result = new Response(null, { status: 500, statusText: "Filter not saved" });
@@ -224,14 +274,6 @@ function search(searchIn?: string) {
     location.href = buildUrl(searchIn);
 }
 
-if (document.readyState === 'loading') {
-    // Loading hasn't finished yet
-    document.addEventListener("DOMContentLoaded", Initialize)
-}
-else {
-    // `DOMContentLoaded` has already fired
-    Initialize()
-}
 
 function ShowBookLists(bookid: number) {
     modalListsTitle.textContent = `Lists for book id ${bookid}`;
@@ -252,59 +294,6 @@ function ShowBookLists(bookid: number) {
 }
 
 
-bcDataChanged.onmessage = (messageEvent) => {
-    const birlMsg = messageEvent.data as BIRLMessage;
-    switch (birlMsg.item) {
-        case dataItems.DataOwner: location.href = '/Books'; break;
-        case dataItems.Book:
-            if (birlMsg.action == dataActions.Added) {
-                AddBook(birlMsg.id, birlMsg.owner)
-            }
-            else if (birlMsg.action == dataActions.Updated) {
-                UpdateBook(birlMsg.id, birlMsg.owner)
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                DeleteBook(birlMsg.id)
-            }
-            setTimeout(function () { UpdateColumnCounts(birlMsg.owner); }, 500);
-            break;
-        case dataItems.Author:
-            if (birlMsg.action == dataActions.Updated) {
-                UpdateAuthor(birlMsg.id, birlMsg.owner)
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                DeleteAuthor(birlMsg.id)
-            }
-            break;
-        case dataItems.Genre:
-            if (birlMsg.action == dataActions.Updated) {
-                UpdateGenre(birlMsg.id, birlMsg.owner)
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                DeleteGenre(birlMsg.id)
-            }
-            break;
-        case dataItems.Booklist:
-            if (birlMsg.action == dataActions.Deleted || birlMsg.action == dataActions.Updated) {
-                location.reload()
-            }
-            break;
-        default:
-    }
-}
-
-bcConfigChanged.onmessage = (messageEvent) => {
-    const configMsg = messageEvent.data as ConfigMessage;
-    switch (configMsg.item) {
-        case configItems.DescPopup:
-        case configItems.QueryPopup:
-        case configItems.MaxBooks:
-        case configItems.Sorting:
-        case configItems.Filters: location.href = '/Books'; break;
-        case configItems.ShowColumnCounts: showcounts = configMsg.checked; UpdateColumnCounts(configMsg.owner); break;
-        case configItems.Banner: setBanner(); break;
-    };
-};
 
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
@@ -353,7 +342,6 @@ function UpdateGenre(id: number, owner: string) {
 function AddBook(id: number, owner: string) {
     const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     let rowid = `BookId${id}`
-    const btnSql = document.getElementById('btnSql')
     let numbooks = +btnSql.textContent
     fetch(url, {
         method: 'post',
@@ -394,7 +382,6 @@ function UpdateBook(id: number, owner: string) {
     const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     const rowid = `BookId${id}`
     let theRow = document.getElementById(rowid)
-    const btnSql = document.getElementById('btnSql')
     let numbooks = +btnSql.textContent
     fetch(url, {
         method: 'post',

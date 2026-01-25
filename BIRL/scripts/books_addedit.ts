@@ -5,12 +5,6 @@ class Author {
     id: number
     name: string
     ownerId: string
-
-    constructor(id: number, name: string, ownerId: string) {
-        this.id = id;
-        this.name = name;
-        this.ownerId = ownerId;
-    }
 }
 
 const
@@ -102,10 +96,10 @@ nameHeader.onclick = SortEvt
 dateHeader.onclick = SortEvt
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-const inputEls = document.querySelectorAll('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea') as NodeListOf<HTMLInputElement>
+const inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
 inputEls.forEach(input => input.onchange = () => setDirty())
 
-const submitBtns = document.querySelectorAll(`button[type="submit"]:not(#logout,#btnSearchISBN`) as NodeListOf<HTMLButtonElement>
+const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout,#btnSearchISBN`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 document.querySelector<HTMLButtonElement>(`button.btn-cancel`).onclick = Cancel

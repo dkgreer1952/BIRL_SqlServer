@@ -70,10 +70,10 @@ descriptionEl.ondrop = (event) => {
 
 window.onbeforeunload = BeforeWeGo;
 
-const inputEls = document.querySelectorAll('input, textarea') as NodeListOf<HTMLInputElement>
+const inputEls = document.querySelectorAll<HTMLInputElement>('input, textarea')
 inputEls.forEach(input => input.onchange = () => setDirty())
 
-const submitBtns = document.querySelectorAll(`button[type="submit"]`) as NodeListOf<HTMLButtonElement>
+const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 document.querySelector<HTMLButtonElement>('button.btn-cancel').onclick = Cancel

@@ -44,6 +44,101 @@ function Initialize() {
             }
         }
     })
+
+    bcDataChanged.onmessage = (messageEvent) => {
+        const birlMsg = messageEvent.data as BIRLMessage;
+
+        switch (birlMsg.item) {
+            case dataItems.DataOwner: location.href = '/Authors'; break;
+            case dataItems.Book:
+                if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
+                    let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
+                    let url
+                    rows.forEach(row => {
+                        url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
+                        fetch(url, {
+                            method: 'get',
+                        }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+                        ).then((numbooks) => {
+                            let numauthors = +numAuthors.textContent;
+                            let minBooks = parseInt(minBooksEl.value);
+                            let maxBooks = parseInt(maxBooksEl.value);
+
+                            if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
+                                row.querySelector('a.numbooks').textContent = numbooks
+                                row.removeAttribute(dataItems.BookAttribute)
+                            }
+                            else {
+                                row.remove()
+                                numAuthors.textContent = (--numauthors).toString()
+                            }
+                        }).catch((error) => {
+                            console.error(error)
+                            alert(error)
+                        });
+                    })
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    location.reload()
+                }
+
+                break;
+            case dataItems.Author:
+                if (birlMsg.action == dataActions.Added) {
+                    AddAuthor(birlMsg.id, birlMsg.owner);
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    DeleteAuthor(birlMsg.id, birlMsg.owner);
+                }
+                else if (birlMsg.action == dataActions.Updated) {
+                    UpdateAuthor(birlMsg.id, birlMsg.owner);
+                }
+                break;
+            case dataItems.BooksAuthorsLink:
+                let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`);
+                if (row != null) {
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                }
+                else {
+                    //This author is not presently on the screen. Should it be?
+
+                    let url = `?handler=IsVisible&AuthorId=${birlMsg.id}&OwnerId=${birlMsg.owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
+                    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+                    ).then((isVisible) => {
+                        if (isVisible) {
+                            //It should be.  Create and insert it
+                            const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
+                            row = document.createElement('tr') as HTMLTableRowElement;
+                            row.id = `AuthorId${birlMsg.id}`
+                            url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
+                            fetch(url)
+                                .then(response => response.ok ? response.text() : rejectPromise(response, url)
+                                ).then((html) => {
+                                    row.innerHTML = html;
+                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                                    tbody.prepend(row);
+                                }).catch((error) => {
+                                    console.error(error)
+                                    alert(error)
+                                });
+                        }
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
+                    });
+                }
+                break;
+            default:
+        };
+    };
+
+    bcConfigChanged.onmessage = (messageEvent) => {
+        const configMsg = messageEvent.data as ConfigMessage;
+        switch (configMsg.item) {
+            case configItems.Banner: setBanner(); break;
+            case configItems.MaxAuthors: location.href = "/Authors"; break;
+        };
+    };
 }
 
 if (document.readyState === 'loading') {
@@ -54,102 +149,6 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
-
-bcDataChanged.onmessage = (messageEvent) => {
-    const birlMsg = messageEvent.data as BIRLMessage;
-
-    switch (birlMsg.item) {
-        case dataItems.DataOwner: location.href = '/Authors'; break;
-        case dataItems.Book:
-            if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                let rows = document.querySelectorAll(`[${dataItems.BookAttribute}]`) as NodeListOf<HTMLTableRowElement>;
-                let url
-                rows.forEach(row => {
-                    url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                    fetch(url, {
-                        method: 'get',
-                    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                    ).then((numbooks) => {
-                        let numauthors = +numAuthors.textContent;
-                        let minBooks = parseInt(minBooksEl.value);
-                        let maxBooks = parseInt(maxBooksEl.value);
-
-                        if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
-                            row.querySelector('a.numbooks').textContent = numbooks
-                            row.removeAttribute(dataItems.BookAttribute)
-                        }
-                        else {
-                            row.remove()
-                            numAuthors.textContent = (--numauthors).toString()
-                        }
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
-                })
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                location.reload()
-            }
-
-            break;
-        case dataItems.Author:
-            if (birlMsg.action == dataActions.Added) {
-                AddAuthor(birlMsg.id, birlMsg.owner);
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                DeleteAuthor(birlMsg.id, birlMsg.owner);
-            }
-            else if (birlMsg.action == dataActions.Updated) {
-                UpdateAuthor(birlMsg.id, birlMsg.owner);
-            }
-            break;
-        case dataItems.BooksAuthorsLink:
-            let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`);
-            if (row != null) {
-                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-            }
-            else {
-                //This author is not presently on the screen. Should it be?
-
-                let url = `?handler=IsVisible&AuthorId=${birlMsg.id}&OwnerId=${birlMsg.owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
-                fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                ).then((isVisible) => {
-                    if (isVisible) {
-                        //It should be.  Create and insert it
-                        const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
-                        row = document.createElement('tr') as HTMLTableRowElement;
-                        row.id = `AuthorId${birlMsg.id}`
-                        url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
-                        fetch(url)
-                            .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                            ).then((html) => {
-                                row.innerHTML = html;
-                                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-                                tbody.prepend(row);
-                            }).catch((error) => {
-                                console.error(error)
-                                alert(error)
-                            });
-                    }
-                }).catch((error) => {
-                    console.error(error)
-                    alert(error)
-                });
-            }
-            break;
-        default:
-    };
-};
-
-bcConfigChanged.onmessage = (messageEvent) => {
-    const configMsg = messageEvent.data as ConfigMessage;
-    switch (configMsg.item) {
-        case configItems.Banner: setBanner(); break;
-        case configItems.MaxAuthors: location.href = "/Authors"; break;
-    };
-};
 
 function buildUrl(searchIn?: string): string {
     const url = `/Authors/${authorFilterEl.value}`;

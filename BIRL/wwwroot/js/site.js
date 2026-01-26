@@ -1,4 +1,4 @@
-﻿
+﻿// @ts-check
 let Leaving = true;
 let WikiWindow;
 let GoodreadsWindow;

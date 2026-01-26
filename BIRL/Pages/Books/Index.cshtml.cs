@@ -710,6 +710,55 @@ public partial class BooksModel : BasePageModel
 
         return result.ToString();
     }
+    private string IDQuery(Match theMatch)
+    {
+        if (!theMatch.Success)
+        {
+            throw new ArgumentException("Not a valid Book ID expression");
+        }
+
+        StringBuilder idFilter = new();
+
+        if (theMatch.Groups["span1"].Success) // BookId range search
+        {
+            int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
+
+            if (id1 > id2)
+            {
+                throw new ArgumentException("id1 must be <= id2");
+            }
+
+            Query.cmdParams.Add(new("@id1", id1)); Query.cmdParams.Add(new("@id2", id2));
+
+            idFilter.Append("\n\tbookid between @id1 and @id2");
+        }
+        else if (theMatch.Groups["ids"].Success) //id[<non-digit except dash> id2 ...]
+        {
+            idFilter.Append("\n\tbookid in (");
+
+            int BookID;
+            int i = 0;
+
+            foreach (Capture capture in theMatch.Groups["ids"].Captures)
+            {
+                BookID = int.Parse(capture.Value);
+
+                Query.cmdParams.Add(new($"@search_{i}", BookID));
+
+                if (i > 0)
+                {
+                    idFilter.Append(", ");
+                }
+
+                idFilter.Append($"@search_{i}");
+
+                i++;
+            }
+            idFilter.Append(')');
+        }
+
+        return idFilter.ToString();
+    }
     private void SetFilter()
     {
         //Check filter parameters in the following priority order...
@@ -728,32 +777,39 @@ public partial class BooksModel : BasePageModel
             //Prioritize column-based searches other than BookId (handled below)
             if (!string.IsNullOrEmpty(SearchIn))
             {
-                string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
-
-                foreach (string search in arFilters)
+                if (SearchIn == SearchCol.BookID)
                 {
-                    if (i > 0)
+                    sbFilter.Append(IDQuery(RegexId().Match(Search)));
+                }
+                else
+                {
+                    string[] arFilters = Search.Split(['|', ';'], StringSplitOptions.TrimEntries);
+
+                    foreach (string search in arFilters)
                     {
-                        sbFilter.Append("\n\tor");
+                        if (i > 0)
+                        {
+                            sbFilter.Append("\n\tor");
+                        }
+
+                        Query.cmdParams.Add(new($"@search_{i}", search));
+
+                        string SearchQry = SearchIn switch
+                        {
+                            SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
+                            SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
+                            SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
+                            SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
+                            SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
+                            SearchCol.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
+                            SearchCol.Description => $"\n\tcharindex(@search_{i}, description) > 0 ",
+                            _ => throw new ArgumentException("Invalid search column")
+                        };
+
+                        sbFilter.Append(SearchQry);
+
+                        i++;
                     }
-
-                    Query.cmdParams.Add(new($"@search_{i}", search));
-
-                    string SearchQry = SearchIn switch
-                    {
-                        SearchCol.Title => $"\n\tcharindex(@search_{i}, title) > 0 ",
-                        SearchCol.Author => $"\n\tcharindex(@search_{i}, authorname) > 0 ",
-                        SearchCol.Genre => $"\n\tcharindex(@search_{i}, genre) > 0 ",
-                        SearchCol.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
-                        SearchCol.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
-                        SearchCol.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
-                        SearchCol.Description => $"\n\tcharindex(@search_{i}, description) > 0 ",
-                        _ => throw new ArgumentException("Invalid search column")
-                    };
-
-                    sbFilter.Append(SearchQry);
-
-                    i++;
                 }
 
                 PageTitle = $"Search: {Search}";
@@ -761,42 +817,7 @@ public partial class BooksModel : BasePageModel
             }
             else if (RegexId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
-                if (theMatch.Groups["span1"].Success) // BookId range search
-                {
-                    int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
-
-                    if (id1 > id2)
-                    {
-                        throw new ArgumentException("id1 must be <= id2");
-                    }
-
-                    Query.cmdParams.Add(new("@id1", id1)); Query.cmdParams.Add(new("@id2", id2));
-
-                    sbFilter.Append("\n\tbookid between @id1 and @id2");
-                }
-                else if (theMatch.Groups["ids"].Success) //id[<non-digit except dash> id2 ...]
-                {
-                    sbFilter.Append("\n\tbookid in (");
-
-                    int BookID;
-
-                    foreach (Capture capture in theMatch.Groups["ids"].Captures)
-                    {
-                        BookID = int.Parse(capture.Value);
-
-                        Query.cmdParams.Add(new($"@search_{i}", BookID));
-
-                        if (i > 0)
-                        {
-                            sbFilter.Append(", ");
-                        }
-
-                        sbFilter.Append($"@search_{i}");
-
-                        i++;
-                    }
-                    sbFilter.Append(')');
-                }
+                sbFilter.Append(IDQuery(theMatch));
 
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"BookID contains: {Search}";

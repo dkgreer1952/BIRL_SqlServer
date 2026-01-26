@@ -1,4 +1,5 @@
-﻿window.onbeforeunload = BeforeWeGo
+﻿// @ts-check
+window.onbeforeunload = BeforeWeGo
 
 document.querySelectorAll('input, textarea').forEach(input => input.onchange = setDirty)
 

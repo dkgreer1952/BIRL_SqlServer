@@ -732,29 +732,39 @@ public partial class BooksModel : BasePageModel
 
             idFilter.Append("\n\tbookid between @id1 and @id2");
         }
-        else if (theMatch.Groups["ids"].Success) //id[<non-digit except dash> id2 ...]
+        else if (theMatch.Groups["ids"].Success) //Discreet id(s)
         {
-            idFilter.Append("\n\tbookid in (");
-
-            int BookID;
-            int i = 0;
-
-            foreach (Capture capture in theMatch.Groups["ids"].Captures)
+            if (theMatch.Groups["ids"].Captures.Count > 1)
             {
-                BookID = int.Parse(capture.Value);
+                idFilter.Append("\n\tbookid in (");
 
-                Query.cmdParams.Add(new($"@search_{i}", BookID));
+                int BookID;
+                int i = 0;
 
-                if (i > 0)
+                foreach (Capture capture in theMatch.Groups["ids"].Captures)
                 {
-                    idFilter.Append(", ");
+                    BookID = int.Parse(capture.Value);
+
+                    Query.cmdParams.Add(new($"@id{i}", BookID));
+
+                    if (i > 0)
+                    {
+                        idFilter.Append(", ");
+                    }
+
+                    idFilter.Append($"@id{i}");
+
+                    i++;
                 }
-
-                idFilter.Append($"@search_{i}");
-
-                i++;
+                idFilter.Append(')');
             }
-            idFilter.Append(')');
+            else
+            {
+                int BookID = int.Parse(theMatch.Groups["ids"].Captures[0].Value);
+                Query.cmdParams.Add(new($"@id", BookID));
+
+                idFilter.Append("\n\tbookid = @id");
+            }
         }
 
         return idFilter.ToString();

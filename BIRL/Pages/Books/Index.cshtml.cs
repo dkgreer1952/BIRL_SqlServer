@@ -780,6 +780,7 @@ public partial class BooksModel : BasePageModel
                 if (SearchIn == SearchCol.BookID)
                 {
                     sbFilter.Append(IDQuery(RegexId().Match(Search)));
+                    sortOrder ??= BookID_Asc_Sort;
                 }
                 else
                 {
@@ -818,6 +819,7 @@ public partial class BooksModel : BasePageModel
             else if (RegexId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
                 sbFilter.Append(IDQuery(theMatch));
+                sortOrder ??= BookID_Asc_Sort;
 
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"BookID contains: {Search}";

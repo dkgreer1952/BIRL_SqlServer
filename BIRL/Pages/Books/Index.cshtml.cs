@@ -712,33 +712,37 @@ public partial class BooksModel : BasePageModel
     }
     private string IDQuery(Match theMatch)
     {
+        var grpIds = theMatch.Groups["ids"];
+        var grpSpan1 = theMatch.Groups["span1"];
+        var grpSpan2 = theMatch.Groups["span2"];
+
         if (!theMatch.Success)
         {
             throw new ArgumentException("Not a valid Book ID expression");
         }
 
-        if (theMatch.Groups["span1"].Success) // BookId range search
+        if (grpSpan1.Success && grpSpan2.Success) // BookId range search
         {
-            int id1 = int.Parse(theMatch.Groups["span1"].Value); int id2 = int.Parse(theMatch.Groups["span2"].Value);
+            int id1 = int.Parse(grpSpan1.Value); int id2 = int.Parse(grpSpan2.Value);
 
             if (id1 > id2)
             {
                 throw new ArgumentException("id1 must be <= id2");
             }
 
-            Query.cmdParams.Add(new("@id1", id1)); Query.cmdParams.Add(new("@id2", id2));
+            Query.cmdParams.AddRange([new("@id1", id1), new("@id2", id2)]);
 
             return "\n\tbookid between @id1 and @id2";
         }
-        else if (theMatch.Groups["ids"].Success) //Discreet id(s)
+        else if (grpIds.Success) //Discreet id(s)
         {
-            if (theMatch.Groups["ids"].Captures.Count > 1)
+            if (grpIds.Captures.Count > 1)
             {
-                return $"\n\tbookid in ({string.Join(',', theMatch.Groups["ids"].Captures)})";
+                return $"\n\tbookid in ({string.Join(',', grpIds.Captures)})";
             }
             else
             {
-                int BookID = int.Parse(theMatch.Groups["ids"].Captures[0].Value);
+                int BookID = int.Parse(grpIds.Captures[0].Value);
                 Query.cmdParams.Add(new($"@id", BookID));
 
                 return "\n\tbookid = @id";

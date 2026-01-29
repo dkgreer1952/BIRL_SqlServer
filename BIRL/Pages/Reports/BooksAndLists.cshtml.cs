@@ -141,9 +141,13 @@ public partial class BooksAndListsModel : BasePageModel
                 {
                     if (RegexId().Match(Search) is Match idMatch && idMatch.Success)
                     {
-                        if (idMatch.Groups["span1"].Success) // BookId range search
+                        var grpIds = idMatch.Groups["ids"];
+                        var grpSpan1 = idMatch.Groups["span1"];
+                        var grpSpan2 = idMatch.Groups["span2"];
+
+                        if (grpSpan1.Success && grpSpan2.Success) // BookId range search
                         {
-                            int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
+                            int id1 = int.Parse(grpSpan1.Value); int id2 = int.Parse(grpSpan2.Value);
 
                             if (id1 > id2)
                             {
@@ -153,16 +157,23 @@ public partial class BooksAndListsModel : BasePageModel
 
                             qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                         }
-                        else if (idMatch.Groups["ids"].Success)
+                        else if (grpIds.Success)
                         {
-                            List<int> BookIDs = [];
-
-                            foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                            if (grpIds.Captures.Count > 1)
                             {
-                                BookIDs.Add(int.Parse(capture.Value));
-                            }
+                                List<int> BookIDs = [];
 
-                            qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+                                foreach (Capture capture in grpIds.Captures)
+                                {
+                                    BookIDs.Add(int.Parse(capture.Value));
+                                }
+
+                                qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+                            }
+                            else
+                            {
+                                qryBooks = qryBooks.Where(b => b.BookId == int.Parse(grpIds.Captures[0].Value));
+                            }
 
                         }
 
@@ -279,9 +290,13 @@ public partial class BooksAndListsModel : BasePageModel
             {
                 if (RegexId().Match(Search) is Match idMatch && idMatch.Success)
                 {
-                    if (idMatch.Groups["span1"].Success) // BookId range search
+                    var grpIds = idMatch.Groups["ids"];
+                    var grpSpan1 = idMatch.Groups["span1"];
+                    var grpSpan2 = idMatch.Groups["span2"];
+
+                    if (grpSpan1.Success && grpSpan2.Success) // BookId range search
                     {
-                        int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
+                        int id1 = int.Parse(grpSpan1.Value); int id2 = int.Parse(grpSpan2.Value);
 
                         if (id1 > id2)
                         {
@@ -291,16 +306,23 @@ public partial class BooksAndListsModel : BasePageModel
 
                         qryBooks = qryBooks.Where(b => b.BookId >= id1 && b.BookId <= id2).OrderBy(b => b.BookId);
                     }
-                    else if (idMatch.Groups["ids"].Success)
+                    else if (grpIds.Success)
                     {
-                        List<int> BookIDs = [];
-
-                        foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                        if (grpIds.Captures.Count > 1)
                         {
-                            BookIDs.Add(int.Parse(capture.Value));
-                        }
+                            List<int> BookIDs = [];
 
-                        qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+                            foreach (Capture capture in grpIds.Captures)
+                            {
+                                BookIDs.Add(int.Parse(capture.Value));
+                            }
+
+                            qryBooks = qryBooks.Where(b => BookIDs.Contains(b.BookId)).OrderBy(b => b.BookId);
+                        }
+                        else
+                        {
+                            qryBooks = qryBooks.Where(b => b.BookId == int.Parse(grpIds.Captures[0].Value));
+                        }
 
                     }
 

@@ -151,11 +151,13 @@ public partial class AuthorsModel : BasePageModel
             {
                 if (RegexId().Match(Search) is Match idMatch && idMatch.Success) //Id search
                 {
-                    List<int> ids = [];
+                    var grpIds = idMatch.Groups["ids"];
+                    var grpSpan1 = idMatch.Groups["span1"];
+                    var grpSpan2 = idMatch.Groups["span2"];
 
-                    if (idMatch.Groups["span1"].Success) // Id range search
+                    if (grpSpan1.Success && grpSpan2.Success) // Id range search
                     {
-                        int id1 = int.Parse(idMatch.Groups["span1"].Value); int id2 = int.Parse(idMatch.Groups["span2"].Value);
+                        int id1 = int.Parse(grpSpan1.Value); int id2 = int.Parse(grpSpan2.Value);
 
                         if (id1 > id2)
                         {
@@ -165,14 +167,23 @@ public partial class AuthorsModel : BasePageModel
 
                         result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
                     }
-                    else //Collection of discreet ids
+                    else if(grpIds.Success) //Collection of discreet ids
                     {
-                        foreach (Capture capture in idMatch.Groups["ids"].Captures)
+                        if (grpIds.Captures.Count > 1)
                         {
-                            ids.Add(int.Parse(capture.Value));
-                        }
+                            List<int> ids = [];
 
-                        result = qryAuthors.Where(a => ids.Contains(a.AuthorId)).OrderBy(a => a.AuthorId);
+                            foreach (Capture capture in grpIds.Captures)
+                            {
+                                ids.Add(int.Parse(capture.Value));
+                            }
+
+                            result = qryAuthors.Where(a => ids.Contains(a.AuthorId)).OrderBy(a => a.AuthorId);
+                        }
+                        else
+                        {
+                            result = qryAuthors.Where(a => a.AuthorId == int.Parse(grpIds.Captures[0].Value));
+                        }
                     }
                 }
             }

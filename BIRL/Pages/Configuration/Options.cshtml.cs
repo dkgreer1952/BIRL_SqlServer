@@ -1,4 +1,3 @@
-global using FilterType = (string GroupName, string FilterName, string Query);
 using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
@@ -11,12 +10,8 @@ public static class OptionsConfig
     public const string UserOptionsCategory = "OPTIONS";
     public const string UserOptionsKey = "USER";
 }
-
-public class OptionBookFilter(int groupId, int filterId)
-{
-    public int GroupId { get; } = groupId;
-    public int FilterId { get; } = filterId;
-}
+public record FilterType(string GroupName, string FilterName, string Query);
+public record OptionBookFilter(int GroupId, int FilterId);
 internal class Option
 {
     public int? MaxAuthors { get; set; }
@@ -208,7 +203,7 @@ public sealed class OptionsJson(BIRLContext context) : IOptionsValues
                 groupName = filter.FilterGroups.GroupName;
             }
 
-            return (groupName, filterName, filterQuery);
+            return new(groupName, filterName, filterQuery);
         }
     }
     public int? MaxModAge

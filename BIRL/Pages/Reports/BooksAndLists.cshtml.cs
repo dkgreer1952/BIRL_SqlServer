@@ -196,8 +196,8 @@ public partial class BooksAndListsModel : BasePageModel
                 {
                     if (TrySplitStr(Search, out SplitStrType result))
                     {
-                        qryBooks = qryBooks.Where(a => a.Authors.Length > 0 && a.Authors[0].AuthorName.CompareTo(result.span1) >= 0
-                        && a.Authors[0].AuthorName.Substring(0, result.span2.Length).CompareTo(result.span2) <= 0)
+                        qryBooks = qryBooks.Where(a => a.Authors.Length > 0 && a.Authors[0].AuthorName.CompareTo(result.Span1) >= 0
+                        && a.Authors[0].AuthorName.Substring(0, result.Span2.Length).CompareTo(result.Span2) <= 0)
                             .OrderBy(a => a.Authors[0].AuthorName).ThenBy(b => b.Title);
                     }
                     else
@@ -212,7 +212,7 @@ public partial class BooksAndListsModel : BasePageModel
                     if (TrySplitStr(Search, out SplitStrType result))
                     {
                         //Now see if they're dates
-                        if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
+                        if (DateTime.TryParse(result.Span1, out DateTime dt1) && DateTime.TryParse(result.Span2, out DateTime dt2))
                         {
                             if (dt1 > dt2)
                             {
@@ -251,7 +251,7 @@ public partial class BooksAndListsModel : BasePageModel
                     if (TrySplitStr(Search, out SplitStrType result))
                     {
                         //Now see if they're dates
-                        if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
+                        if (DateTime.TryParse(result.Span1, out DateTime dt1) && DateTime.TryParse(result.Span2, out DateTime dt2))
                         {
                             if (dt1 > dt2)
                             {
@@ -332,7 +332,7 @@ public partial class BooksAndListsModel : BasePageModel
                 else if (TrySplitStr(Search, out SplitStrType result))
                 {
                     //Now see if they're dates
-                    if (DateTime.TryParse(result.span1, out DateTime dt1) && DateTime.TryParse(result.span2, out DateTime dt2))
+                    if (DateTime.TryParse(result.Span1, out DateTime dt1) && DateTime.TryParse(result.Span2, out DateTime dt2))
                     {
                         if (dt1 > dt2)
                         {
@@ -348,7 +348,7 @@ public partial class BooksAndListsModel : BasePageModel
                     {
                         //Search by book title range
 
-                        qryBooks = qryBooks.Where(b => b.Title.CompareTo(result.span1) >= 0 && b.Title.Substring(0, result.span2.Length).CompareTo(result.span2) <= 0).OrderBy(b => b.Title);
+                        qryBooks = qryBooks.Where(b => b.Title.CompareTo(result.Span1) >= 0 && b.Title.Substring(0, result.Span2.Length).CompareTo(result.Span2) <= 0).OrderBy(b => b.Title);
                     }
                 }
                 else

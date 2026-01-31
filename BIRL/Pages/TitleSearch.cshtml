@@ -187,10 +187,10 @@
                                         for (int j = 0; j < Model.Items[i].ISBN?.Count(); j++)
                                         {
                                             <div>
-                                                @Model.Items[i].ISBN[j].type:<span class="link-span" title="Copy to Clipboard">@Model.Items[i].ISBN[j].isbn</span>
+                                                @Model.Items[i].ISBN[j].Type:<span class="link-span" title="Copy to Clipboard">@Model.Items[i].ISBN[j].Isbn</span>
                                             </div>
-                                            <input type="hidden" asp-for="Items[i].ISBN[j].type" value="@Model.Items[i].ISBN[j].type" />
-                                            <input type="hidden" asp-for="Items[i].ISBN[j].isbn" value="@Model.Items[i].ISBN[j].isbn" />
+                                            <input type="hidden" asp-for="Items[i].ISBN[j].Type" value="@Model.Items[i].ISBN[j].Type" />
+                                            <input type="hidden" asp-for="Items[i].ISBN[j].Isbn" value="@Model.Items[i].ISBN[j].Isbn" />
                                         }
                                     }
                                 </td>

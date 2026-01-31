@@ -73,8 +73,8 @@ public class TitleSearchModel : BasePageModel
                     Title_Desc_Sort => qryResults.OrderByDescending(i => i.Title, StringComparer.OrdinalIgnoreCase),
                     Author_Asc_Sort => qryResults.OrderBy(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
                     Author_Desc_Sort => qryResults.OrderByDescending(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
-                    ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN?[0].isbn),
-                    ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN?[0].isbn),
+                    ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN?[0].Isbn),
+                    ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN?[0].Isbn),
                     _ => qryResults
                 };
             }

@@ -202,9 +202,9 @@ public partial class AuthorsModel : BasePageModel
             }
             else if (TrySplitStr(Search, out SplitStrType span))
             {
-                result = qryAuthors.Where(a => a.Born.CompareTo(span.span1) >= 0 &&
-                a.Born.Substring(0, span.span2.Length)
-                .CompareTo(span.span2) <= 0).OrderBy(a => a.Born);
+                result = qryAuthors.Where(a => a.Born.CompareTo(span.Span1) >= 0 &&
+                a.Born.Substring(0, span.Span2.Length)
+                .CompareTo(span.Span2) <= 0).OrderBy(a => a.Born);
             }
             else
             {
@@ -224,9 +224,9 @@ public partial class AuthorsModel : BasePageModel
             }
             else if (TrySplitStr(Search, out SplitStrType span))
             {
-                result = qryAuthors.Where(a => a.Died.CompareTo(span.span1) >= 0 &&
-                a.Died.Substring(0, span.span2.Length)
-                .CompareTo(span.span2) <= 0).OrderBy(a => a.Died);
+                result = qryAuthors.Where(a => a.Died.CompareTo(span.Span1) >= 0 &&
+                a.Died.Substring(0, span.Span2.Length)
+                .CompareTo(span.Span2) <= 0).OrderBy(a => a.Died);
             }
             else
             {
@@ -242,9 +242,9 @@ public partial class AuthorsModel : BasePageModel
 
             if (TrySplitStr(Search, out SplitStrType span))
             {
-                result = qryAuthors.Where(a => a.AuthorName.CompareTo(span.span1) >= 0 &&
-                a.AuthorName.Substring(0, span.span2.Length)
-                .CompareTo(span.span2) <= 0).OrderBy(a => a.AuthorName);
+                result = qryAuthors.Where(a => a.AuthorName.CompareTo(span.Span1) >= 0 &&
+                a.AuthorName.Substring(0, span.Span2.Length)
+                .CompareTo(span.Span2) <= 0).OrderBy(a => a.AuthorName);
             }
             else
             {

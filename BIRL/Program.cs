@@ -130,9 +130,9 @@ else
     app.UseExceptionHandler("/Errors/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseStatusCodePagesWithReExecute("/Errors/{0}");
 
@@ -474,7 +474,7 @@ apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string Owne
     {
         options.Initialize(OwnerId);
 
-        options.BookFilter = FilterId == 0 || GroupId == 0 ? null : new(GroupId, FilterId);
+        options.BookFilter = (GroupId, FilterId) == (0, 0) ? null : new(GroupId, FilterId);
     }
     catch (Exception ex)
     {

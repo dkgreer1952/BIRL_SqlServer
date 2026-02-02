@@ -1,7 +1,17 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using NPOI.SS.Formula.Functions;
 using NPOI.XWPF.UserModel;
+using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+
+public enum NullType
+{
+    Any,
+    [Display(Name = "Is Null")]
+    IsNull,
+    [Display(Name = "Not Null")]
+    NotNull
+}
 
 namespace BIRL.Pages.Reports
 {
@@ -36,11 +46,14 @@ namespace BIRL.Pages.Reports
 
         public SelectList filterList { get; set; }
 
-        [BindProperty(SupportsGet = true)]
+        [BindProperty(SupportsGet = true), Display(Name = "List")]
         public int selectedList { get; set; }
 
-        [BindProperty(SupportsGet = true)]
-        public bool chkNulls { get; set; }
+        [BindProperty(SupportsGet = true), Display(Name = "Rank")]
+        public NullType rankList { get; set; }
+
+        [BindProperty(SupportsGet = true), Display(Name = "Qty")]
+        public NullType qtyList { get; set; }
 
         public BooksByListAndRankModelItem[] items;
         public async Task<IActionResult> OnGetAsync()
@@ -101,10 +114,19 @@ namespace BIRL.Pages.Reports
                 qryReport = qryReport.Where(l => l.ListId == selectedList);
             }
 
-            if (chkNulls)
+            qryReport = rankList switch
             {
-                qryReport = qryReport.Where(l => !l.Rank.HasValue);
-            }
+                NullType.IsNull => qryReport.Where(l => l.Rank == null),
+                NullType.NotNull => qryReport.Where(l => l.Rank != null),
+                _ => qryReport
+            };
+
+            qryReport = qtyList switch
+            {
+                NullType.IsNull => qryReport.Where(l => l.Qty == null),
+                NullType.NotNull => qryReport.Where(l => l.Qty != null),
+                _ => qryReport
+            };
 
             if (!string.IsNullOrEmpty(sortOrder))
             {

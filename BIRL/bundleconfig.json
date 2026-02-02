@@ -106,5 +106,11 @@
     "inputFiles": [
       "wwwroot/js/booksbylists.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/booksbylistandrank.min.js",
+    "inputFiles": [
+      "wwwroot/js/booksbylistandrank.js"
+    ]
   }
 ]

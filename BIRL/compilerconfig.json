@@ -34,5 +34,9 @@
   {
     "outputFile": "wwwroot/css/booklist_addedit.css",
     "inputFile": "wwwroot/css/booklist_addedit.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/booksbylistandrank.css",
+    "inputFile": "wwwroot/css/booksbylistandrank.scss"
   }
 ]

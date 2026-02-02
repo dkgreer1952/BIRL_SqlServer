@@ -42,6 +42,8 @@
 		<Content Remove="wwwroot\css\booklist_addedit.scss" />
 		<Content Remove="wwwroot\css\booksandlists.css" />
 		<Content Remove="wwwroot\css\booksandlists.scss" />
+		<Content Remove="wwwroot\css\booksbylistandrank.css" />
+		<Content Remove="wwwroot\css\booksbylistandrank.scss" />
 		<Content Remove="wwwroot\css\booksbylists.css" />
 		<Content Remove="wwwroot\css\booksbylists.scss" />
 		<Content Remove="wwwroot\css\books_addedit.css" />
@@ -63,6 +65,8 @@
 		<Content Remove="wwwroot\js\booklists_index.js.map" />
 		<Content Remove="wwwroot\js\booksandlists.js" />
 		<Content Remove="wwwroot\js\booksandlists.js.map" />
+		<Content Remove="wwwroot\js\booksbylistandrank.js" />
+		<Content Remove="wwwroot\js\booksbylistandrank.js.map" />
 		<Content Remove="wwwroot\js\booksbylists.js" />
 		<Content Remove="wwwroot\js\booksbylists.js.map" />
 		<Content Remove="wwwroot\js\books_addedit.js" />
@@ -136,6 +140,8 @@
 		<None Include="wwwroot\css\booklist_addedit.scss" />
 		<None Include="wwwroot\css\booksandlists.css" />
 		<None Include="wwwroot\css\booksandlists.scss" />
+		<None Include="wwwroot\css\booksbylistandrank.css" />
+		<None Include="wwwroot\css\booksbylistandrank.scss" />
 		<None Include="wwwroot\css\booksbylists.css" />
 		<None Include="wwwroot\css\booksbylists.scss" />
 		<None Include="wwwroot\css\books_addedit.css" />
@@ -157,6 +163,8 @@
 		<None Include="wwwroot\js\booklists_index.js.map" />
 		<None Include="wwwroot\js\booksandlists.js" />
 		<None Include="wwwroot\js\booksandlists.js.map" />
+		<None Include="wwwroot\js\booksbylistandrank.js" />
+		<None Include="wwwroot\js\booksbylistandrank.js.map" />
 		<None Include="wwwroot\js\booksbylists.js" />
 		<None Include="wwwroot\js\booksbylists.js.map" />
 		<None Include="wwwroot\js\books_addedit.js" />

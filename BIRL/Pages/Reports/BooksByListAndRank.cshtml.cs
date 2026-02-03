@@ -17,13 +17,13 @@ namespace BIRL.Pages.Reports
 {
     public class BooksByListAndRankModelItem
     {
-        public string ListName;
-        public int ListId;
-        public string ListDescription;
-        public int? Rank;
-        public int NumBooks;
-        public int? Qty;
-        public string OwnerId;
+        public string listName { get; set; }
+        public int listId { get; set; }
+        public string listDescription { get; set; }
+        public int? rank { get; set; }
+        public int numBooks { get; set; }
+        public int? qty { get; set; }
+        public string ownerId { get; set; }
     }
     public class BooksByListAndRankModel : BasePageModel
     {
@@ -56,11 +56,10 @@ namespace BIRL.Pages.Reports
         public NullType qtyList { get; set; }
 
         public BooksByListAndRankModelItem[] items;
-        public async Task<IActionResult> OnGetAsync()
-        {
-            filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner)).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
 
-            IQueryable<BooksByListAndRankModelItem> qryReport = from lists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
+        private IQueryable<BooksByListAndRankModelItem> GetQuery(string ownerId, BIRLContext _context)
+        {
+            IQueryable<BooksByListAndRankModelItem> qry = from lists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
                                                                 join listLinks in _context.BooksListsLinks
                                                                 on new { lists.OwnerId, lists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
                                                                 from link in linksGrp.DefaultIfEmpty()
@@ -79,14 +78,16 @@ namespace BIRL.Pages.Reports
                                                                 orderby theJoin.ListName, (grp2.Rank == null) descending, grp2.Rank
                                                                 select new BooksByListAndRankModelItem
                                                                 {
-                                                                    ListName = theJoin.ListName,
-                                                                    ListId = theJoin.ListId,
-                                                                    ListDescription = theJoin.Description,
-                                                                    Rank = grp2.Rank,
-                                                                    NumBooks = grp2.NumBooks,
-                                                                    Qty = theJoin.ListsQtys.FirstOrDefault(q => q.Rank == grp2.Rank).Qty,
-                                                                    OwnerId = grp2.OwnerId
+                                                                    listName = theJoin.ListName,
+                                                                    listId = theJoin.ListId,
+                                                                    listDescription = theJoin.Description,
+                                                                    rank = grp2.Rank,
+                                                                    numBooks = grp2.NumBooks,
+                                                                    qty = theJoin.ListsQtys.FirstOrDefault(q => q.Rank == grp2.Rank).Qty,
+                                                                    ownerId = grp2.OwnerId
                                                                 };
+
+            return qry;
             /*
             Generated SQL:
             SELECT [l0].[ListName], [l0].[ListId], [l0].[Description] AS [ListDescription], [s].[Rank], [s].[NumBooks], (
@@ -109,22 +110,29 @@ namespace BIRL.Pages.Reports
             END DESC, [s].[Rank]
             */
 
+        }
+        public async Task<IActionResult> OnGetAsync()
+        {
+            filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner)).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
+            
+            IQueryable<BooksByListAndRankModelItem> qryReport = GetQuery(DataOwner, _context);
+
             if (selectedList > 0)
             {
-                qryReport = qryReport.Where(l => l.ListId == selectedList);
+                qryReport = qryReport.Where(l => l.listId == selectedList);
             }
 
             qryReport = rankList switch
             {
-                NullType.IsNull => qryReport.Where(l => l.Rank == null),
-                NullType.NotNull => qryReport.Where(l => l.Rank != null),
+                NullType.IsNull => qryReport.Where(l => l.rank == null),
+                NullType.NotNull => qryReport.Where(l => l.rank != null),
                 _ => qryReport
             };
 
             qryReport = qtyList switch
             {
-                NullType.IsNull => qryReport.Where(l => l.Qty == null),
-                NullType.NotNull => qryReport.Where(l => l.Qty != null),
+                NullType.IsNull => qryReport.Where(l => l.qty == null),
+                NullType.NotNull => qryReport.Where(l => l.qty != null),
                 _ => qryReport
             };
 
@@ -138,12 +146,12 @@ namespace BIRL.Pages.Reports
 
                 qryReport = sortOrder switch
                 {
-                    List_Asc_Sort => qryReport.OrderBy(l => l.ListName).ThenByDescending(l => l.Rank == null).ThenBy(l => l.Rank),
-                    List_Desc_Sort => qryReport.OrderByDescending(l => l.ListName).ThenByDescending(l => l.Rank == null).ThenBy(l => l.Rank),
-                    Rank_Asc_Sort => qryReport.OrderBy(l => l.ListName).ThenByDescending(l => l.Rank == null).ThenBy(l => l.Rank),
-                    Rank_Desc_Sort => qryReport.OrderBy(l => l.ListName).ThenByDescending(l => l.Rank != null).ThenByDescending(l => l.Rank),
-                    NumBooks_Asc_Sort => qryReport.OrderBy(l => l.ListName).ThenBy(l => l.NumBooks),
-                    NumBooks_Desc_Sort => qryReport.OrderBy(l => l.ListName).ThenByDescending(l => l.NumBooks),
+                    List_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    List_Desc_Sort => qryReport.OrderByDescending(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    Rank_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    Rank_Desc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank != null).ThenByDescending(l => l.rank),
+                    NumBooks_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenBy(l => l.numBooks),
+                    NumBooks_Desc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.numBooks),
                     _ => null //Invalid sortOrder parameter
                 };
 
@@ -158,6 +166,33 @@ namespace BIRL.Pages.Reports
             items = await qryReport.AsNoTracking().ToArrayAsync();
 
             return Page();
+        }
+        public PartialViewResult OnPostReport(string ownerId, int listId, NullType rank, NullType qty, [FromServices] BIRLContext context)
+        {
+            IQueryable<BooksByListAndRankModelItem> qry = GetQuery(ownerId, context);
+
+            if (listId > 0)
+            {
+                qry = qry.Where(l => l.listId == listId);
+            }
+
+            qry = rank switch
+            {
+                NullType.IsNull => qry.Where(l => l.rank == null),
+                NullType.NotNull => qry.Where(l => l.rank != null),
+                _ => qry
+            };
+
+            qry = qty switch
+            {
+                NullType.IsNull => qry.Where(l => l.qty == null),
+                NullType.NotNull => qry.Where(l => l.qty != null),
+                _ => qry
+            };
+
+            var items = qry.AsNoTracking().ToArray();
+
+            return Partial("_BooksByListAndRankPartial", items);
         }
     }
 }

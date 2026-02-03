@@ -9,6 +9,7 @@ using BIRL;
 using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
+using BIRL.Pages.Reports;
 using IdentitySample.Logger;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
@@ -433,6 +434,48 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
     }
 
     return Results.Ok(Qtys);
+});
+
+//Called from booksbylistandrank.ts
+listGrp.MapGet("updatebooksandqtys/{OwnerId}/{ListId:min(1)?}", (string OwnerId, int? ListId, [FromServices] BIRLContext context) =>
+{
+    IQueryable<BooksByListAndRankModelItem> qry = from lists in context.Lists.Select(l => new { l.ListId, l.OwnerId })
+                                                  join listLinks in context.BooksListsLinks
+                                                  on new { lists.OwnerId, lists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
+                                                  from link in linksGrp.DefaultIfEmpty()
+                                                  select new { lists, link } into listGrp
+                                                  group listGrp by new { listGrp.lists.ListId, listGrp.link.Rank, listGrp.lists.OwnerId } into grp
+                                                  select new
+                                                  {
+                                                      grp.Key.ListId,
+                                                      grp.Key.Rank,
+                                                      NumBooks = grp.Count(g => g.link != null),
+                                                      grp.Key.OwnerId
+                                                  } into grp2
+                                                  join lists in context.Lists.Include(l => l.ListsQtys) on new { grp2.ListId, grp2.OwnerId } equals new { lists.ListId, lists.OwnerId } into grp3
+                                                  from theJoin in grp3
+                                                  where theJoin.OwnerId.Equals(OwnerId)
+                                                  orderby theJoin.ListName, (grp2.Rank == null) descending, grp2.Rank
+                                                  select new BooksByListAndRankModelItem
+                                                  {
+                                                      listName = theJoin.ListName,
+                                                      listId = theJoin.ListId,
+                                                      listDescription = theJoin.Description,
+                                                      rank = grp2.Rank,
+                                                      numBooks = grp2.NumBooks,
+                                                      qty = theJoin.ListsQtys.FirstOrDefault(q => q.Rank == grp2.Rank).Qty,
+                                                      ownerId = grp2.OwnerId
+                                                  };
+
+    if (ListId.HasValue)
+    {
+        qry = qry.Where(l => l.listId == ListId);
+    }
+
+    BooksByListAndRankModelItem[] results = qry.AsNoTracking().ToArray();
+
+    return Results.Ok(results);
+
 });
 
 //Called from Books/Index.cshtml to get name of genre

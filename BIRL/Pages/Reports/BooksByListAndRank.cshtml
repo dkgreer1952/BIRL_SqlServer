@@ -42,29 +42,8 @@
 </div>
 <div class="scroll-area">
     <partial name="_BasePagePartial" />
-    @{
-        var dBook = new Dictionary<string, string>
-        {
-        {"OwnerId", Model.DataOwner },
-        {"Listid", ""},
-        {"Rank", ""}
-        };
-    }
-
-    <table class="table table-sm table-striped the-table">
-        @foreach (var item in Model.items)
-        {
-            dBook["Listid"] = item.ListId.ToString();
-            dBook["Rank"] = item.Rank.HasValue ? item.Rank.ToString() : "0";
-            <tr>
-                <td data-bs-title="@item.ListDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.ListName</td>
-                <td>@item.Rank</td>
-                <td>
-                    <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.NumBooks</a>
-                </td>
-                <td>@item.Qty</td>
-            </tr>
-        }
+    <table id="theTbl" class="table table-sm table-striped the-table">
+        <partial name="_BooksByListAndRankPartial" for="@Model.items" />
     </table>
 </div>
 @section Scripts

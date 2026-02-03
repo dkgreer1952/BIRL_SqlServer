@@ -1,0 +1,23 @@
+﻿@model BooksByListAndRankModelItem[]
+@{
+    var dBook = new Dictionary<string, string>
+        {
+        {"OwnerId", "" },
+        {"Listid", ""},
+        {"Rank", ""}
+        };
+}
+@foreach (var item in Model)
+{
+    dBook["Owner"] = item.ownerId;
+    dBook["Listid"] = item.listId.ToString();
+    dBook["Rank"] = item.rank.HasValue ? item.rank.ToString() : "0";
+    <tr data-list-id="@item.listId">
+        <td data-bs-title="@item.listDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.listName</td>
+        <td>@item.rank</td>
+        <td>
+            <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.numBooks</a>
+        </td>
+        <td>@item.qty</td>
+    </tr>
+}

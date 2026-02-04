@@ -6,8 +6,8 @@ const
     selectedList = getElementById<HTMLSelectElement>('selectedList'),
     rankList = getElementById<HTMLSelectElement>('rankList'),
     qtyList = getElementById<HTMLSelectElement>('qtyList'),
-    reportUrl = '/Reports/BooksByListAndRank/',
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
+    reportUrl = '/Reports/BooksByListAndRank/';
+
 class BooksByListAndRankModelItem {
     listName: string
     listId: string
@@ -94,14 +94,9 @@ function BookUpdated(BookId: number, Owner: string) {
     const rank = +rankList.value
     const qty = +qtyList.value
 
-    let url = `?handler=Report&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
-    return fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": 'application/json',
-            "RequestVerificationToken": token
-        },
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
+    let url = `?handler=BookUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
+    return fetch(url)
+        .then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         theTable.innerHTML = html
         ActivateTooltips()

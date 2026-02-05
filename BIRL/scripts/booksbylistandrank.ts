@@ -6,8 +6,8 @@ const
     selectedList = getElementById<HTMLSelectElement>('selectedList'),
     rankList = getElementById<HTMLSelectElement>('rankList'),
     qtyList = getElementById<HTMLSelectElement>('qtyList'),
-    reportUrl = '/Reports/BooksByListAndRank/',
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value;
+    reportUrl = '/Reports/BooksByListAndRank/';
+
 class BooksByListAndRankModelItem {
     listName: string
     listId: string
@@ -32,7 +32,7 @@ function Initialize() {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value; break;
-            case dataItems.Book: BookUpdated(birlMsg.id, birlMsg.owner); break;
+            case dataItems.Book: BookUpdated(birlMsg.owner); break;
             case dataItems.Booklist: ListUpdated(birlMsg.id, birlMsg.owner); break;
             default:
         }
@@ -61,7 +61,7 @@ else {
 }
 function ListUpdated(ListId: number, Owner: string) {
     //Fetch new row data for all rows with this ListId...
-    const url = `/api/lists/updatebooksandqtys/${Owner}/${ListId}`
+    const url = `/api/lists/updatelistqtys/${Owner}/${ListId}`
     fetch(url, {
         method: 'get',
     }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
@@ -75,7 +75,6 @@ function ListUpdated(ListId: number, Owner: string) {
             if (row.cells[1].textContent.length > 0) {
                 const newVals = results.find((item) => item.rank == +row.cells[1].textContent);
                 if (newVals != null) {
-                    row.cells[2].textContent = newVals.numBooks.toString();
                     row.cells[3].textContent = newVals.qty?.toString();
                 }
             }
@@ -85,23 +84,20 @@ function ListUpdated(ListId: number, Owner: string) {
         alert(error)
     });
 }
-function BookUpdated(BookId: number, Owner: string) {
-    //Refresh the entire table
+function BookUpdated(Owner: string) {
+    //Any book add, update, or delete could affect multiple rows...
+    //...so re-draw the entire table (Not the same as a page reload. Scroll position remains intact)
 
     const theTable = getElementById<HTMLTableElement>('theTbl');
 
+    //Gather and pass current filter values
     const listId = +selectedList.value;
     const rank = +rankList.value
     const qty = +qtyList.value
 
-    let url = `?handler=Report&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
-    return fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": 'application/json',
-            "RequestVerificationToken": token
-        },
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
+    let url = `?handler=BookUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
+    return fetch(url)
+        .then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         theTable.innerHTML = html
         ActivateTooltips()

@@ -32,7 +32,7 @@ function Initialize() {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value; break;
-            case dataItems.Book: BookUpdated(birlMsg.id, birlMsg.owner); break;
+            case dataItems.Book: BookUpdated(birlMsg.owner); break;
             case dataItems.Booklist: ListUpdated(birlMsg.id, birlMsg.owner); break;
             default:
         }
@@ -61,7 +61,7 @@ else {
 }
 function ListUpdated(ListId: number, Owner: string) {
     //Fetch new row data for all rows with this ListId...
-    const url = `/api/lists/updatebooksandqtys/${Owner}/${ListId}`
+    const url = `/api/lists/updatelistqtys/${Owner}/${ListId}`
     fetch(url, {
         method: 'get',
     }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
@@ -75,7 +75,6 @@ function ListUpdated(ListId: number, Owner: string) {
             if (row.cells[1].textContent.length > 0) {
                 const newVals = results.find((item) => item.rank == +row.cells[1].textContent);
                 if (newVals != null) {
-                    row.cells[2].textContent = newVals.numBooks.toString();
                     row.cells[3].textContent = newVals.qty?.toString();
                 }
             }
@@ -85,11 +84,13 @@ function ListUpdated(ListId: number, Owner: string) {
         alert(error)
     });
 }
-function BookUpdated(BookId: number, Owner: string) {
-    //Refresh the entire table
+function BookUpdated(Owner: string) {
+    //Any book add, update, or delete could affect multiple rows...
+    //...so re-draw the entire table (Not the same as a page reload. Scroll position remains intact)
 
     const theTable = getElementById<HTMLTableElement>('theTbl');
 
+    //Gather and pass current filter values
     const listId = +selectedList.value;
     const rank = +rankList.value
     const qty = +qtyList.value

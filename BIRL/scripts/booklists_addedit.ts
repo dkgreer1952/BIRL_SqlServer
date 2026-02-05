@@ -90,18 +90,10 @@ function add_update_qtys() {
 
                 const newRow = document.createElement('tr');
 
-                const cell1 = document.createElement('td');
-                cell1.innerHTML = `<button type="button" title="Edit" data-list-id="${listId.toString()}">${rankEl.value}</button>`
-
-                const cell2 = document.createElement('td');
-                cell2.textContent = qtyEl.value;
-
-                const cell3 = document.createElement('td');
-                cell3.innerHTML = `<button type="button" class="btn btn-trash" aria-label="Delete" title="Delete"><svg class="icon"><use href="#trash"></use></svg></button>`
-
-                newRow.appendChild(cell1);
-                newRow.appendChild(cell2);
-                newRow.appendChild(cell3);
+                newRow.innerHTML =
+                    `<td><button type="button" title="Edit" data-list-id="${listId.toString()}">${rankEl.value}</button></td>` +
+                    `<td>${qtyEl.value}</td>` +
+                    '<td><button type="button" class="btn btn-trash" aria-label="Delete" title="Delete"><svg class="icon"><use href="#trash"></use></svg></button></td>'
 
                 tblQtysBody.appendChild(newRow); //Bring the new row into the DOM
 

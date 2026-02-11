@@ -24,9 +24,9 @@ function Initialize() {
         location.href = buildUrl();
     }
     document.getElementById('tblAuthors').onclick = (evt) => {
-        const btn = evt.target as HTMLElement;
+        const btn = (evt.target as HTMLElement).closest('button.btn-wiki') as HTMLButtonElement;
 
-        if (btn.classList.contains('btn-wiki')) {
+        if (btn != null) {
             WikiName(btn.nextElementSibling.textContent);
         }
     }

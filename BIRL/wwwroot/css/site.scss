@@ -337,7 +337,10 @@ html {
 body {
     padding-top: 60px;
     padding-bottom: 20px;
-    --bs-body-font-family: Verdana, var(--bs-font-sans-serif);
+}
+
+main {
+    font-family: Verdana, var(--bs-font-sans-serif);
 }
 
 hr {

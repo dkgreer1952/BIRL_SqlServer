@@ -80,6 +80,19 @@
     }
 }
 
+#header {
+    div:nth-child(1), div:nth-child(3) {
+        width: 25%;
+    }
+
+    div:nth-child(2) {
+        width: 50%;
+    }
+
+    div:nth-child(3) {
+        text-align: right;
+    }
+}
 
 [data-bs-theme]:not([data-bs-theme=dark]) .old-list {
     background-color: lightyellow;

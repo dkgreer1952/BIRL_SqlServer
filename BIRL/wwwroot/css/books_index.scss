@@ -202,9 +202,8 @@ thead th {
 }
 
 .filter-description {
+    margin-bottom: 0; //Override Bootstrap margin
     width: 100%;
-    font-size: 1.3rem;
-    font-weight: 600;
     text-align: center;
     overflow: hidden;
     text-overflow: ellipsis;

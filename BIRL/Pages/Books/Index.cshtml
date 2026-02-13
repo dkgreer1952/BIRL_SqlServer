@@ -30,20 +30,20 @@
                 <a asp-page="/Authors/Add" target="_blank" class="btn btn-outline-primary btn-sm rounded"><i class="fa-solid fa-user-plus"></i><span class="hide-md ms-1">Add Author</span></a>
                 <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" aria-controls="filterMenu" title="Select filter"><i class="fa-solid fa-filter"></i></button>
             </div>
-            <div class="filter-description">
+            <h5 class="filter-description">
                 @if (!string.IsNullOrEmpty(Model.FilterDescription))
                 {
-                    <span>@Model.FilterDescription</span>
+                    @Model.FilterDescription
                 }
                 else
                 {
                     string filter = string.IsNullOrEmpty(@Model.CurrentFilter.GroupName) ?
                     @Model.CurrentFilter.FilterName : $"{Model.CurrentFilter.GroupName}/{Model.CurrentFilter.FilterName}";
-                    <span>@filter</span>
+                    @filter
                 }
-            </div>
+            </h5>
             <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded px-2" role="button" title="Show SQL">@Model.NumBooks</span>
-            <div class="hide-sm input-group input-group-sm flex-nowrap px-2" style="width:40%;">
+            <div class="hide-sm input-group input-group-sm flex-nowrap px-2" >
                 @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                 <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />
                 <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">

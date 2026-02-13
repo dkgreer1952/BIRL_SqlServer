@@ -314,21 +314,18 @@ nav.navbar {
 
 html {
     font-size: 12px;
-    position: relative;
-    min-height: 100%;
 }
 
 @include media-breakpoint-up(md) {
     html {
         font-size: 14px;
-        position: relative;
-        min-height: 100%;
-    }
-
-    form {
-        font-size: 12px;
     }
 }
+
+textarea.form-control-sm {
+    font-size: 1.05rem;
+}
+
 //Override bootstrap padding
 .container-fluid {
     --bs-gutter-x: 0;

@@ -42,7 +42,7 @@
                     @filter
                 }
             </h5>
-            <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded px-2" role="button" title="Show SQL">@Model.NumBooks</span>
+            <span id="btnSql" data-sqlinfo="@Model.SqlAndParams" class="badge text-bg-info rounded px-2 hide-md" role="button" title="Show SQL">@Model.NumBooks</span>
             <div class="hide-sm input-group input-group-sm flex-nowrap px-2" >
                 @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                 <input type="search" asp-for="Search" data-searchin="@Model.SearchIn" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />

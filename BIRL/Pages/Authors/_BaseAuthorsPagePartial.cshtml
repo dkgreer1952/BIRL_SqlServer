@@ -78,7 +78,7 @@
                 if (Model.DescriptionChanged)
                 {
                     <div class="form-floating mt-2">
-                        <textarea asp-for="OriginalDescription" readonly="readonly" style="height:200px; " class="@elementclass"></textarea>
+                        <textarea asp-for="OriginalDescription" readonly="readonly" style="height:20rem; " class="form-control form-control rounded"></textarea>
                         <label asp-for="OriginalDescription"></label>
                     </div>
                 }
@@ -98,7 +98,7 @@
             }
         }
         <div class="form-floating">
-            <textarea asp-for="Author.Description" tabindex="4" style="height:200px;" class="@elementclass"></textarea>
+            <textarea asp-for="Author.Description" tabindex="4" style="height:20rem;" class="form-control form-control rounded"></textarea>
             <label asp-for="Author.Description"></label>
         </div>
         <span asp-validation-for="Author.Description"></span>

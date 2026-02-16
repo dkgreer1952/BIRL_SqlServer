@@ -4,79 +4,19 @@
     ViewData["Title"] = "BIRL";
 }
 @section styles {
-    <style>
-
-        .the-table {
-            --table-width: 1110px; /* Sum of column widths*/
-            --table-height: 500px;
-            max-width: var(--table-width);
-            width: 100%;
-            height: var(--table-height);
-            margin-left: auto;
-            margin-right: auto;
-            border-collapse: collapse;
-            border: 1px solid;
-        }
-
-        .fixed_headers {
-            margin-top: 10px;
-            width: 100%;
-            max-width: var(--table-width);
-            table-layout: fixed;
-            overflow: scroll;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-            .fixed_headers thead tr {
-                display: block;
-                max-width: var(--table-width);
-                border-bottom: solid 2px;
-            }
-
-            .fixed_headers tbody {
-                display: block;
-                overflow: auto;
-                height: var(--table-height);
-                width: 100%;
-                vertical-align: text-top;
-            }
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 50px;
-            }
-
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 110px;
-            }
-
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 420px;
-            }
-
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                width: 420px;
-            }
-
-            .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
-                width: 110px;
-            }
-
-            .fixed_headers td {
-                vertical-align: top;
-            }
-
-    </style>
-
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/main_index.css" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/main_index.min.css" asp-append-version="true" />
+    </environment>
 }
 
 <partial name="_BasePagePartial" />
 <div class="text-center">
-    <h1 class="text-primary text-shadow">Book Inventory and Reading List</h1>
+    <h1 id="appTitle" class="text-shadow"><span>B</span>ook <span>I</span>nventory and <span>R</span>eading <span>L</span>ist</h1>
     <h4 class="text-info">Environment: @Model.Environment</h4>
     <h4 class="text-info">Version: @Model.Version</h4>
-    @*<p>Learn about <a href="https://docs.microsoft.com/aspnet/core" target="_blank">building Web apps with ASP.NET Core</a>.</p>*@
 </div>
 <div>
     <h3 class="text-center text-primary">Database Statistics</h3>
@@ -179,33 +119,10 @@
 <footer class="text-body-secondary px-2 text-pre-line d-print-none"><hr />@footer</footer>
 
 @section Scripts {
-    <script type="module">
-        import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, setCookie } from 'globals'
-        const bcDataChanged = new BroadcastChannel(broadcastChannel);
-        const bcConfigChanged = new BroadcastChannel(configChannel);
-
-        const select = document.getElementById('DataOwner')
-        if(select != null) {
-            select.onchange = () =>  {
-                setCookie(select.dataset.cookieName, select.value, select.dataset.cookieExp);
-                bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
-                location.reload();
-            }
-        }
-
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch(data.item) {
-                case dataItems.DataOwner: location.reload(); break; //in case another instance of this page changes the DataOwner
-            }
-        }
-
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
-
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/main_index.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/main_index.min.js" asp-append-version="true"></script>
+    </environment>
 }

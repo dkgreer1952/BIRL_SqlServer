@@ -52,6 +52,8 @@
 		<Content Remove="wwwroot\css\books_index.scss" />
 		<Content Remove="wwwroot\css\genres_index.css" />
 		<Content Remove="wwwroot\css\genres_index.scss" />
+		<Content Remove="wwwroot\css\main_index.css" />
+		<Content Remove="wwwroot\css\main_index.scss" />
 		<Content Remove="wwwroot\css\site.css" />
 		<Content Remove="wwwroot\css\site.scss" />
 		<Content Remove="wwwroot\js\add_edit.js" />
@@ -80,6 +82,8 @@
 		<Content Remove="wwwroot\js\genres_index.js.map" />
 		<Content Remove="wwwroot\js\globals.js" />
 		<Content Remove="wwwroot\js\log_edit.js" />
+		<Content Remove="wwwroot\js\main_index.js" />
+		<Content Remove="wwwroot\js\main_index.js.map" />
 		<Content Remove="wwwroot\js\options.js" />
 		<Content Remove="wwwroot\js\options.js.map" />
 		<Content Remove="wwwroot\js\send_confirm.js" />
@@ -150,6 +154,8 @@
 		<None Include="wwwroot\css\books_index.scss" />
 		<None Include="wwwroot\css\genres_index.css" />
 		<None Include="wwwroot\css\genres_index.scss" />
+		<None Include="wwwroot\css\main_index.css" />
+		<None Include="wwwroot\css\main_index.scss" />
 		<None Include="wwwroot\css\site.css" />
 		<None Include="wwwroot\css\site.scss" />
 		<None Include="wwwroot\js\add_edit.js" />
@@ -178,6 +184,8 @@
 		<None Include="wwwroot\js\genres_index.js.map" />
 		<None Include="wwwroot\js\globals.js" />
 		<None Include="wwwroot\js\log_edit.js" />
+		<None Include="wwwroot\js\main_index.js" />
+		<None Include="wwwroot\js\main_index.js.map" />
 		<None Include="wwwroot\js\options.js" />
 		<None Include="wwwroot\js\options.js.map" />
 		<None Include="wwwroot\js\send_confirm.js" />

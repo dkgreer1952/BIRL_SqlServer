@@ -38,5 +38,9 @@
   {
     "outputFile": "wwwroot/css/booksbylistandrank.css",
     "inputFile": "wwwroot/css/booksbylistandrank.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/main_index.css",
+    "inputFile": "wwwroot/css/main_index.scss"
   }
 ]

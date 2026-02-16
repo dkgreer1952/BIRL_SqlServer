@@ -24,11 +24,11 @@ function Initialize() {
     //Allow the initial full title to be displayed for 3 seconds,
     //then fade it out, replace it with the acronym, and fade back in
     setTimeout(function () {
-        appTitle.classList.add('fade-out');
+        appTitle.style.opacity = '0';
 
         appTitle.addEventListener('transitionend', function swapTitle() {
             appTitle.textContent = 'BIRL';
-            appTitle.classList.remove('fade-out');
+            appTitle.style.opacity = '1';
             appTitle.removeEventListener('transitionend', swapTitle);
         });
     }, 3000);

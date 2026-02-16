@@ -18,15 +18,14 @@
     overflow: scroll;
     margin-left: auto;
     margin-right: auto;
-}
 
-    .fixed_headers thead tr {
+    tr {
         display: block;
         max-width: var(--table-width);
         border-bottom: solid 2px;
     }
 
-    .fixed_headers tbody {
+    tbody {
         display: block;
         overflow: auto;
         height: var(--table-height);
@@ -35,41 +34,41 @@
     }
 
     /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-    .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
+    td:nth-child(1), th:nth-child(1) {
         width: 50px;
     }
 
-    .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
+    td:nth-child(2), th:nth-child(2) {
         width: 110px;
     }
 
-    .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
+    td:nth-child(3), th:nth-child(3) {
         width: 420px;
     }
 
-    .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
+    td:nth-child(4), th:nth-child(4) {
         width: 420px;
     }
 
-    .fixed_headers td:nth-child(5), .fixed_headers th:nth-child(5) {
+    td:nth-child(5), th:nth-child(5) {
         width: 110px;
     }
 
-    .fixed_headers td {
+    td {
         vertical-align: top;
     }
+}
+
+
 
 #appTitle {
     color: var(--bs-primary);
     white-space: nowrap;
     transition: opacity 0.6s ease-in-out; /* Smooth transition */
     opacity: 1;
-}
 
-    #appTitle span {
+    span {
         color: var(--bs-info);
     }
+}
 
-    #appTitle.fade-out {
-        opacity: 0;
-    }

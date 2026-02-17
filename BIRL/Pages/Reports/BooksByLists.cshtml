@@ -13,18 +13,16 @@
     </environment>
 }
 <div class="fixed-headers">
-    <div class="row mx-auto mb-1 mt-1" style="width: 100%; max-width: 65em;">
+    <div class="row">
         <div class="col-md">
-            <h3 class="text-center text-primary">Books By Lists Report</h3>
-            <div class="text-center">
-                <span class="badge text-bg-info rounded-pill">@Model.numBooks Books </span>
-            </div>
+            <h3 class="title">Books By Lists Report</h3>
         </div>
         <div class="col-md">
             <form method="post" id="theForm">
                 <button hidden disabled type=submit>Disable Enter to submit</button>
                 <input type="hidden" asp-for="sortOrder" />
                 <div class="d-flex align-items-center justify-content-center">
+                    <span class="badge text-bg-info rounded-pill me-2 hide-md">@Model.numBooks Books </span>
                     <label asp-for="HaveType"></label>
                     <select asp-for="HaveType" asp-items="Html.GetEnumSelectList<HaveReadType>()" class="form-select form-select-sm ms-1 me-1" aria-label="Have" style="width:6em;">
                     </select>

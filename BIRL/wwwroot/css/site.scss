@@ -15,7 +15,7 @@
 $toggler-border: solid 1px var(--bs-border-color);
 
 [data-bs-theme=light] {
-    $background-color: var(--bs-primary-bg-subtle);
+    --birl-bg: var(--bs-primary-bg-subtle);
     --bs-border-color: var(--bs-primary-border-subtle);
 
     .navbar {
@@ -63,11 +63,11 @@ $toggler-border: solid 1px var(--bs-border-color);
     }
 
     .table {
-        --bs-table-bg: #{$background-color};
+        --bs-table-bg: var(--birl-bg);
     }
 
     .modal {
-        --bs-modal-bg: #{$background-color};
+        --bs-modal-bg: var(--birl-bg);
     }
 
     .searchButton {
@@ -86,7 +86,7 @@ $toggler-border: solid 1px var(--bs-border-color);
 
 
     .fixed-headers {
-        background: $background-color;
+        background: var(--birl-bg);
     }
 
     .tooltip {
@@ -97,14 +97,13 @@ $toggler-border: solid 1px var(--bs-border-color);
         --bs-popover-header-bg: var(--bs-primary);
         --bs-popover-bg: var(--bs-primary);
     }
-
     // Override browser auto-fill colors
     input:-webkit-autofill {
         -webkit-box-shadow: 0 0 0 50px var(--bs-body-bg) inset;
     }
 
     body {
-        background-color: $background-color;
+        background-color: var(--birl-bg);
     }
 
     tbody::-webkit-resizer {
@@ -113,6 +112,7 @@ $toggler-border: solid 1px var(--bs-border-color);
 }
 
 [data-bs-theme=dark] {
+    --birl-bg: var(--bs-body-bg);
 
     .navbar {
         background-color: var(--bs-dark-bg-subtle);

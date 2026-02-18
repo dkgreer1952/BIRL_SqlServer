@@ -29,6 +29,7 @@ const
     assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists'),
     assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres'),
 
+    listsContainer = getElementById<HTMLDivElement>('listsContainer'),
     tblLists = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
     tblGenres = getElementById<HTMLTableElement>('tblGenres'),
     tblAuthors = getElementById<HTMLTableElement>('tblAuthors'),
@@ -178,11 +179,13 @@ function setAssignedListsHeight(changed?: boolean) {
             if (!changed || tblLists.offsetHeight < minHeight) {
                 tblLists.style.height = `${minHeight}px`
             }
-            tblLists.style.resize = 'vertical'
+            listsContainer.style.height = tblLists.style.height + rowHeight; //Add header row height
+            listsContainer.style.resize = 'vertical'
         }
         else {
             tblLists.style.height = `${(tblLists.rows.length * rowHeight) + 3}px`
-            tblLists.style.resize = 'none'
+            listsContainer.style.height = tblLists.style.height + rowHeight;
+            listsContainer.style.resize = 'none'
         }
     }
 }

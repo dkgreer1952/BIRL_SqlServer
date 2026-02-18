@@ -1,5 +1,4 @@
-﻿@using BIRL.Pages.Books
-@model BaseBooksPageModel
+﻿@model BaseBooksPageModel
 @{
     const string elementclass = "form-control form-control-sm rounded";
     const string labelclass = "form-label col-form-label-sm";
@@ -46,7 +45,7 @@
         <div class="scroll">
             <div class="row">
                 <partial name="_BasePagePartial" />
-                <div class="col-md border-thin">
+                <div class="col-lg border-thin">
                     <div class="m-2">
                         <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover"></div>
                         <div class="d-flex align-items-center justify-content-start">
@@ -146,8 +145,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md border-thin">
-                    <div class="border-thin m-2 mx-auto" style="width: 100%; max-width: 700px;">
+                <div class="col-lg border-thin">
+                    <div class="border-thin assignments">
                         <table cellpadding="5" class="book-info">
                             <tr>
                                 <th>Assigned Authors</th>
@@ -191,19 +190,21 @@
                             </tr>
                             <tr>
                                 <td class="assigned">
-                                    <table id="tblBookList" class="w-100">
-                                        <thead>
-                                            <tr>
-                                                <th><button id="listname" type="button">Name</button></th>
-                                                <th>Rank</th>
-                                                <th><button id="listdate" type="button">Date</button></th>
-                                                <th></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <partial name="_AssignedListsPartial" for="AssignedLists" />
-                                        </tbody>
-                                    </table>
+                                    <div id="listsContainer">
+                                        <table id="tblBookList">
+                                            <thead>
+                                                <tr>
+                                                    <th><button id="listname" type="button">Name</button></th>
+                                                    <th>Rank</th>
+                                                    <th><button id="listdate" type="button">Date</button></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <partial name="_AssignedListsPartial" for="AssignedLists" />
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </td>
                                 <td class="unassigned">
                                     <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="16" aria-label="Filter Lists" />

@@ -22,6 +22,12 @@
     z-index: 6; /*Overlay the navbar*/
 }
 
+.assignments {
+    width: 100%;
+    max-width: 650px;
+    margin: 5px auto 5px auto;
+}
+
 td.assigned {
     width: 60%;
     vertical-align: top;
@@ -32,24 +38,36 @@ td.unassigned {
     overflow: hidden;
 }
 
-#tblAuthors, #tblGenres {
-    width: 92.5%;
+#tblAuthors, #tblBookList, #tblGenres {
+    width: 95%;
+
+    tr {
+        td:last-child { //Delete buttons
+            text-align: right;
+        }
+    }
+}
+
+#listsContainer {
+    overflow-y: auto;
 }
 
 #tblBookList {
-    width: 100%;
     table-layout: fixed;
-    overflow: scroll;
 
-    thead tr {
-        display: block;
-        border-bottom: solid var(--bs-border-color) 2px;
-        width: 92%;
+    thead {
+        position: sticky;
+        top: 0;
+        background: var(--birl-bg);
+
+        tr {
+            display: block;
+            border-bottom: solid var(--bs-border-color) 2px;
+        }
     }
 
     tbody {
         display: block;
-        overflow: auto;
         vertical-align: text-top;
     }
 
@@ -58,7 +76,7 @@ td.unassigned {
     }
 
     td:nth-child(2), th:nth-child(2) {
-        width: 7em;
+        min-width: 5em;
         text-align: center;
     }
 

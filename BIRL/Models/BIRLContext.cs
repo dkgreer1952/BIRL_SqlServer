@@ -30,6 +30,7 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<ListsQty> ListsQtys { get; set; }
     public virtual DbSet<Sort> Sort { get; set; }
     public virtual DbSet<Options> Options { get; set; }
+    public virtual DbSet<BirlBooksByListAndRank> BirlBooksByListAndRank { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -445,6 +446,25 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.ModDate)
                 .HasColumnType("datetime")
                 .HasDefaultValueSql("(getdate())");
+        });
+
+        modelBuilder.Entity<BirlBooksByListAndRank>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("BIRL_BooksByListAndRank");
+
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.ListName)
+                .IsRequired()
+                .HasMaxLength(10)
+                .IsUnicode(false);
+            entity.Property(e => e.OwnerId)
+                .IsRequired()
+                .HasMaxLength(256);
+            entity.Property(e => e.Rank).HasColumnName("rank");
         });
 
         OnModelCreatingPartial(modelBuilder);

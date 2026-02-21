@@ -42,30 +42,27 @@ td.unassigned {
 
 #tblAuthors, #tblBookList, #tblGenres {
     width: 98%;
-
     //The delete button columns
     td, th {
         &:last-child {
             width: 2em;
             text-align: right;
+            padding-right: 5px;
         }
     }
 }
 
-#listsContainer {
-    overflow-y: auto;
-}
 
 #tblBookList {
     table-layout: fixed;
 
     thead {
-        position: sticky;
         top: 0;
         background: var(--birl-bg);
 
         tr {
             display: block;
+            width: 93%;
 
             th {
                 border-bottom: solid var(--bs-border-color) 2px;
@@ -75,15 +72,17 @@ td.unassigned {
 
     tbody {
         display: block;
+        overflow-y: auto;
         vertical-align: text-top;
     }
 
     td:nth-child(1), th:nth-child(1) {
-        width: 10em;
+        width: 39%;
     }
 
     td:nth-child(2), th:nth-child(2) {
         text-align: center;
+        width: 18%;
     }
 
         th:nth-child(2) span {
@@ -109,7 +108,7 @@ td.unassigned {
 
     td:nth-child(3), th:nth-child(3) {
         text-align: center;
-        width: 10em;
+        width: 38%;
     }
 
     @include media-breakpoint-down(sm) {

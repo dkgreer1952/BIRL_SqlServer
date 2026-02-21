@@ -190,21 +190,19 @@
                             </tr>
                             <tr>
                                 <td class="assigned">
-                                    <div id="listsContainer">
-                                        <table id="tblBookList">
-                                            <thead>
-                                                <tr>
-                                                    <th><button id="listname" type="button">Name</button></th>
-                                                    <th><span>Rank</span></th>
-                                                    <th><button id="listdate" type="button">Date</button></th>
-                                                    <th></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <partial name="_AssignedListsPartial" for="AssignedLists" />
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                    <table id="tblBookList">
+                                        <thead>
+                                            <tr>
+                                                <th><button id="listname" type="button">Name</button></th>
+                                                <th><span>Rank</span></th>
+                                                <th><button id="listdate" type="button">Date</button></th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <partial name="_AssignedListsPartial" for="AssignedLists" />
+                                        </tbody>
+                                    </table>
                                 </td>
                                 <td class="unassigned">
                                     <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="16" aria-label="Filter Lists" />

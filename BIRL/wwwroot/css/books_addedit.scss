@@ -55,6 +55,9 @@ td.unassigned {
 
 #tblBookList {
     table-layout: fixed;
+    //td, th {
+    //    border: solid 1px;
+    //}
 
     thead {
         top: 0;
@@ -76,24 +79,32 @@ td.unassigned {
         vertical-align: text-top;
     }
 
-    td:nth-child(1), th:nth-child(1) {
-        width: 39%;
+    td:nth-child(1) {
+        width: 40%;
     }
 
-    td:nth-child(2), th:nth-child(2) {
+    th:nth-child(1) {
+        width: 43%;
+    }
+
+    td:nth-child(2) {
         text-align: center;
         width: 18%;
     }
 
+    th:nth-child(2) {
+        text-align: center;
+    }
+
         th:nth-child(2) span {
-            width: 4em;
+            width: 4.5em;
             display: inline-block;
         }
 
-        td:nth-child(2) input {
-            display: inline-block;
-            width: 5em;
-        }
+    td:nth-child(2) input {
+        display: inline-block;
+        width: 5em;
+    }
 
     th:nth-child(1) button, th:nth-child(3) button {
         font-weight: inherit;

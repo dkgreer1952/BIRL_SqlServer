@@ -13,7 +13,7 @@
                 dAuthor["OwnerId"] = Model[a].OwnerId;
                 string deleteLabel = "Unassign " + Model[a].Name;
             }
-            <td style="width:86%;">
+            <td>
                 <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].Name</a>
             </td>
             <td><button type="button" data-authorid="@Model[a].Id" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel"><svg class="icon"><use href="#trash"></use></svg></button></td>

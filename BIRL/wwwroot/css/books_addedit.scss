@@ -43,12 +43,10 @@ td.unassigned {
 #tblAuthors, #tblBookList, #tblGenres {
     width: 98%;
 
-    //td, th {
-    //    border: solid 1px;
-    //}
-
-    tr {
-        td:last-child { //Delete buttons
+    //The delete button columns
+    td, th {
+        &:last-child {
+            width: 2em;
             text-align: right;
         }
     }
@@ -85,9 +83,13 @@ td.unassigned {
     }
 
     td:nth-child(2), th:nth-child(2) {
-        min-width: 5em;
         text-align: center;
     }
+
+        th:nth-child(2) span {
+            width: 4em;
+            display: inline-block;
+        }
 
         td:nth-child(2) input {
             display: inline-block;
@@ -114,10 +116,6 @@ td.unassigned {
         td:nth-child(3) {
             font-size: smaller;
         }
-    }
-
-    td:nth-child(4), th:nth-child(4) {
-        width: 3em;
     }
 
     tr:last-child td {

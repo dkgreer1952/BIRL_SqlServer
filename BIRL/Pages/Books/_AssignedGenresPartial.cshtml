@@ -5,7 +5,7 @@
     {
         string deleteLabel = "Unassign " + Model[i].GenreName;
         <tr>
-            <td style="width:86%;">
+            <td>
                 @Model[i].GenreName
             </td>
             <td><button type="button" data-genreid="@Model[i].GenreId" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre"><svg class="icon"><use href="#trash"></use></svg></button></td>

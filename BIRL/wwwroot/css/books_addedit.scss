@@ -40,7 +40,7 @@ td.unassigned {
     overflow: hidden;
 }
 
-#tblAuthors, #tblBookList, #tblGenres {
+#tblAuthors, #listsContainer, #tblGenres {
     width: 98%;
     //The delete button columns
     td, th {
@@ -52,20 +52,25 @@ td.unassigned {
     }
 }
 
+#listsContainer {
+    overflow-y: auto;
+}
 
 #tblBookList {
     table-layout: fixed;
+    width: 100%;
+
     //td, th {
     //    border: solid 1px;
     //}
 
     thead {
+        position: sticky;
         top: 0;
         background: var(--birl-bg);
 
         tr {
             display: block;
-            width: 93%;
 
             th {
                 border-bottom: solid var(--bs-border-color) 2px;
@@ -79,32 +84,24 @@ td.unassigned {
         vertical-align: text-top;
     }
 
-    td:nth-child(1) {
+    td:nth-child(1), th:nth-child(1) {
         width: 40%;
     }
 
-    th:nth-child(1) {
-        width: 43%;
-    }
-
-    td:nth-child(2) {
-        text-align: center;
-        width: 18%;
-    }
-
-    th:nth-child(2) {
+    td:nth-child(2), th:nth-child(2) {
         text-align: center;
     }
 
         th:nth-child(2) span {
             width: 4.5em;
             display: inline-block;
+            color: ButtonText;
         }
 
-    td:nth-child(2) input {
-        display: inline-block;
-        width: 5em;
-    }
+        td:nth-child(2) input {
+            display: inline-block;
+            width: 5em;
+        }
 
     th:nth-child(1) button, th:nth-child(3) button {
         font-weight: inherit;
@@ -119,7 +116,7 @@ td.unassigned {
 
     td:nth-child(3), th:nth-child(3) {
         text-align: center;
-        width: 38%;
+        width: 40%;
     }
 
     @include media-breakpoint-down(sm) {

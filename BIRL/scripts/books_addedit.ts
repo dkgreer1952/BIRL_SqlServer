@@ -30,7 +30,7 @@ const
     assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres'),
 
     listsContainer = getElementById<HTMLDivElement>('listsContainer'),
-    tblListsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
+    tblLists = getElementById<HTMLTableElement>('tblBookList'),
     tblGenres = getElementById<HTMLTableElement>('tblGenres'),
     tblAuthors = getElementById<HTMLTableElement>('tblAuthors'),
 
@@ -82,8 +82,8 @@ else {
 window.onbeforeunload = BeforeWeGo;
 
 tblAuthors.onclick = UnassignAuthorEvt
-tblListsBody.onclick = UnassignListEvt
-tblListsBody.onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
+tblLists.tBodies[0].onclick = UnassignListEvt
+tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
 tblGenres.onclick = UnassignGenreEvt
 
 authorsPlaceholder.onchange = AuthorSelectedEvt
@@ -172,16 +172,19 @@ btnSearchAuthors.onclick = () => ShowAuthorsList()
 
 //Called at page load, and whenever a list is added or removed
 function setAssignedListsHeight() {
-    if (tblListsBody.rows.length > 0) {
-        const rowHeight = tblListsBody.rows[0].getBoundingClientRect().height
+    if (tblLists.tBodies[0].rows.length > 0) {
+        const rowHeight = tblLists.tBodies[0].rows[0].getBoundingClientRect().height;
+        const headerHeight = tblLists.tHead.getBoundingClientRect().height;
         const maxRows = 8; //Adjust this to suit
         //Initialize container height
-        listsContainer.style.height = `${(maxRows + 1) * rowHeight + 3}px`; //+1 for header, and 3px for padding on bottom row
-        if (tblListsBody.rows.length > maxRows) {
+        let containerHeight = (maxRows * rowHeight) + headerHeight + 3;
+        listsContainer.style.height = `${containerHeight}px`; //+1 for header, and 3px for padding on bottom row
+        if (tblLists.tBodies[0].rows.length > maxRows) {
             listsContainer.style.resize = 'vertical'
         }
         else { //Grow or shrink container within bounds of maxRows
-            listsContainer.style.height = `${((tblListsBody.rows.length + 1) * rowHeight) + 3}px`;
+            containerHeight = (tblLists.tBodies[0].rows.length * rowHeight) + headerHeight + 3;
+            listsContainer.style.height = `${containerHeight}px`;
             listsContainer.style.resize = 'none'
         }
     }
@@ -508,8 +511,8 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         body: assignedListsInput.value
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
-        tblListsBody.innerHTML = html
-        tblListsBody.scrollTo(0, 0)
+        tblLists.tBodies[0].innerHTML = html
+        tblLists.tBodies[0].scrollTo(0, 0)
         nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {

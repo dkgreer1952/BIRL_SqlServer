@@ -197,7 +197,8 @@
                                                     <th><button id="listname" type="button">Name</button></th>
                                                     <th><span>Rank</span></th>
                                                     <th><button id="listdate" type="button">Date</button></th>
-                                                    <th class="invisible">D</th>
+                                                    @* Placeholder to maintain header column alignment with delete buttons *@
+                                                    <th>XX</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -274,12 +275,12 @@
             </div>
         }
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Description" style="height:15rem;" tabindex="20" class="form-control form-control rounded"></textarea>
+            <textarea asp-for="Book.Description" style="height:15rem;" tabindex="20" class="@elementclass"></textarea>
             <label asp-for="Book.Description" class="@labelclass"></label>
         </div>
         <span asp-validation-for="Book.Description"></span>
         <div class="form-floating border-thin">
-            <textarea asp-for="Book.Comments" style="height:5rem;" tabindex="21" class="form-control form-control rounded"></textarea>
+            <textarea asp-for="Book.Comments" style="height:5rem;" tabindex="21" class="@elementclass"></textarea>
             <label asp-for="Book.Comments" class="@labelclass"></label>
         </div>
         <span asp-validation-for="Book.Comments"></span>

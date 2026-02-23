@@ -30,7 +30,7 @@ const
     assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres'),
 
     listsContainer = getElementById<HTMLDivElement>('listsContainer'),
-    tblLists = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
+    tblListsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
     tblGenres = getElementById<HTMLTableElement>('tblGenres'),
     tblAuthors = getElementById<HTMLTableElement>('tblAuthors'),
 
@@ -82,8 +82,8 @@ else {
 window.onbeforeunload = BeforeWeGo;
 
 tblAuthors.onclick = UnassignAuthorEvt
-tblLists.onclick = UnassignListEvt
-tblLists.onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
+tblListsBody.onclick = UnassignListEvt
+tblListsBody.onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
 tblGenres.onclick = UnassignGenreEvt
 
 authorsPlaceholder.onchange = AuthorSelectedEvt
@@ -171,20 +171,17 @@ btnSearchAuthors.onclick = () => ShowAuthorsList()
 //end listeners
 
 //Called at page load, and whenever a list is added or removed
-function setAssignedListsHeight(changed?: boolean) {
-    if (tblLists.rows.length > 0) {
-        const rowHeight = tblLists.rows[0].getBoundingClientRect().height
-        const maxRows = 8, minHeight = maxRows * rowHeight + 3  //3px padding on bottom row
-        if (tblLists.rows.length > maxRows) {
-            if (!changed || tblLists.offsetHeight < minHeight) {
-                listsContainer.style.height = `${minHeight}px`
-            }
-            listsContainer.style.height = tblLists.style.height + rowHeight; //Add header row height
+function setAssignedListsHeight() {
+    if (tblListsBody.rows.length > 0) {
+        const rowHeight = tblListsBody.rows[0].getBoundingClientRect().height
+        const maxRows = 8; //Adjust this to suit
+        //Initialize container height
+        listsContainer.style.height = `${(maxRows + 1) * rowHeight + 3}px`; //+1 for header, and 3px for padding on bottom row
+        if (tblListsBody.rows.length > maxRows) {
             listsContainer.style.resize = 'vertical'
         }
-        else {
-            tblLists.style.height = `${(tblLists.rows.length * rowHeight) + 3}px`
-            listsContainer.style.height = tblLists.style.height + rowHeight;
+        else { //Grow or shrink container within bounds of maxRows
+            listsContainer.style.height = `${((tblListsBody.rows.length + 1) * rowHeight) + 3}px`;
             listsContainer.style.resize = 'none'
         }
     }
@@ -280,7 +277,7 @@ function AssignList(ListId: number) {
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
-        ShowAssignedLists().then(() => setAssignedListsHeight(true))
+        ShowAssignedLists().then(() => setAssignedListsHeight())
         ShowListsList();
         setDirty();
         filterListsEl.value = ''
@@ -308,7 +305,7 @@ function UnassignList(id: number) {
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((data) => {
         assignedListsInput.value = data;
-        ShowAssignedLists().then(() => setAssignedListsHeight(true))
+        ShowAssignedLists().then(() => setAssignedListsHeight())
         ShowListsList();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
@@ -511,8 +508,8 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
         body: assignedListsInput.value
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
-        tblLists.innerHTML = html
-        tblLists.scrollTo(0, 0)
+        tblListsBody.innerHTML = html
+        tblListsBody.scrollTo(0, 0)
         nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {

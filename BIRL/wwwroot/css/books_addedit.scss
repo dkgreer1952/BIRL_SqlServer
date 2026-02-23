@@ -50,6 +50,10 @@ td.unassigned {
             padding-right: 5px;
         }
     }
+
+        th:last-child {
+            visibility: hidden;
+        }
 }
 
 #listsContainer {

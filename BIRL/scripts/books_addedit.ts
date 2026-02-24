@@ -174,16 +174,17 @@ btnSearchAuthors.onclick = () => ShowAuthorsList()
 function setAssignedListsHeight() {
     if (tblLists.tBodies[0].rows.length > 0) {
         const rowHeight = tblLists.tBodies[0].rows[0].getBoundingClientRect().height;
-        const headerHeight = tblLists.tHead.getBoundingClientRect().height;
+        const headerHeight = tblLists.tHead.getBoundingClientRect().height + 5; //+5 for padding on bottom row
         const maxRows = 8; //Adjust this to suit
-        //Initialize container height
-        let containerHeight = (maxRows * rowHeight) + headerHeight + 3;
-        listsContainer.style.height = `${containerHeight}px`; //+1 for header, and 3px for padding on bottom row
+        let containerHeight: number;
+
         if (tblLists.tBodies[0].rows.length > maxRows) {
+            containerHeight = (maxRows * rowHeight) + headerHeight;
+            listsContainer.style.height = `${containerHeight}px`;
             listsContainer.style.resize = 'vertical'
         }
         else { //Grow or shrink container within bounds of maxRows
-            containerHeight = (tblLists.tBodies[0].rows.length * rowHeight) + headerHeight + 3;
+            containerHeight = (tblLists.tBodies[0].rows.length * rowHeight) + headerHeight;
             listsContainer.style.height = `${containerHeight}px`;
             listsContainer.style.resize = 'none'
         }

@@ -454,7 +454,8 @@ button.btn-trash {
 
 .border-thin {
     border: solid;
-    border-width: thin;
+    border-color: var(--bs-border-color);
+    border-width: 1px;
     margin-left: -1px;
     margin-top: 5px;
 }

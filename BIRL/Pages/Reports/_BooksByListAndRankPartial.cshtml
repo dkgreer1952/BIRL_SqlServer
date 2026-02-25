@@ -6,14 +6,28 @@
         {"Listid", ""},
         {"Rank", ""}
         };
+
+    System.Text.StringBuilder target = new();
+
+    var dBooklist = new Dictionary<string, string> {
+            {"OwnerId", "" },
+            {"Listid", ""}
+            };
 }
 @foreach (var item in Model)
 {
+    dBooklist["OwnerId"] = item.ownerId;
+    dBooklist["Listid"] = item.listId.ToString();
+
+    target.Clear().Append($"EditAuthorTab{item.listId.ToString()}");
+
     dBook["Owner"] = item.ownerId;
     dBook["Listid"] = item.listId.ToString();
     dBook["Rank"] = item.rank.HasValue ? item.rank.ToString() : "0";
     <tr data-list-id="@item.listId">
-        <td data-bs-title="@item.listDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.listName</td>
+        <td>
+            <a asp-page="/Booklists/Edit" asp-all-route-data="dBooklist" target="@target" data-bs-title="@item.listDescription" data-bs-toggle="tooltip" data-bs-placement="left">@item.listName</a>
+        </td>
         <td>@item.rank</td>
         <td>
             <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBook" title="View these books" target="_blank">@item.numBooks</a>

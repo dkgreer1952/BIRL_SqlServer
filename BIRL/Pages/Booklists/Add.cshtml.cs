@@ -60,20 +60,6 @@ public class AddModel : BooklistBasePageModel
                 NumberHandling = JsonNumberHandling.AllowReadingFromString
             };
 
-            qtys = JsonSerializer.Deserialize<List<QtyElement>>(jsonQtys, jsonOptions);
-
-            foreach (var qty in qtys)
-            {
-                _context.ListsQtys.Add(new()
-                {
-                    ListId = qty.Listid,
-                    Rank = qty.Rank,
-                    Qty = qty.Qty,
-                    OwnerId = qty.Ownerid
-                });
-            }
-
-
             await _context.SaveChangesAsync();
         }
         catch (DbUpdateException ex)

@@ -31,6 +31,7 @@ const
         Book: "Book",
         Author: "Author",
         Booklist: "Booklist",
+        ListQty: "ListQty",
         Genre: "Genre",
         FilterGroup: "FilterGroup",
         BooksAuthorsLink: "BooksAuthorsLink",

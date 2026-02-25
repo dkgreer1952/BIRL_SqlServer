@@ -1,6 +1,7 @@
-﻿import { getElementById, rejectPromise } from "globals";
+﻿import { getElementById, rejectPromise, broadcastChannel, dataActions, BIRLMessage, dataItems } from "globals";
 
 const
+    bcDataChanged = new BroadcastChannel(broadcastChannel),
     jsonQtys = getElementById<HTMLInputElement>('jsonQtys'),
     tblQtysBody = getElementById<HTMLTableElement>('tblQtys').tBodies[0],
     addQtyBtn = getElementById<HTMLButtonElement>('addQty'),
@@ -10,9 +11,10 @@ const
     ownerId = getElementById<HTMLInputElement>('booklist_OwnerId').value,
     rankEl = getElementById<HTMLInputElement>('rank'),
     qtyEl = getElementById<HTMLInputElement>('qty'),
-    btnOk = getElementById<HTMLButtonElement>('btnOk'),
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value
+    btnOk = getElementById<HTMLButtonElement>('btnOk')
     ;
+
+let action: string;
 
 function Initialize() {
     tblQtysBody.onclick = TblClicked;
@@ -20,6 +22,9 @@ function Initialize() {
     btnOk.onclick = add_update_qtys;
     rankEl.onblur = inputBlur;
     qtyEl.onblur = inputBlur;
+    document.querySelectorAll<any>('input:not(#rank, #qty), textarea, select').forEach(el => el.onchange = setDirty);
+    document.querySelector<HTMLButtonElement>(`button.btn-save`).onclick = notLeaving;
+    document.querySelector<HTMLButtonElement>(`button.btn-cancel`).onclick = Cancel;
 }
 
 if (document.readyState === 'loading') {
@@ -30,6 +35,8 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
+window.onbeforeunload = BeforeWeGo
 
 function inputBlur(evt) {
     const el = evt.target as HTMLInputElement;
@@ -54,7 +61,6 @@ function TblClicked(evt) {
 }
 function add_update_qtys() {
     if (rankEl.checkValidity() && qtyEl.checkValidity()) {
-        setDirty();
         GetModal(modalQty).hide();
 
         let url = `/api/lists/updateqtys/${listId}/${ownerId}/${+rankEl.value}`;
@@ -111,6 +117,8 @@ function add_update_qtys() {
                 newRow.scrollIntoView();
             }
 
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.ListQty, dataActions.Updated, listId, ownerId));
+
         }).catch((error) => {
             console.error(error)
             alert(error)
@@ -125,6 +133,7 @@ function addQty() {
     qtyEl.value = '';
     GetModal(modalQty).show();
     rankEl.focus();
+    action = dataActions.Added;
 }
 
 function editQty(listId: number, rank: number, qty?: number) {
@@ -134,10 +143,10 @@ function editQty(listId: number, rank: number, qty?: number) {
     rankEl.value = rank.toString();
     rankEl.disabled = true;
     qtyEl.value = qty != null ? qty.toString() : '';
+    action = dataActions.Updated;
 }
 
 function deleteQty(listId: number, rank: number) {
-    setDirty();
 
     let url = `/api/lists/deleteqty/${listId}/${ownerId}/${rank}`;
 
@@ -161,6 +170,8 @@ function deleteQty(listId: number, rank: number) {
         })
 
         deleteRow?.remove();
+
+        bcDataChanged.postMessage(new BIRLMessage(dataItems.ListQty, dataActions.Deleted, listId, ownerId));
 
     }).catch((error) => {
         console.error(error)

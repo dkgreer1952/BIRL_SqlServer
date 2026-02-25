@@ -1,7 +1,7 @@
 ﻿@page "{OwnerId}/{Listid:int}"
 @model BIRL.Pages.Booklists.EditModel
 @{
-    ViewData["Title"] = "Edit Booklist";
+    ViewData["Title"] = Model.TabTitle;
     ViewData["Mode"] = "Edit";
 }
 @section styles {
@@ -18,11 +18,9 @@
 
 @section Scripts {
     <environment include="Development">
-        <script src="~/js/add_edit.js"></script>
         <script type="module" src="~/js/booklists_addedit.js" asp-append-version="true"> </script>
     </environment>
     <environment exclude="Development">
-        <script src="~/js/add_edit.min.js" asp-append-version="true"></script>
         <script type="module" src="~/js/booklists_addedit.min.js" asp-append-version="true"></script>
     </environment>
 

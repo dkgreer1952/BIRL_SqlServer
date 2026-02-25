@@ -9,6 +9,7 @@ namespace BIRL.Pages.Booklists;
 
 public class EditModel : BooklistBasePageModel
 {
+    public string TabTitle;
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<EditModel> logger)
         : base(context, configuration, authorizationService, options, logger) { }
 
@@ -30,6 +31,8 @@ public class EditModel : BooklistBasePageModel
         {
             return StatusCode(StatusCodes.Status403Forbidden);
         }
+
+        TabTitle = $"Edit Booklist: {booklist.ListName}";
 
         ChangeCheckStr = JsonSerializer.Serialize(booklist.ChangeCheck);
 
@@ -81,23 +84,6 @@ public class EditModel : BooklistBasePageModel
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
                 NumberHandling = JsonNumberHandling.AllowReadingFromString
             };
-
-            qtys = JsonSerializer.Deserialize<List<QtyElement>>(jsonQtys, jsonOptions);
-
-            var dbQtys = _context.ListsQtys.Where(q => q.OwnerId == booklist.OwnerId && q.ListId == booklist.ListId).ToArray();
-
-            _context.ListsQtys.RemoveRange(dbQtys);
-
-            foreach (var qty in qtys)
-            {
-                _context.ListsQtys.Add(new()
-                {
-                    ListId = qty.Listid,
-                    Rank = qty.Rank,
-                    Qty = qty.Qty,
-                    OwnerId = qty.Ownerid
-                });
-            }
 
             await _context.SaveChangesAsync();
         }

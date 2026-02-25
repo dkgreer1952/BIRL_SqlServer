@@ -397,7 +397,7 @@ listGrp.MapGet("/updatebooks/{ListId:min(1)}/{Ownerid}", (int ListId, string Own
 });
 
 //Called from booklists_addedit.ts
-listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (int ListId, string OwnerId, int Rank, int? Qty, [FromBody] List<QtyElement> Qtys) =>
+listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (int ListId, string OwnerId, int Rank, int? Qty, [FromBody] List<QtyElement> Qtys, [FromServices] BIRLContext context) =>
 {
     //Locate the record in Qtys
     var theQty = Qtys.FirstOrDefault(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank);
@@ -419,11 +419,37 @@ listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (i
         Qtys.Sort((a, b) => a.Rank.CompareTo(b.Rank));
     }
 
+    //Now save to database
+
+    try
+    {
+        var deleteThese = context.ListsQtys.Where(q => q.OwnerId == OwnerId && q.ListId == ListId);
+
+        context.ListsQtys.RemoveRange(deleteThese);
+
+        foreach (var qty in Qtys)
+        {
+            context.ListsQtys.Add(new ListsQty
+            {
+                ListId = qty.Listid,
+                OwnerId = qty.Ownerid,
+                Rank = qty.Rank,
+                Qty = qty.Qty
+            });
+        }
+
+        context.SaveChanges();
+    }
+    catch (Exception ex)
+    {
+        return Results.InternalServerError(ex.Message);
+    }
+
     return Results.Ok(Qtys);
 });
 
 //Called from booklists_addedit.ts
-listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, string OwnerId, int Rank, [FromBody] List<QtyElement> Qtys) =>
+listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, string OwnerId, int Rank, [FromBody] List<QtyElement> Qtys, [FromServices] BIRLContext context) =>
 {
     //Locate the record in Qtys
     var theQty = Qtys.FirstOrDefault(q => q.Listid == ListId && q.Ownerid == OwnerId && q.Rank == Rank);
@@ -431,6 +457,19 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
     if (theQty is not null)
     {
         Qtys.Remove(theQty);
+    }
+
+    try
+    {
+        var deleteThis = context.ListsQtys.Where(q => q.OwnerId == OwnerId && q.ListId == ListId && q.Rank == Rank).FirstOrDefault();
+
+        context.ListsQtys.Remove(deleteThis);
+
+        context.SaveChanges();
+    }
+    catch (Exception ex)
+    {
+        return Results.InternalServerError(ex.Message);
     }
 
     return Results.Ok(Qtys);

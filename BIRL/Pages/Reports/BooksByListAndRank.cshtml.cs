@@ -182,7 +182,7 @@ namespace BIRL.Pages.Reports
 
             return Page();
         }
-        public PartialViewResult OnGetBookUpdate(string ownerId, int listId, NullType rank, NullType qty, [FromServices] BIRLContext context)
+        public PartialViewResult OnGetBooksByListAndRankUpdate(string ownerId, int listId, NullType rank, NullType qty, [FromServices] BIRLContext context)
         {
             IQueryable<BooksByListAndRankModelItem> qry = GetQuery(ownerId, context);
 

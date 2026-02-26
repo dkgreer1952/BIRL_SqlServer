@@ -5,18 +5,8 @@ const
 
     selectedList = getElementById<HTMLSelectElement>('selectedList'),
     rankList = getElementById<HTMLSelectElement>('rankList'),
-    qtyList = getElementById<HTMLSelectElement>('qtyList'),
-    reportUrl = '/Reports/BooksByListAndRank/';
-
-class BooksByListAndRankModelItem {
-    listName: string
-    listId: string
-    listDescription: string
-    rank?: number
-    numBooks: number
-    qty: number
-    ownerId: string
-}
+    qtyList = getElementById<HTMLSelectElement>('qtyList')
+    ;
 
 function Initialize() {
     ActivateTooltips();
@@ -31,25 +21,20 @@ function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
-            case dataItems.DataOwner: location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value; break;
+            case dataItems.DataOwner:
+                selectedList.value = rankList.value = qtyList.value = '0';
+                ReloadReport();
+                break;
             case dataItems.ListQty:
             case dataItems.Booklist:
-            case dataItems.Book: BookUpdated(birlMsg.owner); break;
+            case dataItems.Book: UpdateReport(birlMsg.owner); break;
             default:
         }
     }
 
-    selectedList.onchange = () => {
-        location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value;
-    };
-
-    rankList.onchange = () => {
-        location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value;
-    }
-
-    qtyList.onchange = () => {
-        location.href = reportUrl + selectedList.value + '/' + rankList.value + '/' + qtyList.value;
-    }
+    selectedList.onchange = ReloadReport;
+    rankList.onchange = ReloadReport;
+    qtyList.onchange = ReloadReport;
 }
 
 if (document.readyState === 'loading') {
@@ -60,9 +45,13 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-function BookUpdated(Owner: string) {
-    //Any book add, update, or delete could affect multiple rows...
-    //...so re-draw the entire table (Not the same as a page reload. Scroll position remains intact)
+
+function ReloadReport() {
+    location.href = `/Reports/BooksByListAndRank/${selectedList.value}/${rankList.value}/${qtyList.value}`;
+}
+
+function UpdateReport(Owner: string) {
+    //re-draw the entire table in situ (not the same as a reload. Scroll position remains intact)
 
     const theTable = getElementById<HTMLTableElement>('theTbl');
 
@@ -71,7 +60,7 @@ function BookUpdated(Owner: string) {
     const rank = +rankList.value
     const qty = +qtyList.value
 
-    let url = `?handler=BookUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
+    let url = `?handler=BooksByListAndRankUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
     return fetch(url)
         .then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {

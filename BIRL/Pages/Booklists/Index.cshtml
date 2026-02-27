@@ -30,22 +30,22 @@
             <thead>
                 <tr>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ListId_Asc_Sort, IndexModel.ListId_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListIdSort">ID</a>
+                        <button type="button" data-sort-order="@Model.ListIdSort">ID</button>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.ListName_Asc_Sort, IndexModel.ListName_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.ListNameSort">Name</a>
+                        <button type="button" data-sort-order="@Model.ListNameSort">Name</button>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Description_Asc_Sort, IndexModel.Description_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.DescriptionSort">Description</a>
+                        <button type="button" data-sort-order="@Model.DescriptionSort">Description</button>
                     </th>
                     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Importance_Asc_Sort, IndexModel.Importance_Desc_Sort) hide-sm">
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.ImportanceSort">Importance</a>
+                        <button type="button" data-sort-order="@Model.ImportanceSort">Importance</button>
                     </th>
                     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.Completed_Asc_Sort, IndexModel.Completed_Desc_Sort) hide-sm">
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.CompletedSort">Completed</a>
+                        <button type="button" data-sort-order="@Model.CompletedSort">Completed</button>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.NumBooks_Asc_Sort, IndexModel.NumBooks_Desc_Sort)>
-                        <a asp-page="./Index" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
+                        <button type="button" data-sort-order="@Model.NumBooksSort">Books</button>
                     </th>
                     <th>&nbsp;</th>
                 </tr>

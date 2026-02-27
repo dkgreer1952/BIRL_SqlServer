@@ -1,4 +1,15 @@
-﻿.booklist-container {
+﻿thead button {
+    font-weight: inherit;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    &:after {
+        margin-inline-start: 5px;
+    }
+}
+
+.booklist-container {
     --thewidth: 70em;
     width: 100%;
     max-width: var(--thewidth);

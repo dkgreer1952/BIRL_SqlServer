@@ -5,7 +5,9 @@ const
 
     selectedList = getElementById<HTMLSelectElement>('selectedList'),
     rankList = getElementById<HTMLSelectElement>('rankList'),
-    qtyList = getElementById<HTMLSelectElement>('qtyList')
+    qtyList = getElementById<HTMLSelectElement>('qtyList'),
+
+    reportUrl = '/Reports/BooksByListAndRank'
     ;
 
 function Initialize() {
@@ -32,9 +34,14 @@ function Initialize() {
         }
     }
 
-    selectedList.onchange = ReloadReport;
-    rankList.onchange = ReloadReport;
-    qtyList.onchange = ReloadReport;
+    selectedList.onchange = () => ReloadReport();
+    rankList.onchange = () => ReloadReport();
+    qtyList.onchange = () => ReloadReport();
+
+    const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
+    sortHeaders.forEach(btn => {
+        btn.onclick = () => ReloadReport(btn.dataset.sortOrder);
+    })
 }
 
 if (document.readyState === 'loading') {
@@ -46,8 +53,13 @@ else {
     Initialize()
 }
 
-function ReloadReport() {
-    location.href = `/Reports/BooksByListAndRank/${selectedList.value}/${rankList.value}/${qtyList.value}`;
+function ReloadReport(sortCol?: string) {
+    let url = `${reportUrl}/${selectedList.value}/${rankList.value}/${qtyList.value}`;
+    if (sortCol) {
+        url += `/${sortCol}`;
+    }
+
+    location.replace(url);
 }
 
 function UpdateReport(Owner: string) {
@@ -63,11 +75,11 @@ function UpdateReport(Owner: string) {
     let url = `?handler=BooksByListAndRankUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
     return fetch(url)
         .then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((html) => {
-        theTable.innerHTML = html
-        ActivateTooltips()
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+        ).then((html) => {
+            theTable.innerHTML = html
+            ActivateTooltips()
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
 }

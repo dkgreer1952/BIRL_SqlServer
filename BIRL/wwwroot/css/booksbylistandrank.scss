@@ -1,4 +1,16 @@
-﻿
+﻿table thead tr th {
+    &:nth-child(1) button, &:nth-child(2) button, &:nth-child(3) button {
+        font-weight: inherit;
+        background-color: transparent;
+        border: none;
+        padding: 0;
+
+        &:after {
+            margin-inline-start: 5px;
+        }
+    }
+}
+
 .the-table {
     --table-width: 38em; /* Sum of column widths*/
     max-width: var(--table-width);

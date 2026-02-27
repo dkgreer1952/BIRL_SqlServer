@@ -26,18 +26,20 @@
         </div>
     </div>
     <table class="table table-sm the-table mb-0">
-        <tr>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
-                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.ListSort">Name</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
-                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.RankSort">Rank</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
-                <a asp-page="./BooksByListAndRank" asp-route-sortOrder="@Model.NumBooksSort">Books</a>
-            </th>
-            <th>Qty</th>
-        </tr>
+        <thead>
+            <tr>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.ListSort">Name</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.RankSort">Rank</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.NumBooksSort">Books</button>
+                </th>
+                <th>Qty</th>
+            </tr>
+        </thead>
     </table>
 </div>
 <div class="scroll-area">

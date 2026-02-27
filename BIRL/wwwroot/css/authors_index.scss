@@ -1,5 +1,16 @@
 ﻿@import "breakpoints";
 
+thead button {
+    font-weight: inherit;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    &:after {
+        margin-inline-start: 5px;
+    }
+}
+
 .authors-container {
     --thewidth: 70em;
     max-width: var(--thewidth);

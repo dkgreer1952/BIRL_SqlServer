@@ -1,5 +1,16 @@
 ﻿@import "breakpoints";
 
+table thead tr th button {
+    font-weight: inherit;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    &:after {
+        margin-inline-start: 5px;
+    }
+}
+
 .books-lists-container {
     --thewidth: 85em;
     max-width: var(--thewidth);

@@ -5,6 +5,16 @@
 }
 @section styles {
     <style>
+        thead button {
+            font-weight: inherit;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+
+            &:after {
+                margin-inline-start: 5px;
+            }
+        }
 
         .the-table {
             --table-width: 38em; /* Sum of column widths*/
@@ -67,21 +77,22 @@
         </div>
     </div>
     <table class="table table-sm the-table mb-0">
-        <tr>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Author_Asc_Sort, BooksByAuthorModel.Author_Desc_Sort)>
-                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.AuthorSort">Author</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Books_Asc_Sort, BooksByAuthorModel.Books_Desc_Sort)>
-                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.BooksSort">Books</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Have_Asc_Sort, BooksByAuthorModel.Have_Desc_Sort)>
-                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.HaveSort">Have</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Read_Asc_Sort, BooksByAuthorModel.Read_Desc_Sort)>
-                <a asp-page="./BooksByAuthor" asp-route-sortOrder="@Model.ReadSort">Read</a>
-            </th>
-            <th></th>
-        </tr>
+        <thead>
+            <tr>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Author_Asc_Sort, BooksByAuthorModel.Author_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.AuthorSort">Author</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Books_Asc_Sort, BooksByAuthorModel.Books_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.BooksSort">Books</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Have_Asc_Sort, BooksByAuthorModel.Have_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.HaveSort">Have</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Read_Asc_Sort, BooksByAuthorModel.Read_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.ReadSort">Read</button>
+                </th>
+            </tr>
+        </thead>
     </table>
 </div>
 <div class="scroll-area">
@@ -113,7 +124,7 @@
 @section Scripts {
 
     <script type="module">
-        import { broadcastChannel, dataItems } from 'globals'
+        import { broadcastChannel, configChannel, dataItems } from 'globals'
         const bcDataChanged = new BroadcastChannel(broadcastChannel),
         bcConfigChanged = new BroadcastChannel(configChannel);
 
@@ -132,6 +143,24 @@
                 case configItems.Banner: setBanner(); break;
             };
         };
+
+        const sortHeaders = document.querySelectorAll(`table thead button`);
+        sortHeaders.forEach(btn => {
+            btn.onclick = () => sortReport(btn.dataset.sortOrder);
+        })
+
+        function sortReport(sortCol) {
+
+            // Get the current page URL
+            const currentUrl = window.location.href;
+
+            // Create a URL object
+            const url = new URL(currentUrl);
+
+            url.searchParams.set('sortOrder', sortCol);
+
+            location.replace(url);
+        }
 
     </script>
 }

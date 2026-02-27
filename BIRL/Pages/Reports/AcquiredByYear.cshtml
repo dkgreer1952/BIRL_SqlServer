@@ -5,6 +5,16 @@
 }
 @section styles {
     <style>
+        thead button {
+            font-weight: inherit;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+
+            &:after {
+                margin-inline-start: 5px;
+            }
+        }
 
         .the-table {
             --table-width: 20em; /* Sum of column widths*/
@@ -55,14 +65,16 @@
         </div>
     </div>
     <table class="table table-sm the-table mb-0">
-        <tr>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Year_Asc_Sort, AcquiredByYearModel.Year_Desc_Sort)>
-                <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.YearSort">Year</a>
-            </th>
-            <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Books_Asc_Sort, AcquiredByYearModel.Books_Desc_Sort)>
-                <a asp-page="./AcquiredByYear" asp-route-sortOrder="@Model.BooksSort">Books</a>
-            </th>
-        </tr>
+        <thead>
+            <tr>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Year_Asc_Sort, AcquiredByYearModel.Year_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.YearSort">Year</button>
+                </th>
+                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, AcquiredByYearModel.Books_Asc_Sort, AcquiredByYearModel.Books_Desc_Sort)>
+                    <button type="button" data-sort-order="@Model.BooksSort">Books</button>
+                </th>
+            </tr>
+        </thead>
     </table>
 </div>
 <div class="scroll-area">
@@ -117,8 +129,26 @@
         const select = document.getElementById('Media')
         if(select != null) {
             select.onchange = () => {
-                location.href = '/Reports/AcquiredByYear/' + select.options[select.value].text;
+                location.replace('/Reports/AcquiredByYear/' + select.options[select.value].text);
             }
+        }
+
+        const sortHeaders = document.querySelectorAll(`table thead button`);
+        sortHeaders.forEach(btn => {
+            btn.onclick = () => sortReport(btn.dataset.sortOrder);
+        })
+
+        function sortReport(sortCol) {
+
+            // Get the current page URL
+            const currentUrl = window.location.href;
+
+            // Create a URL object
+            const url = new URL(currentUrl);
+
+            url.searchParams.set('sortOrder', sortCol);
+
+            location.replace(url);
         }
 
     </script>

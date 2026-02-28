@@ -23,7 +23,7 @@ public class IndexModel : BasePageModel
 
     public int NumGenres;
 
-    public string GenreIdSort { get; set; } = GenreId_Asc_Sort;
+    public string GenreIdSort { get; set; } = GenreId_Desc_Sort;
     public string GenreNameSort { get; set; } = GenreName_Asc_Sort;
     public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
 
@@ -78,7 +78,7 @@ public class IndexModel : BasePageModel
 
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            GenreIdSort = sortOrder == GenreId_Asc_Sort ? GenreId_Desc_Sort : GenreId_Asc_Sort;
+            GenreIdSort = sortOrder == GenreId_Desc_Sort ? GenreId_Asc_Sort : GenreId_Desc_Sort;
             GenreNameSort = sortOrder == GenreName_Asc_Sort ? GenreName_Desc_Sort : GenreName_Asc_Sort;
             NumBooksSort = sortOrder == NumBooks_Desc_Sort ? NumBooks_Asc_Sort : NumBooks_Desc_Sort;
 

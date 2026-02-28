@@ -32,7 +32,7 @@ public class IndexModel : BasePageModel
     public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
 
     public int NumLists;
-    public string ListIdSort { get; set; } = ListId_Asc_Sort;
+    public string ListIdSort { get; set; } = ListId_Desc_Sort;
     public string ListNameSort { get; set; } = ListName_Asc_Sort;
     public string DescriptionSort { get; set; } = Description_Asc_Sort;
     public string ImportanceSort { get; set; } = Importance_Asc_Sort;
@@ -96,10 +96,10 @@ public class IndexModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            ListIdSort = sortOrder == ListId_Asc_Sort ? ListId_Desc_Sort : ListId_Asc_Sort;
+            ListIdSort = sortOrder == ListId_Desc_Sort ? ListId_Asc_Sort : ListId_Desc_Sort;
             ListNameSort = sortOrder == ListName_Asc_Sort ? ListName_Desc_Sort : ListName_Asc_Sort;
             DescriptionSort = sortOrder == Description_Asc_Sort ? Description_Desc_Sort : Description_Asc_Sort;
-            ImportanceSort = sortOrder == Importance_Desc_Sort ? Importance_Asc_Sort : Importance_Desc_Sort;
+            ImportanceSort = sortOrder == Importance_Asc_Sort ? Importance_Desc_Sort : Importance_Asc_Sort;
             CompletedSort = sortOrder == Completed_Asc_Sort ? Completed_Desc_Sort : Completed_Asc_Sort;
             NumBooksSort = sortOrder == NumBooks_Desc_Sort ? NumBooks_Asc_Sort : NumBooks_Desc_Sort;
 

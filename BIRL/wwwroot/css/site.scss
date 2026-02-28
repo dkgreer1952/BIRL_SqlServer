@@ -194,6 +194,17 @@ $toggler-border: solid 1px var(--bs-border-color);
     }
 }
 
+button.sort-button {
+    font-weight: inherit;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    &:after {
+        margin-inline-start: 5px;
+    }
+}
+
 .custom-popover {
     --bs-popover-max-width: 450px;
     --bs-popover-border-color: var(--bs-white);

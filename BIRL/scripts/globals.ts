@@ -22,6 +22,7 @@ declare global {
     function BookSearch(title: string, AuthorName: string): void
     function displayBusyIndicator(): void
     function getCookie(cname: string): string
+    function sortTable(sortCol: string): void
 }
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs

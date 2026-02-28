@@ -2,51 +2,51 @@
 @model BooksModel
 <tr>
     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.BookID_Asc_Sort, BooksModel.BookID_Desc_Sort)>
-        <button type="button" data-sort-order="@Model.BookIDSort">@Html.DisplayNameFor(model => model.books[0].Bookid)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort">@Html.DisplayNameFor(model => model.books[0].Bookid)</button>
     </th>
     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Title_Asc_Sort, BooksModel.Title_Desc_Sort)>
-        <button type="button" data-sort-order="@Model.TitleSort">@Html.DisplayNameFor(model => model.books[0].Title)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.TitleSort">@Html.DisplayNameFor(model => model.books[0].Title)</button>
     </th>
     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Author_Asc_Sort, BooksModel.Author_Desc_Sort)>
-        <button type="button" data-sort-order="@Model.AuthorSort">@Html.DisplayNameFor(model => model.books[0].Authors)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort">@Html.DisplayNameFor(model => model.books[0].Authors)</button>
     </th>
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Genre_Asc_Sort, BooksModel.Genre_Desc_Sort) hide-md">
-        <button type="button" data-sort-order="@Model.GenreSort">@Html.DisplayNameFor(model => model.books[0].Genres)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.GenreSort">@Html.DisplayNameFor(model => model.books[0].Genres)</button>
     </th>
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Published_Asc_Sort, BooksModel.Published_Desc_Sort) hide-lg">
-        <button type="button" data-sort-order="@Model.PublishedSort">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.PublishedSort">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</button>
     </th>
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Lists_Asc_Sort, BooksModel.Lists_Desc_Sort) hide-sm">
-        <button type="button" data-sort-order="@Model.ListsSort">@Html.DisplayNameFor(model => model.books[0].Numlists)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.ListsSort">@Html.DisplayNameFor(model => model.books[0].Numlists)</button>
     </th>
     <th class="hide-md">
         <div id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</div>
-        <button type="button" data-sort-order="@Model.HardcoverSort">@Html.DisplayNameFor(model => model.books[0].Hardcover)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.HardcoverSort">@Html.DisplayNameFor(model => model.books[0].Hardcover)</button>
     </th>
     <th class="hide-md">
         <div id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</div>
-        <button type="button" data-sort-order="@Model.PaperbackSort">@Html.DisplayNameFor(model => model.books[0].Paperback)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.PaperbackSort">@Html.DisplayNameFor(model => model.books[0].Paperback)</button>
     </th>
     <th class="hide-md">
         <div id="numKindle" class="header-count">@Model.columnCounts.NumKindle</div>
-        <button type="button" data-sort-order="@Model.KindleSort">@Html.DisplayNameFor(model => model.books[0].Kindle)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.KindleSort">@Html.DisplayNameFor(model => model.books[0].Kindle)</button>
     </th>
     <th class="hide-md">
         <div id="numNook" class="header-count">@Model.columnCounts.NumNook</div>
-        <button type="button" data-sort-order="@Model.NookSort">@Html.DisplayNameFor(model => model.books[0].Nook)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.NookSort">@Html.DisplayNameFor(model => model.books[0].Nook)</button>
     </th>
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Acquired_Asc_Sort, BooksModel.Acquired_Desc_Sort) hide-sm">
         <div id="numAcquired" class="header-count">@Model.columnCounts.NumAcquired</div>
-        <button type="button" data-sort-order="@Model.AcquiredSort">@Html.DisplayNameFor(model => model.books[0].Acquired)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.AcquiredSort">@Html.DisplayNameFor(model => model.books[0].Acquired)</button>
     </th>
     <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Read_Asc_Sort, BooksModel.Read_Desc_Sort) hide-xl">
         <div id="numRead" class="header-count">@Model.columnCounts.NumRead</div>
-        <button type="button" data-sort-order="@Model.ReadSort">@Html.DisplayNameFor(model => model.books[0].Read)</button>
+        <button type="button" class="sort-button" data-sort-order="@Model.ReadSort">@Html.DisplayNameFor(model => model.books[0].Read)</button>
     </th>
     @if (Model.Listid != 0)
     {
         <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksModel.Rank_Asc_Sort, BooksModel.Rank_Desc_Sort) hide-sm">
-            <button type="button" data-sort-order="@Model.RankSort">Rank</button>
+            <button type="button" class="sort-button" data-sort-order="@Model.RankSort">Rank</button>
         </th>
     }
     else

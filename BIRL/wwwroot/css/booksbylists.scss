@@ -4,17 +4,6 @@
     --phys-width: 70rem;
 }
 
-thead button {
-    font-weight: inherit;
-    background-color: transparent;
-    border: none;
-    padding: 0;
-
-    &:after {
-        margin-inline-start: 5px;
-    }
-}
-
 .the-table {
     max-width: var(--phys-width);
     width: 100%;

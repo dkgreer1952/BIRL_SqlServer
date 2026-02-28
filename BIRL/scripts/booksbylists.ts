@@ -40,22 +40,8 @@ function buildUrl() {
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
-
 function search() {
     location.replace(buildUrl());
-}
-
-function sortReport(sortCol: string) {
-
-    // Get the current page URL
-    const currentUrl = window.location.href;
-
-    // Create a URL object
-    const url = new URL(currentUrl);
-
-    url.searchParams.set('sortOrder', sortCol);
-
-    location.replace(url);
 }
 
 function Initialize() {
@@ -74,7 +60,7 @@ function Initialize() {
 
     const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
     sortHeaders.forEach(btn => {
-        btn.onclick = () => sortReport(btn.dataset.sortOrder);
+        btn.onclick = () => sortTable(btn.dataset.sortOrder);
     })
 }
 

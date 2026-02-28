@@ -193,6 +193,14 @@ function encodeTitle(title) {
     return encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, " ")).replace(/(%20)+/g, "+");
 }
 
+function sortTable(sortCol) {
+    const url = new URL(window.location.href);
+
+    url.searchParams.set('sortOrder', sortCol);
+
+    location.replace(url);
+}
+
 function GoodReads(title, AuthorName) {
     const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
     const Title = encodeTitle(title);

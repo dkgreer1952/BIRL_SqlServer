@@ -1,4 +1,4 @@
-﻿@page "{selectedList=0}/{rankList=0}/{qtyList=0}/{sortOrder?}"
+﻿@page "{selectedList=0}/{rankList=0}/{qtyList=0}"
 @model BIRL.Pages.Reports.BooksByListAndRankModel
 @{
     ViewData["Title"] = "Books by List and Rank";
@@ -29,13 +29,13 @@
         <thead>
             <tr>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
-                    <button type="button" data-sort-order="@Model.ListSort">Name</button>
+                    <button type="button" class="sort-button" data-sort-order="@Model.ListSort">Name</button>
                 </th>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
-                    <button type="button" data-sort-order="@Model.RankSort">Rank</button>
+                    <button type="button" class="sort-button" data-sort-order="@Model.RankSort">Rank</button>
                 </th>
                 <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
-                    <button type="button" data-sort-order="@Model.NumBooksSort">Books</button>
+                    <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort">Books</button>
                 </th>
                 <th>Qty</th>
             </tr>

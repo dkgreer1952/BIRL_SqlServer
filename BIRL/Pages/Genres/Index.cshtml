@@ -28,13 +28,13 @@
             <thead>
                 <tr>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.GenreId_Asc_Sort, IndexModel.GenreId_Desc_Sort)>
-                        <button type="button" data-sort-order="@Model.GenreIdSort">ID</button>
+                        <button type="button" class="sort-button" data-sort-order="@Model.GenreIdSort">ID</button>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.GenreName_Asc_Sort, IndexModel.GenreName_Desc_Sort)>
-                        <button type="button" data-sort-order="@Model.GenreNameSort">Name</button>
+                        <button type="button" class="sort-button" data-sort-order="@Model.GenreNameSort">Name</button>
                     </th>
                     <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, IndexModel.NumBooks_Asc_Sort, IndexModel.NumBooks_Desc_Sort)>
-                        <button type="button" data-sort-order="@Model.NumBooksSort">Books</button>
+                        <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort">Books</button>
                     </th>
                     <th>&nbsp;</th>
                 </tr>

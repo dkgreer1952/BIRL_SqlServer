@@ -63,20 +63,8 @@ bcConfigChanged.onmessage = (messageEvent) => {
 
 const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
 sortHeaders.forEach(btn => {
-    btn.onclick = () => sortReport(btn.dataset.sortOrder);
+    btn.onclick = () => sortTable(btn.dataset.sortOrder);
 })
-function sortReport(sortCol: string) {
-
-    // Get the current page URL
-    const currentUrl = window.location.href;
-
-    // Create a URL object
-    const url = new URL(currentUrl);
-
-    url.searchParams.set('sortOrder', sortCol);
-
-    location.replace(url);
-}
 
 function AddGenre(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];

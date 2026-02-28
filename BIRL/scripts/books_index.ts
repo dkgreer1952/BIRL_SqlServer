@@ -223,7 +223,7 @@ function Initialize() {
 
     const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
     sortHeaders.forEach(btn => {
-        btn.onclick = () => sortReport(btn.dataset.sortOrder);
+        btn.onclick = () => sortTable(btn.dataset.sortOrder);
     })
 
 } //Initialize
@@ -235,18 +235,6 @@ if (document.readyState === 'loading') {
 else {
     // `DOMContentLoaded` has already fired
     Initialize()
-}
-function sortReport(sortCol: string) {
-
-    // Get the current page URL
-    const currentUrl = window.location.href;
-
-    // Create a URL object
-    const url = new URL(currentUrl);
-
-    url.searchParams.set('sortOrder', sortCol);
-
-    location.replace(url);
 }
 
 async function saveFilter(groupId: number, filterId: number) {

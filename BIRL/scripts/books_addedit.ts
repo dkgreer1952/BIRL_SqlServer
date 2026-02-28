@@ -514,13 +514,13 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     ).then((html) => {
         tblLists.tBodies[0].innerHTML = html
         tblLists.tBodies[0].scrollTo(0, 0)
-        nameHeader.className = null; dateHeader.className = null; //Clear sort direction indicators
+        nameHeader.classList.remove('up', 'down'); dateHeader.classList.remove('up', 'down'); //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {
-            dateHeader.className = className; //Append sort direction indicator to Date header
+            dateHeader.classList.add(className); //Append sort direction indicator to Date header
         }
         else if (SortCol == 'Name') {
-            nameHeader.className = className; //Append sort direction indicator to Name header
+            nameHeader.classList.add(className); //Append sort direction indicator to Name header
         }
         if (focusList > 0) {
             const el = document.querySelector(`input[data-ranklist="${focusList}"]`) as HTMLInputElement

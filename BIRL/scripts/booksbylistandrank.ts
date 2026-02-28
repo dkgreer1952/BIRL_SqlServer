@@ -34,13 +34,13 @@ function Initialize() {
         }
     }
 
-    selectedList.onchange = () => ReloadReport();
-    rankList.onchange = () => ReloadReport();
-    qtyList.onchange = () => ReloadReport();
+    selectedList.onchange = ReloadReport;
+    rankList.onchange = ReloadReport;
+    qtyList.onchange = ReloadReport;
 
     const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
     sortHeaders.forEach(btn => {
-        btn.onclick = () => ReloadReport(btn.dataset.sortOrder);
+        btn.onclick = () => sortTable(btn.dataset.sortOrder);
     })
 }
 
@@ -53,11 +53,8 @@ else {
     Initialize()
 }
 
-function ReloadReport(sortCol?: string) {
+function ReloadReport() {
     let url = `${reportUrl}/${selectedList.value}/${rankList.value}/${qtyList.value}`;
-    if (sortCol) {
-        url += `/${sortCol}`;
-    }
 
     location.replace(url);
 }

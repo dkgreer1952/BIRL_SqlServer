@@ -124,13 +124,13 @@ function sortIndicator(order: string, asc: string, desc: string, type?: string) 
     let result: string;
 
     if (type == SortType.Alpha) {
-        result = order == asc ? 'up-alpha' : order == desc ? 'down-alpha' : ''
+        result = order == asc ? "up-alpha" : "down-alpha";
     }
     else if (type == SortType.Numeric) {
-        result = order == asc ? "up-numeric" : order == desc ? "down-numeric" : ''
+        result = order == asc ? "up-numeric" : "down-numeric";
     }
     else {
-        result = order == asc ? "up" : order == desc ? "down" : ''
+        result = order == asc ? "up" : "down";
     }
 
     return result;

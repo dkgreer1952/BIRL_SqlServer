@@ -142,34 +142,16 @@
         </div>
         <div style="overflow: hidden;">
             <table id="tblBooks" class="table table-sm table-striped table-borderless the-table fixed_headers">
-                @{
-                    Dictionary<string, string> d1 = new()
-                    {
-                {"sortOrder", ""},
-                {"Title", Model.Title},
-                {"Author", Model.Author},
-                {"ISBN", Model.ISBN}
-                };
-                }
                 <thead>
                     <tr>
-                        @{
-                            d1["sortOrder"] = Model.TitleSort;
-                        }
                         <th>
-                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.TitleSort" data-sort-asc="@TitleSearchModel.Title_Asc" data-sort-desc="@TitleSearchModel.Title_Desc">Title</button>
+                            <button type="submit" class="sort-button" asp-route-sortOrder="@Model.TitleSort" title="Toggle Sort" data-sort-order="@Model.TitleSort" data-sort-asc="@TitleSearchModel.Title_Asc" data-sort-desc="@TitleSearchModel.Title_Desc">Title</button>
                         </th>
-                        @{
-                            d1["sortOrder"] = Model.ISBNSort;
-                        }
                         <th>
-                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.ISBNSort" data-sort-asc="@TitleSearchModel.ISBN_Asc" data-sort-desc="@TitleSearchModel.ISBN_Desc">ISBN</button>
+                            <button type="submit" class="sort-button" asp-route-sortOrder="@Model.ISBNSort" title="Toggle Sort" data-sort-order="@Model.ISBNSort" data-sort-asc="@TitleSearchModel.ISBN_Asc" data-sort-desc="@TitleSearchModel.ISBN_Desc">ISBN</button>
                         </th>
-                        @{
-                            d1["sortOrder"] = Model.AuthorSort;
-                        }
                         <th>
-                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.AuthorSort" data-sort-asc="@TitleSearchModel.Author_Asc" data-sort-desc="@TitleSearchModel.Author_Desc">Author</button>
+                            <button type="submit" class="sort-button" asp-route-sortOrder="@Model.AuthorSort" title="Toggle Sort" data-sort-order="@Model.AuthorSort" data-sort-asc="@TitleSearchModel.Author_Asc" data-sort-desc="@TitleSearchModel.Author_Desc">Author</button>
                         </th>
                         <th>Description</th>
                         <th>Cover</th>
@@ -263,7 +245,7 @@
         }
 
         function sortIndicator(order, asc, desc) {
-        return order == asc ? "up" : order == desc ? "down" : '';
+        return order == asc ? "up" : "down";
         }
 
         //Use event delegation to copy any ISBN with a single listener and handler

@@ -44,23 +44,23 @@ public class BookRow
 public partial class BooksAndListsModel : BasePageModel
 {
     //Sort columns
-    public const string BookID_Asc_Sort = "BookID_Asc_Sort";
-    public const string BookID_Desc_Sort = "BookID_Desc_Sort";
-    public const string Title_Asc_Sort = "Title_Asc_Sort";
-    public const string Title_Desc_Sort = "Title_Desc_Sort";
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
-    public const string Book_CreateDate_Asc_Sort = "Book_CreateDate_Asc_Sort";
-    public const string Book_CreateDate_Desc_Sort = "Book_CreateDate_Desc_Sort";
-    public const string Book_ModDate_Asc_Sort = "Book_ModDate_Asc_Sort";
-    public const string Book_ModDate_Desc_Sort = "Book_ModDate_Desc_Sort";
+    public const string BookID_Asc = "BookID_Asc";
+    public const string BookID_Desc = "BookID_Desc";
+    public const string Title_Asc = "Title_Asc";
+    public const string Title_Desc = "Title_Desc";
+    public const string Author_Asc = "Author_Asc";
+    public const string Author_Desc = "Author_Desc";
+    public const string Book_CreateDate_Asc = "Book_CreateDate_Asc";
+    public const string Book_CreateDate_Desc = "Book_CreateDate_Desc";
+    public const string Book_ModDate_Asc = "Book_ModDate_Asc";
+    public const string Book_ModDate_Desc = "Book_ModDate_Desc";
 
     public string PageTitle { get; set; }
-    public string BookIDSort { get; set; } = BookID_Asc_Sort;
-    public string TitleSort { get; set; } = Title_Asc_Sort;
-    public string AuthorSort { get; set; } = Author_Asc_Sort;
-    public string BookCreateDateSort { get; set; } = Book_CreateDate_Asc_Sort;
-    public string BookModDateSort { get; set; } = Book_ModDate_Asc_Sort;
+    public string BookIDSort { get; set; } = BookID_Asc;
+    public string TitleSort { get; set; } = Title_Asc;
+    public string AuthorSort { get; set; } = Author_Asc;
+    public string BookCreateDateSort { get; set; } = Book_CreateDate_Asc;
+    public string BookModDateSort { get; set; } = Book_ModDate_Asc;
 
     [BindProperty(SupportsGet = true)]
     public string sortOrder { get; set; }
@@ -377,24 +377,24 @@ public partial class BooksAndListsModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            BookIDSort = sortOrder == BookID_Asc_Sort ? BookID_Desc_Sort : BookID_Asc_Sort;
-            TitleSort = sortOrder == Title_Asc_Sort ? Title_Desc_Sort : Title_Asc_Sort;
-            AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
-            BookCreateDateSort = sortOrder == Book_CreateDate_Desc_Sort ? Book_CreateDate_Asc_Sort : Book_CreateDate_Desc_Sort;
-            BookModDateSort = sortOrder == Book_ModDate_Desc_Sort ? Book_ModDate_Asc_Sort : Book_ModDate_Desc_Sort;
+            BookIDSort = sortOrder == BookID_Asc ? BookID_Desc : BookID_Asc;
+            TitleSort = sortOrder == Title_Asc ? Title_Desc : Title_Asc;
+            AuthorSort = sortOrder == Author_Asc ? Author_Desc : Author_Asc;
+            BookCreateDateSort = sortOrder == Book_CreateDate_Desc ? Book_CreateDate_Asc : Book_CreateDate_Desc;
+            BookModDateSort = sortOrder == Book_ModDate_Desc ? Book_ModDate_Asc : Book_ModDate_Desc;
 
             qryBooks = sortOrder switch
             {
-                BookID_Asc_Sort => qryBooks.OrderBy(b => b.BookId),
-                BookID_Desc_Sort => qryBooks.OrderByDescending(b => b.BookId),
-                Title_Asc_Sort => qryBooks.OrderBy(b => b.Title),
-                Title_Desc_Sort => qryBooks.OrderByDescending(b => b.Title),
-                Author_Asc_Sort => qryBooks.OrderBy(b => b.Authors[0].AuthorName),
-                Author_Desc_Sort => qryBooks.OrderByDescending(b => b.Authors[0].AuthorName),
-                Book_CreateDate_Asc_Sort => qryBooks.OrderBy(b => b.Book_CreateDate),
-                Book_CreateDate_Desc_Sort => qryBooks.OrderByDescending(b => b.Book_CreateDate),
-                Book_ModDate_Asc_Sort => qryBooks.OrderBy(b => b.Book_Moddate),
-                Book_ModDate_Desc_Sort => qryBooks.OrderByDescending(b => b.Book_Moddate),
+                BookID_Asc => qryBooks.OrderBy(b => b.BookId),
+                BookID_Desc => qryBooks.OrderByDescending(b => b.BookId),
+                Title_Asc => qryBooks.OrderBy(b => b.Title),
+                Title_Desc => qryBooks.OrderByDescending(b => b.Title),
+                Author_Asc => qryBooks.OrderBy(b => b.Authors[0].AuthorName),
+                Author_Desc => qryBooks.OrderByDescending(b => b.Authors[0].AuthorName),
+                Book_CreateDate_Asc => qryBooks.OrderBy(b => b.Book_CreateDate),
+                Book_CreateDate_Desc => qryBooks.OrderByDescending(b => b.Book_CreateDate),
+                Book_ModDate_Asc => qryBooks.OrderBy(b => b.Book_Moddate),
+                Book_ModDate_Desc => qryBooks.OrderByDescending(b => b.Book_Moddate),
                 _ => null
             };
         }

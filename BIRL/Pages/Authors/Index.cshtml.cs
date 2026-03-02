@@ -43,23 +43,23 @@ public partial class AuthorsModel : BasePageModel
     }
 
     #region Properties
-    public const string AuthorID_Asc_Sort = "AuthorID_Asc_Sort";
-    public const string AuthorID_Desc_Sort = "AuthorID_Desc_Sort";
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
-    public const string Born_Asc_Sort = "Born_Asc_Sort";
-    public const string Born_Desc_Sort = "Born_Desc_Sort";
-    public const string Died_Asc_Sort = "Died_Asc_Sort";
-    public const string Died_Desc_Sort = "Died_Desc_Sort";
-    public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-    public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
+    public const string AuthorID_Asc = "AuthorID_Asc";
+    public const string AuthorID_Desc = "AuthorID_Desc";
+    public const string Author_Asc = "Author_Asc";
+    public const string Author_Desc = "Author_Desc";
+    public const string Born_Asc = "Born_Asc";
+    public const string Born_Desc = "Born_Desc";
+    public const string Died_Asc = "Died_Asc";
+    public const string Died_Desc = "Died_Desc";
+    public const string NumBooks_Asc = "NumBooks_Asc";
+    public const string NumBooks_Desc = "NumBooks_Desc";
 
     public int NumAuthors { get; set; }
-    public string AuthorIDSort { get; set; } = AuthorID_Desc_Sort;
-    public string AuthorSort { get; set; } = Author_Asc_Sort;
-    public string BornSort { get; set; } = Born_Asc_Sort;
-    public string DiedSort { get; set; } = Died_Asc_Sort;
-    public string NumBooksSort { get; set; } = NumBooks_Desc_Sort;
+    public string AuthorIDSort { get; set; } = AuthorID_Desc;
+    public string AuthorSort { get; set; } = Author_Asc;
+    public string BornSort { get; set; } = Born_Asc;
+    public string DiedSort { get; set; } = Died_Asc;
+    public string NumBooksSort { get; set; } = NumBooks_Desc;
 
 
     [BindProperty(SupportsGet = true)]
@@ -305,24 +305,24 @@ public partial class AuthorsModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            AuthorIDSort = sortOrder == AuthorID_Desc_Sort ? AuthorID_Asc_Sort : AuthorID_Desc_Sort;
-            AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
-            BornSort = sortOrder == Born_Asc_Sort ? Born_Desc_Sort : Born_Asc_Sort;
-            DiedSort = sortOrder == Died_Asc_Sort ? Died_Desc_Sort : Died_Asc_Sort;
-            NumBooksSort = sortOrder == NumBooks_Desc_Sort ? NumBooks_Asc_Sort : NumBooks_Desc_Sort;
+            AuthorIDSort = sortOrder == AuthorID_Desc ? AuthorID_Asc : AuthorID_Desc;
+            AuthorSort = sortOrder == Author_Asc ? Author_Desc : Author_Asc;
+            BornSort = sortOrder == Born_Asc ? Born_Desc : Born_Asc;
+            DiedSort = sortOrder == Died_Asc ? Died_Desc : Died_Asc;
+            NumBooksSort = sortOrder == NumBooks_Desc ? NumBooks_Asc : NumBooks_Desc;
 
             qryAuthors = sortOrder switch
             {
-                AuthorID_Asc_Sort => qryAuthors.OrderBy(i => i.AuthorId),
-                AuthorID_Desc_Sort => qryAuthors.OrderByDescending(i => i.AuthorId),
-                Author_Asc_Sort => qryAuthors.OrderBy(a => a.AuthorName),
-                Author_Desc_Sort => qryAuthors.OrderByDescending(a => a.AuthorName),
-                Born_Asc_Sort => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
-                Born_Desc_Sort => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
-                Died_Asc_Sort => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
-                Died_Desc_Sort => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
-                NumBooks_Asc_Sort => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
-                NumBooks_Desc_Sort => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                AuthorID_Asc => qryAuthors.OrderBy(i => i.AuthorId),
+                AuthorID_Desc => qryAuthors.OrderByDescending(i => i.AuthorId),
+                Author_Asc => qryAuthors.OrderBy(a => a.AuthorName),
+                Author_Desc => qryAuthors.OrderByDescending(a => a.AuthorName),
+                Born_Asc => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
+                Born_Desc => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
+                Died_Asc => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
+                Died_Desc => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
+                NumBooks_Asc => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                NumBooks_Desc => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
                 _ => null //Invalid sortOrder parameter
             };
         }

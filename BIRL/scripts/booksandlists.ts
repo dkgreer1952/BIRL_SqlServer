@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, sortIndicator } from 'globals'
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
@@ -80,6 +80,14 @@ function Initialize() {
     sortHeaders.forEach(btn => {
         btn.onclick = () => sortTable(btn.dataset.sortOrder);
     })
+
+    const url = new URL(window.location.href);
+    const currentSortOrder = url.searchParams.get('sortOrder');
+
+    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+    if (sortBtn) {
+        sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc, sortBtn.dataset.sortType))
+    }
 
 }
 

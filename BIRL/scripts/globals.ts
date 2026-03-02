@@ -59,7 +59,14 @@ const
         Added: 'Added',
         Updated: 'Updated',
         Deleted: 'Deleted'
-    });
+    }),
+
+    SortType = Object.freeze({
+        Generic: "Generic",
+        Alpha: "Alpha",
+        Numeric: "Numeric"
+    })
+    ;
 
 class BIRLMessage {
 
@@ -113,4 +120,20 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool }
+function sortIndicator(order: string, asc: string, desc: string, type?: string) {
+    let result: string;
+
+    if (type == SortType.Alpha) {
+        result = order == asc ? 'up-alpha' : order == desc ? 'down-alpha' : ''
+    }
+    else if (type == SortType.Numeric) {
+        result = order == asc ? "up-numeric" : order == desc ? "down-numeric" : ''
+    }
+    else {
+        result = order == asc ? "up" : order == desc ? "down" : ''
+    }
+
+    return result;
+}
+
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, sortIndicator }

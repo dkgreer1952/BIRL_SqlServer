@@ -30,16 +30,16 @@ namespace BIRL.Pages.Reports
         public BooksByListAndRankModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<BooksByListAndRankModel> logger)
             : base(context, configuration, authorizationService, options, logger) { }
 
-        public const string List_Asc_Sort = "List_Asc_Sort";
-        public const string List_Desc_Sort = "List_Desc_Sort";
-        public const string Rank_Asc_Sort = "Rank_Asc_Sort";
-        public const string Rank_Desc_Sort = "Rank_Desc_Sort";
-        public const string NumBooks_Asc_Sort = "NumBooks_Asc_Sort";
-        public const string NumBooks_Desc_Sort = "NumBooks_Desc_Sort";
+        public const string List_Asc = "List_Asc";
+        public const string List_Desc = "List_Desc";
+        public const string Rank_Asc = "Rank_Asc";
+        public const string Rank_Desc = "Rank_Desc";
+        public const string NumBooks_Asc = "NumBooks_Asc";
+        public const string NumBooks_Desc = "NumBooks_Desc";
 
-        public string ListSort { get; set; } = List_Desc_Sort;
-        public string RankSort { get; set; } = Rank_Desc_Sort;
-        public string NumBooksSort { get; set; } = NumBooks_Asc_Sort;
+        public string ListSort { get; set; } = List_Desc;
+        public string RankSort { get; set; } = Rank_Desc;
+        public string NumBooksSort { get; set; } = NumBooks_Asc;
 
         [BindProperty(SupportsGet = true)]
         public string sortOrder { get; set; }
@@ -155,18 +155,18 @@ namespace BIRL.Pages.Reports
             {
                 //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-                ListSort = sortOrder == List_Asc_Sort ? List_Desc_Sort : List_Asc_Sort;
-                RankSort = sortOrder == Rank_Asc_Sort ? Rank_Desc_Sort : Rank_Asc_Sort;
-                NumBooksSort = sortOrder == NumBooks_Asc_Sort ? NumBooks_Desc_Sort : NumBooks_Asc_Sort;
+                ListSort = sortOrder == List_Asc ? List_Desc : List_Asc;
+                RankSort = sortOrder == Rank_Asc ? Rank_Desc : Rank_Asc;
+                NumBooksSort = sortOrder == NumBooks_Asc ? NumBooks_Desc : NumBooks_Asc;
 
                 qryReport = sortOrder switch
                 {
-                    List_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
-                    List_Desc_Sort => qryReport.OrderByDescending(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
-                    Rank_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
-                    Rank_Desc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank != null).ThenByDescending(l => l.rank),
-                    NumBooks_Asc_Sort => qryReport.OrderBy(l => l.listName).ThenBy(l => l.numBooks),
-                    NumBooks_Desc_Sort => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.numBooks),
+                    List_Asc => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    List_Desc => qryReport.OrderByDescending(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    Rank_Asc => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank == null).ThenBy(l => l.rank),
+                    Rank_Desc => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.rank != null).ThenByDescending(l => l.rank),
+                    NumBooks_Asc => qryReport.OrderBy(l => l.listName).ThenBy(l => l.numBooks),
+                    NumBooks_Desc => qryReport.OrderBy(l => l.listName).ThenByDescending(l => l.numBooks),
                     _ => null //Invalid sortOrder parameter
                 };
 

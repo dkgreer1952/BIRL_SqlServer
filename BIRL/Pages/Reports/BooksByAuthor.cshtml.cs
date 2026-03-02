@@ -15,19 +15,19 @@ public class BooksByAuthorModel : BasePageModel
     public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<BooksByAuthorModel> logger)
         : base(context, configuration, authorizationService, options, logger) { }
 
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
-    public const string Books_Asc_Sort = "Books_Asc_Sort";
-    public const string Books_Desc_Sort = "Books_Desc_Sort";
-    public const string Have_Asc_Sort = "Have_Asc_Sort";
-    public const string Have_Desc_Sort = "Have_Desc_Sort";
-    public const string Read_Asc_Sort = "Read_Asc_Sort";
-    public const string Read_Desc_Sort = "Read_Desc_Sort";
+    public const string Author_Asc = "Author_Asc";
+    public const string Author_Desc = "Author_Desc";
+    public const string Books_Asc = "Books_Asc";
+    public const string Books_Desc = "Books_Desc";
+    public const string Have_Asc = "Have_Asc";
+    public const string Have_Desc = "Have_Desc";
+    public const string Read_Asc = "Read_Asc";
+    public const string Read_Desc = "Read_Desc";
 
-    public string AuthorSort { get; set; } = Author_Asc_Sort;
-    public string BooksSort { get; set; } = Books_Desc_Sort;
-    public string HaveSort { get; set; } = Have_Asc_Sort;
-    public string ReadSort { get; set; } = Read_Asc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc;
+    public string BooksSort { get; set; } = Books_Desc;
+    public string HaveSort { get; set; } = Have_Asc;
+    public string ReadSort { get; set; } = Read_Asc;
 
     public BirlBooksByAuthor[] Items;
 
@@ -71,21 +71,21 @@ public class BooksByAuthorModel : BasePageModel
         {
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
-            BooksSort = sortOrder == Books_Desc_Sort ? Books_Asc_Sort : Books_Desc_Sort;
-            HaveSort = sortOrder == Have_Asc_Sort ? Have_Desc_Sort : Have_Asc_Sort;
-            ReadSort = sortOrder == Read_Asc_Sort ? Read_Desc_Sort : Read_Asc_Sort;
+            AuthorSort = sortOrder == Author_Asc ? Author_Desc : Author_Asc;
+            BooksSort = sortOrder == Books_Desc ? Books_Asc : Books_Desc;
+            HaveSort = sortOrder == Have_Asc ? Have_Desc : Have_Asc;
+            ReadSort = sortOrder == Read_Asc ? Read_Desc : Read_Asc;
 
             qryReport = sortOrder switch
             {
-                Author_Asc_Sort => qryReport.OrderBy(l => l.AuthorName),
-                Author_Desc_Sort => qryReport.OrderByDescending(l => l.AuthorName),
-                Books_Asc_Sort => qryReport.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName),
-                Books_Desc_Sort => qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName),
-                Have_Asc_Sort => qryReport.OrderBy(l => l.NumAcquired),
-                Have_Desc_Sort => qryReport.OrderByDescending(l => l.NumAcquired),
-                Read_Asc_Sort => qryReport.OrderBy(l => l.NumRead),
-                Read_Desc_Sort => qryReport.OrderByDescending(l => l.NumRead),
+                Author_Asc => qryReport.OrderBy(l => l.AuthorName),
+                Author_Desc => qryReport.OrderByDescending(l => l.AuthorName),
+                Books_Asc => qryReport.OrderBy(l => l.NumBooks).ThenBy(l => l.AuthorName),
+                Books_Desc => qryReport.OrderByDescending(l => l.NumBooks).ThenBy(l => l.AuthorName),
+                Have_Asc => qryReport.OrderBy(l => l.NumAcquired),
+                Have_Desc => qryReport.OrderByDescending(l => l.NumAcquired),
+                Read_Asc => qryReport.OrderBy(l => l.NumRead),
+                Read_Desc => qryReport.OrderByDescending(l => l.NumRead),
                 _ => null //Invalid sortOrder parameter
             };
         }

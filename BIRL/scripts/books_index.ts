@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, sortIndicator } from 'globals';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
 class ColumnCounts {
@@ -226,6 +226,14 @@ function Initialize() {
         btn.onclick = () => sortTable(btn.dataset.sortOrder);
     })
 
+    const url = new URL(window.location.href);
+    const currentSortOrder = url.searchParams.get('sortOrder');
+
+    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+    if (sortBtn) {
+        sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc, sortBtn.dataset.sortType))
+    }
+
 } //Initialize
 
 if (document.readyState === 'loading') {
@@ -274,11 +282,9 @@ function buildUrl(searchIn?: string): string {
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
-
 function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
 }
-
 
 function ShowBookLists(bookid: number) {
     modalListsTitle.textContent = `Lists for book id ${bookid}`;
@@ -297,8 +303,6 @@ function ShowBookLists(bookid: number) {
             alert(error);
         });
 }
-
-
 
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)

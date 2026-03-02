@@ -28,14 +28,14 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.List_Asc_Sort, BooksByListAndRankModel.List_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.ListSort">Name</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.ListSort" data-sort-asc="@BooksByListAndRankModel.List_Asc" data-sort-desc="@BooksByListAndRankModel.List_Desc">Name</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.Rank_Asc_Sort, BooksByListAndRankModel.Rank_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.RankSort">Rank</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.RankSort" data-sort-asc="@BooksByListAndRankModel.Rank_Asc" data-sort-desc="@BooksByListAndRankModel.Rank_Desc">Rank</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListAndRankModel.NumBooks_Asc_Sort, BooksByListAndRankModel.NumBooks_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort">Books</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort" data-sort-asc="@BooksByListAndRankModel.NumBooks_Asc" data-sort-desc="@BooksByListAndRankModel.NumBooks_Desc">Books</button>
                 </th>
                 <th>Qty</th>
             </tr>

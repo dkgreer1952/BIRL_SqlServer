@@ -68,17 +68,17 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Author_Asc_Sort, BooksByAuthorModel.Author_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort">Author</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@BooksByAuthorModel.Author_Asc" data-sort-desc="@BooksByAuthorModel.Author_Desc">Author</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Books_Asc_Sort, BooksByAuthorModel.Books_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.BooksSort">Books</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.BooksSort" data-sort-asc="@BooksByAuthorModel.Books_Asc" data-sort-desc="@BooksByAuthorModel.Books_Desc">Books</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Have_Asc_Sort, BooksByAuthorModel.Have_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.HaveSort">Have</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.HaveSort" data-sort-asc="@BooksByAuthorModel.Have_Asc" data-sort-desc="@BooksByAuthorModel.Have_Desc">Have</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByAuthorModel.Read_Asc_Sort, BooksByAuthorModel.Read_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.ReadSort">Read</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.ReadSort" data-sort-asc="@BooksByAuthorModel.Read_Asc" data-sort-desc="@BooksByAuthorModel.Read_Desc">Read</button>
                 </th>
             </tr>
         </thead>
@@ -113,7 +113,7 @@
 @section Scripts {
 
     <script type="module">
-        import { broadcastChannel, configChannel, dataItems } from 'globals'
+        import { broadcastChannel, configChannel, dataItems, sortIndicator } from 'globals'
         const bcDataChanged = new BroadcastChannel(broadcastChannel),
         bcConfigChanged = new BroadcastChannel(configChannel);
 
@@ -137,6 +137,14 @@
         sortHeaders.forEach(btn => {
             btn.onclick = () => sortTable(btn.dataset.sortOrder);
         })
+
+        const url = new URL(window.location.href);
+        const currentSortOrder = url.searchParams.get('sortOrder');
+
+        const sortBtn = document.querySelector(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+        if (sortBtn) {
+            sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc, sortBtn.dataset.sortType))
+        }
 
     </script>
 }

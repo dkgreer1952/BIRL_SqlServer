@@ -54,26 +54,26 @@
         }
         <thead>
             <tr>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.BookID_Asc_Sort, BooksByListsModel.BookID_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort">ID</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort" data-sort-asc="@BooksByListsModel.BookID_Asc" data-sort-desc="@BooksByListsModel.BookID_Desc">ID</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.Title_Asc_Sort, BooksByListsModel.Title_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.TitleSort">Title</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.TitleSort" data-sort-asc="@BooksByListsModel.Title_Asc" data-sort-desc="@BooksByListsModel.Title_Desc">Title</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.Author_Asc_Sort, BooksByListsModel.Author_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort">Author</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@BooksByListsModel.Author_Asc" data-sort-desc="@BooksByListsModel.Author_Desc">Author</button>
                 </th>
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.Published_Asc_Sort, BooksByListsModel.Published_Desc_Sort) hide-sm">
-                    <button type="button" class="sort-button" data-sort-order="@Model.PublishedSort">Published</button>
+                <th class="hide-sm">
+                    <button type="button" class="sort-button" data-sort-order="@Model.PublishedSort" data-sort-asc="@BooksByListsModel.Published_Asc" data-sort-desc="@BooksByListsModel.Published_Desc">Published</button>
                 </th>
-                <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.NumLists_Asc_Sort, BooksByListsModel.NumLists_Desc_Sort)>
-                    <button type="button" class="sort-button" data-sort-order="@Model.NumListsSort">Lists</button>
+                <th>
+                    <button type="button" class="sort-button" data-sort-order="@Model.NumListsSort" data-sort-asc="@BooksByListsModel.NumLists_Asc" data-sort-desc="@BooksByListsModel.NumLists_Desc">Lists</button>
                 </th>
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.Acquired_Asc_Sort, BooksByListsModel.Acquired_Desc_Sort) hide-md">
-                    <button type="button" class="sort-button" data-sort-order="@Model.HaveSort">Acquired</button>
+                <th class="hide-md">
+                    <button type="button" class="sort-button" data-sort-order="@Model.HaveSort" data-sort-asc="@BooksByListsModel.Acquired_Asc" data-sort-desc="@BooksByListsModel.Acquired_Desc">Acquired</button>
                 </th>
-                <th class="@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, BooksByListsModel.Read_Asc_Sort, BooksByListsModel.Read_Desc_Sort) hide-md">
-                    <button type="button" class="sort-button" data-sort-order="@Model.ReadSort">Read</button>
+                <th class="hide-md">
+                    <button type="button" class="sort-button" data-sort-order="@Model.ReadSort" data-sort-asc="@BooksByListsModel.Read_Asc" data-sort-desc="@BooksByListsModel.Read_Desc">Read</button>
                 </th>
             </tr>
         </thead>

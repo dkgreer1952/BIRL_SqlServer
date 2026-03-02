@@ -156,20 +156,20 @@
                         @{
                             d1["sortOrder"] = Model.TitleSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.Title_Asc_Sort, TitleSearchModel.Title_Desc_Sort)>
-                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">Title</button>
+                        <th>
+                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.TitleSort" data-sort-asc="@TitleSearchModel.Title_Asc" data-sort-desc="@TitleSearchModel.Title_Desc">Title</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.ISBNSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.ISBN_Asc_Sort, TitleSearchModel.ISBN_Desc_Sort)>
-                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">ISBN</button>
+                        <th>
+                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.ISBNSort" data-sort-asc="@TitleSearchModel.ISBN_Asc" data-sort-desc="@TitleSearchModel.ISBN_Desc">ISBN</button>
                         </th>
                         @{
                             d1["sortOrder"] = Model.AuthorSort;
                         }
-                        <th class=@Model.SortIndicator(BasePageModel.SortType.Generic, Model.sortOrder, TitleSearchModel.Author_Asc_Sort, TitleSearchModel.Author_Desc_Sort)>
-                            <button type="submit" asp-all-route-data="d1" title="Toggle Sort">Author</button>
+                        <th>
+                            <button type="submit" class="sort-button" asp-all-route-data="d1" title="Toggle Sort" data-sort-order="@Model.AuthorSort" data-sort-asc="@TitleSearchModel.Author_Asc" data-sort-desc="@TitleSearchModel.Author_Desc">Author</button>
                         </th>
                         <th>Description</th>
                         <th>Cover</th>
@@ -252,6 +252,18 @@
         function ISBNSearch() {
             titleEl.value = ''
             authorEl.value = ''
+        }
+
+        const url = new URL(window.location.href);
+        const currentSortOrder = url.searchParams.get('sortOrder');
+
+        const sortBtn = document.querySelector(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+        if (sortBtn) {
+            sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc))
+        }
+
+        function sortIndicator(order, asc, desc) {
+        return order == asc ? "up" : order == desc ? "down" : '';
         }
 
         //Use event delegation to copy any ISBN with a single listener and handler

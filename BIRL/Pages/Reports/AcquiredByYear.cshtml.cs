@@ -13,10 +13,10 @@ public class AcquiredByYearModel : BasePageModel
     public AcquiredByYearModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<AcquiredByYearModel> logger)
         : base(context, configuration, authorizationService, options, logger) { }
 
-    public const string Year_Asc_Sort = "Year_Asc_Sort";
-    public const string Year_Desc_Sort = "Year_Desc_Sort";
-    public const string Books_Asc_Sort = "Books_Asc_Sort";
-    public const string Books_Desc_Sort = "Books_Desc_Sort";
+    public const string Year_Asc = "Year_Asc";
+    public const string Year_Desc = "Year_Desc";
+    public const string Books_Asc = "Books_Asc";
+    public const string Books_Desc = "Books_Desc";
 
     public class AcquiredByYearModelItems
     {
@@ -25,8 +25,8 @@ public class AcquiredByYearModel : BasePageModel
         public int? Numbooks { get; set; }
     }
 
-    public string YearSort { get; set; } = Year_Asc_Sort;
-    public string BooksSort { get; set; } = Books_Desc_Sort;
+    public string YearSort { get; set; } = Year_Asc;
+    public string BooksSort { get; set; } = Books_Desc;
 
     [BindProperty(SupportsGet = true)]
     public MediaType Media { get; set; }
@@ -72,15 +72,15 @@ public class AcquiredByYearModel : BasePageModel
 
             //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            YearSort = sortOrder == Year_Asc_Sort ? Year_Desc_Sort : Year_Asc_Sort;
-            BooksSort = sortOrder == Books_Desc_Sort ? Books_Asc_Sort : Books_Desc_Sort;
+            YearSort = sortOrder == Year_Asc ? Year_Desc : Year_Asc;
+            BooksSort = sortOrder == Books_Desc ? Books_Asc : Books_Desc;
 
             qryReport = sortOrder switch
             {
-                Year_Asc_Sort => qryReport.OrderBy(l => l.Year),
-                Year_Desc_Sort => qryReport.OrderByDescending(l => l.Year),
-                Books_Asc_Sort => qryReport.OrderBy(l => l.Numbooks),
-                Books_Desc_Sort => qryReport.OrderByDescending(l => l.Numbooks),
+                Year_Asc => qryReport.OrderBy(l => l.Year),
+                Year_Desc => qryReport.OrderByDescending(l => l.Year),
+                Books_Asc => qryReport.OrderBy(l => l.Numbooks),
+                Books_Desc => qryReport.OrderByDescending(l => l.Numbooks),
                 _ => null //Invalid sortOrder parameter
             };
         }

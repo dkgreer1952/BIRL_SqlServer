@@ -20,26 +20,23 @@ public class TitleSearchModel : BasePageModel
         IOptionsValues options, ILogger<TitleSearchModel> logger)
         : base(context, configuration, authorizationService, options, logger)
     {
-        TitleSort = Title_Asc_Sort;
-        ISBNSort = ISBN_Asc_Sort;
-        AuthorSort = Author_Asc_Sort;
     }
 
-    public const string Title_Asc_Sort = "Title_Asc_Sort";
-    public const string Title_Desc_Sort = "Title_Desc_Sort";
-    public const string ISBN_Asc_Sort = "ISBN_Asc_Sort";
-    public const string ISBN_Desc_Sort = "ISBN_Desc_Sort";
-    public const string Author_Asc_Sort = "Author_Asc_Sort";
-    public const string Author_Desc_Sort = "Author_Desc_Sort";
+    public const string Title_Asc = "Title_Asc";
+    public const string Title_Desc = "Title_Desc";
+    public const string ISBN_Asc = "ISBN_Asc";
+    public const string ISBN_Desc = "ISBN_Desc";
+    public const string Author_Asc = "Author_Asc";
+    public const string Author_Desc = "Author_Desc";
 
     [BindNever]
-    public string TitleSort { get; set; } = Title_Asc_Sort;
+    public string TitleSort { get; set; } = Title_Asc;
 
     [BindNever]
-    public string ISBNSort { get; set; } = ISBN_Asc_Sort;
+    public string ISBNSort { get; set; } = ISBN_Asc;
 
     [BindNever]
-    public string AuthorSort { get; set; } = Author_Asc_Sort;
+    public string AuthorSort { get; set; } = Author_Asc;
 
     public string sortOrder { get; set; }
     public string Title { get; set; }
@@ -63,18 +60,18 @@ public class TitleSearchModel : BasePageModel
             {
                 //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-                TitleSort = sortOrder == Title_Asc_Sort ? Title_Desc_Sort : Title_Asc_Sort;
-                ISBNSort = sortOrder == ISBN_Asc_Sort ? ISBN_Desc_Sort : ISBN_Asc_Sort;
-                AuthorSort = sortOrder == Author_Asc_Sort ? Author_Desc_Sort : Author_Asc_Sort;
+                TitleSort = sortOrder == Title_Asc ? Title_Desc : Title_Asc;
+                ISBNSort = sortOrder == ISBN_Asc ? ISBN_Desc : ISBN_Asc;
+                AuthorSort = sortOrder == Author_Asc ? Author_Desc : Author_Asc;
 
                 qryResults = sortOrder switch
                 {
-                    Title_Asc_Sort => qryResults.OrderBy(i => i.Title, StringComparer.OrdinalIgnoreCase),
-                    Title_Desc_Sort => qryResults.OrderByDescending(i => i.Title, StringComparer.OrdinalIgnoreCase),
-                    Author_Asc_Sort => qryResults.OrderBy(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
-                    Author_Desc_Sort => qryResults.OrderByDescending(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
-                    ISBN_Asc_Sort => qryResults.OrderBy(i => i.ISBN?[0].Isbn),
-                    ISBN_Desc_Sort => qryResults.OrderByDescending(i => i.ISBN?[0].Isbn),
+                    Title_Asc => qryResults.OrderBy(i => i.Title, StringComparer.OrdinalIgnoreCase),
+                    Title_Desc => qryResults.OrderByDescending(i => i.Title, StringComparer.OrdinalIgnoreCase),
+                    Author_Asc => qryResults.OrderBy(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
+                    Author_Desc => qryResults.OrderByDescending(i => i.Authors?[0], StringComparer.OrdinalIgnoreCase),
+                    ISBN_Asc => qryResults.OrderBy(i => i.ISBN?[0].Isbn),
+                    ISBN_Desc => qryResults.OrderByDescending(i => i.ISBN?[0].Isbn),
                     _ => qryResults
                 };
             }

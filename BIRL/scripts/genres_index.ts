@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, sortIndicator } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -6,65 +6,85 @@ const
 
     numGenres = getElementById('numgenres');
 
-bcDataChanged.onmessage = (messageEvent) => {
-    const birlMsg = messageEvent.data as BIRLMessage;
-    switch (birlMsg.item) {
-        case dataItems.DataOwner: location.href = '/Genres'; break;
-        case dataItems.Book:
-            if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                let url
-                rows.forEach(row => {
-                    url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                    fetch(url, {
-                        method: 'get',
-                    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                    ).then((numbooks) => {
-                        row.querySelector("a.numbooks").textContent = numbooks;
-                        row.removeAttribute(dataItems.BookAttribute);
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
+function Initialize() {
+    bcDataChanged.onmessage = (messageEvent) => {
+        const birlMsg = messageEvent.data as BIRLMessage;
+        switch (birlMsg.item) {
+            case dataItems.DataOwner: location.href = '/Genres'; break;
+            case dataItems.Book:
+                if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
+                    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
+                    let url
+                    rows.forEach(row => {
+                        url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
+                        fetch(url, {
+                            method: 'get',
+                        }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+                        ).then((numbooks) => {
+                            row.querySelector("a.numbooks").textContent = numbooks;
+                            row.removeAttribute(dataItems.BookAttribute);
+                        }).catch((error) => {
+                            console.error(error)
+                            alert(error)
+                        });
                     });
-                });
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                location.reload();
-            }
-            break;
-        case dataItems.Genre:
-            if (birlMsg.action == dataActions.Added) {
-                AddGenre(birlMsg.id, birlMsg.owner);
-            }
-            else if (birlMsg.action == dataActions.Deleted) {
-                DeleteGenre(birlMsg.id);
-            }
-            else if (birlMsg.action == dataActions.Updated) {
-                UpdateGenre(birlMsg.id, birlMsg.owner);
-            }
-            break;
-        case dataItems.BooksGenresLink:
-            const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
-            if (row != null) {
-                row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-            }
-            break;
-        default:
-    }
-    ;
-};
-
-bcConfigChanged.onmessage = (messageEvent) => {
-    const configMsg = messageEvent.data as ConfigMessage;
-    switch (configMsg.item) {
-        case configItems.Banner: setBanner(); break;
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    location.reload();
+                }
+                break;
+            case dataItems.Genre:
+                if (birlMsg.action == dataActions.Added) {
+                    AddGenre(birlMsg.id, birlMsg.owner);
+                }
+                else if (birlMsg.action == dataActions.Deleted) {
+                    DeleteGenre(birlMsg.id);
+                }
+                else if (birlMsg.action == dataActions.Updated) {
+                    UpdateGenre(birlMsg.id, birlMsg.owner);
+                }
+                break;
+            case dataItems.BooksGenresLink:
+                const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
+                if (row != null) {
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                }
+                break;
+            default:
+        }
+        ;
     };
-};
 
-const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
-sortHeaders.forEach(btn => {
-    btn.onclick = () => sortTable(btn.dataset.sortOrder);
-})
+    bcConfigChanged.onmessage = (messageEvent) => {
+        const configMsg = messageEvent.data as ConfigMessage;
+        switch (configMsg.item) {
+            case configItems.Banner: setBanner(); break;
+        };
+    };
+
+    const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
+    sortHeaders.forEach(btn => {
+        btn.onclick = () => sortTable(btn.dataset.sortOrder);
+    })
+
+    const url = new URL(window.location.href);
+    const currentSortOrder = url.searchParams.get('sortOrder');
+
+    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+    if (sortBtn) {
+        sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc, sortBtn.dataset.sortType))
+    }
+
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
 
 function AddGenre(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];

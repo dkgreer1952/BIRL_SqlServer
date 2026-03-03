@@ -65,19 +65,19 @@
             <thead>
                 <tr>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort" data-sort-asc="@BooksAndListsModel.BookID_Asc" data-sort-desc="@BooksAndListsModel.BookID_Desc">ID</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.TitleSort" data-sort-asc="@BooksAndListsModel.Title_Asc" data-sort-desc="@BooksAndListsModel.Title_Desc">Title</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@BooksAndListsModel.Author_Asc" data-sort-desc="@BooksAndListsModel.Author_Desc">Author</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.BookCreateDateSort" data-sort-asc="@BooksAndListsModel.Book_CreateDate_Asc" data-sort-desc="@BooksAndListsModel.Book_CreateDate_Desc">CreateDate</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.BookModDateSort" data-sort-asc="@BooksAndListsModel.Book_ModDate_Asc" data-sort-desc="@BooksAndListsModel.Book_ModDate_Desc">ModDate</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</button>
                     </th>
                     <th><table class="list-table"><tr><td>Lists</td><td>Assigned</td><td class="hide-md">Updated</td><td>Rank</td></tr></table></th>
                 </tr>

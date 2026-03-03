@@ -18,48 +18,36 @@ public class IndexModel : BasePageModel
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<IndexModel> logger)
         : base(context, configuration, authorizationService, options, logger) { }
 
-    public const string ListId_Asc = "ListId_Asc";
-    public const string ListId_Desc = "ListId_Desc";
-    public const string ListName_Asc = "ListName_Asc";
-    public const string ListName_Desc = "ListName_Desc";
-    public const string Description_Asc = "Description_Asc";
-    public const string Description_Desc = "Description_Desc";
-    public const string Importance_Asc = "Importance_Asc";
-    public const string Importance_Desc = "Importance_Desc";
-    public const string Completed_Asc = "Completed_Asc";
-    public const string Completed_Desc = "Completed_Desc";
-    public const string NumBooks_Asc = "NumBooks_Asc";
-    public const string NumBooks_Desc = "NumBooks_Desc";
+    //Column names
+    const string Id = "Id";
+    const string Name = "Name";
+    const string Description = "Description";
+    const string Importance = "Importance";
+    const string Completed = "Completed";
+    const string Books = "Books";
+
+    public readonly SortColumn[] Cols =
+    [
+        new SortColumn(Id, desc),
+        new SortColumn(Name, asc),
+        new SortColumn(Description, asc),
+        new SortColumn(Importance, asc),
+        new SortColumn(Completed, asc),
+        new SortColumn(Books, desc)
+    ];
 
     public int NumLists;
-    public string ListIdSort { get; set; } = ListId_Desc;
-    public string ListNameSort { get; set; } = ListName_Asc;
-    public string DescriptionSort { get; set; } = Description_Asc;
-    public string ImportanceSort { get; set; } = Importance_Asc;
-    public string CompletedSort { get; set; } = Completed_Asc;
-    public string NumBooksSort { get; set; } = NumBooks_Desc;
 
     [BindProperty(SupportsGet = true)]
-    public string sortOrder { get; set; }
+    public string sortCol { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string sortDir { get; set; }
 
     public BooklistItem[] booklists;
     public BooklistItem booklist;
     public async Task<IActionResult> OnGetAsync()
     {
-        //IQueryable<BooklistItem> qryListReport = from l in _context.Lists
-        //                                         orderby l.ListName
-        //                                         select new BooklistItem
-        //                                         {
-        //                                             Listid = l.ListId,
-        //                                             Listname = l.ListName,
-        //                                             Description = l.Description,
-        //                                             Listurl = l.ListUrl,
-        //                                             Completed = l.Status,
-        //                                             Ownerid = l.OwnerId,
-        //                                             NumBooks = l.BooksListsLinks.Count
-        //                                         };
-
         IQueryable<BooklistItem> qryListReport =
             from booklists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
             join listLinks in _context.BooksListsLinks
@@ -92,33 +80,24 @@ public class IndexModel : BasePageModel
             qryListReport = qryListReport.Where(l => l.Ownerid.Equals(DataOwner));
         }
 
-        if (!string.IsNullOrEmpty(sortOrder))
+        if (!string.IsNullOrEmpty(sortCol))
         {
-            //Toggle the column sort direction if the same column was clicked.  Set all others to asc sort.
 
-            ListIdSort = sortOrder == ListId_Desc ? ListId_Asc : ListId_Desc;
-            ListNameSort = sortOrder == ListName_Asc ? ListName_Desc : ListName_Asc;
-            DescriptionSort = sortOrder == Description_Asc ? Description_Desc : Description_Asc;
-            ImportanceSort = sortOrder == Importance_Asc ? Importance_Desc : Importance_Asc;
-            CompletedSort = sortOrder == Completed_Asc ? Completed_Desc : Completed_Asc;
-            NumBooksSort = sortOrder == NumBooks_Desc ? NumBooks_Asc : NumBooks_Desc;
-
-            qryListReport = sortOrder switch
+            qryListReport = (sortCol, sortDir) switch
             {
-                ListId_Asc => qryListReport.OrderBy(l => l.Listid),
-                ListId_Desc => qryListReport.OrderByDescending(l => l.Listid),
-                ListName_Asc => qryListReport.OrderBy(l => l.Listname),
-                ListName_Desc => qryListReport.OrderByDescending(l => l.Listname),
-                Description_Asc => qryListReport.OrderBy(l => l.Description),
-                Description_Desc => qryListReport.OrderByDescending(l => l.Description),
-                Importance_Asc => qryListReport.OrderBy(l => l.Importance == null ? 1 : 0)
-                .ThenBy(l => l.Importance).ThenBy(l => l.Listname),
-                Importance_Desc => qryListReport.OrderByDescending(l => l.Importance != null)
+                (Id, asc) => qryListReport.OrderBy(l => l.Listid),
+                (Id, desc) => qryListReport.OrderByDescending(l => l.Listid),
+                (Name, asc) => qryListReport.OrderBy(l => l.Listname),
+                (Name, desc) => qryListReport.OrderByDescending(l => l.Listname),
+                (Description, asc) => qryListReport.OrderBy(l => l.Description),
+                (Description, desc) => qryListReport.OrderByDescending(l => l.Description),
+                (Importance, asc) => qryListReport.OrderBy(l => l.Importance).ThenBy(l => l.Listname),
+                (Importance, desc) => qryListReport.OrderByDescending(l => l.Importance != null)
                 .ThenByDescending(l => l.Importance).ThenBy(l => l.Listname),
-                Completed_Asc => qryListReport.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
-                Completed_Desc => qryListReport.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
-                NumBooks_Asc => qryListReport.OrderBy(l => l.NumBooks),
-                NumBooks_Desc => qryListReport.OrderByDescending(l => l.NumBooks),
+                (Completed, asc) => qryListReport.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
+                (Completed, desc) => qryListReport.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
+                (Books, asc) => qryListReport.OrderBy(l => l.NumBooks),
+                (Books, desc) => qryListReport.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
             };
         }

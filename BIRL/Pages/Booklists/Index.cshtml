@@ -30,22 +30,22 @@
             <thead>
                 <tr>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.ListIdSort" data-sort-asc="@IndexModel.ListId_Asc" data-sort-desc="@IndexModel.ListId_Desc">ID</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.ListNameSort" data-sort-asc="@IndexModel.ListName_Asc" data-sort-desc="@IndexModel.ListName_Desc">Name</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.DescriptionSort" data-sort-asc="@IndexModel.Description_Asc" data-sort-desc="@IndexModel.Description_Desc">Description</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.ImportanceSort" data-sort-asc="@IndexModel.Importance_Asc" data-sort-desc="@IndexModel.Importance_Desc">Importance</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.CompletedSort" data-sort-asc="@IndexModel.Completed_Asc" data-sort-desc="@IndexModel.Completed_Desc">Completed</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort" data-sort-asc="@IndexModel.NumBooks_Asc" data-sort-desc="@IndexModel.NumBooks_Desc">Books</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</button>
                     </th>
                     <th>&nbsp;</th>
                 </tr>

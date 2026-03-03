@@ -33,7 +33,6 @@
     <div class="fixed-headers mt-2">
         <form method="post" id="theForm">
             <button hidden disabled type=submit>Disable Enter to submit</button>
-            <input type="hidden" asp-for="sortOrder" />
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner mx-1";
             }
@@ -79,20 +78,20 @@
             <thead>
                 <tr>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.AuthorIDSort" data-sort-asc="@AuthorsModel.AuthorID_Asc" data-sort-desc="@AuthorsModel.AuthorID_Desc">ID</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@AuthorsModel.Author_Asc" data-sort-desc="@AuthorsModel.Author_Desc">Name</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.BornSort" data-sort-asc="@AuthorsModel.Born_Asc" data-sort-desc="@AuthorsModel.Born_Desc">Born</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.DiedSort" data-sort-asc="@AuthorsModel.Died_Asc" data-sort-desc="@AuthorsModel.Died_Desc">Died</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
                     </th>
-                    <th class="hide-md">Description</th>
+                    <th class="hide-md">@Model.Cols[4].ColName</th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort">Books</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</button>
                     </th>
                     <th></th>
                 </tr>

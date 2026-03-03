@@ -57,10 +57,10 @@
         <thead>
             <tr>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.YearSort" data-sort-asc="@AcquiredByYearModel.Year_Asc" data-sort-desc="@AcquiredByYearModel.Year_Desc">Year</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.BooksSort" data-sort-asc="@AcquiredByYearModel.Books_Asc" data-sort-desc="@AcquiredByYearModel.Books_Desc">Books</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                 </th>
             </tr>
         </thead>
@@ -95,7 +95,7 @@
 @section Scripts {
 
     <script type="module">
-        import { broadcastChannel, configChannel, dataItems, configItems, sortIndicator } from 'globals'
+        import { broadcastChannel, configChannel, dataItems, configItems, sortTable, IndicatorClass } from 'globals'
         const
         bcDataChanged = new BroadcastChannel(broadcastChannel),
         bcConfigChanged = new BroadcastChannel(configChannel);
@@ -122,17 +122,19 @@
             }
         }
 
-        const sortHeaders = document.querySelectorAll(`table thead button`);
+        const sortHeaders = document.querySelectorAll('button.sort-button');
         sortHeaders.forEach(btn => {
-            btn.onclick = () => sortTable(btn.dataset.sortOrder);
+            btn.onclick = () => sortTable(btn);
         })
 
+        //Apply the up or down sort direction indicator to the current sort column header
         const url = new URL(window.location.href);
-        const currentSortOrder = url.searchParams.get('sortOrder');
+        const sortCol = url.searchParams.get('sortCol');
 
-        const sortBtn = document.querySelector(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+        const sortBtn = document.querySelector(`[data-col-name="${sortCol}"]`);
         if (sortBtn) {
-            sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc))
+            const sortDir = url.searchParams.get('sortDir');
+            sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
         }
 
     </script>

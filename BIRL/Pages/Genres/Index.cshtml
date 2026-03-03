@@ -28,13 +28,14 @@
             <thead>
                 <tr>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.GenreIdSort" data-sort-asc="@IndexModel.GenreId_Asc" data-sort-desc="@IndexModel.GenreId_Desc">ID</button>
+                        @* <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir" data-col-type="@Model.Cols[0].ColType">@Model.Cols[0].ColName</button> *@
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.GenreNameSort" data-sort-asc="@IndexModel.GenreName_Asc" data-sort-desc="@IndexModel.GenreName_Desc">Name</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                     </th>
                     <th>
-                        <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort" data-sort-asc="@IndexModel.NumBooks_Asc" data-sort-desc="@IndexModel.NumBooks_Desc">Books</button>
+                        <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                     </th>
                     <th>&nbsp;</th>
                 </tr>

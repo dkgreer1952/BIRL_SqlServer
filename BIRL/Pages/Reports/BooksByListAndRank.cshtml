@@ -29,13 +29,13 @@
         <thead>
             <tr>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.ListSort" data-sort-asc="@BooksByListAndRankModel.List_Asc" data-sort-desc="@BooksByListAndRankModel.List_Desc">Name</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.RankSort" data-sort-asc="@BooksByListAndRankModel.Rank_Asc" data-sort-desc="@BooksByListAndRankModel.Rank_Desc">Rank</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.NumBooksSort" data-sort-asc="@BooksByListAndRankModel.NumBooks_Asc" data-sort-desc="@BooksByListAndRankModel.NumBooks_Desc">Books</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                 </th>
                 <th>Qty</th>
             </tr>

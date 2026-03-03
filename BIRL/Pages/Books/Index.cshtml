@@ -67,7 +67,6 @@
             <span class="flex-grow-0 flex-shrink-0" asp-validation-for="Search"></span>
             <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" id="btnExcelExport" title="Export to Excel"><img height="32" alt="Excel Export" src="~/images/Excel.ico" /></button>
         </div>
-        <input type="hidden" asp-for="sortOrder" />
         <input type="hidden" asp-for="Rank" />
     </form>
     <div id="sqlinfoPlaceholder"></div>

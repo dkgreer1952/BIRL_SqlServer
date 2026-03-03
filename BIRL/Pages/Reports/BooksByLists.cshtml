@@ -20,7 +20,6 @@
         <div class="col-md">
             <form method="post" id="theForm">
                 <button hidden disabled type=submit>Disable Enter to submit</button>
-                <input type="hidden" asp-for="sortOrder" />
                 <div class="d-flex align-items-center justify-content-center">
                     <span class="badge text-bg-info rounded-pill me-2 hide-md">@Model.numBooks Books </span>
                     <label asp-for="HaveType"></label>
@@ -55,25 +54,25 @@
         <thead>
             <tr>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort" data-sort-asc="@BooksByListsModel.BookID_Asc" data-sort-desc="@BooksByListsModel.BookID_Desc">ID</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.TitleSort" data-sort-asc="@BooksByListsModel.Title_Asc" data-sort-desc="@BooksByListsModel.Title_Desc">Title</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@BooksByListsModel.Author_Asc" data-sort-desc="@BooksByListsModel.Author_Desc">Author</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
                 </th>
                 <th class="hide-sm">
-                    <button type="button" class="sort-button" data-sort-order="@Model.PublishedSort" data-sort-asc="@BooksByListsModel.Published_Asc" data-sort-desc="@BooksByListsModel.Published_Desc">Published</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
                 </th>
                 <th>
-                    <button type="button" class="sort-button" data-sort-order="@Model.NumListsSort" data-sort-asc="@BooksByListsModel.NumLists_Asc" data-sort-desc="@BooksByListsModel.NumLists_Desc">Lists</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</button>
                 </th>
                 <th class="hide-md">
-                    <button type="button" class="sort-button" data-sort-order="@Model.HaveSort" data-sort-asc="@BooksByListsModel.Acquired_Asc" data-sort-desc="@BooksByListsModel.Acquired_Desc">Acquired</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</button>
                 </th>
                 <th class="hide-md">
-                    <button type="button" class="sort-button" data-sort-order="@Model.ReadSort" data-sort-asc="@BooksByListsModel.Read_Asc" data-sort-desc="@BooksByListsModel.Read_Desc">Read</button>
+                    <button type="button" class="sort-button" data-col-name="@Model.Cols[6].ColName" data-sort-dir="@Model.Cols[6].SortDir">@Model.Cols[6].ColName</button>
                 </th>
             </tr>
         </thead>

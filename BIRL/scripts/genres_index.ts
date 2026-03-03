@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, sortIndicator } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, sortTable, IndicatorClass } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -62,19 +62,20 @@ function Initialize() {
         };
     };
 
-    const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`table thead button`);
+    const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`button.sort-button`);
     sortHeaders.forEach(btn => {
-        btn.onclick = () => sortTable(btn.dataset.sortOrder);
+        btn.onclick = () => sortTable(btn);
     })
 
+    //Apply the up or down sort direction indicator to the current sort column header
     const url = new URL(window.location.href);
-    const currentSortOrder = url.searchParams.get('sortOrder');
+    const sortCol = url.searchParams.get('sortCol');
 
-    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-sort-asc="${currentSortOrder}"], [data-sort-desc="${currentSortOrder}"]`);
+    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-col-name="${sortCol}"]`);
     if (sortBtn) {
-        sortBtn.classList.add(sortIndicator(currentSortOrder, sortBtn.dataset.sortAsc, sortBtn.dataset.sortDesc, sortBtn.dataset.sortType))
+        const sortDir = url.searchParams.get('sortDir');
+        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
     }
-
 }
 
 if (document.readyState === 'loading') {

@@ -22,7 +22,6 @@ declare global {
     function BookSearch(title: string, AuthorName: string): void
     function displayBusyIndicator(): void
     function getCookie(cname: string): string
-    function sortTable(sortCol: string): void
 }
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
@@ -120,20 +119,43 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-function sortIndicator(order: string, asc: string, desc: string, type?: string) {
-    let result: string;
+function IndicatorClass(colType: string, sortDir: string) {
+    let iClass: string;
 
-    if (type == SortType.Alpha) {
-        result = order == asc ? "up-alpha" : "down-alpha";
-    }
-    else if (type == SortType.Numeric) {
-        result = order == asc ? "up-numeric" : "down-numeric";
-    }
-    else {
-        result = order == asc ? "up" : "down";
+    switch (colType) {
+        case SortType.Numeric:
+            iClass = sortDir == 'asc' ? 'up-numeric' : 'down-numeric'; break;
+        case SortType.Alpha:
+            iClass = sortDir == 'asc' ? 'up-alpha' : 'down-alpha'; break;
+        default:
+            iClass = sortDir == 'asc' ? 'up' : 'down'; break;
     }
 
-    return result;
+    return iClass;
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, sortIndicator }
+function sortTable(btn: HTMLButtonElement) {
+    //Sort the table by column
+    const url = new URL(window.location.href);
+    const btnCol = btn.dataset.colName;
+    let sortCol = url.searchParams.get('sortCol');
+    let sortDir = url.searchParams.get('sortDir');
+
+    if (!sortCol || btnCol != sortCol) {
+        //No previous sort, or different sort column clicked.  Initialize to clicked button defaults
+        sortCol = btnCol;
+        sortDir = btn.dataset.sortDir;
+    }
+    else {
+        //Previous sort of same column.  Flip direction
+        sortDir = sortDir == 'asc' ? 'desc' : 'asc';
+    }
+
+    url.searchParams.set('sortCol', sortCol);
+    url.searchParams.set('sortDir', sortDir);
+
+    location.replace(url);
+
+}
+
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, IndicatorClass, sortTable }

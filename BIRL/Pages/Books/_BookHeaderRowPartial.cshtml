@@ -2,51 +2,51 @@
 @model BooksModel
 <tr>
     <th>
-        <button type="button" class="sort-button" data-sort-order="@Model.BookIDSort" data-sort-asc="@BooksModel.BookID_Asc" data-sort-desc="@BooksModel.BookID_Desc">@Html.DisplayNameFor(model => model.books[0].Bookid)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
     </th>
     <th>
-        <button type="button" class="sort-button" data-sort-order="@Model.TitleSort" data-sort-asc="@BooksModel.Title_Asc" data-sort-desc="@BooksModel.Title_Desc">@Html.DisplayNameFor(model => model.books[0].Title)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
     </th>
     <th>
-        <button type="button" class="sort-button" data-sort-order="@Model.AuthorSort" data-sort-asc="@BooksModel.Author_Asc" data-sort-desc="@BooksModel.Author_Desc">@Html.DisplayNameFor(model => model.books[0].Authors)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
     </th>
     <th class="hide-md">
-        <button type="button" class="sort-button" data-sort-order="@Model.GenreSort" data-sort-asc="@BooksModel.Genre_Asc" data-sort-desc="@BooksModel.Genre_Desc">@Html.DisplayNameFor(model => model.books[0].Genres)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
     </th>
     <th class="hide-lg">
-        <button type="button" class="sort-button" data-sort-order="@Model.PublishedSort" data-sort-asc="@BooksModel.Published_Asc" data-sort-desc="@BooksModel.Published_Desc">@Html.DisplayNameFor(model => model.books[0].Firstpublished)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</button>
     </th>
     <th class="hide-sm">
-        <button type="button" class="sort-button" data-sort-order="@Model.ListsSort" data-sort-asc="@BooksModel.Lists_Asc" data-sort-desc="@BooksModel.Lists_Desc">@Html.DisplayNameFor(model => model.books[0].Numlists)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</button>
     </th>
     <th class="hide-md">
         <div id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.HardcoverSort" data-sort-asc="@BooksModel.Hardcover_Asc" data-sort-desc="@BooksModel.Hardcover_Desc">@Html.DisplayNameFor(model => model.books[0].Hardcover)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[6].ColName" data-sort-dir="@Model.Cols[6].SortDir">@Model.Cols[6].ColName</button>
     </th>
     <th class="hide-md">
         <div id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.PaperbackSort" data-sort-asc="@BooksModel.Paperback_Asc" data-sort-desc="@BooksModel.Paperback_Desc">@Html.DisplayNameFor(model => model.books[0].Paperback)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[7].ColName" data-sort-dir="@Model.Cols[7].SortDir">@Model.Cols[7].ColName</button>
     </th>
     <th class="hide-md">
         <div id="numKindle" class="header-count">@Model.columnCounts.NumKindle</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.KindleSort" data-sort-asc="@BooksModel.Kindle_Asc" data-sort-desc="@BooksModel.Kindle_Desc">@Html.DisplayNameFor(model => model.books[0].Kindle)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[8].ColName" data-sort-dir="@Model.Cols[8].SortDir">@Model.Cols[8].ColName</button>
     </th>
     <th class="hide-md">
         <div id="numNook" class="header-count">@Model.columnCounts.NumNook</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.NookSort" data-sort-asc="@BooksModel.Nook_Asc" data-sort-desc="@BooksModel.Nook_Desc">@Html.DisplayNameFor(model => model.books[0].Nook)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[9].ColName" data-sort-dir="@Model.Cols[9].SortDir">@Model.Cols[9].ColName</button>
     </th>
     <th class="hide-sm">
         <div id="numAcquired" class="header-count">@Model.columnCounts.NumAcquired</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.AcquiredSort" data-sort-asc="@BooksModel.Acquired_Asc" data-sort-desc="@BooksModel.Acquired_Desc">@Html.DisplayNameFor(model => model.books[0].Acquired)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[10].ColName" data-sort-dir="@Model.Cols[10].SortDir">@Model.Cols[10].ColName</button>
     </th>
     <th class="hide-xl">
         <div id="numRead" class="header-count">@Model.columnCounts.NumRead</div>
-        <button type="button" class="sort-button" data-sort-order="@Model.ReadSort" data-sort-asc="@BooksModel.Read_Asc" data-sort-desc="@BooksModel.Read_Desc">@Html.DisplayNameFor(model => model.books[0].Read)</button>
+        <button type="button" class="sort-button" data-col-name="@Model.Cols[11].ColName" data-sort-dir="@Model.Cols[11].SortDir">@Model.Cols[11].ColName</button>
     </th>
     @if (Model.Listid != 0)
     {
         <th class="hide-sm">
-            <button type="button" class="sort-button" data-sort-order="@Model.RankSort" data-sort-asc="@BooksModel.Rank_Asc" data-sort-desc="@BooksModel.Rank_Desc">Rank</button>
+            <button type="button" class="sort-button" data-col-name="@Model.Cols[12].ColName" data-sort-dir="@Model.Cols[12].SortDir">@Model.Cols[12].ColName</button>
         </th>
     }
     else

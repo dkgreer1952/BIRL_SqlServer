@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise, WikiName } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),

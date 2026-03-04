@@ -1,4 +1,9 @@
-﻿// @ts-check
+﻿/*! 
+    Book Inventory and Reading List (BIRL) 
+    window-scoped scripts
+    Author: Keith Greer
+*/
+// @ts-check
 let Leaving = true;
 let WikiWindow;
 let GoodreadsWindow;

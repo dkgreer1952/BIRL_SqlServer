@@ -1,4 +1,10 @@
-﻿//Manual versioning is necessary due to framework limitations
+﻿/*! 
+    Book Inventory and Reading List (BIRL)
+    module-scoped scripts
+    Author: Keith Greer
+*/
+
+//Manual versioning is necessary due to framework limitations
 //v1.4: When changes are made to this file, update the version here and in _Layout in the importmap
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
@@ -159,22 +165,14 @@ function sortTable(btn: HTMLButtonElement) {
 
 function WikiName(AuthorName: string) {
     const url = 'https:////en.wikipedia.org/wiki/';
-    let lastName, firstName, fullName;
 
-    //Do the work of converting the name to Wiki - speak(first_last)
+    //Convert the name to Wiki-speak (first_last)
 
-    if (AuthorName.length > 0) {
+    if (AuthorName?.length > 0) {
 
-        let comma = AuthorName.indexOf(',')
+        const arName = AuthorName.split(',');
 
-        if (comma != -1) {
-            lastName = AuthorName.substring(0, comma)
-            firstName = AuthorName.substring(comma + 2)
-            fullName = firstName + `_` + lastName
-        }
-        else {
-            fullName = AuthorName
-        }
+        const fullName = arName.length > 1 ? `${arName[1].trim()}_${arName[0].trim()}` : arName[0].trim();
 
         //Reuse an existing window on Wiki if open
         if (SearchWindow == null || SearchWindow.closed) {

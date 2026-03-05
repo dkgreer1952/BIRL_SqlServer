@@ -5,11 +5,9 @@
 */
 
 //Manual versioning is necessary due to framework limitations
-//v1.4: When changes are made to this file, update the version here and in _Layout in the importmap
+//v1.5: When changes are made to this file, update the version here and in _Layout in the importmap
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
-
-let SearchWindow: Window
 
 //These are in site.js
 declare global {
@@ -163,56 +161,4 @@ function sortTable(btn: HTMLButtonElement) {
 
 }
 
-function WikiName(AuthorName: string) {
-    const url = 'https:////en.wikipedia.org/wiki/';
-
-    //Convert the name to Wiki-speak (first_last)
-
-    if (AuthorName?.length > 0) {
-
-        const arName = AuthorName.split(',');
-
-        const fullName = arName.length > 1 ? `${arName[1].trim()}_${arName[0].trim()}` : arName[0].trim();
-
-        //Reuse an existing window on Wiki if open
-        if (SearchWindow == null || SearchWindow.closed) {
-            SearchWindow = window.open(url + encodeURIComponent(fullName))
-        }
-        else {
-            SearchWindow.location = url + encodeURIComponent(fullName)
-            SearchWindow.focus()
-        }
-    }
-};
-
-function getFullName(authorName: string) {
-    let fullName = '';
-    if (authorName != null && authorName.length > 0) {
-        let arName = authorName.split(',');
-        fullName = arName.length > 1 ? `${arName[1].trim()} ${arName[0].trim()}` : arName[0];
-    }
-
-    return fullName.replace(/\s+/g, "+");
-}
-
-function encodeTitle(title: string) {
-    return encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, " ")).replace(/(%20)+/g, "+");
-}
-
-function GoodReads(title: string, AuthorName: string) {
-    const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
-    const Title = encodeTitle(title);
-    const fullName = getFullName(AuthorName);
-
-    const query = fullName.length > 0 ? `${Title}%2F${fullName}` : Title;
-
-    if (SearchWindow == null || SearchWindow.closed) {
-        SearchWindow = window.open(url + query);
-    }
-    else {
-        SearchWindow.location = url + query;
-        SearchWindow.focus();
-    }
-};
-
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, IndicatorClass, sortTable, WikiName, GoodReads, encodeTitle, getFullName }
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, IndicatorClass, sortTable }

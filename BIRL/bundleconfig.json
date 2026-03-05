@@ -118,5 +118,11 @@
     "inputFiles": [
       "wwwroot/js/main_index.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/search_lib.min.js",
+    "inputFiles": [
+      "wwwroot/js/search_lib.js"
+    ]
   }
 ]

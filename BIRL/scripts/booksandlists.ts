@@ -1,4 +1,6 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, sortTable, IndicatorClass, GoodReads } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, sortTable, IndicatorClass } from 'globals'
+import { GoodReads } from 'search_lib';
+
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),

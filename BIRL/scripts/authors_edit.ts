@@ -1,4 +1,5 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise, WikiName } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals';
+import { WikiName } from 'search_lib';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),

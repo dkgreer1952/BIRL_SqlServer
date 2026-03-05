@@ -1,4 +1,5 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, sortTable, IndicatorClass, WikiName, GoodReads } from 'globals';
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, sortTable, IndicatorClass } from 'globals';
+import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
 class ColumnCounts {

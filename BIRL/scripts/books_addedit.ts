@@ -1,6 +1,5 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, encodeTitle, getFullName } from 'globals';
-
-let SearchWindow: Window;
+﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+import { BookSearch } from 'search_lib';
 
 //Manually synchronize with Author class in Books.BaseBooksPageModel.cs
 class Author {
@@ -623,23 +622,3 @@ function filterGenres() {
         }
     }
 }
-
-function BookSearch(title: string, AuthorName: string) {
-    const url = 'https:////www.google.com/search?q='
-    const Title = encodeTitle(title);
-    const fullName = getFullName(AuthorName);
-    const suffix = getElementById<HTMLInputElement>('chkBriefSummary').checked ? ' brief summary' : ' goodreads';
-
-    const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + suffix;
-
-    if (SearchWindow == null || SearchWindow.closed) {
-        SearchWindow = window.open(url + query);
-    }
-    else {
-        //This block will never be entered when targeting a Google url as Google returns a closed window
-        SearchWindow.location = url + query;
-        SearchWindow.focus();
-    }
-    return false;
-
-};

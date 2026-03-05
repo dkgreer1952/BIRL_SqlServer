@@ -1,0 +1,76 @@
+﻿import { getElementById } from 'globals';
+
+let SearchWindow: Window
+function getFullName(authorName: string) {
+    let fullName = '';
+    if (authorName != null && authorName.length > 0) {
+        let arName = authorName.split(',');
+        fullName = arName.length > 1 ? `${arName[1].trim()} ${arName[0].trim()}` : arName[0];
+    }
+
+    return fullName.replace(/\s+/g, "+");
+}
+
+function encodeTitle(title: string) {
+    return encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, " ")).replace(/(%20)+/g, "+");
+}
+
+function GoodReads(title: string, AuthorName: string) {
+    const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
+    const Title = encodeTitle(title);
+    const fullName = getFullName(AuthorName);
+
+    const query = fullName.length > 0 ? `${Title}%2F${fullName}` : Title;
+
+    if (SearchWindow == null || SearchWindow.closed) {
+        SearchWindow = window.open(url + query);
+    }
+    else {
+        SearchWindow.location = url + query;
+        SearchWindow.focus();
+    }
+};
+
+function WikiName(AuthorName: string) {
+    const url = 'https:////en.wikipedia.org/wiki/';
+
+    //Convert the name to Wiki-speak (first_last)
+
+    if (AuthorName?.length > 0) {
+
+        const arName = AuthorName.split(',');
+
+        const fullName = arName.length > 1 ? `${arName[1].trim()}_${arName[0].trim()}` : arName[0].trim();
+
+        //Reuse an existing window on Wiki if open
+        if (SearchWindow == null || SearchWindow.closed) {
+            SearchWindow = window.open(url + encodeURIComponent(fullName))
+        }
+        else {
+            SearchWindow.location = url + encodeURIComponent(fullName)
+            SearchWindow.focus()
+        }
+    }
+};
+
+function BookSearch(title, AuthorName) {
+    const url = 'https:////www.google.com/search?q='
+    const Title = encodeTitle(title);
+    const fullName = getFullName(AuthorName);
+    const suffix = getElementById<HTMLInputElement>('chkBriefSummary').checked ? ' brief summary' : ' goodreads';
+
+    const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + suffix;
+
+    if (SearchWindow == null || SearchWindow.closed) {
+        SearchWindow = window.open(url + query);
+    }
+    else {
+        //This block will never be entered when targeting a Google url as Google returns a closed window
+        SearchWindow.location = url + query;
+        SearchWindow.focus();
+    }
+    return false;
+
+};
+
+export { GoodReads, WikiName, BookSearch }

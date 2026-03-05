@@ -5,7 +5,7 @@
 */
 
 //Manual versioning is necessary due to framework limitations
-//v1.5: When changes are made to this file, update the version here and in _Layout in the importmap
+//v1.6: When changes are made to this file, update the version here and in _Layout in the importmap
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
 
@@ -160,5 +160,21 @@ function sortTable(btn: HTMLButtonElement) {
     location.replace(url);
 
 }
+function InitSort() {
+    const sortHeaders = document.querySelectorAll<HTMLButtonElement>('button.sort-button');
+    sortHeaders.forEach(btn => {
+        btn.onclick = () => sortTable(btn);
+    })
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, IndicatorClass, sortTable }
+    //Apply the up or down sort direction indicator to the current sort column header
+    const url = new URL(window.location.href);
+    const sortCol = url.searchParams.get('sortCol');
+
+    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-col-name="${sortCol}"]`);
+    if (sortBtn) {
+        const sortDir = url.searchParams.get('sortDir');
+        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
+    }
+}
+
+export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }

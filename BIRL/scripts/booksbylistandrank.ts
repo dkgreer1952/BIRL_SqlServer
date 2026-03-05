@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, getElementById, rejectPromise, sortTable, IndicatorClass } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, getElementById, rejectPromise, InitSort } from 'globals'
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
@@ -38,20 +38,8 @@ function Initialize() {
     rankList.onchange = ReloadReport;
     qtyList.onchange = ReloadReport;
 
-    const sortHeaders = document.querySelectorAll<HTMLButtonElement>(`button.sort-button`);
-    sortHeaders.forEach(btn => {
-        btn.onclick = () => sortTable(btn);
-    })
+    InitSort();
 
-    //Apply the up or down sort direction indicator to the current sort column header
-    const url = new URL(window.location.href);
-    const sortCol = url.searchParams.get('sortCol');
-
-    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-col-name="${sortCol}"]`);
-    if (sortBtn) {
-        const sortDir = url.searchParams.get('sortDir');
-        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
-    }
 }
 
 if (document.readyState === 'loading') {

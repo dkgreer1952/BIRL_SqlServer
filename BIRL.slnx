@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="../BIRL_Lib/BIRL_Lib/BIRL_Lib.csproj" />
+  <Project Path="../Common/css/css.csproj" />
+  <Project Path="BIRL/BIRL.csproj" />
+</Solution>

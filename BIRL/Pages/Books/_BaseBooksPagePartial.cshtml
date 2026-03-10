@@ -69,9 +69,9 @@
                                 <textarea asp-for="Book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
                                 <label asp-for="Book.Title" class="@labelclass"></label>
                             </div>
-                            <button type="button" id="btnGoodReads" class="btn btn-info btn-sm rounded"
+                            <button type="button" id="btnGoodReads" class="btn btn-sm"
                                     title="Look up using Google">
-                                <img src="/images/google.png" alt="Google search button" style="width:2em; height:2em;">
+                                <img src="/images/Google_Icon.svg" alt="Google search button" style="width:3em; height:3em;">
                             </button>
                             <input id="chkBriefSummary" type="checkbox" class="form-check-input ms-2" title="Include Brief Summary" />
                         </div>
@@ -289,7 +289,7 @@
     {
         <div id="InfoToast" class="toast show fade google-toast" data-bs-autohide="false">
             <div class="toast-header">
-                <img src="~/images/google.png" alt="Google Logo" style="height:32px; margin-right:5px;">
+                <img src="~/images/Google_Icon.svg" alt="Google Logo" style="height:32px; margin-right:5px;">
                 <strong class="me-auto">Google Information</strong>
                 <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>

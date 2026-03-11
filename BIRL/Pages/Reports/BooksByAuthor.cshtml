@@ -68,18 +68,10 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
-                </th>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
-                </th>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</button>
-                </th>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</button>
-                </th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</th>
             </tr>
         </thead>
     </table>
@@ -89,10 +81,10 @@
     <table id="tblReport" class="table table-sm table-striped the-table">
         @{
             Dictionary<string, string> dAuthor = new()
-        {
-        {"AuthorID", "" },
-        {"OwnerId", "" }
-        };
+                {
+                {"AuthorID", "" },
+                {"OwnerId", "" }
+                };
 
         }
         @foreach (var item in Model.Items)
@@ -113,40 +105,26 @@
 @section Scripts {
 
     <script type="module">
-        import { broadcastChannel, configChannel, dataItems, sortTable, IndicatorClass } from 'globals'
-        const bcDataChanged = new BroadcastChannel(broadcastChannel),
-        bcConfigChanged = new BroadcastChannel(configChannel);
+                import { broadcastChannel, configChannel, dataItems, InitSort } from 'globals'
+                const bcDataChanged = new BroadcastChannel(broadcastChannel),
+                bcConfigChanged = new BroadcastChannel(configChannel);
 
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case dataItems.DataOwner:
-                case dataItems.Author:
-                case dataItems.Book: location.reload(); break;
-            };
-        };
+                bcDataChanged.onmessage = (messageEvent) => {
+                    const data = messageEvent.data;
+                    switch (data.item) {
+                        case dataItems.DataOwner:
+                        case dataItems.Author:
+                        case dataItems.Book: location.reload(); break;
+                    };
+                };
 
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
+                bcConfigChanged.onmessage = (messageEvent) => {
+                    const data = messageEvent.data
+                    switch (data.item) {
+                        case configItems.Banner: setBanner(); break;
+                    };
+                };
 
-        const sortHeaders = document.querySelectorAll('button.sort-button');
-        sortHeaders.forEach(btn => {
-            btn.onclick = () => sortTable(btn);
-        })
-
-        //Apply the up or down sort direction indicator to the current sort column header
-        const url = new URL(window.location.href);
-        const sortCol = url.searchParams.get('sortCol');
-
-        const sortBtn = document.querySelector(`[data-col-name="${sortCol}"]`);
-        if (sortBtn) {
-            const sortDir = url.searchParams.get('sortDir');
-            sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
-        }
-
+        InitSort();
     </script>
 }

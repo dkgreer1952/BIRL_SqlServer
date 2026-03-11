@@ -137,7 +137,7 @@ function IndicatorClass(colType: string, sortDir: string) {
     return iClass;
 }
 
-function sortTable(btn: HTMLButtonElement) {
+function sortTable(btn: HTMLElement) {
     //Sort the table by column
     const url = new URL(window.location.href);
     const btnCol = btn.dataset.colName;
@@ -161,7 +161,7 @@ function sortTable(btn: HTMLButtonElement) {
 
 }
 function InitSort() {
-    const sortHeaders = document.querySelectorAll<HTMLButtonElement>('button.sort-button');
+    const sortHeaders = document.querySelectorAll<HTMLElement>('*.sort-button');
     sortHeaders.forEach(btn => {
         btn.onclick = () => sortTable(btn);
     })
@@ -170,7 +170,7 @@ function InitSort() {
     const url = new URL(window.location.href);
     const sortCol = url.searchParams.get('sortCol');
 
-    const sortBtn = document.querySelector<HTMLButtonElement>(`[data-col-name="${sortCol}"]`);
+    const sortBtn = document.querySelector<HTMLElement>(`[data-col-name="${sortCol}"]`);
     if (sortBtn) {
         const sortDir = url.searchParams.get('sortDir');
         sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));

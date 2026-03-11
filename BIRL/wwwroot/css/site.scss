@@ -194,15 +194,8 @@ $toggler-border: solid 1px var(--bs-border-color);
     }
 }
 
-button.sort-button {
-    font-weight: inherit;
-    background-color: transparent;
-    border: none;
-    padding: 0;
-
-    &:after {
-        margin-inline-start: 5px;
-    }
+.sort-button:after {
+    margin-inline-start: 5px;
 }
 
 .custom-popover {
@@ -357,9 +350,9 @@ th a, td a {
     text-decoration: none; // Comment out if link underlines are desired in table bodies
 }
 
-td a:hover, span.link-span:hover {
-    color: var(--bs-link-hover-color);
-}
+    td a:hover, span.link-span:hover {
+        color: var(--bs-link-hover-color);
+    }
 
 span.link-span {
     cursor: pointer;
@@ -529,10 +522,10 @@ table caption {
     margin-top: 5px;
 }
 
-.checkbox-lg .form-check-input {
-    transform: scale(1.4);
-    margin-right: 0.7rem;
-}
+    .checkbox-lg .form-check-input {
+        transform: scale(1.4);
+        margin-right: 0.7rem;
+    }
 
 .ExcelButton {
     height: 24px;
@@ -561,24 +554,24 @@ table caption {
     overflow: hidden;
 }
 
-.banner span {
-    font-size: 1.5em;
-    color: red;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    line-height: 20px;
-    text-align: center;
-    // Starting position
-    -moz-transform: translateX(100%);
-    -webkit-transform: translateX(100%);
-    transform: translateX(100%);
-    // Apply animation to this element
-    -moz-animation: banner 15s linear infinite;
-    -webkit-animation: banner 15s linear infinite;
-    animation: banner 15s linear infinite;
-}
+    .banner span {
+        font-size: 1.5em;
+        color: red;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        line-height: 20px;
+        text-align: center;
+        // Starting position
+        -moz-transform: translateX(100%);
+        -webkit-transform: translateX(100%);
+        transform: translateX(100%);
+        // Apply animation to this element
+        -moz-animation: banner 15s linear infinite;
+        -webkit-animation: banner 15s linear infinite;
+        animation: banner 15s linear infinite;
+    }
 // Move it (define the animation)
 @-moz-keyframes banner {
     0% {

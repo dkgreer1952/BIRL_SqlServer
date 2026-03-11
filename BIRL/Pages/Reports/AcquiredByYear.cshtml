@@ -56,12 +56,8 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</button>
-                </th>
-                <th>
-                    <button type="button" class="sort-button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</button>
-                </th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</th>
+                <th class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</th>
             </tr>
         </thead>
     </table>
@@ -95,47 +91,33 @@
 @section Scripts {
 
     <script type="module">
-        import { broadcastChannel, configChannel, dataItems, configItems, sortTable, IndicatorClass } from 'globals'
-        const
-        bcDataChanged = new BroadcastChannel(broadcastChannel),
-        bcConfigChanged = new BroadcastChannel(configChannel);
+                import { broadcastChannel, configChannel, dataItems, configItems, InitSort } from 'globals'
+                const
+                bcDataChanged = new BroadcastChannel(broadcastChannel),
+                bcConfigChanged = new BroadcastChannel(configChannel);
 
-        bcDataChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case dataItems.DataOwner:
-                case dataItems.Book: location.reload(); break;
-            };
-        };
+                bcDataChanged.onmessage = (messageEvent) => {
+                    const data = messageEvent.data;
+                    switch (data.item) {
+                        case dataItems.DataOwner:
+                        case dataItems.Book: location.reload(); break;
+                    };
+                };
 
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
+                bcConfigChanged.onmessage = (messageEvent) => {
+                    const data = messageEvent.data
+                    switch (data.item) {
+                        case configItems.Banner: setBanner(); break;
+                    };
+                };
 
-        const select = document.getElementById('Media')
-        if(select != null) {
-            select.onchange = () => {
-                location.replace('/Reports/AcquiredByYear/' + select.options[select.value].text);
-            }
-        }
+                const select = document.getElementById('Media')
+                if(select != null) {
+                    select.onchange = () => {
+                        location.replace('/Reports/AcquiredByYear/' + select.options[select.value].text);
+                    }
+                }
 
-        const sortHeaders = document.querySelectorAll('button.sort-button');
-        sortHeaders.forEach(btn => {
-            btn.onclick = () => sortTable(btn);
-        })
-
-        //Apply the up or down sort direction indicator to the current sort column header
-        const url = new URL(window.location.href);
-        const sortCol = url.searchParams.get('sortCol');
-
-        const sortBtn = document.querySelector(`[data-col-name="${sortCol}"]`);
-        if (sortBtn) {
-            const sortDir = url.searchParams.get('sortDir');
-            sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
-        }
-
+        InitSort();
     </script>
 }

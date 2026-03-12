@@ -18,39 +18,33 @@
             margin-left: auto;
             margin-right: auto;
             table-layout: fixed;
+
+            td, th {
+                &:nth-child(1) {
+                    width: 5em;
+                }
+
+                &:nth-child(2) {
+                    width: 4em;
+                }
+
+                &:nth-child(3) {
+                    width: 25%;
+                }
+
+                &:nth-child(4) {
+                    width: 50%;
+                }
+
+                &:nth-child(5) {
+                    width: 4em;
+                }
+            }
+
+                th:nth-child(1), th:nth-child(2), th:nth-child(3) {
+                    overflow: hidden;
+                }
         }
-
-            .filters td:nth-child(1), .filters th:nth-child(1) {
-                width: 5em;
-            }
-
-            .filters th:nth-child(1) {
-                overflow: hidden;
-            }
-
-            .filters td:nth-child(2), .filters th:nth-child(2) {
-                width: 4em;
-            }
-
-            .filters th:nth-child(2) {
-                overflow: hidden;
-            }
-
-            .filters td:nth-child(3), .filters th:nth-child(3) {
-                width: 25%;
-            }
-
-            .filters th:nth-child(3) {
-                overflow: hidden;
-            }
-
-            .filters td:nth-child(4), .filters th:nth-child(4) {
-                width: 50%;
-            }
-
-            .filters td:nth-child(5), .filters th:nth-child(5) {
-                width: 4em;
-            }
 
         .currentrow {
             border: solid 3px var(--bs-focus-ring-color);

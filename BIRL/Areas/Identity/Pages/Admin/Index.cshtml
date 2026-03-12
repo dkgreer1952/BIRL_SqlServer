@@ -27,14 +27,12 @@
             margin-right: auto;
             border-width: 1px;
             border-style: solid;
-        }
 
-            .fixed_headers thead tr {
+            thead tr {
                 display: block;
-                /*max-width: calc(var(--table-width) - 21px);*/ /*Adjust header width to allow for scroll bar width*/
             }
 
-            .fixed_headers tbody {
+            tbody {
                 display: block;
                 overflow: auto;
                 height: var(--table-height);
@@ -42,22 +40,24 @@
                 vertical-align: text-top;
             }
 
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 200px;
-            }
+            td, th {
+                &:nth-child(1) {
+                    width: 200px;
+                }
 
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 200px;
-            }
+                &:nth-child(2) {
+                    width: 200px;
+                }
 
-            .fixed_headers td:nth-child(3), .fixed_headers th:nth-child(3) {
-                width: 200px;
-            }
+                &:nth-child(3) {
+                    width: 200px;
+                }
 
-            .fixed_headers td:nth-child(4), .fixed_headers th:nth-child(4) {
-                width: 25px;
+                &:nth-child(4) {
+                    width: 25px;
+                }
             }
+        }
 
     </style>
 }

@@ -16,34 +16,34 @@
             border-collapse: collapse;
             table-layout: fixed;
             overflow: hidden;
-        }
 
-
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .the-table td:nth-child(1), .the-table th:nth-child(1) {
-                width: 10%;
-            }
-
-            .the-table td:nth-child(1) {
-                text-decoration: underline;
-            }
-
-            .the-table td:nth-child(2), .the-table th:nth-child(2) {
-                width: 30%;
-            }
-
-            .the-table td:nth-child(3), .the-table th:nth-child(3) {
-                width: 30%;
-            }
-
-            .the-table td:nth-child(4), .the-table th:nth-child(4) {
-                width: 30%;
-            }
-
-            .the-table th {
+            th {
                 border-bottom: solid 2px;
                 background: inherit;
             }
+
+            td, th {
+                &:nth-child(1) {
+                    width: 10%;
+                }
+
+                &:nth-child(2) {
+                    width: 30%;
+                }
+
+                &:nth-child(3) {
+                    width: 30%;
+                }
+
+                &:nth-child(4) {
+                    width: 30%;
+                }
+            }
+
+                td:nth-child(1) {
+                    text-decoration: underline;
+                }
+        }
 
         .scroll-area {
             position: relative;

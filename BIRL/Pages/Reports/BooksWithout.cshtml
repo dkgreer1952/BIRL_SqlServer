@@ -29,15 +29,14 @@
             overflow: scroll;
             margin-left: auto;
             margin-right: auto;
-        }
 
-            .fixed_headers thead tr {
+            thead tr {
                 display: block;
                 max-width: var(--table-width);
                 border-bottom: solid 2px;
             }
 
-            .fixed_headers tbody {
+            tbody {
                 display: block;
                 overflow: auto;
                 height: var(--table-height);
@@ -45,19 +44,20 @@
                 vertical-align: text-top;
             }
 
-            /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-            .fixed_headers td:nth-child(1), .fixed_headers th:nth-child(1) {
-                width: 200px;
+            td, th {
+                &:nth-child(1) {
+                    width: 200px;
+                }
+
+                &:nth-child(2) {
+                    width: 300px;
+                }
             }
 
-            .fixed_headers td:nth-child(2), .fixed_headers th:nth-child(2) {
-                width: 300px;
-            }
-
-
-            .fixed_headers td {
+            td {
                 vertical-align: top;
             }
+        }
 
     </style>
 }

@@ -14,31 +14,32 @@
             border-collapse: collapse;
             table-layout: fixed;
             overflow: hidden;
-        }
 
-            .the-table th {
+            th {
                 border-bottom: solid 2px;
             }
 
-                /*Use fixed widths for both the column headers, and the data (tbody) columns*/
-                .the-table td:nth-child(1), .the-table th:nth-child(1) {
+            td, th {
+                &:nth-child(1) {
                     width: 40%;
                 }
 
-                .the-table td:nth-child(2), .the-table th:nth-child(2) {
+                &:nth-child(2) {
                     width: 20%;
                     text-align: right;
                 }
 
-                .the-table td:nth-child(3), .the-table th:nth-child(3) {
+                &:nth-child(3) {
                     width: 20%;
                     text-align: right;
                 }
 
-                .the-table td:nth-child(4), .the-table th:nth-child(4) {
+                &:nth-child(4) {
                     width: 20%;
                     text-align: right;
                 }
+            }
+        }
 
         .scroll-area {
             position: relative;

@@ -514,7 +514,7 @@ function ShowAssignedLists(SortCol?: string, SortDir?: string) {
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         tblLists.tBodies[0].innerHTML = html
-        tblLists.tBodies[0].scrollTo(0, 0)
+        listsContainer.scrollTo(0, 0)
         nameHeader.classList.remove('up', 'down'); dateHeader.classList.remove('up', 'down'); //Clear sort direction indicators
         const className = SortDir == 'Asc' ? 'up' : 'down';
         if (SortCol == 'Date') {

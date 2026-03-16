@@ -84,7 +84,8 @@
             Dictionary<string, string> dAuthor = new()
                 {
                 {"AuthorID", "" },
-                {"OwnerId", "" }
+                {"OwnerId", "" },
+                {"AcquiredOrRead", ""}
                 };
 
         }
@@ -92,12 +93,19 @@
         {
             dAuthor["AuthorID"] = item.AuthorId.ToString();
             dAuthor["OwnerId"] = item.OwnerId;
+            dAuthor["AcquiredOrRead"] = "";
 
             <tr>
                 <td>@item.AuthorName</td>
                 <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@item.NumBooks</a></td>
-                <td>@item.NumAcquired</td>
-                <td>@item.NumRead</td>
+                @{
+                    dAuthor["AcquiredOrRead"] = "Acquired";
+                }
+                <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank">@item.NumAcquired</a></td>
+                @{
+                    dAuthor["AcquiredOrRead"] = "Read";
+                }
+                <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank">@item.NumRead</a></td>
             </tr>
         }
     </table>

@@ -142,7 +142,7 @@ public class BookEx
 }
 public static class BIRLBooksView
 {
-    public static string GetSql(string Filter, string Sort, bool bGetDescriptions)
+    public static string GetSql(string Filter, string Sort, bool bGetDescriptions, string AcquiredOrRead)
     {
         StringBuilder Cols = new(
            "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, HARDCOVER, PAPERBACK, KINDLE, NOOK,\n" +
@@ -153,26 +153,24 @@ public static class BIRLBooksView
             Cols.Append(", DESCRIPTION");
         }
 
-        string sql;
+        StringBuilder sql = new($"select {Cols}\nfrom BIRL_TITLESANDAUTHORS");
 
-        if (!string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
+        if (!string.IsNullOrEmpty(Filter))
         {
-            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\nwhere {Filter}\norder by {Sort} offset 0 rows";
-        }
-        else if (!string.IsNullOrEmpty(Filter) && string.IsNullOrEmpty(Sort))
-        {
-            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\nwhere {Filter}";
-        }
-        else if (string.IsNullOrEmpty(Filter) && !string.IsNullOrEmpty(Sort))
-        {
-            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS\norder by {Sort} offset 0 rows";
-        }
-        else
-        {
-            sql = $"select {Cols}\nfrom BIRL_TITLESANDAUTHORS";
+            sql.Append($"\nwhere {Filter}");
+
+            if (!string.IsNullOrEmpty(AcquiredOrRead))
+            {
+                sql.Append($" and [{AcquiredOrRead.ToUpper()}] is not null");
+            }
         }
 
-        return sql;
+        if (!string.IsNullOrEmpty(Sort))
+        {
+            sql.Append($"\norder by {Sort} offset 0 rows");
+        }
+
+        return sql.ToString();
     }
     public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, int? MaxBooks, bool getDescriptions, SqlParameter[] p, int Listid = 0)
     {
@@ -411,6 +409,9 @@ public partial class BooksModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string SearchIn { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string AcquiredOrRead { get; set; }
 
     [BindProperty(SupportsGet = true)]
     public int? Rank { get; set; }
@@ -1189,7 +1190,7 @@ public partial class BooksModel : BasePageModel
 
         try
         {
-            Sql = BIRLBooksView.GetSql(Query.cmd, Sort, chkDescriptions);
+            Sql = BIRLBooksView.GetSql(Query.cmd, Sort, chkDescriptions, AcquiredOrRead);
 
             SqlParameter[] sqlParams = [.. Query.cmdParams];
 

@@ -844,10 +844,34 @@ public partial class BooksModel : BasePageModel
 
             if (_context.Authors.Find(AuthorID, OwnerId) is Author theAuthor)
             {
-                Query.cmdParams.Add(new("@OwnerId", OwnerId));
-                Query.cmdParams.Add(new("@AuthorId", AuthorID));
+                if (Genreid != 0)
+                {
+                    //Verify that this Genre is still in the GENRES table
 
-                Query.cmd = """
+                    if (_context.Genres.Find(Genreid, OwnerId) is Genre theGenre)
+                    {
+                        Query.cmdParams.Add(new("@OwnerId", OwnerId));
+                        Query.cmdParams.Add(new("@AuthorId", AuthorID));
+                        Query.cmdParams.Add(new("@Genreid", Genreid));
+
+                        Query.cmd = """
+                        BOOKID IN
+                        (
+                            select a.bookid from booksauthorslink a
+                            join booksgenrelink g on ((g.ownerid = a.ownerid) and (g.bookid = a.bookid))
+                            where a.Ownerid = @OwnerId and a.authorid = @AuthorId and g.genreid = @Genreid
+                        )
+                        """;
+
+                        FilterDescription = $"Author: {theAuthor.AuthorName}/{theGenre.GenreName}";
+                    }
+                }
+                else
+                {
+                    Query.cmdParams.Add(new("@OwnerId", OwnerId));
+                    Query.cmdParams.Add(new("@AuthorId", AuthorID));
+
+                    Query.cmd = """
                     BOOKID IN
                     (
                         select bookid from booksauthorslink where authorid = @AuthorId
@@ -856,9 +880,10 @@ public partial class BooksModel : BasePageModel
                     and OwnerId = @OwnerId
                     """;
 
-                PageTitle = $"Author: {theAuthor.AuthorName}";
+                    FilterDescription = $"Author: {theAuthor.AuthorName}";
+                }
 
-                FilterDescription = PageTitle;
+                PageTitle = FilterDescription;
             }
             else
             {

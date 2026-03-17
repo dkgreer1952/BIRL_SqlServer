@@ -40,7 +40,7 @@
     @foreach (var genre in Model.Genres)
     {
         dBook["BookID"] = "";
-        dBook["AuthorID"] = "";
+        dBook["AuthorID"] = Model.Authors?[0]?.AuthorID.ToString();
         dBook["Genreid"] = genre.GenreID.ToString();
         <div data-genreid="@genre.GenreID">
             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>

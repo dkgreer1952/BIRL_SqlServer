@@ -5,6 +5,7 @@ import { BookSearch } from 'search_lib';
 class Author {
     id: number
     name: string
+    role: string
     ownerId: string
 }
 

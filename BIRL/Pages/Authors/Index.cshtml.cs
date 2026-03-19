@@ -21,6 +21,7 @@ public class AuthorItem
     public int AuthorId { get; set; }
     public string AuthorName { get; set; }
     public string Aka { get; set; }
+    public string Role { get; set; }
     public string Born { get; set; }
     public string Died { get; set; }
     public string Description { get; set; }
@@ -112,6 +113,7 @@ public partial class AuthorsModel : BasePageModel
                 AuthorId = author.AuthorId,
                 AuthorName = author.AuthorName,
                 Aka = author.Aka,
+                Role = author.Role,
                 Born = author.Born,
                 Died = author.Died,
                 Description = author.Description,
@@ -242,7 +244,7 @@ public partial class AuthorsModel : BasePageModel
             else
             {
                 string nameSearch = Search.Trim();
-                result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch));
+                result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch) || a.Role.Contains(nameSearch));
             }
 
             return result;
@@ -388,6 +390,7 @@ public partial class AuthorsModel : BasePageModel
                                                AuthorId = a.AuthorId,
                                                AuthorName = a.AuthorName,
                                                Aka = a.Aka,
+                                               Role = a.Role,
                                                Born = a.Born,
                                                Died = a.Died,
                                                Description = a.Description,

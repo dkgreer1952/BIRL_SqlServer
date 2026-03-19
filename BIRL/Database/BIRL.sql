@@ -16,6 +16,7 @@ CREATE TABLE [dbo].[Authors](
 	[Moddate] [datetime] NOT NULL,
 	[Aka] [nvarchar](255) NULL,
 	[ChangeCheck] [timestamp] NOT NULL,
+    [Role] [varchar](20) NULL,
  CONSTRAINT [PK_Authors] PRIMARY KEY CLUSTERED 
 (
 	[AuthorId] ASC,

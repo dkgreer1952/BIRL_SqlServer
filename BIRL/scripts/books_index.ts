@@ -102,7 +102,7 @@ function Initialize() {
         switch (nodeName) {
             case 'span':
                 authorEl = el.parentElement.nextElementSibling.querySelector(`a`);
-                GoodReads(el.textContent, authorEl?.textContent);
+                GoodReads(el.textContent, authorEl?.dataset.authorName);
                 break;
             case 'button':
                 bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
@@ -112,7 +112,7 @@ function Initialize() {
                 const btn = el.closest(`button`) as HTMLButtonElement;
                 if (btn != null) { //if there was a button parent it's a Wiki button
                     authorEl = btn.nextElementSibling as HTMLAnchorElement;
-                    WikiName(authorEl.textContent);
+                    WikiName(authorEl.dataset.authorName);
                 }
             //otherwise, a link was clicked. Perform default action
         }
@@ -300,18 +300,14 @@ function DeleteAuthor(id: number) {
 }
 
 function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/authors/authorname/${id}/${owner}`
+    //Get all the books having this author and redraw the rows
+    const url = `/api/books/booksforauthor/${id}/${owner}`;
     fetch(url, {
-        method: 'get',
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((name) => {
-        let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
-        authors.forEach(author => {
-            let authorAnchor = author.querySelector('a')
-            authorAnchor.textContent = name
-            let authorWiki = author.querySelector('button')
-            authorWiki.dataset.author = name
-            authorWiki.onclick = () => WikiName(name)
+        method: 'get'
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((authorBooks: number[]) => {
+        authorBooks.forEach(bookId => {
+            UpdateBook(bookId, owner);
         })
     }).catch((error) => {
         console.error(error)

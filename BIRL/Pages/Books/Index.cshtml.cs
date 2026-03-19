@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using static BIRL_Lib.StringOps;
+using static NPOI.HSSF.Util.HSSFColor;
 
 namespace BIRL.Pages.Books;
 
@@ -18,16 +19,18 @@ public class AuthorBooks
 {
     public AuthorBooks() { }
 
-    public AuthorBooks(int authorId, int bookId, string authorName, string owner)
+    public AuthorBooks(int authorId, int bookId, string role, string authorName, string owner)
     {
         AuthorID = authorId;
         AuthorName = authorName;
+        Role = role;
         BookId = bookId;
         Owner = owner;
     }
     public int BookId { get; private set; }
     public int AuthorID { get; private set; }
     public string AuthorName { get; private set; }
+    public string Role { get; set; }
     public string Owner { get; private set; }
 }
 
@@ -244,7 +247,7 @@ public static class BIRLBooksView
                 var qryAuthorsAndBooks = context.BooksAuthorsLinks
                                          .Include(authors => authors.Author)
                                          .Where(l => bookids.Contains(l.BookId) && l.OwnerId == books[0].Ownerid)
-                                         .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.Author.AuthorName, a.OwnerId));
+                                         .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.Author.Role, a.Author.AuthorName, a.OwnerId));
 
                 var qryGenresAndBooks = context.BooksGenreLinks
                                         .Include(genres => genres.Genre)
@@ -269,7 +272,7 @@ public static class BIRLBooksView
                 {
                     //In-memory queries
 
-                    books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.AuthorName)];
+                    books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.Role != null).ThenBy(a => a.AuthorName)];
 
                     books[i].Genres = [.. GenresAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(g => g.GenreName)];
 
@@ -1324,9 +1327,8 @@ public partial class BooksModel : BasePageModel
             var qryAuthorsAndBooks = _context.BooksAuthorsLinks.AsNoTracking()
                                      .Where(l => l.OwnerId == owner && l.BookId == id)
                                      .Include(authors => authors.Author)
-                                     .Select(a => new { a.AuthorId, a.BookId, a.Author.AuthorName, a.OwnerId })
-                                     .OrderBy(a => a.AuthorName)
-                                     .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.AuthorName, a.OwnerId));
+                                     .OrderBy(a => a.Author.Role != null).ThenBy(a => a.Author.AuthorName)
+                                     .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.Author.Role, a.Author.AuthorName, a.OwnerId));
 
             var qryGenresAndBooks = _context.BooksGenreLinks.AsNoTracking()
                                     .Where(l => l.OwnerId == owner && l.BookId == id)

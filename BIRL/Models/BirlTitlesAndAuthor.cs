@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace BIRL.Models;
+﻿namespace BIRL.Models;
 
 public partial class BirlTitlesAndAuthor
 {

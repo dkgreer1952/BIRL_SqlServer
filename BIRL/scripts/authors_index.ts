@@ -28,7 +28,8 @@ function Initialize() {
         const btn = (evt.target as HTMLElement).closest('button.btn-wiki') as HTMLButtonElement;
 
         if (btn != null) {
-            WikiName(btn.nextElementSibling.textContent);
+            const span = btn.nextElementSibling as HTMLSpanElement;
+            WikiName(span.dataset.authorName);
         }
     }
 

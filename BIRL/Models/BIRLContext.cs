@@ -91,6 +91,9 @@ public partial class BIRLContext : DbContext
                 .HasColumnType("datetime");
             entity.Property(e => e.Aka)
             .HasMaxLength(255);
+            entity.Property(e => e.Role)
+            .HasMaxLength(20)
+            .IsUnicode(false);
         });
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>

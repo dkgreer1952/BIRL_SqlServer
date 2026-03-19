@@ -12,9 +12,10 @@
                 dAuthor["AuthorId"] = Model[a].Id.ToString();
                 dAuthor["OwnerId"] = Model[a].OwnerId;
                 string deleteLabel = "Unassign " + Model[a].Name;
+                string name = string.IsNullOrEmpty(Model[a].Role) ? Model[a].Name : $"{Model[a].Name} ({Model[a].Role})";
             }
             <td>
-                <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].Name</a>
+                <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@name</a>
             </td>
             <td><button type="button" data-authorid="@Model[a].Id" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel"><svg class="icon"><use href="#trash"></use></svg></button></td>
         </tr>

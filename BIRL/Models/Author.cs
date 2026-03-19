@@ -23,6 +23,7 @@ public partial class Author
 
     [Display(Name = "AKA")]
     public string Aka { get; set; }
+    public string Role { get; set; }
 
     [Timestamp]
     public byte[] ChangeCheck { get; set; }

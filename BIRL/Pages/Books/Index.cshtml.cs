@@ -864,6 +864,7 @@ public partial class BooksModel : BasePageModel
                             join booksgenrelink g on ((g.ownerid = a.ownerid) and (g.bookid = a.bookid))
                             where a.Ownerid = @OwnerId and a.authorid = @AuthorId and g.genreid = @Genreid
                         )
+                        and ownerid = @OwnerId
                         """;
 
                         FilterDescription = $"Author: {theAuthor.AuthorName}/{theGenre.GenreName}";

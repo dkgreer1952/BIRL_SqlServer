@@ -284,8 +284,8 @@ function ShowBookLists(bookid: number) {
     fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url))
         .then((html) => {
             listsBody.innerHTML = html;
-            listsBody.scrollTo(0, 0);
             GetModal(modalLists).show()
+            listsBody.scrollTo(0, 0);
             const tips = listsBody.querySelectorAll(`[data-bs-title]`);
             tips.forEach(tip => GetTooltip(tip));
         }).catch((error) => {

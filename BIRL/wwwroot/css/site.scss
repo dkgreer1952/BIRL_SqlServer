@@ -2,8 +2,8 @@
     Book Inventory and Reading List (BIRL) stylesheet
     Author: Keith Greer
 */
-@import "breakpoints";
-@import "scrollbar";
+@import '../../../../common/css/breakpoints';
+@import '../../../../common/css/scrollbar';
 
 @mixin scale($grow) {
     -o-transform: scale($grow);

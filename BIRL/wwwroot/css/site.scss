@@ -3,7 +3,7 @@
     Author: Keith Greer
 */
 @use 'breakpoints' as *;
-@import '../../../../common/css/scrollbar';
+@use 'scrollbar' as *;
 
 @mixin scale($grow) {
     -o-transform: scale($grow);

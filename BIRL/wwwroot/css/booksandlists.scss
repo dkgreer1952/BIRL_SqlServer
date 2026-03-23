@@ -1,4 +1,4 @@
-﻿@import '../../../../common/css/breakpoints';
+﻿@use 'breakpoints' as *;
 
 .books-lists-container {
     --thewidth: 85em;

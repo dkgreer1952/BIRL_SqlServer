@@ -1,4 +1,4 @@
-﻿@import '../../../../common/css/breakpoints';
+﻿@use 'breakpoints' as *;
 
 [data-bs-theme]:not([data-bs-theme=dark]) .offcanvas {
     --bs-offcanvas-bg: var(--bs-primary-border-subtle);

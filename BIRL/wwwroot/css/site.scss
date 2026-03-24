@@ -434,11 +434,15 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
     }
 }
 
-button.btn-wiki {
+%btn-transparent {
     background: none;
     border: none;
     margin: 0;
     padding: 0;
+}
+
+button.btn-wiki {
+    @extend %btn-transparent;
     width: 1.2em;
     height: 1.2em;
     vertical-align: middle;
@@ -449,11 +453,14 @@ button.btn-wiki {
     }
 }
 
-button.btn-trash {
-    background: none;
-    border: none;
-    margin: 0;
-    padding: 0;
+.btn-trash {
+    @extend %btn-transparent;
+    fill: var(--bs-danger);
+    filter: brightness(85%);
+
+    &:hover {
+        filter: brightness(100%);
+    }
 }
 
 .border-thin {
@@ -552,9 +559,8 @@ table caption {
 .banner {
     height: 35px;
     overflow: hidden;
-}
 
-    .banner span {
+    span {
         font-size: 1.5em;
         color: red;
         position: absolute;
@@ -572,6 +578,8 @@ table caption {
         -webkit-animation: banner 15s linear infinite;
         animation: banner 15s linear infinite;
     }
+}
+
 // Move it (define the animation)
 @-moz-keyframes banner {
     0% {

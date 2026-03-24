@@ -63,7 +63,7 @@
 }
 
 <div class="d-none">
-    <svg id="trash" fill=var(--bs-danger)>
+    <svg id="trash">
         <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
     </svg>
 </div>
@@ -93,7 +93,7 @@
                             <td>
                                 @if (user.UserName != User.Identity.Name) //Can't delete yourself
                                 {
-                                    <a asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"><svg class="icon"><use href="#trash"></use></svg></a>
+                                    <a asp-page="./DeleteUser" asp-route-UserId="@user.Id" title="Delete User"><svg class="icon btn-trash"><use href="#trash"></use></svg></a>
                                 }
                             </td>
                         </tr>

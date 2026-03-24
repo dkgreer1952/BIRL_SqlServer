@@ -79,7 +79,7 @@
     </style>
 }
 <div class="d-none">
-    <svg id="trash" fill=var(--bs-danger)>
+    <svg id="trash">
         <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
     </svg>
 </div>
@@ -130,7 +130,7 @@
                 <td class="hide-sm">@item.Edition</td>
                 <td class="hide-sm">@item.Firstpublished</td>
                 <td class="hide-md">@item.Acquired?.ToShortDateString()</td>
-                <td><a asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon"><use href="#trash"></use></svg></a></td>
+                <td><a asp-page="/Books/Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon btn-trash"><use href="#trash"></use></svg></a></td>
             </tr>
 
             lastTitle.Clear();

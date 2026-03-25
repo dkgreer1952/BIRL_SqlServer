@@ -862,7 +862,7 @@ public partial class BooksModel : BasePageModel
                         (
                             select a.bookid from booksauthorslink a
                             join booksgenrelink g on ((g.ownerid = a.ownerid) and (g.bookid = a.bookid))
-                            where a.authorid = @AuthorId and g.genreid = @Genreid
+                            where a.ownerid = @OwnerId and a.authorid = @AuthorId and g.genreid = @Genreid
                         )
                         and ownerid = @OwnerId
                         """;

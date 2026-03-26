@@ -20,7 +20,6 @@ internal class Option
     public bool DescPopup { get; set; }
     public bool BookCover { get; set; }
     public OptionBookFilter BookFilter { get; set; }
-    public FilterType CurrentFilter { get; set; }
     public int? MaxModAge { get; set; }
     public int OldListAge { get; set; }
     public bool ShowFilterGroup { get; set; }

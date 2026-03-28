@@ -2,10 +2,10 @@
 import { BookSearch } from 'search_lib';
 
 //Manually synchronize with Author class in Books.BaseBooksPageModel.cs
-class Author {
-    id: number
-    name: string
-    role: string
+interface Author {
+    id: number,
+    name: string,
+    role: string,
     ownerId: string
 }
 
@@ -13,34 +13,34 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    ownerId = getElementById<HTMLInputElement>('Book_OwnerId').value,
-    bookTitle = getElementById<HTMLInputElement>('Book_Title'),
-    isbn = getElementById<HTMLInputElement>('Book_Isbn'),
-    btnSearchISBN = getElementById<HTMLButtonElement>('btnSearchISBN'),
-    authorPattern = getElementById<HTMLInputElement>('AuthorPattern'),
-    btnSearchAuthors = getElementById<HTMLButtonElement>('btnSearchAuthors'),
-    listPattern = getElementById<HTMLInputElement>('filterlists'),
-    genrePattern = getElementById<HTMLInputElement>('filtergenres'),
-    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]').value,
-    assignVolBtn = getElementById<HTMLButtonElement>('assignVolume'),
+    ownerId = getElementById<HTMLInputElement>('Book_OwnerId')!.value,
+    bookTitle = getElementById<HTMLInputElement>('Book_Title')!,
+    isbn = getElementById<HTMLInputElement>('Book_Isbn')!,
+    btnSearchISBN = getElementById<HTMLButtonElement>('btnSearchISBN')!,
+    authorPattern = getElementById<HTMLInputElement>('AuthorPattern')!,
+    btnSearchAuthors = getElementById<HTMLButtonElement>('btnSearchAuthors')!,
+    listPattern = getElementById<HTMLInputElement>('filterlists')!,
+    genrePattern = getElementById<HTMLInputElement>('filtergenres')!,
+    token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]')!.value,
+    assignVolBtn = getElementById<HTMLButtonElement>('assignVolume')!,
 
-    authorsPlaceholder = getElementById<HTMLSpanElement>('AuthorsPlaceholder'),
-    listsPlaceholder = getElementById<HTMLSpanElement>('ListsPlaceholder'),
-    genresPlaceholder = getElementById<HTMLSpanElement>('GenresPlaceholder'),
-    assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors'),
-    assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists'),
-    assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres'),
+    authorsPlaceholder = getElementById<HTMLSpanElement>('AuthorsPlaceholder')!,
+    listsPlaceholder = getElementById<HTMLSpanElement>('ListsPlaceholder')!,
+    genresPlaceholder = getElementById<HTMLSpanElement>('GenresPlaceholder')!,
+    assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors')!,
+    assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists')!,
+    assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres')!,
 
-    listsContainer = getElementById<HTMLDivElement>('listsContainer'),
-    tblLists = getElementById<HTMLTableElement>('tblBookList'),
-    tblGenres = getElementById<HTMLTableElement>('tblGenres'),
-    tblAuthors = getElementById<HTMLTableElement>('tblAuthors'),
+    listsContainer = getElementById<HTMLDivElement>('listsContainer')!,
+    tblLists = getElementById<HTMLTableElement>('tblBookList')!,
+    tblGenres = getElementById<HTMLTableElement>('tblGenres')!,
+    tblAuthors = getElementById<HTMLTableElement>('tblAuthors')!,
 
-    nameHeader = getElementById<HTMLButtonElement>('listname'),
-    dateHeader = getElementById<HTMLButtonElement>('listdate'),
+    nameHeader = getElementById<HTMLButtonElement>('listname')!,
+    dateHeader = getElementById<HTMLButtonElement>('listdate')!,
 
-    filterListsEl = getElementById<HTMLInputElement>("filterlists"),
-    filterGenresEl = getElementById<HTMLInputElement>("filtergenres"),
+    filterListsEl = getElementById<HTMLInputElement>("filterlists")!,
+    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!,
     jsontype = 'application/json';
 
 //Listeners
@@ -48,9 +48,9 @@ const
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
     switch (birlMsg.item) {
-        case dataItems.Author: RefreshAuthors(birlMsg.action); break;
-        case dataItems.Booklist: RefreshLists(birlMsg.action); break;
-        case dataItems.Genre: RefreshGenres(birlMsg.action); break;
+        case dataItems.Author: RefreshAuthors(birlMsg.action!); break;
+        case dataItems.Booklist: RefreshLists(birlMsg.action!); break;
+        case dataItems.Genre: RefreshGenres(birlMsg.action!); break;
         default:
     };
 }
@@ -95,8 +95,8 @@ genresPlaceholder.onchange = GenreSelectedEvt
 listPattern.onblur = filterLists
 genrePattern.onblur = filterGenres
 
-nameHeader.onclick = SortEvt
-dateHeader.onclick = SortEvt
+nameHeader.onclick = () => SortEvt(nameHeader)
+dateHeader.onclick = () => SortEvt(dateHeader)
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
 const inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
@@ -105,10 +105,10 @@ inputEls.forEach(input => input.onchange = () => setDirty())
 const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout,#btnSearchISBN`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-document.querySelector<HTMLButtonElement>(`button.btn-cancel`).onclick = Cancel
+document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel
 
-getElementById<HTMLButtonElement>('btnGoodReads').onclick = () => {
-    let AuthorName: string;
+getElementById<HTMLButtonElement>('btnGoodReads')!.onclick = () => {
+    let AuthorName = '';
     try {
         let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
         if (authorArray.length > 0) {
@@ -120,8 +120,8 @@ getElementById<HTMLButtonElement>('btnGoodReads').onclick = () => {
     BookSearch(bookTitle.value, AuthorName)
 }
 
-function SortEvt() {
-    SortAssignedLists(this.textContent)
+function SortEvt(btn: HTMLButtonElement) {
+    SortAssignedLists(btn.textContent)
 }
 
 authorPattern.onkeydown = function (e) {
@@ -136,13 +136,13 @@ authorPattern.onkeydown = function (e) {
 
 listPattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
-        document.getElementById('SelectedListId').focus()
+        document.getElementById('SelectedListId')!.focus()
     }
 }
 
 genrePattern.onkeydown = function (e) {
     if (e.key === 'Enter') {
-        document.getElementById('SelectedGenreId').focus()
+        document.getElementById('SelectedGenreId')!.focus()
     }
 }
 
@@ -176,7 +176,7 @@ btnSearchAuthors.onclick = () => ShowAuthorsList()
 function setAssignedListsHeight() {
     if (tblLists.tBodies[0].rows.length > 0) {
         const rowHeight = tblLists.tBodies[0].rows[0].getBoundingClientRect().height;
-        const headerHeight = tblLists.tHead.getBoundingClientRect().height + 5; //+5 for padding on bottom row
+        const headerHeight = tblLists.tHead!.getBoundingClientRect().height + 5; //+5 for padding on bottom row
         const maxRows = 8; //Adjust this to suit
         let containerHeight: number;
 
@@ -221,7 +221,7 @@ function AssignAuthor(AuthorId: number) {
 function UnassignAuthorEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignAuthor(+btnRemove.dataset.authorid)
+        UnassignAuthor(+btnRemove.dataset.authorid!)
     }
 }
 function UnassignAuthor(id: number) {
@@ -297,7 +297,7 @@ function AssignList(ListId: number) {
 function UnassignListEvt(evt) {
     const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        UnassignList(+btn.dataset.listid)
+        UnassignList(+btn.dataset.listid!)
     }
 }
 function UnassignList(id: number) {
@@ -325,7 +325,7 @@ function ListRankChanged(evt) {
     const rankEl = evt.target as HTMLInputElement
     if (rankEl.reportValidity()) {
         setDirty()
-        RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist)
+        RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist!)
     }
 }
 function RankChanged(rank: number, listid: number) {
@@ -399,7 +399,7 @@ function AssignGenre(GenreId: number) {
 function UnassignGenreEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignGenre(+btnRemove.dataset.genreid)
+        UnassignGenre(+btnRemove.dataset.genreid!)
     }
 }
 function UnassignGenre(id: number) {
@@ -457,7 +457,7 @@ function ShowAuthorsList(showList?: boolean) {
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         authorsPlaceholder.innerHTML = html
-        document.getElementById('SelectedAuthorId').focus()
+        document.getElementById('SelectedAuthorId')!.focus()
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -586,11 +586,11 @@ function ShowAssignedGenres() {
 }
 
 function ShowBookcover(show?: boolean) {
-    const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder');
-    const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl').value;
-    const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl').value;
+    const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder')!;
+    const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl')!.value;
+    const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl')!.value;
     if (show == null) {
-        show = parseBool(bookCover.dataset.showBookcover);
+        show = parseBool(bookCover!.dataset.showBookcover!);
     }
     bookCover.innerHTML = (show && previewUrl.trim().length > 0) ?
         `<a href="${previewUrl}" target = "_blank" title = "Preview Book" rel = "noreferrer nofollow noopener external" >
@@ -600,7 +600,7 @@ function ShowBookcover(show?: boolean) {
 
 function filterLists() {
     const filter = filterListsEl.value.toUpperCase();
-    const options = document.getElementById("SelectedListId").getElementsByTagName("option");
+    const options = document.getElementById("SelectedListId")!.getElementsByTagName("option");
 
     for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {
@@ -613,7 +613,7 @@ function filterLists() {
 
 function filterGenres() {
     const filter = filterGenresEl.value.toUpperCase();
-    const options = document.getElementById("SelectedGenreId").getElementsByTagName("option");
+    const options = document.getElementById("SelectedGenreId")!.getElementsByTagName("option");
 
     for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {

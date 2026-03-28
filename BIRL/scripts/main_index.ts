@@ -2,8 +2,8 @@
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    appTitle = getElementById('appTitle'),
-    select = getElementById<HTMLSelectElement>('DataOwner');
+    appTitle = getElementById('appTitle')!,
+    select = getElementById<HTMLSelectElement>('DataOwner')!;
 
 function Initialize() {
 
@@ -35,7 +35,7 @@ function Initialize() {
 
     if (select != null) {
         select.onchange = () => {
-            setCookie(select.dataset.cookieName, select.value, +select.dataset.cookieExp);
+            setCookie(select.dataset.cookieName!, select.value, +select.dataset.cookieExp!);
             bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
             location.reload();
         }

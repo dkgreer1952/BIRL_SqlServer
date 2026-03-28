@@ -6,7 +6,12 @@
     "sourceMap": true,
     "target": "es2024",
     "module": "esnext",
-    "outDir": "wwwroot/js"
+    "rootDir": "./scripts",
+    "outDir": "wwwroot/js",
+    "paths": {
+      "globals": [ "./wwwroot/js/globals.js" ],
+      "search_lib": [ "./wwwroot/js/search_lib.js" ]
+    }
   },
   "exclude": [
     "node_modules",

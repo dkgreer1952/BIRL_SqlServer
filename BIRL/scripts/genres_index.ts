@@ -21,7 +21,7 @@ function Initialize() {
                             method: 'get',
                         }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                         ).then((numbooks) => {
-                            row.querySelector("a.numbooks").textContent = numbooks;
+                            row.querySelector("a.numbooks")!.textContent = numbooks;
                             row.removeAttribute(dataItems.BookAttribute);
                         }).catch((error) => {
                             console.error(error)
@@ -35,19 +35,19 @@ function Initialize() {
                 break;
             case dataItems.Genre:
                 if (birlMsg.action == dataActions.Added) {
-                    AddGenre(birlMsg.id, birlMsg.owner);
+                    AddGenre(birlMsg.id!, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteGenre(birlMsg.id);
+                    DeleteGenre(birlMsg.id!);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateGenre(birlMsg.id, birlMsg.owner);
+                    UpdateGenre(birlMsg.id!, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksGenresLink:
                 const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
                 }
                 break;
             default:
@@ -63,6 +63,7 @@ function Initialize() {
     };
 
     InitSort();
+
 }
 
 if (document.readyState === 'loading') {
@@ -75,8 +76,8 @@ else {
 }
 
 function AddGenre(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblGenres').tBodies[0];
-    let num = +numGenres.textContent;
+    const tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
+    let num = +numGenres!.textContent;
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `GenreId${id}`;
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
@@ -89,7 +90,7 @@ function AddGenre(id: number, owner: string) {
             console.error(error)
             alert(error)
         });
-    numGenres.textContent = (++num).toString();
+    numGenres!.textContent = (++num).toString();
 }
 function UpdateGenre(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
@@ -107,9 +108,9 @@ function UpdateGenre(id: number, owner: string) {
 }
 function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
-    let num = +numGenres.textContent;
+    let num = +numGenres!.textContent;
     if (row != null) {
         row.remove();
-        numGenres.textContent = (--num).toString();
+        numGenres!.textContent = (--num).toString();
     }
 }

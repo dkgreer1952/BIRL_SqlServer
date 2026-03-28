@@ -2,7 +2,7 @@
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
-class ColumnCounts {
+interface ColumnCounts {
     showColumnCounts: boolean
     numHardcover: number
     numPaperback: number
@@ -15,25 +15,25 @@ class ColumnCounts {
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    btnSql = document.getElementById('btnSql'),
-    searchEl = getElementById<HTMLInputElement>('Search'),
-    queryEl = getElementById<HTMLInputElement>('jsonQuery'),
-    paramsEl = getElementById<HTMLInputElement>('jsonParams'),
-    tblBooks = getElementById<HTMLTableElement>('tblBooks'),
-    modalLists = getElementById('modalLists'),
-    modalListsTitle = modalLists.querySelector('*.modal-title'),
-    listsBody = getElementById<HTMLTableElement>('tblBookList').tBodies[0],
-    btnClear = getElementById<HTMLButtonElement>('btnClear'),
+    btnSql = document.getElementById('btnSql')!,
+    searchEl = getElementById<HTMLInputElement>('Search')!,
+    queryEl = getElementById<HTMLInputElement>('jsonQuery')!,
+    paramsEl = getElementById<HTMLInputElement>('jsonParams')!,
+    tblBooks = getElementById<HTMLTableElement>('tblBooks')!,
+    modalLists = getElementById('modalLists')!,
+    modalListsTitle = modalLists.querySelector('*.modal-title')!,
+    listsBody = getElementById<HTMLTableElement>('tblBookList')!.tBodies[0],
+    btnClear = getElementById<HTMLButtonElement>('btnClear')!,
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
-    bDescriptions = parseBool(tblBooks.dataset.descriptions),
+    bDescriptions = parseBool(tblBooks.dataset.descriptions!),
     jsontype = 'application/json';
 
-let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`).dataset.columncounts);
+let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`)!.dataset.columncounts!);
 
 btnClear.textContent = clearText;
 
-const alertPlaceholder = getElementById('sqlinfoPlaceholder')
+const alertPlaceholder = getElementById('sqlinfoPlaceholder')!
 
 const appendAlert = (message: string, type: string) => {
     if (!getElementById('sqlAlert')) {
@@ -51,7 +51,7 @@ const appendAlert = (message: string, type: string) => {
             })
         }
 
-        getElementById('copySql').onclick = () => {
+        getElementById('copySql')!.onclick = () => {
             navigator.clipboard.writeText(message)
 
             const theToast = GetToast(getElementById('clipboardToast'))
@@ -60,7 +60,7 @@ const appendAlert = (message: string, type: string) => {
     }
     else {
         //The alert is already showing. Dismiss it. (btnSql toggle)
-        document.querySelector<HTMLButtonElement>(`button[data-bs-dismiss="alert"]`).click()
+        document.querySelector<HTMLButtonElement>(`button[data-bs-dismiss="alert"]`)!.click()
     }
 }
 
@@ -90,29 +90,29 @@ function Initialize() {
         }
     });
 
-    btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo, 'info')
+    btnSql!.onclick = () => appendAlert(btnSql!.dataset.sqlinfo!, 'info')
 
     //Use event delegation to process any click in the books table with a single listener and handler
     //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-    document.getElementById('tblBooks').onclick = (evt) => {
+    document.getElementById('tblBooks')!.onclick = (evt) => {
         const el = evt.target as HTMLElement, nodeName = el.nodeName.toLowerCase();
         let authorEl: HTMLAnchorElement;
         let bookIdEl: HTMLAnchorElement;
         switch (nodeName) {
             case 'span':
-                authorEl = el.parentElement.nextElementSibling.querySelector(`a`);
-                GoodReads(el.textContent, authorEl?.dataset.authorName);
+                authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
+                GoodReads(el.textContent, authorEl?.dataset.authorName!);
                 break;
             case 'button':
-                bookIdEl = el.closest('tr').querySelector('a') as HTMLAnchorElement;
+                bookIdEl = el.closest('tr')!.querySelector('a') as HTMLAnchorElement;
                 ShowBookLists(+bookIdEl.textContent);
                 break;
             default: //Possible a, svg, or use clicked
                 const btn = el.closest(`button`) as HTMLButtonElement;
                 if (btn != null) { //if there was a button parent it's a Wiki button
                     authorEl = btn.nextElementSibling as HTMLAnchorElement;
-                    WikiName(authorEl.dataset.authorName);
+                    WikiName(authorEl.dataset.authorName!);
                 }
             //otherwise, a link was clicked. Perform default action
         }
@@ -153,11 +153,11 @@ function Initialize() {
     }
 
     //Single listener for all filter buttons
-    const filterParent = document.querySelector<HTMLDivElement>('div.accordion');
+    const filterParent = document.querySelector<HTMLDivElement>('div.accordion')!;
     filterParent.onclick = (evt: any) => {
         const btn = evt.target.closest('button.filter') as HTMLButtonElement;
         if (btn) {
-            saveFilter(+btn.dataset.groupId, +btn.dataset.filterId)
+            saveFilter(+btn.dataset.groupId!, +btn.dataset.filterId!)
                 .then((response) => {
                     if (response.ok) {
                         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
@@ -174,30 +174,30 @@ function Initialize() {
             case dataItems.DataOwner: location.href = '/Books'; break;
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added) {
-                    AddBook(birlMsg.id, birlMsg.owner)
+                    AddBook(birlMsg.id!, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateBook(birlMsg.id, birlMsg.owner)
+                    UpdateBook(birlMsg.id!, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteBook(birlMsg.id)
+                    DeleteBook(birlMsg.id!)
                 }
-                setTimeout(function () { UpdateColumnCounts(birlMsg.owner); }, 500);
+                setTimeout(function () { UpdateColumnCounts(birlMsg.owner!); }, 500);
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Updated) {
-                    UpdateAuthor(birlMsg.id, birlMsg.owner)
+                    UpdateAuthor(birlMsg.id!, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteAuthor(birlMsg.id)
+                    DeleteAuthor(birlMsg.id!)
                 }
                 break;
             case dataItems.Genre:
                 if (birlMsg.action == dataActions.Updated) {
-                    UpdateGenre(birlMsg.id, birlMsg.owner)
+                    UpdateGenre(birlMsg.id!, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteGenre(birlMsg.id)
+                    DeleteGenre(birlMsg.id!)
                 }
                 break;
             case dataItems.Booklist:
@@ -217,7 +217,7 @@ function Initialize() {
             case configItems.MaxBooks:
             case configItems.Sorting:
             case configItems.Filters: location.href = '/Books'; break;
-            case configItems.ShowColumnCounts: showcounts = configMsg.checked; UpdateColumnCounts(configMsg.owner); break;
+            case configItems.ShowColumnCounts: showcounts = configMsg.checked!; UpdateColumnCounts(configMsg.owner!); break;
             case configItems.Banner: setBanner(); break;
         };
     };
@@ -265,16 +265,18 @@ function buildUrl(searchIn?: string): string {
         searchParams.append('Search', searchEl.value);
     }
 
-    if (searchIn?.length > 0) {
+    if (searchIn && searchIn.length > 0) {
         searchParams.append('SearchIn', searchIn);
     }
 
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
+
 function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
 }
+
 
 function ShowBookLists(bookid: number) {
     modalListsTitle.textContent = `Lists for book id ${bookid}`;
@@ -284,7 +286,7 @@ function ShowBookLists(bookid: number) {
     fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url))
         .then((html) => {
             listsBody.innerHTML = html;
-            GetModal(modalLists).show()
+            GetModal(modalLists).show();
             listsBody.scrollTo(0, 0);
             const tips = listsBody.querySelectorAll(`[data-bs-title]`);
             tips.forEach(tip => GetTooltip(tip));
@@ -305,7 +307,7 @@ function UpdateAuthor(id: number, owner: string) {
     fetch(url, {
         method: 'get'
     }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((authorBooks: number[]) => {
+    ).then((authorBooks :number[]) => {
         authorBooks.forEach(bookId => {
             UpdateBook(bookId, owner);
         })
@@ -376,7 +378,7 @@ function AddBook(id: number, owner: string) {
 function UpdateBook(id: number, owner: string) {
     const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     const rowid = `BookId${id}`
-    let theRow = document.getElementById(rowid)
+    let theRow = getElementById<HTMLTableRowElement>(rowid)!
     let numbooks = +btnSql.textContent
     fetch(url, {
         method: 'post',
@@ -388,7 +390,7 @@ function UpdateBook(id: number, owner: string) {
     ).then((IsVisible) => {
         if (IsVisible) {
             if (theRow == null) {
-                theRow = document.createElement('tr') as HTMLTableRowElement;
+                theRow = document.createElement('tr');
                 theRow.id = rowid
                 btnSql.textContent = (++numbooks).toString()
             }
@@ -420,8 +422,8 @@ function UpdateBook(id: number, owner: string) {
 }
 
 function DeleteBook(id: number) {
-    const theRow = document.getElementById(`BookId${id}`)
-    const btnSql = document.getElementById('btnSql')
+    const theRow = document.getElementById(`BookId${id}`)!
+    const btnSql = document.getElementById('btnSql')!
     let numbooks = +btnSql.textContent
 
     if (theRow != null) {
@@ -443,12 +445,12 @@ function UpdateColumnCounts(owner: string) {
         }).then(response => response.ok ? response.json() : rejectPromise(response, url)
         ).then((data) => {
             const counts = data as ColumnCounts;
-            document.getElementById("numHardcover").textContent = counts.numHardcover.toString()
-            document.getElementById("numPaperback").textContent = counts.numPaperback.toString()
-            document.getElementById("numKindle").textContent = counts.numKindle.toString()
-            document.getElementById("numNook").textContent = counts.numNook.toString()
-            document.getElementById("numAcquired").textContent = counts.numAcquired.toString()
-            document.getElementById("numRead").textContent = counts.numRead.toString()
+            document.getElementById("numHardcover")!.textContent = counts.numHardcover.toString()
+            document.getElementById("numPaperback")!.textContent = counts.numPaperback.toString()
+            document.getElementById("numKindle")!.textContent = counts.numKindle.toString()
+            document.getElementById("numNook")!.textContent = counts.numNook.toString()
+            document.getElementById("numAcquired")!.textContent = counts.numAcquired.toString()
+            document.getElementById("numRead")!.textContent = counts.numRead.toString()
 
             countEls.forEach(el => {
                 el.classList.remove('invisible');

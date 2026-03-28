@@ -2,16 +2,16 @@
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
-    jsonQtys = getElementById<HTMLInputElement>('jsonQtys'),
-    tblQtysBody = getElementById<HTMLTableElement>('tblQtys').tBodies[0],
-    addQtyBtn = getElementById<HTMLButtonElement>('addQty'),
-    modalQty = getElementById<HTMLDivElement>('modalQty'),
-    modalTitle = getElementById('modalTitle'),
-    listId = +getElementById<HTMLInputElement>('booklist_ListId')?.value,
-    ownerId = getElementById<HTMLInputElement>('booklist_OwnerId').value,
-    rankEl = getElementById<HTMLInputElement>('rank'),
-    qtyEl = getElementById<HTMLInputElement>('qty'),
-    btnOk = getElementById<HTMLButtonElement>('btnOk')
+    jsonQtys = getElementById<HTMLInputElement>('jsonQtys')!,
+    tblQtysBody = getElementById<HTMLTableElement>('tblQtys')!.tBodies[0],
+    addQtyBtn = getElementById<HTMLButtonElement>('addQty')!,
+    modalQty = getElementById<HTMLDivElement>('modalQty')!,
+    modalTitle = getElementById('modalTitle')!,
+    listId = +getElementById<HTMLInputElement>('booklist_ListId')!.value,
+    ownerId = getElementById<HTMLInputElement>('booklist_OwnerId')!.value,
+    rankEl = getElementById<HTMLInputElement>('rank')!,
+    qtyEl = getElementById<HTMLInputElement>('qty')!,
+    btnOk = getElementById<HTMLButtonElement>('btnOk')!
     ;
 
 let action: string;
@@ -23,8 +23,8 @@ function Initialize() {
     rankEl.onblur = inputBlur;
     qtyEl.onblur = inputBlur;
     document.querySelectorAll<any>('input:not(#rank, #qty), textarea, select').forEach(el => el.onchange = setDirty);
-    document.querySelector<HTMLButtonElement>(`button.btn-save`).onclick = notLeaving;
-    document.querySelector<HTMLButtonElement>(`button.btn-cancel`).onclick = Cancel;
+    document.querySelector<HTMLButtonElement>(`button.btn-save`)!.onclick = notLeaving;
+    document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel;
 }
 
 if (document.readyState === 'loading') {
@@ -49,13 +49,12 @@ function TblClicked(evt) {
 
     if (btn) {
         if (btn.dataset?.listId == undefined) { //Delete button clicked
-            rankBtn = btn.parentElement.previousElementSibling.previousElementSibling.firstElementChild as HTMLButtonElement;
-            deleteQty(+rankBtn.dataset.listId, +rankBtn.textContent);
+            rankBtn = btn.parentElement!.previousElementSibling!.previousElementSibling!.firstElementChild as HTMLButtonElement;
+            deleteQty(+rankBtn.dataset.listId!, +rankBtn.textContent);
         }
         else {
-            let qty = parseInt(rankBtn.parentElement.nextElementSibling.textContent);
-            qty = isNaN(qty) ? null : qty;
-            editQty(+rankBtn.dataset.listId, +rankBtn.textContent, qty);
+            let qty = parseInt(rankBtn.parentElement!.nextElementSibling!.textContent);
+            editQty(+rankBtn.dataset.listId!, +rankBtn.textContent, qty);
         }
     }
 }
@@ -80,22 +79,19 @@ function add_update_qtys() {
             jsonQtys.value = data
 
             //See if this was an edit
-            let editRow: HTMLTableRowElement;
+            let editRow: HTMLTableRowElement | null = null;
             const editBtns = document.querySelectorAll<HTMLButtonElement>('button[title="Edit"]');
             editBtns.forEach(btn => {
                 if (btn.textContent === rankEl.value) {
-                    editRow = btn.closest('tr');
+                    editRow = btn.closest('tr')!;
+                    editRow.cells[1].textContent = qtyEl.value; //Update the qty
                     return;
                 }
             })
 
-            if (editRow) {
-                editRow.cells[1].textContent = qtyEl.value; //Update the qty
-            }
-            else { //Add row off-DOM to table body
+            if (!editRow) { //Add row off-DOM to table body
 
                 const newRow = document.createElement('tr');
-
                 newRow.innerHTML =
                     `<td><button type="button" title="Edit" data-list-id="${listId.toString()}">${rankEl.value}</button></td>` +
                     `<td>${qtyEl.value}</td>` +
@@ -107,8 +103,8 @@ function add_update_qtys() {
                 const rows = Array.from(tblQtysBody.rows);
 
                 rows.sort((a, b) => {
-                    const x = a.cells[0].firstElementChild.textContent;
-                    const y = b.cells[0].firstElementChild.textContent;
+                    const x = a.cells[0].firstElementChild!.textContent;
+                    const y = b.cells[0].firstElementChild!.textContent;
                     return x.localeCompare(y);
                 });
 
@@ -136,13 +132,13 @@ function addQty() {
     action = dataActions.Added;
 }
 
-function editQty(listId: number, rank: number, qty?: number) {
+function editQty(listId: number, rank: number, qty: number) {
     modalTitle.textContent = 'Edit Qty';
     GetModal(modalQty).show();
     qtyEl.focus();
     rankEl.value = rank.toString();
     rankEl.disabled = true;
-    qtyEl.value = qty != null ? qty.toString() : '';
+    qtyEl.value = isNaN(qty) ? '' : qty.toString();
     action = dataActions.Updated;
 }
 
@@ -164,12 +160,11 @@ function deleteQty(listId: number, rank: number) {
         const editBtns = document.querySelectorAll<HTMLButtonElement>('button[title="Edit"');
         editBtns.forEach(btn => {
             if (btn.textContent === rank.toString()) {
-                deleteRow = btn.parentElement.parentElement as HTMLTableRowElement;
+                deleteRow = btn.parentElement!.parentElement as HTMLTableRowElement;
+                deleteRow.remove();
                 return;
             }
         })
-
-        deleteRow?.remove();
 
         bcDataChanged.postMessage(new BIRLMessage(dataItems.ListQty, dataActions.Deleted, listId, ownerId));
 

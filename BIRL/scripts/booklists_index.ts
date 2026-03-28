@@ -4,7 +4,7 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    numLists = getElementById('numlists');
+    numLists = getElementById('numlists')!;
 
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
@@ -21,7 +21,7 @@ function Initialize() {
                             method: 'get',
                         }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                         ).then((numbooks) => {
-                            row.querySelector("a.numbooks").textContent = numbooks;
+                            row.querySelector("a.numbooks")!.textContent = numbooks;
                             row.removeAttribute(dataItems.BookAttribute);
                         }).catch((error) => {
                             console.error(error)
@@ -35,19 +35,19 @@ function Initialize() {
                 break;
             case dataItems.Booklist:
                 if (birlMsg.action == dataActions.Added) {
-                    AddBooklist(birlMsg.id, birlMsg.owner);
+                    AddBooklist(birlMsg.id!, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteBooklist(birlMsg.id);
+                    DeleteBooklist(birlMsg.id!);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateBooklist(birlMsg.id, birlMsg.owner);
+                    UpdateBooklist(birlMsg.id!, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksListsLink:
                 const row = getElementById<HTMLTableRowElement>(`ListID${birlMsg.id}`);
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
                 }
                 break;
             default:
@@ -76,7 +76,7 @@ else {
 }
 
 function AddBooklist(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblBookList').tBodies[0];
+    const tbody = getElementById<HTMLTableElement>('tblBookList')!.tBodies[0];
     let num = +numLists.textContent;
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `ListID${id}`;

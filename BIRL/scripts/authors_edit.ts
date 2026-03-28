@@ -4,7 +4,7 @@ import { WikiName } from 'search_lib';
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description');
+    descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description')!;
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
@@ -57,14 +57,14 @@ function pasteText(theText: string) {
 
 descriptionEl.onpaste = (event) => {
     event.preventDefault();
-    stripRefs(event.clipboardData.getData('text')).then((noRefs) => {
+    stripRefs(event.clipboardData!.getData('text')).then((noRefs) => {
         pasteText(noRefs);
     })
 }
 
 descriptionEl.ondrop = (event) => {
     event.preventDefault();
-    stripRefs(event.dataTransfer.getData('text')).then((noRefs) => {
+    stripRefs(event.dataTransfer!.getData('text')).then((noRefs) => {
         pasteText(noRefs);
     })
 }
@@ -77,16 +77,16 @@ inputEls.forEach(input => input.onchange = () => setDirty())
 const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
-document.querySelector<HTMLButtonElement>('button.btn-cancel').onclick = Cancel
+document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel;
 
-getElementById<HTMLButtonElement>('btnWiki').onclick = () => {
-    WikiName(getElementById<HTMLInputElement>('Author_AuthorName').value)
+getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => {
+    WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
 }
 
 function ShowNumBooks() {
-    const theLink = getElementById<HTMLAnchorElement>('numBooks');
-    const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid');
-    const authorEl = getElementById<HTMLInputElement>('Author_Authorid');
+    const theLink = getElementById<HTMLAnchorElement>('numBooks')!;
+    const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid')!;
+    const authorEl = getElementById<HTMLInputElement>('Author_Authorid')!;
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
     fetch(url)
         .then((response) => response.ok ? response.json() : rejectPromise(response, url)

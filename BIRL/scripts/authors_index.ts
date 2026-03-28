@@ -5,11 +5,11 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    numAuthors = getElementById('numauthors'),
-    minBooksEl = getElementById<HTMLInputElement>('MinBooks'),
-    maxBooksEl = getElementById<HTMLInputElement>('MaxBooks'),
-    searchEl = getElementById<HTMLInputElement>('Search'),
-    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter');
+    numAuthors = getElementById('numauthors')!,
+    minBooksEl = getElementById<HTMLInputElement>('MinBooks')!,
+    maxBooksEl = getElementById<HTMLInputElement>('MaxBooks')!,
+    searchEl = getElementById<HTMLInputElement>('Search')!,
+    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter')!;
 
 function Initialize() {
     ActivatePopovers();
@@ -24,12 +24,12 @@ function Initialize() {
     authorFilterEl.onchange = () => {
         location.replace(buildUrl());
     }
-    document.getElementById('tblAuthors').onclick = (evt) => {
+    document.getElementById('tblAuthors')!.onclick = (evt) => {
         const btn = (evt.target as HTMLElement).closest('button.btn-wiki') as HTMLButtonElement;
 
         if (btn != null) {
             const span = btn.nextElementSibling as HTMLSpanElement;
-            WikiName(span.dataset.authorName);
+            WikiName(span.dataset.authorName!);
         }
     }
 
@@ -67,7 +67,7 @@ function Initialize() {
                             let maxBooks = parseInt(maxBooksEl.value);
 
                             if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
-                                row.querySelector('a.numbooks').textContent = numbooks
+                                row.querySelector('a.numbooks')!.textContent = numbooks
                                 row.removeAttribute(dataItems.BookAttribute)
                             }
                             else {
@@ -87,19 +87,19 @@ function Initialize() {
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Added) {
-                    AddAuthor(birlMsg.id, birlMsg.owner);
+                    AddAuthor(birlMsg.id!, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteAuthor(birlMsg.id, birlMsg.owner);
+                    DeleteAuthor(birlMsg.id!, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateAuthor(birlMsg.id, birlMsg.owner);
+                    UpdateAuthor(birlMsg.id!, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksAuthorsLink:
-                let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`);
+                let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)!;
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
                 }
                 else {
                     //This author is not presently on the screen. Should it be?
@@ -109,15 +109,15 @@ function Initialize() {
                     ).then((isVisible) => {
                         if (isVisible) {
                             //It should be.  Create and insert it
-                            const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
-                            row = document.createElement('tr') as HTMLTableRowElement;
+                            const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0]
+                            row = document.createElement('tr');
                             row.id = `AuthorId${birlMsg.id}`
                             url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
                             fetch(url)
                                 .then(response => response.ok ? response.text() : rejectPromise(response, url)
                                 ).then((html) => {
                                     row.innerHTML = html;
-                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
                                     tbody.prepend(row);
                                 }).catch((error) => {
                                     console.error(error)
@@ -171,7 +171,7 @@ function buildUrl(searchIn?: string): string {
         searchParams.append('Search', searchEl.value);
     }
 
-    if (searchIn?.length > 0) {
+    if (searchIn != undefined && searchIn.length > 0) {
         searchParams.append('SearchIn', searchIn);
     }
 
@@ -184,7 +184,7 @@ function search(searchIn?: string) {
 }
 
 function AddAuthor(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0]
+    const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0]
 
     let num = +numAuthors.textContent;
 
@@ -225,8 +225,8 @@ function DeleteAuthor(id: number, owner: string) {
 
 function UpdateAuthor(id: number, owner: string) {
     let rowid = `AuthorId${id}`;
-    let row = getElementById<HTMLTableRowElement>(rowid);
-    const tbody = getElementById<HTMLTableElement>('tblAuthors').tBodies[0];
+    let row = getElementById<HTMLTableRowElement>(rowid)!;
+    const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
     let num = +numAuthors.textContent;
 
     const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
@@ -235,7 +235,7 @@ function UpdateAuthor(id: number, owner: string) {
     ).then((isVisible) => {
         if (isVisible) {
             if (row == null) {
-                row = document.createElement('tr') as HTMLTableRowElement;
+                row = document.createElement('tr');
                 row.id = rowid
                 numAuthors.textContent = (++num).toString()
             }

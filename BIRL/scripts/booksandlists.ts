@@ -4,9 +4,9 @@ import { GoodReads } from 'search_lib';
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    maxModAgeEl = getElementById<HTMLInputElement>('maxModAge'),
-    oldListAgeEl = getElementById<HTMLInputElement>('OldListAge'),
-    searchEl = getElementById<HTMLInputElement>('Search');
+    maxModAgeEl = getElementById<HTMLInputElement>('maxModAge')!,
+    oldListAgeEl = getElementById<HTMLInputElement>('OldListAge')!,
+    searchEl = getElementById<HTMLInputElement>('Search')!;
 
 function BooksClicked(evt) {
     const el = evt.target.closest(`span[data-authorname]`)
@@ -15,25 +15,25 @@ function BooksClicked(evt) {
     }
 }
 
-document.getElementById('tblBooks').onclick = BooksClicked
+document.getElementById('tblBooks')!.onclick = BooksClicked
 
 const btnSearchIn = document.querySelectorAll<HTMLButtonElement>('button.dropdown-item:not(button.btn-theme)')
 btnSearchIn.forEach(btn => btn.onclick = displayBusyIndicator)
 
-const chkBox = getElementById<HTMLInputElement>('chkAllLists')
+const chkBox = getElementById<HTMLInputElement>('chkAllLists')!
 chkBox.onchange = () => {
     let oldLists = document.querySelectorAll<HTMLTableRowElement>('.old-list')
     if (chkBox.checked) {
         oldLists.forEach(list => list.style.display = 'table-row')
-        document.getElementById('heading').textContent = 'Books and All Lists'
+        document.getElementById('heading')!.textContent = 'Books and All Lists'
     }
     else {
         oldLists.forEach(list => list.style.display = 'none')
-        document.getElementById('heading').textContent = 'Books and Recent Lists'
+        document.getElementById('heading')!.textContent = 'Books and Recent Lists'
     }
 }
 
-document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
+document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = () => {
     let oldListAge = parseInt(oldListAgeEl.value);
     if (!isNaN(oldListAge) && oldListAge > 0) {
         //Persist the values
@@ -43,7 +43,7 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
         }).then((response) => {
             if (response.ok) {
                 location.reload();
-                document.querySelector<HTMLButtonElement>(`*.btn-close`).click();
+                document.querySelector<HTMLButtonElement>(`*.btn-close`)!.click();
             }
             else {
                 return rejectPromise(response, url);
@@ -55,8 +55,8 @@ document.querySelector<HTMLButtonElement>('*.btn-save').onclick = () => {
         });
     }
     else {
-        const labelOldListAge = document.querySelector(`[for="OldListAge"]`).textContent;
-        getElementById('invalid').textContent = `${labelOldListAge} must be >= to 1`;
+        const labelOldListAge = document.querySelector(`[for="OldListAge"]`)!.textContent;
+        getElementById('invalid')!.textContent = `${labelOldListAge} must be >= to 1`;
     }
 }
 
@@ -66,7 +66,7 @@ function Initialize() {
 
     const searchInBtns = document.querySelectorAll<HTMLButtonElement>('button[data-search-in]');
     searchInBtns.forEach(btn => {
-        btn.onclick = () => search(btn.dataset.searchIn);
+        btn.onclick = () => search(btn.dataset.searchIn!);
     })
 
     const inputs = document.querySelectorAll<HTMLInputElement>('input');
@@ -90,7 +90,6 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
 function buildUrl(searchIn?: string): string {
     const url = `/Reports/BooksAndLists`;
     const searchParams = new URLSearchParams();
@@ -99,7 +98,7 @@ function buildUrl(searchIn?: string): string {
         searchParams.append('Search', searchEl.value);
     }
 
-    if (searchIn?.length > 0) {
+    if (searchIn && searchIn.length > 0) {
         searchParams.append('SearchIn', searchIn);
     }
 
@@ -129,7 +128,7 @@ function UpdateAuthor(id: number, owner: string) {
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
     authors.forEach(author => {
-        author.parentElement.remove();
+        author.parentElement!.remove();
     })
 }
 function UpdateList(id: number, owner: string) {
@@ -161,16 +160,16 @@ function DeleteList(id: number) {
 }
 
 function AddBook(id: number, owner: string) {
-    const booksTbl = getElementById<HTMLTableElement>('tblBooks');
+    const booksTbl = getElementById<HTMLTableElement>('tblBooks')!;
     const bookRow = document.createElement('tr') as HTMLTableRowElement;
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
-    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`
     fetch(url)
         .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             bookRow.innerHTML = html;
             booksTbl.prepend(bookRow);
-            const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table');
+            const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
             for (const listRow of listTbl.rows) {
                 if (chkBox.checked) {
                     listRow.style.display = 'table-row'
@@ -185,15 +184,15 @@ function AddBook(id: number, owner: string) {
 }
 
 function UpdateBook(id: number, owner: string) {
-    const bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`);
-    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
-    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl.dataset.oldListAge}`
+    const bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`)!;
+    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`)!;
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`
     fetch(url)
         .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             bookRow.innerHTML = html;
 
-            const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table');
+            const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
             for (const listRow of listTbl.rows) {
                 if (chkBox.checked) {
                     listRow.style.display = 'table-row'
@@ -219,21 +218,21 @@ bcDataChanged.onmessage = (messageEvent) => {
         case dataItems.DataOwner: location.reload(); break;
         case dataItems.Book:
             switch (data.action) {
-                case dataActions.Added: AddBook(data.id, data.owner); break;
-                case dataActions.Updated: UpdateBook(data.id, data.owner); break;
-                case dataActions.Deleted: DeleteBook(data.id); break;
+                case dataActions.Added: AddBook(data.id!, data.owner!); break;
+                case dataActions.Updated: UpdateBook(data.id!, data.owner!); break;
+                case dataActions.Deleted: DeleteBook(data.id!); break;
             }
             break;
         case dataItems.Author:
             switch (data.action) {
-                case dataActions.Updated: UpdateAuthor(data.id, data.owner); break;
-                case dataActions.Deleted: DeleteAuthor(data.id); break;
+                case dataActions.Updated: UpdateAuthor(data.id!, data.owner!); break;
+                case dataActions.Deleted: DeleteAuthor(data.id!); break;
             }
             break;
         case dataItems.Booklist:
             switch (data.action) {
-                case dataActions.Updated: UpdateList(data.id, data.owner); break;
-                case dataActions.Deleted: DeleteList(data.id); break;
+                case dataActions.Updated: UpdateList(data.id!, data.owner!); break;
+                case dataActions.Deleted: DeleteList(data.id!); break;
             }
             break;
     };

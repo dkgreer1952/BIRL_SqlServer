@@ -3,10 +3,10 @@
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    accordion = document.getElementById('filtersAccordion'),
+    accordion = document.getElementById('filtersAccordion')!,
     dataOwner = getCookie('BIRL_DataOwner');
 
-let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`).dataset.showFilterGroup);
+let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`)!.dataset.showFilterGroup!);
 let openGroup: any;
 
 bcDataChanged.onmessage = (messageEvent) => {
@@ -29,7 +29,7 @@ bcDataChanged.onmessage = (messageEvent) => {
 bcConfigChanged.onmessage = (messageEvent) => {
     const configMsg = messageEvent.data as ConfigMessage;
     switch (configMsg.item) {
-        case configItems.ShowFilterGroup: showGroup = configMsg.checked; setCurrentBookFilter(); break;
+        case configItems.ShowFilterGroup: showGroup = configMsg.checked!; setCurrentBookFilter(); break;
         case configItems.Banner: setBanner(); break;
     };
 };
@@ -45,7 +45,7 @@ accordion.onchange = () => setDirty();
 accordion.onclick = (evt) => {
     const btn = (evt.target as HTMLElement).closest(`button[data-group]`)
     if (btn != null) {
-        const query = btn.parentElement.previousElementSibling.firstElementChild as HTMLTextAreaElement
+        const query = btn.parentElement!.previousElementSibling!.firstElementChild as HTMLTextAreaElement
 
         if (query != null) {
             navigator.clipboard.writeText(query.value)
@@ -83,7 +83,7 @@ function setCurrentBookFilter() {
 
         if (filter) {
             //There's a filter
-            const collapseEl = document.getElementById(`collapse${filter.groupId}`);
+            const collapseEl = document.getElementById(`collapse${filter.groupId}`)!;
             if (showGroup) {
                 const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
                 if (collapseObj != openGroup) {

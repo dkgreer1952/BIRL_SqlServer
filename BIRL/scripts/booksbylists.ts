@@ -3,10 +3,10 @@
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
-    haveEl = getElementById<HTMLSelectElement>('HaveType'),
-    readEl = getElementById<HTMLSelectElement>('ReadType'),
-    minListsEl = getElementById<HTMLInputElement>('MinLists'),
-    maxListsEl = getElementById<HTMLInputElement>('MaxLists');
+    haveEl = getElementById<HTMLSelectElement>('HaveType')!,
+    readEl = getElementById<HTMLSelectElement>('ReadType')!,
+    minListsEl = getElementById<HTMLInputElement>('MinLists')!,
+    maxListsEl = getElementById<HTMLInputElement>('MaxLists')!;
 
 bcDataChanged.onmessage = (messageEvent) => {
     const data = messageEvent.data as BIRLMessage;
@@ -55,7 +55,7 @@ function Initialize() {
         }
     });
 
-    const btnSearch = getElementById<HTMLButtonElement>('btnSearch');
+    const btnSearch = getElementById<HTMLButtonElement>('btnSearch')!;
     btnSearch.onclick = search
 
     InitSort();

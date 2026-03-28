@@ -5,7 +5,7 @@
 */
 
 //Manual versioning is necessary due to framework limitations
-//v1.6: When changes are made to this file, update the version here and in _Layout in the importmap
+//v1.7: When changes are made to this file, update the version here and in _Layout in the importmap
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
 
@@ -71,11 +71,10 @@ const
     ;
 
 class BIRLMessage {
-
-    item: string
-    action: string
-    id: number
-    owner: string
+    item: string;
+    action: string | undefined;
+    id: number | undefined;
+    owner: string | undefined;
     constructor(item: string, action?: string, id?: number, owner?: string) {
         this.item = item;
         this.action = action;
@@ -85,10 +84,10 @@ class BIRLMessage {
 }
 
 class ConfigMessage {
-    item: string
-    checked: boolean
-    value: string
-    owner: string
+    item: string;
+    checked: boolean | undefined;
+    value: string | undefined;
+    owner: string | undefined;
 
     constructor(item: string, checked?: boolean, value?: string, owner?: string) {
         this.item = item;
@@ -141,8 +140,8 @@ function sortTable(btn: HTMLElement) {
     //Sort the table by column
     const url = new URL(window.location.href);
     const btnCol = btn.dataset.colName;
-    let sortCol = url.searchParams.get('sortCol');
-    let sortDir = url.searchParams.get('sortDir');
+    let sortCol: string | null | undefined = url.searchParams.get('sortCol');
+    let sortDir: string | null | undefined = url.searchParams.get('sortDir');
 
     if (!sortCol || btnCol != sortCol) {
         //No previous sort, or different sort column clicked.  Initialize to clicked button defaults
@@ -154,12 +153,13 @@ function sortTable(btn: HTMLElement) {
         sortDir = sortDir == 'asc' ? 'desc' : 'asc';
     }
 
-    url.searchParams.set('sortCol', sortCol);
-    url.searchParams.set('sortDir', sortDir);
+    url.searchParams.set('sortCol', sortCol as string);
+    url.searchParams.set('sortDir', sortDir as string);
 
     location.replace(url);
 
 }
+
 function InitSort() {
     const sortHeaders = document.querySelectorAll<HTMLElement>('*.sort-button');
     sortHeaders.forEach(btn => {
@@ -173,7 +173,7 @@ function InitSort() {
     const sortBtn = document.querySelector<HTMLElement>(`[data-col-name="${sortCol}"]`);
     if (sortBtn) {
         const sortDir = url.searchParams.get('sortDir');
-        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
+        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType as string, sortDir as string));
     }
 }
 

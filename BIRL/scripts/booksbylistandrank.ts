@@ -3,9 +3,9 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    selectedList = getElementById<HTMLSelectElement>('selectedList'),
-    rankList = getElementById<HTMLSelectElement>('rankList'),
-    qtyList = getElementById<HTMLSelectElement>('qtyList'),
+    selectedList = getElementById<HTMLSelectElement>('selectedList')!,
+    rankList = getElementById<HTMLSelectElement>('rankList')!,
+    qtyList = getElementById<HTMLSelectElement>('qtyList')!,
 
     reportUrl = '/Reports/BooksByListAndRank'
     ;
@@ -29,7 +29,7 @@ function Initialize() {
                 break;
             case dataItems.ListQty:
             case dataItems.Booklist:
-            case dataItems.Book: UpdateReport(birlMsg.owner); break;
+            case dataItems.Book: UpdateReport(birlMsg.owner!); break;
             default:
         }
     }
@@ -50,7 +50,6 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
 function ReloadReport() {
     let url = `${reportUrl}/${selectedList.value}/${rankList.value}/${qtyList.value}`;
 
@@ -60,7 +59,7 @@ function ReloadReport() {
 function UpdateReport(Owner: string) {
     //re-draw the entire table in situ (not the same as a reload. Scroll position remains intact)
 
-    const theTable = getElementById<HTMLTableElement>('theTbl');
+    const theTable = getElementById<HTMLTableElement>('theTbl')!;
 
     //Gather and pass current filter values
     const listId = +selectedList.value;

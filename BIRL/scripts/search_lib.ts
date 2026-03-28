@@ -1,6 +1,6 @@
-﻿import { getElementById } from 'globals';
+﻿import {getElementById } from 'globals';
 
-let SearchWindow: Window
+let SearchWindow: Window | null;
 function getFullName(authorName: string) {
     let fullName = '';
     if (authorName != null && authorName.length > 0) {
@@ -57,7 +57,7 @@ function BookSearch(title, AuthorName) {
     const url = 'https:////www.google.com/search?q='
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);
-    const suffix = getElementById<HTMLInputElement>('chkBriefSummary').checked ? ' brief summary' : ' goodreads';
+    const suffix = getElementById<HTMLInputElement>('chkBriefSummary')!.checked ? ' brief summary' : ' goodreads';
 
     const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + suffix;
 

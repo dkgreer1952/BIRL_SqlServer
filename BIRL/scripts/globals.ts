@@ -72,10 +72,10 @@ const
 
 class BIRLMessage {
     item: string;
-    action: string | undefined;
-    id: number | undefined;
+    action: string;
+    id: number;
     owner: string | undefined;
-    constructor(item: string, action?: string, id?: number, owner?: string) {
+    constructor(item: string, action: string, id = 0, owner?: string) {
         this.item = item;
         this.action = action;
         this.id = id;

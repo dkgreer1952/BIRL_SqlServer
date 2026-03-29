@@ -35,19 +35,19 @@ function Initialize() {
                 break;
             case dataItems.Booklist:
                 if (birlMsg.action == dataActions.Added) {
-                    AddBooklist(birlMsg.id!, birlMsg.owner!);
+                    AddBooklist(birlMsg.id, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteBooklist(birlMsg.id!);
+                    DeleteBooklist(birlMsg.id);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateBooklist(birlMsg.id!, birlMsg.owner!);
+                    UpdateBooklist(birlMsg.id, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksListsLink:
                 const row = getElementById<HTMLTableRowElement>(`ListID${birlMsg.id}`);
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                 }
                 break;
             default:

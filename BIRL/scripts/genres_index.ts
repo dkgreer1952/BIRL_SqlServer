@@ -35,19 +35,19 @@ function Initialize() {
                 break;
             case dataItems.Genre:
                 if (birlMsg.action == dataActions.Added) {
-                    AddGenre(birlMsg.id!, birlMsg.owner!);
+                    AddGenre(birlMsg.id, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteGenre(birlMsg.id!);
+                    DeleteGenre(birlMsg.id);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateGenre(birlMsg.id!, birlMsg.owner!);
+                    UpdateGenre(birlMsg.id, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksGenresLink:
                 const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                 }
                 break;
             default:

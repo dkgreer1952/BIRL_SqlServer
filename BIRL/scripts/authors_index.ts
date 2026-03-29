@@ -87,19 +87,19 @@ function Initialize() {
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Added) {
-                    AddAuthor(birlMsg.id!, birlMsg.owner!);
+                    AddAuthor(birlMsg.id, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteAuthor(birlMsg.id!, birlMsg.owner!);
+                    DeleteAuthor(birlMsg.id, birlMsg.owner!);
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateAuthor(birlMsg.id!, birlMsg.owner!);
+                    UpdateAuthor(birlMsg.id, birlMsg.owner!);
                 }
                 break;
             case dataItems.BooksAuthorsLink:
                 let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)!;
                 if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
+                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                 }
                 else {
                     //This author is not presently on the screen. Should it be?
@@ -117,7 +117,7 @@ function Initialize() {
                                 .then(response => response.ok ? response.text() : rejectPromise(response, url)
                                 ).then((html) => {
                                     row.innerHTML = html;
-                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id!.toString());
+                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                                     tbody.prepend(row);
                                 }).catch((error) => {
                                     console.error(error)

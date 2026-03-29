@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, setCookie, getElementById } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, BIRLMessage, ConfigMessage, setCookie, getElementById, dataActions } from 'globals'
 
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
@@ -36,7 +36,7 @@ function Initialize() {
     if (select != null) {
         select.onchange = () => {
             setCookie(select.dataset.cookieName!, select.value, +select.dataset.cookieExp!);
-            bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner));
+            bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner, dataActions.Updated));
             location.reload();
         }
     }

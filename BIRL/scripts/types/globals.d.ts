@@ -3,45 +3,45 @@
     export const configChannel: string;
 
     export const dataItems: {
-        DataOwner: string,
-        Book: string,
-        Author: string,
-        Booklist: string,
-        ListQty: string,
-        Genre: string,
-        FilterGroup: string,
-        BooksAuthorsLink: string,
-        BooksListsLink: string,
-        BooksGenresLink: string,
-        BookAttribute: string
+        readonly DataOwner: string,
+        readonly Book: string,
+        readonly Author: string,
+        readonly Booklist: string,
+        readonly ListQty: string,
+        readonly Genre: string,
+        readonly FilterGroup: string,
+        readonly BooksAuthorsLink: string,
+        readonly BooksListsLink: string,
+        readonly BooksGenresLink: string,
+        readonly BookAttribute: string
     };
 
     export const configItems: {
-        MaxAuthors: string,
-        MaxBooks: string,
-        QueryPopup: string,
-        DescPopup: string,
-        BookCover: string,
-        Banner: string,
-        ShowColumnCounts: string,
-        ShowFilterGroup: string,
-        Sorting: string,
-        Filters: string
+        readonly MaxAuthors: string,
+        readonly MaxBooks: string,
+        readonly QueryPopup: string,
+        readonly DescPopup: string,
+        readonly BookCover: string,
+        readonly Banner: string,
+        readonly ShowColumnCounts: string,
+        readonly ShowFilterGroup: string,
+        readonly Sorting: string,
+        readonly Filters: string
     };
 
     export const dataActions: {
-        Added: string,
-        Updated: string,
-        Deleted: string
+        readonly Added: string,
+        readonly Updated: string,
+        readonly Deleted: string
     };
 
     export class BIRLMessage {
         item: string;
-        action: string | undefined;
-        id: number | undefined;
+        action: string;
+        id: number;
         owner: string | undefined;
 
-        constructor(item: string, action?: string, id?: number, owner?: string);
+        constructor(item: string, action: string, id?: number, owner?: string);
     }
 
     export class ConfigMessage {

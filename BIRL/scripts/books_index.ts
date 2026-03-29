@@ -174,30 +174,30 @@ function Initialize() {
             case dataItems.DataOwner: location.href = '/Books'; break;
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added) {
-                    AddBook(birlMsg.id!, birlMsg.owner!)
+                    AddBook(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateBook(birlMsg.id!, birlMsg.owner!)
+                    UpdateBook(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteBook(birlMsg.id!)
+                    DeleteBook(birlMsg.id)
                 }
                 setTimeout(function () { UpdateColumnCounts(birlMsg.owner!); }, 500);
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Updated) {
-                    UpdateAuthor(birlMsg.id!, birlMsg.owner!)
+                    UpdateAuthor(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteAuthor(birlMsg.id!)
+                    DeleteAuthor(birlMsg.id)
                 }
                 break;
             case dataItems.Genre:
                 if (birlMsg.action == dataActions.Updated) {
-                    UpdateGenre(birlMsg.id!, birlMsg.owner!)
+                    UpdateGenre(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteGenre(birlMsg.id!)
+                    DeleteGenre(birlMsg.id)
                 }
                 break;
             case dataItems.Booklist:

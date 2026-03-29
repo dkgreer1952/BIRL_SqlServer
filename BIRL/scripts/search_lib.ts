@@ -1,9 +1,7 @@
-﻿import {getElementById } from 'globals';
-
-let SearchWindow: Window | null;
+﻿let SearchWindow: Window | null;
 function getFullName(authorName: string) {
     let fullName = '';
-    if (authorName != null && authorName.length > 0) {
+    if (authorName.length > 0) {
         let arName = authorName.split(',');
         fullName = arName.length > 1 ? `${arName[1].trim()} ${arName[0].trim()}` : arName[0];
     }
@@ -53,11 +51,12 @@ function WikiName(AuthorName: string) {
     }
 };
 
-function BookSearch(title, AuthorName) {
+function BookSearch(title: string, AuthorName: string) {
     const url = 'https:////www.google.com/search?q='
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);
-    const suffix = getElementById<HTMLInputElement>('chkBriefSummary')!.checked ? ' brief summary' : ' goodreads';
+    const chkBriefSummary = document.getElementById('chkBriefSummary')! as HTMLInputElement;
+    const suffix = chkBriefSummary.checked ? ' brief summary' : ' goodreads';
 
     const query = (fullName.length > 0 ? `${Title} ${fullName}` : Title) + suffix;
 

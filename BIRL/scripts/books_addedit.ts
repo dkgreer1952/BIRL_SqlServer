@@ -36,8 +36,8 @@ const
     tblGenres = getElementById<HTMLTableElement>('tblGenres')!,
     tblAuthors = getElementById<HTMLTableElement>('tblAuthors')!,
 
-    nameHeader = getElementById<HTMLButtonElement>('listname')!,
-    dateHeader = getElementById<HTMLButtonElement>('listdate')!,
+    nameHeader = getElementById<HTMLElement>('listname')!,
+    dateHeader = getElementById<HTMLElement>('listdate')!,
 
     filterListsEl = getElementById<HTMLInputElement>("filterlists")!,
     filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!,
@@ -83,20 +83,20 @@ else {
 
 window.onbeforeunload = BeforeWeGo;
 
-tblAuthors.onclick = UnassignAuthorEvt
-tblLists.tBodies[0].onclick = UnassignListEvt
+tblAuthors.onclick = UnassignAuthorEvt;
+tblLists.tBodies[0].onclick = UnassignListEvt;
 tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
-tblGenres.onclick = UnassignGenreEvt
+tblGenres.onclick = UnassignGenreEvt;
 
-authorsPlaceholder.onchange = AuthorSelectedEvt
-listsPlaceholder.onchange = ListSelectedEvt
-genresPlaceholder.onchange = GenreSelectedEvt
+authorsPlaceholder.onchange = AuthorSelectedEvt;
+listsPlaceholder.onchange = ListSelectedEvt;
+genresPlaceholder.onchange = GenreSelectedEvt;
 
-listPattern.onblur = filterLists
-genrePattern.onblur = filterGenres
+listPattern.onblur = filterLists;
+genrePattern.onblur = filterGenres;
 
-nameHeader.onclick = () => SortEvt(nameHeader)
-dateHeader.onclick = () => SortEvt(dateHeader)
+nameHeader.onclick = () => SortAssignedLists(nameHeader.textContent);
+dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
 
 //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
 const inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
@@ -107,7 +107,7 @@ submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel
 
-getElementById<HTMLButtonElement>('btnGoodReads')!.onclick = () => {
+getElementById<HTMLButtonElement>('btnGoogle')!.onclick = () => {
     let AuthorName = '';
     try {
         let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
@@ -120,11 +120,7 @@ getElementById<HTMLButtonElement>('btnGoodReads')!.onclick = () => {
     BookSearch(bookTitle.value, AuthorName)
 }
 
-function SortEvt(btn: HTMLButtonElement) {
-    SortAssignedLists(btn.textContent)
-}
-
-authorPattern.onkeydown = function (e) {
+authorPattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
         ShowAuthorsList()
     }
@@ -134,13 +130,13 @@ authorPattern.onkeydown = function (e) {
     }
 }
 
-listPattern.onkeydown = function (e) {
+listPattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
         document.getElementById('SelectedListId')!.focus()
     }
 }
 
-genrePattern.onkeydown = function (e) {
+genrePattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
         document.getElementById('SelectedGenreId')!.focus()
     }

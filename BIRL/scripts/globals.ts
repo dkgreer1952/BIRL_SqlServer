@@ -3,33 +3,49 @@
     module-scoped scripts
     Author: Keith Greer
 */
-
-//Manual versioning is necessary due to framework limitations
-//v1.7: When changes are made to this file, update the version here and in _Layout in the importmap
+//IMPORTANT: Manual versioning is necessary due to framework limitations
+//When changes are made to this file, update the version in Shared/_globals.cshtml in the importmap
+//This will "bust the cache" in the browser and force a reload of the changes
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
 
-//These are in site.js
-declare global {
-    function setDirty(dirty?: boolean): void
-    function isDirty(): boolean
-    function notLeaving(): void
-    function Cancel(): void
-    function setBanner(): void
-    function BeforeWeGo(): void
-    function GetToast(element: any): any
-    function GetTooltip(element: any, create?: boolean): any
-    function GetCollapse(element: HTMLElement): any
-    function GetModal(element: HTMLElement): any
-    function ActivateTooltips(): void
-    function ActivatePopovers(): void
-    function displayBusyIndicator(): void
-    function getCookie(cname: string): string
+//Manually synchronize dataItems with DataItems in BasePageModel.cs
+interface IdataItems {
+    readonly DataOwner: string;
+    readonly Book: string;
+    readonly Author: string;
+    readonly Booklist: string;
+    readonly ListQty: string;
+    readonly Genre: string;
+    readonly FilterGroup: string;
+    readonly BooksAuthorsLink: string;
+    readonly BooksListsLink: string;
+    readonly BooksGenresLink: string;
+    readonly BookAttribute: string;
 }
 
-//Manually synchronize dataItems with DataItems in BasePageModel.cs
+interface IconfigItems {
+    readonly MaxAuthors: string;
+    readonly MaxBooks: string;
+    readonly QueryPopup: string;
+    readonly DescPopup: string;
+    readonly BookCover: string;
+    readonly Banner: string;
+    readonly ShowColumnCounts: string;
+    readonly ShowFilterGroup: string;
+    readonly Sorting: string;
+    readonly Filters: string;
+}
+
+//Manually synchronize dataActions with DataActions in BasePageModel.cs
+interface IdataActions {
+    readonly Added: string;
+    readonly Updated: string;
+    readonly Deleted: string;
+}
+
 const
-    dataItems = Object.freeze({
+    dataItems: IdataItems = Object.freeze({
         DataOwner: "DataOwner",
         Book: "Book",
         Author: "Author",
@@ -43,7 +59,7 @@ const
         BookAttribute: "data-updatebooks"
     }),
 
-    configItems = Object.freeze({
+    configItems: IconfigItems = Object.freeze({
         MaxAuthors: "MaxAuthors",
         MaxBooks: "MaxBooks",
         QueryPopup: "QueryPopup",
@@ -56,8 +72,7 @@ const
         Filters: "Filters"
     }),
 
-    //Manually synchronize dataActions with DataActions in BasePageModel.cs
-    dataActions = Object.freeze({
+    dataActions: IdataActions = Object.freeze({
         Added: 'Added',
         Updated: 'Updated',
         Deleted: 'Deleted'

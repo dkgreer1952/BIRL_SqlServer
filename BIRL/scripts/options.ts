@@ -13,9 +13,8 @@ function Initialize() {
     if (postBack) {
         setDirty(false);
         const chkBoxes = document.querySelectorAll<HTMLInputElement>(`input[type="checkbox"]:not([hidden])`);
-        let origVal;
         chkBoxes.forEach(chkBox => {
-            origVal = getElementById<HTMLInputElement>(`${chkBox.id + 'Original'}`)!.checked
+            let origVal = getElementById<HTMLInputElement>(`${chkBox.id + 'Original'}`)!.checked
             if (chkBox.checked != origVal) {
                 switch (chkBox.id) {
                     case 'chkDescriptions': bcConfigChanged.postMessage(new ConfigMessage(configItems.DescPopup, chkBox.checked)); break;
@@ -29,7 +28,7 @@ function Initialize() {
 
         const inputs = document.querySelectorAll<HTMLInputElement>(`input[id]:not([type="checkbox"],[hidden])`);
         inputs.forEach(input => {
-            origVal = getElementById<HTMLInputElement>(`${input.id + 'Original'}`)!.value
+            let origVal = getElementById<HTMLInputElement>(`${input.id + 'Original'}`)!.value
             if (input.value != origVal) {
                 switch (input.id) {
                     case 'MaxAuthorsFetch': bcConfigChanged.postMessage(new ConfigMessage(configItems.MaxAuthors, false, input.value)); break;

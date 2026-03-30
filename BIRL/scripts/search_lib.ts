@@ -1,4 +1,7 @@
-﻿let SearchWindow: Window | null;
+﻿//IMPORTANT: Manual versioning is necessary due to framework limitations
+//When changes are made to this file, update the version in Shared/_search_lib.cshtml in the importmap
+//This will "bust the cache" in the browser and force a reload of the changeslet SearchWindow: Window | null;
+let SearchWindow: Window | null;
 function getFullName(authorName: string) {
     let fullName = '';
     if (authorName.length > 0) {

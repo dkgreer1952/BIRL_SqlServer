@@ -3,19 +3,19 @@
 const bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     appTitle = getElementById('appTitle')!,
-    select = getElementById<HTMLSelectElement>('DataOwner')!;
+    select = getElementById<HTMLSelectElement>('DataOwner');
 
 function Initialize() {
 
     bcDataChanged.onmessage = (messageEvent) => {
-        const data = messageEvent.data;
+        const data = messageEvent.data as BIRLMessage;
         switch (data.item) {
             case dataItems.DataOwner: location.reload(); break; //in case another instance of this page changes the DataOwner
         }
     }
 
     bcConfigChanged.onmessage = (messageEvent) => {
-        const data = messageEvent.data;
+        const data = messageEvent.data as ConfigMessage;
         switch (data.item) {
             case configItems.Banner: setBanner(); break;
         };
@@ -33,7 +33,7 @@ function Initialize() {
         });
     }, 3000);
 
-    if (select != null) {
+    if (select) {
         select.onchange = () => {
             setCookie(select.dataset.cookieName!, select.value, +select.dataset.cookieExp!);
             bcDataChanged.postMessage(new BIRLMessage(dataItems.DataOwner, dataActions.Updated));

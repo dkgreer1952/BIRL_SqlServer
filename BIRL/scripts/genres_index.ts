@@ -4,7 +4,7 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    numGenres = getElementById('numgenres');
+    numGenres = getElementById('numgenres')!;
 
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
@@ -14,7 +14,7 @@ function Initialize() {
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
                     let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                    let url
+                    let url: string;
                     rows.forEach(row => {
                         url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                         fetch(url, {
@@ -77,7 +77,7 @@ else {
 
 function AddGenre(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
-    let num = +numGenres!.textContent;
+    let num = +numGenres.textContent;
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `GenreId${id}`;
     const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
@@ -90,7 +90,7 @@ function AddGenre(id: number, owner: string) {
             console.error(error)
             alert(error)
         });
-    numGenres!.textContent = (++num).toString();
+    numGenres.textContent = (++num).toString();
 }
 function UpdateGenre(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
@@ -108,9 +108,9 @@ function UpdateGenre(id: number, owner: string) {
 }
 function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
-    let num = +numGenres!.textContent;
+    let num = +numGenres.textContent;
     if (row != null) {
         row.remove();
-        numGenres!.textContent = (--num).toString();
+        numGenres.textContent = (--num).toString();
     }
 }

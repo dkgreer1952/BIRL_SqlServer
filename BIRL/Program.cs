@@ -11,8 +11,8 @@ using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Reports;
 using IdentitySample.Logger;
-using Microsoft.AspNetCore.ResponseCompression;
-using System.IO.Compression;
+//using Microsoft.AspNetCore.ResponseCompression;
+//using System.IO.Compression;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
 using System.Globalization;
@@ -45,7 +45,7 @@ builder.Logging.AddColorConsoleLogger();
 builder.Logging.AddDBLogger(options =>
         options.ConnectionString = connectionString
 );
-
+/*
 builder.Services.AddResponseCompression(options =>
 {
     options.EnableForHttps = true;
@@ -71,7 +71,7 @@ builder.Services.Configure<GzipCompressionProviderOptions>(options =>
 {
     options.Level = CompressionLevel.SmallestSize;
 });
-
+*/
 if (OperatingSystem.IsWindows()) //Runtime OS detection
 {
     builder.Logging.AddEventLog(new EventLogSettings()
@@ -162,7 +162,7 @@ else
     app.UseHttpsRedirection();
 }
 
-app.UseResponseCompression(); //Do  this first...
+//app.UseResponseCompression(); //Do  this first...
 app.UseStaticFiles(); //then this
 
 app.UseStatusCodePagesWithReExecute("/Errors/{0}");

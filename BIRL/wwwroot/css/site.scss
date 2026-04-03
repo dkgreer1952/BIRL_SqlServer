@@ -5,6 +5,18 @@
 @use 'breakpoints' as *;
 @use 'scrollbar' as *;
 
+@each $size, $bp in $breakpoints {
+    @include media-breakpoint-down($size) {
+        .hide-#{$size} {
+            display: none;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            visibility: collapse;
+        }
+    }
+}
+
 @mixin scale($grow) {
     -o-transform: scale($grow);
     -moz-transform: scale($grow);

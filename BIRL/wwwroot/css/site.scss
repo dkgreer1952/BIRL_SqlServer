@@ -426,11 +426,15 @@ span.link-span {
 
 $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
 
+%btn-icons {
+    font: var(--fa-font-solid);
+    font-size: larger;
+    padding-right: 3px;
+}
+
 @each $name, $glyph in $btns {
     .#{$name}::before {
-        font: var(--fa-font-solid);
-        font-size: larger;
-        padding-right: 3px;
+        @extend %btn-icons;
         content: $glyph;
     }
 }
@@ -439,9 +443,13 @@ $btns: ("btn-save": "\f1c0", "btn-delete": "\f2ed", "btn-cancel": "\f057");
 
 $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha": "\f881", "up-numeric": "\f163", "down-numeric": "\f886");
 
+%asc-desc {
+    font: var(--fa-font-solid);
+}
+
 @each $name, $glyph in $indicators {
     .#{$name}::after {
-        font: var(--fa-font-solid);
+        @extend %asc-desc;
         content: $glyph;
     }
 }
@@ -461,7 +469,6 @@ button.btn-wiki {
 
     &:hover {
         fill: var(--bs-link-hover-color);
-        @include scale($grow: 1.1);
     }
 }
 

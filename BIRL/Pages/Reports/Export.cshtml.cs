@@ -1448,7 +1448,7 @@ public class ExportModel : BasePageModel
             try
             {
 
-                books = await BIRLBooksView.GetBooks(Sql, _context, null, false, theParam);
+                books = await BIRLBooksView.GetBooks(Sql, "OwnerId=@OwnerId", _context, null, false, theParam);
 
                 IQueryable<ListBooks> qryLists = _context.BooksListsLinks
                             .Include(lists => lists.List)

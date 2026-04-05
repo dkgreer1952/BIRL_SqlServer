@@ -10,29 +10,11 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using static BIRL_Lib.StringOps;
-using static NPOI.HSSF.Util.HSSFColor;
+using static System.Net.WebRequestMethods;
 
 namespace BIRL.Pages.Books;
 
 #region classes
-public class AuthorBooks
-{
-    public AuthorBooks() { }
-
-    public AuthorBooks(int authorId, int bookId, string role, string authorName, string owner)
-    {
-        AuthorID = authorId;
-        AuthorName = authorName;
-        Role = role;
-        BookId = bookId;
-        Owner = owner;
-    }
-    public int BookId { get; private set; }
-    public int AuthorID { get; private set; }
-    public string AuthorName { get; private set; }
-    public string Role { get; set; }
-    public string Owner { get; private set; }
-}
 
 public class ListBooks
 {
@@ -51,25 +33,6 @@ public class ListBooks
         ListName = link.List.ListName;
         Owner = link.OwnerId;
     }
-}
-
-
-public class GenreBooks
-{
-    public GenreBooks() { }
-
-    public GenreBooks(BooksGenreLink link)
-    {
-        BookId = link.BookId;
-        GenreID = link.GenreId;
-        GenreName = link.Genre.GenreName;
-        Owner = link.OwnerId;
-    }
-    public int BookId { get; set; }
-    public int GenreID { get; set; }
-    public string GenreName { get; set; }
-    public string Owner { get; set; }
-
 }
 
 public class BookEx
@@ -175,7 +138,7 @@ public static class BIRLBooksView
 
         return sql.ToString();
     }
-    public static async Task<BookEx[]> GetBooks(string Sql, BIRLContext context, int? MaxBooks, bool getDescriptions, SqlParameter[] p, int Listid = 0)
+    public static async Task<BookEx[]> GetBooks(string Sql, string filter, BIRLContext context, int? MaxBooks, bool getDescriptions, SqlParameter[] p, int Listid = 0)
     {
         BookEx[] books = null;
 
@@ -242,17 +205,32 @@ public static class BIRLBooksView
             {
                 //Fetch all the records from the linking tables having a bookid in the books records set
 
-                var bookids = books.Select(b => b.Bookid).ToArray();
+                string genreQry =
+                $"""
+                    SELECT [b].[GenreId] AS [GenreID], [b].[BookId], [g].[GenreName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksGenreLink] AS [b]
+                    INNER JOIN [Genres] AS [g] ON [b].[GenreId] = [g].[GenreId] AND [b].[OwnerId] = [g].[OwnerId]
+                    WHERE [b].[BookId] IN 
+                    (
+                        SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
+                        WHERE {filter}
+                    ) AND [b].[OwnerId] = @Ownerid
+                """;
 
-                var qryAuthorsAndBooks = context.BooksAuthorsLinks
-                                         .Include(authors => authors.Author)
-                                         .Where(l => bookids.Contains(l.BookId) && l.OwnerId == books[0].Ownerid)
-                                         .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.Author.Role, a.Author.AuthorName, a.OwnerId));
+                string authorQry =
+                $"""
+                    SELECT [b].[AuthorId] AS [AuthorID], [b].[BookId], [a].[Role], [a].[AuthorName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksAuthorsLink] AS [b]
+                    INNER JOIN [Authors] AS [a] ON [b].[AuthorId] = [a].[AuthorId] AND [b].[OwnerId] = [a].[OwnerId]
+                    WHERE [b].[BookId] IN 
+                    (
+                        SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
+                        WHERE {filter}
+                    ) AND [b].[OwnerId] = @Ownerid
+                """;
 
-                var qryGenresAndBooks = context.BooksGenreLinks
-                                        .Include(genres => genres.Genre)
-                                        .Where(l => bookids.Contains(l.BookId) && l.OwnerId == books[0].Ownerid)
-                                        .Select(g => new GenreBooks(g));
+                var qryAuthorsAndBooks = context.AuthorBooks.FromSqlRaw(authorQry, p);
+                var qryGenresAndBooks = context.GenreBooks.FromSqlRaw(genreQry, p);
 
                 var AuthorsAndBooksList = await qryAuthorsAndBooks.AsNoTracking().ToListAsync();
 
@@ -1262,7 +1240,7 @@ public partial class BooksModel : BasePageModel
             var stopWatch = Stopwatch.StartNew();
 
             int? maxBooks = _options.BookFilter == null && string.IsNullOrEmpty(Search) ? _options.MaxBooks : null;
-            books = await BIRLBooksView.GetBooks(Sql, _context, maxBooks, chkDescriptions, sqlParams, Listid);
+            books = await BIRLBooksView.GetBooks(Sql, Query.cmd, _context, maxBooks, chkDescriptions, sqlParams, Listid);
 
             stopWatch.Stop();
 
@@ -1325,16 +1303,34 @@ public partial class BooksModel : BasePageModel
 
             BookEx book = new(theBook);
 
-            var qryAuthorsAndBooks = _context.BooksAuthorsLinks.AsNoTracking()
-                                     .Where(l => l.OwnerId == owner && l.BookId == id)
-                                     .Include(authors => authors.Author)
-                                     .OrderBy(a => a.Author.Role != null).ThenBy(a => a.Author.AuthorName)
-                                     .Select(a => new AuthorBooks(a.AuthorId, a.BookId, a.Author.Role, a.Author.AuthorName, a.OwnerId));
+            string genreQry =
+            $"""
+                    SELECT [b].[GenreId] AS [GenreID], [b].[BookId], [g].[GenreName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksGenreLink] AS [b]
+                    INNER JOIN [Genres] AS [g] ON [b].[GenreId] = [g].[GenreId] AND [b].[OwnerId] = [g].[OwnerId]
+                    WHERE [b].[BookId] IN 
+                    (
+                        SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
+                        WHERE [b].[BookId] = {id}
+                    ) AND [b].[OwnerId] = '{owner}'
+                    ORDER BY [g].[GenreName]
+                """;
 
-            var qryGenresAndBooks = _context.BooksGenreLinks.AsNoTracking()
-                                    .Where(l => l.OwnerId == owner && l.BookId == id)
-                                    .Include(genres => genres.Genre).OrderBy(g => g.Genre.GenreName)
-                                    .Select(g => new GenreBooks(g));
+            string authorQry =
+            $"""
+                    SELECT [b].[AuthorId] AS [AuthorID], [b].[BookId], [a].[Role], [a].[AuthorName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksAuthorsLink] AS [b]
+                    INNER JOIN [Authors] AS [a] ON [b].[AuthorId] = [a].[AuthorId] AND [b].[OwnerId] = [a].[OwnerId]
+                    WHERE [b].[BookId] IN 
+                    (
+                        SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
+                        WHERE [b].[BookId] = {id}
+                    ) AND [b].[OwnerId] = '{owner}'
+                    ORDER BY [a].[Role], [a].[AuthorName]
+                """;
+
+            var qryAuthorsAndBooks = _context.AuthorBooks.FromSqlRaw(authorQry);
+            var qryGenresAndBooks = _context.GenreBooks.FromSqlRaw(genreQry);
 
             book.Authors = qryAuthorsAndBooks.ToList();
             book.Genres = qryGenresAndBooks.ToList();

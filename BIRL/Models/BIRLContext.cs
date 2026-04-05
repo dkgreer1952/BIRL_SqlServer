@@ -31,6 +31,8 @@ public partial class BIRLContext : DbContext
     public virtual DbSet<Sort> Sort { get; set; }
     public virtual DbSet<Options> Options { get; set; }
     public virtual DbSet<BirlBooksByListAndRank> BirlBooksByListAndRank { get; set; }
+    public virtual DbSet<GenreBooks> GenreBooks { get; set; }
+    public virtual DbSet<AuthorBooks> AuthorBooks { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -469,6 +471,10 @@ public partial class BIRLContext : DbContext
                 .HasMaxLength(256);
             entity.Property(e => e.Rank).HasColumnName("rank");
         });
+
+        modelBuilder.Entity<GenreBooks>().HasNoKey();
+
+        modelBuilder.Entity<AuthorBooks>().HasNoKey();
 
         OnModelCreatingPartial(modelBuilder);
     }

@@ -10,7 +10,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using static BIRL_Lib.StringOps;
-using static System.Net.WebRequestMethods;
 
 namespace BIRL.Pages.Books;
 
@@ -108,7 +107,7 @@ public class BookEx
 }
 public static class BIRLBooksView
 {
-    public static string GetSql(string Filter, string Sort, bool bGetDescriptions, string AcquiredOrRead)
+    public static string GetSql(string Filter, string Sort, bool bGetDescriptions)
     {
         StringBuilder Cols = new(
            "BOOKID, TITLE, AUTHORNAME, GENRE, EDITION, HARDCOVER, PAPERBACK, KINDLE, NOOK,\n" +
@@ -124,11 +123,6 @@ public static class BIRLBooksView
         if (!string.IsNullOrEmpty(Filter))
         {
             sql.Append($"\nwhere {Filter}");
-
-            if (!string.IsNullOrEmpty(AcquiredOrRead))
-            {
-                sql.Append($" and [{AcquiredOrRead.ToUpper()}] is not null");
-            }
         }
 
         if (!string.IsNullOrEmpty(Sort))
@@ -250,7 +244,7 @@ public static class BIRLBooksView
                 {
                     //In-memory queries
 
-                    books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.Role != null).ThenBy(a => a.AuthorName)];
+                    books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.Role != null).ThenBy(a => a.Role).ThenBy(a => a.AuthorName)];
 
                     books[i].Genres = [.. GenresAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(g => g.GenreName)];
 
@@ -392,7 +386,7 @@ public partial class BooksModel : BasePageModel
     public string SearchIn { get; set; }
 
     [BindProperty(SupportsGet = true)]
-    public string AcquiredOrRead { get; set; }
+    public string AcquiredOrRead { get; set; } //This is set by BooksByAuthor report
 
     [BindProperty(SupportsGet = true)]
     public int? Rank { get; set; }
@@ -1017,6 +1011,11 @@ public partial class BooksModel : BasePageModel
                 }
             }
         }
+
+        if (!string.IsNullOrEmpty(AcquiredOrRead))
+        {
+            Query.cmd += $" and {AcquiredOrRead.ToUpper()} is not null";
+        }
     }
 
     public async Task<IActionResult> OnPostExportAsync()
@@ -1197,7 +1196,7 @@ public partial class BooksModel : BasePageModel
 
         try
         {
-            Sql = BIRLBooksView.GetSql(Query.cmd, Sort, chkDescriptions, AcquiredOrRead);
+            Sql = BIRLBooksView.GetSql(Query.cmd, Sort, chkDescriptions);
 
             SqlParameter[] sqlParams = [.. Query.cmdParams];
 

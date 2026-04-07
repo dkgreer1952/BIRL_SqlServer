@@ -189,11 +189,11 @@ public static class BIRLBooksView
                                             Numlists = b.NumLists
                                         }).ToArrayAsync();
 
-            //Because BirlTitlesandauthors is a view and therefore un-keyed, we cannot employ conventional Entity Framework techniques to 
+            //The use of FromSqlRaw to make ad-hoc querying possible means we cannot employ conventional Entity Framework techniques to 
             //join the many-to-many linking tables and their respective references to the view.
-            //Thus, begin hammer and chisel approach:
-            //We're going to hit the database once for the links to improve performance, then query the resulting in-memory lists
-            //within the loop below to populate the Authors, Genres, and List array properties in each BookEx item of the books array.
+            //Thus, we must employ a more unconventional approach:
+            //We're going to hit the database once for each of the links to improve performance, then query the resulting in-memory lists
+            //within the book loop below to populate the Authors, Genres, and List array properties in each BookEx item of the books array.
 
             if (books.Length > 0)
             {

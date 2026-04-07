@@ -100,10 +100,8 @@ public partial class BIRLContext : DbContext
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToView("BIRL_TitlesAndAuthors");
-
+            entity.ToView("BIRL_TitlesAndAuthors");
+            entity.HasKey(e => new { e.BookId, e.OwnerId });
             entity.Property(e => e.Acquired).HasColumnType("datetime");
             entity.Property(e => e.AuthorName).HasMaxLength(4000);
             entity.Property(e => e.Comments).HasMaxLength(1000);

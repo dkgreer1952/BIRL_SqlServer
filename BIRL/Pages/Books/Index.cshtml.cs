@@ -238,11 +238,13 @@ public static class BIRLBooksView
                                         .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
                                         .Select(l => new ListBooks(l));
 
+                //Fetch the Authors, Genres, and List (if any) referenced by the books from the database into memory
+
                 var ListsAndBooksList = await qryListsAndBooks.AsNoTracking().ToListAsync();
 
                 for (int i = 0; i < books.Length; i++)
                 {
-                    //In-memory queries
+                    //Now back-fill the Authors, Genres, and List for each book from the in-memory queries
 
                     books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.Role != null).ThenBy(a => a.Role).ThenBy(a => a.AuthorName)];
 

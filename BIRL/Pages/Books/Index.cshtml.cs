@@ -189,21 +189,28 @@ public static class BIRLBooksView
                                             Numlists = b.NumLists
                                         }).ToArrayAsync();
 
-            //The use of FromSqlRaw to make ad-hoc querying possible means we cannot employ conventional Entity Framework techniques to 
-            //join the many-to-many linking tables and their respective references to the view.
-            //Thus, we must employ a more unconventional approach:
-            //We're going to hit the database once for each of the links to improve performance, then query the resulting in-memory lists
-            //within the book loop below to populate the Authors, Genres, and List array properties in each BookEx item of the books array.
+            /*
+            The use of FromSqlRaw to make ad hoc querying possible means we cannot employ conventional Entity Framework techniques to
+            join the many-to-many linking tables and their respective references to the view.
+            Thus, we must employ a more unconventional approach:
+            We're going to hit the database once for each of the links to improve performance, then query the resulting in-memory lists
+            within the book loop below to populate the Authors, Genres, and List array properties in each BookEx item of the books array.
+            */
 
             if (books.Length > 0)
             {
-                //Fetch all the records from the linking tables having a bookid in the books records set
+                /*
+                Fetch all the records from the linking tables having a bookid in the books records set
 
-                string genreQry =
+                This approach employs the Data Transfer Objects(DTO) AuthorBooks and GenreBooks, along with FromSqlRaw
+                because Entity Framework offers no efficient construct for executing a SELECT... WHERE BOOKID IN(< data set >)
+                for large data sets.
+                */
+                string authorQry =
                 $"""
-                    SELECT [b].[GenreId] AS [GenreID], [b].[BookId], [g].[GenreName], [b].[OwnerId] AS [Owner]
-                    FROM [BooksGenreLink] AS [b]
-                    INNER JOIN [Genres] AS [g] ON [b].[GenreId] = [g].[GenreId] AND [b].[OwnerId] = [g].[OwnerId]
+                    SELECT [b].[AuthorId] AS [AuthorID], [b].[BookId], [a].[Role], [a].[AuthorName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksAuthorsLink] AS [b]
+                    INNER JOIN [Authors] AS [a] ON [b].[AuthorId] = [a].[AuthorId] AND [b].[OwnerId] = [a].[OwnerId]
                     WHERE [b].[BookId] IN 
                     (
                         SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
@@ -211,11 +218,11 @@ public static class BIRLBooksView
                     ) AND [b].[OwnerId] = @Ownerid
                 """;
 
-                string authorQry =
+                string genreQry =
                 $"""
-                    SELECT [b].[AuthorId] AS [AuthorID], [b].[BookId], [a].[Role], [a].[AuthorName], [b].[OwnerId] AS [Owner]
-                    FROM [BooksAuthorsLink] AS [b]
-                    INNER JOIN [Authors] AS [a] ON [b].[AuthorId] = [a].[AuthorId] AND [b].[OwnerId] = [a].[OwnerId]
+                    SELECT [b].[GenreId] AS [GenreID], [b].[BookId], [g].[GenreName], [b].[OwnerId] AS [Owner]
+                    FROM [BooksGenreLink] AS [b]
+                    INNER JOIN [Genres] AS [g] ON [b].[GenreId] = [g].[GenreId] AND [b].[OwnerId] = [g].[OwnerId]
                     WHERE [b].[BookId] IN 
                     (
                         SELECT BOOKID FROM BIRL_TITLESANDAUTHORS
@@ -244,7 +251,7 @@ public static class BIRLBooksView
 
                 for (int i = 0; i < books.Length; i++)
                 {
-                    //Now back-fill the Authors, Genres, and List for each book from the in-memory queries
+                    //Now back-fill the Authors, Genres, and List for each book from the in-memory lists
 
                     books[i].Authors = [.. AuthorsAndBooksList.Where(b => b.Owner.Equals(books[i].Ownerid) && b.BookId.Equals(books[i].Bookid)).OrderBy(a => a.Role != null).ThenBy(a => a.Role).ThenBy(a => a.AuthorName)];
 

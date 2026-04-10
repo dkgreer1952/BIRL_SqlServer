@@ -244,14 +244,13 @@ public static class BIRLBooksView
                                         .Include(l => l.List)
                                         .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid));
 
-                foreach (SqlParameter param in p)
+                int? rank = (int?)p.Where(x => x.ParameterName == "@Rank").FirstOrDefault()?.Value;
+
+                if (rank.HasValue)
                 {
-                    if(param.ParameterName == "@Rank")
-                    {
-                        qryListsLinks = qryListsLinks.Where(l => l.Rank == (int)param.Value);
-                        break;
-                    }
+                    qryListsLinks = qryListsLinks.Where(l => l.Rank == rank);
                 }
+
                 var qryListsAndBooks =  qryListsLinks.Select(l => new ListBooks(l));
 
                 //Fetch the Authors, Genres, and List (if any) referenced by the books from the database into memory

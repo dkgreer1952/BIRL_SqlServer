@@ -240,10 +240,19 @@ public static class BIRLBooksView
                 //Listid == 0: Regular Books view.  There will be no records in Bookslistslinks having Bookid == 0
                 //Listid != 0: Show the books on that list
 
-                var qryListsAndBooks = context.BooksListsLinks
+                var qryListsLinks = context.BooksListsLinks
                                         .Include(l => l.List)
-                                        .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid))
-                                        .Select(l => new ListBooks(l));
+                                        .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid));
+
+                foreach (SqlParameter param in p)
+                {
+                    if(param.ParameterName == "@Rank")
+                    {
+                        qryListsLinks = qryListsLinks.Where(l => l.Rank == (int)param.Value);
+                        break;
+                    }
+                }
+                var qryListsAndBooks =  qryListsLinks.Select(l => new ListBooks(l));
 
                 //Fetch the Authors, Genres, and List (if any) referenced by the books from the database into memory
 

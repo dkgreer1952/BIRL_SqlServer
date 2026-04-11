@@ -244,9 +244,7 @@ public static class BIRLBooksView
                                         .Include(l => l.List)
                                         .Where(l => l.OwnerId.Equals(books[0].Ownerid) && l.ListId.Equals(Listid));
 
-                int? rank = (int?)p.Where(x => x.ParameterName == "@Rank").FirstOrDefault()?.Value;
-
-                if (rank.HasValue)
+                if(p.Where(x => x.ParameterName == "@Rank").FirstOrDefault()?.Value is int rank)
                 {
                     qryListsLinks = qryListsLinks.Where(l => l.Rank == rank);
                 }

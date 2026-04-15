@@ -5,6 +5,7 @@ using System.Text.Json;
 using AssignmentChange = (BIRL.Pages.Books.AssignType assignType, BIRL.Pages.Books.AssignAction action, int id, string name, int? rank);
 
 namespace BIRL.Pages.Books;
+
 enum AssignType
 {
     Author,
@@ -23,7 +24,7 @@ public class EditModel : BaseBooksPageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, logger, options) { }
- 
+
     List<AssignmentChange> AssignmentChanges = [];
     private async Task GetAssignmentsAsync()
     {
@@ -96,6 +97,15 @@ public class EditModel : BaseBooksPageModel
     }
     public async Task<IActionResult> OnPostSaveAsync()
     {
+        int bookId = Book.BookId;
+
+        //Ensure the linked tables are tracked
+        Book = _context.Books.Where(b => b.OwnerId == ConfigOwner && b.BookId == bookId)
+            .Include(b => b.BooksAuthorsLinks)
+            .Include(b => b.BooksListsLinks)
+            .Include(b => b.BooksGenreLinks)
+            .FirstOrDefault();
+
         RebuildAssignments();
 
         //All form fields have been validated by the UI and/or 
@@ -131,7 +141,57 @@ public class EditModel : BaseBooksPageModel
             Book.Kindle = chkKindle ? "X" : null;
             Book.Nook = chkNook ? "X" : null;
 
-            CreateOrRemoveLinks();
+            /* NOTE:
+             * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.
+             * The generated SQL will be optimized to minimize database operations, e.g. if a record is
+             * deleted and then added back in, no operation will result.
+             * All save operations are conducted in a database transaction. If anything fails, nothing will change.
+             */
+
+            //Delete any existing links for this book
+
+            var authorLinks = _context.BooksAuthorsLinks.Where(a => a.BookId == Book.BookId && a.OwnerId == Book.OwnerId);
+            _context.BooksAuthorsLinks.RemoveRange(authorLinks);
+
+            var listLinks = _context.BooksListsLinks.Where(l => l.BookId == Book.BookId && l.OwnerId == Book.OwnerId);
+            _context.BooksListsLinks.RemoveRange(listLinks);
+
+            var genreLinks = _context.BooksGenreLinks.Where(g => g.BookId == Book.BookId && g.OwnerId == Book.OwnerId);
+            _context.BooksGenreLinks.RemoveRange(genreLinks);
+
+            //Add the author links
+
+            if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
+            foreach (var author in AssignedAuthors)
+            {
+                Book.BooksAuthorsLinks.Add(new BooksAuthorsLink
+                {
+                    AuthorId = author.Id
+                });
+            }
+
+            //Add the Booklists
+
+            if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
+            foreach (var list in AssignedLists)
+            {
+                Book.BooksListsLinks.Add(new BooksListsLink
+                {
+                    ListId = list.Listid,
+                    Rank = list.Rank
+                });
+            }
+
+            //Add Genre links
+
+            if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
+            foreach (var genre in AssignedGenres)
+            {
+                Book.BooksGenreLinks.Add(new BooksGenreLink
+                {
+                    GenreId = genre.GenreId
+                });
+            }
 
             _context.Attach(Book).State = EntityState.Modified;
 
@@ -215,176 +275,6 @@ public class EditModel : BaseBooksPageModel
 
     }
 
-    private void CreateOrRemoveLinks()
-    {
-        {
-            //Save the link fields
-
-            //Author links...
-
-            if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
-
-            //First get the existing author links
-            var qryOrigAuthorLinks = from a in _context.BooksAuthorsLinks.Include(l => l.Author)
-                                     where a.BookId.Equals(Book.BookId) && a.OwnerId.Equals(Book.OwnerId)
-                                     select a;
-
-            var deleteAuthorLinks = qryOrigAuthorLinks.Where(o => !AssignedAuthors.Select(a => a.Id).Contains(o.AuthorId));
-
-            foreach (var deletedAuthor in deleteAuthorLinks)
-            {
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.Author,
-                    action = AssignAction.Delete,
-                    id = deletedAuthor.AuthorId,
-                    name = deletedAuthor.Author.AuthorName
-                });
-            }
-
-            _context.BooksAuthorsLinks.RemoveRange(deleteAuthorLinks);
-
-            //Locate any authors not in the original list, and add them
-
-            var addAuthorLinks = AssignedAuthors.Where(a => !qryOrigAuthorLinks.Select(o => o.AuthorId).Contains(a.Id));
-
-            foreach (var author in addAuthorLinks)
-            {
-                _context.BooksAuthorsLinks.Add(new()
-                {
-                    BookId = Book.BookId,
-                    AuthorId = author.Id,
-                    OwnerId = Book.OwnerId
-                });
-
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.Author,
-                    action = AssignAction.Add,
-                    id = author.Id,
-                    name = author.Name
-                });
-            }
-
-            //Booklist links...
-
-            if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
-
-            var qryOrigLists = from l in _context.BooksListsLinks.Include(l => l.List)
-                               where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
-                               select l;
-
-            var deleteBooklistLinks = qryOrigLists.Where(o => !AssignedLists.Select(a => a.Listid).Contains(o.ListId));
-
-            foreach (var deletedList in deleteBooklistLinks)
-            {
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.BookList,
-                    action = AssignAction.Delete,
-                    id = deletedList.ListId,
-                    name = deletedList.List.ListName,
-                    rank = deletedList.Rank
-                });
-            }
-
-            _context.BooksListsLinks.RemoveRange(deleteBooklistLinks);
-
-            //Locate any list links not in the original set and add them...
-
-            var addBooklistLinks = AssignedLists.Where(a => !qryOrigLists.Select(o => o.ListId).Contains(a.Listid));
-
-            foreach (var list in addBooklistLinks)
-            {
-                _context.BooksListsLinks.Add(new()
-                {
-                    BookId = Book.BookId,
-                    ListId = list.Listid,
-                    Rank = list.Rank,
-                    OwnerId = Book.OwnerId
-                });
-
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.BookList,
-                    action = AssignAction.Add,
-                    id = list.Listid,
-                    name = list.ListName,
-                    rank = list.Rank
-                });
-            }
-
-            //Update Ranks if different than database value
-
-            var OrigLists = qryOrigLists.ToList();
-
-            foreach (var list in AssignedLists)
-            {
-                if (OrigLists.Find(l => l.ListId.Equals(list.Listid)) is BooksListsLink dbList)
-                {
-                    if (dbList.Rank != list.Rank)
-                    {
-                        dbList.Rank = list.Rank;
-                        //FindList.Moddate = DateTime.Now;
-
-                        AssignmentChanges.Add(new()
-                        {
-                            assignType = AssignType.BookList,
-                            action = AssignAction.Change,
-                            id = list.Listid,
-                            name = list.ListName,
-                            rank = list.Rank
-                        });
-                    }
-                }
-            }
-
-            //Genre links...
-
-            if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
-
-            var qryOrigGenres = from g in _context.BooksGenreLinks.Include(l => l.Genre)
-                                where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
-                                select g;
-
-            var deleteGenreLinks = qryOrigGenres.Where(o => !AssignedGenres.Select(a => a.GenreId).Contains(o.GenreId));
-
-            foreach (var deletedGenre in deleteGenreLinks)
-            {
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.Genre,
-                    action = AssignAction.Delete,
-                    id = deletedGenre.GenreId,
-                    name = deletedGenre.Genre.GenreName
-                });
-            }
-
-            _context.BooksGenreLinks.RemoveRange(deleteGenreLinks);
-
-            //Locate any genres not in the original list, and add them
-
-            var addGenreLinks = AssignedGenres.Where(a => !qryOrigGenres.Select(o => o.GenreId).Contains(a.GenreId));
-
-            foreach (var genre in addGenreLinks)
-            {
-                _context.BooksGenreLinks.Add(new()
-                {
-                    BookId = Book.BookId,
-                    GenreId = genre.GenreId,
-                    OwnerId = Book.OwnerId
-                });
-
-                AssignmentChanges.Add(new()
-                {
-                    assignType = AssignType.Genre,
-                    action = AssignAction.Add,
-                    id = genre.GenreId,
-                    name = genre.GenreName
-                });
-            }
-        }
-    }
     private List<ErrorType> HandleBookConcurrency(EntityEntry entry)
     {
         List<ErrorType> errors = [];

@@ -20,6 +20,8 @@ public class AddModel : BaseBooksPageModel
     public async Task<IActionResult> OnPostSaveAsync()
     {
         Book.OwnerId = ConfigOwner;
+        var theBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
+        Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;  //Next sequential id for owner
 
         RebuildAssignments();
 
@@ -52,29 +54,21 @@ public class AddModel : BaseBooksPageModel
             Book.Kindle = chkKindle ? "X" : null;
             Book.Nook = chkNook ? "X" : null;
 
-            //Generate the next sequential BookId
-            //NOTE: This MUST mimic the code in the Insert trigger on Books,
-            //which does the actual assignment of the id during insertion.
-            //The value generated here is to satisfy the linked table insertions.
-            //Entity Framework will transactionalize this entire sequence of
-            //saves to ensure everything succeeds, or fails, collectively.
-
-            var theBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
-
-            Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;
-
-            _context.Books.Add(Book);
+            /* NOTE:
+             * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.
+             * The generated SQL will be optimized to minimize database operations, e.g. if a record is
+             * deleted and then added back in, no operation will result.
+             * All save operations are conducted in a database transaction. If anything fails, nothing will change.
+             */
 
             //Add the author links
 
             if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
             foreach (var author in AssignedAuthors)
             {
-                _context.BooksAuthorsLinks.Add(new BooksAuthorsLink
+                Book.BooksAuthorsLinks.Add(new BooksAuthorsLink
                 {
-                    BookId = Book.BookId,
                     AuthorId = author.Id,
-                    OwnerId = Book.OwnerId
                 });
             }
 
@@ -83,30 +77,25 @@ public class AddModel : BaseBooksPageModel
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
             {
-                _context.BooksListsLinks.Add(new BooksListsLink
+                Book.BooksListsLinks.Add(new BooksListsLink
                 {
-                    BookId = Book.BookId,
                     ListId = list.Listid,
                     Rank = list.Rank,
-                    OwnerId = Book.OwnerId
                 });
             }
-
-            //Genre links...
 
             //Add Genre links
 
             if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
             foreach (var genre in AssignedGenres)
             {
-                _context.BooksGenreLinks.Add(new BooksGenreLink
+                Book.BooksGenreLinks.Add(new BooksGenreLink
                 {
-                    BookId = Book.BookId,
                     GenreId = genre.GenreId,
-                    OwnerId = Book.OwnerId
                 });
             }
 
+            _context.Books.Add(Book);
 
             await _context.SaveChangesAsync();
 

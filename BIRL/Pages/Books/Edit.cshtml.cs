@@ -143,31 +143,25 @@ public class EditModel : BaseBooksPageModel
 
             /* NOTE:
              * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.
-             * The generated SQL will be optimized to minimize database operations, e.g. if a record is
-             * deleted and then added back in, no operation will result.
              * All save operations are conducted in a database transaction. If anything fails, nothing will change.
              */
 
-            //Delete any existing links for this book
-
-            var authorLinks = _context.BooksAuthorsLinks.Where(a => a.BookId == Book.BookId && a.OwnerId == Book.OwnerId);
-            _context.BooksAuthorsLinks.RemoveRange(authorLinks);
-
-            var listLinks = _context.BooksListsLinks.Where(l => l.BookId == Book.BookId && l.OwnerId == Book.OwnerId);
-            _context.BooksListsLinks.RemoveRange(listLinks);
-
-            var genreLinks = _context.BooksGenreLinks.Where(g => g.BookId == Book.BookId && g.OwnerId == Book.OwnerId);
-            _context.BooksGenreLinks.RemoveRange(genreLinks);
-
             //Add the author links
 
-            if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
-            foreach (var author in AssignedAuthors)
+            var addAuthors = AssignedAuthors.Where(a => !Book.BooksAuthorsLinks.Any(o => o.AuthorId == a.Id)).ToList();
+            foreach (var addAuthor in addAuthors)
             {
-                Book.BooksAuthorsLinks.Add(new BooksAuthorsLink
+                Book.BooksAuthorsLinks.Add(new()
                 {
-                    AuthorId = author.Id
+                    AuthorId = addAuthor.Id
                 });
+            }
+
+            var removeAuthors = Book.BooksAuthorsLinks.Where(a => !AssignedAuthors.Any(o => o.Id == a.AuthorId)).ToList();
+
+            foreach (var removeAuthor in removeAuthors)
+            {
+                Book.BooksAuthorsLinks.Remove(removeAuthor);
             }
 
             //Add the Booklists
@@ -175,22 +169,47 @@ public class EditModel : BaseBooksPageModel
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
             {
-                Book.BooksListsLinks.Add(new BooksListsLink
+                if (Book.BooksListsLinks.FirstOrDefault(l => l.ListId == list.Listid) is BooksListsLink listLink)
                 {
-                    ListId = list.Listid,
-                    Rank = list.Rank
-                });
+                    if (listLink.Rank != list.Rank)
+                    {
+                        listLink.Rank = list.Rank;
+                        listLink.Moddate = DateTime.Now;
+                    }
+                }
+                else
+                {
+                    Book.BooksListsLinks.Add(new()
+                    {
+                        ListId = list.Listid,
+                        Rank = list.Rank
+                    });
+                }
+            }
+
+            var removeLists = Book.BooksListsLinks.Where(l => !AssignedLists.Any(o => o.Listid == l.ListId)).ToList();
+
+            foreach (var removeList in removeLists)
+            {
+                Book.BooksListsLinks.Remove(removeList);
             }
 
             //Add Genre links
 
-            if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
-            foreach (var genre in AssignedGenres)
+            var addGenres = AssignedGenres.Where(g => !Book.BooksGenreLinks.Any(o => o.GenreId == g.GenreId)).ToList();
+            foreach (var addGenre in addGenres)
             {
-                Book.BooksGenreLinks.Add(new BooksGenreLink
+                Book.BooksGenreLinks.Add(new()
                 {
-                    GenreId = genre.GenreId
+                    GenreId = addGenre.GenreId
                 });
+            }
+
+            var removeGenres = Book.BooksGenreLinks.Where(g => !AssignedGenres.Any(o => o.GenreId == g.GenreId)).ToList();
+
+            foreach (var removeGenre in removeGenres)
+            {
+                Book.BooksGenreLinks.Remove(removeGenre);
             }
 
             _context.Attach(Book).State = EntityState.Modified;

@@ -56,8 +56,6 @@ public class AddModel : BaseBooksPageModel
 
             /* NOTE:
              * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.
-             * The generated SQL will be optimized to minimize database operations, e.g. if a record is
-             * deleted and then added back in, no operation will result.
              * All save operations are conducted in a database transaction. If anything fails, nothing will change.
              */
 
@@ -66,7 +64,7 @@ public class AddModel : BaseBooksPageModel
             if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
             foreach (var author in AssignedAuthors)
             {
-                Book.BooksAuthorsLinks.Add(new BooksAuthorsLink
+                Book.BooksAuthorsLinks.Add(new()
                 {
                     AuthorId = author.Id,
                 });
@@ -77,7 +75,7 @@ public class AddModel : BaseBooksPageModel
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
             {
-                Book.BooksListsLinks.Add(new BooksListsLink
+                Book.BooksListsLinks.Add(new()
                 {
                     ListId = list.Listid,
                     Rank = list.Rank,
@@ -89,7 +87,7 @@ public class AddModel : BaseBooksPageModel
             if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
             foreach (var genre in AssignedGenres)
             {
-                Book.BooksGenreLinks.Add(new BooksGenreLink
+                Book.BooksGenreLinks.Add(new()
                 {
                     GenreId = genre.GenreId,
                 });

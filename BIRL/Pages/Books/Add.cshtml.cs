@@ -11,7 +11,7 @@ public class AddModel : BaseBooksPageModel
     {
         _logger.LogInformation("AddBook opened");
 
-        Book.OwnerId = ConfigOwner;
+        book.OwnerId = ConfigOwner;
 
         chkBookCover = _options.BookCover;
 
@@ -27,9 +27,9 @@ public class AddModel : BaseBooksPageModel
     }
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        Book.OwnerId = ConfigOwner;
-        var theBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
-        Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;  //Next sequential id for owner
+        book.OwnerId = ConfigOwner;
+        var theBooks = _context.Books.Where(o => o.OwnerId.Equals(book.OwnerId));
+        book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;  //Next sequential id for owner
 
         RebuildAssignments();
 
@@ -47,20 +47,20 @@ public class AddModel : BaseBooksPageModel
             return Page();
         }
 
-        Book.Title = StringOps.Process(Book.Title);
+        book.Title = StringOps.Process(book.Title);
 
-        if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
-        if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);
+        if (!string.IsNullOrWhiteSpace(AcquiredStr)) book.Acquired = DateTime.Parse(AcquiredStr);
+        if (!string.IsNullOrWhiteSpace(ReadStr)) book.Read = DateTime.Parse(ReadStr);
 
-        Book.Isbn = Book.Isbn?.Trim();
+        book.Isbn = book.Isbn?.Trim();
 
         try
         {
 
-            Book.Hardcover = chkHardcover ? "X" : null;
-            Book.Paperback = chkPaperback ? "X" : null;
-            Book.Kindle = chkKindle ? "X" : null;
-            Book.Nook = chkNook ? "X" : null;
+            book.Hardcover = chkHardcover ? "X" : null;
+            book.Paperback = chkPaperback ? "X" : null;
+            book.Kindle = chkKindle ? "X" : null;
+            book.Nook = chkNook ? "X" : null;
 
             /* NOTE:
              * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.
@@ -72,7 +72,7 @@ public class AddModel : BaseBooksPageModel
             if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
             foreach (var author in AssignedAuthors)
             {
-                Book.BooksAuthorsLinks.Add(new()
+                book.BooksAuthorsLinks.Add(new()
                 {
                     AuthorId = author.Id,
                 });
@@ -83,7 +83,7 @@ public class AddModel : BaseBooksPageModel
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
             {
-                Book.BooksListsLinks.Add(new()
+                book.BooksListsLinks.Add(new()
                 {
                     ListId = list.Listid,
                     Rank = list.Rank,
@@ -95,17 +95,17 @@ public class AddModel : BaseBooksPageModel
             if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
             foreach (var genre in AssignedGenres)
             {
-                Book.BooksGenreLinks.Add(new()
+                book.BooksGenreLinks.Add(new()
                 {
                     GenreId = genre.GenreId,
                 });
             }
 
-            _context.Books.Add(Book);
+            _context.Books.Add(book);
 
             await _context.SaveChangesAsync();
 
-            _logger.LogInformation("BookId: {id} saved", Book.BookId);
+            _logger.LogInformation("BookId: {id} saved", book.BookId);
         }
         catch (DbUpdateException ex)
         {
@@ -133,11 +133,11 @@ public class AddModel : BaseBooksPageModel
 
         }
 
-        int idx = Book.Title.IndexOf('\n');
+        int idx = book.Title.IndexOf('\n');
 
-        string title = idx == -1 ? Book.Title : Book.Title[..(idx - 1)];
+        string title = idx == -1 ? book.Title : book.Title[..(idx - 1)];
 
-        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Book, DataActions.Added, Book.BookId, Book.OwnerId, title));
+        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Book, DataActions.Added, book.BookId, book.OwnerId, title));
     }
 }
 

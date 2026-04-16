@@ -282,9 +282,11 @@ bookGrp.MapDelete("/removeauthor/{id:min(1)}/{DataOwner}", (int id, string DataO
     return Results.Ok(AssignedAuthors);
 });
 
-//Called from books_index.ts during Author refresh
+//Called from books_index.ts and books_addedit.ts during Author refresh
 bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [FromServices] BIRLContext context) =>
 {
+    AssignedAuthors ??= [];
+
     for (int i = 0; i < AssignedAuthors?.Count; i++)
     {
         if (context.Authors.Find(AssignedAuthors[i].Id, AssignedAuthors[i].OwnerId) is Author refAuthor)
@@ -345,7 +347,9 @@ bookGrp.MapPut("/rankchanged/{id:min(1)}/{Ownerid}/{rank:min(1)?}", (int id, str
 //Called from books_addedit.ts during Lists refresh
 bookGrp.MapPost("/refreshlists", ([FromBody] List<Booklist> AssignedLists, [FromServices] BIRLContext context) =>
 {
-    for (int i = 0; i < AssignedLists?.Count; i++)
+    AssignedLists ??= [];
+
+    for (int i = 0; i < AssignedLists.Count; i++)
     {
         if (context.Lists.Find(AssignedLists[i].Listid, AssignedLists[i].Ownerid) is List refList)
         {
@@ -387,7 +391,9 @@ bookGrp.MapDelete("/removegenre/{id:min(1)}/{DataOwner}", (int id, string DataOw
 //Called from books_index.ts during Genre refresh
 bookGrp.MapPost("/refreshgenres", ([FromBody] List<Genre> AssignedGenres, [FromServices] BIRLContext context) =>
 {
-    for (int i = 0; i < AssignedGenres?.Count; i++)
+    AssignedGenres ??= [];
+
+    for (int i = 0; i < AssignedGenres.Count; i++)
     {
         if (context.Genres.Find(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId) is Genre refGenre)
         {

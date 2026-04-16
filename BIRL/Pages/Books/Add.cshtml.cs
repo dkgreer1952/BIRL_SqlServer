@@ -15,6 +15,14 @@ public class AddModel : BaseBooksPageModel
 
         chkBookCover = _options.BookCover;
 
+        AssignedAuthors = [];
+        AssignedLists = [];
+        AssignedGenres = [];
+
+        jsonAssignedAuthors = "[]";
+        jsonAssignedLists = "[]";
+        jsonAssignedGenres = "[]";
+
         return Page();
     }
     public async Task<IActionResult> OnPostSaveAsync()

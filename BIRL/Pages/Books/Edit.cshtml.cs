@@ -2,36 +2,20 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Text;
 using System.Text.Json;
-using AssignmentChange = (BIRL.Pages.Books.AssignType assignType, BIRL.Pages.Books.AssignAction action, int id, string name, int? rank);
 
 namespace BIRL.Pages.Books;
-
-enum AssignType
-{
-    Author,
-    BookList,
-    Genre
-}
-
-enum AssignAction
-{
-    Add,
-    Delete,
-    Change
-}
 
 public class EditModel : BaseBooksPageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, logger, options) { }
 
-    List<AssignmentChange> AssignmentChanges = [];
     private async Task GetAssignmentsAsync()
     {
         var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 
         var qryAssignedAuthors = from l in _context.BooksAuthorsLinks.Include(a => a.Author)
-                                 where l.BookId.Equals(book.BookId) && l.OwnerId.Equals(book.OwnerId)
+                                 where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                  orderby l.Author.Role != null, l.Author.Role, l.Author.AuthorName
                                  select new Authors(l.Author);
 
@@ -40,7 +24,7 @@ public class EditModel : BaseBooksPageModel
         jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors, options);
 
         var qryAssignedLists = from l in _context.BooksListsLinks.Include(l => l.List)
-                               where l.BookId.Equals(book.BookId) && l.OwnerId.Equals(book.OwnerId)
+                               where l.BookId.Equals(Book.BookId) && l.OwnerId.Equals(Book.OwnerId)
                                orderby l.List.ListName
                                select new Booklist(l.List, l.Rank, l.CreateDate.Date, false);
 
@@ -49,7 +33,7 @@ public class EditModel : BaseBooksPageModel
         jsonAssignedLists = JsonSerializer.Serialize(AssignedLists, options);
 
         var qryAssignedGenres = from g in _context.BooksGenreLinks.Include(g => g.Genre)
-                                where g.BookId.Equals(book.BookId) && g.OwnerId.Equals(book.OwnerId)
+                                where g.BookId.Equals(Book.BookId) && g.OwnerId.Equals(Book.OwnerId)
                                 orderby g.Genre.GenreName
                                 select g.Genre;
 
@@ -63,14 +47,20 @@ public class EditModel : BaseBooksPageModel
     {
         _logger.LogInformation("Edit Book id={id}, owner={owner}", BookID, OwnerId);
 
-        if ((book = await _context.Books.FindAsync(BookID, OwnerId)) is null)
+        Book = _context.Books.Where(b => b.OwnerId == OwnerId && b.BookId == BookID)
+            .Include(b => b.BooksAuthorsLinks)
+            .Include(b => b.BooksListsLinks)
+            .Include(b => b.BooksGenreLinks)
+            .FirstOrDefault();
+
+        if (Book is null)
         {
             ShowError($"Book with id: {BookID} was not found!");
             return Page();
         }
 
         var isAuthorized = await _authorizationService.AuthorizeAsync(
-                            User, book,
+                            User, Book,
                             BIRLOperations.Update);
 
         if (!isAuthorized.Succeeded)
@@ -78,17 +68,17 @@ public class EditModel : BaseBooksPageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
-        ChangeCheckStr = JsonSerializer.Serialize(book.ChangeCheck);
+        ChangeCheckStr = JsonSerializer.Serialize(Book.ChangeCheck);
 
-        chkHardcover = !string.IsNullOrEmpty(book.Hardcover) && book.Hardcover.Equals("X");
-        chkPaperback = !string.IsNullOrEmpty(book.Paperback) && book.Paperback.Equals("X");
-        chkKindle = !string.IsNullOrEmpty(book.Kindle) && book.Kindle.Equals("X");
-        chkNook = !string.IsNullOrEmpty(book.Nook) && book.Nook.Equals("X");
+        chkHardcover = !string.IsNullOrEmpty(Book.Hardcover) && Book.Hardcover.Equals("X");
+        chkPaperback = !string.IsNullOrEmpty(Book.Paperback) && Book.Paperback.Equals("X");
+        chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
+        chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
 
         chkBookCover = _options.BookCover;
 
-        AcquiredStr = book?.Acquired is null ? string.Empty : ((DateTime)book.Acquired).ToShortDateString();
-        ReadStr = book?.Read is null ? string.Empty : ((DateTime)book.Read).ToShortDateString();
+        AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToShortDateString();
+        ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToShortDateString();
 
         //Must load the assignments first...
         await GetAssignmentsAsync();
@@ -98,7 +88,7 @@ public class EditModel : BaseBooksPageModel
     public async Task<IActionResult> OnPostSaveAsync()
     {
         //Ensure the linked tables are tracked
-        var dbBook = _context.Books.Where(b => b.OwnerId == ConfigOwner && b.BookId == book.BookId)
+        var dbBook = _context.Books.Where(b => b.OwnerId == ConfigOwner && b.BookId == Book.BookId)
             .Include(b => b.BooksAuthorsLinks)
             .Include(b => b.BooksListsLinks)
             .Include(b => b.BooksGenreLinks)
@@ -122,32 +112,27 @@ public class EditModel : BaseBooksPageModel
 
         dbBook.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
 
-        dbBook.Title = StringOps.Process(book.Title);
-
-        if (!string.IsNullOrWhiteSpace(AcquiredStr)) dbBook.Acquired = DateTime.Parse(AcquiredStr);
-        if (!string.IsNullOrWhiteSpace(ReadStr)) dbBook.Read = DateTime.Parse(ReadStr);
-
-        dbBook.Isbn = book.Isbn?.Trim();
-
-
         try
         {
+            dbBook.Title = StringOps.Process(Book.Title);
 
-            dbBook.Title = book.Title;
-            dbBook.FirstPublished = book.FirstPublished;
-            dbBook.Published = book.Published;
-            dbBook.Edition = book.Edition;
+            dbBook.FirstPublished = Book.FirstPublished;
+            dbBook.Published = Book.Published;
+            dbBook.Edition = Book.Edition;
 
             dbBook.Hardcover = chkHardcover ? "X" : null;
             dbBook.Paperback = chkPaperback ? "X" : null;
             dbBook.Kindle = chkKindle ? "X" : null;
             dbBook.Nook = chkNook ? "X" : null;
 
-            dbBook.Isbn = book.Isbn;
-            if (!string.IsNullOrEmpty(book.Isbn))
+            if (!string.IsNullOrWhiteSpace(AcquiredStr)) dbBook.Acquired = DateTime.Parse(AcquiredStr);
+            if (!string.IsNullOrWhiteSpace(ReadStr)) dbBook.Read = DateTime.Parse(ReadStr);
+
+            dbBook.Isbn = Book.Isbn?.Trim();
+            if (!string.IsNullOrEmpty(dbBook.Isbn))
             {
-                dbBook.ThumbnailUrl = book.ThumbnailUrl;
-                dbBook.PreviewUrl = book.PreviewUrl;
+                dbBook.ThumbnailUrl = Book.ThumbnailUrl;
+                dbBook.PreviewUrl = Book.PreviewUrl;
             }
             else
             {
@@ -155,8 +140,8 @@ public class EditModel : BaseBooksPageModel
                 dbBook.PreviewUrl = null;
             }
 
-            dbBook.Description = book.Description;
-            dbBook.Comments = book.Comments;
+            dbBook.Description = Book.Description;
+            dbBook.Comments = Book.Comments;
 
             dbBook.ModDate = DateTime.Now;
 
@@ -231,11 +216,9 @@ public class EditModel : BaseBooksPageModel
                 dbBook.BooksGenreLinks.Remove(removeGenre);
             }
 
-            //_context.Attach(dbBook).State = EntityState.Modified;
-
             await _context.SaveChangesAsync();
 
-            _logger.LogInformation("BookId: {id} saved", book.BookId);
+            _logger.LogInformation("BookId: {id} saved", Book.BookId);
         }
         catch (DbUpdateConcurrencyException ex)
         {
@@ -257,25 +240,9 @@ public class EditModel : BaseBooksPageModel
                 }
             }
 
-            if (AssignmentChanges.Any())
-            {
-                sbErrorMsg.Append("Assignments changed since this form was opened.  Saving will perform the following:\r\n");
-                foreach (var (assignType, action, id, name, rank) in AssignmentChanges)
-                {
-                    if (assignType == AssignType.BookList)
-                    {
-                        sbErrorMsg.Append($"{assignType} {action} Id: {id} Name: {name} Rank: {rank}\r\n");
-                    }
-                    else
-                    {
-                        sbErrorMsg.Append($"{assignType} {action} Id: {id} Name: {name}\r\n");
-                    }
-                }
-            }
-
             if (sbErrorMsg.Length > 0)
             {
-                _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save book id: {id} ownerid: {owner}", book.BookId, book.OwnerId);
+                _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, "Concurrency error while attempting to save book id: {id} ownerid: {owner}", Book.BookId, Book.OwnerId);
                 ShowError(sbErrorMsg.ToString());
                 return Page();
             }
@@ -305,11 +272,11 @@ public class EditModel : BaseBooksPageModel
 
         }
 
-        int idx = book.Title.IndexOf('\n');
+        int idx = Book.Title.IndexOf('\n');
 
-        string title = idx == -1 ? book.Title : book.Title.Substring(0, idx - 1);
+        string title = idx == -1 ? Book.Title : Book.Title.Substring(0, idx - 1);
 
-        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Book, DataActions.Updated, book.BookId, book.OwnerId, title));
+        return RedirectToPage(ConfirmPage, new BCMessage(DataItems.Book, DataActions.Updated, Book.BookId, Book.OwnerId, title));
 
     }
 

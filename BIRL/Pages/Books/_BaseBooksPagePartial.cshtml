@@ -25,20 +25,20 @@
                     <table>
                         <tr>
                             <td>Created:</td>
-                            <td>@Model.book?.CreateDate.ToLongDateString()</td>
+                            <td>@Model.Book?.CreateDate.ToLongDateString()</td>
                         </tr>
                         <tr>
                             <td>Modified:</td>
-                            <td>@Model.book?.ModDate.ToLongDateString()</td>
+                            <td>@Model.Book?.ModDate.ToLongDateString()</td>
                         </tr>
                     </table>
                 </div>
             }
             <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
-            <input type="hidden" asp-for="book.PreviewUrl" value="@Model.book?.PreviewUrl" />
-            <input type="hidden" asp-for="book.ThumbnailUrl" value="@Model.book?.ThumbnailUrl" />
-            <input type="hidden" asp-for="book.ModDate" value="@Model.book.ModDate" />
-            <input type="hidden" asp-for="book.CreateDate" value="@Model.book.CreateDate" />
+            <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
+            <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
+            <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
+            <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
             <input type="hidden" asp-for="ChangeCheckStr" value="@Model.ChangeCheckStr" />
             <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" tabindex="-1" aria-hidden="true" />
         </div>
@@ -51,23 +51,23 @@
                         <div class="d-flex align-items-center justify-content-start">
                             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                             {
-                                <label asp-for="book.OwnerId" class="me-1"></label>
-                                <input asp-for="book.OwnerId" readonly="readonly" class="form-control-plaintext" style="width:150px;" />
+                                <label asp-for="Book.OwnerId" class="me-1"></label>
+                                <input asp-for="Book.OwnerId" readonly="readonly" class="form-control-plaintext" style="width:150px;" />
                             }
                             else
                             {
-                                <input type="hidden" asp-for="book.OwnerId" value="@Model.book?.OwnerId" />
+                                <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
                             }
                             @if ((string)ViewData["Mode"] == "Edit")
                             {
-                                <label asp-for="book.BookId" class="me-1"></label>
-                                <input style="width:65px;" readonly="readonly" asp-for="book.BookId" value="@Model.book?.BookId" class="form-control-plaintext" />
+                                <label asp-for="Book.BookId" class="me-1"></label>
+                                <input style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="form-control-plaintext" />
                             }
                         </div>
                         <div class="d-flex align-items-center justify-content-start">
                             <div class="form-floating" style="width: 85%;">
-                                <textarea asp-for="book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
-                                <label asp-for="book.Title" class="@labelclass"></label>
+                                <textarea asp-for="Book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
+                                <label asp-for="Book.Title" class="@labelclass"></label>
                             </div>
                             <button type="button" id="btnGoogle" class="btn btn-sm"
                                     title="Look up using Google">
@@ -76,46 +76,46 @@
                             <input id="chkBriefSummary" type="checkbox" class="form-check-input ms-2" title="Include Brief Summary" />
                         </div>
                         <div>
-                            <span asp-validation-for="book.Title"></span>
+                            <span asp-validation-for="Book.Title"></span>
                         </div>
                         <div class="d-flex align-items-center justify-content-start">
                             <div class="form-floating" style="max-width:120px;">
-                                <input asp-for="book.FirstPublished" value="@Model.book?.FirstPublished" tabindex="2" class="@elementclass" />
-                                <label asp-for="book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
+                                <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="2" class="@elementclass" />
+                                <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
                             </div>
-                            <span asp-validation-for="book.FirstPublished"></span>
+                            <span asp-validation-for="Book.FirstPublished"></span>
                             <div class="form-floating" style="max-width:120px;">
-                                <input asp-for="book.Published" value="@Model.book?.Published" tabindex="3" class="@elementclass" />
-                                <label asp-for="book.Published" class="@labelclass"></label>
+                                <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="3" class="@elementclass" />
+                                <label asp-for="Book.Published" class="@labelclass"></label>
                             </div>
-                            <span asp-validation-for="book.Published"></span>
+                            <span asp-validation-for="Book.Published"></span>
 
                             <div class="form-floating" style="max-width:170px;">
-                                <input asp-for="book.Edition" value="@Model.book?.Edition" tabindex="4" class="@elementclass" />
-                                <label asp-for="book.Edition" class="@labelclass"></label>
+                                <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="4" class="@elementclass" />
+                                <label asp-for="Book.Edition" class="@labelclass"></label>
                             </div>
-                            <span asp-validation-for="book.Edition"></span>
+                            <span asp-validation-for="Book.Edition"></span>
                         </div>
                         <div class="p-1">
                             <div class='form-check form-check-inline ms-2'>
                                 <input class="form-check-input" type="checkbox" asp-for="chkHardcover" tabindex="5" />
                                 <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
-                                <span asp-validation-for="book.Hardcover"></span>
+                                <span asp-validation-for="Book.Hardcover"></span>
                             </div>
                             <div class='form-check form-check-inline'>
                                 <input class="form-check-input" type="checkbox" asp-for="chkPaperback" tabindex="6" />
                                 <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
-                                <span asp-validation-for="book.Paperback"></span>
+                                <span asp-validation-for="Book.Paperback"></span>
                             </div>
                             <div class='form-check form-check-inline'>
                                 <input class="form-check-input" type="checkbox" asp-for="chkKindle" tabindex="7" />
                                 <label class="form-check-label" asp-for="chkKindle">Kindle</label>
-                                <span asp-validation-for="book.Kindle"></span>
+                                <span asp-validation-for="Book.Kindle"></span>
                             </div>
                             <div class='form-check form-check-inline'>
                                 <input class="form-check-input" type="checkbox" asp-for="chkNook" tabindex="8" />
                                 <label class="form-check-label" asp-for="chkNook">Nook</label>
-                                <span asp-validation-for="book.Nook"></span>
+                                <span asp-validation-for="Book.Nook"></span>
                             </div>
                         </div>
                         <div class="d-flex align-items-center justify-content-start">
@@ -125,7 +125,7 @@
                             </div>
                             <div>
                                 <span asp-validation-for="AcquiredStr"></span>
-                                <span asp-validation-for="book.Acquired"></span>
+                                <span asp-validation-for="Book.Acquired"></span>
                             </div>
                             <div class="form-floating">
                                 <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="10" style="width:130px;" class="@elementclass" />
@@ -133,15 +133,15 @@
                             </div>
                             <div>
                                 <span asp-validation-for="ReadStr"></span>
-                                <span asp-validation-for="book.Read"></span>
+                                <span asp-validation-for="Book.Read"></span>
                             </div>
                         </div>
                         <div class="input-group input-group-sm flex-nowrap p-1">
-                            <input asp-for="@Model.book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
+                            <input asp-for="@Model.Book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="11" class="form-control" />
                             <button id="btnSearchISBN" type="submit" class="btn searchButton" tabindex="12" disabled asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
                         </div>
                         <div class="px-1">
-                            <span asp-validation-for="book.Isbn"></span>
+                            <span asp-validation-for="Book.Isbn"></span>
                         </div>
                     </div>
                 </div>
@@ -233,7 +233,7 @@
         @if (Model.Volumes is not null && Model.Volumes.Length > 0)
         {
             <div class="border-thin">
-                <h5>Multiple records found for ISBN: @Model.book.Isbn</h5>
+                <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
                 <p>Select one, and click the Assign button below</p>
                 <table id="tblVolumes" class="table table-sm table-striped table-borderless">
                     @for (int i = 0; i < Model.Volumes.Length; i++)
@@ -275,15 +275,15 @@
             </div>
         }
         <div class="form-floating border-thin">
-            <textarea asp-for="book.Description" style="height:15rem;" tabindex="20" class="@elementclass"></textarea>
-            <label asp-for="book.Description" class="@labelclass"></label>
+            <textarea asp-for="Book.Description" style="height:15rem;" tabindex="20" class="@elementclass"></textarea>
+            <label asp-for="Book.Description" class="@labelclass"></label>
         </div>
-        <span asp-validation-for="book.Description"></span>
+        <span asp-validation-for="Book.Description"></span>
         <div class="form-floating border-thin">
-            <textarea asp-for="book.Comments" style="height:5rem;" tabindex="21" class="@elementclass"></textarea>
-            <label asp-for="book.Comments" class="@labelclass"></label>
+            <textarea asp-for="Book.Comments" style="height:5rem;" tabindex="21" class="@elementclass"></textarea>
+            <label asp-for="Book.Comments" class="@labelclass"></label>
         </div>
-        <span asp-validation-for="book.Comments"></span>
+        <span asp-validation-for="Book.Comments"></span>
     </form>
     @if (!string.IsNullOrEmpty(Model.msgInfo))
     {

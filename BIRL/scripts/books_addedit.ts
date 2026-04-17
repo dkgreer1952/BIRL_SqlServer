@@ -13,9 +13,9 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    ownerId = getElementById<HTMLInputElement>('book_OwnerId')!.value,
-    bookTitle = getElementById<HTMLInputElement>('book_Title')!,
-    isbn = getElementById<HTMLInputElement>('book_Isbn')!,
+    ownerId = getElementById<HTMLInputElement>('Book_OwnerId')!.value,
+    bookTitle = getElementById<HTMLInputElement>('Book_Title')!,
+    isbn = getElementById<HTMLInputElement>('Book_Isbn')!,
     btnSearchISBN = getElementById<HTMLButtonElement>('btnSearchISBN')!,
     authorPattern = getElementById<HTMLInputElement>('AuthorPattern')!,
     btnSearchAuthors = getElementById<HTMLButtonElement>('btnSearchAuthors')!,
@@ -583,8 +583,8 @@ function ShowAssignedGenres() {
 
 function ShowBookcover(show?: boolean) {
     const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder')!;
-    const previewUrl = getElementById<HTMLInputElement>('book_PreviewUrl')!.value;
-    const thumbnailUrl = getElementById<HTMLInputElement>('book_ThumbnailUrl')!.value;
+    const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl')!.value;
+    const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl')!.value;
     if (show == null) {
         show = parseBool(bookCover!.dataset.showBookcover!);
     }

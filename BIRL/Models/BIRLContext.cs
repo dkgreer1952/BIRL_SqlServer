@@ -162,6 +162,10 @@ public partial class BIRLContext : DbContext
             entity.HasKey(e => new { e.BookId, e.OwnerId });
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.ChangeCheck)
+                .IsRequired()
+                .IsRowVersion()
+                .IsConcurrencyToken();
             entity.Property(e => e.Acquired).HasColumnType("datetime");
             entity.Property(e => e.Comments).HasMaxLength(1000);
             entity.Property(e => e.CreateDate)

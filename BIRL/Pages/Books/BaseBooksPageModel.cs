@@ -79,6 +79,8 @@ public partial class BaseBooksPageModel : BasePageModel
     }
 
     #region Properties
+    [BindProperty]
+    public string ChangeCheckStr { get; set; }
 
     [BindProperty]
     public string msgInfo { get; set; }

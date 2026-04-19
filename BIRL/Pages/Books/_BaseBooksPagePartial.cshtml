@@ -39,7 +39,7 @@
             <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
             <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
             <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
-            <input type="hidden" asp-for="Book.ChangeCheck" />
+            <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
             <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" tabindex="-1" aria-hidden="true" />
         </div>
         <div class="scroll">

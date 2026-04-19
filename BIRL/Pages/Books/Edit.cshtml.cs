@@ -2,13 +2,30 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Text;
 using System.Text.Json;
+using AssignmentChange = (BIRL.Pages.Books.AssignType assignType, BIRL.Pages.Books.AssignAction action, int id, string name, int? rank);
 
 namespace BIRL.Pages.Books;
+
+enum AssignType
+{
+    Author,
+    BookList,
+    Genre
+}
+
+enum AssignAction
+{
+    Add,
+    Delete,
+    Change
+}
 
 public class EditModel : BaseBooksPageModel
 {
     public EditModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<EditModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, logger, options) { }
+
+    List<AssignmentChange> AssignmentChanges = [];
 
     private async Task GetAssignmentsAsync()
     {
@@ -54,6 +71,8 @@ public class EditModel : BaseBooksPageModel
             ShowError($"Book with id: {BookID} was not found!");
             return Page();
         }
+
+        ChangeCheckStr = JsonSerializer.Serialize(Book.ChangeCheck);
 
         var isAuthorized = await _authorizationService.AuthorizeAsync(
                             User, Book,
@@ -110,6 +129,8 @@ public class EditModel : BaseBooksPageModel
                 .Reference(l => l.Genre).Load(); //For concurrency exception diagnostics only
         }
 
+        Book.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
+
         RebuildAssignments();
 
         //All form fields have been validated by the UI and/or 
@@ -155,7 +176,7 @@ public class EditModel : BaseBooksPageModel
               * All save operations are conducted in a database transaction. If anything fails, nothing will change.
               */
 
-            //Add the author links
+            //Process the author links
 
             var addAuthors = AssignedAuthors.Where(a => !Book.BooksAuthorsLinks.Any(o => o.AuthorId == a.Id)).ToList();
             foreach (var addAuthor in addAuthors)
@@ -164,6 +185,14 @@ public class EditModel : BaseBooksPageModel
                 {
                     AuthorId = addAuthor.Id
                 });
+
+                AssignmentChanges.Add(new()
+                {
+                    assignType = AssignType.Author,
+                    action = AssignAction.Add,
+                    id = addAuthor.Id,
+                    name = addAuthor.Name
+                });
             }
 
             var removeAuthors = Book.BooksAuthorsLinks.Where(a => !AssignedAuthors.Any(o => o.Id == a.AuthorId)).ToList();
@@ -171,9 +200,17 @@ public class EditModel : BaseBooksPageModel
             foreach (var removeAuthor in removeAuthors)
             {
                 Book.BooksAuthorsLinks.Remove(removeAuthor);
+
+                AssignmentChanges.Add(new()
+                {
+                    assignType = AssignType.Author,
+                    action = AssignAction.Delete,
+                    id = removeAuthor.AuthorId,
+                    name = removeAuthor.Author.AuthorName
+                });
             }
 
-            //Add the Booklists
+            //Process the Booklists
 
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
@@ -184,6 +221,15 @@ public class EditModel : BaseBooksPageModel
                     {
                         listLink.Rank = list.Rank;
                         listLink.Moddate = DateTime.Now;
+
+                        AssignmentChanges.Add(new()
+                        {
+                            assignType = AssignType.BookList,
+                            action = AssignAction.Change,
+                            id = list.Listid,
+                            name = list.ListName,
+                            rank = list.Rank,
+                        });
                     }
                 }
                 else
@@ -193,6 +239,15 @@ public class EditModel : BaseBooksPageModel
                         ListId = list.Listid,
                         Rank = list.Rank
                     });
+
+                    AssignmentChanges.Add(new()
+                    {
+                        assignType = AssignType.BookList,
+                        action = AssignAction.Add,
+                        id = list.Listid,
+                        name = list.ListName,
+                        rank = list.Rank
+                    });
                 }
             }
 
@@ -201,9 +256,18 @@ public class EditModel : BaseBooksPageModel
             foreach (var removeList in removeLists)
             {
                 Book.BooksListsLinks.Remove(removeList);
+
+                AssignmentChanges.Add(new()
+                {
+                    assignType = AssignType.BookList,
+                    action = AssignAction.Delete,
+                    id = removeList.ListId,
+                    name = removeList.List.ListName,
+                    rank = removeList.Rank
+                });
             }
 
-            //Add Genre links
+            //Process Genre links
 
             var addGenres = AssignedGenres.Where(g => !Book.BooksGenreLinks.Any(o => o.GenreId == g.GenreId)).ToList();
             foreach (var addGenre in addGenres)
@@ -212,6 +276,14 @@ public class EditModel : BaseBooksPageModel
                 {
                     GenreId = addGenre.GenreId
                 });
+
+                AssignmentChanges.Add(new()
+                {
+                    assignType = AssignType.Genre,
+                    action = AssignAction.Add,
+                    id = addGenre.GenreId,
+                    name = addGenre.GenreName
+                });
             }
 
             var removeGenres = Book.BooksGenreLinks.Where(g => !AssignedGenres.Any(o => o.GenreId == g.GenreId)).ToList();
@@ -219,6 +291,14 @@ public class EditModel : BaseBooksPageModel
             foreach (var removeGenre in removeGenres)
             {
                 Book.BooksGenreLinks.Remove(removeGenre);
+
+                AssignmentChanges.Add(new()
+                {
+                    assignType = AssignType.Genre,
+                    action = AssignAction.Delete,
+                    id = removeGenre.GenreId,
+                    name = removeGenre.Genre.GenreName
+                });
             }
 
             await _context.SaveChangesAsync();
@@ -229,6 +309,9 @@ public class EditModel : BaseBooksPageModel
         {
             var entry = ex.Entries.Single();
             var errors = HandleBookConcurrency(entry);
+            var book = entry.Entity as Book;
+            ChangeCheckStr = JsonSerializer.Serialize(book.ChangeCheck);
+
             StringBuilder sbErrorMsg = new();
 
             if (errors == null)
@@ -237,7 +320,7 @@ public class EditModel : BaseBooksPageModel
             }
             else if (errors.Count > 0)
             {
-                sbErrorMsg.Append("Book was updated since this form was loaded\nCancel and re-edit book");
+                sbErrorMsg.Append("Book was updated since this form was loaded\n");
 
                 foreach (var error in errors)
                 {
@@ -245,8 +328,21 @@ public class EditModel : BaseBooksPageModel
                 }
             }
 
-            //var databaseValues = await entry.GetDatabaseValuesAsync();
-            //entry.OriginalValues["ChangeCheck"] = databaseValues["ChangeCheck"];
+            if (AssignmentChanges.Count > 0)
+            {
+                sbErrorMsg.Append("Assignments changed since this form was opened.  Saving will perform the following:\r\n");
+                foreach (var (assignType, action, id, name, rank) in AssignmentChanges)
+                {
+                    if (assignType == AssignType.BookList)
+                    {
+                        sbErrorMsg.Append($"{assignType} {action} Id: {id} Name: {name} Rank: {rank}\r\n");
+                    }
+                    else
+                    {
+                        sbErrorMsg.Append($"{assignType} {action} Id: {id} Name: {name}\r\n");
+                    }
+                }
+            }
 
             if (sbErrorMsg.Length > 0)
             {
@@ -254,34 +350,6 @@ public class EditModel : BaseBooksPageModel
                 ShowError(sbErrorMsg.ToString());
                 return Page();
             }
-            //foreach (var entry in ex.Entries)
-            //{
-            //    if (entry.Entity is Book)
-            //    {
-            //        var proposedValues = entry.CurrentValues;
-            //        var databaseValues = await entry.GetDatabaseValuesAsync();
-
-            //        foreach (var property in proposedValues.Properties)
-            //        {
-            //            var proposedValue = proposedValues[property];
-            //            var databaseValue = databaseValues[property];
-
-            //            // TODO: decide which value should be written to database
-            //            // proposedValues[property] = <value to be saved>;
-            //            //proposedValues[property] = proposedValue;
-            //        }
-
-            //        // Refresh original values to bypass next concurrency check
-            //        //entry.OriginalValues.SetValues(databaseValues);
-            //    }
-            //    else
-            //    {
-            //        throw new NotSupportedException(
-            //            "Don't know how to handle concurrency conflicts for "
-            //            + entry.Metadata.Name);
-            //    }
-            //}
-
         }
         catch (DbUpdateException ex)
         {
@@ -337,14 +405,23 @@ public class EditModel : BaseBooksPageModel
             var otherUserValue = otherUserData.Property(property.Name).CurrentValue;
             var whatIWantedItToBe = entry.Property(property.Name).CurrentValue;
 
-            if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
+            if (property.Name == nameof(book.ChangeCheck))
             {
-                errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                //Sync the concurrency property so the exception is not thrown on next Save,
+                //which will then overwrite otherUserData with current entry data
+                entry.Property(property.Name).CurrentValue = otherUserValue;
             }
-            else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
+            else
             {
-                otherUserValue ??= "null";
-                errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
+                {
+                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                }
+                else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
+                {
+                    otherUserValue ??= "null";
+                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                }
             }
         }
 

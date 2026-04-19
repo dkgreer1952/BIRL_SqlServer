@@ -337,26 +337,14 @@ public class EditModel : BaseBooksPageModel
             var otherUserValue = otherUserData.Property(property.Name).CurrentValue;
             var whatIWantedItToBe = entry.Property(property.Name).CurrentValue;
 
-            if (property.Name == nameof(book.ChangeCheck))
+            if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
             {
-                //Sync the concurrency property so the exception is not thrown on next Save,
-                //which will then overwrite otherUserData with current entry data
-                //entry.Property(property.Name).CurrentValue = otherUserValue;
-                entry.Property(property.Name).CurrentValue =
-                    otherUserData.Property(property.Name)
-                    .CurrentValue;
+                errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
             }
-            else
+            else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
             {
-                if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
-                {
-                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
-                }
-                else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
-                {
-                    otherUserValue ??= "null";
-                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
-                }
+                otherUserValue ??= "null";
+                errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
             }
         }
 

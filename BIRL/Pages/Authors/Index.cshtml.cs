@@ -93,33 +93,32 @@ public partial class AuthorsModel : BasePageModel
 
     IQueryable<AuthorItem> GetQuery(string DataOwner, int? MinBooks, int? MaxBooks, string Search, string SearchIn)
     {
-        IQueryable<AuthorItem> qryAuthors =
-            from authors in _context.Authors.Select(a => new { a.AuthorId, a.OwnerId })
-            join authorLinks in _context.BooksAuthorsLinks
-            on new { authors.OwnerId, authors.AuthorId } equals new { authorLinks.OwnerId, authorLinks.AuthorId } into linksGrp
-            from link in linksGrp.DefaultIfEmpty()
-            select new { authors, link } into authorGrp
-            group authorGrp by new { authorGrp.authors.AuthorId, authorGrp.authors.OwnerId } into grp1
-            select new
+        IQueryable<AuthorItem> qryAuthors = _context.Authors
+            .LeftJoin(_context.BooksAuthorsLinks,
+            author => new { author.OwnerId, author.AuthorId },
+            authorLink => new { authorLink.OwnerId, authorLink.AuthorId },
+            (author, authorLink) => new { author, authorLink })
+            .GroupBy(x => new { x.author.AuthorId, x.author.OwnerId })
+            .Select(a => new
             {
-                grp1.Key.AuthorId,
-                grp1.Key.OwnerId,
-                numbooks = grp1.Count(g => g.link != null)
-            } into grp2
-            join author in _context.Authors on new { grp2.AuthorId, grp2.OwnerId } equals new { author.AuthorId, author.OwnerId }
-            orderby author.Moddate descending
-            select new AuthorItem
+                a.Key.AuthorId,
+                a.Key.OwnerId,
+                numBooks = a.Count(x => x.authorLink != null)
+            })
+            .Join(_context.Authors,
+            grp => new { grp.OwnerId, grp.AuthorId },
+            author => new { author.OwnerId, author.AuthorId },
+            (grp, author) => new AuthorItem
             {
-                AuthorId = author.AuthorId,
+                AuthorId = grp.AuthorId,
+                Ownerid = grp.OwnerId,
                 AuthorName = author.AuthorName,
-                Aka = author.Aka,
-                Role = author.Role,
                 Born = author.Born,
                 Died = author.Died,
-                Description = author.Description,
-                Ownerid = author.OwnerId,
-                NumBooks = grp2.numbooks
-            };
+                Aka = author.Aka,
+                Role = author.Role,
+                NumBooks = grp.numBooks
+            });
 
         //Filtering
 

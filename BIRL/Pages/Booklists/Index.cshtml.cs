@@ -48,68 +48,68 @@ public class IndexModel : BasePageModel
     public BooklistItem booklist;
     public async Task<IActionResult> OnGetAsync()
     {
-        IQueryable<BooklistItem> qryListReport =
-            from booklists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
-            join listLinks in _context.BooksListsLinks
-            on new { booklists.OwnerId, booklists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
-            from link in linksGrp.DefaultIfEmpty()
-            select new { booklists, link } into listGrp
-            group listGrp by new { listGrp.booklists.ListId, listGrp.booklists.OwnerId } into grp1
-            select new
+        IQueryable<BooklistItem> qryLists = _context.Lists
+            .LeftJoin(_context.BooksListsLinks,
+            list => new { list.OwnerId, list.ListId },
+            listLink => new { listLink.OwnerId, listLink.ListId },
+            (list, listLink) => new { list, listLink })
+            .GroupBy(x => new { x.list.ListId, x.list.OwnerId })
+            .Select(l => new
             {
-                grp1.Key.ListId,
-                grp1.Key.OwnerId,
-                numbooks = grp1.Count(g => g.link != null)
-            } into grp2
-            join list in _context.Lists on new { grp2.ListId, grp2.OwnerId } equals new { list.ListId, list.OwnerId }
-            orderby list.ListName
-            select new BooklistItem
+                l.Key.ListId,
+                l.Key.OwnerId,
+                numBooks = l.Count(x => x.listLink != null)
+            })
+            .Join(_context.Lists,
+            grp => new { grp.OwnerId, grp.ListId },
+            list => new { list.OwnerId, list.ListId },
+            (grp, list) => new BooklistItem
             {
-                Listid = list.ListId,
+                Listid = grp.ListId,
                 Listname = list.ListName,
                 Importance = list.Importance,
                 Description = list.Description,
                 Listurl = list.ListUrl,
                 Completed = list.Status,
-                Ownerid = list.OwnerId,
-                NumBooks = grp2.numbooks
-            };
+                Ownerid = grp.OwnerId,
+                NumBooks = grp.numBooks
+            });
 
         if (!DataOwner.Equals("All"))
         {
-            qryListReport = qryListReport.Where(l => l.Ownerid.Equals(DataOwner));
+            qryLists = qryLists.Where(l => l.Ownerid.Equals(DataOwner));
         }
 
         if (!string.IsNullOrEmpty(sortCol))
         {
 
-            qryListReport = (sortCol, sortDir) switch
+            qryLists = (sortCol, sortDir) switch
             {
-                (Id, asc) => qryListReport.OrderBy(l => l.Listid),
-                (Id, desc) => qryListReport.OrderByDescending(l => l.Listid),
-                (Name, asc) => qryListReport.OrderBy(l => l.Listname),
-                (Name, desc) => qryListReport.OrderByDescending(l => l.Listname),
-                (Description, asc) => qryListReport.OrderBy(l => l.Description),
-                (Description, desc) => qryListReport.OrderByDescending(l => l.Description),
-                (Importance, asc) => qryListReport.OrderBy(l => l.Importance).ThenBy(l => l.Listname),
-                (Importance, desc) => qryListReport.OrderByDescending(l => l.Importance != null)
+                (Id, asc) => qryLists.OrderBy(l => l.Listid),
+                (Id, desc) => qryLists.OrderByDescending(l => l.Listid),
+                (Name, asc) => qryLists.OrderBy(l => l.Listname),
+                (Name, desc) => qryLists.OrderByDescending(l => l.Listname),
+                (Description, asc) => qryLists.OrderBy(l => l.Description),
+                (Description, desc) => qryLists.OrderByDescending(l => l.Description),
+                (Importance, asc) => qryLists.OrderBy(l => l.Importance).ThenBy(l => l.Listname),
+                (Importance, desc) => qryLists.OrderByDescending(l => l.Importance != null)
                 .ThenByDescending(l => l.Importance).ThenBy(l => l.Listname),
-                (Completed, asc) => qryListReport.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
-                (Completed, desc) => qryListReport.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
-                (Books, asc) => qryListReport.OrderBy(l => l.NumBooks),
-                (Books, desc) => qryListReport.OrderByDescending(l => l.NumBooks),
+                (Completed, asc) => qryLists.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
+                (Completed, desc) => qryLists.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
+                (Books, asc) => qryLists.OrderBy(l => l.NumBooks),
+                (Books, desc) => qryLists.OrderByDescending(l => l.NumBooks),
                 _ => null //sortOrder parameter is invalid
             };
         }
 
-        if (qryListReport is null)
+        if (qryLists is null)
         {
             return NotFound();
         }
 
-        _logger.LogInformation("OnGet Booklists:\n{sql}", qryListReport.ToQueryString());
+        _logger.LogInformation("OnGet Booklists:\n{sql}", qryLists.ToQueryString());
 
-        booklists = await qryListReport.AsNoTracking().ToArrayAsync();
+        booklists = await qryLists.AsNoTracking().ToArrayAsync();
         NumLists = booklists.Length;
 
         return Page();

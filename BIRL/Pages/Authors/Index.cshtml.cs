@@ -118,7 +118,7 @@ public partial class AuthorsModel : BasePageModel
                 Aka = author.Aka,
                 Role = author.Role,
                 NumBooks = grp.numBooks
-            });
+            }).OrderByDescending(a => a.AuthorId);
 
         //Filtering
 

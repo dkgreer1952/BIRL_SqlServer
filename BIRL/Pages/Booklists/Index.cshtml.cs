@@ -73,7 +73,7 @@ public class IndexModel : BasePageModel
                 Completed = list.Status,
                 Ownerid = grp.OwnerId,
                 NumBooks = grp.numBooks
-            });
+            }).OrderBy(a => a.Listname);
 
         if (!DataOwner.Equals("All"))
         {

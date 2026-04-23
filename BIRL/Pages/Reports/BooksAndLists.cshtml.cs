@@ -294,6 +294,10 @@ public partial class BooksAndListsModel : BasePageModel
 
                     }
                 }
+                else if (SearchIn == "List")
+                {
+                    qryBooks = qryBooks.Where(b => b.Book_List.Any(l => l.ListName == Search));
+                }
             }
             else //Inferred search for BookId, ModDate, or Title.
             {

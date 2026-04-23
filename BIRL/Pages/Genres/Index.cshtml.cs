@@ -60,7 +60,7 @@ public class IndexModel : BasePageModel
                 GenreName = genre.GenreName,
                 OwnerId = grp.OwnerId,
                 NumBooks = grp.numBooks
-            });
+            }).OrderBy(g => g.GenreName);
 
 
         if (!DataOwner.Equals("All"))

@@ -6,8 +6,8 @@ const
     bcConfigChanged = new BroadcastChannel(configChannel),
     maxModAgeEl = getElementById<HTMLInputElement>('maxModAge')!,
     oldListAgeEl = getElementById<HTMLInputElement>('OldListAge')!,
-    searchEl = getElementById<HTMLInputElement>('Search')!;
-
+    searchEl = getElementById<HTMLInputElement>('Search')!,
+    booksTbl = getElementById<HTMLTableElement>('tblBooks')!;
 function BooksClicked(evt) {
     const el = evt.target.closest(`span[data-authorname]`)
     if (el != null) {
@@ -160,7 +160,6 @@ function DeleteList(id: number) {
 }
 
 function AddBook(id: number, owner: string) {
-    const booksTbl = getElementById<HTMLTableElement>('tblBooks')!;
     const bookRow = document.createElement('tr') as HTMLTableRowElement;
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`
@@ -168,7 +167,8 @@ function AddBook(id: number, owner: string) {
         .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             bookRow.innerHTML = html;
-            booksTbl.prepend(bookRow);
+            bookRow.id = `BookId${id}`;
+            booksTbl.tBodies[0].prepend(bookRow);
             const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
             for (const listRow of listTbl.rows) {
                 if (chkBox.checked) {
@@ -184,13 +184,21 @@ function AddBook(id: number, owner: string) {
 }
 
 function UpdateBook(id: number, owner: string) {
-    const bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`)!;
-    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`)!;
+    let bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`);
+    const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`
     fetch(url)
         .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
-            bookRow.innerHTML = html;
+            if (bookRow) {
+                bookRow.innerHTML = html;
+            }
+            else {
+                bookRow = document.createElement('tr') as HTMLTableRowElement;
+                bookRow.innerHTML = html;
+                bookRow.id = `BookId${id}`;
+                booksTbl.tBodies[0].prepend(bookRow);
+            }
 
             const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
             for (const listRow of listTbl.rows) {

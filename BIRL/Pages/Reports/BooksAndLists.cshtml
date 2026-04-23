@@ -76,11 +76,13 @@
     </div>
     <div class="scroll-area">
         <table id="tblBooks" class="table table-sm table-striped books-lists" data-old-list-age="@Model.OldListAge">
+            <tbody>
             @foreach (var book in Model.books)
             {
                 rowModel.RowModel = book;
                 <partial name="_BooksAndListsRowPartial" model="rowModel" />
             }
+            </tbody>
         </table>
     </div>
 </div>

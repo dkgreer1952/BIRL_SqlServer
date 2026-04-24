@@ -27,6 +27,12 @@ public partial class Author
 
     [Timestamp]
     public byte[] ChangeCheck { get; set; }
-
+    public string AuthorAndRole
+    {
+        get
+        {
+            return string.IsNullOrEmpty(Role) ? AuthorName : $"{AuthorName} ({Role})";
+        }
+    }
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];
 }

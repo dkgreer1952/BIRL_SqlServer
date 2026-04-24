@@ -16,16 +16,8 @@ public enum AuthorFilterType
     NoBorn
 }
 
-public class AuthorItem
+public class AuthorItem : Author
 {
-    public int AuthorId { get; set; }
-    public string AuthorName { get; set; }
-    public string Aka { get; set; }
-    public string Role { get; set; }
-    public string Born { get; set; }
-    public string Died { get; set; }
-    public string Description { get; set; }
-    public string Ownerid { get; set; }
     public int NumBooks { get; set; }
 }
 public partial class AuthorsModel : BasePageModel
@@ -111,7 +103,7 @@ public partial class AuthorsModel : BasePageModel
             (grp, author) => new AuthorItem
             {
                 AuthorId = grp.AuthorId,
-                Ownerid = grp.OwnerId,
+                OwnerId = grp.OwnerId,
                 AuthorName = author.AuthorName,
                 Born = author.Born,
                 Died = author.Died,
@@ -124,7 +116,7 @@ public partial class AuthorsModel : BasePageModel
 
         if (!DataOwner.Equals("All"))
         {
-            qryAuthors = qryAuthors.Where(a => a.Ownerid.Equals(DataOwner));
+            qryAuthors = qryAuthors.Where(a => a.OwnerId.Equals(DataOwner));
         }
 
         if (MinBooks.HasValue)
@@ -393,7 +385,7 @@ public partial class AuthorsModel : BasePageModel
                                                Born = a.Born,
                                                Died = a.Died,
                                                Description = a.Description,
-                                               Ownerid = a.OwnerId,
+                                               OwnerId = a.OwnerId,
                                                NumBooks = a.BooksAuthorsLinks.Count
                                            };
 

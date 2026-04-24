@@ -86,8 +86,9 @@ public class BooksByListsModel : BasePageModel
                 {
                     AuthorId = a.AuthorId,
                     AuthorName = a.Author.AuthorName,
+                    Role = a.Author.Role,
                     OwnerId = a.OwnerId
-                }).OrderBy(a => a.AuthorName).ToArray(),
+                }).OrderBy(a => a.Role != null).ThenBy(a => a.Role).ThenBy(a => a.AuthorName).ToArray(),
                 Firstpublished = b.FirstPublished,
                 Acquired = b.Acquired,
                 Read = b.Read,

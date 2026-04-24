@@ -84,7 +84,7 @@
                         {
                             dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
                             <div>
-                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorName</a>
+                                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" target="_blank" title="Books by this author">@author.AuthorAndRole</a>
                             </div>
                         }
                     </td>

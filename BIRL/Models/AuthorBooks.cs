@@ -7,5 +7,12 @@ public partial class AuthorBooks
     public int AuthorID { get; set; }
     public string AuthorName { get; set; }
     public string Role { get; set; }
+    public string AuthorAndRole
+    {
+        get
+        {
+            return string.IsNullOrEmpty(Role) ? AuthorName : $"{AuthorName} ({Role})";
+        }
+    }
     public string Owner { get; set; }
 }

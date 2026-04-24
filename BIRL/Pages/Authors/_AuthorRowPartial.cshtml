@@ -6,7 +6,7 @@
     var dAuthor = new Dictionary<string, string>
                 {
                     {"AuthorId", Model.AuthorId.ToString()},
-                    {"OwnerId", Model.Ownerid }
+                    {"OwnerId", Model.OwnerId }
                 };
 }
 <td>
@@ -15,10 +15,7 @@
 <td>
     <div class="clearfix">
         <button type="button" class="btn-wiki float-end" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-        @{
-            string AuthorAndRole = string.IsNullOrEmpty(Model.Role) ? Model.AuthorName : $"{Model.AuthorName} ({Model.Role})";
-        }
-        <span data-author-name="@Model.AuthorName">@AuthorAndRole</span>
+        <span data-author-name="@Model.AuthorName">@Model.AuthorAndRole</span>
         @if (!string.IsNullOrEmpty(Model.Aka))
         {
             <div class="hide-md">(aka @Model.Aka)</div>

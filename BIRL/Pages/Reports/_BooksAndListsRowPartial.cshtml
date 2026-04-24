@@ -47,10 +47,9 @@
     <td class="hide-sm">
         @foreach (var author in Model.RowModel.Authors)
         {
-            string AuthorAndRole = string.IsNullOrEmpty(author.Role) ? author.AuthorName : $"{author.AuthorName} ({author.Role})";
             dAuthorBooks["AuthorID"] = author.AuthorId.ToString();
             <div>
-                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" data-authorid="@author.AuthorId.ToString()" target="_blank" title="Books by this author">@AuthorAndRole</a>
+                <a asp-page="/Books/Index" asp-all-route-data="dAuthorBooks" data-authorid="@author.AuthorId.ToString()" target="_blank" title="Books by this author">@author.AuthorAndRole</a>
             </div>
         }
     </td>

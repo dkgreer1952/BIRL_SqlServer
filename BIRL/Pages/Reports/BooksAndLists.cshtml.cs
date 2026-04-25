@@ -417,14 +417,17 @@ public partial class BooksAndListsModel : BasePageModel
     {
         var qryBook = DTO.MapBooksToBooksAndLists(_context.Books.AsNoTracking().AsSplitQuery().Where(b => b.BookId == id && b.OwnerId == owner));
 
-        var book = qryBook.FirstOrDefault() ?? throw new InvalidDataException($"No book with id: {id} found");
-
-        BookRow model = new()
+        if (qryBook.FirstOrDefault() is BooksAndLists book)
         {
-            OldListAge = oldListAge,
-            RowModel = book
-        };
+            BookRow model = new()
+            {
+                OldListAge = oldListAge,
+                RowModel = book
+            };
 
-        return Partial("_BooksAndListsRowPartial", model);
+            return Partial("_BooksAndListsRowPartial", model);
+        }
+
+        return null;
     }
 }

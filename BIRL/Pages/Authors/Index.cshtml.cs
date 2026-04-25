@@ -389,7 +389,13 @@ public partial class AuthorsModel : BasePageModel
                                                NumBooks = a.BooksAuthorsLinks.Count
                                            };
 
-        return Partial("_AuthorRowPartial", qryAuthor.AsNoTracking().FirstOrDefault());
+
+        if (qryAuthor.AsNoTracking().FirstOrDefault() is AuthorItem author)
+        {
+            return Partial("_AuthorRowPartial", author);
+        }
+
+        return null;
     }
     public async Task<IActionResult> OnPostExportAsync()
     {

@@ -1278,9 +1278,7 @@ public partial class BooksModel : BasePageModel
     {
         IQueryable<BirlTitlesAndAuthor> qryBook = _context.BirlTitlesAndAuthors.Where(b => b.OwnerId == owner && b.BookId == id);
 
-        BookEx book = BIRLBooksView.MapBookToBookEx(qryBook, bDescriptions).FirstOrDefault();
-
-        if (book != null)
+        if (BIRLBooksView.MapBookToBookEx(qryBook, bDescriptions).FirstOrDefault() is BookEx book)
         {
             string genreQry =
             $"""
@@ -1325,7 +1323,7 @@ public partial class BooksModel : BasePageModel
             return Partial("_BookRowPartial", book);
         }
 
-        return default;
+        return null;
     }
 }
 

@@ -36,7 +36,6 @@ public class IndexModel : BasePageModel
     public string sortDir { get; set; }
 
     public GenreItem[] genres;
-    public GenreItem genre;
     public async Task<IActionResult> OnGetAsync()
     {
         IQueryable<GenreItem> qryGenres = _context.Genres
@@ -109,9 +108,12 @@ public class IndexModel : BasePageModel
                                              NumBooks = g.BooksGenreLinks.Count
                                          };
 
-        genre = qryGenres.AsNoTracking().FirstOrDefault();
+        if (qryGenres.AsNoTracking().FirstOrDefault() is GenreItem genre)
+        {
+            return Partial("_GenreRowPartial", genre);
+        }
 
-        return Partial("_GenreRowPartial", genre);
+        return null;
     }
     public async Task<IActionResult> OnPostExportAsync()
     {

@@ -150,7 +150,7 @@ public static class BIRLBooksView
     {
         BookEx[] books = null;
 
-        IQueryable<BirlTitlesAndAuthor> qryBooks = context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p);
+        IQueryable<BirlTitlesAndAuthor> qryBooks = context.BirlTitlesAndAuthors.FromSqlRaw(Sql, p).AsNoTracking();
 
         if (MaxBooks.HasValue)
         {
@@ -202,12 +202,12 @@ public static class BIRLBooksView
                     ) AND [b].[OwnerId] = @Ownerid
                 """;
 
-                var qryAuthorsAndBooks = context.AuthorBooks.FromSqlRaw(authorQry, p);
-                var qryGenresAndBooks = context.GenreBooks.FromSqlRaw(genreQry, p);
+                var qryAuthorsAndBooks = context.AuthorBooks.FromSqlRaw(authorQry, p).AsNoTracking();
+                var qryGenresAndBooks = context.GenreBooks.FromSqlRaw(genreQry, p).AsNoTracking();
 
-                var AuthorsAndBooksList = await qryAuthorsAndBooks.AsNoTracking().ToListAsync();
+                var AuthorsAndBooksList = await qryAuthorsAndBooks.ToListAsync();
 
-                var GenresAndBooksList = await qryGenresAndBooks.AsNoTracking().ToListAsync();
+                var GenresAndBooksList = await qryGenresAndBooks.ToListAsync();
 
                 //Listid == 0: Regular Books view.  There will be no records in Bookslistslinks having Bookid == 0
                 //Listid != 0: Show the books on that list
@@ -1276,7 +1276,7 @@ public partial class BooksModel : BasePageModel
     }
     public PartialViewResult OnGetBookRowPartial(int id, string owner, bool bDescriptions)
     {
-        IQueryable<BirlTitlesAndAuthor> qryBook = _context.BirlTitlesAndAuthors.Where(b => b.OwnerId == owner && b.BookId == id);
+        IQueryable<BirlTitlesAndAuthor> qryBook = _context.BirlTitlesAndAuthors.Where(b => b.OwnerId == owner && b.BookId == id).AsNoTracking();
 
         if (BIRLBooksView.MapBookToBookEx(qryBook, bDescriptions).FirstOrDefault() is BookEx book)
         {
@@ -1306,16 +1306,16 @@ public partial class BooksModel : BasePageModel
                     ORDER BY [a].[Role], [a].[AuthorName]
                 """;
 
-            var qryAuthorsAndBooks = _context.AuthorBooks.FromSqlRaw(authorQry);
-            var qryGenresAndBooks = _context.GenreBooks.FromSqlRaw(genreQry);
+            var qryAuthorsAndBooks = _context.AuthorBooks.FromSqlRaw(authorQry).AsNoTracking();
+            var qryGenresAndBooks = _context.GenreBooks.FromSqlRaw(genreQry).AsNoTracking();
 
             book.Authors = [.. qryAuthorsAndBooks];
             book.Genres = [.. qryGenresAndBooks];
 
             if (Listid != 0)
             {
-                var qryListsAndBooks = _context.BooksListsLinks.AsNoTracking()
-                                       .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid);
+                var qryListsAndBooks = _context.BooksListsLinks
+                                       .Where(l => l.OwnerId == owner && l.BookId == id && l.ListId == Listid).AsNoTracking();
 
                 book.List = qryListsAndBooks.FirstOrDefault();
             }

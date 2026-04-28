@@ -20,19 +20,20 @@ public class AuthorItem : Author
 {
     public int NumBooks { get; set; }
 }
-public partial class AuthorsModel : BasePageModel
-{
-    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AuthorsModel> logger, IOptionsValues options)
-        : base(context, configuration, authorizationService, options, logger)
-    {
-    }
-    static public class SearchCol
+    static public class SearchIn
     {
         public const string AuthorID = "ID";
         public const string AuthorName = "Name";
         public const string Born = "Born";
         public const string Died = "Died";
         public const string Description = "Description";
+    }
+
+public partial class AuthorsModel : BasePageModel
+{
+    public AuthorsModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<AuthorsModel> logger, IOptionsValues options)
+        : base(context, configuration, authorizationService, options, logger)
+    {
     }
 
     #region Properties
@@ -271,11 +272,11 @@ public partial class AuthorsModel : BasePageModel
 
         return SearchIn switch
         {
-            SearchCol.AuthorID => qryIds(),
-            SearchCol.AuthorName => qryName(),
-            SearchCol.Born => qryBorn(),
-            SearchCol.Died => qryDied(),
-            SearchCol.Description => qryDescription(),
+            Authors.SearchIn.AuthorID => qryIds(),
+            Authors.SearchIn.AuthorName => qryName(),
+            Authors.SearchIn.Born => qryBorn(),
+            Authors.SearchIn.Died => qryDied(),
+            Authors.SearchIn.Description => qryDescription(),
             _ => qryDefault()
         };
     }

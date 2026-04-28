@@ -63,11 +63,11 @@
                     <span class="flex-grow-0 flex-shrink-0 px-2" asp-validation-for="Search"></span>
                     <div class="dropdown-menu dropdown-menu-end">
                         <button type="button" class="dropdown-item" data-search-in>Search</button>
-                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.AuthorID">@AuthorsModel.SearchCol.AuthorID</button>
-                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.AuthorName">@AuthorsModel.SearchCol.AuthorName</button>
-                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Born">@AuthorsModel.SearchCol.Born</button>
-                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Died">@AuthorsModel.SearchCol.Died</button>
-                        <button type="button" class="dropdown-item" data-search-in="@AuthorsModel.SearchCol.Description">@AuthorsModel.SearchCol.Description</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.AuthorID">@SearchIn.AuthorID</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.AuthorName">@SearchIn.AuthorName</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Born">@SearchIn.Born</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Died">@SearchIn.Died</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Description">@SearchIn.Description</button>
                     </div>
                 </div>
                 <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" ID="btnExcelExport" title="Export to Excel"><img src="~/images/Excel.ico" height="32" alt="Excel Export" /></button>

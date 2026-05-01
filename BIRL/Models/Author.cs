@@ -34,5 +34,5 @@ public partial class Author
             return string.IsNullOrEmpty(Role) ? AuthorName : $"{AuthorName} ({Role})";
         }
     }
-    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; } = [];
+    public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
 }

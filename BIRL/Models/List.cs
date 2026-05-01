@@ -16,14 +16,13 @@ public partial class List
     [MaxLength(255)]
     public string Description { get; set; }
 
-    [Display(Name = "URL")]
+    [Display(Name = "Url")]
     [Url, MaxLength(255)]
     public string ListUrl { get; set; }
     public string OwnerId { get; set; }
     public DateTime CreateDate { get; set; }
     public DateTime Moddate { get; set; }
 
-    [Display(Name = "Completed")]
     [MaxLength(25)]
     public string Status { get; set; }
 
@@ -31,8 +30,9 @@ public partial class List
     public byte[] ChangeCheck { get; set; }
     public int? Importance { get; set; }
 
+    [MaxLength(2048)]
     public string Comments { get; set; }
 
-    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; } = [];
-    public virtual ICollection<ListsQty> ListsQtys { get; set; } = new List<ListsQty>();
+    public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
+    public virtual ICollection<ListsQty> ListsQtys { get; set; }
 }

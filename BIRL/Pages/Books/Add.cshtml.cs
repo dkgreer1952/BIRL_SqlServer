@@ -69,6 +69,8 @@ public class AddModel : BaseBooksPageModel
 
             //Add the author links
 
+            Book.BooksAuthorsLinks ??= [];
+
             if (AssignedAuthors == null) throw new ArgumentNullException("AssignedAuthors is null!");
             foreach (var author in AssignedAuthors)
             {
@@ -79,6 +81,8 @@ public class AddModel : BaseBooksPageModel
             }
 
             //Add the Booklists
+
+            Book.BooksListsLinks ??= [];
 
             if (AssignedLists == null) throw new ArgumentNullException("AssignedLists is null!");
             foreach (var list in AssignedLists)
@@ -91,6 +95,8 @@ public class AddModel : BaseBooksPageModel
             }
 
             //Add Genre links
+
+            Book.BooksGenreLinks ??= [];
 
             if (AssignedGenres == null) throw new ArgumentNullException("AssignedGenres is null!");
             foreach (var genre in AssignedGenres)

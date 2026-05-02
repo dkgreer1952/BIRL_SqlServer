@@ -9,35 +9,41 @@ public class DeleteModel : BasePageModel
     public Author Author { get; set; }
     public async Task<IActionResult> OnGetAsync(int AuthorId, string OwnerId)
     {
-        if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) == null)
+        if ((Author = await _context.Authors.AsNoTracking().FirstOrDefaultAsync(a => a.OwnerId == OwnerId && a.AuthorId == AuthorId)) is not null)
+        {
+            var isAuthorized = await _authorizationService.AuthorizeAsync(
+                                                        User, Author,
+                                                        BIRLOperations.Delete);
+
+            return isAuthorized.Succeeded ? Page() : Forbid();
+        }
+        else
         {
             ShowError($"Author with ID: {AuthorId} was deleted by another process.");
             return Page();
         }
-
-        var isAuthorized = await _authorizationService.AuthorizeAsync(
-                                        User, Author,
-                                        BIRLOperations.Delete);
-        if (!isAuthorized.Succeeded)
-        {
-            return StatusCode(StatusCodes.Status403Forbidden);
-        }
-
-        return Page();
     }
 
     public async Task<IActionResult> OnPostAsync()
     {
+        var authorId = Author.AuthorId; var ownerId = Author.OwnerId;
+
         try
         {
-            Author = await _context.Authors.FindAsync(Author.AuthorId, Author.OwnerId);
-
-            _context.Authors.Remove(Author);
-            await _context.SaveChangesAsync();
+            if ((Author = await _context.Authors.FindAsync(authorId, ownerId)) is not null)
+            {
+                _context.Authors.Remove(Author);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                ShowError($"Author with ID: {authorId} was deleted by another process.");
+                return Page();
+            }
         }
         catch (DbUpdateConcurrencyException exConcurrency)
         {
-            ShowError($"Author with Id: {Author.AuthorId} already deleted");
+            ShowError(exConcurrency.Message, exConcurrency.InnerException?.Message);
             _logger.LogError(BIRLEventId.DbUpdateConcurrencyException, exConcurrency, exConcurrency.Message + " Details: {details}", exConcurrency.InnerException?.Message);
             return Page();
         }

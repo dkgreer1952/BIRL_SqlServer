@@ -13,9 +13,10 @@ public class EditModel : BaseAuthorsPageModel
     {
         _logger.LogInformation("Edit Author id={id}, owner={owner}", AuthorId, OwnerId);
 
-        if ((Author = await _context.Authors.FindAsync(AuthorId, OwnerId)) is null)
+        if ((Author = await _context.Authors.AsNoTracking().FirstOrDefaultAsync(a => a.OwnerId == OwnerId && a.AuthorId == AuthorId)) is null)
         {
             ShowError($"Author with id: {AuthorId} was not found!");
+            Author = new(); //Satisfy the view
             return Page();
         }
 
@@ -24,12 +25,12 @@ public class EditModel : BaseAuthorsPageModel
                                         BIRLOperations.Update);
         if (!isAuthorized.Succeeded)
         {
-            return StatusCode(StatusCodes.Status403Forbidden);
+            return Forbid();
         }
 
         ChangeCheckStr = JsonSerializer.Serialize(Author.ChangeCheck);
 
-        NumBooks = _context.BooksAuthorsLinks.AsNoTracking().Where(l => l.OwnerId == Author.OwnerId && l.AuthorId == Author.AuthorId).Count();
+        NumBooks = await _context.BooksAuthorsLinks.AsNoTracking().Where(l => l.OwnerId == Author.OwnerId && l.AuthorId == Author.AuthorId).CountAsync();
 
         return Page();
     }
@@ -44,6 +45,17 @@ public class EditModel : BaseAuthorsPageModel
         Author.Moddate = DateTime.Now;
 
         Author.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
+
+        //See if an author with this name already exists to preclude unique key exception
+
+        var existingAuthor = await _context.Authors.AsNoTracking()
+            .Where(a => a.AuthorName == Author.AuthorName && a.OwnerId == Author.OwnerId && a.AuthorId != Author.AuthorId).FirstOrDefaultAsync();
+
+        if (existingAuthor is not null)
+        {
+            ModelState.AddModelError("Author.AuthorName", "Author already exists");
+            return Page();
+        }
 
         try
         {
@@ -83,15 +95,7 @@ public class EditModel : BaseAuthorsPageModel
         {
             if (ex.GetBaseException() is SqlException exInner)
             {
-                if (exInner.Number == 2627)
-                {
-                    ModelState.AddModelError("Author.AuthorName", "Author already exists");
-                }
-                else
-                {
-                    ShowError(exInner.Message, exInner.InnerException?.Message);
-                }
-
+                ShowError(exInner.Message, exInner.InnerException?.Message);
                 _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
 
             }

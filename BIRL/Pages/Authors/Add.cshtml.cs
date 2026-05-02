@@ -27,6 +27,16 @@ public class AddModel : BaseAuthorsPageModel
 
         try
         {
+            //See if an author with this name already exists to preclude exception
+
+            var existingAuthor = await _context.Authors.AsNoTracking()
+                .Where(a => a.AuthorName == Author.AuthorName && a.OwnerId == Author.OwnerId).FirstOrDefaultAsync();
+
+            if (existingAuthor is not null)
+            {
+                ModelState.AddModelError("Author.AuthorName", "Author already exists");
+                return Page();
+            }
 
             await _context.Authors.AddAsync(Author);
 
@@ -36,17 +46,8 @@ public class AddModel : BaseAuthorsPageModel
         {
             if (ex.GetBaseException() is SqlException exInner)
             {
-                if (exInner.Number == 2627)
-                {
-                    ModelState.AddModelError("Author.AuthorName", "Author already exists");
-                }
-                else
-                {
-                    ShowError(exInner.Message, exInner.InnerException?.Message);
-                }
-
+                ShowError(exInner.Message, exInner.InnerException?.Message);
                 _logger.LogError(BIRLEventId.DbUpdateException, exInner, exInner.Message + " Details: {details}", exInner.InnerException?.Message);
-
             }
             else
             {

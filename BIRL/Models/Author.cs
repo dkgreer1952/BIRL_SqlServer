@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BIRL.Models;
 
@@ -27,6 +28,8 @@ public partial class Author
 
     [Timestamp]
     public byte[] ChangeCheck { get; set; }
+
+    [NotMapped]
     public string AuthorAndRole
     {
         get

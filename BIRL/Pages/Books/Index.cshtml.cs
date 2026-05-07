@@ -415,11 +415,16 @@ public partial class BooksModel : BasePageModel
         new SortColumn(Nook, asc),
         new SortColumn(Acquired, asc),
         new SortColumn(Read, asc),
-        new SortColumn(RankCol, asc)
+        new SortColumn(RankCol, desc)
     ];
 
     private string GetSort(string UIColumn, string Dir)
     {
+        if (UIColumn == RankCol)
+        {
+            return null;
+        }
+
         //Map the user interface (header) column name to the corresponding database column
         string dbCol = UIColumn switch
         {

@@ -132,6 +132,14 @@
                         DescOrder = "READ desc, AUTHORNAME, TITLE",
                         ColOrder = 13,
                         OwnerId = user,
+                    },
+                    new Sort
+                    {
+                        SortCol = "MODDATE",
+                        AscOrder = "MODDATE",
+                        DescOrder = "MODDATE desc",
+                        ColOrder = 14,
+                        OwnerId = user,
                     }
                   );
             }

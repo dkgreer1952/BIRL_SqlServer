@@ -45,42 +45,42 @@ thead th {
         border-bottom: solid 2px;
     }
 
-    td:nth-child(1), th:nth-child(1) {
-        width: 3em;
-    }
+        td:nth-child(1), th:nth-child(1) {
+            width: 3em;
+        }
 
-    td:nth-child(2), th:nth-child(2) {
-        width: 12em;
-    }
+        td:nth-child(2), th:nth-child(2) {
+            width: 12em;
+        }
 
-    td:nth-child(3), th:nth-child(3) {
-        width: 8em;
-        padding-right: 10px;
-    }
+        td:nth-child(3), th:nth-child(3) {
+            width: 8em;
+            padding-right: 10px;
+        }
 
-    td:nth-child(4), th:nth-child(4) {
-        width: 4em;
-    }
+        td:nth-child(4), th:nth-child(4) {
+            width: 4em;
+        }
 
-    td:nth-child(5), th:nth-child(5) {
-        width: 5em;
-        text-align: center;
-    }
+        td:nth-child(5), th:nth-child(5) {
+            width: 5em;
+            text-align: center;
+        }
 
-    td:nth-child(6), th:nth-child(6) {
-        width: 4em;
-        text-align: center;
-    }
+        td:nth-child(6), th:nth-child(6) {
+            width: 4em;
+            text-align: center;
+        }
 
-    td:nth-child(6) button {
-        margin: 0;
-        padding: 0;
-    }
+            td:nth-child(6) button {
+                margin: 0;
+                padding: 0;
+            }
 
-    td:nth-child(7), th:nth-child(7) {
-        width: 1.5em;
-        text-align: center;
-    }
+        td:nth-child(7), th:nth-child(7) {
+            width: 1.5em;
+            text-align: center;
+        }
 
     td:nth-child(7) {
         border-left: 1px solid;
@@ -130,6 +130,11 @@ thead th {
     }
 
     td:nth-child(14), th:nth-child(14) {
+        width: 5em;
+        text-align: center;
+    }
+
+    td:nth-child(15), th:nth-child(15) {
         width: 1em;
         text-align: right;
     }

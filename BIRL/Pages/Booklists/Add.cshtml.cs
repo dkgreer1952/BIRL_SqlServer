@@ -47,6 +47,8 @@ public class AddModel : BooklistBasePageModel
 
         booklist.ListId = theLists.Any() ? theLists.Max(l => l.ListId) + 1 : 1;
 
+        booklist.YearRanks = chkYearRanks ? "X" : null;
+
         try
         {
             await _context.Lists.AddAsync(booklist);

@@ -1,4 +1,4 @@
-﻿@page "{selectedList=0}/{rankList=0}/{qtyList=0}"
+﻿@page "{selectedList=0}/{rankList=0}/{qtyList=0}/{chkYearRanks=true}"
 @model BIRL.Pages.Reports.BooksByListAndRankModel
 @{
     ViewData["Title"] = "Books by List and Rank";
@@ -23,6 +23,8 @@
             <select asp-for="rankList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm mx-1" aria-label="Have" style="width:8em;"></select>
             <label asp-for="qtyList"></label>
             <select asp-for="qtyList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm mx-1" aria-label="Have" style="width:8em;"></select>
+            <label asp-for="chkYearRanks"></label>
+            <input class="form-check-input mx-2" type="checkbox" asp-for="chkYearRanks" tabindex="5" />
         </div>
     </div>
     <table class="table table-sm the-table mb-0">

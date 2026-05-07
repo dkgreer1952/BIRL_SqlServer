@@ -6,6 +6,7 @@ const
     selectedList = getElementById<HTMLSelectElement>('selectedList')!,
     rankList = getElementById<HTMLSelectElement>('rankList')!,
     qtyList = getElementById<HTMLSelectElement>('qtyList')!,
+    chkYearRanks = getElementById<HTMLInputElement>('chkYearRanks')!,
 
     reportUrl = '/Reports/BooksByListAndRank'
     ;
@@ -37,6 +38,7 @@ function Initialize() {
     selectedList.onchange = ReloadReport;
     rankList.onchange = ReloadReport;
     qtyList.onchange = ReloadReport;
+    chkYearRanks.onchange = ReloadReport;
 
     InitSort();
 
@@ -51,7 +53,7 @@ else {
     Initialize()
 }
 function ReloadReport() {
-    let url = `${reportUrl}/${selectedList.value}/${rankList.value}/${qtyList.value}`;
+    let url = `${reportUrl}/${selectedList.value}/${rankList.value}/${qtyList.value}/${chkYearRanks.checked}`;
 
     location.replace(url);
 }

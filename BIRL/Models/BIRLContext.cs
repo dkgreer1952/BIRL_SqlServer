@@ -366,7 +366,7 @@ public partial class BIRLContext : DbContext
                 .HasMaxLength(2048)
                 .IsUnicode(false);
             entity.Property(e => e.CreateDate)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_Lists_CreateDate")
                 .HasColumnType("datetime");
             entity.Property(e => e.Description)
                 .HasMaxLength(255)
@@ -380,11 +380,16 @@ public partial class BIRLContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("ListURL");
             entity.Property(e => e.Moddate)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_Lists_Moddate")
                 .HasColumnType("datetime");
             entity.Property(e => e.Status)
                 .HasMaxLength(25)
                 .IsUnicode(false);
+            entity.Property(e => e.YearRanks)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .IsFixedLength()
+                .HasColumnName("Year_Ranks");
         });
 
         modelBuilder.Entity<ListsQty>(entity =>
@@ -472,6 +477,11 @@ public partial class BIRLContext : DbContext
                 .IsRequired()
                 .HasMaxLength(256);
             entity.Property(e => e.Rank).HasColumnName("rank");
+            entity.Property(e => e.YearRanks)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .IsFixedLength()
+                .HasColumnName("Year_Ranks");
         });
 
         modelBuilder.Entity<GenreBooks>().HasNoKey();

@@ -32,6 +32,7 @@ public partial class List
 
     [MaxLength(2048)]
     public string Comments { get; set; }
+    public string YearRanks { get; set; }
 
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }
     public virtual ICollection<ListsQty> ListsQtys { get; set; }

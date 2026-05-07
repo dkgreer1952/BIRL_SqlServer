@@ -56,24 +56,33 @@ namespace BIRL.Pages.Reports
         [BindProperty(SupportsGet = true), Display(Name = "Qty")]
         public NullType qtyList { get; set; }
 
+        [BindProperty(SupportsGet = true), Display(Name = "Years")]
+        public bool chkYearRanks { get; set; }
+
         public BooksByListAndRankModelItem[] items;
 
         private IQueryable<BooksByListAndRankModelItem> GetQuery(string ownerId, BIRLContext _context)
         {
-            IQueryable<BooksByListAndRankModelItem> qry = from q in _context.BirlBooksByListAndRank
-                                                           .Where(q => q.OwnerId == ownerId)
-                                                           .OrderBy(q => q.ListName)
-                                                           .ThenByDescending(q => q.Rank == null).ThenBy(q => q.Rank)
-                                                           select new BooksByListAndRankModelItem
-                                                           {
-                                                               listName = q.ListName,
-                                                               listId = q.ListId,
-                                                               listDescription = q.Description,
-                                                               rank = q.Rank,
-                                                               numBooks = q.NumBooks,
-                                                               qty = q.Qty,
-                                                               ownerId = q.OwnerId
-                                                           };
+            var baseQry = _context.BirlBooksByListAndRank.Where(q => q.OwnerId == ownerId);
+
+            if (chkYearRanks)
+            {
+                baseQry = baseQry.Where(q => q.YearRanks != null);
+            }
+
+            IQueryable<BooksByListAndRankModelItem> qry =  baseQry
+                                                          .OrderBy(q => q.ListName)
+                                                          .ThenByDescending(q => q.Rank == null).ThenBy(q => q.Rank)
+                                                          .Select(q => new BooksByListAndRankModelItem
+                                                          {
+                                                              listName = q.ListName,
+                                                              listId = q.ListId,
+                                                              listDescription = q.Description,
+                                                              rank = q.Rank,
+                                                              numBooks = q.NumBooks,
+                                                              qty = q.Qty,
+                                                              ownerId = q.OwnerId
+                                                          });
 
             //IQueryable < BooksByListAndRankModelItem > qry = from lists in _context.Lists.Select(l => new { l.ListId, l.OwnerId })
             //                                                 join listLinks in _context.BooksListsLinks
@@ -129,8 +138,15 @@ namespace BIRL.Pages.Reports
         }
         public async Task<IActionResult> OnGetAsync()
         {
-            filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner)).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
-            
+            if (chkYearRanks)
+            {
+                filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner) && l.YearRanks != null).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
+            }
+            else
+            {
+                filterList = new SelectList(_context.Lists.Where(l => l.OwnerId.Equals(DataOwner)).OrderBy(l => l.ListName).ToList(), nameof(List.ListId), nameof(List.ListName));
+            }
+
             IQueryable<BooksByListAndRankModelItem> qryReport = GetQuery(DataOwner, _context);
 
             if (selectedList > 0)

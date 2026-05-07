@@ -94,4 +94,5 @@ else
     dBook["Listid"] = "";
     dBook["Rank"] = "";
 }
+<td class="hide-lg">@Model.ModDate.ToShortDateString()</td>
 <td><a asp-page="./Delete" asp-all-route-data="dBook" target="_blank" title="Delete book"><svg class="icon btn-trash"><use href="#trash"></use></svg></a></td>

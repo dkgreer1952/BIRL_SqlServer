@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages.Booklists;
 
@@ -26,6 +27,8 @@ public class BooklistBasePageModel : BasePageModel
     [BindProperty]
     public string ChangeCheckStr { get; set; }
     public List<QtyElement> qtys { get; set; } = [];
+    [BindProperty, Display(Name = "Ranks are Years")]
+    public bool chkYearRanks { get; set; }
 
     [BindProperty]
     public string jsonQtys { get; set; }

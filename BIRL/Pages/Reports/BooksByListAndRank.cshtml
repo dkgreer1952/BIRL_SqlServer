@@ -14,33 +14,35 @@
 <div class="fixed-headers">
     <div class="the-table">
         <h3 class="text-center text-primary">Books by List and Rank</h3>
-        <div class="d-flex align-items-center justify-content-center py-1">
+        <div class="d-flex align-items-center justify-content-between py-1">
             <label asp-for="selectedList"></label>
             <select asp-for="selectedList" asp-items="Model.filterList" class="form-select form-select-sm w-25">
                 <option value=0>Any</option>
             </select>
             <label asp-for="rankList"></label>
-            <select asp-for="rankList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm mx-1" aria-label="Have" style="width:8em;"></select>
+            <select asp-for="rankList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm" aria-label="Have" style="width:8em;"></select>
             <label asp-for="qtyList"></label>
-            <select asp-for="qtyList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm mx-1" aria-label="Have" style="width:8em;"></select>
+            <select asp-for="qtyList" asp-items="Html.GetEnumSelectList<NullType>()" class="form-select form-select-sm" aria-label="Have" style="width:8em;"></select>
             <label asp-for="chkYearRanks"></label>
-            <input class="form-check-input mx-2" type="checkbox" asp-for="chkYearRanks" tabindex="5" />
+            <input class="form-check-input me-2" type="checkbox" asp-for="chkYearRanks" tabindex="5" />
         </div>
     </div>
-    <table class="table table-sm the-table mb-0">
-        <thead>
-            <tr>
-                <th class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</th>
-                <th class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</th>
-                <th class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</th>
-                <th>Qty</th>
-            </tr>
-        </thead>
-    </table>
+    <div class="the-table">
+        <table class="table table-sm w-100 mb-0 ">
+            <thead>
+                <tr>
+                    <th class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</th>
+                    <th class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</th>
+                    <th class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</th>
+                    <th>Qty</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
 </div>
-<div class="scroll-area">
+<div class="the-table scroll-area">
     <partial name="_BasePagePartial" />
-    <table id="theTbl" class="table table-sm table-striped the-table">
+    <table id="theTbl" class="table table-sm table-striped w-100">
         <partial name="_BooksByListAndRankPartial" for="@Model.items" />
     </table>
 </div>

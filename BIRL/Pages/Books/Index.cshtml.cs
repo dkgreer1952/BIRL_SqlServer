@@ -289,6 +289,7 @@ static public class SearchIn
     public const string Acquired = "Acquired";
     public const string Comments = "Comments";
     public const string Description = "Description";
+    public const string ModDate = "ModDate";
 }
 public class BirlParam
 {
@@ -689,7 +690,7 @@ public partial class BooksModel : BasePageModel
 
         if (!theMatch.Success)
         {
-            throw new ArgumentException("Not a valid Book ID expression");
+            throw new ArgumentException("Invalid Book ID expression");
         }
 
         if (grpSpan1.Success && grpSpan2.Success) // BookId range search
@@ -722,6 +723,58 @@ public partial class BooksModel : BasePageModel
 
         return null;  //Got nuthin' for ya
     }
+    private static bool IsDateQuery(string qry, out List<DateTime> dates)
+    {
+        dates = [];
+        bool isDate = false;
+
+        if (TrySplitStr(qry, out SplitStrType result))
+        {
+            //Now see if they're dates
+            if (DateTime.TryParse(result.Span1, out DateTime dt1) && DateTime.TryParse(result.Span2, out DateTime dt2))
+            {
+                if (dt1 > dt2)
+                {
+                    (dt1, dt2) = (dt2, dt1);
+                }
+
+                dates.Add(dt1);
+                dates.Add(dt2);
+                isDate = true;
+            }
+        }
+        else //Not a span.  Use the Search value instead
+        {
+            //See if it's a date
+            if (DateTime.TryParse(qry, out DateTime dt))
+            {
+                dates.Add(dt);
+                isDate = true;
+            }
+
+        }
+
+        return isDate;
+    }
+    private string ModDateQuery(List<DateTime> dates)
+    {
+        if (dates.Count >= 2)
+        {
+            Query.cmdParams.AddRange([new("@ModDate1", dates[0]), new("@ModDate2", dates[1])]);
+
+            return "\n\tMODDATE between @ModDate1 and @ModDate2";
+
+        }
+        else if (dates.Count == 1)
+        {
+            Query.cmdParams.Add(new("@ModDate", dates[0].Date));
+
+            return "\n\tCAST(MODDATE AS DATE) = CAST(@ModDate as DATE)";
+
+        }
+
+        return null;
+    }
     private void SetFilter()
     {
         //Check filter parameters in the following priority order...
@@ -743,6 +796,10 @@ public partial class BooksModel : BasePageModel
                 if (SearchIn == Books.SearchIn.BookID)
                 {
                     sbFilter.Append(IDQuery(RegexId().Match(Search)));
+                }
+                else if (SearchIn == Books.SearchIn.ModDate && IsDateQuery(Search, out List<DateTime> dates))
+                {
+                    sbFilter.Append(ModDateQuery(dates));
                 }
                 else
                 {
@@ -778,12 +835,20 @@ public partial class BooksModel : BasePageModel
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"{SearchIn} contains: {Search}";
             }
+            //Inferred search...
             else if (RegexId().Match(Search) is Match theMatch && theMatch.Success) //It's a BookId search...
             {
                 sbFilter.Append(IDQuery(theMatch));
 
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"BookID contains: {Search}";
+            }
+            else if (IsDateQuery(Search, out List<DateTime> dates))
+            {
+                sbFilter.Append(ModDateQuery(dates));
+
+                PageTitle = $"Search: {Search}";
+                FilterDescription = $"ModDate: {Search}";
             }
             else //default search
             {
@@ -808,7 +873,6 @@ public partial class BooksModel : BasePageModel
 
                 PageTitle = $"Search: {Search}";
                 FilterDescription = string.IsNullOrEmpty(SearchIn) ? $"Title or Author contains: {Search}" : $"{SearchIn} contains: {Search}";
-
             }
 
             Query.cmdParams.Add(new("@OwnerId", OwnerId));

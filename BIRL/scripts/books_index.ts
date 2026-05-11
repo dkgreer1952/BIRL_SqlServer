@@ -180,9 +180,8 @@ function Initialize() {
                     UpdateBook(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
-                    DeleteBook(birlMsg.id)
+                    DeleteBook(birlMsg.id, birlMsg.owner!)
                 }
-                setTimeout(function () { UpdateColumnCounts(birlMsg.owner!); }, 500);
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Updated) {
@@ -363,6 +362,7 @@ function AddBook(id: number, owner: string) {
                     }
                     //Insert the off-DOM row at the top
                     tblBooks.tBodies[0].prepend(newRow);
+                    UpdateColumnCounts(owner);
                 }).catch((error) => {
                     console.error(error)
                     alert(`function BookRowPartial: ${error}`)
@@ -406,6 +406,7 @@ function UpdateBook(id: number, owner: string) {
                     if (theRow.parentElement == null) {
                         tblBooks.tBodies[0].prepend(theRow);
                     }
+                    UpdateColumnCounts(owner);
                 }).catch((error) => {
                     console.error(error)
                     alert(`function BookRowPartial: ${error}`)
@@ -421,7 +422,7 @@ function UpdateBook(id: number, owner: string) {
     });
 }
 
-function DeleteBook(id: number) {
+function DeleteBook(id: number, owner: string) {
     const theRow = document.getElementById(`BookId${id}`)!
     const btnSql = document.getElementById('btnSql')!
     let numbooks = +btnSql.textContent
@@ -429,12 +430,22 @@ function DeleteBook(id: number) {
     if (theRow != null) {
         theRow.remove()
         btnSql.textContent = (--numbooks).toString()
+        UpdateColumnCounts(owner);
     }
 }
 
 function UpdateColumnCounts(owner: string) {
     const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
     if (showcounts) {
+        if (paramsEl?.value == null || paramsEl?.value == '') {
+            alert('UpdateColumnCounts: parameters is null!');
+            return;
+        }
+
+        if (queryEl?.value == null || queryEl?.value == '') {
+            alert('UpdateColumnCounts: query is null!');
+            return;
+        }
         const url = `/api/books/updatecolumncounts/${paramsEl.value}`
         fetch(url, {
             method: 'post',

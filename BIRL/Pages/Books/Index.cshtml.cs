@@ -723,16 +723,17 @@ public partial class BooksModel : BasePageModel
 
         return null;  //Got nuthin' for ya
     }
-    private static bool IsDateQuery(string qry, out List<DateTime> dates)
+    private static List<DateTime> DateQuery(string qry)
     {
-        dates = [];
-        bool isDate = false;
+        List<DateTime> dates = null;
 
         if (TrySplitStr(qry, out SplitStrType result))
         {
             //Now see if they're dates
             if (DateTime.TryParse(result.Span1, out DateTime dt1) && DateTime.TryParse(result.Span2, out DateTime dt2))
             {
+                dates = [];
+
                 if (dt1 > dt2)
                 {
                     (dt1, dt2) = (dt2, dt1);
@@ -740,7 +741,7 @@ public partial class BooksModel : BasePageModel
 
                 dates.Add(dt1);
                 dates.Add(dt2);
-                isDate = true;
+                return dates;
             }
         }
         else //Not a span.  Use the Search value instead
@@ -748,13 +749,14 @@ public partial class BooksModel : BasePageModel
             //See if it's a date
             if (DateTime.TryParse(qry, out DateTime dt))
             {
+                dates = [];
                 dates.Add(dt);
-                isDate = true;
+                return dates;
             }
 
         }
 
-        return isDate;
+        return dates;
     }
     private string ModDateQuery(List<DateTime> dates)
     {
@@ -797,9 +799,13 @@ public partial class BooksModel : BasePageModel
                 {
                     sbFilter.Append(IDQuery(RegexId().Match(Search)));
                 }
-                else if (SearchIn == Books.SearchIn.ModDate && IsDateQuery(Search, out List<DateTime> dates))
+                else if (SearchIn == Books.SearchIn.ModDate)
                 {
-                    sbFilter.Append(ModDateQuery(dates));
+                    if (DateQuery(Search) is List<DateTime> dates)
+                    {
+                        sbFilter.Append(ModDateQuery(dates));
+                    }
+                    else throw new ArgumentException("Invalid date");
                 }
                 else
                 {
@@ -843,7 +849,7 @@ public partial class BooksModel : BasePageModel
                 PageTitle = $"Search: {Search}";
                 FilterDescription = $"BookID contains: {Search}";
             }
-            else if (IsDateQuery(Search, out List<DateTime> dates))
+            else if (DateQuery(Search) is List<DateTime> dates)
             {
                 sbFilter.Append(ModDateQuery(dates));
 

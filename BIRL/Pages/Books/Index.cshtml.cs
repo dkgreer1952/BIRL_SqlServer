@@ -762,9 +762,9 @@ public partial class BooksModel : BasePageModel
     {
         if (dates.Count >= 2)
         {
-            Query.cmdParams.AddRange([new("@ModDate1", dates[0]), new("@ModDate2", dates[1])]);
+            Query.cmdParams.AddRange([new("@ModDate1", dates[0].Date), new("@ModDate2", dates[1].Date)]);
 
-            return "\n\tMODDATE between @ModDate1 and @ModDate2";
+            return "\n\tCAST(MODDATE AS DATE) between @ModDate1 and @ModDate2";
 
         }
         else if (dates.Count == 1)

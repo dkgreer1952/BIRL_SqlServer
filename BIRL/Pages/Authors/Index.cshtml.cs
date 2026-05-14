@@ -20,14 +20,15 @@ public class AuthorItem : Author
 {
     public int NumBooks { get; set; }
 }
-    static public class SearchIn
-    {
-        public const string AuthorID = "ID";
-        public const string AuthorName = "Name";
-        public const string Born = "Born";
-        public const string Died = "Died";
-        public const string Description = "Description";
-    }
+static public class SearchIn
+{
+    public const string AuthorID = "ID";
+    public const string AuthorName = "Name";
+    public const string Born = "Born";
+    public const string Died = "Died";
+    public const string Description = "Description";
+    public const string ModDate = "ModDate";
+}
 
 public partial class AuthorsModel : BasePageModel
 {
@@ -44,6 +45,7 @@ public partial class AuthorsModel : BasePageModel
     const string Died = "Died";
     const string Description = "Description";
     const string Books = "Books";
+    const string ModDate = "ModDate";
 
     public readonly SortColumn[] Cols =
     [
@@ -53,8 +55,9 @@ public partial class AuthorsModel : BasePageModel
         new SortColumn(Born, asc),
         new SortColumn(Died, asc),
         new SortColumn(Description, asc),
-        new SortColumn(Books, desc)
-    ];
+        new SortColumn(Books, desc),
+        new SortColumn(ModDate, desc)
+];
 
     public int NumAuthors { get; set; }
 
@@ -111,8 +114,9 @@ public partial class AuthorsModel : BasePageModel
                 Description = author.Description,
                 Aka = author.Aka,
                 Role = author.Role,
-                NumBooks = grp.numBooks
-            }).OrderByDescending(a => a.AuthorId);
+                NumBooks = grp.numBooks,
+                Moddate = author.Moddate
+            }).OrderByDescending(a => a.Moddate);
 
         //Filtering
 
@@ -155,7 +159,7 @@ public partial class AuthorsModel : BasePageModel
 
                         result = qryAuthors.Where(a => a.AuthorId >= id1 && a.AuthorId <= id2).OrderBy(a => a.AuthorId);
                     }
-                    else if(grpIds.Success) //Collection of discreet ids
+                    else if (grpIds.Success) //Collection of discreet ids
                     {
                         if (grpIds.Captures.Count > 1)
                         {
@@ -251,6 +255,39 @@ public partial class AuthorsModel : BasePageModel
                 qryAuthors.Where(a => a.Description.Contains(Search));
         }
 
+        IQueryable<AuthorItem> qryModDate()
+        {
+            IQueryable<AuthorItem> result = null;
+
+            if (!string.IsNullOrEmpty(Search))
+            {
+                if (TrySplitStr(Search, out SplitStrType span))
+                {
+                    //Now see if they're dates
+                    if (DateTime.TryParse(span.Span1, out DateTime dt1) && DateTime.TryParse(span.Span2, out DateTime dt2))
+                    {
+                        result = dt1 <= dt2 ?
+                           qryAuthors.Where(a => a.Moddate.Date >= dt1 && a.Moddate.Date <= dt2) :
+                           qryAuthors.Where(a => a.Moddate.Date >= dt2 && a.Moddate.Date <= dt1);
+                    }
+                }
+                else
+                {
+                    if (DateTime.TryParse(Search, out DateTime dt))
+                    {
+                        result = qryAuthors.Where(a => a.Moddate.Date == dt.Date);
+                    }
+                }
+            }
+
+            if (SearchIn == Authors.SearchIn.ModDate && result == null)
+            {
+                throw new ArgumentNullException(nameof(Search));
+            }
+
+            return result;
+        }
+
         IQueryable<AuthorItem> qryDefault()
         {
             IQueryable<AuthorItem> result = null;
@@ -262,6 +299,7 @@ public partial class AuthorsModel : BasePageModel
             else //Infer type of search
             {
                 result = qryIds();
+                result ??= qryModDate();
                 result ??= qryName();
             }
 
@@ -277,79 +315,95 @@ public partial class AuthorsModel : BasePageModel
             Authors.SearchIn.Born => qryBorn(),
             Authors.SearchIn.Died => qryDied(),
             Authors.SearchIn.Description => qryDescription(),
+            Authors.SearchIn.ModDate => qryModDate(),
             _ => qryDefault()
         };
     }
 
     public async Task<IActionResult> OnGetAsync()
     {
-        var qryAuthors = GetQuery(DataOwner, MinBooks, MaxBooks, Search, SearchIn);
-
-        //End filtering
-
-        //Sorting
-        if (!string.IsNullOrEmpty(sortCol)) //Column header clicked
+        try
         {
-            qryAuthors = (sortCol, sortDir) switch
+            var qryAuthors = GetQuery(DataOwner, MinBooks, MaxBooks, Search, SearchIn);
+
+            //End filtering
+
+            //Sorting
+            if (!string.IsNullOrEmpty(sortCol)) //Column header clicked
             {
-                (Id, asc) => qryAuthors.OrderBy(i => i.AuthorId),
-                (Id, desc) => qryAuthors.OrderByDescending(i => i.AuthorId),
-                (Name, asc) => qryAuthors.OrderBy(a => a.AuthorName),
-                (Name, desc) => qryAuthors.OrderByDescending(a => a.AuthorName),
-                (Born, asc) => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
-                (Born, desc) => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
-                (Died, asc) => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
-                (Died, desc) => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
-                (Books, asc) => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
-                (Books, desc) => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
-                _ => null //Invalid sortOrder parameter
-            };
-        }
-
-        if (qryAuthors is null)
-        {
-            return NotFound();
-        }
-
-        //End sorting
-
-        if (authorFilter == AuthorFilterType.References)
-        {
-            /*
-            * Cannot use regular expressions within a server-side LINQ query,
-            * so fetch all records having a Description first and convert to a List,
-            * then filter the List using a regular expression.
-            */
-
-            var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
-            .FindAll(a => Refs.RegexReferences().Count(a.Description) > 0);
-            authors = [.. AuthorList];
-        }
-        else
-        {
-            qryAuthors = authorFilter switch
-            {
-                AuthorFilterType.NoDescription => qryAuthors.Where(a => string.IsNullOrEmpty(a.Description)),
-                AuthorFilterType.NoBorn => qryAuthors.Where(a => string.IsNullOrEmpty(a.Born)),
-                _ => qryAuthors
-            };
-
-            bool IsFiltered =
-                authorFilter != AuthorFilterType.All
-                || MaxBooks.HasValue || MinBooks.HasValue ||
-                !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
-
-            if (!IsFiltered && _options.MaxAuthors.HasValue)
-            {
-                qryAuthors = qryAuthors.Take(_options.MaxAuthors.Value);
+                qryAuthors = (sortCol, sortDir) switch
+                {
+                    (Id, asc) => qryAuthors.OrderBy(i => i.AuthorId),
+                    (Id, desc) => qryAuthors.OrderByDescending(i => i.AuthorId),
+                    (Name, asc) => qryAuthors.OrderBy(a => a.AuthorName),
+                    (Name, desc) => qryAuthors.OrderByDescending(a => a.AuthorName),
+                    (Born, asc) => qryAuthors.OrderBy(b => b.Born).ThenBy(a => a.AuthorName),
+                    (Born, desc) => qryAuthors.OrderByDescending(b => b.Born).ThenBy(a => a.AuthorName),
+                    (Died, asc) => qryAuthors.OrderBy(d => d.Died).ThenBy(a => a.AuthorName),
+                    (Died, desc) => qryAuthors.OrderByDescending(d => d.Died).ThenBy(a => a.AuthorName),
+                    (Books, asc) => qryAuthors.OrderBy(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                    (Books, desc) => qryAuthors.OrderByDescending(d => d.NumBooks).ThenBy(a => a.AuthorName),
+                    (ModDate, asc) => qryAuthors.OrderBy(d => d.Moddate),
+                    (ModDate, desc) => qryAuthors.OrderByDescending(d => d.Moddate),
+                    _ => null //Invalid sortOrder parameter
+                };
             }
 
-            authors = await qryAuthors.AsNoTracking().ToArrayAsync();
+            if (qryAuthors is null)
+            {
+                return NotFound();
+            }
+
+            //End sorting
+
+            if (authorFilter == AuthorFilterType.References)
+            {
+                /*
+                * Cannot use regular expressions within a server-side LINQ query,
+                * so fetch all records having a Description first and convert to a List,
+                * then filter the List using a regular expression.
+                */
+
+                var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
+                .FindAll(a => Refs.RegexReferences().Count(a.Description) > 0);
+                authors = [.. AuthorList];
+            }
+            else
+            {
+                qryAuthors = authorFilter switch
+                {
+                    AuthorFilterType.NoDescription => qryAuthors.Where(a => string.IsNullOrEmpty(a.Description)),
+                    AuthorFilterType.NoBorn => qryAuthors.Where(a => string.IsNullOrEmpty(a.Born)),
+                    _ => qryAuthors
+                };
+
+                bool IsFiltered =
+                    authorFilter != AuthorFilterType.All
+                    || MaxBooks.HasValue || MinBooks.HasValue ||
+                    !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
+
+                if (!IsFiltered && _options.MaxAuthors.HasValue)
+                {
+                    qryAuthors = qryAuthors.Take(_options.MaxAuthors.Value);
+                }
+
+                authors = await qryAuthors.AsNoTracking().ToArrayAsync();
+            }
+
+            NumAuthors = authors.Length;
+
+            _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
         }
-
-        NumAuthors = authors.Length;
-
-        _logger.LogInformation("OnGet Authors:\n{sql}", qryAuthors.ToQueryString());
+        catch (Exception ex)
+        {
+            if (ex is ArgumentNullException x)
+            {
+                if (x.ParamName == nameof(Search))
+                {
+                    ModelState.AddModelError(x.ParamName, "Invalid date");
+                }
+            }
+        }
 
         return Page();
     }
@@ -388,7 +442,8 @@ public partial class AuthorsModel : BasePageModel
                                                Died = a.Died,
                                                Description = a.Description,
                                                OwnerId = a.OwnerId,
-                                               NumBooks = a.BooksAuthorsLinks.Count
+                                               NumBooks = a.BooksAuthorsLinks.Count,
+                                               Moddate = a.Moddate
                                            };
 
 

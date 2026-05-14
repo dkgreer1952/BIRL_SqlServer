@@ -28,6 +28,7 @@
         "Default search is <strong>Id</strong> or <strong>Name</strong><br />" +
         "<strong>Born</strong>, <strong>Died</strong>, or <strong>Description</strong>: Use Search button<br />" +
         "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 < 115<br />" +
+        "<strong>ModDate:</strong> 5/20/2026 (or 5-20-2026) <strong>Range:</strong> 1/1/2026 <|> 5/10/2026<br />" +
         "<strong>String search:</strong> Gold <strong>Range:</Strong> ma < ne<br />";
     }
     <div class="fixed-headers mt-2">
@@ -68,6 +69,7 @@
                         <button type="button" class="dropdown-item" data-search-in="@SearchIn.Born">@SearchIn.Born</button>
                         <button type="button" class="dropdown-item" data-search-in="@SearchIn.Died">@SearchIn.Died</button>
                         <button type="button" class="dropdown-item" data-search-in="@SearchIn.Description">@SearchIn.Description</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.ModDate">@SearchIn.ModDate</button>
                     </div>
                 </div>
                 <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" ID="btnExcelExport" title="Export to Excel"><img src="~/images/Excel.ico" height="32" alt="Excel Export" /></button>
@@ -83,6 +85,7 @@
                     <th class="sort-button" role="button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</th>
                     <th class="hide-md">@Model.Cols[4].ColName</th>
                     <th class="sort-button" role="button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</th>
+                    <th class="sort-button hide-md" role="button" data-col-name="@Model.Cols[6].ColName" data-sort-dir="@Model.Cols[6].SortDir">@Model.Cols[6].ColName</th>
                     <th></th>
                 </tr>
             </thead>

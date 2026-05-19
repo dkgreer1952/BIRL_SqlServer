@@ -452,8 +452,15 @@ function LoadUnassignedAuthors() {
 
     const pattern = authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim();
 
-    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}/${assignedAuthorsInput.value}`;
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
+    fetch(url, {
+        method: 'post',
+        headers:
+        {
+            "Content-type": jsontype,
+        },
+        body: assignedAuthorsInput.value
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((unassignedAuthors) => {
         const ua = unassignedAuthors as Author[];
         ua.forEach(author => {

@@ -419,20 +419,9 @@ bookGrp.MapGet("/booksforauthor/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId,
 });
 
 //Called from books_addedit.ts LoadUnassignedAuthors function
-bookGrp.MapGet("/unassignedauthors/{OwnerId}/{AuthorPattern}/{AssignedAuthorsJson}", (string OwnerId, string AuthorPattern, string AssignedAuthorsJson, [FromServices] BIRLContext context) =>
+bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId, string AuthorPattern, [FromBody]Authors[] AssignedAuthors, [FromServices] BIRLContext context) =>
 {
-    var jsonOptions = new JsonSerializerOptions
-    {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        WriteIndented = false,
-        PropertyNameCaseInsensitive = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        NumberHandling = JsonNumberHandling.AllowReadingFromString
-    };
-
-    Authors[] assignedAuthors = JsonSerializer.Deserialize<Authors[]>(AssignedAuthorsJson, jsonOptions);
-
-    List<int> assignedAuthorIds = assignedAuthors != null ? [.. assignedAuthors.Select(a => a.Id)] : [];
+    List<int> assignedAuthorIds = AssignedAuthors != null ? [.. AssignedAuthors.Select(a => a.Id)] : [];
 
     // Refresh authors dropist
     var qryUnassignedAuthors = from a in context.Authors.AsNoTracking()

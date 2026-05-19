@@ -24,7 +24,7 @@ const
     token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]')!.value,
     assignVolBtn = getElementById<HTMLButtonElement>('assignVolume')!,
 
-    authorsPlaceholder = getElementById<HTMLSpanElement>('AuthorsPlaceholder')!,
+    authorsSelect = document.getElementById('SelectedAuthorId')!,
     listsPlaceholder = getElementById<HTMLSpanElement>('ListsPlaceholder')!,
     genresPlaceholder = getElementById<HTMLSpanElement>('GenresPlaceholder')!,
     assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors')!,
@@ -88,10 +88,11 @@ tblLists.tBodies[0].onclick = UnassignListEvt;
 tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
 tblGenres.onclick = UnassignGenreEvt;
 
-authorsPlaceholder.onchange = AuthorSelectedEvt;
+authorsSelect.onchange = AuthorSelectedEvt;
 listsPlaceholder.onchange = ListSelectedEvt;
 genresPlaceholder.onchange = GenreSelectedEvt;
 
+authorPattern.onblur = LoadUnassignedAuthors;
 listPattern.onblur = filterLists;
 genrePattern.onblur = filterGenres;
 
@@ -102,7 +103,7 @@ dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
 const inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
 inputEls.forEach(input => input.onchange = () => setDirty())
 
-const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout,#btnSearchISBN`)
+const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout)`)
 submitBtns.forEach(btn => btn.onclick = notLeaving)
 
 document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel
@@ -122,10 +123,10 @@ getElementById<HTMLButtonElement>('btnGoogle')!.onclick = () => {
 
 authorPattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
-        ShowAuthorsList()
+        authorsSelect.focus()
     }
     else if (e.key === 'Tab' && !e.shiftKey) {
-        ShowAuthorsList()
+        authorsSelect.focus()
         e.preventDefault()
     }
 }
@@ -146,17 +147,15 @@ isbn.oninput = () => {
     btnSearchISBN.disabled = isbn.value.trim() == ''
 }
 
-btnSearchISBN.onclick = () => {
+btnSearchISBN.addEventListener('click', () => {
     // If no Title has yet been entered,
     // put a placeholder in the Title field to appease the Title Required client-side validation.
     // The search should return the proper Title and replace the placeholder.
 
-    notLeaving()
-
     if (bookTitle.value.trim() === '') {
         bookTitle.value = 'Searching for Title'
     }
-}
+})
 
 //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
 //is initially disabled, as no volume is yet selected.
@@ -164,7 +163,7 @@ btnSearchISBN.onclick = () => {
 const radios = document.querySelectorAll<HTMLInputElement>("input[type='radio']")
 radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
 
-btnSearchAuthors.onclick = () => ShowAuthorsList()
+btnSearchAuthors.onclick = () => LoadUnassignedAuthors()
 
 //end listeners
 
@@ -204,7 +203,7 @@ function AssignAuthor(AuthorId: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        ShowAuthorsList(false);
+        LoadUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
@@ -232,7 +231,7 @@ function UnassignAuthor(id: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        ShowAuthorsList(false);
+        LoadUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
@@ -254,9 +253,9 @@ function RefreshAuthors(action: string) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         if (action === dataActions.Updated || action === dataActions.Deleted) {
-            ShowAssignedAuthors();
+            LoadUnassignedAuthors();
         }
-        ShowAuthorsList();
+        LoadUnassignedAuthors();
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -440,20 +439,34 @@ function RefreshGenres(action: string) {
     });
 }
 
-function ShowAuthorsList(showList?: boolean) {
-    let url: string
-    url = showList == false ? '?handler=AuthorsPartial&clearList=true' : `?handler=AuthorsPartial&authorPattern=${authorPattern.value}`
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        },
-        body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((html) => {
-        authorsPlaceholder.innerHTML = html
-        document.getElementById('SelectedAuthorId')!.focus()
+function LoadUnassignedAuthors() {
+    const fragment = document.createDocumentFragment();
+
+    authorsSelect.innerHTML = ''; //Remove all options
+
+    //Add the default option at the top
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '0';
+    defaultOption.textContent = '---';
+    fragment.appendChild(defaultOption);
+
+    const pattern = authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim();
+
+    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}/${assignedAuthorsInput.value}`;
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((unassignedAuthors) => {
+        const ua = unassignedAuthors as Author[];
+        ua.forEach(author => {
+            //Populate options here
+            const optionEl = document.createElement('option');
+            optionEl.value = author.id.toString();
+            optionEl.textContent = author.name;
+            fragment.appendChild(optionEl);
+        })
+
+        authorsSelect.appendChild(fragment); //Add all the options to the DOM at once
+        authorsSelect.focus();
+
     }).catch((error) => {
         console.error(error)
         alert(error)

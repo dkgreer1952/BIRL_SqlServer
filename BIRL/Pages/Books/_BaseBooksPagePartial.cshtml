@@ -161,7 +161,9 @@
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
                                         <button type="button" id="btnSearchAuthors" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></button>
                                     </div>
-                                    <span id=AuthorsPlaceholder><partial name="_AuthorsPartial" /></span>
+                                    <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" aria-label="Unassigned authors" tabindex="15" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
+                                        <option value=0>---</option>
+                                    </select>
                                 </td>
                             </tr>
                         </table>

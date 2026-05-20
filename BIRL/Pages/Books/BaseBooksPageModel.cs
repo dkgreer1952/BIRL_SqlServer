@@ -125,10 +125,6 @@ public partial class BaseBooksPageModel : BasePageModel
     [BindProperty]
     public int? SelectedVolume { get; set; } = null;
 
-    public SelectList UnassignedAuthors { get; set; }
-    public SelectList UnassignedLists { get; set; }
-    public SelectList UnassignedGenres { get; set; }
-
     [BindProperty]
     public string jsonAssignedAuthors { get; set; }
 
@@ -176,26 +172,6 @@ public partial class BaseBooksPageModel : BasePageModel
     #endregion
 
     #region Lists
-    public PartialViewResult OnPostListsPartial([FromBody] List<Booklist> lists)
-    {
-        //Refresh booklists droplist
-
-        List<int> assignedListIds = lists != null ? lists.Select(l => l.Listid).ToList() : [];
-
-        IQueryable<List> qryUnassignedLists = from l in _context.Lists.AsNoTracking()
-                                              where l.OwnerId.Equals(DataOwner)
-                                              orderby l.ListName
-                                              select l;
-
-        if (assignedListIds.Count > 0)
-        {
-            qryUnassignedLists = qryUnassignedLists.Where(l => !assignedListIds.Contains(l.ListId));
-        }
-
-        UnassignedLists = new SelectList(qryUnassignedLists.ToList(), nameof(List.ListId), nameof(List.ListName));
-
-        return Partial("_ListsPartial", this);
-    }
     public PartialViewResult OnPostAssignedListsPartial(string SortCol, string SortDir, [FromBody] List<Booklist> lists)
     {
         if (lists != null)
@@ -246,27 +222,6 @@ public partial class BaseBooksPageModel : BasePageModel
     public PartialViewResult OnPostAssignedGenresPartial([FromBody] List<Genre> genres)
     {
         return Partial("_AssignedGenresPartial", genres);
-    }
-    public PartialViewResult OnPostGenresPartial([FromBody] List<Genre> genres)
-    {
-        AssignedGenres = genres;
-
-        List<int> assignedGenreIds = AssignedGenres != null ? AssignedGenres.Select(g => g.GenreId).ToList() : [];
-
-        //Refresh Genres droplist
-
-        IQueryable<Genre> qryUnassignedGenres = from g in _context.Genres.AsNoTracking()
-                                                where g.OwnerId.Equals(DataOwner)
-                                                orderby g.GenreName
-                                                select g;
-        if (assignedGenreIds.Count > 0)
-        {
-            qryUnassignedGenres = qryUnassignedGenres.Where(g => !assignedGenreIds.ToList().Contains(g.GenreId));
-        }
-
-        UnassignedGenres = new SelectList(qryUnassignedGenres.ToList(), nameof(Genre.GenreId), nameof(Genre.GenreName));
-
-        return Partial("_GenresPartial", this);
     }
 
     #endregion

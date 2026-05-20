@@ -8,6 +8,15 @@ interface Author {
     role: string,
     ownerId: string
 }
+interface Booklist {
+    listid: number,
+    listName: string,
+}
+
+interface Genre {
+    genreId: number,
+    genreName: string
+}
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -25,8 +34,8 @@ const
     assignVolBtn = getElementById<HTMLButtonElement>('assignVolume')!,
 
     authorsSelect = document.getElementById('SelectedAuthorId')!,
-    listsPlaceholder = getElementById<HTMLSpanElement>('ListsPlaceholder')!,
-    genresPlaceholder = getElementById<HTMLSpanElement>('GenresPlaceholder')!,
+    listsSelect = document.getElementById('SelectedListId')!,
+    genresSelect = document.getElementById('SelectedGenreId')!,
     assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors')!,
     assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists')!,
     assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres')!,
@@ -67,8 +76,8 @@ function Initialize() {
     ShowBookcover();
     ActivateTooltips();
     setAssignedListsHeight();
-    ShowListsList();
-    ShowGenresList();
+    LoadUnassignedLists();
+    LoadUnassignedGenres();
     btnSearchISBN.disabled = (isbn.value.trim() === '');
 }
 
@@ -89,8 +98,8 @@ tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs fo
 tblGenres.onclick = UnassignGenreEvt;
 
 authorsSelect.onchange = AuthorSelectedEvt;
-listsPlaceholder.onchange = ListSelectedEvt;
-genresPlaceholder.onchange = GenreSelectedEvt;
+listsSelect.onchange = ListSelectedEvt;
+genresSelect.onchange = GenreSelectedEvt;
 
 authorPattern.onblur = LoadUnassignedAuthors;
 listPattern.onblur = filterLists;
@@ -279,7 +288,7 @@ function AssignList(ListId: number) {
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight())
-        ShowListsList();
+        LoadUnassignedLists();
         setDirty();
         filterListsEl.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, ownerId))
@@ -307,7 +316,7 @@ function UnassignList(id: number) {
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight())
-        ShowListsList();
+        LoadUnassignedLists();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
@@ -359,7 +368,7 @@ function RefreshLists(action: string) {
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedLists();
         }
-        ShowListsList()
+        LoadUnassignedLists();
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -381,7 +390,7 @@ function AssignGenre(GenreId: number) {
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
-        ShowGenresList();
+        LoadUnassignedGenres();
         setDirty();
         filterGenresEl.value = '';
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, ownerId))
@@ -409,7 +418,7 @@ function UnassignGenre(id: number) {
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
-        ShowGenresList();
+        LoadUnassignedGenres();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
@@ -432,7 +441,7 @@ function RefreshGenres(action: string) {
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedGenres();
         }
-        ShowGenresList();
+        LoadUnassignedGenres();
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -480,6 +489,80 @@ function LoadUnassignedAuthors() {
     });
 }
 
+function LoadUnassignedLists() {
+    const fragment = document.createDocumentFragment();
+
+    listsSelect.innerHTML = ''; //Remove all options
+
+    //Add the default option at the top
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '0';
+    defaultOption.textContent = '---';
+    fragment.appendChild(defaultOption);
+
+    const url = `/api/books/unassignedlists/${ownerId}`;
+    fetch(url, {
+        method: 'post',
+        headers:
+        {
+            "Content-type": jsontype,
+        },
+        body: assignedListsInput.value
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((unassignedLists) => {
+        const ul = unassignedLists as Booklist[];
+        ul.forEach(list => {
+            //Populate options here
+            const optionEl = document.createElement('option');
+            optionEl.value = list.listid.toString();
+            optionEl.textContent = list.listName;
+            fragment.appendChild(optionEl);
+        })
+
+        listsSelect.appendChild(fragment); //Add all the options to the DOM at once
+
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+}
+function LoadUnassignedGenres() {
+    const fragment = document.createDocumentFragment();
+
+    genresSelect.innerHTML = ''; //Remove all options
+
+    //Add the default option at the top
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '0';
+    defaultOption.textContent = '---';
+    fragment.appendChild(defaultOption);
+
+    const url = `/api/books/unassignedgenres/${ownerId}`;
+    fetch(url, {
+        method: 'post',
+        headers:
+        {
+            "Content-type": jsontype,
+        },
+        body: assignedGenresInput.value
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((unassignedGenres) => {
+        const ug = unassignedGenres as Genre[];
+        ug.forEach(genre => {
+            //Populate options here
+            const optionEl = document.createElement('option');
+            optionEl.value = genre.genreId.toString();
+            optionEl.textContent = genre.genreName;
+            fragment.appendChild(optionEl);
+        })
+
+        genresSelect.appendChild(fragment); //Add all the options to the DOM at once
+
+    }).catch((error) => {
+        console.error(error)
+        alert(error)
+    });
+}
 function ShowAssignedAuthors() {
     const url = '?handler=AssignedAuthorsPartial'
     fetch(url, {
@@ -492,23 +575,6 @@ function ShowAssignedAuthors() {
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((html) => {
         tblAuthors.innerHTML = html
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
-}
-function ShowListsList() {
-    const url = '?handler=ListsPartial'
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        },
-        body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((html) => {
-        listsPlaceholder.innerHTML = html
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -564,23 +630,6 @@ function SortAssignedLists(Col: string) {
     }
 
     ShowAssignedLists(AssignedListsSortCol, AssignedListsSortDir)
-}
-function ShowGenresList() {
-    const url = '?handler=GenresPartial'
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-            "RequestVerificationToken": token
-        },
-        body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((html) => {
-        genresPlaceholder.innerHTML = html
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
 }
 
 function ShowAssignedGenres() {

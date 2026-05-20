@@ -444,6 +444,53 @@ bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId,
     return Results.Ok(UnassignedAuthors);
 });
 
+//Called from books_addedit.ts LoadUnassignedLists function
+bookGrp.MapPost("/unassignedlists/{OwnerId}", (string OwnerId, [FromBody] Booklist[] AssignedLists, [FromServices] BIRLContext context) =>
+{
+    List<int> assignedListIds = AssignedLists != null ? AssignedLists.Select(l => l.Listid).ToList() : [];
+
+    IQueryable<List> qryUnassignedLists = from l in context.Lists.AsNoTracking()
+                                          where l.OwnerId.Equals(OwnerId)
+                                          orderby l.ListName
+                                          select l;
+
+    if (assignedListIds.Count > 0)
+    {
+        qryUnassignedLists = qryUnassignedLists.Where(l => !assignedListIds.Contains(l.ListId));
+    }
+
+    var UnassignedLists = qryUnassignedLists.Select(l => new Booklist
+    {
+        //This is all we need for the droplist
+        Listid = l.ListId,
+        ListName = l.ListName
+    }).ToArray();
+
+    return Results.Ok(UnassignedLists);
+});
+
+//Called from books_addedit.ts LoadUnassignedGenres function
+bookGrp.MapPost("/unassignedgenres/{OwnerId}", (string OwnerId, [FromBody] Genre[] AssignedGenres, [FromServices] BIRLContext context) =>
+{
+    List<int> assignedGenreIds = AssignedGenres != null ? AssignedGenres.Select(g => g.GenreId).ToList() : [];
+
+    //Refresh Genres droplist
+
+    IQueryable<Genre> qryUnassignedGenres = from g in context.Genres.AsNoTracking()
+                                            where g.OwnerId.Equals(OwnerId)
+                                            orderby g.GenreName
+                                            select g;
+
+    if (assignedGenreIds.Count > 0)
+    {
+        qryUnassignedGenres = qryUnassignedGenres.Where(g => !assignedGenreIds.ToList().Contains(g.GenreId));
+    }
+
+    var UnassignedGenres = qryUnassignedGenres.ToArray();
+
+    return Results.Ok(UnassignedGenres);
+});
+
 //Called from Authors/Index.cshtml and Authors/Edit pages to update the number of books for each author
 authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, [FromServices] BIRLContext context) =>
 {

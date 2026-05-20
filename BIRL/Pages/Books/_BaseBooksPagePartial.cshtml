@@ -161,7 +161,7 @@
                                         <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="13" class="form-control" />
                                         <button type="button" id="btnSearchAuthors" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></button>
                                     </div>
-                                    <select asp-for="SelectedAuthorId" asp-items="Model.UnassignedAuthors" aria-label="Unassigned authors" tabindex="15" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
+                                    <select asp-for="SelectedAuthorId" aria-label="Unassigned authors" tabindex="15" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
                                         <option value=0>---</option>
                                     </select>
                                 </td>
@@ -211,7 +211,8 @@
                                 </td>
                                 <td class="unassigned">
                                     <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="16" aria-label="Filter Lists" />
-                                    <span id="ListsPlaceholder" class="unassigned"></span>
+                                    <select asp-for="SelectedListId" aria-label="Unassigned lists" tabindex="17" style="max-width:200px; width:100%;" class="form-select form-select-sm">
+                                    </select>
                                 </td>
                             </tr>
                         </table>
@@ -224,7 +225,8 @@
                                 <td class="assigned"><table id="tblGenres"><partial name="_AssignedGenresPartial" for="AssignedGenres" /></table></td>
                                 <td class="unassigned">
                                     <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="18" aria-label="Filter Genres" />
-                                    <span id="GenresPlaceholder" class="unassigned"></span>
+                                    <select tabindex="19" asp-for="SelectedGenreId" aria-label="Unassigned genres" style="max-width:200px; width:100%;" class="form-select form-select-sm">
+                                    </select>
                                 </td>
                             </tr>
                         </table>

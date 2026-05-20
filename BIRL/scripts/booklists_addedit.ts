@@ -1,4 +1,4 @@
-﻿import { getElementById, rejectPromise, broadcastChannel, dataActions, BIRLMessage, dataItems } from "globals";
+﻿import { getElementById, rejectPromise, broadcastChannel, dataActions, BIRLMessage, dataItems, jsontype } from "globals";
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -71,7 +71,7 @@ function add_update_qtys() {
         fetch(url, {
             method: 'put',
             headers: {
-                "Content-type": 'application/json',
+                "Content-type": jsontype,
             },
             body: jsonQtys.value
         }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
@@ -149,7 +149,7 @@ function deleteQty(listId: number, rank: number) {
     fetch(url, {
         method: 'put',
         headers: {
-            "Content-type": 'application/json',
+            "Content-type": jsontype,
         },
         body: jsonQtys.value
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort } from 'globals';
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
@@ -26,8 +26,7 @@ const
     btnClear = getElementById<HTMLButtonElement>('btnClear')!,
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
-    bDescriptions = parseBool(tblBooks.dataset.descriptions!),
-    jsontype = 'application/json';
+    bDescriptions = parseBool(tblBooks.dataset.descriptions!);
 
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`)!.dataset.columncounts!);
 

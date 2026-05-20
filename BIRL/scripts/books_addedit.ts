@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
 import { BookSearch } from 'search_lib';
 
 //Manually synchronize with Author class in Books.BaseBooksPageModel.cs
@@ -49,8 +49,7 @@ const
     dateHeader = getElementById<HTMLElement>('listdate')!,
 
     filterListsEl = getElementById<HTMLInputElement>("filterlists")!,
-    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!,
-    jsontype = 'application/json';
+    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!;
 
 //Listeners
 
@@ -142,13 +141,13 @@ authorPattern.onkeydown = (e) => {
 
 listPattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
-        document.getElementById('SelectedListId')!.focus()
+        listsSelect.focus()
     }
 }
 
 genrePattern.onkeydown = (e) => {
     if (e.key === 'Enter') {
-        document.getElementById('SelectedGenreId')!.focus()
+        genresSelect.focus()
     }
 }
 

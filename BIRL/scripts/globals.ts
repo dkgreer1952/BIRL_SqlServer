@@ -8,6 +8,7 @@
 //This will "bust the cache" in the browser and force a reload of the changes
 const broadcastChannel = 'DataChanged'
 const configChannel = 'ConfigChanged'
+const jsontype = 'application/json'
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 interface IdataItems {
@@ -192,4 +193,4 @@ function InitSort() {
     }
 }
 
-export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }
+export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }

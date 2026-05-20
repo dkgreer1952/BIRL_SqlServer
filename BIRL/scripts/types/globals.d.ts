@@ -19,6 +19,7 @@
 
     const broadcastChannel: string;
     const configChannel: string;
+    const jsontype: string;
 
     interface IdataItems {
         readonly DataOwner: string;
@@ -75,5 +76,5 @@
     function setCookie(name: string, val: string, expMins: number): void;
     function parseBool(val: string): boolean;
     function InitSort(): void;
-    export { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort };
+    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort };
 }

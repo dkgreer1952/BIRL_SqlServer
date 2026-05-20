@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals';
 import { WikiName } from 'search_lib';
 
 const
@@ -26,7 +26,7 @@ async function stripRefs(instr: string) {
     await fetch(url, {
         method: 'post',
         headers: {
-            "Content-type": 'application/json'
+            "Content-type": jsontype
         },
         body: JSON.stringify(instr)
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)

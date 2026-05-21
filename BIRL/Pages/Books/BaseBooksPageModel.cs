@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 namespace BIRL.Pages.Books;
@@ -34,6 +33,13 @@ public class Authors
     public string Name { get; set; }
     public string Role { get; set; }
     public string OwnerId { get; set; }
+    public string NameAndRole
+    {
+        get
+        {
+            return string.IsNullOrEmpty(Role) ? Name : $"{Name} ({Role})";
+        }
+    }
     public Authors() { }
     public Authors(Author theAuthor)
     {

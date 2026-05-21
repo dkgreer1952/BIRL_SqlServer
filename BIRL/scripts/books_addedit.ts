@@ -221,10 +221,26 @@ function AssignAuthor(AuthorId: number) {
     });
 }
 
+function InsertUnassignedAuthor(id: number, name: string) {
+
+    authorsSelect.add(new Option(name, id.toString()));
+
+    const options = Array.from(authorsSelect.options);
+    options.sort((a, b) => a.text.localeCompare(b.text));
+
+    authorsSelect.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+    options.forEach(option => fragment.appendChild(option));
+
+    authorsSelect.appendChild(fragment);
+    authorsSelect.selectedIndex = 0;
+}
+
 function UnassignAuthorEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignAuthor(+btnRemove.dataset.authorid!)
+        UnassignAuthor(+btnRemove.dataset.authorid!);
+        InsertUnassignedAuthor(+btnRemove.dataset.authorid!, btnRemove.dataset.authorName!)
     }
 }
 function UnassignAuthor(id: number) {
@@ -239,7 +255,6 @@ function UnassignAuthor(id: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        LoadUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
@@ -297,10 +312,26 @@ function AssignList(ListId: number) {
     });
 }
 
+function InsertUnassignedList(id: number, name: string) {
+
+    listsSelect.add(new Option(name, id.toString()));
+
+    const options = Array.from(listsSelect.options);
+    options.sort((a, b) => a.text.localeCompare(b.text));
+
+    listsSelect.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+    options.forEach(option => fragment.appendChild(option));
+
+    listsSelect.appendChild(fragment);
+    listsSelect.selectedIndex = 0;
+}
+
 function UnassignListEvt(evt) {
     const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        UnassignList(+btn.dataset.listid!)
+        UnassignList(+btn.dataset.listid!);
+        InsertUnassignedList(+btn.dataset.listid!, btn.dataset.listName!);
     }
 }
 function UnassignList(id: number) {
@@ -315,7 +346,6 @@ function UnassignList(id: number) {
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight())
-        LoadUnassignedLists();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
@@ -399,10 +429,26 @@ function AssignGenre(GenreId: number) {
     });
 }
 
+function InsertUnassignedGenre(id: number, name: string) {
+
+    genresSelect.add(new Option(name, id.toString()));
+
+    const options = Array.from(genresSelect.options);
+    options.sort((a, b) => a.text.localeCompare(b.text));
+
+    genresSelect.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+    options.forEach(option => fragment.appendChild(option));
+
+    genresSelect.appendChild(fragment);
+    genresSelect.selectedIndex = 0;
+}
+
 function UnassignGenreEvt(evt) {
     const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignGenre(+btnRemove.dataset.genreid!)
+        UnassignGenre(+btnRemove.dataset.genreid!);
+        InsertUnassignedGenre(+btnRemove.dataset.genreid!, btnRemove.dataset.genreName!)
     }
 }
 function UnassignGenre(id: number) {
@@ -417,7 +463,6 @@ function UnassignGenre(id: number) {
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
-        LoadUnassignedGenres();
         setDirty();
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
@@ -448,7 +493,7 @@ function RefreshGenres(action: string) {
 }
 
 function RemoveUnassignedAuthor(id: number) {
-    const options = authorsSelect.getElementsByTagName("option");
+    const options = authorsSelect.options;
     const theId = id.toString();
 
     for (let i = 0; i < options.length; i++) {
@@ -501,7 +546,7 @@ function LoadUnassignedAuthors() {
 }
 
 function RemoveUnassignedList(id: number) {
-    const options = listsSelect.getElementsByTagName("option");
+    const options = listsSelect.options;
     const theId = id.toString();
 
     for (let i = 0; i < options.length; i++) {
@@ -551,7 +596,7 @@ function LoadUnassignedLists() {
 }
 
 function RemoveUnassignedGenre(id: number) {
-    const options = genresSelect.getElementsByTagName("option");
+    const options = genresSelect.options;
     const theId = id.toString();
 
     for (let i = 0; i < options.length; i++) {
@@ -701,7 +746,7 @@ function ShowBookcover(show?: boolean) {
 
 function filterLists() {
     const filter = filterListsEl.value.toUpperCase();
-    const options = document.getElementById("SelectedListId")!.getElementsByTagName("option");
+    const options = listsSelect.options;
 
     for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {
@@ -714,7 +759,7 @@ function filterLists() {
 
 function filterGenres() {
     const filter = filterGenresEl.value.toUpperCase();
-    const options = document.getElementById("SelectedGenreId")!.getElementsByTagName("option");
+    const options = genresSelect.options;
 
     for (let i = 0; i < options.length; i++) {
         if (options[i].text.toUpperCase().startsWith(filter)) {

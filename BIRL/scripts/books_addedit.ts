@@ -33,9 +33,9 @@ const
     token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]')!.value,
     assignVolBtn = getElementById<HTMLButtonElement>('assignVolume')!,
 
-    authorsSelect = document.getElementById('SelectedAuthorId')!,
-    listsSelect = document.getElementById('SelectedListId')!,
-    genresSelect = document.getElementById('SelectedGenreId')!,
+    authorsSelect = getElementById<HTMLSelectElement>('SelectedAuthorId')!,
+    listsSelect = getElementById<HTMLSelectElement>('SelectedListId')!,
+    genresSelect = getElementById<HTMLSelectElement>('SelectedGenreId')!,
     assignedAuthorsInput = getElementById<HTMLInputElement>('jsonAssignedAuthors')!,
     assignedListsInput = getElementById<HTMLInputElement>('jsonAssignedLists')!,
     assignedGenresInput = getElementById<HTMLInputElement>('jsonAssignedGenres')!,
@@ -211,7 +211,7 @@ function AssignAuthor(AuthorId: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        LoadUnassignedAuthors();
+        RemoveUnassignedAuthor(AuthorId);
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
@@ -287,7 +287,7 @@ function AssignList(ListId: number) {
     ).then((data) => {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight())
-        LoadUnassignedLists();
+        RemoveUnassignedList(ListId);
         setDirty();
         filterListsEl.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, ownerId))
@@ -389,7 +389,7 @@ function AssignGenre(GenreId: number) {
     ).then((data) => {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
-        LoadUnassignedGenres();
+        RemoveUnassignedGenre(GenreId);
         setDirty();
         filterGenresEl.value = '';
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, ownerId))
@@ -447,6 +447,18 @@ function RefreshGenres(action: string) {
     });
 }
 
+function RemoveUnassignedAuthor(id: number) {
+    const options = authorsSelect.getElementsByTagName("option");
+    const theId = id.toString();
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].value == theId) {
+            authorsSelect.remove(i);
+            break;
+        }
+    }
+}
+
 function LoadUnassignedAuthors() {
     const fragment = document.createDocumentFragment();
 
@@ -488,6 +500,18 @@ function LoadUnassignedAuthors() {
     });
 }
 
+function RemoveUnassignedList(id: number) {
+    const options = listsSelect.getElementsByTagName("option");
+    const theId = id.toString();
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].value == theId) {
+            listsSelect.remove(i);
+            break;
+        }
+    }
+}
+
 function LoadUnassignedLists() {
     const fragment = document.createDocumentFragment();
 
@@ -525,6 +549,19 @@ function LoadUnassignedLists() {
         alert(error)
     });
 }
+
+function RemoveUnassignedGenre(id: number) {
+    const options = genresSelect.getElementsByTagName("option");
+    const theId = id.toString();
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].value == theId) {
+            genresSelect.remove(i);
+            break;
+        }
+    }
+}
+
 function LoadUnassignedGenres() {
     const fragment = document.createDocumentFragment();
 

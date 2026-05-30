@@ -1295,7 +1295,7 @@ public partial class BooksModel : BasePageModel
                 {
                     books = (sortCol, sortDir) switch //If it was the Rank column header...
                     {
-                        (RankCol, asc) => [.. books.OrderBy(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
+                        (RankCol, asc) => [.. books.OrderBy(r => r.List.Rank == null).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
                         (RankCol, desc) => [.. books.OrderByDescending(r => r.List.Rank).ThenBy(a => a.AuthorsConcat).ThenBy(p => p.Firstpublished)],
                         _ => books //Other column sorting handled earlier
                     };

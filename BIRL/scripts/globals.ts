@@ -172,6 +172,8 @@ function sortTable(btn: HTMLElement) {
     url.searchParams.set('sortCol', sortCol as string);
     url.searchParams.set('sortDir', sortDir as string);
 
+    displayBusyIndicator();
+
     location.replace(url);
 
 }

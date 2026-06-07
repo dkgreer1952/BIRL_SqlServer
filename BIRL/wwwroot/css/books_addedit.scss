@@ -71,6 +71,7 @@ td.unassigned {
         position: sticky;
         top: 0;
         background: var(--birl-bg);
+        z-index: 1;
 
         tr {
             th {

@@ -380,6 +380,9 @@ public partial class BooksModel : BasePageModel
     public FilterType CurrentFilter { get; set; }
     public ColumnCounts columnCounts { get; set; } = new();
 
+    [BindProperty(SupportsGet = true)]
+    public bool IsFiltered { get; set; }
+
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksModel> logger, IOptionsValues options)
         : base(context, configuration, authorizationService, options, logger)
@@ -779,6 +782,84 @@ public partial class BooksModel : BasePageModel
     }
     private void SetFilter()
     {
+        void ProcessBooksOnList()
+        {
+
+            //Verify that this booklist is still in the LISTS table
+
+            if (_context.Lists.Find(Listid, OwnerId) is List theList)
+            {
+                Query.cmdParams.Add(new("@OwnerId", OwnerId));
+                Query.cmdParams.Add(new("@ListId", Listid));
+
+                if (Rank.HasValue)
+                {
+                    if (Rank.Value > 0)
+                    {
+                        Query.cmdParams.Add(new("@Rank", Rank.Value));
+
+                        Query.cmd = """
+                        BOOKID IN
+                        (
+                            select bookid from bookslistslink where listid = @ListId
+                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                            and Rank = @Rank
+                        )
+                        and ownerid=@OwnerId
+                        """;
+                    }
+                    else
+                    {
+                        Query.cmd = """
+                        BOOKID IN
+                        (
+                            select bookid from bookslistslink where listid = @ListId
+                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                            and Rank is null
+                        )
+                        and ownerid=@OwnerId
+                        """;
+
+                    }
+                }
+                else
+                {
+                    Query.cmd = """
+                    BOOKID IN
+                    (
+                        select bookid from bookslistslink where listid = @ListId
+                        and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
+                    )
+                    and ownerid=@OwnerId
+                    """;
+                }
+
+                if (Rank.HasValue)
+                {
+                    if (Rank.Value > 0)
+                    {
+                        PageTitle = $"List: {theList.ListName}/{Rank.Value}";
+                        FilterDescription = $"List: {theList.Description} with Rank: {Rank.Value}";
+                    }
+                    else
+                    {
+                        PageTitle = $"List: {theList.ListName}/null";
+                        FilterDescription = $"List: {theList.Description} with Rank is null";
+                    }
+                }
+                else
+                {
+                    PageTitle = $"List: {theList.ListName}";
+                    FilterDescription = $"List: {theList.Description}";
+                }
+            }
+            else
+            {
+                throw new DataException($"Book List id {Listid} was not found.");
+            }
+
+        }
+
         //Check filter parameters in the following priority order...
         if (!string.IsNullOrEmpty(Search))
         {
@@ -898,35 +979,11 @@ public partial class BooksModel : BasePageModel
 
             if (_context.Authors.Find(AuthorID, OwnerId) is Author theAuthor)
             {
-                if (Genreid != 0)
-                {
-                    //Verify that this Genre is still in the GENRES table
 
-                    if (_context.Genres.Find(Genreid, OwnerId) is Genre theGenre)
-                    {
-                        Query.cmdParams.Add(new("@OwnerId", OwnerId));
-                        Query.cmdParams.Add(new("@AuthorId", AuthorID));
-                        Query.cmdParams.Add(new("@Genreid", Genreid));
+                Query.cmdParams.Add(new("@OwnerId", OwnerId));
+                Query.cmdParams.Add(new("@AuthorId", AuthorID));
 
-                        Query.cmd = """
-                        BOOKID IN
-                        (
-                            select a.bookid from booksauthorslink a
-                            join booksgenrelink g on ((g.ownerid = a.ownerid) and (g.bookid = a.bookid))
-                            where a.ownerid = @OwnerId and a.authorid = @AuthorId and g.genreid = @Genreid
-                        )
-                        and ownerid = @OwnerId
-                        """;
-
-                        FilterDescription = $"Author: {theAuthor.AuthorName}/{theGenre.GenreName}";
-                    }
-                }
-                else
-                {
-                    Query.cmdParams.Add(new("@OwnerId", OwnerId));
-                    Query.cmdParams.Add(new("@AuthorId", AuthorID));
-
-                    Query.cmd = """
+                Query.cmd = """
                     BOOKID IN
                     (
                         select bookid from booksauthorslink where authorid = @AuthorId
@@ -935,8 +992,7 @@ public partial class BooksModel : BasePageModel
                     and OwnerId = @OwnerId
                     """;
 
-                    FilterDescription = $"Author: {theAuthor.AuthorName}";
-                }
+                FilterDescription = $"Author: {theAuthor.AuthorName}";
 
                 PageTitle = FilterDescription;
             }
@@ -949,7 +1005,44 @@ public partial class BooksModel : BasePageModel
         {
             //Verify that this Genre is still in the GENRES table
 
-            if (_context.Genres.Find(Genreid, OwnerId) is Genre theGenre)
+            var theGenre = _context.Genres.Find(Genreid, OwnerId) ?? throw new DataException($"Genre id {Genreid} was not found.");
+
+            if (Listid != 0) //Both a Genreid and Listid were passed. 
+            {
+                ProcessBooksOnList(); //Get the Books on the list first...
+
+                //...then sub-query the books having the genre
+                Query.cmdParams.Add(new("@GenreId", Genreid));
+
+                Query.cmd += "\rand BOOKID in\r\n(\r\n\tselect bookid from booksgenrelink where genreid = @GenreId and ownerid=BIRL_TITLESANDAUTHORS.OwnerId\r\n)";
+
+                FilterDescription += "/" + theGenre.GenreName;
+                PageTitle += "/" + theGenre.GenreName;
+            }
+            else if (IsFiltered)
+            {
+                Query.cmd = BuildFilter((CurrentFilter = _options.CurrentFilter).Query);
+
+                if (!DataOwner.Equals("All"))
+                {
+                    Query.cmdParams.Add(new("@OwnerId", OwnerId));
+
+                    if (!string.IsNullOrEmpty(Query.cmd))
+                    {
+                        Query.cmd += "\r\nand OwnerId = @OwnerId";
+                    }
+                    else
+                    {
+                        Query.cmd = "OwnerId = @OwnerId";
+                    }
+                }
+
+                Query.cmdParams.Add(new("@GenreId", Genreid));
+                Query.cmd += "\rand BOOKID in\r\n(\r\n\tselect bookid from booksgenrelink where genreid = @GenreId and ownerid=BIRL_TITLESANDAUTHORS.OwnerId\r\n)";
+
+                FilterDescription = CurrentFilter.FilterName + "/" + theGenre.GenreName;
+            }
+            else
             {
                 Query.cmdParams.Add(new("@OwnerId", OwnerId));
                 Query.cmdParams.Add(new("@GenreId", Genreid));
@@ -967,85 +1060,11 @@ public partial class BooksModel : BasePageModel
 
                 FilterDescription = PageTitle;
             }
-            else
-            {
-                throw new DataException($"Genre id {Genreid} was not found.");
-            }
+
         }
         else if (Listid != 0)
         {
-            //Verify that this booklist is still in the LISTS table
-
-            if (_context.Lists.Find(Listid, OwnerId) is List theList)
-            {
-                Query.cmdParams.Add(new("@OwnerId", OwnerId));
-                Query.cmdParams.Add(new("@ListId", Listid));
-
-                if (Rank.HasValue)
-                {
-                    if (Rank.Value > 0)
-                    {
-                        Query.cmdParams.Add(new("@Rank", Rank.Value));
-
-                        Query.cmd = """
-                        BOOKID IN
-                        (
-                            select bookid from bookslistslink where listid = @ListId
-                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
-                            and Rank = @Rank
-                        )
-                        and ownerid=@OwnerId
-                        """;
-                    }
-                    else
-                    {
-                        Query.cmd = """
-                        BOOKID IN
-                        (
-                            select bookid from bookslistslink where listid = @ListId
-                            and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
-                            and Rank is null
-                        )
-                        and ownerid=@OwnerId
-                        """;
-
-                    }
-                }
-                else
-                {
-                    Query.cmd = """
-                    BOOKID IN
-                    (
-                        select bookid from bookslistslink where listid = @ListId
-                        and OwnerId = BIRL_TITLESANDAUTHORS.OwnerId
-                    )
-                    and ownerid=@OwnerId
-                    """;
-                }
-
-                if (Rank.HasValue)
-                {
-                    if (Rank.Value > 0)
-                    {
-                        PageTitle = $"List: {theList.ListName}/{Rank.Value}";
-                        FilterDescription = $"List: {theList.Description} with Rank: {Rank.Value}";
-                    }
-                    else
-                    {
-                        PageTitle = $"List: {theList.ListName}/null";
-                        FilterDescription = $"List: {theList.Description} with Rank is null";
-                    }
-                }
-                else
-                {
-                    PageTitle = $"List: {theList.ListName}";
-                    FilterDescription = $"List: {theList.Description}";
-                }
-            }
-            else
-            {
-                throw new DataException($"Book List id {Listid} was not found.");
-            }
+            ProcessBooksOnList();
         }
         else if (YearAcquired != 0)
         {

@@ -20,9 +20,6 @@ const
     queryEl = getElementById<HTMLInputElement>('jsonQuery')!,
     paramsEl = getElementById<HTMLInputElement>('jsonParams')!,
     tblBooks = getElementById<HTMLTableElement>('tblBooks')!,
-    modalLists = getElementById('modalLists')!,
-    modalListsTitle = modalLists.querySelector('*.modal-title')!,
-    listsBody = getElementById<HTMLTableElement>('tblBookList')!.tBodies[0],
     btnClear = getElementById<HTMLButtonElement>('btnClear')!,
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
@@ -102,10 +99,6 @@ function Initialize() {
             case 'span':
                 authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
                 GoodReads(el.textContent, authorEl?.dataset.authorName!);
-                break;
-            case 'button':
-                bookIdEl = el.closest('tr')!.querySelector('a') as HTMLAnchorElement;
-                ShowBookLists(+bookIdEl.textContent);
                 break;
             default: //Possible a, svg, or use clicked
                 const btn = el.closest(`button`) as HTMLButtonElement;
@@ -273,25 +266,6 @@ function buildUrl(searchIn?: string): string {
 
 function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
-}
-
-
-function ShowBookLists(bookid: number) {
-    modalListsTitle.textContent = `Lists for book id ${bookid}`;
-
-    //Fetch the lists for this book
-    const url = `?handler=AssignedListsPartial&id=${bookid}&owner=${getCookie('BIRL_DataOwner')}`;
-    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url))
-        .then((html) => {
-            listsBody.innerHTML = html;
-            GetModal(modalLists).show();
-            listsBody.scrollTo(0, 0);
-            const tips = listsBody.querySelectorAll(`[data-bs-title]`);
-            tips.forEach(tip => GetTooltip(tip));
-        }).catch((error) => {
-            console.error(error);
-            alert(error);
-        });
 }
 
 function DeleteAuthor(id: number) {

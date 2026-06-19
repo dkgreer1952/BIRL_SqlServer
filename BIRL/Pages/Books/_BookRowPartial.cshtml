@@ -6,7 +6,8 @@
             {"BookID", Model.Bookid.ToString()},
             {"OwnerId", Model.Ownerid },
             {"AuthorID", ""},
-            {"Genreid", ""}
+            {"Genreid", ""},
+            {"IsFiltered", "True"}
             };
 
     string EditTarget = $"BookId{Model.Bookid}";
@@ -40,37 +41,22 @@
     @foreach (var genre in Model.Genres)
     {
         dBook["BookID"] = "";
-        dBook["AuthorID"] = Model.Authors.Count == 0 ? "" : Model.Authors[0].AuthorID.ToString();
+        dBook["AuthorID"] = "";
         dBook["Genreid"] = genre.GenreID.ToString();
+        dBook["Listid"] = Model.List != null ? Model.List.ListId.ToString() : "";
         <div data-genreid="@genre.GenreID">
             <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by author with this genre">@genre.GenreName</a>
         </div>
     }
 </td>
-<td class="hide-lg">
-    @Model.Firstpublished
-</td>
-<td class="hide-sm">
-    <button type="button" class="btn">@Model.Numlists</button>
-</td>
-<td class="hide-md">
-    @Model.Hardcover
-</td>
-<td class="hide-md">
-    @Model.Paperback
-</td>
-<td class="hide-md">
-    @Model.Kindle
-</td>
-<td class="hide-md">
-    @Model.Nook
-</td>
-<td class="hide-sm">
-    @Model.Acquired?.ToShortDateString()
-</td>
-<td class="hide-sm">
-    @Model.Read?.ToShortDateString()
-</td>
+<td class="hide-lg">@Model.Firstpublished</td>
+<td class="hide-sm">@Model.Numlists</td>
+<td class="hide-md">@Model.Hardcover</td>
+<td class="hide-md">@Model.Paperback</td>
+<td class="hide-md">@Model.Kindle</td>
+<td class="hide-md">@Model.Nook</td>
+<td class="hide-sm">@Model.Acquired?.ToShortDateString()</td>
+<td class="hide-sm">@Model.Read?.ToShortDateString()</td>
 @if (Model.List is not null)
 {
     dBook["BookID"] = "";

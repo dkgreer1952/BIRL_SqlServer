@@ -380,8 +380,6 @@ public partial class BooksModel : BasePageModel
     public FilterType CurrentFilter { get; set; }
     public ColumnCounts columnCounts { get; set; } = new();
 
-    [BindProperty(SupportsGet = true)]
-    public bool IsFiltered { get; set; }
 
     #endregion
     public BooksModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, ILogger<BooksModel> logger, IOptionsValues options)
@@ -782,7 +780,7 @@ public partial class BooksModel : BasePageModel
     }
     private void SetFilter()
     {
-        void ProcessBooksOnList()
+        void QueryBooksOnList()
         {
 
             //Verify that this booklist is still in the LISTS table
@@ -1007,46 +1005,22 @@ public partial class BooksModel : BasePageModel
 
             var theGenre = _context.Genres.Find(Genreid, OwnerId) ?? throw new DataException($"Genre id {Genreid} was not found.");
 
+            Query.cmdParams.Add(new("@OwnerId", OwnerId));
+            Query.cmdParams.Add(new("@GenreId", Genreid));
+
             if (Listid != 0) //Both a Genreid and Listid were passed. 
             {
-                ProcessBooksOnList(); //Get the Books on the list first...
+                QueryBooksOnList(); //Get the Books on the list first...
 
                 //...then sub-query the books having the genre
-                Query.cmdParams.Add(new("@GenreId", Genreid));
 
                 Query.cmd += "\rand BOOKID in\r\n(\r\n\tselect bookid from booksgenrelink where genreid = @GenreId and ownerid=BIRL_TITLESANDAUTHORS.OwnerId\r\n)";
 
                 FilterDescription += "/" + theGenre.GenreName;
                 PageTitle += "/" + theGenre.GenreName;
             }
-            else if (IsFiltered)
-            {
-                Query.cmd = BuildFilter((CurrentFilter = _options.CurrentFilter).Query);
-
-                if (!DataOwner.Equals("All"))
-                {
-                    Query.cmdParams.Add(new("@OwnerId", OwnerId));
-
-                    if (!string.IsNullOrEmpty(Query.cmd))
-                    {
-                        Query.cmd += "\r\nand OwnerId = @OwnerId";
-                    }
-                    else
-                    {
-                        Query.cmd = "OwnerId = @OwnerId";
-                    }
-                }
-
-                Query.cmdParams.Add(new("@GenreId", Genreid));
-                Query.cmd += "\rand BOOKID in\r\n(\r\n\tselect bookid from booksgenrelink where genreid = @GenreId and ownerid=BIRL_TITLESANDAUTHORS.OwnerId\r\n)";
-
-                FilterDescription = CurrentFilter.FilterName + "/" + theGenre.GenreName;
-            }
             else
             {
-                Query.cmdParams.Add(new("@OwnerId", OwnerId));
-                Query.cmdParams.Add(new("@GenreId", Genreid));
-
                 Query.cmd = """
                     BOOKID IN
                     (
@@ -1064,7 +1038,7 @@ public partial class BooksModel : BasePageModel
         }
         else if (Listid != 0)
         {
-            ProcessBooksOnList();
+            QueryBooksOnList();
         }
         else if (YearAcquired != 0)
         {

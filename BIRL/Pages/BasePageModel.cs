@@ -11,6 +11,8 @@ public enum SortType
 }
 public record SortColumn(string ColName, string SortDir, SortType ColType = SortType.Generic);
 
+public record ErrorType(string property, string error);
+
 //Manually synchronize BIRLMessage class in globals.ts
 public class BCMessage
 {

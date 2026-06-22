@@ -1,4 +1,3 @@
-global using ErrorType = (string property, string error);
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Text.Json;

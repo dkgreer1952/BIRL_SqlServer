@@ -5,15 +5,35 @@
 }
 @section styles {
     <style>
-        .sorting {
-            width: 100%;
-        }
+        #tblContainer {
+            width: 95%;
+            position: relative;
+            top: 3rem;
+            margin-left: auto;
+            margin-right: auto;
 
-            .sorting td:nth-child(1) {
-                text-align: right;
-                vertical-align: middle;
-                padding-right: 5px;
+            table {
+                width: 100%;
+
+                td {
+
+                    &:nth-child(1) {
+                        width: 10%;
+                        text-align: right;
+                        vertical-align: middle;
+                        padding-right: 5px;
+                    }
+
+                    &:nth-child(2) {
+                        width: 45%;
+                    }
+
+                    &:nth-child(3) {
+                        width: 45%;
+                    }
+                }
             }
+        }
     </style>
 }
 @if(Model.IsSaved)
@@ -36,14 +56,14 @@
             <h4 class="text-center hide-sm">Sort values for @Model.ConfigOwner</h4>
         }
     </div>
-    <div style="width:95%; position: relative; top: 3rem;" class="mx-auto">
+    <div id="tblContainer">
         <h5>Books Column Sort Options</h5>
-        <table class="sorting rounded-table border-shadow">
+        <table class="rounded-table border-shadow">
             <thead>
                 <tr>
-                    <th style="width:10%"></th>
-                    <th style="width:45%">Ascending</th>
-                    <th style="width:45%">Descending</th>
+                    <th></th>
+                    <th>Ascending</th>
+                    <th>Descending</th>
                 </tr>
             </thead>
             <tbody>
@@ -82,41 +102,12 @@
     </div>
 </form>
 @section Scripts {
-    <script type="module">
-
-        import { configChannel, ConfigMessage, configItems } from 'globals'
-        const bcConfigChanged = new BroadcastChannel(configChannel);
-
-        bcConfigChanged.onmessage = (messageEvent) => {
-            const data = messageEvent.data;
-            switch (data.item) {
-                case configItems.Banner: setBanner(); break;
-            };
-        };
-
-        function Initialize() {
-            if (document.getElementById('IsPostBack')) {
-                setDirty(false);
-
-                bcConfigChanged.postMessage(new ConfigMessage(configItems.Sorting));
-
-                setTimeout(function () { self.close(); }, 1000); //Allow time to send the messages
-            }
-        }
-
-        if (document.readyState === 'loading') {
-            // Loading hasn't finished yet
-            document.addEventListener("DOMContentLoaded", Initialize)
-        }
-        else {
-            // `DOMContentLoaded` has already fired
-            Initialize()
-        }
-
-        document.querySelector('table.sorting').tBodies[0].onchange = setDirty
-        document.querySelector('button.btn-save').onclick = notLeaving
-        document.querySelector('button.btn-cancel').onclick = Cancel
-
-        window.onbeforeunload = BeforeWeGo
-    </script>
+    <environment include="Development">
+        <script type="module" src="~/js/sorting.js"></script>
+        <script src="~/js/cancel.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/sorting.min.js" asp-append-version="true"></script>
+        <script src="~/js/cancel.min.js"></script>
+    </environment>
 }

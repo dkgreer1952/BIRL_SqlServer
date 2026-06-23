@@ -78,6 +78,12 @@
     ]
   },
   {
+    "outputFileName": "wwwroot/js/sorting.min.js",
+    "inputFiles": [
+      "wwwroot/js/sorting.js"
+    ]
+  },
+  {
     "outputFileName": "wwwroot/js/options.min.js",
     "inputFiles": [
       "wwwroot/js/options.js"

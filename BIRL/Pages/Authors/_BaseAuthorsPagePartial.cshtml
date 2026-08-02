@@ -12,7 +12,7 @@
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
         @if ((string)ViewData["Mode"] == "Edit")
         {
-            <span class="record-date">
+            <span class="record-date hide-sm">
                 Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()
             </span>
         }
@@ -32,9 +32,9 @@
                 <input asp-for="Author.AuthorId" readonly="readonly" class="form-control-plaintext py-0" style="width:5em;" />
             }
         </div>
-        <div class="d-flex align-items-center justify-content-start w-100">
-            <div class="form-floating">
-                <textarea asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" style="height: 5.5em; width: 25em;" class="@elementclass"></textarea>
+        <div class="d-flex align-items-center justify-content-start">
+            <div class="form-floating" style="width: 60%;">
+                <textarea asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" style="height: 5.5em;" class="@elementclass"></textarea>
                 <label asp-for="Author.AuthorName"></label>
             </div>
             <span asp-validation-for="Author.AuthorName"></span>

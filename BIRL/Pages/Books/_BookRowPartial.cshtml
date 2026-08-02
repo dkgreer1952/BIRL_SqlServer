@@ -44,7 +44,7 @@
         dBook["Genreid"] = genre.GenreID.ToString();
         dBook["Listid"] = Model.List != null ? Model.List.ListId.ToString() : "";
         <div data-genreid="@genre.GenreID">
-            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books by author with this genre">@genre.GenreName</a>
+            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
         </div>
     }
 </td>

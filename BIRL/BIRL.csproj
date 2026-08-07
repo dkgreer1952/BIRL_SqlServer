@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
+	<PropertyGroup>
+		<TypeScriptTarget></TypeScriptTarget>
+	</PropertyGroup>
+	
 	<PropertyGroup Label="Globals">
 		<SccProjectName></SccProjectName>
 		<SccProvider></SccProvider>
@@ -123,7 +126,7 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="6.0.3">
+		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="7.0.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

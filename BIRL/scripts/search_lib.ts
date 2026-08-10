@@ -71,8 +71,6 @@ function BookSearch(title: string, AuthorName: string) {
         SearchWindow.location = url + query;
         SearchWindow.focus();
     }
-    return false;
-
 };
 
 export { GoodReads, WikiName, BookSearch }

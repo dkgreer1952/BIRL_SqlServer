@@ -86,7 +86,7 @@ function Initialize() {
         }
     });
 
-    btnSql!.onclick = () => appendAlert(btnSql!.dataset.sqlinfo!, 'info')
+    btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo!, 'info')
 
     //Use event delegation to process any click in the books table with a single listener and handler
     //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/

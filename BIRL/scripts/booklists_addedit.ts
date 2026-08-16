@@ -38,13 +38,15 @@ else {
 
 window.onbeforeunload = BeforeWeGo
 
-function inputBlur(evt) {
+function inputBlur(evt: Event) {
     const el = evt.target as HTMLInputElement;
     el.reportValidity();
 }
 
-function TblClicked(evt) {
-    let btn = evt.target.closest(`button`) as HTMLButtonElement;
+function TblClicked(evt: Event) {
+    const target = evt.target as Element | null;
+    if (!target) return;
+    let btn = target.closest(`button`) as HTMLButtonElement;
     let rankBtn = btn;
 
     if (btn) {

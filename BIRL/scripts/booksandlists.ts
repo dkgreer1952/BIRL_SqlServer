@@ -8,11 +8,12 @@ const
     oldListAgeEl = getElementById<HTMLInputElement>('OldListAge')!,
     searchEl = getElementById<HTMLInputElement>('Search')!,
     booksTbl = getElementById<HTMLTableElement>('tblBooks')!;
-function BooksClicked(evt) {
-    const el = evt.target.closest(`span[data-authorname]`)
-    if (el != null) {
-        GoodReads(el.textContent, el.dataset.authorname)
-    }
+function BooksClicked(evt: Event) {
+    const target = evt.target as Element | null;
+    if (target == null) return;
+
+    const el = target.closest('span[data-authorname]') as HTMLElement | null;
+    if (el != null) GoodReads(el.textContent ?? '', el.dataset.authorname ?? ''); 
 }
 
 document.getElementById('tblBooks')!.onclick = BooksClicked

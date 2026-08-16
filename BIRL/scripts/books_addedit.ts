@@ -196,9 +196,12 @@ function setAssignedListsHeight() {
     }
 }
 
-function AuthorSelectedEvt(evt) {
-    AssignAuthor(+evt.target.value)
+function AuthorSelectedEvt(evt: Event) {
+    const select = evt.currentTarget as HTMLSelectElement | null;
+    if (!select) return;
+    AssignAuthor(+select.value);
 }
+
 function AssignAuthor(AuthorId: number) {
     const url = `/api/books/addauthor/${AuthorId}/${ownerId}`
     fetch(url, {
@@ -236,11 +239,13 @@ function InsertUnassignedAuthor(id: number, name: string) {
     authorsSelect.selectedIndex = 0;
 }
 
-function UnassignAuthorEvt(evt) {
-    const btnRemove = evt.target.closest(`button[data-authorid]`) as HTMLButtonElement
+function UnassignAuthorEvt(evt: Event) {
+    const target = evt.target as Element | null;
+    if (!target) return;
+    const btnRemove = target.closest('button[data-authorid]') as HTMLButtonElement | null;
     if (btnRemove != null) {
         UnassignAuthor(+btnRemove.dataset.authorid!);
-        InsertUnassignedAuthor(+btnRemove.dataset.authorid!, btnRemove.dataset.authorName!)
+        InsertUnassignedAuthor(+btnRemove.dataset.authorid!, btnRemove.dataset.authorName!);
     }
 }
 function UnassignAuthor(id: number) {
@@ -286,8 +291,10 @@ function RefreshAuthors(action: string) {
 }
 
 let focusList = 0;
-function ListSelectedEvt(evt) {
-    AssignList(+evt.target.value)
+function ListSelectedEvt(evt: Event) {
+    const select = evt.currentTarget as HTMLSelectElement | null;
+    if (!select) return;
+    AssignList(+select.value);
 }
 function AssignList(ListId: number) {
     focusList = ListId
@@ -327,8 +334,10 @@ function InsertUnassignedList(id: number, name: string) {
     listsSelect.selectedIndex = 0;
 }
 
-function UnassignListEvt(evt) {
-    const btn = evt.target.closest(`button[data-listid]`) as HTMLButtonElement
+function UnassignListEvt(evt: Event) {
+    const target = evt.target as Element | null;
+    if (!target) return;
+    const btn = target.closest('button[data-listid]') as HTMLButtonElement | null;
     if (btn != null) {
         UnassignList(+btn.dataset.listid!);
         InsertUnassignedList(+btn.dataset.listid!, btn.dataset.listName!);
@@ -354,11 +363,12 @@ function UnassignList(id: number) {
     });
 }
 
-function ListRankChanged(evt) {
-    const rankEl = evt.target as HTMLInputElement
+function ListRankChanged(evt: Event) {
+    const rankEl = evt.target as HTMLInputElement | null;
+    if (!rankEl) return;
     if (rankEl.reportValidity()) {
-        setDirty()
-        RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist!)
+        setDirty();
+        RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist!);
     }
 }
 function RankChanged(rank: number, listid: number) {
@@ -404,8 +414,10 @@ function RefreshLists(action: string) {
     });
 }
 
-function GenreSelectedEvt(evt) {
-    AssignGenre(+evt.target.value)
+function GenreSelectedEvt(evt: Event) {
+    const select = evt.currentTarget as HTMLSelectElement | null;
+    if (!select) return;
+    AssignGenre(+select.value);
 }
 function AssignGenre(GenreId: number) {
     const url = `/api/books/addgenre/${GenreId}/${ownerId}`
@@ -444,11 +456,13 @@ function InsertUnassignedGenre(id: number, name: string) {
     genresSelect.selectedIndex = 0;
 }
 
-function UnassignGenreEvt(evt) {
-    const btnRemove = evt.target.closest(`button[data-genreid]`) as HTMLButtonElement
+function UnassignGenreEvt(evt: Event) {
+    const target = evt.target as Element | null;
+    if (!target) return;
+    const btnRemove = target.closest('button[data-genreid]') as HTMLButtonElement | null;
     if (btnRemove != null) {
         UnassignGenre(+btnRemove.dataset.genreid!);
-        InsertUnassignedGenre(+btnRemove.dataset.genreid!, btnRemove.dataset.genreName!)
+        InsertUnassignedGenre(+btnRemove.dataset.genreid!, btnRemove.dataset.genreName!);
     }
 }
 function UnassignGenre(id: number) {

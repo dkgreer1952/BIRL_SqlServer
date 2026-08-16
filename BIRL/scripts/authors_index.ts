@@ -55,7 +55,7 @@ function Initialize() {
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
                     let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                    let url
+                    let url: string;
                     rows.forEach(row => {
                         url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                         fetch(url, {

@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "noImplicitAny": false,
+    "noImplicitAny": true,
     "noEmitOnError": true,
     "removeComments": false,
     "sourceMap": true,
-    "target": "es2024",
+    "target": "esnext",
     "module": "esnext",
     "rootDir": "./scripts",
     "outDir": "wwwroot/js",

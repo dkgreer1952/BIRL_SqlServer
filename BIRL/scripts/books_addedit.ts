@@ -171,7 +171,7 @@ btnSearchISBN.addEventListener('click', () => {
 const radios = document.querySelectorAll<HTMLInputElement>("input[type='radio']")
 radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
 
-btnSearchAuthors.onclick = () => LoadUnassignedAuthors()
+btnSearchAuthors.onclick = LoadUnassignedAuthors;
 
 //end listeners
 

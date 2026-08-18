@@ -21,7 +21,7 @@
 		<Copyright>© 2025 by Keith Greer</Copyright>
 		<PackageIcon>BIRL.png</PackageIcon>
 		<PackageId>BIRL (SQL Server Version)</PackageId>
-		<Version>4.1.3</Version>
+		<Version>4.1.4</Version>
 		<UserSecretsId>3ef0b14e-e8fa-4eb2-85cd-73507e34b273</UserSecretsId>
 		<PackageReleaseNotes>Added hierarchy to filters&lt;/PackageReleaseNotes</PackageReleaseNotes>
 		<Nullable>disable</Nullable>

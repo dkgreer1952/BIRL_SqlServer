@@ -71,21 +71,6 @@ function Initialize() {
         }
     });
 
-    /*
-    Fix following browser dev tools error when closing modal:
-
-    Blocked aria-hidden on an element because its descendant retained focus.
-    The focus must not be hidden from assistive technology users.
-    Avoid using aria-hidden on a focused element or its ancestor.
-    Consider using the inert attribute instead, which will also prevent focus.
-    */
-
-    document.addEventListener('hide.bs.modal', () => {
-        if (document.activeElement) {
-            (document.activeElement as HTMLElement).blur();
-        }
-    });
-
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo!, 'info')
 
     //Use event delegation to process any click in the books table with a single listener and handler
@@ -98,7 +83,7 @@ function Initialize() {
         switch (nodeName) {
             case 'span':
                 authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
-                GoodReads(el.textContent, authorEl?.dataset.authorName!);
+                GoodReads(el.textContent, authorEl.dataset.authorName!);
                 break;
             default: //Possible a, svg, or use clicked
                 const btn = el.closest(`button`) as HTMLButtonElement;
@@ -146,8 +131,8 @@ function Initialize() {
 
     //Single listener for all filter buttons
     const filterParent = document.querySelector<HTMLDivElement>('div.accordion')!;
-    filterParent.onclick = (evt: any) => {
-        const btn = evt.target.closest('button.filter') as HTMLButtonElement;
+    filterParent.onclick = (evt) => {
+        const btn = (evt.target as HTMLElement).closest('button.filter') as HTMLButtonElement;
         if (btn) {
             saveFilter(+btn.dataset.groupId!, +btn.dataset.filterId!)
                 .then((response) => {

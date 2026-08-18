@@ -57,8 +57,8 @@ bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
     switch (birlMsg.item) {
         case dataItems.Author: RefreshAuthors(birlMsg.action!); break;
-        // case dataItems.Booklist: RefreshLists(birlMsg.action!); break;
-        // case dataItems.Genre: RefreshGenres(birlMsg.action!); break;
+        case dataItems.Booklist: RefreshLists(birlMsg.action!); break;
+        case dataItems.Genre: RefreshGenres(birlMsg.action!); break;
         default:
     };
 }

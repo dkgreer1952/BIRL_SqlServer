@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort, DataOwnerCookie } from 'globals';
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
@@ -79,7 +79,6 @@ function Initialize() {
     document.getElementById('tblBooks')!.onclick = (evt) => {
         const el = evt.target as HTMLElement, nodeName = el.nodeName.toLowerCase();
         let authorEl: HTMLAnchorElement;
-        let bookIdEl: HTMLAnchorElement;
         switch (nodeName) {
             case 'span':
                 authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
@@ -213,7 +212,7 @@ else {
 
 async function saveFilter(groupId: number, filterId: number) {
     let result = new Response(null, { status: 500, statusText: "Filter not saved" });
-    const url = `/api/savefilter/${getCookie('BIRL_DataOwner')}/${groupId}/${filterId}`
+    const url = `/api/savefilter/${getCookie(DataOwnerCookie)}/${groupId}/${filterId}`
     await fetch(url, {
         method: 'put'
     }).then((response) => {

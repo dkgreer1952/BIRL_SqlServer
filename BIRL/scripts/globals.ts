@@ -6,9 +6,11 @@
 //IMPORTANT: Manual versioning is necessary due to framework limitations
 //When changes are made to this file, update the version in Shared/_globals.cshtml in the importmap
 //This will "bust the cache" in the browser and force a reload of the changes
-const broadcastChannel = 'DataChanged'
-const configChannel = 'ConfigChanged'
-const jsontype = 'application/json'
+const
+    broadcastChannel = 'DataChanged',
+    configChannel = 'ConfigChanged',
+    jsontype = 'application/json',
+    DataOwnerCookie = 'BIRL_DataOwner'; //Must match the value AppSettings:DataOwnerCookie in appsettings.json
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 interface IdataItems {
@@ -195,4 +197,4 @@ function InitSort() {
     }
 }
 
-export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }
+export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, DataOwnerCookie, parseBool, InitSort }

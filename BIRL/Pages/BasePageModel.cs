@@ -86,7 +86,7 @@ public class BasePageModel : PageModel
         _options = options;
         _logger = logger;
 
-        _cookieDataOwner = "BIRL_DataOwner";
+        _cookieDataOwner = _settings.DataOwnerCookie;
     }
 
     public async override Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)

@@ -1,10 +1,10 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise, DataOwnerCookie } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     accordion = document.getElementById('filtersAccordion')!,
-    dataOwner = getCookie('BIRL_DataOwner');
+    dataOwner = getCookie(DataOwnerCookie);
 
 let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`)!.dataset.showFilterGroup!);
 let openGroup: any;
@@ -13,7 +13,7 @@ bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
     switch (birlMsg.item) {
         case dataItems.FilterGroup:
-            if (getCookie('BIRL_DataOwner') == dataOwner) { //If the DataOwner has changed since this page was loaded, ignore this message
+            if (getCookie(DataOwnerCookie) == dataOwner) { //If the DataOwner has changed since this page was loaded, ignore this message
                 if (birlMsg.action == dataActions.Deleted) {
                     location.reload();
                 }

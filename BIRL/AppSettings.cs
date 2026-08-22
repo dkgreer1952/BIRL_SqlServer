@@ -29,6 +29,7 @@ public class AppSettings
 {
     public string Environment { get; set; }
     public string Version { get; set; }
+    public string DataOwnerCookie { get; set; }
     public int DataOwnerExpiration { get; set; }
     public int BannerExpiration { get; set; }
     public string ShortDatePattern { get; set; }

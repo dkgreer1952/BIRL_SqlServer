@@ -674,7 +674,7 @@ apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string Owne
 {
     if (GroupId < 0 || FilterId < 0)
     {
-        return Results.BadRequest("GroupId and FilterId must be >= 0");
+        return Results.Problem("GroupId and FilterId must be >= 0", statusCode: 400);
     }
 
     try

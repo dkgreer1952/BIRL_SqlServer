@@ -81,14 +81,14 @@
             <use href="/lib/fonts/sprites/brands.svg#wikipedia-w"></use>
         </svg>
     </div>
-    <table id="tblHeader" class="table table-sm mx-auto book_headers mb-0" data-columncounts="@Model.columnCounts.ShowColumnCounts">
+    <table id="tblHeader" class="table table-sm mx-auto book_headers mb-0" data-columncounts="@Model.columnCounts.ShowColumnCounts" data-cookie-name="@Model._cookieDataOwner">
         <thead>
             <partial name="_BookHeaderRowPartial" />
         </thead>
     </table>
 </div>
 <div class="scroll-area">
-    <table id="tblBooks" class="table table-sm table-striped book_headers" data-descriptions="@Model.chkDescriptions">
+    <table id="tblBooks" class="table table-sm table-striped book_headers" data-descriptions="@Model.chkDescriptions" data-cookie-name="@Model._cookieDataOwner">
         <tbody>
             @{
                 StringBuilder RowId = new();

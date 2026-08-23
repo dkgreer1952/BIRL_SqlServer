@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort, DataOwnerCookie } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort } from 'globals'
 import { GoodReads } from 'search_lib';
 
 const
@@ -38,7 +38,7 @@ document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = () => {
     let oldListAge = parseInt(oldListAgeEl.value);
     if (!isNaN(oldListAge) && oldListAge > 0) {
         //Persist the values
-        const url = `/api/listsreport/${getCookie(DataOwnerCookie)}/${oldListAge}/${maxModAgeEl.value}`
+        const url = `/api/listsreport/${getCookie(booksTbl.dataset.cookieName!)}/${oldListAge}/${maxModAgeEl.value}`
         fetch(url, {
             method: 'put'
         }).then((response) => {

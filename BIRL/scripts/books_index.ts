@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort, DataOwnerCookie } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort } from 'globals';
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
@@ -212,7 +212,14 @@ else {
 
 async function saveFilter(groupId: number, filterId: number) {
     let result = new Response(null, { status: 500, statusText: "Filter not saved" });
-    const url = `/api/savefilter/${getCookie(DataOwnerCookie)}/${groupId}/${filterId}`
+    let dataOwner: string | null = null;
+    let dataOwnerCookie = tblBooks.dataset.cookieName;
+    if (dataOwnerCookie) {
+        dataOwner = getCookie(dataOwnerCookie);
+    }
+    if (!dataOwner) return result;
+
+    const url = `/api/savefilter/${dataOwner}/${groupId}/${filterId}`
     await fetch(url, {
         method: 'put'
     }).then((response) => {
@@ -229,6 +236,7 @@ async function saveFilter(groupId: number, filterId: number) {
         console.error(error)
         alert(error)
     });
+
     return result;
 }
 
@@ -263,7 +271,7 @@ function UpdateAuthor(id: number, owner: string) {
     fetch(url, {
         method: 'get'
     }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((authorBooks :number[]) => {
+    ).then((authorBooks: number[]) => {
         authorBooks.forEach(bookId => {
             UpdateBook(bookId, owner);
         })

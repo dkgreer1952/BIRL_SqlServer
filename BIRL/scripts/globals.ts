@@ -9,8 +9,7 @@
 const
     broadcastChannel = 'DataChanged',
     configChannel = 'ConfigChanged',
-    jsontype = 'application/json',
-    DataOwnerCookie = 'BIRL_DataOwner'; //Must match the value AppSettings:DataOwnerCookie in appsettings.json
+    jsontype = 'application/json';
 
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 interface IdataItems {
@@ -197,4 +196,4 @@ function InitSort() {
     }
 }
 
-export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, DataOwnerCookie, parseBool, InitSort }
+export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }

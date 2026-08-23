@@ -60,7 +60,7 @@ public class BasePageModel : PageModel
     protected readonly AppSettings _settings;
     protected readonly IAuthorizationService _authorizationService;
     protected readonly ILogger _logger;
-    protected readonly string _cookieDataOwner;
+    public readonly string _cookieDataOwner;
     protected readonly IOptionsValues _options;
     protected const string ConfirmPage = "/ConfirmDatabaseOperation";
 

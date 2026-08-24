@@ -23,7 +23,7 @@ else {
 function getCookie(cname) {
 
     const cookies = document.cookie.split('; ');
-    let result;
+    let result = null;
 
     for (let cookie of cookies) {
         const [key, value] = cookie.split('=');

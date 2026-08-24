@@ -14,7 +14,7 @@
         function ActivateTooltips(): void
         function ActivatePopovers(): void
         function displayBusyIndicator(): void
-        function getCookie(cname: string): string
+        function getCookie(cname: string): string | null
     }
 
     const broadcastChannel: string;

@@ -113,12 +113,12 @@ class ConfigMessage {
         this.owner = owner;
     }
 }
-function rejectPromise(response: Response, url: string) {
+function rejectPromise(response: Response, url: string) : Promise<never> {
     // check if there was JSON
     const contentType = response.headers.get('Content-Type')
-    if (contentType && contentType.includes('application/json')) {
+    if (contentType && contentType.includes('json')) {
         // return a rejected Promise that includes the JSON
-        return response.json().then((json) => Promise.reject(json))
+        return response.json().then((json) => Promise.reject(`${url} failed with status code: ${response.status}\nmessage: ${json.detail}`))
     }
     // no JSON, return standard error
     return Promise.reject(`${url} failed with status code: ${response.status}`)

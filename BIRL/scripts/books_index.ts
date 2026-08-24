@@ -139,7 +139,9 @@ function Initialize() {
                         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
                         location.reload(); //with new filter
                     }
-                    //No need to catch and report errors, as saveFilter will have already reported them
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
                 })
         }
     }
@@ -211,16 +213,15 @@ else {
 }
 
 async function saveFilter(groupId: number, filterId: number) {
-    let result = new Response(null, { status: 500, statusText: "Filter not saved" });
     let dataOwner: string | null = null;
     let dataOwnerCookie = tblBooks.dataset.cookieName;
     if (dataOwnerCookie) {
         dataOwner = getCookie(dataOwnerCookie);
     }
-    if (!dataOwner) return result;
+    dataOwner ??= '*';
 
     const url = `/api/savefilter/${dataOwner}/${groupId}/${filterId}`
-    await fetch(url, {
+    return await fetch(url, {
         method: 'put'
     }).then((response) => {
         if (response.ok) {
@@ -229,15 +230,7 @@ async function saveFilter(groupId: number, filterId: number) {
         else {
             return rejectPromise(response, url);
         }
-    }
-    ).then((out) => {
-        result = out;
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
     });
-
-    return result;
 }
 
 function buildUrl(searchIn?: string): string {

@@ -672,6 +672,11 @@ apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsVa
 //Called from books_index.ts to save a newly selected filter
 apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] IOptionsValues options) =>
 {
+    if (OwnerId == "*")
+    {
+        return Results.Problem("OwnerId is missing", statusCode: 400);
+    }
+
     if (GroupId < 0 || FilterId < 0)
     {
         return Results.Problem("GroupId and FilterId must be >= 0", statusCode: 400);

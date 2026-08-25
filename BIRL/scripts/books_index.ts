@@ -102,9 +102,14 @@ function Initialize() {
         }
         else { //Clear confirmed
             saveFilter(0, 0)
-                .then(() => {
-                    bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
-                    location.reload();
+                .then((response) => {
+                    if (response.ok) {
+                        bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
+                        location.reload();
+                    }
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
                 });
         }
     }

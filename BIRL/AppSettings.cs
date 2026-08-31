@@ -24,6 +24,8 @@ public class BIRL_Google
 
     //https://console.cloud.google.com/apis/credentials?project=birl-220011
     public string APIKey { get; set; }
+    public int MaxRetries { get; set; }
+    public int RetryDelayMS { get; set; }
 }
 public class AppSettings
 {

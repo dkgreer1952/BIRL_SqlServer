@@ -214,7 +214,7 @@ function AssignAuthor(AuthorId: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
-        RemoveUnassignedAuthor(AuthorId);
+        ClearUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
@@ -260,6 +260,7 @@ function UnassignAuthor(id: number) {
     ).then((data) => {
         assignedAuthorsInput.value = data;
         ShowAssignedAuthors();
+        ClearUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
         bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
@@ -506,18 +507,6 @@ function RefreshGenres(action: string) {
     });
 }
 
-function RemoveUnassignedAuthor(id: number) {
-    const options = authorsSelect.options;
-    const theId = id.toString();
-
-    for (let i = 0; i < options.length; i++) {
-        if (options[i].value == theId) {
-            authorsSelect.remove(i);
-            break;
-        }
-    }
-}
-
 function LoadUnassignedAuthors() {
     const fragment = document.createDocumentFragment();
 
@@ -545,12 +534,23 @@ function LoadUnassignedAuthors() {
         })
 
         authorsSelect.appendChild(fragment); //Add all the options to the DOM at once
+
+        if (pattern.length > 1 && pattern[0] != '*') {
+            //Hide the default option if a pattern was entered, so the first matching author is selected by default
+            authorsSelect.options[0].style.display = 'none';
+        }
+
         authorsSelect.focus();
 
     }).catch((error) => {
         console.error(error)
         alert(error)
     });
+}
+
+function ClearUnassignedAuthors() {
+    authorsSelect.innerHTML = '';
+    authorsSelect.appendChild(new Option('---', '0'));
 }
 
 function RemoveUnassignedList(id: number) {

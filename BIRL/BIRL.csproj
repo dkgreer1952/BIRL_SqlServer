@@ -33,6 +33,8 @@
 		<DebugSymbols>false</DebugSymbols>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'" />
+
 	<ItemGroup>
 		<Content Remove="bundleconfig.json" />
 		<Content Remove="compilerconfig.json" />

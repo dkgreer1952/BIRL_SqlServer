@@ -1,14 +1,39 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise, getElementById, jsontype } from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
     accordion = document.getElementById('filtersAccordion')!,
     cookieName = document.querySelector<HTMLElement>(`[data-cookie-name]`)!.dataset.cookieName!,
-    dataOwner = getCookie(cookieName);
+    dataOwner = getCookie(cookieName),
+    addEditFilterModal = document.getElementById('addeditfiltermodal')!,
+    addeditFilterGroupModal = document.getElementById('addeditfiltergroupmodal')!,
+    deleteFilterModal = document.getElementById('deletefiltermodal')!,
+    filterOrder = getElementById<HTMLInputElement>('filterorder')!,
+    filterDescription = getElementById<HTMLInputElement>('filterdescription')!,
+    filterQuery = getElementById<HTMLTextAreaElement>('filterquery')!,
+    groupName = getElementById<HTMLInputElement>('groupname')!,
+    groupOrder = getElementById<HTMLInputElement>('grouporder')!,
+    addeditFilterModalTitle = getElementById<HTMLElement>('addeditfiltermodaltitle')!,
+    addeditFilterGroupModalTitle = getElementById<HTMLElement>('addeditfiltergroupmodaltitle')!,
+    groupSelect = getElementById<HTMLSelectElement>('selectfiltergroup')!,
+    saveFilterButton = getElementById<HTMLButtonElement>('savefilter')!,
+    deleteFilterButton = getElementById<HTMLButtonElement>('deleteFilter')!,
+    saveGroupButton = getElementById<HTMLButtonElement>('savefiltergroup')!
+    ;
 
 let showGroup = parseBool(document.querySelector<HTMLElement>(`[data-show-filter-group]`)!.dataset.showFilterGroup!);
 let openGroup: any;
+
+interface FilterGroup {
+    createDate: string,
+    filters: Date,
+    groupId: number,
+    groupName: string,
+    modDate: Date,
+    ownerId: string,
+    sortOrder: number,
+}
 
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
@@ -35,24 +60,283 @@ bcConfigChanged.onmessage = (messageEvent) => {
     };
 };
 
-const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
-submitBtns.forEach(btn => btn.onclick = notLeaving)
+getElementById<HTMLButtonElement>('addgroup')!.onclick = () => {
+    getElementById<HTMLInputElement>('editgroupid')!.value = '';
+    const groupOrderRow = groupOrder.closest('tr')!;
+    groupOrderRow.style.display = 'table-row';
+
+    groupName.value = '';
+    groupOrder.value = '';
+
+    addeditFilterGroupModalTitle.textContent = 'Add Group';
+    GetModal(addeditFilterGroupModal).show();
+    groupName.focus();
+}
 
 //Use event delegation to copy any filter query with a single listener and handler
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-accordion.onchange = () => setDirty();
-
 accordion.onclick = (evt) => {
-    const btn = (evt.target as HTMLElement).closest(`button[data-group]`)
+    const btn = (evt.target as HTMLElement).closest('button:not(*.accordion-button)') as HTMLButtonElement;
+
     if (btn != null) {
-        const query = btn.parentElement!.previousElementSibling!.firstElementChild as HTMLTextAreaElement
 
-        if (query != null) {
-            navigator.clipboard.writeText(query.value)
+        if (btn.dataset.editGroup) {
 
-            GetToast(document.getElementById('clipboardToast')).show();
+
+            getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.editGroup!;
+            groupName.value = btn.dataset.groupName!;
+            groupOrder.value = btn.dataset.groupOrder!;
+
+            const groupOrderRow = groupOrder.closest('tr')!;
+            groupOrderRow.style.display = btn.dataset.groupOrder == "1" ? 'none' : 'table-row';
+
+            addeditFilterGroupModalTitle.textContent = 'Edit Group';
+
+            GetModal(addeditFilterGroupModal).show();
+            groupName.focus();
         }
+        else if (btn.dataset.editFilter) {
+
+            getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.group!;
+            getElementById<HTMLInputElement>('editfilterid')!.value = btn.dataset.editFilter!;
+            getElementById<HTMLInputElement>('newgroupid')!.value = '';
+
+            const row = btn.closest('tr')!;
+
+            filterOrder.value = row.cells[0].textContent;
+            filterDescription.value = row.cells[1].textContent;
+            filterQuery.value = row.cells[2].textContent;
+
+            addeditFilterModalTitle.textContent = 'Edit Filter';
+
+            populateGroupsSelect()
+                .then(() => {
+                    groupSelect.value = btn.dataset.group!;
+                })
+                .catch((error) => {
+                    console.error(error)
+                    alert(error)
+                });
+
+            GetModal(addEditFilterModal).show();
+            filterOrder.focus();
+        }
+        else if (btn.dataset.addFilter) {
+
+            getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.group!;
+            getElementById<HTMLInputElement>('editfilterid')!.value = '';
+
+            filterOrder.value = '';
+            filterDescription.value = '';
+            filterQuery.value = '';
+
+            addeditFilterModalTitle.textContent = 'Add Filter';
+
+            populateGroupsSelect()
+                .then(() => {
+                    groupSelect.value = btn.dataset.group!;
+                })
+                .catch((error) => {
+                    console.error(error)
+                    alert(error)
+                });
+
+            GetModal(addEditFilterModal).show();
+            filterOrder.focus();
+        }
+        else if (btn.dataset.deleteFilter) {
+
+            getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.group!;
+            getElementById<HTMLInputElement>('editfilterid')!.value = btn.dataset.deleteFilter!;
+            getElementById<HTMLSpanElement>('deletefilterdescription')!.textContent = btn.closest('tr')!.cells[1].textContent;
+
+            GetModal(deleteFilterModal).show();
+        }
+        else if (btn.dataset.clipboard) {
+
+            const queryCell = btn.parentElement!.previousElementSibling! as HTMLTableCellElement;
+
+            if (queryCell != null) {
+                navigator.clipboard.writeText(queryCell.textContent)
+
+                GetToast(document.getElementById('clipboardToast')!).show();
+            }
+        }
+    }
+}
+
+groupSelect.onchange = () => {
+    getElementById<HTMLInputElement>('newgroupid')!.value = groupSelect.value;
+}
+
+saveFilterButton.onclick = () => {
+    //Gather required data
+    const groupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
+    const filterId = +getElementById<HTMLInputElement>('editfilterid')!.value;
+    const newGroupId = +getElementById<HTMLInputElement>('newgroupid')!.value;
+
+    const order = +filterOrder.value;
+    const description = filterDescription.value;
+    const query = filterQuery.value;
+
+    saveFilter(groupId, filterId, order, description, query, newGroupId)
+        .then((_) => {
+            if (newGroupId == 0) {
+                redrawGroupFilters(groupId);
+            }
+            else {
+                location.reload(); //If the filter was moved to a different group, reload the page to show it in the new group
+            }
+        })
+        .then((_) => setCurrentBookFilter())
+        .catch((error) => {
+            console.error(error)
+            alert(error)
+        });
+
+    GetModal(addEditFilterModal).hide();
+}
+
+deleteFilterButton.onclick = () => {
+    //Gather required data
+    const groupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
+    const filterId = +getElementById<HTMLInputElement>('editfilterid')!.value;
+
+    deleteFilter(groupId, filterId)
+        .then((_) => redrawGroupFilters(groupId))
+        .catch((error) => {
+            console.error(error)
+            alert(error)
+        });
+
+    GetModal(deleteFilterModal).hide();
+}
+
+saveGroupButton.onclick = () => {
+    //Gather required data
+    const groupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
+    saveFilterGroup(groupId, groupName.value, +groupOrder.value)
+        .then((_) => location.reload())
+        .catch((error) => {
+            console.error(error)
+            alert(error)
+        });
+}
+
+async function populateGroupsSelect() {
+    const url = `/api/config/getgroups/${dataOwner}`;
+
+    groupSelect.innerHTML = ''; //Clear any existing options
+
+    const fragment = document.createDocumentFragment();
+
+    await fetch(url, {
+        method: 'get'
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((json) => {
+        const groups = json as FilterGroup[];
+
+        groups.forEach((group) => {
+            fragment.appendChild(new Option(group.groupName, group.groupId.toString()));
+        })
+
+        groupSelect.appendChild(fragment);
+        return Promise.resolve();
+    });
+}
+
+async function saveFilter(groupId: number, filterId: number, order: number, description: string, query: string, newGroup: number) {
+    //Call server code to save filter.
+
+    const url = `/api/config/savefilter/${dataOwner}/${groupId}/${filterId}/${newGroup}`
+    return await fetch(url, {
+        method: 'put',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            order: order,
+            description: description,
+            query: query
+        })
+    }).then((response) => {
+        if (response.ok) {
+            bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters)); //Notify other pages that the filter list has changed
+            return Promise.resolve();
+        }
+        else {
+            return rejectPromise(response, url);
+        }
+    });
+}
+
+async function deleteFilter(groupId: number, filterId: number) {
+    //Call server code to delete filter.
+    const url = `/api/config/deletefilter/${dataOwner}/${groupId}/${filterId}`
+    return await fetch(url, {
+        method: 'delete',
+    }).then((response) => {
+        if (response.ok) {
+            return Promise.resolve();
+        }
+        else {
+            return rejectPromise(response, url);
+        }
+    });
+}
+
+async function saveFilterGroup(groupId: number, name: string, order: number) {
+    //Call server code to save filter group.
+
+    const url = `/api/config/savefiltergroup/${dataOwner}/${groupId}`
+    return await fetch(url, {
+        method: 'put',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            order: order,
+            groupname: name
+        })
+    }).then((response) => {
+        if (response.ok) {
+            return Promise.resolve();
+        }
+        else {
+            return rejectPromise(response, url);
+        }
+    });
+}
+
+async function redrawGroupFilters(groupId: number) {
+    //Get the parent div for this group
+
+    const div = getElementById(`collapse${groupId}`) as HTMLDivElement;
+
+    if (div != null) {
+        //Locate the tbody for this group's filters
+        const tbody = div.querySelector('tbody') as HTMLTableSectionElement;
+
+        if (tbody != null) {
+            //Call the server to generate the HTML for this group's filters, and replace the tbody with the new HTML
+            return await fetch(`?handler=GroupFilters&ownerId=${dataOwner}&groupId=${groupId}`, {
+                method: 'get'
+            }).then((response) => {
+                if (response.ok) {
+                    return response.text();
+                }
+                else {
+                    return Promise.reject(new Error(`Failed to fetch filter list for group ${groupId}`));
+                }
+            }).then((html) => {
+                tbody.innerHTML = html;
+                return Promise.resolve();
+            });
+        }
+    }
+    else {
+        return Promise.reject(new Error(`Could not locate screen element for group ${groupId}`));
     }
 }
 
@@ -71,47 +355,47 @@ function setCurrentBookFilter() {
     fetch(url, {
         method: 'get'
     }).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
-    .then((filter) => {
+        .then((filter) => {
 
-        //Make everything visible
-        let invisibles = document.querySelectorAll('*.invisible');
-        invisibles.forEach(el => {
-            el.classList.remove('invisible')
-        })
+            //Make everything visible
+            let invisibles = document.querySelectorAll('*.invisible');
+            invisibles.forEach(el => {
+                el.classList.remove('invisible')
+            })
 
-        //Clear the original filter row indicator
-        document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
+            //Clear the original filter row indicator
+            document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
 
-        if (filter) {
-            //There's a filter
-            const collapseEl = document.getElementById(`collapse${filter.groupId}`)!;
-            if (showGroup) {
-                const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
-                if (collapseObj != openGroup) {
-                    openGroup?.hide(); //Collapse any previously opened group
-                    openGroup = collapseObj;
+            if (filter) {
+                //There's a filter
+                const collapseEl = document.getElementById(`collapse${filter.groupId}`)!;
+                if (showGroup) {
+                    const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
+                    if (collapseObj != openGroup) {
+                        openGroup?.hide(); //Collapse any previously opened group
+                        openGroup = collapseObj;
+                    }
+                    collapseObj.show();  //Expand the accordion for this group
                 }
-                collapseObj.show();  //Expand the accordion for this group
+
+                //Prevent parent group deletion
+                collapseEl.querySelector('a')?.classList.add('invisible');
+
+                //locate the filter row
+                const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);
+
+                if (filterRow != null) {
+                    //Disappear the filter's select element and delete button
+                    filterRow.querySelectorAll(`select,button.btn-trash`).forEach(el => el.classList.add('invisible'));
+
+                    //Set the indicator on this row
+                    filterRow.classList.add('currentrow');
+                }
             }
-
-            //Prevent parent group deletion
-            collapseEl.querySelector('a')?.classList.add('invisible');
-
-            //locate the filter row
-            const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);
-
-            if (filterRow != null) {
-                //Disappear the filter's select element and delete button
-                filterRow.querySelectorAll(`select,button.btn-trash`).forEach(el => el.classList.add('invisible'));
-
-                //Set the indicator on this row
-                filterRow.classList.add('currentrow');
-            }
-        }
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
 }
 
 function Initialize() {
@@ -135,5 +419,3 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
-window.onbeforeunload = BeforeWeGo

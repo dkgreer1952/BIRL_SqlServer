@@ -21,30 +21,29 @@
 
             td, th {
                 &:nth-child(1) {
-                    width: 5em;
+                    width: 4em;
                 }
 
                 &:nth-child(2) {
-                    width: 4em;
-                }
-
-                &:nth-child(3) {
                     width: 25%;
                 }
 
-                &:nth-child(4) {
-                    width: 50%;
+                &:nth-child(3) {
+                    width: 60%;
+                    white-space: pre;
                 }
 
-                &:nth-child(5) {
-                    width: 4em;
+                &:nth-child(4) {
+                    min-width: 5em;
+                    text-align: right
                 }
             }
 
-                th:nth-child(1), th:nth-child(2), th:nth-child(3) {
-                    overflow: hidden;
-                }
+            th, td {
+                overflow: hidden;
+            }
         }
+
 
         .currentrow {
             border: solid 3px var(--bs-focus-ring-color);
@@ -59,196 +58,229 @@
     <svg id="copyclipboard" fill=var(--bs-body-color)>
         <use href="/lib/fonts/sprites/regular.svg#copy"></use>
     </svg>
+    <svg id="editfilter" fill=var(--bs-primary)>
+        <use href="/lib/fonts/sprites/solid.svg#pencil"></use>
+    </svg>
 </div>
-@if (Model.IsSaved)
-{
-    <div id="IsPostBack"></div>
-}
 <div>
-    <form method="post">
-        <button hidden disabled type=submit>Disable Enter to submit</button>
-        <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
-        <input hidden type="checkbox" asp-for="IsSaved" tabindex="-1" aria-hidden="true" />
-        <div class="fixed-headers">
-            <partial name="_BasePagePartial" />
-            <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
-            <div class="float-start">
-                <button type="submit" id="btnConfigSave" asp-page-handler="Save" class="btn btn-primary btn-sm btn-save rounded">Save</button>
-                <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddGroup" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
-            </div>
-            @if (User.IsInRole(Constants.AdministratorsRole))
-            {
-                <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
-            }
+    <div class="fixed-headers">
+        <partial name="_BasePagePartial" />
+        <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
+        <div class="float-start">
+            <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Close</button>
+            <button type="button" id="addgroup" class="btn btn-sm btn-outline-primary rounded my-1" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
         </div>
-        <div style="top:2rem; position:relative; margin:10px;" data-show-filter-group="@Model.chkShowFilterGroup" data-cookie-name="@Model._cookieDataOwner">
-            <input type="hidden" asp-for="@Model.nextGroupId" />
-            @{
-                var dGroup = new Dictionary<string, string>
+        @if (User.IsInRole(Constants.AdministratorsRole))
+        {
+            <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
+        }
+    </div>
+    <div style="top:2rem; position:relative; margin:10px;" data-show-filter-group="@Model.chkShowFilterGroup" data-cookie-name="@Model._cookieDataOwner">
+        <input type="hidden" id="editgroupid" />
+        <input type="hidden" id="newgroupid" />
+        <input type="hidden" id="editfilterid" />
+        @{
+            var dGroup = new Dictionary<string, string>
                         {
                         {"OwnerId", Model.ConfigOwner},
                         {"GroupId", "0"}
                         };
-                <div class="accordion" id="filtersAccordion">
-                    @for (int g = 0; g < Model.Groups.Count; g++)
+            <div class="accordion" id="filtersAccordion">
+                @for (int g = 0; g < Model.Groups.Count; g++)
+                {
+                    string idHeading = "heading" + @Model.Groups[g].GroupId.ToString();
+                    string idCollapse = "collapse" + @Model.Groups[g].GroupId.ToString();
+                    string collapseTarget = "#" + idCollapse;
+                    dGroup["GroupId"] = Model.Groups[g].GroupId.ToString();
+                    string buttonClass = "collapsed";
+                    string divClass = "collapse";
+                    if (string.IsNullOrEmpty(Model.Groups[g].GroupName)
+                    || (@Model.Groups[g]?.Filters.Count > 0 &&
+                    (
+                    string.IsNullOrEmpty(@Model.Groups[g]?.Filters.FirstOrDefault()?.Description)
+                    || string.IsNullOrEmpty(@Model.Groups[g]?.Filters.FirstOrDefault()?.Query))))
                     {
-                        string idHeading = "heading" + @Model.Groups[g].GroupId.ToString();
-                        string idCollapse = "collapse" + @Model.Groups[g].GroupId.ToString();
-                        string collapseTarget = "#" + idCollapse;
-                        dGroup["GroupId"] = Model.Groups[g].GroupId.ToString();
-                        string buttonClass = "collapsed";
-                        string divClass = "collapse";
-                        if (string.IsNullOrEmpty(Model.Groups[g].GroupName)
-                        || (@Model.Groups[g]?.LstFilterEx?.Count > 0 &&
-                        (
-                        string.IsNullOrEmpty(@Model.Groups[g]?.LstFilterEx[0]?.Description)
-                        || string.IsNullOrEmpty(@Model.Groups[g]?.LstFilterEx[0]?.Query))))
-                        {
-                            buttonClass = "";
-                            divClass = "show";
-                        }
+                        buttonClass = "";
+                        divClass = "show";
+                    }
 
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id=@idHeading>
-                                <button class="accordion-button @buttonClass" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
-                                    <span style="white-space:nowrap;">@Model.Groups[g].GroupName</span>
-                                </button>
-                            </h2>
-                            <div id=@idCollapse class="accordion-collapse @divClass" aria-labelledby=@idHeading>
-                                <div class="accordion-body">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id=@idHeading>
+                            <button class="accordion-button @buttonClass" type="button" data-bs-toggle="collapse" data-bs-target=@collapseTarget aria-expanded="false" aria-controls=@idCollapse>
+                                <span style="white-space:nowrap;">@Model.Groups[g].GroupName</span>
+                            </button>
+                        </h2>
+                        <div id=@idCollapse class="accordion-collapse @divClass" aria-labelledby=@idHeading>
+                            <div class="accordion-body">
+                                @if (Model.Groups[g].GroupId == 1)
+                                {
+                                    // <input type="hidden" asp-for="@Model.Groups[g].SortOrder">
+                                }
+                                <div>
+
                                     @if (Model.Groups[g].GroupId == 1)
                                     {
-                                        <input type="hidden" asp-for="@Model.Groups[g].SortOrder">
-                                        }
-                                        <div>
-                                            <input type="hidden" asp-for="@Model.Groups[g].GroupId">
-                                                <input type="hidden" asp-for="@Model.Groups[g].OwnerId">
-                                                    <input type="hidden" asp-for="@Model.Groups[g].CreateDate" />
-                                                    <input type="hidden" asp-for="@Model.Groups[g].ModDate" />
-                                                    <input type="hidden" asp-for="@Model.Groups[g].NextFilterId">
-                                                        @if (Model.Groups[g].GroupId == 1)
-                                                        {
-                                                            <div class="float-end">
-                                                                <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId title="Add Filter"><i class="fa-solid fa-filter"></i></button>
-                                                            </div>
-                                                            <div class="input-group input-group-sm flex-nowrap align-items-center w-50 mb-2">
-                                                                <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
-                                                                <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
-                                                                    <span asp-validation-for="@Model.Groups[g].GroupName"></span>
-                                                                </div>
-
-                                                            }
-                                        else
-                                                            {
-                                                                <div class="float-end">
-                                                                    <button type="submit" class="btn btn-sm btn-outline-primary rounded my-1" asp-page-handler="AddFilter" asp-route-ToGroup=@Model.Groups[g].GroupId title="Add Filter"><i class="fa-solid fa-filter"></i></button>
-                                                                    <a asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon btn-trash"><use href="#trash"></use></svg></a>
-                                                                </div>
-                                                                <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
-                                                                    <label asp-for="@Model.Groups[g].SortOrder">@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</label>
-                                                                    <input asp-for="@Model.Groups[g].SortOrder" min="1" class="form-control rounded nospinner" style="flex:0 60px;">
-                                                                        <span asp-validation-for="@Model.Groups[g].SortOrder"></span>
-                                                                        <label asp-for="@Model.Groups[g].GroupName">@Html.DisplayNameFor(m => m.Groups[g].GroupName)</label>
-                                                                        <input asp-for="@Model.Groups[g].GroupName" class="form-control rounded" style="flex:0 200px;">
-                                                                            <span asp-validation-for="@Model.Groups[g].GroupName"></span>
-                                                                        </div>
-                                                                    }
-                                                                </div>
-                                                                <div>
-                                                                    <table class="filters mb-2">
-                                                                        <tr>
-                                                                            <th>Group</th>
-                                                                            <th>@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</th>
-                                                                            <th>Description</th>
-                                                                            <th>Query</th>
-                                                                            <th></th>
-                                                                        </tr>
-                                                                        @{
-                                                                            var dFilter = new Dictionary<string, string>
-                                                                        {
-                                                                        {"GroupId", Model.Groups[g].GroupId.ToString()},
-                                                                        {"FilterId", "0"}
-                                                                        };
-                                                                            for (int f = 0; f < (Model.Groups[g].LstFilterEx?.Count ?? 0); f++)
-                                                                            {
-                                                                                string rowId = $"filterRowId_{Model.Groups[g].GroupId}_{Model.Groups[g].LstFilterEx[f].FilterId}";
-                                                                                string sortLabel = $"Group {g} Filter {f} Sort Order";
-                                                                                string descLabel = $"Group {g} Filter {f} Description";
-                                                                                string qryLabel = $"Group {g} Filter {f} Query";
-                                                                                string selectLabel = $"Group {g} Filter {f} Select";
-
-                                                                                dFilter["FilterId"] = Model.Groups[g].LstFilterEx[f].FilterId.ToString();
-                                                                                <tr id="@rowId" style="vertical-align:top">
-                                                                                    <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].OwnerId">
-                                                                                        <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].FilterId">
-                                                                                            <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].ModDate" />
-                                                                                            <input type="hidden" asp-for="@Model.Groups[g].LstFilterEx[f].CreateDate" />
-                                                                                            <td><select asp-for="@Model.Groups[g].LstFilterEx[f].GroupId" asp-items="@Model.Groups[g].LstFilterEx[f].GroupSelect" aria-label="@selectLabel" class="form-select form-select-sm"></select></td>
-                                                                                            <td>
-                                                                                                <input asp-for="@Model.Groups[g].LstFilterEx[f].SortOrder" aria-label="@sortLabel" min="1" class="form-control form-control-sm rounded nospinner">
-                                                                                                    <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].SortOrder"></span>
-                                                                                                </td>
-                                                                                                <td>
-                                                                                                    @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Description))
-                                                                                                    {
-                                                                                                        <input autofocus asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" aria-label="@descLabel" class="form-control form-control-sm rounded" />
-                                                                                                    }
-                                                                                                    else
-                                                                                                    {
-                                                                                                        <input asp-for="@Model.Groups[g].LstFilterEx[f].Description" aria-label="@descLabel" class="form-control form-control-sm rounded" />
-                                                                                                    }
-                                                                                                    <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Description"></span>
-                                                                                                </td>
-                                                                                                <td>
-                                                                                                    @if (string.IsNullOrEmpty(@Model.Groups[g].LstFilterEx[f].Query))
-                                                                                                    {
-                                                                                                        <textarea autofocus asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
-                                                                                                    }
-                                                                                                    else
-                                                                                                    {
-                                                                                                        <textarea asp-for="@Model.Groups[g].LstFilterEx[f].Query" aria-label="@qryLabel" spellcheck="false" class="form-control form-control-sm rounded"></textarea>
-                                                                                                    }
-                                                                                                    <span asp-validation-for="@Model.Groups[g].LstFilterEx[f].Query"></span>
-                                                                                                </td>
-                                                                                                <td class="align-middle">
-                                                                                                    <button type="submit" class="btn-trash ms-1" asp-page-handler="DeleteFilter" asp-all-route-data="dFilter" title="Delete Filter"><svg class="icon"><use href="#trash"></use></svg></button>
-                                                                                                    <button type="button" class="border-0 bg-transparent" data-group="@g" data-filter="@f" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        }
-                                                                                    }
-                                                                                </table>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            }
-                                                        </div>
-                                                    }
-                                                </div>
-                                            </form>
+                                        <div class="float-end">
+                                            <button type="button" class="btn btn-sm btn-outline-primary rounded my-1" data-group="1" data-add-filter="true" title="Add filter to this group"><i class="fa-solid fa-filter"></i></button>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" data-edit-group="1" data-group-name="@Model.Groups[g].GroupName" data-group-order="@Model.Groups[g].SortOrder" title="Edit Group"><i class="fa-solid fa-pencil"></i></button>
                                         </div>
-                                        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-                                            <div id="clipboardToast" class="toast align-items-center text-bg-info border-0" data-bs-delay="3000" role="alert" aria-live="assertive" aria-atomic="true">
-                                                <div class="d-flex">
-                                                    <div class="toast-body">
-                                                        Copied to clipboard
-                                                    </div>
-                                                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                                                </div>
-                                            </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="float-end">
+                                            <button type="button" class="btn btn-sm btn-outline-primary rounded my-1" data-group="@Model.Groups[g].GroupId" data-add-filter="true" title="Add filter to this group"><i class="fa-solid fa-filter"></i></button>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" data-edit-group="@Model.Groups[g].GroupId" data-group-name="@Model.Groups[g].GroupName" data-group-order="@Model.Groups[g].SortOrder" title="Edit Group"><i class="fa-solid fa-pencil"></i></button>
+                                            <a asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon btn-trash"><use href="#trash"></use></svg></a>
                                         </div>
+                                        <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
+                                            <span>Group Order: @Model.Groups[g].SortOrder</span>
+                                        </div>
+                                    }
+                                </div>
+                                <div>
+                                    <table class="table table-sm table-striped filters mb-2">
+                                        <thead>
+                                            <tr>
+                                                <th>@Html.DisplayNameFor(m => m.Groups[g].SortOrder)</th>
+                                                <th>Description</th>
+                                                <th>Query</th>
+                                                <th class="hide-sm"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <partial name="_GroupFiltersPartial" model="@Model.Groups[g].Filters" />
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
 
-                                        @section Scripts {
-                                            <environment include="Development">
-                                                <script type="module" src="~/js/filters.js"></script>
-                                                <script src="~/js/cancel.js"></script>
-                                            </environment>
-                                            <environment exclude="Development">
-                                                <script type="module" src="~/js/filters.min.js" asp-append-version="true"></script>
-                                                <script src="~/js/cancel.min.js"></script>
-                                            </environment>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="clipboardToast" class="toast align-items-center text-bg-info border-0" data-bs-delay="3000" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Copied to clipboard
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
 
-                                            <partial name="_ValidationScriptsPartial" />
-                                        }
+<div class="modal" id="addeditfiltergroupmodal" tabindex="-1" aria-labelledby="Add Filter Group" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addeditfiltergroupmodaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="w-100 mx-auto">
+                    <tr>
+                        <td class="text-end">
+                            <label for="groupname" class="d-inline me-1">Group Name</label>
+                        </td>
+                        <td>
+                            <input id="groupname" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 20em;" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label for="grouporder" class="d-inline me-1">Group Order</label>
+                        </td>
+                        <td>
+                            <input id="grouporder" min="2" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="savefiltergroup" class="btn btn-primary btn-save" tabindex="3">Save</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="4">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="addeditfiltermodal" tabindex="-1" aria-labelledby="Add Filter" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addeditfiltermodaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="w-100 mx-auto">
+                    <tr>
+                        <td class="text-end">
+                            <label for="selectfiltergroup" class="d-inline me-1">Group</label>
+                        </td>
+                        <td><select id="selectfiltergroup" class="form-select form-select-sm" style="width: 20em;"></select></td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label for="filterorder" class="d-inline me-1">Filter Order</label>
+                        </td>
+                        <td>
+                            <input id="filterorder" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label for="filterdescription" class="d-inline me-1">Description</label>
+                        </td>
+                        <td>
+                            <input id="filterdescription" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 30em;" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label for="filterquery" class="d-inline me-1">Query</label>
+                        </td>
+                        <td>
+                            <textarea id="filterquery" min="1" tabindex="3" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 85%; height: 75px;"></textarea>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="savefilter" class="btn btn-primary btn-save" tabindex="4">Save</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="5">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="deletefiltermodal" tabindex="-1" aria-labelledby="Delete Filter" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="deletefiltermodaltitle">Confirm Delete Filter</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Delete filter: <span id="deletefilterdescription" class="fw-bold"></span>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="deleteFilter" class="btn btn-danger btn-delete" tabindex="-1">Delete</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="-1">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <environment include="Development">
+        <script type="module" src="~/js/filters.js"></script>
+        <script src="~/js/cancel.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script type="module" src="~/js/filters.min.js" asp-append-version="true"></script>
+        <script src="~/js/cancel.min.js"></script>
+    </environment>
+}

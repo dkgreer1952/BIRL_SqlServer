@@ -18,9 +18,7 @@ using System.IO.Compression;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
 using System.Globalization;
-using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -183,6 +181,7 @@ var bookGrp = apiGrp.MapGroup("/books");
 var authorGrp = apiGrp.MapGroup("/authors");
 var listGrp = apiGrp.MapGroup("/lists");
 var genreGrp = apiGrp.MapGroup("/genres");
+var configGrp = apiGrp.MapGroup("/config");
 
 //Note: The [From*] attributes below may be omitted.  The Razor framework will search for the sources.
 //Adding the attributes explicitly improves efficiency.
@@ -266,7 +265,8 @@ bookGrp.MapPut("/addauthor/{id:min(1)}/{DataOwner}", (int id, string DataOwner, 
     {
         AssignedAuthors.Add(new(theAuthor));
 
-        AssignedAuthors.Sort((a, b) => {
+        AssignedAuthors.Sort((a, b) => 
+        {
             var ret = String.Compare(a.Role, b.Role);
             if (ret == 0) ret = a.Name.CompareTo(b.Name);
             return ret;
@@ -302,7 +302,8 @@ bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [F
         }
     }
 
-    AssignedAuthors.Sort((a, b) => {
+    AssignedAuthors.Sort((a, b) => 
+    {
         var ret = String.Compare(a.Role, b.Role);
         if (ret == 0) ret = a.Name.CompareTo(b.Name);
         return ret;
@@ -567,7 +568,7 @@ listGrp.MapPut("/updateqtys/{ListId:min(1)}/{OwnerId}/{Rank:int}/{Qty:int?}", (i
     }
     catch (Exception ex)
     {
-        return Results.InternalServerError(ex.Message);
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
     }
 
     return Results.Ok(Qtys);
@@ -594,7 +595,7 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
     }
     catch (Exception ex)
     {
-        return Results.InternalServerError(ex.Message);
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
     }
 
     return Results.Ok(Qtys);
@@ -670,7 +671,7 @@ apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsVa
 });
 
 //Called from books_index.ts to save a newly selected filter
-apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] IOptionsValues options) =>
+apiGrp.MapPut("/selectfilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] IOptionsValues options) =>
 {
     if (OwnerId == "*")
     {
@@ -690,7 +691,7 @@ apiGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string Owne
     }
     catch (Exception ex)
     {
-        return Results.InternalServerError(ex.Message);
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
     }
 
     return Results.NoContent();
@@ -706,11 +707,190 @@ apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (strin
     }
     catch (Exception ex)
     {
-        return Results.InternalServerError(ex.Message);
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
     }
 
     return Results.NoContent();
 });
+//Called from filters.ts to save a filter
+configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:int}", (string OwnerId, int GroupId, int FilterId, int NewGroup, [FromBody] FilterUpdate filterUpdate, [FromServices] BIRLContext context) =>
+{
+    Filters filter = null;
+
+    if (OwnerId == "*")
+    {
+        return Results.Problem("OwnerId is missing", statusCode: 400);
+    }
+
+    try
+    {
+        // Implementation for saving filter
+        filter = context.Filters.FirstOrDefault(f => f.OwnerId == OwnerId && f.GroupId == GroupId && f.FilterId == FilterId);
+        if (filter != null)
+        {
+            if (NewGroup > 0)
+            {
+                //Perform a delete and insert to move the filter to a new group
+                context.Filters.Remove(filter);
+
+                var theFilters = context.Filters.Where(f => f.OwnerId == OwnerId && f.GroupId == NewGroup);
+                var newId = theFilters.Any() ? theFilters.Max(f => f.FilterId) + 1 : 1;
+
+                // Create new filter
+                filter = new Filters
+                {
+                    FilterId = newId,
+                    OwnerId = OwnerId,
+                    GroupId = NewGroup,
+                    SortOrder = filterUpdate.Order,
+                    Description = filterUpdate.Description,
+                    Query = filterUpdate.Query
+                };
+
+                context.Filters.Add(filter);
+                context.SaveChanges();
+            }
+            else
+            {
+                //Update existing filter
+                filter.SortOrder = filterUpdate.Order;
+                filter.Description = filterUpdate.Description;
+                filter.Query = filterUpdate.Query;
+                filter.ModDate = DateTime.Now;
+
+                context.SaveChanges();
+            }
+        }
+        else
+        {
+            var theFilters = context.Filters.Where(f => f.OwnerId == OwnerId && f.GroupId == GroupId);
+            var newId = theFilters.Any() ? theFilters.Max(f => f.FilterId) + 1 : 1;
+            // Create new filter
+            filter = new Filters
+            {
+                FilterId = newId,
+                OwnerId = OwnerId,
+                GroupId = GroupId,
+                SortOrder = filterUpdate.Order,
+                Description = filterUpdate.Description,
+                Query = filterUpdate.Query
+            };
+            context.Filters.Add(filter);
+            context.SaveChanges();
+        }
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}", statusCode: 500);
+    }
+
+    return Results.NoContent();
+});
+
+//Called from filters.ts to delete a filter
+configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] BIRLContext context) =>
+{
+    if (OwnerId == "*")
+    {
+        return Results.Problem("OwnerId is missing", statusCode: 400);
+    }
+    try
+    {
+        var filter = context.Filters.FirstOrDefault(f => f.OwnerId == OwnerId && f.GroupId == GroupId && f.FilterId == FilterId);
+        if (filter != null)
+        {
+            context.Filters.Remove(filter);
+            context.SaveChanges();
+        }
+        else
+        {
+            return Results.NotFound("Filter not found");
+        }
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
+    }
+    return Results.NoContent();
+});
+
+configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, int GroupId, [FromBody] FilterGroupUpdate groupUpdate, [FromServices] BIRLContext context) =>
+{
+    if (OwnerId == "*")
+    {
+        return Results.Problem("OwnerId is missing", statusCode: 400);
+    }
+    try
+    {
+        var group = context.FilterGroups.FirstOrDefault(g => g.OwnerId == OwnerId && g.GroupId == GroupId);
+        if (group != null)
+        {
+            // Update existing group
+
+            if (GroupId == 1)
+            {
+                group.GroupName = groupUpdate.GroupName;
+                group.ModDate = DateTime.Now;
+            }
+            else if (groupUpdate.Order > 1)
+            {
+                group.SortOrder = groupUpdate.Order;
+                group.GroupName = groupUpdate.GroupName;
+                group.ModDate = DateTime.Now;
+            }
+            else
+            {
+                return Results.Problem("Order must be greater than 1", statusCode: 400);
+            }
+
+            context.SaveChanges();
+        }
+        else if (groupUpdate.Order > 1)
+        {
+            var theGroups = context.FilterGroups.Where(g => g.OwnerId == OwnerId);
+            var newGroupId = theGroups.Any() ? theGroups.Max(g => g.GroupId) + 1 : 1;
+            // Create new group
+
+            group = new FilterGroups
+            {
+                GroupId = newGroupId,
+                OwnerId = OwnerId,
+                SortOrder = groupUpdate.Order,
+                GroupName = groupUpdate.GroupName
+            };
+
+            context.FilterGroups.Add(group);
+            context.SaveChanges();
+        }
+        else
+        {
+            return Results.Problem("Order must be greater than 1", statusCode: 400);
+        }
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
+    }
+    return Results.NoContent();
+});
+
+configGrp.MapGet("/getgroups/{OwnerId}", (string OwnerId, [FromServices] BIRLContext context) =>
+{
+    if (OwnerId == "*")
+    {
+        return Results.Problem("OwnerId is missing", statusCode: 400);
+    }
+    try
+    {
+        var groups = context.FilterGroups.AsNoTracking().OrderBy(g => g.SortOrder).ThenBy(g => g.GroupName).Where(g => g.OwnerId == OwnerId).ToArray();
+        return Results.Ok(groups);
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
+    }
+});
+
 #endregion
 
 //app.MapStaticAssets();

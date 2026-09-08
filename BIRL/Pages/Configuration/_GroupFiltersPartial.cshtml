@@ -1,0 +1,19 @@
+﻿@model ICollection<Filters>
+@if (Model != null)
+{
+    foreach (var filter in Model)
+    {
+        string rowId = $"filterRowId_{@filter.GroupId}_{@filter.FilterId}";
+
+        <tr id="@rowId" style="vertical-align:top">
+            <td>@filter.SortOrder</td>
+            <td>@filter.Description</td>
+            <td>@filter.Query</td>
+            <td class="hide-sm">
+                <button type="button" class="btn-trash ms-1" data-group="@filter.GroupId" data-delete-filter="@filter.FilterId" title="Delete Filter"><svg class="icon"><use href="#trash"></use></svg></button>
+                <button type="button" class="border-0 bg-transparent" data-clipboard="true" title="Copy to clipboard"><svg class="icon"><use href="#copyclipboard"></use></svg></button>
+                <button type="button" class="border-0 bg-transparent" data-group="@filter.GroupId" data-edit-filter="@filter.FilterId" title="Edit Filter"><svg class="icon"><use href="#editfilter"></use></svg></button>
+            </td>
+        </tr>
+    }
+}

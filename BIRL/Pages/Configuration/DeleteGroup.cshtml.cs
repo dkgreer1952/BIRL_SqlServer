@@ -30,6 +30,12 @@ public class DeleteGroupModel : BasePageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        if (Groupid == 1)
+        {
+            ShowError("You cannot delete the default filter group!");
+            return Page();
+        }
+
         try
         {
             if ((Group = await _context.FilterGroups.FindAsync(Groupid, Ownerid)) is not null)
@@ -41,6 +47,7 @@ public class DeleteGroupModel : BasePageModel
             else
             {
                 ShowError($"Group id: {Groupid} not found!");
+                return Page();
             }
         }
         catch (Exception ex)

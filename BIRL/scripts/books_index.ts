@@ -50,7 +50,7 @@ const appendAlert = (message: string, type: string) => {
         getElementById('copySql')!.onclick = () => {
             navigator.clipboard.writeText(message)
 
-            const theToast = GetToast(getElementById('clipboardToast'))
+            const theToast = GetToast(getElementById('clipboardToast')!)
             theToast.show()
         }
     }
@@ -84,6 +84,7 @@ function Initialize() {
                 authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
                 GoodReads(el.textContent, authorEl.dataset.authorName!);
                 break;
+
             default: //Possible a, svg, or use clicked
                 const btn = el.closest(`button`) as HTMLButtonElement;
                 if (btn != null) { //if there was a button parent it's a Wiki button
@@ -101,7 +102,7 @@ function Initialize() {
             setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
         }
         else { //Clear confirmed
-            saveFilter(0, 0)
+            selectFilter(0, 0)
                 .then((response) => {
                     if (response.ok) {
                         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
@@ -138,7 +139,7 @@ function Initialize() {
     filterParent.onclick = (evt) => {
         const btn = (evt.target as HTMLElement).closest('button.filter') as HTMLButtonElement;
         if (btn) {
-            saveFilter(+btn.dataset.groupId!, +btn.dataset.filterId!)
+            selectFilter(+btn.dataset.groupId!, +btn.dataset.filterId!)
                 .then((response) => {
                     if (response.ok) {
                         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
@@ -217,7 +218,7 @@ else {
     Initialize()
 }
 
-async function saveFilter(groupId: number, filterId: number) {
+async function selectFilter(groupId: number, filterId: number) {
     let dataOwner: string | null = null;
     let dataOwnerCookie = tblBooks.dataset.cookieName;
     if (dataOwnerCookie) {
@@ -225,7 +226,7 @@ async function saveFilter(groupId: number, filterId: number) {
     }
     dataOwner ??= '*';
 
-    const url = `/api/savefilter/${dataOwner}/${groupId}/${filterId}`
+    const url = `/api/selectfilter/${dataOwner}/${groupId}/${filterId}`
     return await fetch(url, {
         method: 'put'
     }).then((response) => {

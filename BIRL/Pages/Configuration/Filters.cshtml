@@ -29,12 +29,11 @@
                 }
 
                 &:nth-child(3) {
-                    width: 60%;
                     white-space: pre;
                 }
 
                 &:nth-child(4) {
-                    min-width: 5em;
+                    width: 12%;
                     text-align: right
                 }
             }
@@ -183,7 +182,7 @@
                 <table class="w-100 mx-auto">
                     <tr>
                         <td class="text-end">
-                            <label for="groupname" class="d-inline me-1">Group Name</label>
+                            <label for="groupname" required class="d-inline me-1">Group Name</label>
                         </td>
                         <td>
                             <input id="groupname" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 20em;" />
@@ -194,7 +193,7 @@
                             <label for="grouporder" class="d-inline me-1">Group Order</label>
                         </td>
                         <td>
-                            <input id="grouporder" min="2" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                            <input type="number" id="grouporder" min="2" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
                         </td>
                     </tr>
                 </table>
@@ -227,12 +226,12 @@
                             <label for="filterorder" class="d-inline me-1">Filter Order</label>
                         </td>
                         <td>
-                            <input id="filterorder" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
+                            <input type="number" id="filterorder" tabindex="1" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 4em;" />
                         </td>
                     </tr>
                     <tr>
                         <td class="text-end">
-                            <label for="filterdescription" class="d-inline me-1">Description</label>
+                            <label for="filterdescription" required class="d-inline me-1">Description</label>
                         </td>
                         <td>
                             <input id="filterdescription" tabindex="2" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 30em;" />
@@ -243,7 +242,7 @@
                             <label for="filterquery" class="d-inline me-1">Query</label>
                         </td>
                         <td>
-                            <textarea id="filterquery" min="1" tabindex="3" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 85%; height: 75px;"></textarea>
+                            <textarea id="filterquery" required min="1" tabindex="3" class="form-control form-control-sm rounded d-inline nospinner me-1" style="width: 85%; height: 75px;"></textarea>
                         </td>
                     </tr>
                 </table>

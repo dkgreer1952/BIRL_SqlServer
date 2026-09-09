@@ -10,7 +10,10 @@ using BIRL.Pages.Authors;
 using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Reports;
+using Google.Apis.Books.v1.Data;
 using IdentitySample.Logger;
+using Microsoft.AspNetCore.Http.HttpResults;
+
 #if COMPRESSION
 using Microsoft.AspNetCore.ResponseCompression;
 using System.IO.Compression;
@@ -19,6 +22,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -722,6 +726,11 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
         return Results.Problem("OwnerId is missing", statusCode: 400);
     }
 
+    if (filterUpdate.Order < 1 || string.IsNullOrEmpty(filterUpdate.Description) || string.IsNullOrEmpty(filterUpdate.Query))
+    {
+        return Results.Problem("Filter order must be a positive integer, and description and query cannot be empty", statusCode: 400);
+    }
+
     try
     {
         // Implementation for saving filter
@@ -820,6 +829,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
     {
         return Results.Problem("OwnerId is missing", statusCode: 400);
     }
+
     try
     {
         var group = context.FilterGroups.FirstOrDefault(g => g.OwnerId == OwnerId && g.GroupId == GroupId);
@@ -832,7 +842,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
                 group.GroupName = groupUpdate.GroupName;
                 group.ModDate = DateTime.Now;
             }
-            else if (groupUpdate.Order > 1)
+            else if (groupUpdate.Order > 1 && !string.IsNullOrEmpty(groupUpdate.GroupName))
             {
                 group.SortOrder = groupUpdate.Order;
                 group.GroupName = groupUpdate.GroupName;
@@ -840,12 +850,12 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
             }
             else
             {
-                return Results.Problem("Order must be greater than 1", statusCode: 400);
+                return Results.Problem("Group Order must be greater than 1 and Group Name cannot be empty", statusCode: 400);
             }
 
             context.SaveChanges();
         }
-        else if (groupUpdate.Order > 1)
+        else if (groupUpdate.Order > 1 && !string.IsNullOrEmpty(groupUpdate.GroupName))
         {
             var theGroups = context.FilterGroups.Where(g => g.OwnerId == OwnerId);
             var newGroupId = theGroups.Any() ? theGroups.Max(g => g.GroupId) + 1 : 1;
@@ -864,7 +874,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
         }
         else
         {
-            return Results.Problem("Order must be greater than 1", statusCode: 400);
+            return Results.Problem("Group Order must be greater than 1 and Group Name cannot be empty", statusCode: 400);
         }
     }
     catch (Exception ex)

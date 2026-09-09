@@ -66,7 +66,7 @@ getElementById<HTMLButtonElement>('addgroup')!.onclick = () => {
     groupOrderRow.style.display = 'table-row';
 
     groupName.value = '';
-    groupOrder.value = '';
+    groupOrder.value = '50';
 
     addeditFilterGroupModalTitle.textContent = 'Add Group';
     GetModal(addeditFilterGroupModal).show();
@@ -129,7 +129,7 @@ accordion.onclick = (evt) => {
 
             filterOrder.value = '';
             filterDescription.value = '';
-            filterQuery.value = '';
+            filterQuery.value = '50';
 
             addeditFilterModalTitle.textContent = 'Add Filter';
 
@@ -399,16 +399,7 @@ function setCurrentBookFilter() {
 }
 
 function Initialize() {
-    if (document.getElementById('IsPostBack')) {
-        setDirty(false);
-
-        bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters));
-
-        self.close();
-    }
-    else {
-        setCurrentBookFilter();
-    }
+    setCurrentBookFilter();
 }
 
 if (document.readyState === 'loading') {

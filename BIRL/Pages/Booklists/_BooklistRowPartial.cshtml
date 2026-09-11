@@ -21,4 +21,5 @@
 <td>
     <a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dBooklist" title="View these books" target="_blank">@Model.NumBooks</a>
 </td>
+<td class="hide-sm" ">@Model.ModDate.ToShortDateString()</td>
 <td><a asp-page="./Delete" asp-all-route-data="dBooklist" target="_blank" title="Delete booklist"><svg class="icon btn-trash"><use href="#trash"></use></svg></a></td>

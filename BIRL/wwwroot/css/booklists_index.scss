@@ -1,6 +1,6 @@
 ﻿
 .booklist-container {
-    --thewidth: 70em;
+    --thewidth: 75em;
     width: 100%;
     max-width: var(--thewidth);
     margin-left: auto;
@@ -19,37 +19,42 @@
         border-bottom: solid 2px;
     }
 
-    td:nth-child(1), th:nth-child(1) {
-        width: 6%;
-    }
+        td:nth-child(1), th:nth-child(1) {
+            width: 4%;
+        }
 
-    td:nth-child(2), th:nth-child(2) {
-        width: 15%;
-    }
+        td:nth-child(2), th:nth-child(2) {
+            width: 15%;
+        }
 
-    td:nth-child(3), th:nth-child(3) {
-        width: 40%;
-    }
+        td:nth-child(3), th:nth-child(3) {
+            width: 38%;
+        }
 
-    td:nth-child(4), th:nth-child(4) {
-        width: 15%;
-        text-align: center;
-    }
+        td:nth-child(4), th:nth-child(4) {
+            width: 10%;
+            text-align: center;
+        }
 
-    td:nth-child(5), th:nth-child(5) {
-        width: 15%;
-        text-align: center;
-    }
+        td:nth-child(5), th:nth-child(5) {
+            width: 10%;
+            text-align: center;
+        }
 
-    td:nth-child(6), th:nth-child(6) {
-        width: 12%;
-        text-align: right;
-    }
+        td:nth-child(6), th:nth-child(6) {
+            width: 12%;
+            text-align: right;
+        }
 
-    td:nth-child(7), th:nth-child(7) {
-        width: 5%;
-        text-align: right;
-    }
+        td:nth-child(7), th:nth-child(7) {
+            width: 8%;
+            text-align: center;
+        }
+
+        td:nth-child(8), th:nth-child(8) {
+            width: 4%;
+            text-align: right;
+        }
 }
 
 .scroll-area {

@@ -515,7 +515,7 @@ function LoadUnassignedAuthors() {
     //Add the default option at the top
     fragment.appendChild(new Option('---', '0'));
 
-    const pattern = authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim();
+    const pattern = encodeURIComponent(authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim());
 
     const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
     fetch(url, {

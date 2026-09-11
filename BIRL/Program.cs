@@ -269,7 +269,7 @@ bookGrp.MapPut("/addauthor/{id:min(1)}/{DataOwner}", (int id, string DataOwner, 
     {
         AssignedAuthors.Add(new(theAuthor));
 
-        AssignedAuthors.Sort((a, b) => 
+        AssignedAuthors.Sort((a, b) =>
         {
             var ret = String.Compare(a.Role, b.Role);
             if (ret == 0) ret = a.Name.CompareTo(b.Name);
@@ -306,7 +306,7 @@ bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [F
         }
     }
 
-    AssignedAuthors.Sort((a, b) => 
+    AssignedAuthors.Sort((a, b) =>
     {
         var ret = String.Compare(a.Role, b.Role);
         if (ret == 0) ret = a.Name.CompareTo(b.Name);
@@ -424,7 +424,7 @@ bookGrp.MapGet("/booksforauthor/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId,
 });
 
 //Called from books_addedit.ts LoadUnassignedAuthors function
-bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId, string AuthorPattern, [FromBody]Authors[] AssignedAuthors, [FromServices] BIRLContext context) =>
+bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId, string AuthorPattern, [FromBody] Authors[] AssignedAuthors, [FromServices] BIRLContext context) =>
 {
     List<int> assignedAuthorIds = AssignedAuthors != null ? [.. AssignedAuthors.Select(a => a.Id)] : [];
 
@@ -508,6 +508,20 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
 authorGrp.MapPost("/striprefs", ([FromBody] string instr) =>
 {
     return Results.Text(Refs.StripRefs(instr).outstr);
+});
+
+//Called from booksandlists.ts to get author name for a given authorid and ownerid
+authorGrp.MapGet("/authorname/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
+{
+    Author author = context.Authors.AsNoTracking().FirstOrDefault(a => a.AuthorId == Id && a.OwnerId == OwnerId);
+    if (author != null)
+    {
+        return Results.Text(author.AuthorName);
+    }
+    else
+    {
+        return Results.Problem($"Author with Id {Id} and OwnerId {OwnerId} not found.", statusCode: 404);
+    }
 });
 
 //Called from BooksAndLists report when a book list has been updated

@@ -326,12 +326,12 @@ function AddBook(id: number, owner: string) {
                     }
                     //Insert the off-DOM row at the top
                     tblBooks.tBodies[0].prepend(newRow);
+                    btnSql.textContent = (++numbooks).toString()
                     UpdateColumnCounts(owner);
                 }).catch((error) => {
                     console.error(error)
                     alert(`function BookRowPartial: ${error}`)
                 });
-            btnSql.textContent = (++numbooks).toString()
         }
     }).catch((error) => {
         console.error(error)

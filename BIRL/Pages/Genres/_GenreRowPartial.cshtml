@@ -11,4 +11,5 @@
 <td><a asp-page="./Edit" asp-all-route-data="dGenre" target=@EditTarget title="Edit">@Model.GenreId</a></td>
 <td>@Model.GenreName</td>
 <td><a class="numbooks" asp-page="/Books/Index" asp-all-route-data="dGenre" target="_blank" title="View these books">@Model.NumBooks</a></td>
+<td>@Model.ModDate.ToShortDateString()</td>
 <td><a asp-page="./Delete" asp-all-route-data="dGenre" target="_blank" title="Delete genre"><svg class="icon btn-trash"><use href="#trash"></use></svg></a></td>

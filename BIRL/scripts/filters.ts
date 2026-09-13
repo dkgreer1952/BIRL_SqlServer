@@ -77,7 +77,7 @@ getElementById<HTMLButtonElement>('addgroup')!.onclick = () => {
 //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
 accordion.onclick = (evt) => {
-    const btn = (evt.target as HTMLElement).closest('button:not(*.accordion-button)') as HTMLButtonElement;
+    const btn = (evt.target as HTMLElement).closest('button:not(*.accordion-button),[data-clipboard]') as HTMLButtonElement;
 
     if (btn != null) {
 
@@ -155,10 +155,10 @@ accordion.onclick = (evt) => {
         }
         else if (btn.dataset.clipboard) {
 
-            const queryCell = btn.parentElement!.previousElementSibling! as HTMLTableCellElement;
+            const query = btn.textContent;
 
-            if (queryCell != null) {
-                navigator.clipboard.writeText(queryCell.textContent)
+            if (query != null) {
+                navigator.clipboard.writeText(query)
 
                 GetToast(document.getElementById('clipboardToast')!).show();
             }

@@ -54,9 +54,6 @@
     <svg id="trash">
         <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
     </svg>
-    <svg id="copyclipboard" fill=var(--bs-body-color)>
-        <use href="/lib/fonts/sprites/regular.svg#copy"></use>
-    </svg>
     <svg id="editfilter" fill=var(--bs-primary)>
         <use href="/lib/fonts/sprites/solid.svg#pencil"></use>
     </svg>
@@ -111,12 +108,7 @@
                         </h2>
                         <div id=@idCollapse class="accordion-collapse @divClass" aria-labelledby=@idHeading>
                             <div class="accordion-body">
-                                @if (Model.Groups[g].GroupId == 1)
-                                {
-                                    // <input type="hidden" asp-for="@Model.Groups[g].SortOrder">
-                                }
                                 <div>
-
                                     @if (Model.Groups[g].GroupId == 1)
                                     {
                                         <div class="float-end">

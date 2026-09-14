@@ -72,9 +72,6 @@
         }
     </div>
     <div style="top:2rem; position:relative; margin:10px;" data-show-filter-group="@Model.chkShowFilterGroup" data-cookie-name="@Model._cookieDataOwner">
-        <input type="hidden" id="editgroupid" />
-        <input type="hidden" id="newgroupid" />
-        <input type="hidden" id="editfilterid" />
         @{
             var dGroup = new Dictionary<string, string>
                         {
@@ -111,6 +108,7 @@
                                 <div>
                                     @if (Model.Groups[g].GroupId == 1)
                                     {
+                                        <span class="group-order d-none">@Model.Groups[g].SortOrder</span>
                                         <div class="float-end">
                                             <button type="button" class="btn btn-sm btn-outline-primary rounded my-1" data-group="1" data-add-filter="true" title="Add filter to this group"><i class="fa-solid fa-filter"></i></button>
                                             <button type="button" class="btn btn-sm btn-outline-primary" data-edit-group="1" data-group-name="@Model.Groups[g].GroupName" data-group-order="@Model.Groups[g].SortOrder" title="Edit Group"><i class="fa-solid fa-pencil"></i></button>
@@ -124,7 +122,7 @@
                                             <a asp-page="./DeleteGroup" asp-all-route-data="dGroup" target="_blank" title="Delete group"><svg class="icon btn-trash"><use href="#trash"></use></svg></a>
                                         </div>
                                         <div class="input-group input-group-sm flex-nowrap align-items-center w-75 mb-2">
-                                            <span>Group Order: @Model.Groups[g].SortOrder</span>
+                                            Group Order: <span class="group-order">@Model.Groups[g].SortOrder</span>
                                         </div>
                                     }
                                 </div>
@@ -164,6 +162,7 @@
 </div>
 
 <div class="modal" id="addeditfiltergroupmodal" tabindex="-1" aria-labelledby="Add Filter Group" aria-hidden="true">
+    <input type="hidden" id="editgroupid" />
     <div class="modal-dialog modal-md modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -199,6 +198,7 @@
 </div>
 
 <div class="modal" id="addeditfiltermodal" tabindex="-1" aria-labelledby="Add Filter" aria-hidden="true">
+    <input type="hidden" id="editfilterid" />
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -207,7 +207,7 @@
             </div>
             <div class="modal-body">
                 <table class="w-100 mx-auto">
-                    <tr>
+                    <tr id="grouprow">
                         <td class="text-end">
                             <label for="selectfiltergroup" class="d-inline me-1">Group</label>
                         </td>

@@ -839,6 +839,7 @@ configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (str
     return Results.NoContent();
 });
 
+//Called from filters.ts to save a group
 configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, int GroupId, [FromBody] FilterGroupUpdate groupUpdate, [FromServices] BIRLContext context) =>
 {
     if (OwnerId == "*")
@@ -900,6 +901,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
     return Results.NoContent();
 });
 
+//Called from filters.ts to obtain the groups to populate a select element
 configGrp.MapGet("/getgroups/{OwnerId}", (string OwnerId, [FromServices] BIRLContext context) =>
 {
     if (OwnerId == "*")

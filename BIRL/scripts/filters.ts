@@ -12,6 +12,7 @@ const
     filterOrder = getElementById<HTMLInputElement>('filterorder')!,
     filterDescription = getElementById<HTMLInputElement>('filterdescription')!,
     filterQuery = getElementById<HTMLTextAreaElement>('filterquery')!,
+    groupIdInput = getElementById<HTMLInputElement>('editgroupid')!,
     groupName = getElementById<HTMLInputElement>('groupname')!,
     groupOrder = getElementById<HTMLInputElement>('grouporder')!,
     addeditFilterModalTitle = getElementById<HTMLElement>('addeditfiltermodaltitle')!,
@@ -83,10 +84,13 @@ accordion.onclick = (evt) => {
 
         if (btn.dataset.editGroup) {
 
+            const groupId = +btn.dataset.editGroup!;
+            groupIdInput.value = groupId.toString();
 
-            getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.editGroup!;
-            groupName.value = btn.dataset.groupName!;
-            groupOrder.value = btn.dataset.groupOrder!;
+            const accordianHeader = getElementById(`heading${groupId}`)!;
+            const accordianCollapse = getElementById(`collapse${groupId}`)!;
+            groupName.value = accordianHeader.querySelector('span')!.textContent;
+            groupOrder.value = accordianCollapse.querySelector('span.group-order')!.textContent;
 
             const groupOrderRow = groupOrder.closest('tr')!;
             groupOrderRow.style.display = btn.dataset.groupOrder == "1" ? 'none' : 'table-row';
@@ -100,7 +104,8 @@ accordion.onclick = (evt) => {
 
             getElementById<HTMLInputElement>('editgroupid')!.value = btn.dataset.group!;
             getElementById<HTMLInputElement>('editfilterid')!.value = btn.dataset.editFilter!;
-            getElementById<HTMLInputElement>('newgroupid')!.value = '';
+            const groupRow = getElementById<HTMLTableRowElement>('grouprow')!;
+            groupRow.classList.remove('d-none');
 
             const row = btn.closest('tr')!;
 
@@ -109,6 +114,22 @@ accordion.onclick = (evt) => {
             filterQuery.value = row.cells[2].textContent;
 
             addeditFilterModalTitle.textContent = 'Edit Filter';
+
+            //Get the current Books filter, if any, from the database
+            const url = `/api/getfilter/${dataOwner}`;
+            fetch(url, {
+                method: 'get'
+            }).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
+                .then((filter) => {
+                    if (filter) {
+                        if (+btn.dataset.group! == filter.groupId && +btn.dataset.editFilter! == filter.filterId) {
+                            groupRow.classList.add('d-none'); //This is the active filter.  Hide the group row
+                        }
+                    }
+                }).catch((error) => {
+                    console.error(error)
+                    alert(error)
+                });
 
             populateGroupsSelect()
                 .then(() => {
@@ -129,7 +150,8 @@ accordion.onclick = (evt) => {
 
             filterOrder.value = '';
             filterDescription.value = '';
-            filterQuery.value = '50';
+            filterQuery.value = '';
+            filterOrder.value = '50';
 
             addeditFilterModalTitle.textContent = 'Add Filter';
 
@@ -166,24 +188,20 @@ accordion.onclick = (evt) => {
     }
 }
 
-groupSelect.onchange = () => {
-    getElementById<HTMLInputElement>('newgroupid')!.value = groupSelect.value;
-}
-
 saveFilterButton.onclick = () => {
     //Gather required data
-    const groupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
+    const originalGroupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
     const filterId = +getElementById<HTMLInputElement>('editfilterid')!.value;
-    const newGroupId = +getElementById<HTMLInputElement>('newgroupid')!.value;
+    const newGroupId = +getElementById<HTMLSelectElement>('selectfiltergroup')!.value;
 
     const order = +filterOrder.value;
     const description = filterDescription.value;
     const query = filterQuery.value;
 
-    saveFilter(groupId, filterId, order, description, query, newGroupId)
+    saveFilter(originalGroupId, filterId, order, description, query, newGroupId)
         .then((_) => {
-            if (newGroupId == 0) {
-                redrawGroupFilters(groupId);
+            if (newGroupId == originalGroupId) {
+                redrawGroupFilters(originalGroupId);
             }
             else {
                 location.reload(); //If the filter was moved to a different group, reload the page to show it in the new group
@@ -215,9 +233,28 @@ deleteFilterButton.onclick = () => {
 
 saveGroupButton.onclick = () => {
     //Gather required data
-    const groupId = +getElementById<HTMLInputElement>('editgroupid')!.value;
+    const groupId = groupIdInput.value == '' ? 0 : +groupIdInput.value;
+    const accordianHeader = getElementById(`heading${groupId}`)!;
+    const accordianCollapse = getElementById(`collapse${groupId}`)!;
+
     saveFilterGroup(groupId, groupName.value, +groupOrder.value)
-        .then((_) => location.reload())
+        .then((_) => {
+            if (groupId == 0) { //Adding new group
+                location.reload()
+            }
+            else { //Edit existing group
+                const originalGroupOrder = accordianCollapse.querySelector('.group-order')!.textContent;
+
+                if (originalGroupOrder != groupOrder.value) {
+                    location.reload(); //Order changed
+                }
+                else {
+                    //Order hasn't changed, so just update the group name in the header
+                    accordianHeader.querySelector('span')!.textContent = groupName.value;
+                    GetModal(addeditFilterGroupModal).hide();
+                }
+            }
+        })
         .catch((error) => {
             console.error(error)
             alert(error)
@@ -277,12 +314,7 @@ async function deleteFilter(groupId: number, filterId: number) {
     return await fetch(url, {
         method: 'delete',
     }).then((response) => {
-        if (response.ok) {
-            return Promise.resolve();
-        }
-        else {
-            return rejectPromise(response, url);
-        }
+        return response.ok ? Promise.resolve() : rejectPromise(response, url);
     });
 }
 
@@ -300,12 +332,7 @@ async function saveFilterGroup(groupId: number, name: string, order: number) {
             groupname: name
         })
     }).then((response) => {
-        if (response.ok) {
-            return Promise.resolve();
-        }
-        else {
-            return rejectPromise(response, url);
-        }
+        return response.ok ? Promise.resolve() : rejectPromise(response, url);
     });
 }
 
@@ -323,12 +350,7 @@ async function redrawGroupFilters(groupId: number) {
             return await fetch(`?handler=GroupFilters&ownerId=${dataOwner}&groupId=${groupId}`, {
                 method: 'get'
             }).then((response) => {
-                if (response.ok) {
-                    return response.text();
-                }
-                else {
-                    return Promise.reject(new Error(`Failed to fetch filter list for group ${groupId}`));
-                }
+                return response.ok ? response.text() : Promise.reject(new Error(`Failed to fetch filter list for group ${groupId}`));
             }).then((html) => {
                 tbody.innerHTML = html;
                 return Promise.resolve();

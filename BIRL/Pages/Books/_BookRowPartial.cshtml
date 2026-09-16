@@ -10,6 +10,7 @@
             };
 
     string EditTarget = $"BookId{Model.Bookid}";
+    char delim;
 }
 <td>
     <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget title="Edit">@Model.Bookid</a>
@@ -39,13 +40,12 @@
 <td class="hide-md">
     @foreach (var genre in Model.Genres)
     {
+        delim = genre.GenreID == Model.Genres.Last().GenreID ? ' ' : ',';
         dBook["BookID"] = "";
         dBook["AuthorID"] = "";
         dBook["Genreid"] = genre.GenreID.ToString();
         dBook["Listid"] = Model.List != null ? Model.List.ListId.ToString() : "";
-        <div data-genreid="@genre.GenreID">
-            <a asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a>
-        </div>
+        <a data-genreid="@genre.GenreID" asp-page="./Index" asp-all-route-data="dBook" target="_blank" title="Books with this genre">@genre.GenreName</a><span>@delim</span>
     }
 </td>
 <td class="hide-lg">@Model.Firstpublished</td>

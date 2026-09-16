@@ -291,7 +291,7 @@ function UpdateGenre(id: number, owner: string) {
         method: 'get',
     }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
-        let genres = document.querySelectorAll(`*[data-genreid="${id}"]>a`)
+        let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
         genres.forEach(genre => genre.textContent = name)
     }).catch((error) => {
         console.error(error)

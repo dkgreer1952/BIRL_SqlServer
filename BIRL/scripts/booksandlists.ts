@@ -7,7 +7,8 @@ const
     maxModAgeEl = getElementById<HTMLInputElement>('maxModAge')!,
     oldListAgeEl = getElementById<HTMLInputElement>('OldListAge')!,
     searchEl = getElementById<HTMLInputElement>('Search')!,
-    booksTbl = getElementById<HTMLTableElement>('tblBooks')!;
+    booksTbl = getElementById<HTMLTableElement>('tblBooks')!,
+    numBooks = getElementById<HTMLSpanElement>('numbooks')!;;
 function BooksClicked(evt: Event) {
     const target = evt.target as Element | null;
     if (target == null) return;
@@ -170,6 +171,7 @@ function AddBook(id: number, owner: string) {
             bookRow.innerHTML = html;
             bookRow.id = `BookId${id}`;
             booksTbl.tBodies[0].prepend(bookRow);
+            numBooks.textContent = booksTbl.tBodies[0].rows.length.toString();
             const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
             for (const listRow of listTbl.rows) {
                 if (chkBox.checked) {
@@ -199,6 +201,7 @@ function UpdateBook(id: number, owner: string) {
                 bookRow.innerHTML = html;
                 bookRow.id = `BookId${id}`;
                 booksTbl.tBodies[0].prepend(bookRow);
+                numBooks.textContent = booksTbl.tBodies[0].rows.length.toString();
             }
 
             const listTbl = bookRow.querySelector<HTMLTableElement>('*.list-table')!;
@@ -218,6 +221,7 @@ function DeleteBook(id: number) {
     const row = getElementById<HTMLTableRowElement>(`BookId${id}`);
     if (row != null) {
         row.remove();
+        numBooks.textContent = booksTbl.tBodies[0].rows.length.toString();
     }
 }
 

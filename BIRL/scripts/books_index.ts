@@ -299,91 +299,106 @@ function UpdateGenre(id: number, owner: string) {
     });
 }
 
-function AddBook(id: number, owner: string) {
+async function isBookVisible(id: number) {
+
     const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
-    let rowid = `BookId${id}`
-    let numbooks = +btnSql.textContent
-    fetch(url, {
+
+    return await fetch(url, {
         method: 'post',
         headers: {
             "Content-type": jsontype
         },
         body: queryEl.value
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((IsVisible) => {
-        if (IsVisible) {
-            //Create a new row off-DOM and populate it
-            const newRow = document.createElement('tr') as HTMLTableRowElement;
-            newRow.id = rowid;
-            const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-            fetch(url)
-                .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                ).then((html) => {
-                    newRow.innerHTML = html;
-                    const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
-                    if (theDescription != null) {
-                        GetTooltip(theDescription)
-                    }
-                    //Insert the off-DOM row at the top
-                    tblBooks.tBodies[0].prepend(newRow);
-                    btnSql.textContent = (++numbooks).toString()
-                    UpdateColumnCounts(owner);
-                }).catch((error) => {
-                    console.error(error)
-                    alert(`function BookRowPartial: ${error}`)
-                });
-        }
-    }).catch((error) => {
-        console.error(error)
-        alert(`function AddBook: ${error}`)
-    });
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+}
+function AddBook(id: number, owner: string) {
+    let rowid = `BookId${id}`;
+    const existingRow = getElementById<HTMLTableRowElement>(rowid);
+    if (existingRow) {
+        console.log(`AddBook: A row already exists for book id ${id}! Aborting.`);
+        return;
+    }
+
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
+
+    isBookVisible(id)
+        .then((IsVisible) => {
+            if (IsVisible) {
+                console.log(`Inserting row at top for book id: ${id}`)
+                //Create a new row off-DOM and populate it
+                const newRow = document.createElement('tr') as HTMLTableRowElement;
+                newRow.id = rowid;
+                fetch(url)
+                    .then(response => response.ok ? response.text() : rejectPromise(response, url)
+                    ).then((html) => {
+                        newRow.innerHTML = html;
+                        const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if (theDescription != null) {
+                            GetTooltip(theDescription)
+                        }
+                        //Insert the off-DOM row at the top
+                        tblBooks.tBodies[0].prepend(newRow);
+
+                        btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                        UpdateColumnCounts(owner);
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(`function BookRowPartial: ${error}`)
+                    });
+            }
+            else {
+                console.log(`Book id ${id} is filtered out for this page.  No row inserted.`)
+            }
+
+        })
+        .catch((error) => {
+            console.error(error)
+            alert(`function AddBook: ${error}`)
+        });
 }
 
 function UpdateBook(id: number, owner: string) {
-    const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
     const rowid = `BookId${id}`
     let theRow = getElementById<HTMLTableRowElement>(rowid)!
-    let numbooks = +btnSql.textContent
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype
-        },
-        body: queryEl.value
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((IsVisible) => {
-        if (IsVisible) {
-            if (theRow == null) {
-                theRow = document.createElement('tr');
-                theRow.id = rowid
-                btnSql.textContent = (++numbooks).toString()
+    isBookVisible(id)
+        .then((IsVisible) => {
+            if (IsVisible) {
+                if (theRow == null) {
+                    theRow = document.createElement('tr');
+                    theRow.id = rowid
+                }
+                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
+                fetch(url)
+                    .then(response => response.ok ? response.text() : rejectPromise(response, url)
+                    ).then((html) => {
+                        theRow.innerHTML = html;
+                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
+                        if (theDescription != null) {
+                            GetTooltip(theDescription)
+                        }
+                        if (theRow.parentElement == null) {
+                            console.log(`Inserting row at top for book id: ${id}`)
+                            tblBooks.tBodies[0].prepend(theRow);
+                            btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                        }
+                        else {
+                            console.log(`Updated row for book id ${id} in-place`)
+                        }
+                        UpdateColumnCounts(owner);
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(`function BookRowPartial: ${error}`)
+                    });
             }
-            const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-            fetch(url)
-                .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                ).then((html) => {
-                    theRow.innerHTML = html;
-                    const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
-                    if (theDescription != null) {
-                        GetTooltip(theDescription)
-                    }
-                    if (theRow.parentElement == null) {
-                        tblBooks.tBodies[0].prepend(theRow);
-                    }
-                    UpdateColumnCounts(owner);
-                }).catch((error) => {
-                    console.error(error)
-                    alert(`function BookRowPartial: ${error}`)
-                });
-        }
-        else if (theRow != null) {
-            theRow.remove()
-            btnSql.textContent = (--numbooks).toString()
-        }
-    }).catch((error) => {
-        console.error(error)
-        alert(`function UpdateBook: ${error}`)
-    });
+            else {
+                console.log(`Book id ${id} is filtered out for this page.  No row updated or inserted.`)
+                theRow?.remove();
+                btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+            }
+        }).catch((error) => {
+            console.error(error)
+            alert(`function UpdateBook: ${error}`)
+        });
 }
 
 function DeleteBook(id: number, owner: string) {

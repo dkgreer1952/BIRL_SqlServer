@@ -311,6 +311,14 @@ async function isBookVisible(id: number) {
         body: queryEl.value
     }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
 }
+
+async function getRowHTML(id: number, owner: string) {
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`;
+
+    return await fetch(url)
+        .then(response => response.ok ? response.text() : rejectPromise(response, url))
+}
+
 function AddBook(id: number, owner: string) {
     let rowid = `BookId${id}`;
     const existingRow = getElementById<HTMLTableRowElement>(rowid);
@@ -319,8 +327,6 @@ function AddBook(id: number, owner: string) {
         return;
     }
 
-    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-
     isBookVisible(id)
         .then((IsVisible) => {
             if (IsVisible) {
@@ -328,9 +334,8 @@ function AddBook(id: number, owner: string) {
                 //Create a new row off-DOM and populate it
                 const newRow = document.createElement('tr') as HTMLTableRowElement;
                 newRow.id = rowid;
-                fetch(url)
-                    .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                    ).then((html) => {
+                getRowHTML(id, owner)
+                    .then((html) => {
                         newRow.innerHTML = html;
                         const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
@@ -358,6 +363,7 @@ function AddBook(id: number, owner: string) {
 }
 
 function UpdateBook(id: number, owner: string) {
+
     const rowid = `BookId${id}`
     let theRow = getElementById<HTMLTableRowElement>(rowid)!
     isBookVisible(id)
@@ -367,22 +373,20 @@ function UpdateBook(id: number, owner: string) {
                     theRow = document.createElement('tr');
                     theRow.id = rowid
                 }
-                const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`
-                fetch(url)
-                    .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                    ).then((html) => {
+                getRowHTML(id, owner)
+                    .then((html) => {
                         theRow.innerHTML = html;
                         const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
                         if (theDescription != null) {
                             GetTooltip(theDescription)
                         }
                         if (theRow.parentElement == null) {
-                            console.log(`Inserting row at top for book id: ${id}`)
+                            console.log(`UpdateBook: Inserting row at top for book id: ${id}`)
                             tblBooks.tBodies[0].prepend(theRow);
                             btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
                         }
                         else {
-                            console.log(`Updated row for book id ${id} in-place`)
+                            console.log(`UpdateBook: Updated row for book id ${id} in-place`)
                         }
                         UpdateColumnCounts(owner);
                     }).catch((error) => {

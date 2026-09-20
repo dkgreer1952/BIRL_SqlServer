@@ -117,9 +117,7 @@ accordion.onclick = (evt) => {
 
             //Get the current Books filter, if any, from the database
             const url = `/api/getfilter/${dataOwner}`;
-            fetch(url, {
-                method: 'get'
-            }).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
+            fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
                 .then((filter) => {
                     if (filter) {
                         if (+btn.dataset.group! == filter.groupId && +btn.dataset.editFilter! == filter.filterId) {
@@ -268,9 +266,7 @@ async function populateGroupsSelect() {
 
     const fragment = document.createDocumentFragment();
 
-    await fetch(url, {
-        method: 'get'
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((json) => {
         const groups = json as FilterGroup[];
 
@@ -347,11 +343,8 @@ async function redrawGroupFilters(groupId: number) {
 
         if (tbody != null) {
             //Call the server to generate the HTML for this group's filters, and replace the tbody with the new HTML
-            return await fetch(`?handler=GroupFilters&ownerId=${dataOwner}&groupId=${groupId}`, {
-                method: 'get'
-            }).then((response) => {
-                return response.ok ? response.text() : Promise.reject(new Error(`Failed to fetch filter list for group ${groupId}`));
-            }).then((html) => {
+            return await fetch(`?handler=GroupFilters&ownerId=${dataOwner}&groupId=${groupId}`).then((response) => response.ok ? response.text() : Promise.reject(new Error(`Failed to fetch filter list for group ${groupId}`)))
+                .then((html) => {
                 tbody.innerHTML = html;
                 return Promise.resolve();
             });
@@ -374,9 +367,7 @@ function setCurrentBookFilter() {
 
     //Get the current Books filter, if any, from the database
     const url = `/api/getfilter/${dataOwner}`;
-    fetch(url, {
-        method: 'get'
-    }).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
+    fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
         .then((filter) => {
 
             //Make everything visible

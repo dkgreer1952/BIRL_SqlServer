@@ -58,9 +58,7 @@ function Initialize() {
                     let url: string;
                     rows.forEach(row => {
                         url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                        fetch(url, {
-                            method: 'get',
-                        }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+                        fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                         ).then((numbooks) => {
                             let numauthors = +numAuthors.textContent;
                             let minBooks = parseInt(minBooksEl.value);

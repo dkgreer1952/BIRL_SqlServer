@@ -17,9 +17,7 @@ function Initialize() {
                     let url: string;
                     rows.forEach(row => {
                         url = `/api/lists/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                        fetch(url, {
-                            method: 'get',
-                        }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+                        fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                         ).then((numbooks) => {
                             row.querySelector("a.numbooks")!.textContent = numbooks;
                             row.removeAttribute(dataItems.BookAttribute);

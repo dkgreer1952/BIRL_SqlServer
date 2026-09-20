@@ -267,9 +267,7 @@ function DeleteAuthor(id: number) {
 function UpdateAuthor(id: number, owner: string) {
     //Get all the books having this author and redraw the rows
     const url = `/api/books/booksforauthor/${id}/${owner}`;
-    fetch(url, {
-        method: 'get'
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((authorBooks: number[]) => {
         authorBooks.forEach(bookId => {
             UpdateBook(bookId, owner);
@@ -287,9 +285,7 @@ function DeleteGenre(id: number) {
 
 function UpdateGenre(id: number, owner: string) {
     const url = `/api/genres/genrename/${id}/${owner}`
-    fetch(url, {
-        method: 'get',
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
+    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
         let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
         genres.forEach(genre => genre.textContent = name)

@@ -113,9 +113,7 @@ function search(searchIn?: string) {
 
 function UpdateAuthor(id: number, owner: string) {
     const url = `/api/authors/authorname/${id}/${owner}`
-    fetch(url, {
-        method: 'get',
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
+    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url)
     ).then((name) => {
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
@@ -135,9 +133,7 @@ function DeleteAuthor(id: number) {
 }
 function UpdateList(id: number, owner: string) {
     const url = `/api/lists/list/${id}/${owner}`
-    fetch(url, {
-        method: 'get',
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((listJson) => {
         let lists = document.querySelectorAll<HTMLAnchorElement>(`*[data-listid="${id}"]`)
         lists.forEach(list => {

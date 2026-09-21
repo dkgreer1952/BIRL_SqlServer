@@ -69,7 +69,7 @@ function UpdateReport(Owner: string) {
     const qty = +qtyList.value
 
     let url = `?handler=BooksByListAndRankUpdate&ownerId=${Owner}&listId=${listId}&rank=${rank}&qty=${qty}`;
-    return fetch(url)
+    fetch(url)
         .then((response) => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {
             theTable.innerHTML = html

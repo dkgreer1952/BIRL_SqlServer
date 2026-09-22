@@ -317,35 +317,45 @@ async function getRowHTML(id: number, owner: string) {
 
 function AddBook(id: number, owner: string) {
     let rowid = `BookId${id}`;
+
+    //Hedge against duplicate rows
     const existingRow = getElementById<HTMLTableRowElement>(rowid);
     if (existingRow) {
-        console.log(`AddBook: A row already exists for book id ${id}! Aborting.`);
+        console.error(`AddBook: A row already exists for book id ${id}! Aborting.`);
         return;
     }
 
     isBookVisible(id)
-        .then((IsVisible) => {
-            if (IsVisible) {
-                console.log(`Inserting row at top for book id: ${id}`)
+        .then((belongsHere) => {
+            if (belongsHere) {
                 //Create a new row off-DOM and populate it
                 const newRow = document.createElement('tr') as HTMLTableRowElement;
-                newRow.id = rowid;
-                getRowHTML(id, owner)
-                    .then((html) => {
-                        newRow.innerHTML = html;
-                        const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
-                        if (theDescription != null) {
-                            GetTooltip(theDescription)
-                        }
-                        //Insert the off-DOM row at the top
-                        tblBooks.tBodies[0].prepend(newRow);
+                const rowCreated = newRow instanceof HTMLTableRowElement;
 
-                        btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
-                        UpdateColumnCounts(owner);
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(`function BookRowPartial: ${error}`)
-                    });
+                if (rowCreated) {
+                    newRow.id = rowid;
+                    getRowHTML(id, owner)
+                        .then((html) => {
+                            newRow.innerHTML = html;
+                            const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
+                            if (theDescription != null) {
+                                GetTooltip(theDescription)
+                            }
+                            //Insert the off-DOM row at the top
+                            console.log(`Inserting row at top for book id: ${id}`)
+                            tblBooks.tBodies[0].prepend(newRow);
+                            window.scrollTo(0, 0);
+
+                            btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                            UpdateColumnCounts(owner);
+                        }).catch((error) => {
+                            console.error(error)
+                            alert(`function BookRowPartial: ${error}`)
+                        });
+                }
+                else {
+                    console.error(`AddBook: Failed to create row for book id: ${id}`);
+                }
             }
             else {
                 console.log(`Book id ${id} is filtered out for this page.  No row inserted.`)
@@ -359,40 +369,70 @@ function AddBook(id: number, owner: string) {
 }
 
 function UpdateBook(id: number, owner: string) {
-
     const rowid = `BookId${id}`
-    let theRow = getElementById<HTMLTableRowElement>(rowid)!
+    let theRow = getElementById<HTMLTableRowElement>(rowid) //Try to find the row
+
     isBookVisible(id)
-        .then((IsVisible) => {
-            if (IsVisible) {
+        .then((belongsHere) => {
+            if (belongsHere) {
                 if (theRow == null) {
+                    //Couldn't find it.  Make a new row at the top
                     theRow = document.createElement('tr');
-                    theRow.id = rowid
+                    const rowCreated = theRow instanceof HTMLTableRowElement;
+
+                    if (rowCreated) {
+                        theRow.id = rowid
+
+                        getRowHTML(id, owner)
+                            .then((html) => {
+                                theRow!.innerHTML = html;
+                                console.log(`UpdateBook: Inserting row at top for book id: ${id}`)
+                                tblBooks.tBodies[0].prepend(theRow!);
+                                window.scrollTo(0, 0);
+
+                                const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
+                                if (theDescription != null) {
+                                    GetTooltip(theDescription)
+                                }
+
+                                UpdateColumnCounts(owner);
+                                btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                            })
+                            .catch((error) => {
+                                console.error(error)
+                                alert(`function BookRowPartial: ${error}`)
+                            });
+                    }
+                    else {
+                        console.error(`UpdateBook: Failed to create new row for book id: ${id}`)
+                    }
                 }
-                getRowHTML(id, owner)
-                    .then((html) => {
-                        theRow.innerHTML = html;
-                        const theDescription = theRow.querySelector('[data-bs-toggle="tooltip"]')
-                        if (theDescription != null) {
-                            GetTooltip(theDescription)
-                        }
-                        if (theRow.parentElement == null) {
-                            console.log(`UpdateBook: Inserting row at top for book id: ${id}`)
-                            tblBooks.tBodies[0].prepend(theRow);
+                else {
+                    //Row existed. Update it in-place
+                    getRowHTML(id, owner)
+                        .then((html) => {
+                            theRow!.innerHTML = html;
+                            const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
+                            if (theDescription != null) {
+                                GetTooltip(theDescription)
+                            }
+
+                            UpdateColumnCounts(owner);
                             btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
-                        }
-                        else {
+
                             console.log(`UpdateBook: Updated row for book id ${id} in-place`)
-                        }
-                        UpdateColumnCounts(owner);
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(`function BookRowPartial: ${error}`)
-                    });
+                        }).catch((error) => {
+                            console.error(error)
+                            alert(`function BookRowPartial: ${error}`)
+                        });
+                }
             }
             else {
-                console.log(`Book id ${id} is filtered out for this page.  No row updated or inserted.`)
+                //Row is filtered out
+                console.log(`UpdateBook: Removing row for book id ${id}`)
                 theRow?.remove();
+
+                UpdateColumnCounts(owner);
                 btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
             }
         }).catch((error) => {
@@ -404,11 +444,10 @@ function UpdateBook(id: number, owner: string) {
 function DeleteBook(id: number, owner: string) {
     const theRow = document.getElementById(`BookId${id}`)!
     const btnSql = document.getElementById('btnSql')!
-    let numbooks = +btnSql.textContent
 
     if (theRow != null) {
         theRow.remove()
-        btnSql.textContent = (--numbooks).toString()
+        btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
         UpdateColumnCounts(owner);
     }
 }

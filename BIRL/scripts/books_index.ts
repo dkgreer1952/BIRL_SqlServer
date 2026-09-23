@@ -189,8 +189,8 @@ function Initialize() {
                 }
                 break;
             case dataItems.Booklist:
-                if (birlMsg.action == dataActions.Deleted || birlMsg.action == dataActions.Updated) {
-                    location.reload()
+                if (birlMsg.action == dataActions.Deleted) {
+                    location.reload() //Recalculate the NumLists for all affected books
                 }
                 break;
             default:

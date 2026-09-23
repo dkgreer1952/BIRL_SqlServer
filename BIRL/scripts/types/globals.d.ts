@@ -1,19 +1,79 @@
 ﻿declare module 'globals' {
     //These are in site.js
     global {
+        /**
+         * Marks a form dirty
+         * @param {any} dirty - Optional (default: true)
+         */
         function setDirty(dirty?: boolean): void
+        /**
+        * Gets the current dirty state of a form
+        * @returns true | false
+        */
         function isDirty(): boolean
+        /**
+        * Called by some submit buttons on a form when clicked to
+        * set a flag indicating that they are invoking their post handler
+        * and that the form is not being closed.
+        */
         function notLeaving(): void
+        /**
+        * Closes a window
+        */
         function Cancel(): void
+        /**
+         * Sets a scrolling marquee message from the value of the 'Banner' cookie
+         */
         function setBanner(): void
+        /**
+        * Called by some form windows to handle their beforeunload event
+        * to warn the user if the form is 'dirty'
+        * @param {any} event
+        */
         function BeforeWeGo(): void
+        /**
+         * Get an existing or create new Bootstrap toast object for a specified element
+         * @param {any} element
+         * @returns Bootstrap toast object
+         */
         function GetToast(element: any): any
+        /**
+         * Get an existing or create new Bootstrap tooltip object for a specified element
+         * @param {any} element
+         * @param {any} create - true to force new tooltip
+         * @returns Bootstrap tooltip object
+         */
         function GetTooltip(element: any, create?: boolean): any
+        /**
+         * Get an existing or create new Bootstrap Collapse object for a specified element
+         * @param {any} element
+         * @returns Bootstrap Collapse object
+         */
         function GetCollapse(element: HTMLElement): any
+        /**
+         * Get an existing or create new Bootstrap Modal object for a specified element
+         * @param {any} element
+         * @returns Bootstrap Modal object
+         */
         function GetModal(element: HTMLElement): any
+        /**
+         * Turn on all Bootstrap tooltips on the page
+         */
         function ActivateTooltips(): void
+        /**
+        * Turn on all Bootstrap popovers on the page
+        */
         function ActivatePopovers(): void
+        /**
+         * Called to manually activate a "busy indicator" while a lengthy process is running
+         * to block user interactions with the UI
+         */
         function displayBusyIndicator(): void
+        /**
+         * Gets the value of the cookie named cname if found, else null
+         * @param {any} cname
+         * @returns Cookie value | null
+         */
         function getCookie(cname: string): string | null
     }
 

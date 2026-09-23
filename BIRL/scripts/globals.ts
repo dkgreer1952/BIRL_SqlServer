@@ -113,6 +113,13 @@ class ConfigMessage {
         this.owner = owner;
     }
 }
+
+/**
+ * Builds a rejected Promise containing the url that failed, and a status code.
+ * If a json message was passed back from the server, it is included in the Promise
+ * @param response
+ * @param url
+ */
 function rejectPromise(response: Response, url: string) : Promise<never> {
     // check if there was JSON
     const contentType = response.headers.get('Content-Type')
@@ -124,16 +131,31 @@ function rejectPromise(response: Response, url: string) : Promise<never> {
     return Promise.reject(`${url} failed with status code: ${response.status}`)
 }
 
+/**
+ * Returns an element of the specified type if found, else null
+ * @param id
+ */
 function getElementById<T extends HTMLElement>(id: string): T | null {
     return document.getElementById(id) as T | null;
 }
 
+/**
+ * Sets the cookie having the specified name to val, and the cookie expiration in minutes
+ * @param name - The name of the cookie
+ * @param val - The value to assign the cookie
+ * @param expMins - The cookie expiration in minutes
+ */
 function setCookie(name: string, val: string, expMins: number) {
     let cookieExp = new Date(); //current date/time
     cookieExp.setTime(cookieExp.getTime() + expMins * 60000); //ms
     document.cookie = `${name}=${val};expires=${cookieExp.toUTCString()};path=/`
 }
 
+/**
+ * Returns true if the lower case val equates to "true", else false
+ * @param val - A string
+ * @returns boolean
+ */
 function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
@@ -179,6 +201,9 @@ function sortTable(btn: HTMLElement) {
 
 }
 
+/**
+ * Initializes sort functionality on table column headers
+ */
 function InitSort() {
     const sortHeaders = document.querySelectorAll<HTMLElement>('*.sort-button');
     sortHeaders.forEach(btn => {

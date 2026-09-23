@@ -142,6 +142,7 @@ function Initialize() {
             selectFilter(+btn.dataset.groupId!, +btn.dataset.filterId!)
                 .then((response) => {
                     if (response.ok) {
+                        //Notify the Filters page that a new filter is active
                         bcDataChanged.postMessage(new BIRLMessage(dataItems.FilterGroup, dataActions.Updated));
                         location.reload(); //with new filter
                     }
@@ -152,6 +153,10 @@ function Initialize() {
         }
     }
 
+    /**
+     * BIRLMessage router
+     * @param messageEvent
+     */
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
@@ -192,6 +197,10 @@ function Initialize() {
         }
     }
 
+    /**
+     * ConfigMessage router
+     * @param messageEvent
+     */
     bcConfigChanged.onmessage = (messageEvent) => {
         const configMsg = messageEvent.data as ConfigMessage;
         switch (configMsg.item) {
@@ -218,6 +227,12 @@ else {
     Initialize()
 }
 
+/**
+ * Saves a newly-selected filter to the users configuration
+ * @param groupId - The selected group id
+ * @param filterId - The selected filter id
+ * @returns Promise<Response>
+ */
 async function selectFilter(groupId: number, filterId: number) {
     let dataOwner: string | null = null;
     let dataOwnerCookie = tblBooks.dataset.cookieName;
@@ -229,16 +244,14 @@ async function selectFilter(groupId: number, filterId: number) {
     const url = `/api/selectfilter/${dataOwner}/${groupId}/${filterId}`
     return await fetch(url, {
         method: 'put'
-    }).then((response) => {
-        if (response.ok) {
-            return response;
-        }
-        else {
-            return rejectPromise(response, url);
-        }
-    });
+    }).then((response) => response.ok ? response : rejectPromise(response, url));
 }
 
+/**
+ * Builds new url with Search and SearchIn query parameters
+ * @param searchIn
+ * @returns string containing url
+ */
 function buildUrl(searchIn?: string): string {
     const url = `/Books`;
     const searchParams = new URLSearchParams();
@@ -255,15 +268,30 @@ function buildUrl(searchIn?: string): string {
 }
 
 
+/**
+ * Executes a search for the contents of the search input 
+ * @param searchIn
+ */
 function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
 }
 
+/**
+ * Responds to a delete author message by locating all books with
+ * the specified author, and removing the author from each book's row.
+ * @param id - The deleted author id
+ */
 function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
     authors.forEach(author => author.remove())
 }
 
+/**
+ * Responds to an update author message by locating all books with
+ * the specified author, and updating the author name on each book's row.
+ * @param id - The author id
+ * @param owner - The data owner
+ */
 function UpdateAuthor(id: number, owner: string) {
     //Get all the books having this author and redraw the rows
     const url = `/api/books/booksforauthor/${id}/${owner}`;
@@ -278,11 +306,22 @@ function UpdateAuthor(id: number, owner: string) {
     });
 }
 
+/**
+ * Responds to a delete genre message by locating all books with
+ * the specified genre, and removing the genre from each book's row.
+ * @param id - The genre id
+ */
 function DeleteGenre(id: number) {
     let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
     genres.forEach(genre => genre.remove())
 }
 
+/**
+ * Responds to an update genre message by locating all books with
+ * the specified genre, and updating the genre name on each book's row.
+ * @param id - The genre id
+ * @param owner - The data owner
+ */
 function UpdateGenre(id: number, owner: string) {
     const url = `/api/genres/genrename/${id}/${owner}`
     fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url)
@@ -295,8 +334,13 @@ function UpdateGenre(id: number, owner: string) {
     });
 }
 
+/**
+ * Calls server to determine whether this book id should be on this page
+ * Passes current SQL and parameters for this page
+ * @param id - The book id
+ * @returns Promise<boolean> - true if the book should be on the page, false if not
+ */
 async function isBookVisible(id: number) {
-
     const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
 
     return await fetch(url, {
@@ -305,9 +349,16 @@ async function isBookVisible(id: number) {
             "Content-type": jsontype
         },
         body: queryEl.value
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+    }).then((response) => response.ok ? response.json() : rejectPromise(response, url))
+        .then((visible) => visible as boolean)
 }
 
+/**
+ * Calls server to build the html for the table row for this book
+ * @param id - The book id
+ * @param owner = The data owner
+ * @returns Promise<string> - html for the row
+ */
 async function getRowHTML(id: number, owner: string) {
     const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&bDescriptions=${bDescriptions}`;
 
@@ -315,6 +366,13 @@ async function getRowHTML(id: number, owner: string) {
         .then(response => response.ok ? response.text() : rejectPromise(response, url))
 }
 
+/**
+ * Called when an add book message is received to add a table row at the top.
+ * This only processes the UI.  The add book message is sent as a result of the
+ * book having been inserted into the database.
+ * @param id - The book id
+ * @param owner - The data owner
+ */
 function AddBook(id: number, owner: string) {
     let rowid = `BookId${id}`;
 
@@ -368,6 +426,17 @@ function AddBook(id: number, owner: string) {
         });
 }
 
+/**
+ * Called when an update book message is received.
+ * This only processes the UI.  The update book message is sent as a result of the
+ * book having been updated in the database. 
+ * 1. If a row for the book is already present in the table, it is updated in-place.  
+ * 2. If the book belongs in the table (isBookVisible) but no existing row is present, one is inserted at the top.
+ * 3. If the book has a row in the table, but the book no longer meets the criteria for this page,
+ *    it is removed from the table.
+ * @param id - The book id
+ * @param owner - The data owner
+ */
 function UpdateBook(id: number, owner: string) {
     const rowid = `BookId${id}`
     let theRow = getElementById<HTMLTableRowElement>(rowid) //Try to find the row
@@ -441,9 +510,14 @@ function UpdateBook(id: number, owner: string) {
         });
 }
 
+/**
+ * Called when a delete book message is received
+ * This removes the row (if any) from the table for a book which has been deleted from the database
+ * @param id - The book id
+ * @param owner - The data owner
+ */
 function DeleteBook(id: number, owner: string) {
     const theRow = document.getElementById(`BookId${id}`)!
-    const btnSql = document.getElementById('btnSql')!
 
     if (theRow != null) {
         theRow.remove()
@@ -452,6 +526,10 @@ function DeleteBook(id: number, owner: string) {
     }
 }
 
+/**
+ * Calls the server to obtain the counts for certain column headings and updates the UI
+ * @param owner - The data owner
+ */
 function UpdateColumnCounts(owner: string) {
     const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
     if (showcounts) {

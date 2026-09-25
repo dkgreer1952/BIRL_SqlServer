@@ -99,7 +99,7 @@ function Initialize() {
         if (btnClear.textContent != confirm) {
             evt.preventDefault(); //Don't post the Filter change until the user confirms the clear
             btnClear.textContent = confirm;
-            setTimeout(function () { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
+            setTimeout(() => { btnClear.textContent = clearText }, 3000); //The user has 3 seconds to confirm the clear before the button reverts
         }
         else { //Clear confirmed
             selectFilter(0, 0)
@@ -166,7 +166,8 @@ function Initialize() {
                     AddBook(birlMsg.id, birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Updated) {
-                    UpdateBook(birlMsg.id, birlMsg.owner!)
+                    //Give any pending AddBook messages time to finish
+                    setTimeout(() => { UpdateBook(birlMsg.id, birlMsg.owner!), 2000 }); 
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
                     DeleteBook(birlMsg.id, birlMsg.owner!)
@@ -293,7 +294,6 @@ function DeleteAuthor(id: number) {
  * @param owner - The data owner
  */
 function UpdateAuthor(id: number, owner: string) {
-    //Get all the books having this author and redraw the rows
     const url = `/api/books/booksforauthor/${id}/${owner}`;
     fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((authorBooks: number[]) => {
@@ -367,6 +367,16 @@ async function getRowHTML(id: number, owner: string) {
 }
 
 /**
+ * Encapsulates any UI tasks that should be completed 
+ * at the end of AddBook, EditBook, or DeleteBook
+ * @param owner - The data owner
+ */
+function finishUIUpdates(owner: string) {
+    btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+    UpdateColumnCounts(owner);
+}
+
+/**
  * Called when an add book message is received to add a table row at the top.
  * This only processes the UI.  The add book message is sent as a result of the
  * book having been inserted into the database.
@@ -404,8 +414,7 @@ function AddBook(id: number, owner: string) {
                             tblBooks.tBodies[0].prepend(newRow);
                             window.scrollTo(0, 0);
 
-                            btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
-                            UpdateColumnCounts(owner);
+                            finishUIUpdates(owner);
                         }).catch((error) => {
                             console.error(error)
                             alert(`function BookRowPartial: ${error}`)
@@ -429,7 +438,8 @@ function AddBook(id: number, owner: string) {
 /**
  * Called when an update book message is received.
  * This only processes the UI.  The update book message is sent as a result of the
- * book having been updated in the database. 
+ * book having been updated in the database.
+ * @remarks
  * 1. If a row for the book is already present in the table, it is updated in-place.  
  * 2. If the book belongs in the table (isBookVisible) but no existing row is present, one is inserted at the top.
  * 3. If the book has a row in the table, but the book no longer meets the criteria for this page,
@@ -464,8 +474,7 @@ function UpdateBook(id: number, owner: string) {
                                     GetTooltip(theDescription)
                                 }
 
-                                UpdateColumnCounts(owner);
-                                btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                                finishUIUpdates(owner);
                             })
                             .catch((error) => {
                                 console.error(error)
@@ -486,8 +495,7 @@ function UpdateBook(id: number, owner: string) {
                                 GetTooltip(theDescription)
                             }
 
-                            UpdateColumnCounts(owner);
-                            btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                            finishUIUpdates(owner);
 
                             console.log(`UpdateBook: Updated row for book id ${id} in-place`)
                         }).catch((error) => {
@@ -501,8 +509,7 @@ function UpdateBook(id: number, owner: string) {
                 console.log(`UpdateBook: Removing row for book id ${id}`)
                 theRow?.remove();
 
-                UpdateColumnCounts(owner);
-                btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
+                finishUIUpdates(owner);
             }
         }).catch((error) => {
             console.error(error)
@@ -521,8 +528,7 @@ function DeleteBook(id: number, owner: string) {
 
     if (theRow != null) {
         theRow.remove()
-        btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
-        UpdateColumnCounts(owner);
+        finishUIUpdates(owner);
     }
 }
 

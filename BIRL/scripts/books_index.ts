@@ -289,7 +289,7 @@ function DeleteAuthor(id: number) {
 
 /**
  * Responds to an update author message by locating all books with
- * the specified author, and updating the author name on each book's row.
+ * the specified author, and updating each book's row.
  * @param id - The author id
  * @param owner - The data owner
  */

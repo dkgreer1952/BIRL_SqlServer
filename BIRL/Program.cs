@@ -288,8 +288,8 @@ bookGrp.MapDelete("/removeauthor/{id:min(1)}/{DataOwner}", (int id, string DataO
     return Results.Ok(AssignedAuthors);
 });
 
-//Called from books_index.ts and books_addedit.ts during Author refresh
-bookGrp.MapPost("/refreshauthors", ([FromBody] List<Authors> AssignedAuthors, [FromServices] BIRLContext context) =>
+//Called from books_addedit.ts during Author refresh
+bookGrp.MapPost("/refreshassignedauthors", ([FromBody] List<Authors> AssignedAuthors, [FromServices] BIRLContext context) =>
 {
     AssignedAuthors ??= [];
 

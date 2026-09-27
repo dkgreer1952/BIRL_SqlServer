@@ -9,7 +9,40 @@ const
     minBooksEl = getElementById<HTMLInputElement>('MinBooks')!,
     maxBooksEl = getElementById<HTMLInputElement>('MaxBooks')!,
     searchEl = getElementById<HTMLInputElement>('Search')!,
-    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter')!;
+    authorFilterEl = getElementById<HTMLSelectElement>('authorFilter')!,
+    tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
+
+/**
+ * Determines whether this author should be visible on this page
+ * @param AuthorId - The author id
+ * @param Owner - The data owner
+ * @returns - Promise<boolean>
+ */
+async function isAuthorVisible(AuthorId: number, Owner: string) {
+    const url = `?handler=IsVisible&AuthorId=${AuthorId}&OwnerId=${Owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
+    return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
+        .then((visible) => visible as boolean)
+}
+
+/**
+ * Gets the number of authors on this page
+ * @returns - a string with the number of authors
+ */
+function getNumAuthors(): string {
+    return tbody.rows.length.toString();
+}
+
+/**
+ * Gets the html for the row of the rquested author
+ * @param AuthorId - The author id
+ * @param Owner - The data owner
+ * @returns - Promise<string>
+ */
+async function getRowHTML(AuthorId: number, Owner: string) {
+    const url = `?handler=AuthorRowPartial&id=${AuthorId}&owner=${Owner}`
+    return await fetch(url)
+        .then(response => response.ok ? response.text() : rejectPromise(response, url))
+}
 
 function Initialize() {
     ActivatePopovers();
@@ -24,6 +57,7 @@ function Initialize() {
     authorFilterEl.onchange = () => {
         location.replace(buildUrl());
     }
+
     document.getElementById('tblAuthors')!.onclick = (evt) => {
         const btn = (evt.target as HTMLElement).closest('button.btn-wiki') as HTMLButtonElement;
 
@@ -60,7 +94,6 @@ function Initialize() {
                         url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
                         fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
                         ).then((numbooks) => {
-                            let numauthors = +numAuthors.textContent;
                             let minBooks = parseInt(minBooksEl.value);
                             let maxBooks = parseInt(maxBooksEl.value);
 
@@ -70,13 +103,13 @@ function Initialize() {
                             }
                             else {
                                 row.remove()
-                                numAuthors.textContent = (--numauthors).toString()
                             }
                         }).catch((error) => {
                             console.error(error)
                             alert(error)
                         });
                     })
+                    numAuthors.textContent = getNumAuthors();
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
                     location.reload()
@@ -102,30 +135,27 @@ function Initialize() {
                 else {
                     //This author is not presently on the screen. Should it be?
 
-                    let url = `?handler=IsVisible&AuthorId=${birlMsg.id}&OwnerId=${birlMsg.owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
-                    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                    ).then((isVisible) => {
-                        if (isVisible) {
-                            //It should be.  Create and insert it
-                            const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0]
-                            row = document.createElement('tr');
-                            row.id = `AuthorId${birlMsg.id}`
-                            url = `?handler=AuthorRowPartial&id=${birlMsg.id}&owner=${birlMsg.owner}`
-                            fetch(url)
-                                .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                                ).then((html) => {
-                                    row.innerHTML = html;
-                                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-                                    tbody.prepend(row);
-                                }).catch((error) => {
-                                    console.error(error)
-                                    alert(error)
-                                });
-                        }
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
+                    isAuthorVisible(+birlMsg.id, birlMsg.owner!)
+                        .then((belongsHere) => {
+                            if (belongsHere) {
+                                //It should be.  Create and insert it
+                                row = document.createElement('tr');
+                                row.id = `AuthorId${birlMsg.id}`
+                                getRowHTML(birlMsg.id, birlMsg.owner!)
+                                    .then((html) => {
+                                        row.innerHTML = html;
+                                        row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
+                                        tbody.prepend(row);
+                                        numAuthors.textContent = getNumAuthors();
+                                    }).catch((error) => {
+                                        console.error(error)
+                                        alert(error)
+                                    });
+                            }
+                        }).catch((error) => {
+                            console.error(error)
+                            alert(error)
+                        });
                 }
                 break;
             default:
@@ -153,6 +183,11 @@ else {
     Initialize()
 }
 
+/**
+ * Constructs the url containing the filter parameters
+ * @param searchIn - Column to search in (if any)
+ * @returns - url string
+ */
 function buildUrl(searchIn?: string): string {
     const url = `/Authors/${authorFilterEl.value}`;
     const searchParams = new URLSearchParams();
@@ -177,87 +212,89 @@ function buildUrl(searchIn?: string): string {
 }
 
 
+/**
+ * Redraws the page (without browser history) using the filter parameters
+ * @param searchIn
+ */
 function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
 }
 
+/**
+ * Adds the author to the top of the page
+ * @param id - The author id
+ * @param owner - The data owner
+ */
 function AddAuthor(id: number, owner: string) {
     const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0]
 
-    let num = +numAuthors.textContent;
-
-    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
-
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((isVisible) => {
-        if (isVisible) {
-            const newRow = document.createElement('tr') as HTMLTableRowElement;
-            newRow.id = `AuthorId${id}`
-            const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
-            fetch(url)
-                .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                ).then((html) => {
-                    newRow.innerHTML = html;
-                    tbody.prepend(newRow);
-                }).catch((error) => {
-                    console.error(error)
-                    alert(error)
-                });
-            numAuthors.textContent = (++num).toString()
-        }
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+    isAuthorVisible(id, owner)
+        .then((belongsHere) => {
+            if (belongsHere) {
+                const newRow = document.createElement('tr') as HTMLTableRowElement;
+                newRow.id = `AuthorId${id}`
+                getRowHTML(id, owner)
+                    .then((html) => {
+                        newRow.innerHTML = html;
+                        tbody.prepend(newRow);
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
+                    });
+                numAuthors.textContent = getNumAuthors();
+            }
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
 }
 
+/**
+ * Removes the author row from the table
+ * @param id - The author id
+ * @param owner - The data owner
+ */
 function DeleteAuthor(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`);
     let num = +numAuthors.textContent;
 
-    if (row != null) {
-        row.remove();
-        numAuthors.textContent = (--num).toString();
-    }
+    row?.remove();
+    numAuthors.textContent = getNumAuthors();
 }
 
+/**
+ * Updates the author row in-place, or adds row if necessary
+ * @param id - The author id
+ * @param owner - The data owner
+ */
 function UpdateAuthor(id: number, owner: string) {
     let rowid = `AuthorId${id}`;
     let row = getElementById<HTMLTableRowElement>(rowid)!;
-    const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
-    let num = +numAuthors.textContent;
-
-    const url = `?handler=IsVisible&AuthorId=${id}&OwnerId=${owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`
-
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((isVisible) => {
-        if (isVisible) {
-            if (row == null) {
-                row = document.createElement('tr');
-                row.id = rowid
-                numAuthors.textContent = (++num).toString()
+    isAuthorVisible(id, owner)
+        .then((belongsHere) => {
+            if (belongsHere) {
+                if (row == null) {
+                    row = document.createElement('tr');
+                    row.id = rowid
+                }
+                getRowHTML(id, owner)
+                    .then((html) => {
+                        row.innerHTML = html
+                        if (row.parentElement == null) {
+                            tbody.prepend(row);
+                            numAuthors.textContent = getNumAuthors();
+                        }
+                    }).catch((error) => {
+                        console.error(error)
+                        alert(error)
+                    });
             }
-            const url = `?handler=AuthorRowPartial&id=${id}&owner=${owner}`
-            fetch(url)
-                .then(response => response.ok ? response.text() : rejectPromise(response, url)
-                ).then((html) => {
-                    row.innerHTML = html
-                    if (row.parentElement == null) {
-                        tbody.prepend(row);
-                    }
-                }).catch((error) => {
-                    console.error(error)
-                    alert(error)
-                });
-        }
-        else {
-            if (row != null) {
-                row.remove();
+            else {
+                row?.remove();
+                numAuthors.textContent = getNumAuthors();
             }
-            numAuthors.textContent = (--num).toString();
-        }
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+        }).catch((error) => {
+            console.error(error)
+            alert(error)
+        });
 }

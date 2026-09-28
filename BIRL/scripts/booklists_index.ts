@@ -4,6 +4,7 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
+    tbody = getElementById<HTMLTableElement>('tblBookList')?.tBodies[0]!,
     numLists = getElementById('numlists')!;
 
 function Initialize() {
@@ -73,30 +74,56 @@ else {
     Initialize()
 }
 
+/**
+ * Gets the number of BookLists on this page
+ * @returns - a string with the number BookLists
+ */
+function getNumLists(): string {
+    return tbody.rows.length.toString();
+}
+
+/**
+ * 
+ * @param BooklistId - The Booklist id
+ * @param Owner - The data owner
+ * @returns - Promise<string>
+ */
+async function getRowHTML(BooklistId: number, Owner: string) {
+    const url = `?handler=BooklistRowPartial&id=${BooklistId}&owner=${Owner}`
+
+    return await fetch(url)
+        .then(response => response.ok ? response.text() : rejectPromise(response, url))
+}
+
+/**
+ * Adds the BookList to the top of the page
+ * @param id - The BookList id
+ * @param owner - The data owner
+ */
 function AddBooklist(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblBookList')!.tBodies[0];
-    let num = +numLists.textContent;
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `ListID${id}`;
-    const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
-    fetch(url)
-        .then(response => response.ok ? response.text() : rejectPromise(response, url)
-        ).then((html) => {
+    getRowHTML(id, owner)
+        .then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
+            numLists.textContent = getNumLists();
         }).catch((error) => {
             console.error(error)
             alert(error)
         });
-    numLists.textContent = (++num).toString();
 }
+
+/**
+ * Updates the BookList row in-place
+ * @param id - The BookList id
+ * @param owner - The data owner
+ */
 function UpdateBooklist(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
-    const url = `?handler=BooklistRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
-        fetch(url)
-            .then(response => response.ok ? response.text() : rejectPromise(response, url)
-            ).then((html) => {
+        getRowHTML(id, owner)
+            .then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {
                 console.error(error)
@@ -104,11 +131,15 @@ function UpdateBooklist(id: number, owner: string) {
             });
     }
 }
+
+/**
+ * Removes the BookList row from the table
+ * @param id - The BookList id
+ */
 function DeleteBooklist(id: number) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
-    let num = +numLists.textContent;
     if (row != null) {
         row.remove();
-        numLists.textContent = (--num).toString();
+        numLists.textContent = getNumLists();
     }
 }

@@ -445,21 +445,12 @@ public partial class BooksModel : BasePageModel
             Acquired => "ACQUIRED",
             Read => "READ",
             ModDate => "MODDATE",
-            _ => "DEFAULT"
+            //If this is a books by author view and it's the initial load, force the sort to be by "PUBLISHED" column
+            _ => AuthorID == 0 ? "DEFAULT" : "PUBLISHED"
         };
 
-        //If this is a books by author view and it's the initial load,
-        //force the sort to be by "PUBLISHED" column
-        if (AuthorID != 0 && dbCol == "DEFAULT")
-        {
-            dbCol = "PUBLISHED";
-        }
-
         //Look up the sort query for this column from the SORT table
-        var qrySort = from c in _context.Sort
-                      where c.OwnerId.Equals(ConfigOwner)
-                      && c.SortCol.Equals(dbCol)
-                      select c;
+        var qrySort = _context.Sort.Where(s => s.OwnerId.Equals(ConfigOwner) && s.SortCol.Equals(dbCol));
 
         Sort sort = qrySort.FirstOrDefault() ?? throw new ArgumentException("No Sort record found for column", dbCol);
 

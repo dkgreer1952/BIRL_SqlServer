@@ -4,7 +4,8 @@ const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
     bcConfigChanged = new BroadcastChannel(configChannel),
 
-    numGenres = getElementById('numgenres')!;
+    numGenres = getElementById('numgenres')!,
+    tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
 
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
@@ -73,30 +74,56 @@ else {
     Initialize()
 }
 
+/**
+ * Calls server to build the html for the table row for this genre
+ * @param id - The genre id
+ * @param owner = The data owner
+ * @returns Promise<string> - html for the row
+ */
+async function getRowHTML(id: number, owner: string) {
+    const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
+
+    return await fetch(url)
+        .then(response => response.ok ? response.text() : rejectPromise(response, url))
+}
+
+/**
+ * Gets the number of genre rows in the table
+ * @returns - The number of genre rows in the table as a string
+ */
+function getNumGenres(): string {
+    return tbody.rows.length.toString();
+}
+
+/**
+ * Adds a genre at the top of the table
+ * @param id - The genre id
+ * @param owner - The data owner
+ */
 function AddGenre(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
-    let num = +numGenres.textContent;
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `GenreId${id}`;
-    const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
-    fetch(url)
-        .then(response => response.ok ? response.text() : rejectPromise(response, url)
-        ).then((html) => {
+    getRowHTML(id, owner)
+        .then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
+            numGenres.textContent = getNumGenres();
         }).catch((error) => {
             console.error(error)
             alert(error)
         });
-    numGenres.textContent = (++num).toString();
 }
+
+/**
+ * Updates a genre row in-place
+ * @param id - The genre id
+ * @param owner - The data owner
+ */
 function UpdateGenre(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
-    const url = `?handler=GenreRowPartial&id=${id}&owner=${owner}`
     if (row != null) {
-        fetch(url)
-            .then(response => response.ok ? response.text() : rejectPromise(response, url)
-            ).then((html) => {
+        getRowHTML(id, owner)
+            .then((html) => {
                 row.innerHTML = html;
             }).catch((error) => {
                 console.error(error)
@@ -104,11 +131,14 @@ function UpdateGenre(id: number, owner: string) {
             });
     }
 }
+/**
+ * Removes a genre row
+ * @param id - The genre id
+ */
 function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
-    let num = +numGenres.textContent;
     if (row != null) {
         row.remove();
-        numGenres.textContent = (--num).toString();
+        numGenres.textContent = getNumGenres();
     }
 }

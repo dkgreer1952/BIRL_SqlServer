@@ -21,7 +21,9 @@ function GoodReads(title: string, AuthorName: string) {
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);
 
-    const query = fullName.length > 0 ? `${Title}%2F${fullName}` : Title;
+    const query = fullName.length > 0 ?
+        `${Title}%2F${fullName}&tab=books&filter=all&page=1&q=${Title}+${fullName}`
+        : `${Title}&tab=books&filter=title&page=1&q=${Title}`;
 
     if (SearchWindow == null || SearchWindow.closed) {
         SearchWindow = window.open(url + query);

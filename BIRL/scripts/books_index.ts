@@ -20,10 +20,15 @@ const
     queryEl = getElementById<HTMLInputElement>('jsonQuery')!,
     paramsEl = getElementById<HTMLInputElement>('jsonParams')!,
     tblBooks = getElementById<HTMLTableElement>('tblBooks')!,
+    tbody = tblBooks.tBodies[0]!,
     btnClear = getElementById<HTMLButtonElement>('btnClear')!,
     clearText = 'Clear Filter',
     confirm = 'Confirm: Clear Filter?',
     bDescriptions = parseBool(tblBooks.dataset.descriptions!);
+
+let dataOwnerCookie: string | undefined;
+let dataOwner: string | null = null;
+let lastRowCount: number;
 
 let showcounts = parseBool(document.querySelector<HTMLElement>(`[data-columncounts]`)!.dataset.columncounts!);
 
@@ -160,7 +165,8 @@ function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
-            case dataItems.DataOwner: location.href = '/Books'; break;
+            case dataItems.DataOwner:
+                location.href = '/Books'; break;
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added) {
                     AddBook(birlMsg.id, birlMsg.owner!)
@@ -215,6 +221,13 @@ function Initialize() {
         };
     };
 
+    dataOwnerCookie = tblBooks.dataset.cookieName;
+    if (dataOwnerCookie) {
+        dataOwner = getCookie(dataOwnerCookie);
+    }
+
+    lastRowCount = tbody.rows.length;
+
     InitSort();
 
 } //Initialize
@@ -229,20 +242,36 @@ else {
 }
 
 /**
+ * Monitors the table body for any changes to
+ * (1) the number of rows, or
+ * (2) an update to a row
+ * and updates the count at the top of the page
+ * @remarks
+ * subtree: true option because we need to monitor for row updates
+ * in order for UpdateColumnCounts to work
+ */
+new MutationObserver((mutations) => {
+    let count = tbody.children.length;
+
+    if (count !== lastRowCount) {
+        lastRowCount = count;
+        btnSql.textContent = count.toString();
+    }
+    if (dataOwner) {
+        UpdateColumnCounts(dataOwner);
+    }
+}).observe(tbody, { childList: true, subtree: true });
+
+/**
  * Saves a newly-selected filter to the users configuration
  * @param groupId - The selected group id
  * @param filterId - The selected filter id
  * @returns Promise<Response>
  */
 async function selectFilter(groupId: number, filterId: number) {
-    let dataOwner: string | null = null;
-    let dataOwnerCookie = tblBooks.dataset.cookieName;
-    if (dataOwnerCookie) {
-        dataOwner = getCookie(dataOwnerCookie);
-    }
-    dataOwner ??= '*';
 
-    const url = `/api/selectfilter/${dataOwner}/${groupId}/${filterId}`
+    const url = `/api/selectfilter/${groupId}/${filterId}` + (dataOwner ? `/${dataOwner}` : '');
+
     return await fetch(url, {
         method: 'put'
     }).then((response) => response.ok ? response : rejectPromise(response, url));
@@ -367,16 +396,6 @@ async function getRowHTML(id: number, owner: string) {
 }
 
 /**
- * Encapsulates any UI tasks that should be completed 
- * at the end of AddBook, EditBook, or DeleteBook
- * @param owner - The data owner
- */
-function finishUIUpdates(owner: string) {
-    btnSql.textContent = tblBooks.tBodies[0].rows.length.toString();
-    UpdateColumnCounts(owner);
-}
-
-/**
  * Called when an add book message is received to add a table row at the top.
  * This only processes the UI.  The add book message is sent as a result of the
  * book having been inserted into the database.
@@ -411,10 +430,8 @@ function AddBook(id: number, owner: string) {
                             }
                             //Insert the off-DOM row at the top
                             console.log(`Inserting row at top for book id: ${id}`)
-                            tblBooks.tBodies[0].prepend(newRow);
+                            tbody.prepend(newRow);
                             window.scrollTo(0, 0);
-
-                            finishUIUpdates(owner);
                         }).catch((error) => {
                             console.error(error)
                             alert(`function BookRowPartial: ${error}`)
@@ -466,15 +483,13 @@ function UpdateBook(id: number, owner: string) {
                             .then((html) => {
                                 theRow!.innerHTML = html;
                                 console.log(`UpdateBook: Inserting row at top for book id: ${id}`)
-                                tblBooks.tBodies[0].prepend(theRow!);
+                                tbody.prepend(theRow!);
                                 window.scrollTo(0, 0);
 
                                 const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
                                 if (theDescription != null) {
                                     GetTooltip(theDescription)
                                 }
-
-                                finishUIUpdates(owner);
                             })
                             .catch((error) => {
                                 console.error(error)
@@ -494,9 +509,6 @@ function UpdateBook(id: number, owner: string) {
                             if (theDescription != null) {
                                 GetTooltip(theDescription)
                             }
-
-                            finishUIUpdates(owner);
-
                             console.log(`UpdateBook: Updated row for book id ${id} in-place`)
                         }).catch((error) => {
                             console.error(error)
@@ -508,8 +520,6 @@ function UpdateBook(id: number, owner: string) {
                 //Row is filtered out
                 console.log(`UpdateBook: Removing row for book id ${id}`)
                 theRow?.remove();
-
-                finishUIUpdates(owner);
             }
         }).catch((error) => {
             console.error(error)
@@ -528,7 +538,6 @@ function DeleteBook(id: number, owner: string) {
 
     if (theRow != null) {
         theRow.remove()
-        finishUIUpdates(owner);
     }
 }
 

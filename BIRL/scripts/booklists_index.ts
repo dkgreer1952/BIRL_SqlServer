@@ -7,6 +7,8 @@ const
     tbody = getElementById<HTMLTableElement>('tblBookList')?.tBodies[0]!,
     numLists = getElementById('numlists')!;
 
+let lastRowCount: number;
+
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
@@ -61,6 +63,8 @@ function Initialize() {
         };
     };
 
+    lastRowCount = tbody.rows.length;
+
     InitSort();
 
 }
@@ -75,12 +79,17 @@ else {
 }
 
 /**
- * Gets the number of BookLists on this page
- * @returns - a string with the number BookLists
+ * Monitors the table body for any changes to the number of rows,
+ * and updates the count at the top of the page
  */
-function getNumLists(): string {
-    return tbody.rows.length.toString();
-}
+new MutationObserver((mutations) => {
+    let count = tbody.children.length;
+
+    if (count !== lastRowCount) {
+        lastRowCount = count;
+        numLists.textContent = count.toString();
+    }
+}).observe(tbody, { childList: true, subtree: false });
 
 /**
  * 
@@ -107,7 +116,6 @@ function AddBooklist(id: number, owner: string) {
         .then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
-            numLists.textContent = getNumLists();
         }).catch((error) => {
             console.error(error)
             alert(error)
@@ -140,6 +148,5 @@ function DeleteBooklist(id: number) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
     if (row != null) {
         row.remove();
-        numLists.textContent = getNumLists();
     }
 }

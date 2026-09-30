@@ -7,6 +7,8 @@ const
     numGenres = getElementById('numgenres')!,
     tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
 
+let lastRowCount: number;
+
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
@@ -61,6 +63,8 @@ function Initialize() {
         };
     };
 
+    lastRowCount = tbody.rows.length;
+
     InitSort();
 
 }
@@ -73,6 +77,19 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
+/**
+ * Monitors the table body for any changes to the number of rows,
+ * and updates the count at the top of the page
+ */
+new MutationObserver((mutations) => {
+    let count = tbody.children.length;
+
+    if (count !== lastRowCount) {
+        lastRowCount = count;
+        numGenres.textContent = count.toString();
+    }
+}).observe(tbody, { childList: true, subtree: false });
 
 /**
  * Calls server to build the html for the table row for this genre
@@ -88,14 +105,6 @@ async function getRowHTML(id: number, owner: string) {
 }
 
 /**
- * Gets the number of genre rows in the table
- * @returns - The number of genre rows in the table as a string
- */
-function getNumGenres(): string {
-    return tbody.rows.length.toString();
-}
-
-/**
  * Adds a genre at the top of the table
  * @param id - The genre id
  * @param owner - The data owner
@@ -107,7 +116,6 @@ function AddGenre(id: number, owner: string) {
         .then((html) => {
             newRow.innerHTML = html;
             tbody.prepend(newRow);
-            numGenres.textContent = getNumGenres();
         }).catch((error) => {
             console.error(error)
             alert(error)
@@ -139,6 +147,5 @@ function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
     if (row != null) {
         row.remove();
-        numGenres.textContent = getNumGenres();
     }
 }

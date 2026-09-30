@@ -12,6 +12,8 @@ const
     authorFilterEl = getElementById<HTMLSelectElement>('authorFilter')!,
     tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
 
+let lastRowCount: number;
+
 /**
  * Determines whether this author should be visible on this page
  * @param AuthorId - The author id
@@ -22,14 +24,6 @@ async function isAuthorVisible(AuthorId: number, Owner: string) {
     const url = `?handler=IsVisible&AuthorId=${AuthorId}&OwnerId=${Owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
     return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
         .then((visible) => visible as boolean)
-}
-
-/**
- * Gets the number of authors on this page
- * @returns - a string with the number of authors
- */
-function getNumAuthors(): string {
-    return tbody.rows.length.toString();
 }
 
 /**
@@ -109,7 +103,6 @@ function Initialize() {
                             alert(error)
                         });
                     })
-                    numAuthors.textContent = getNumAuthors();
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
                     location.reload()
@@ -146,7 +139,6 @@ function Initialize() {
                                         row.innerHTML = html;
                                         row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                                         tbody.prepend(row);
-                                        numAuthors.textContent = getNumAuthors();
                                     }).catch((error) => {
                                         console.error(error)
                                         alert(error)
@@ -170,6 +162,8 @@ function Initialize() {
         };
     };
 
+    lastRowCount = tbody.rows.length;
+
     InitSort();
 
 } //Initialize
@@ -182,6 +176,19 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
+/**
+ * Monitors the table body for any changes to the number of rows,
+ * and updates the count at the top of the page
+ */
+new MutationObserver((mutations) => {
+    let count = tbody.children.length;
+
+    if (count !== lastRowCount) {
+        lastRowCount = count;
+        numAuthors.textContent = count.toString();
+    }
+}).observe(tbody, { childList: true, subtree: false });
 
 /**
  * Constructs the url containing the filter parameters
@@ -241,7 +248,6 @@ function AddAuthor(id: number, owner: string) {
                         console.error(error)
                         alert(error)
                     });
-                numAuthors.textContent = getNumAuthors();
             }
         }).catch((error) => {
             console.error(error)
@@ -259,7 +265,6 @@ function DeleteAuthor(id: number, owner: string) {
     let num = +numAuthors.textContent;
 
     row?.remove();
-    numAuthors.textContent = getNumAuthors();
 }
 
 /**
@@ -282,7 +287,6 @@ function UpdateAuthor(id: number, owner: string) {
                         row.innerHTML = html
                         if (row.parentElement == null) {
                             tbody.prepend(row);
-                            numAuthors.textContent = getNumAuthors();
                         }
                     }).catch((error) => {
                         console.error(error)
@@ -291,7 +295,6 @@ function UpdateAuthor(id: number, owner: string) {
             }
             else {
                 row?.remove();
-                numAuthors.textContent = getNumAuthors();
             }
         }).catch((error) => {
             console.error(error)

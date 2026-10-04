@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort } from 'globals';
+﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort, AuthorRecord } from 'globals';
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
@@ -170,18 +170,22 @@ function Initialize() {
             case dataItems.DataOwner:
                 location.href = '/Books'; break;
             case dataItems.Book:
-                //Javascript is asynchronous and cannot guarantee that messages will be received in the order they were sent.
-                //Here we handle the case where an AddBook message is received after an UpdateBook message for the same book id
-                //We keep track of any pending AddBook promises and wait for them to settle before processing the UpdateBook message
+                /*
+                Javascript is asynchronous and cannot guarantee that messages will be received in the order they were sent.
+                Here we handle the case where an AddBook message is received after an UpdateBook message
+                We keep track of any pending AddBook promises and wait for them to settle before processing the UpdateBook message
+                This ensures that the book row is added to the table before it is updated, 
+                so the row always reflects the latest data from the database.
+                */
                 if (birlMsg.action == dataActions.Added) {
                     console.log(`AddBook message received for book id ${birlMsg.id}.`)
-                    addBookPromises.push(AddBook(birlMsg.id, birlMsg.owner!));
+                    addBookPromises.push(AddUpdateBook(birlMsg.id, birlMsg.owner!));
                 }
                 else if (birlMsg.action == dataActions.Updated) {
                     console.log(`UpdateBook message received for book id ${birlMsg.id}.`)
                     //Give any pending AddBook calls time to finish before updating book rows
                     Promise.all(addBookPromises).then(() => {
-                        UpdateBook(birlMsg.id, birlMsg.owner!);
+                        AddUpdateBook(birlMsg.id, birlMsg.owner!);
                         addBookPromises.length = 0; //All AddBooks processed - Clear the array
                     });
                 }
@@ -326,17 +330,20 @@ function DeleteAuthor(id: number) {
 }
 
 /**
- * Responds to an update author message by locating all books with
- * the specified author, and updating each book's row.
+ * Responds to an update author message by locating all elements with
+ * the specified author, and updating each one with the new information from the database.
  * @param id - The author id
  * @param owner - The data owner
  */
 function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/books/booksforauthor/${id}/${owner}`;
+    const url = `/api/authors/author/${id}/${owner}`;
     fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((authorBooks: number[]) => {
-        authorBooks.forEach(bookId => {
-            UpdateBook(bookId, owner);
+    ).then((json) => {
+        const authorRecord = json as AuthorRecord;
+        let authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
+        authors.forEach(author => {
+            author.dataset.authorName = authorRecord.name;
+            author.textContent = authorRecord.nameAndRole;
         })
     }).catch((error) => {
         console.error(error)
@@ -405,69 +412,9 @@ async function getRowHTML(id: number, owner: string) {
 }
 
 /**
- * Called when an add book message is received to add a table row at the top.
- * This only processes the UI.  The add book message is sent as a result of the
- * book having been inserted into the database.
- * @param id - The book id
- * @param owner - The data owner
- * @returns Promise<number> - The book id.  This allows the caller to await the promise if desired.
- */
-async function AddBook(id: number, owner: string) {
-    let rowid = `BookId${id}`;
-
-    try {
-        const existingRow = getElementById<HTMLTableRowElement>(rowid);
-        if (existingRow) {
-            //This should never happen, but if it does, throw an error to prevent duplicate rows
-            throw new Error(`A row already exists for book id ${id}! Aborting.`);
-        }
-
-        const belongsHere = await isBookVisible(id)
-        if (belongsHere) {
-            //Create a new row off-DOM and populate it
-            const newRow = document.createElement('tr');
-            const rowCreated = newRow instanceof HTMLTableRowElement;
-
-            if (rowCreated) {
-                newRow.id = rowid;
-                newRow.innerHTML = await getRowHTML(id, owner);
-                const theDescription = newRow.querySelector('[data-bs-toggle="tooltip"]')
-                if (theDescription != null) {
-                    GetTooltip(theDescription)
-                }
-                //Insert the off-DOM row at the top
-                tbody.prepend(newRow);
-                window.scrollTo(0, 0);
-                console.log(`AddBook: Completed new row for book id: ${id}`)
-            }
-            else {
-                throw new Error(`AddBook: Failed to create row for book id: ${id}`)
-            }
-        }
-        else {
-            console.log(`Book id ${id} is filtered out for this page.  No row inserted.`)
-        }
-    }
-    catch (error) {
-        if (error instanceof Error) {
-            const errMsg = `AddBook: ${error.message}`;
-            console.error(errMsg)
-            alert(errMsg);
-        }
-        else {
-            console.error(error)
-            alert(error);
-        }
-        return Promise.reject(error);
-    }
-
-    return Promise.resolve(id); //Default result is a resolved promise so that the caller can await it if desired;
-}
-
-/**
- * Called when an update book message is received.
- * This only processes the UI.  The update book message is sent as a result of the
- * book having been updated in the database.
+ * Called when an add or update book message is received.
+ * This only processes the UI.  The book message is sent as a result of the
+ * book having been added or updated in the database.
  * @remarks 
  * 1. If a row for the book is already present in the table, it is updated in-place.  
  * 2. If the book belongs in the table (isBookVisible) but no existing row is present, one is inserted at the top.
@@ -476,7 +423,7 @@ async function AddBook(id: number, owner: string) {
  * @param id - The book id
  * @param owner - The data owner
  */
-async function UpdateBook(id: number, owner: string) {
+async function AddUpdateBook(id: number, owner: string) {
 
     const rowid = `BookId${id}`
     let theRow = getElementById<HTMLTableRowElement>(rowid) //Try to find the row
@@ -494,36 +441,32 @@ async function UpdateBook(id: number, owner: string) {
                     theRow!.innerHTML = await getRowHTML(id, owner);
                     tbody.prepend(theRow!);
                     window.scrollTo(0, 0);
-                    console.log(`UpdateBook: Completed row at top for book id: ${id}`)
-
-                    const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
-                    if (theDescription != null) {
-                        GetTooltip(theDescription)
-                    }
+                    console.log(`AddUpdateBook: Completed row at top for book id: ${id}`)
                 }
                 else {
-                    throw new Error(`UpdateBook: Failed to create new row for book id: ${id}`)
+                    throw new Error(`Failed to create new row for book id: ${id}`)
                 }
             }
             else {
                 //Row existed. Update it in-place
                 theRow.innerHTML = await getRowHTML(id, owner);
-                const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
-                if (theDescription != null) {
-                    GetTooltip(theDescription)
-                }
-                console.log(`UpdateBook: Completed updating row for book id ${id} in-place`)
+                console.log(`AddUpdateBook: Completed updating row for book id ${id} in-place`)
+            }
+
+            const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
+            if (theDescription != null) {
+                GetTooltip(theDescription)
             }
         }
         else if (theRow) {
             //Row is filtered out
-            console.log(`UpdateBook: Book is filtered out. Removing row for book id ${id}`)
+            console.log(`AddUpdateBook: Book is filtered out. Removing row for book id ${id}`)
             theRow.remove();
         }
     }
     catch (error) {
         if (error instanceof Error) {
-            const errMsg = `UpdateBook: ${error.message}`;
+            const errMsg = `AddUpdateBook: ${error.message}`;
             console.error(errMsg)
             alert(errMsg);
         }
@@ -534,9 +477,8 @@ async function UpdateBook(id: number, owner: string) {
         return Promise.reject(error);
     }
 
-    return Promise.resolve(id); //Default result is a resolved promise so that the caller can await it if desired;
+    return id; //Default result is a resolved promise so that the caller can await it if desired;
 }
-
 
 /**
  * Called when a delete book message is received

@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort } from 'globals'
+﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort, AuthorRecord } from 'globals'
 import { GoodReads } from 'search_lib';
 
 const
@@ -8,13 +8,14 @@ const
     oldListAgeEl = getElementById<HTMLInputElement>('OldListAge')!,
     searchEl = getElementById<HTMLInputElement>('Search')!,
     booksTbl = getElementById<HTMLTableElement>('tblBooks')!,
-    numBooks = getElementById<HTMLSpanElement>('numbooks')!;;
+    numBooks = getElementById<HTMLSpanElement>('numbooks')!;
+
 function BooksClicked(evt: Event) {
     const target = evt.target as Element | null;
     if (target == null) return;
 
-    const el = target.closest('span[data-authorname]') as HTMLElement | null;
-    if (el != null) GoodReads(el.textContent ?? '', el.dataset.authorname ?? ''); 
+    const el = target.closest(`span[data-authorname]`) as HTMLElement | null;
+    if (el != null) GoodReads(el.textContent ?? '', el.dataset.authorname ?? '');
 }
 
 document.getElementById('tblBooks')!.onclick = BooksClicked
@@ -112,12 +113,13 @@ function search(searchIn?: string) {
 }
 
 function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/authors/authorname/${id}/${owner}`
-    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((name) => {
+    const url = `/api/authors/author/${id}/${owner}`
+    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
+    ).then((json) => {
+        const authorRecord = json as AuthorRecord;
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
-            author.textContent = name
+            author.textContent = authorRecord.nameAndRole
         })
     }).catch((error) => {
         console.error(error)
@@ -179,13 +181,12 @@ function AddBook(id: number, owner: string) {
             console.error(error)
             alert(error)
         });
-
 }
 
 function UpdateBook(id: number, owner: string) {
     let bookRow = getElementById<HTMLTableRowElement>(`BookId${id}`);
     const oldListAgeEl = document.querySelector<HTMLTableElement>(`*[data-old-list-age]`);
-    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`
+    const url = `?handler=BookRowPartial&id=${id}&owner=${owner}&oldListAge=${oldListAgeEl?.dataset.oldListAge}`;
     fetch(url)
         .then(response => response.ok ? response.text() : rejectPromise(response, url)
         ).then((html) => {

@@ -26,6 +26,9 @@ public class Booklist
     public DateTime? CreateDate { get; set; }
 }
 
+//Manually synchronize AuthorRecord with AuthorRecord interface in globals.ts
+public record AuthorRecord(int Id, string Name, string AKA, string Role, string Born, string Died, string NameAndRole);
+
 //Manually synchronize Author class in globals.ts with this class
 public class Authors
 {

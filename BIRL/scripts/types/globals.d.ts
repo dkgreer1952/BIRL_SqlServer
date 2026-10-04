@@ -81,6 +81,17 @@
     const configChannel: string;
     const jsontype: string;
 
+    //Manually synchronize this with AuthorRecord in BasePageModel.cs
+   interface AuthorRecord {
+        id: number,
+        name: string,
+        aka: string,
+        role: string,
+        born: string,
+        died: string,
+        nameAndRole: string,
+    }
+
     interface IdataItems {
         readonly DataOwner: string;
         readonly Book: string;
@@ -164,5 +175,5 @@
      * Initializes sort functionality on table column headers
      */
     function InitSort(): void;
-    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort };
+    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort, AuthorRecord };
 }

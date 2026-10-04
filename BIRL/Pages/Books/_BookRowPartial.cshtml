@@ -33,7 +33,7 @@
         dBook["Genreid"] = "";
         <div data-authorid="@author.AuthorID" class="clearfix">
             <button type="button" class="btn-wiki float-end" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
-            <a asp-page="./Index" asp-all-route-data="dBook" data-author-name="@author.AuthorName" target="_blank" title="Books by this author">@author.AuthorAndRole</a>
+            <a asp-page="./Index" data-authorid="@author.AuthorID" data-author-name="@author.AuthorName" asp-all-route-data="dBook" target="_blank" title="Books by this author">@author.AuthorAndRole</a>
         </div>
     }
 </td>

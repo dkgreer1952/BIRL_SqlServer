@@ -11,6 +11,17 @@ const
     configChannel = 'ConfigChanged',
     jsontype = 'application/json';
 
+//Manually synchronize this with AuthorRecord in BasePageModel.cs
+interface AuthorRecord {
+    id: number,
+    name: string,
+    aka: string,
+    role: string,
+    born: string,
+    died: string,
+    nameAndRole: string,
+}
+
 //Manually synchronize dataItems with DataItems in BasePageModel.cs
 interface IdataItems {
     readonly DataOwner: string;
@@ -221,4 +232,4 @@ function InitSort() {
     }
 }
 
-export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort }
+export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort, AuthorRecord }

@@ -37,7 +37,6 @@
                 <textarea asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" style="height: 5.5em;" class="@elementclass"></textarea>
                 <label asp-for="Author.AuthorName"></label>
             </div>
-            <span asp-validation-for="Author.AuthorName"></span>
             <div>
                 <button type="button" id="btnWiki" class="btn btn-info btn-sm rounded" title="Look up author on Wikipedia">
                     <i class="fa-brands fa-wikipedia-w fa-2x"></i>
@@ -55,6 +54,7 @@
                 }
             </div>
         </div>
+        <span asp-validation-for="Author.AuthorName"></span>
         <div class="d-flex align-items-center justify-content-start">
             <div class="form-floating">
                 <input asp-for="Author.Aka" tabindex="2" style="width:235px;" class="@elementclass" />

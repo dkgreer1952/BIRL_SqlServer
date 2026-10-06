@@ -82,7 +82,7 @@ else {
  * Monitors the table body for any changes to the number of rows,
  * and updates the count at the top of the page
  */
-new MutationObserver((mutations) => {
+new MutationObserver(() => {
     let count = tbody.children.length;
 
     if (count !== lastRowCount) {

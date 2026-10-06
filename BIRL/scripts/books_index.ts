@@ -264,7 +264,7 @@ else {
  * subtree: true option because we need to monitor for row updates
  * in order for UpdateColumnCounts to work
  */
-new MutationObserver((mutations) => {
+new MutationObserver(() => {
     let count = tbody.children.length;
 
     if (count !== lastRowCount) {
@@ -324,9 +324,11 @@ function search(searchIn?: string) {
  * the specified author, and removing the author from each book's row.
  * @param id - The deleted author id
  */
-function DeleteAuthor(id: number) {
+async function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
-    authors.forEach(author => author.remove())
+    for await (const author of authors) {
+        author.remove();
+    }
 }
 
 /**
@@ -335,20 +337,20 @@ function DeleteAuthor(id: number) {
  * @param id - The author id
  * @param owner - The data owner
  */
-function UpdateAuthor(id: number, owner: string) {
+async function UpdateAuthor(id: number, owner: string) {
     const url = `/api/authors/author/${id}/${owner}`;
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((json) => {
-        const authorRecord = json as AuthorRecord;
-        let authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
-        authors.forEach(author => {
+    try {
+        const authorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorRecord;
+        const authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
+        for await (const author of authors) {
             author.dataset.authorName = authorRecord.name;
             author.textContent = authorRecord.nameAndRole;
-        })
-    }).catch((error) => {
+        }
+    }
+    catch (error) {
         console.error(error)
         alert(error)
-    });
+    }
 }
 
 /**
@@ -356,9 +358,11 @@ function UpdateAuthor(id: number, owner: string) {
  * the specified genre, and removing the genre from each book's row.
  * @param id - The genre id
  */
-function DeleteGenre(id: number) {
-    let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
-    genres.forEach(genre => genre.remove())
+async function DeleteGenre(id: number) {
+    const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
+    for await (const genre of genres) {
+        genre.remove();
+    }
 }
 
 /**
@@ -367,16 +371,19 @@ function DeleteGenre(id: number) {
  * @param id - The genre id
  * @param owner - The data owner
  */
-function UpdateGenre(id: number, owner: string) {
+async function UpdateGenre(id: number, owner: string) {
     const url = `/api/genres/genrename/${id}/${owner}`
-    fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((name) => {
-        let genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
-        genres.forEach(genre => genre.textContent = name)
-    }).catch((error) => {
+    try {
+        const name = await fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url));
+        const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
+        for await (const genre of genres) {
+            genre.textContent = name;
+        }
+    }
+    catch (error) {
         console.error(error)
         alert(error)
-    });
+    }
 }
 
 /**

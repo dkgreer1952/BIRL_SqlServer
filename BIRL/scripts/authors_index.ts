@@ -82,27 +82,7 @@ function Initialize() {
             case dataItems.DataOwner: location.href = '/Authors'; break;
             case dataItems.Book:
                 if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                    let url: string;
-                    rows.forEach(row => {
-                        url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                        fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                        ).then((numbooks) => {
-                            let minBooks = parseInt(minBooksEl.value);
-                            let maxBooks = parseInt(maxBooksEl.value);
-
-                            if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
-                                row.querySelector('a.numbooks')!.textContent = numbooks
-                                row.removeAttribute(dataItems.BookAttribute)
-                            }
-                            else {
-                                row.remove()
-                            }
-                        }).catch((error) => {
-                            console.error(error)
-                            alert(error)
-                        });
-                    })
+                    AddUpdateBooks(birlMsg.owner!)
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
                     location.reload()
@@ -121,34 +101,7 @@ function Initialize() {
                 }
                 break;
             case dataItems.BooksAuthorsLink:
-                let row = getElementById<HTMLTableRowElement>(`AuthorId${birlMsg.id}`)!;
-                if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-                }
-                else {
-                    //This author is not presently on the screen. Should it be?
-
-                    isAuthorVisible(+birlMsg.id, birlMsg.owner!)
-                        .then((belongsHere) => {
-                            if (belongsHere) {
-                                //It should be.  Create and insert it
-                                row = document.createElement('tr');
-                                row.id = `AuthorId${birlMsg.id}`
-                                getRowHTML(birlMsg.id, birlMsg.owner!)
-                                    .then((html) => {
-                                        row.innerHTML = html;
-                                        row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-                                        tbody.prepend(row);
-                                    }).catch((error) => {
-                                        console.error(error)
-                                        alert(error)
-                                    });
-                            }
-                        }).catch((error) => {
-                            console.error(error)
-                            alert(error)
-                        });
-                }
+                AddBookAttribute(birlMsg.id, birlMsg.owner!);
                 break;
             default:
         };
@@ -177,6 +130,60 @@ else {
     Initialize()
 }
 
+async function AddUpdateBooks(owner: string) {
+    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
+    let url: string;
+    let numbooks = 0;
+
+    try {
+        for await (const row of rows) {
+            const url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${owner}`
+            let minBooks = parseInt(minBooksEl.value);
+            let maxBooks = parseInt(maxBooksEl.value);
+            numbooks = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+
+            if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
+                row.querySelector('a.numbooks')!.textContent = numbooks.toString()
+                row.removeAttribute(dataItems.BookAttribute)
+            }
+            else {
+                row.remove()
+            }
+        }
+    }
+    catch (error) {
+        console.error(error)
+        alert(error)
+    }
+}
+
+async function AddBookAttribute(authorId: number, owner: string) {
+    let row = getElementById<HTMLTableRowElement>(`AuthorId${authorId}`)!;
+    if (row != null) {
+        row.setAttribute(dataItems.BookAttribute, authorId.toString());
+    }
+    else {
+        //This author is not presently on the screen. Should it be?
+
+        try {
+            const belongsHere = await isAuthorVisible(authorId, owner);
+            if (belongsHere) {
+                //It should be.  Create and insert it
+                row = document.createElement('tr');
+                row.id = `AuthorId${authorId}`
+                const html = await getRowHTML(authorId, owner);
+                row.innerHTML = html;
+                row.setAttribute(dataItems.BookAttribute, authorId.toString());
+                tbody.prepend(row);
+            }
+        }
+        catch (error) {
+            console.error(error);
+            alert(error);
+        }
+    }
+}
+
 /**
  * Monitors the table body for any changes to the number of rows,
  * and updates the count at the top of the page
@@ -190,9 +197,10 @@ new MutationObserver(() => {
     }
 }).observe(tbody, { childList: true, subtree: false });
 
+
 /**
  * Constructs the url containing the filter parameters
- * @param searchIn - Column to search in (if any)
+ * @param searchIn
  * @returns - url string
  */
 function buildUrl(searchIn?: string): string {
@@ -218,7 +226,6 @@ function buildUrl(searchIn?: string): string {
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
 }
 
-
 /**
  * Redraws the page (without browser history) using the filter parameters
  * @param searchIn
@@ -232,27 +239,22 @@ function search(searchIn?: string) {
  * @param id - The author id
  * @param owner - The data owner
  */
-function AddAuthor(id: number, owner: string) {
-    const tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0]
+async function AddAuthor(id: number, owner: string) {
 
-    isAuthorVisible(id, owner)
-        .then((belongsHere) => {
-            if (belongsHere) {
-                const newRow = document.createElement('tr') as HTMLTableRowElement;
-                newRow.id = `AuthorId${id}`
-                getRowHTML(id, owner)
-                    .then((html) => {
-                        newRow.innerHTML = html;
-                        tbody.prepend(newRow);
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
-            }
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+    try {
+        const belongsHere = await isAuthorVisible(id, owner);
+        if (belongsHere) {
+            const newRow = document.createElement('tr') as HTMLTableRowElement;
+            newRow.id = `AuthorId${id}`
+            const html = await getRowHTML(id, owner);
+            newRow.innerHTML = html;
+            tbody.prepend(newRow);
+        }
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -260,9 +262,8 @@ function AddAuthor(id: number, owner: string) {
  * @param id - The author id
  * @param owner - The data owner
  */
-function DeleteAuthor(id: number, owner: string) {
+async function DeleteAuthor(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`);
-    let num = +numAuthors.textContent;
 
     row?.remove();
 }
@@ -272,32 +273,30 @@ function DeleteAuthor(id: number, owner: string) {
  * @param id - The author id
  * @param owner - The data owner
  */
-function UpdateAuthor(id: number, owner: string) {
+async function UpdateAuthor(id: number, owner: string) {
     let rowid = `AuthorId${id}`;
     let row = getElementById<HTMLTableRowElement>(rowid)!;
-    isAuthorVisible(id, owner)
-        .then((belongsHere) => {
-            if (belongsHere) {
-                if (row == null) {
-                    row = document.createElement('tr');
-                    row.id = rowid
-                }
-                getRowHTML(id, owner)
-                    .then((html) => {
-                        row.innerHTML = html
-                        if (row.parentElement == null) {
-                            tbody.prepend(row);
-                        }
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
+
+    try {
+        const belongsHere = await isAuthorVisible(id, owner);
+        if (belongsHere) {
+            const html = await getRowHTML(id, owner);
+            if (row == null) {
+                row = document.createElement('tr');
+                row.id = rowid
+                row.innerHTML = html;
+                tbody.prepend(row);
             }
             else {
-                row?.remove();
+                row.innerHTML = html;
             }
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
-}
+        }
+        else {
+            row?.remove();
+        }
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }   
+};

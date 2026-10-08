@@ -9,30 +9,18 @@ const
 
 let lastRowCount: number;
 
+interface ListNumBooks {
+    listId: number;
+    numBooks: number;
+}
+
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = '/Booklists'; break;
             case dataItems.Book:
-                if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                    let url: string;
-                    rows.forEach(row => {
-                        url = `/api/lists/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                        fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                        ).then((numbooks) => {
-                            row.querySelector("a.numbooks")!.textContent = numbooks;
-                            row.removeAttribute(dataItems.BookAttribute);
-                        }).catch((error) => {
-                            console.error(error)
-                            alert(error)
-                        });
-                    });
-                }
-                else if (birlMsg.action == dataActions.Deleted) {
-                    location.reload();
-                }
+                UpdateNumBooks(birlMsg.owner!);
                 break;
             case dataItems.Booklist:
                 if (birlMsg.action == dataActions.Added) {
@@ -43,12 +31,6 @@ function Initialize() {
                 }
                 else if (birlMsg.action == dataActions.Updated) {
                     UpdateBooklist(birlMsg.id, birlMsg.owner!);
-                }
-                break;
-            case dataItems.BooksListsLink:
-                const row = getElementById<HTMLTableRowElement>(`ListID${birlMsg.id}`);
-                if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
                 }
                 break;
             default:
@@ -109,17 +91,17 @@ async function getRowHTML(BooklistId: number, Owner: string) {
  * @param id - The BookList id
  * @param owner - The data owner
  */
-function AddBooklist(id: number, owner: string) {
+async function AddBooklist(id: number, owner: string) {
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `ListID${id}`;
-    getRowHTML(id, owner)
-        .then((html) => {
-            newRow.innerHTML = html;
-            tbody.prepend(newRow);
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+    try {
+        const html = await getRowHTML(id, owner);
+        newRow.innerHTML = html;
+        tbody.prepend(newRow);
+    } catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -127,16 +109,16 @@ function AddBooklist(id: number, owner: string) {
  * @param id - The BookList id
  * @param owner - The data owner
  */
-function UpdateBooklist(id: number, owner: string) {
+async function UpdateBooklist(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
     if (row != null) {
-        getRowHTML(id, owner)
-            .then((html) => {
-                row.innerHTML = html;
-            }).catch((error) => {
-                console.error(error)
-                alert(error)
-            });
+        try {
+            const html = await getRowHTML(id, owner);
+            row.innerHTML = html;
+        } catch (error) {
+            console.error(error);
+            alert(error);
+        }
     }
 }
 
@@ -144,9 +126,32 @@ function UpdateBooklist(id: number, owner: string) {
  * Removes the BookList row from the table
  * @param id - The BookList id
  */
-function DeleteBooklist(id: number) {
+async function DeleteBooklist(id: number) {
     const row = getElementById<HTMLTableRowElement>(`ListID${id}`);
     if (row != null) {
         row.remove();
+    }
+}
+
+/**
+ * Obtains the number of books in each list for the specified owner, and updates the table rows accordingly
+ * @param owner
+ */
+async function UpdateNumBooks(owner: string) {
+    let url = `api/lists/listsnumbooks/${owner}`;
+    let row: HTMLTableRowElement | null = null;
+
+    try {
+        const listRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as ListNumBooks[];
+        for await (const listRec of listRecs) {
+            row = getElementById<HTMLTableRowElement>(`ListID${listRec.listId}`);
+            if (row != null) {
+                row.querySelector("a.numbooks")!.textContent = listRec.numBooks.toString();
+            }
+        }
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
     }
 }

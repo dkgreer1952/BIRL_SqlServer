@@ -2,6 +2,7 @@ using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Genres;
 
+public record GenreNumBooks(int genreId, int numBooks);
 public class GenreItem
 {
     public int GenreId { get; set; }

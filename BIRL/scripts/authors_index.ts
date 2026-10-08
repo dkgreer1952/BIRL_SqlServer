@@ -14,6 +14,11 @@ const
 
 let lastRowCount: number;
 
+interface AuthorNumBooks {
+    authorId: number;
+    numBooks: number;
+}
+
 /**
  * Determines whether this author should be visible on this page
  * @param AuthorId - The author id
@@ -81,13 +86,7 @@ function Initialize() {
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = '/Authors'; break;
             case dataItems.Book:
-                if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                    AddUpdateBooks(birlMsg.owner!)
-                }
-                else if (birlMsg.action == dataActions.Deleted) {
-                    location.reload()
-                }
-
+                UpdateNumBooks(birlMsg.owner!);
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Added) {
@@ -99,9 +98,6 @@ function Initialize() {
                 else if (birlMsg.action == dataActions.Updated) {
                     UpdateAuthor(birlMsg.id, birlMsg.owner!);
                 }
-                break;
-            case dataItems.BooksAuthorsLink:
-                AddBookAttribute(birlMsg.id, birlMsg.owner!);
                 break;
             default:
         };
@@ -130,57 +126,26 @@ else {
     Initialize()
 }
 
-async function AddUpdateBooks(owner: string) {
-    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-    let url: string;
-    let numbooks = 0;
+/**
+ * Updates the number of books for each author in the table
+ * @param owner
+ */
+async function UpdateNumBooks(owner: string) {
+    let url = `api/authors/authorsnumbooks/${owner}`;
+    let authorId = 0;
+    let numBooks = 0;
 
     try {
-        for await (const row of rows) {
-            const url = `/api/authors/updatebooks/${row.dataset.updatebooks}/${owner}`
-            let minBooks = parseInt(minBooksEl.value);
-            let maxBooks = parseInt(maxBooksEl.value);
-            numbooks = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
-
-            if ((isNaN(minBooks) || numbooks >= minBooks) && (isNaN(maxBooks) || numbooks <= maxBooks)) {
-                row.querySelector('a.numbooks')!.textContent = numbooks.toString()
-                row.removeAttribute(dataItems.BookAttribute)
-            }
-            else {
-                row.remove()
-            }
+        const authorRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorNumBooks[];
+        for await (const row of tbody.rows) {
+            authorId = parseInt(row.dataset.authorId || '0');
+            numBooks = authorRecs.find((rec) => rec.authorId === authorId)?.numBooks || 0;
+            row.querySelector("a.numbooks")!.textContent = numBooks.toString();
         }
     }
     catch (error) {
-        console.error(error)
-        alert(error)
-    }
-}
-
-async function AddBookAttribute(authorId: number, owner: string) {
-    let row = getElementById<HTMLTableRowElement>(`AuthorId${authorId}`)!;
-    if (row != null) {
-        row.setAttribute(dataItems.BookAttribute, authorId.toString());
-    }
-    else {
-        //This author is not presently on the screen. Should it be?
-
-        try {
-            const belongsHere = await isAuthorVisible(authorId, owner);
-            if (belongsHere) {
-                //It should be.  Create and insert it
-                row = document.createElement('tr');
-                row.id = `AuthorId${authorId}`
-                const html = await getRowHTML(authorId, owner);
-                row.innerHTML = html;
-                row.setAttribute(dataItems.BookAttribute, authorId.toString());
-                tbody.prepend(row);
-            }
-        }
-        catch (error) {
-            console.error(error);
-            alert(error);
-        }
+        console.error(error);
+        alert(error);
     }
 }
 
@@ -245,7 +210,7 @@ async function AddAuthor(id: number, owner: string) {
         const belongsHere = await isAuthorVisible(id, owner);
         if (belongsHere) {
             const newRow = document.createElement('tr') as HTMLTableRowElement;
-            newRow.id = `AuthorId${id}`
+            newRow.dataset.authorId = id.toString();
             const html = await getRowHTML(id, owner);
             newRow.innerHTML = html;
             tbody.prepend(newRow);
@@ -263,7 +228,7 @@ async function AddAuthor(id: number, owner: string) {
  * @param owner - The data owner
  */
 async function DeleteAuthor(id: number, owner: string) {
-    const row = getElementById<HTMLTableRowElement>(`AuthorId${id}`);
+    const row = document.querySelector<HTMLTableRowElement>(`tr[data-author-id="${id}"]`);
 
     row?.remove();
 }
@@ -274,8 +239,7 @@ async function DeleteAuthor(id: number, owner: string) {
  * @param owner - The data owner
  */
 async function UpdateAuthor(id: number, owner: string) {
-    let rowid = `AuthorId${id}`;
-    let row = getElementById<HTMLTableRowElement>(rowid)!;
+    let row = document.querySelector<HTMLTableRowElement>(`tr[data-author-id="${id}"]`);
 
     try {
         const belongsHere = await isAuthorVisible(id, owner);
@@ -283,7 +247,7 @@ async function UpdateAuthor(id: number, owner: string) {
             const html = await getRowHTML(id, owner);
             if (row == null) {
                 row = document.createElement('tr');
-                row.id = rowid
+                row.dataset.authorId = id.toString();
                 row.innerHTML = html;
                 tbody.prepend(row);
             }
@@ -298,5 +262,5 @@ async function UpdateAuthor(id: number, owner: string) {
     catch (error) {
         console.error(error);
         alert(error);
-    }   
+    }
 };

@@ -103,7 +103,6 @@
         readonly BooksAuthorsLink: string;
         readonly BooksListsLink: string;
         readonly BooksGenresLink: string;
-        readonly BookAttribute: string;
     }
     interface IconfigItems {
         readonly MaxAuthors: string;

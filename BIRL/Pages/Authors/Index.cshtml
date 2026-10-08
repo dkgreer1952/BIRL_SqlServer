@@ -95,14 +95,9 @@
         <partial name="_BasePagePartial" />
         <table id="tblAuthors" class="table table-sm table-striped authors">
             <tbody>
-                @{
-                    StringBuilder AuthorId = new();
-                }
-
                 @foreach (var author in Model.authors)
                 {
-                    AuthorId.Clear().Append($"AuthorId{author.AuthorId}");
-                    <tr id="@AuthorId">
+                    <tr data-author-id="@author.AuthorId">
                         <partial name="_AuthorRowPartial" model="author" />
                     </tr>
                 }

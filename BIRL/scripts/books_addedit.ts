@@ -8,6 +8,7 @@ interface Author {
     role: string,
     ownerId: string
 }
+
 interface Booklist {
     listid: number,
     listName: string,
@@ -49,7 +50,8 @@ const
     dateHeader = getElementById<HTMLElement>('listdate')!,
 
     filterListsEl = getElementById<HTMLInputElement>("filterlists")!,
-    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!;
+    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!
+    ;
 
 //Listeners
 
@@ -202,7 +204,7 @@ function setAssignedListsHeight() {
 function AuthorSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignAuthor(+select.value);
+    AssignAuthor(+select.value)
 }
 
 /**
@@ -225,7 +227,6 @@ function AssignAuthor(AuthorId: number) {
         ClearUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Added, AuthorId, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -235,7 +236,7 @@ function AssignAuthor(AuthorId: number) {
 function UnassignAuthorEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
-    const btnRemove = target.closest('button[data-authorid]') as HTMLButtonElement | null;
+    const btnRemove = target.closest(`button[data-authorid]`) as HTMLButtonElement
     if (btnRemove != null) {
         UnassignAuthor(+btnRemove.dataset.authorid!);
     }
@@ -261,7 +262,6 @@ function UnassignAuthor(id: number) {
         ClearUnassignedAuthors();
         setDirty();
         authorPattern.value = ''
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksAuthorsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -296,7 +296,7 @@ let focusList = 0;
 function ListSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignList(+select.value);
+    AssignList(+select.value)
 }
 /**
  * Called when a list is selected from the Unassigned Lists droplist
@@ -319,7 +319,6 @@ function AssignList(ListId: number) {
         RemoveUnassignedList(ListId);
         setDirty();
         filterListsEl.value = ''
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Added, ListId, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -346,16 +345,16 @@ function InsertUnassignedList(id: number, name: string) {
     listsSelect.appendChild(fragment);
     listsSelect.selectedIndex = 0;
 }
-
 function UnassignListEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
-    const btn = target.closest('button[data-listid]') as HTMLButtonElement | null;
+    const btn = target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        UnassignList(+btn.dataset.listid!);
-        InsertUnassignedList(+btn.dataset.listid!, btn.dataset.listName!);
+        UnassignList(+(btn.dataset.listid!));
+        InsertUnassignedList(+(btn.dataset.listid!), btn.dataset.listName!);
     }
 }
+
 /**
  * Called when the delete button for an Assigned List is clicked
  * to remove it from the Assigned Lists table
@@ -374,19 +373,12 @@ function UnassignList(id: number) {
         assignedListsInput.value = data;
         ShowAssignedLists().then(() => setAssignedListsHeight())
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksListsLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
     });
 }
 
-/**
- * Called when the rank for an assigned list changes
- * to update the assigned lists json
- * @param rank
- * @param listid
- */
 function ListRankChanged(evt: Event) {
     const rankEl = evt.target as HTMLInputElement | null;
     if (!rankEl) return;
@@ -395,6 +387,13 @@ function ListRankChanged(evt: Event) {
         RankChanged(parseInt(rankEl.value), +rankEl.dataset.ranklist!);
     }
 }
+
+/**
+ * Called when the rank for an assigned list changes
+ * to update the assigned lists json
+ * @param rank
+ * @param listid
+ */
 function RankChanged(rank: number, listid: number) {
     let url = `/api/books/rankchanged/${listid}/${ownerId}`
 
@@ -446,7 +445,7 @@ function RefreshLists(action: string) {
 function GenreSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignGenre(+select.value);
+    AssignGenre(+select.value)
 }
 
 /**
@@ -469,7 +468,6 @@ function AssignGenre(GenreId: number) {
         RemoveUnassignedGenre(GenreId);
         setDirty();
         filterGenresEl.value = '';
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Added, GenreId, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -496,14 +494,13 @@ function InsertUnassignedGenre(id: number, name: string) {
     genresSelect.appendChild(fragment);
     genresSelect.selectedIndex = 0;
 }
-
 function UnassignGenreEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
-    const btnRemove = target.closest('button[data-genreid]') as HTMLButtonElement | null;
+    const btnRemove = target.closest(`button[data-genreid]`) as HTMLButtonElement
     if (btnRemove != null) {
-        UnassignGenre(+btnRemove.dataset.genreid!);
-        InsertUnassignedGenre(+btnRemove.dataset.genreid!, btnRemove.dataset.genreName!);
+        UnassignGenre(+(btnRemove.dataset.genreid!));
+        InsertUnassignedGenre(+(btnRemove.dataset.genreid!), btnRemove.dataset.genreName!)
     }
 }
 
@@ -525,7 +522,6 @@ function UnassignGenre(id: number) {
         assignedGenresInput.value = data;
         ShowAssignedGenres();
         setDirty();
-        bcDataChanged.postMessage(new BIRLMessage(dataItems.BooksGenresLink, dataActions.Deleted, id, ownerId))
     }).catch((error) => {
         console.error(error)
         alert(error)
@@ -572,7 +568,7 @@ function LoadUnassignedAuthors() {
 
     const pattern = encodeURIComponent(authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim());
 
-    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
+    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}/`;
     fetch(url, {
         method: 'post',
         headers:

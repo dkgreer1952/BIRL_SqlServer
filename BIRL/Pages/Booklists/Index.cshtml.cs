@@ -2,6 +2,8 @@ using BIRL.Pages.Reports;
 
 namespace BIRL.Pages.Booklists;
 
+public record ListNumBooks(int listId, int numBooks);
+
 public class BooklistItem
 {
     public int Listid { get; set; }

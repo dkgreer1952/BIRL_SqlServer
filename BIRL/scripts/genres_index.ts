@@ -9,30 +9,18 @@ const
 
 let lastRowCount: number;
 
+interface GenreNumBooks {
+    genreId: number;
+    numBooks: number;
+}
+
 function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage;
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = '/Genres'; break;
             case dataItems.Book:
-                if (birlMsg.action == dataActions.Added || birlMsg.action == dataActions.Updated) {
-                    let rows = document.querySelectorAll<HTMLTableRowElement>(`[${dataItems.BookAttribute}]`);
-                    let url: string;
-                    rows.forEach(row => {
-                        url = `/api/genres/updatebooks/${row.dataset.updatebooks}/${birlMsg.owner}`
-                        fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-                        ).then((numbooks) => {
-                            row.querySelector("a.numbooks")!.textContent = numbooks;
-                            row.removeAttribute(dataItems.BookAttribute);
-                        }).catch((error) => {
-                            console.error(error)
-                            alert(error)
-                        });
-                    });
-                }
-                else if (birlMsg.action == dataActions.Deleted) {
-                    location.reload();
-                }
+                UpdateNumBooks(birlMsg.owner!);
                 break;
             case dataItems.Genre:
                 if (birlMsg.action == dataActions.Added) {
@@ -45,15 +33,8 @@ function Initialize() {
                     UpdateGenre(birlMsg.id, birlMsg.owner!);
                 }
                 break;
-            case dataItems.BooksGenresLink:
-                const row = getElementById<HTMLTableRowElement>(`GenreId${birlMsg.id}`);
-                if (row != null) {
-                    row.setAttribute(dataItems.BookAttribute, birlMsg.id.toString());
-                }
-                break;
             default:
-        }
-        ;
+        };
     };
 
     bcConfigChanged.onmessage = (messageEvent) => {
@@ -91,6 +72,7 @@ new MutationObserver(() => {
     }
 }).observe(tbody, { childList: true, subtree: false });
 
+
 /**
  * Calls server to build the html for the table row for this genre
  * @param id - The genre id
@@ -109,17 +91,18 @@ async function getRowHTML(id: number, owner: string) {
  * @param id - The genre id
  * @param owner - The data owner
  */
-function AddGenre(id: number, owner: string) {
+async function AddGenre(id: number, owner: string) {
     const newRow = document.createElement('tr') as HTMLTableRowElement;
     newRow.id = `GenreId${id}`;
-    getRowHTML(id, owner)
-        .then((html) => {
-            newRow.innerHTML = html;
-            tbody.prepend(newRow);
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+    try {
+        const html = await getRowHTML(id, owner);
+        newRow.innerHTML = html;
+        tbody.prepend(newRow);
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -127,25 +110,44 @@ function AddGenre(id: number, owner: string) {
  * @param id - The genre id
  * @param owner - The data owner
  */
-function UpdateGenre(id: number, owner: string) {
+async function UpdateGenre(id: number, owner: string) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
     if (row != null) {
-        getRowHTML(id, owner)
-            .then((html) => {
-                row.innerHTML = html;
-            }).catch((error) => {
-                console.error(error)
-                alert(error)
-            });
+        try {
+            const html = await getRowHTML(id, owner)
+            row.innerHTML = html;
+        } catch (error) {
+            console.error(error)
+            alert(error)
+        }
     }
 }
 /**
  * Removes a genre row
  * @param id - The genre id
  */
-function DeleteGenre(id: number) {
+async function DeleteGenre(id: number) {
     const row = getElementById<HTMLTableRowElement>(`GenreId${id}`);
     if (row != null) {
         row.remove();
+    }
+}
+
+async function UpdateNumBooks(owner: string) {
+    let url = `api/genres/genresnumbooks/${owner}`;
+    let row: HTMLTableRowElement | null = null;
+
+    try {
+        const genreRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as GenreNumBooks[];
+        for await (const genreRec of genreRecs) {
+            row = getElementById<HTMLTableRowElement>(`GenreId${genreRec.genreId}`);
+            if (row != null) {
+                row.querySelector("a.numbooks")!.textContent = genreRec.numBooks.toString();
+            }
+        }
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
     }
 }

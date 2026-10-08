@@ -447,7 +447,7 @@ async function AddUpdateBook(id: number, owner: string) {
 
                     theRow!.innerHTML = await getRowHTML(id, owner);
                     tbody.prepend(theRow!);
-                    window.scrollTo(0, 0);
+                    //window.scrollTo(0, 0); Removed because it was annoying when a user was scrolling through the list and a new book was added at the top, causing the page to jump to the top.
                     console.log(`AddUpdateBook: Completed row at top for book id: ${id}`)
                 }
                 else {

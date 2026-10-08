@@ -6,6 +6,7 @@ using static BIRL_Lib.StringOps;
 
 namespace BIRL.Pages.Authors;
 
+public record AuthorNumBooks(int authorId, int numBooks);
 public enum AuthorFilterType
 {
     All,

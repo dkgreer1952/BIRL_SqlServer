@@ -34,7 +34,6 @@ interface IdataItems {
     readonly BooksAuthorsLink: string;
     readonly BooksListsLink: string;
     readonly BooksGenresLink: string;
-    readonly BookAttribute: string;
 }
 
 interface IconfigItems {
@@ -68,8 +67,7 @@ const
         FilterGroup: "FilterGroup",
         BooksAuthorsLink: "BooksAuthorsLink",
         BooksListsLink: "BooksListsLink",
-        BooksGenresLink: "BooksGenresLink",
-        BookAttribute: "data-updatebooks"
+        BooksGenresLink: "BooksGenresLink"
     }),
 
     configItems: IconfigItems = Object.freeze({

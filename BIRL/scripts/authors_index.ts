@@ -129,7 +129,10 @@ else {
 /**
  * Updates the number of books for each author in the table
  * @param owner
- */
+ * @remarks
+ * Because there are usually far fewer author rows due to filtering than the total number of records in authorRecs, 
+ * we only update the rows that are currently visible in the table.  This is more efficient than updating all authors.
+*/
 async function UpdateNumBooks(owner: string) {
     let url = `api/authors/authorsnumbooks/${owner}`;
     let authorId = 0;

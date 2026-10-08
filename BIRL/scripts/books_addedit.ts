@@ -204,7 +204,7 @@ function setAssignedListsHeight() {
 function AuthorSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignAuthor(+select.value)
+    AssignAuthor(+select.value);
 }
 
 /**
@@ -236,7 +236,7 @@ function AssignAuthor(AuthorId: number) {
 function UnassignAuthorEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
-    const btnRemove = target.closest(`button[data-authorid]`) as HTMLButtonElement
+    const btnRemove = target.closest('button[data-authorid]') as HTMLButtonElement
     if (btnRemove != null) {
         UnassignAuthor(+btnRemove.dataset.authorid!);
     }
@@ -296,7 +296,7 @@ let focusList = 0;
 function ListSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignList(+select.value)
+    AssignList(+select.value);
 }
 /**
  * Called when a list is selected from the Unassigned Lists droplist
@@ -345,13 +345,14 @@ function InsertUnassignedList(id: number, name: string) {
     listsSelect.appendChild(fragment);
     listsSelect.selectedIndex = 0;
 }
+
 function UnassignListEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
     const btn = target.closest(`button[data-listid]`) as HTMLButtonElement
     if (btn != null) {
-        UnassignList(+(btn.dataset.listid!));
-        InsertUnassignedList(+(btn.dataset.listid!), btn.dataset.listName!);
+        UnassignList(+btn.dataset.listid!);
+        InsertUnassignedList(+btn.dataset.listid!, btn.dataset.listName!);
     }
 }
 
@@ -445,7 +446,7 @@ function RefreshLists(action: string) {
 function GenreSelectedEvt(evt: Event) {
     const select = evt.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    AssignGenre(+select.value)
+    AssignGenre(+select.value);
 }
 
 /**
@@ -494,6 +495,7 @@ function InsertUnassignedGenre(id: number, name: string) {
     genresSelect.appendChild(fragment);
     genresSelect.selectedIndex = 0;
 }
+
 function UnassignGenreEvt(evt: Event) {
     const target = evt.target as Element | null;
     if (!target) return;
@@ -568,7 +570,7 @@ function LoadUnassignedAuthors() {
 
     const pattern = encodeURIComponent(authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim());
 
-    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}/`;
+    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
     fetch(url, {
         method: 'post',
         headers:

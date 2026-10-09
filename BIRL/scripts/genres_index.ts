@@ -134,7 +134,7 @@ async function DeleteGenre(id: number) {
 }
 
 async function UpdateNumBooks(owner: string) {
-    let url = `api/genres/genresnumbooks/${owner}`;
+    let url = `/api/genres/genresnumbooks/${owner}`;
     let row: HTMLTableRowElement | null = null;
 
     try {

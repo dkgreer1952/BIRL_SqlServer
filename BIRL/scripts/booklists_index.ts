@@ -138,7 +138,7 @@ async function DeleteBooklist(id: number) {
  * @param owner
  */
 async function UpdateNumBooks(owner: string) {
-    let url = `api/lists/listsnumbooks/${owner}`;
+    let url = `/api/lists/listsnumbooks/${owner}`;
     let row: HTMLTableRowElement | null = null;
 
     try {

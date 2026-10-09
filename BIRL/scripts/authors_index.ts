@@ -132,9 +132,11 @@ else {
  * @remarks
  * Because there are usually far fewer author rows due to filtering than the total number of records in authorRecs, 
  * we only update the rows that are currently visible in the table.  This is more efficient than updating all authors.
+ * authorRecs is returned from the server in descending order of authorId, 
+ * thus optimizing find() for the most recently added authors.
 */
 async function UpdateNumBooks(owner: string) {
-    let url = `api/authors/authorsnumbooks/${owner}`;
+    let url = `/api/authors/authorsnumbooks/${owner}`;
     let authorId = 0;
     let numBooks = 0;
 

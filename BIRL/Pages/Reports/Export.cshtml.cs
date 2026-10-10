@@ -1091,11 +1091,11 @@ public static class Export
             IRow row = excelSheet.CreateRow(r);
 
             ICell ListIDCell = row.CreateCell(0);
-            ListIDCell.SetCellValue(item.Listid);
+            ListIDCell.SetCellValue(item.ListId);
             ListIDCell.CellStyle = rightStyle;
 
             ICell ListNameCell = row.CreateCell(1);
-            ListNameCell.SetCellValue(item.Listname);
+            ListNameCell.SetCellValue(item.ListName);
             ListNameCell.CellStyle = VertStyle;
 
             ICell DescriptionCell = row.CreateCell(2);
@@ -1103,7 +1103,7 @@ public static class Export
             DescriptionCell.CellStyle = VertStyle;
 
             ICell StatusCell = row.CreateCell(3);
-            StatusCell.SetCellValue(item.Completed);
+            StatusCell.SetCellValue(item.Status);
             StatusCell.CellStyle = centerStyle;
 
             ICell BooksCell = row.CreateCell(4);
@@ -1111,7 +1111,7 @@ public static class Export
             BooksCell.CellStyle = rightStyle;
 
             ICell UrlCell = row.CreateCell(5);
-            UrlCell.SetCellValue(item.Listurl);
+            UrlCell.SetCellValue(item.ListUrl);
             UrlCell.CellStyle = VertStyle;
 
             r++;

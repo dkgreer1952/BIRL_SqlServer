@@ -11,15 +11,14 @@ public enum HaveReadType
 
 public class BooksAndAuthors
 {
-    public int Bookid { get; set; }
+    [Display(Name = "Id")] public int Bookid { get; set; }
     public string Title { get; set; }
-    public Author[] authors { get; set; }
-    public string Firstpublished { get; set; }
+    [Display(Name = "Author")] public Author[] authors { get; set; }
+    [Display(Name = "Published")] public string Firstpublished { get; set; }
     public DateTime? Acquired { get; set; }
     public DateTime? Read { get; set; }
     public string Ownerid { get; set; }
-    public int? Numlists { get; set; }
-
+    [Display(Name = "Lists")] public decimal? Numlists { get; set; }
 }
 
 public class BooksByListsModel : BasePageModel

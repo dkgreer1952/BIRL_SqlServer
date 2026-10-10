@@ -9,7 +9,7 @@ public enum SortType
     Alpha,
     Numeric
 }
-public record SortColumn(string ColName, string SortDir, SortType ColType = SortType.Generic);
+public record SortColumn(string SortCol, string SortDir, SortType ColType = SortType.Generic);
 
 public record ErrorType(string property, string error);
 

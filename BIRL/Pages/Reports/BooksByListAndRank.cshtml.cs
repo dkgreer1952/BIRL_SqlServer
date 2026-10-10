@@ -14,11 +14,11 @@ namespace BIRL.Pages.Reports
 {
     public class BooksByListAndRankModelItem
     {
-        public string listName { get; set; }
+        [Display(Name = "Name")] public string listName { get; set; }
         public int listId { get; set; }
         public string listDescription { get; set; }
-        public int? rank { get; set; }
-        public int numBooks { get; set; }
+        [Display(Name = "Rank")] public int? rank { get; set; }
+        [Display(Name = "Books")] public int numBooks { get; set; }
         public int? qty { get; set; }
         public string ownerId { get; set; }
     }

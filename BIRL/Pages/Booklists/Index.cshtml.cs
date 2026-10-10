@@ -4,17 +4,9 @@ namespace BIRL.Pages.Booklists;
 
 public record ListNumBooks(int listId, int numBooks);
 
-public class BooklistItem
+public class BooklistItem : List
 {
-    public int Listid { get; set; }
-    public string Listname { get; set; }
-    public string Description { get; set; }
-    public string Listurl { get; set; }
-    public string Ownerid { get; set; }
-    public int? Importance { get; set; }
-    public string Completed { get; set; }
     public int NumBooks { get; set; }
-    public DateTime ModDate { get; set; }
 }
 public class IndexModel : BasePageModel
 {
@@ -70,20 +62,20 @@ public class IndexModel : BasePageModel
             list => new { list.OwnerId, list.ListId },
             (grp, list) => new BooklistItem
             {
-                Listid = grp.ListId,
-                Listname = list.ListName,
+                ListId = grp.ListId,
+                ListName = list.ListName,
                 Importance = list.Importance,
                 Description = list.Description,
-                Listurl = list.ListUrl,
-                Completed = list.Status,
-                Ownerid = grp.OwnerId,
+                ListUrl = list.ListUrl,
+                Status = list.Status,
+                OwnerId = grp.OwnerId,
                 NumBooks = grp.numBooks,
-                ModDate = list.Moddate
-            }).OrderBy(a => a.Listname);
+                Moddate = list.Moddate
+            }).OrderBy(a => a.ListName);
 
         if (!DataOwner.Equals("All"))
         {
-            qryLists = qryLists.Where(l => l.Ownerid.Equals(DataOwner));
+            qryLists = qryLists.Where(l => l.OwnerId.Equals(DataOwner));
         }
 
         if (!string.IsNullOrEmpty(sortCol))
@@ -91,21 +83,21 @@ public class IndexModel : BasePageModel
 
             qryLists = (sortCol, sortDir) switch
             {
-                (Id, asc) => qryLists.OrderBy(l => l.Listid),
-                (Id, desc) => qryLists.OrderByDescending(l => l.Listid),
-                (Name, asc) => qryLists.OrderBy(l => l.Listname),
-                (Name, desc) => qryLists.OrderByDescending(l => l.Listname),
+                (Id, asc) => qryLists.OrderBy(l => l.ListId),
+                (Id, desc) => qryLists.OrderByDescending(l => l.ListId),
+                (Name, asc) => qryLists.OrderBy(l => l.ListName),
+                (Name, desc) => qryLists.OrderByDescending(l => l.ListName),
                 (Description, asc) => qryLists.OrderBy(l => l.Description),
                 (Description, desc) => qryLists.OrderByDescending(l => l.Description),
-                (Importance, asc) => qryLists.OrderBy(l => l.Importance).ThenBy(l => l.Listname),
+                (Importance, asc) => qryLists.OrderBy(l => l.Importance).ThenBy(l => l.ListName),
                 (Importance, desc) => qryLists.OrderByDescending(l => l.Importance != null)
-                .ThenByDescending(l => l.Importance).ThenBy(l => l.Listname),
-                (Completed, asc) => qryLists.OrderBy(l => l.Completed == null).ThenBy(l => l.Completed).ThenBy(l => l.Listname),
-                (Completed, desc) => qryLists.OrderByDescending(l => l.Completed != null).ThenByDescending(l => l.Completed).ThenBy(l => l.Listname),
+                .ThenByDescending(l => l.Importance).ThenBy(l => l.ListName),
+                (Completed, asc) => qryLists.OrderBy(l => l.Status == null).ThenBy(l => l.Status).ThenBy(l => l.ListName),
+                (Completed, desc) => qryLists.OrderByDescending(l => l.Status != null).ThenByDescending(l => l.Status).ThenBy(l => l.ListName),
                 (Books, asc) => qryLists.OrderBy(l => l.NumBooks),
                 (Books, desc) => qryLists.OrderByDescending(l => l.NumBooks),
-                (ModDate, asc) => qryLists.OrderBy(l => l.ModDate),
-                (ModDate, desc) => qryLists.OrderByDescending(l => l.ModDate),
+                (ModDate, asc) => qryLists.OrderBy(l => l.Moddate),
+                (ModDate, desc) => qryLists.OrderByDescending(l => l.Moddate),
                 _ => null //sortOrder parameter is invalid
             };
         }
@@ -129,13 +121,13 @@ public class IndexModel : BasePageModel
                                               .Where(l => l.ListId == id && l.OwnerId == owner)
                                               select new BooklistItem
                                               {
-                                                  Listid = l.ListId,
-                                                  Listname = l.ListName,
+                                                  ListId = l.ListId,
+                                                  ListName = l.ListName,
                                                   Description = l.Description,
-                                                  Listurl = l.ListUrl,
+                                                  ListUrl = l.ListUrl,
                                                   Importance = l.Importance,
-                                                  Completed = l.Status,
-                                                  Ownerid = l.OwnerId,
+                                                  Status = l.Status,
+                                                  OwnerId = l.OwnerId,
                                                   NumBooks = l.BooksListsLinks.Count
                                               };
 

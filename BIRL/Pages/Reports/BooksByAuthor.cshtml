@@ -69,10 +69,10 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.Items[0].AuthorName)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.Items[0].NumBooks)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.Items[0].NumAcquired)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.Items[0].NumRead)</span></th>
             </tr>
         </thead>
     </table>

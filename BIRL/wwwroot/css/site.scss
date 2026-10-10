@@ -206,10 +206,6 @@ $toggler-border: solid 1px var(--bs-border-color);
     }
 }
 
-.sort-button:after {
-    margin-inline-start: 5px;
-}
-
 .custom-popover {
     --bs-popover-max-width: 450px;
     --bs-popover-border-color: var(--bs-white);
@@ -445,6 +441,7 @@ $indicators: ("up": "\f062", "down": "\f063", "up-alpha": "\f15e", "down-alpha":
 
 %asc-desc {
     font: var(--fa-font-solid);
+    margin-left: 5px;
 }
 
 @each $name, $glyph in $indicators {

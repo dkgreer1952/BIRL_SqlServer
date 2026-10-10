@@ -1,12 +1,14 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BIRL.Pages.Reports;
 
 public class BirlBooksByAuthor
 {
     public int AuthorId { get; set; }
-    public string AuthorName { get; set; }
-    public int? NumBooks { get; set; }
-    public int? NumAcquired { get; set; }
-    public int? NumRead { get; set; }
+    [Display(Name = "Author")] public string AuthorName { get; set; }
+    [Display(Name = "Books")] public int? NumBooks { get; set; }
+    [Display(Name = "Have")] public int? NumAcquired { get; set; }
+    [Display(Name = "Read")] public int? NumRead { get; set; }
     public string OwnerId { get; set; }
 }
 
@@ -15,7 +17,7 @@ public class BooksByAuthorModel : BasePageModel
     public BooksByAuthorModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<BooksByAuthorModel> logger)
         : base(context, configuration, authorizationService, options, logger) { }
 
-    //Column names
+    //Sort Column names
     const string Author = "Author";
     const string Books = "Books";
     const string Have = "Have";

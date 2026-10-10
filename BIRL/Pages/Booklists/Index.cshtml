@@ -29,13 +29,13 @@
         <table id="tblBookListHeader" class="table table-sm booklist mb-0">
             <thead>
                 <tr>
-                    <th><span class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</span></th>
-                    <th><span class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</span></th>
-                    <th><span class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</span></th>
-                    <th class="hide-sm"><span class="sort-button" role="button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</span></th>
-                    <th class="hide-sm"><span class="sort-button" role="button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</span></th>
-                    <th><span class="sort-button" role="button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</span></th>
-                    <th class="hide-sm"><span class="sort-button" role="button" data-col-name="@Model.Cols[6].ColName" data-sort-dir="@Model.Cols[6].SortDir">@Model.Cols[6].ColName</span></th>
+                    <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.booklists[0].ListId)</span></th>
+                    <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.booklists[0].ListName)</span></th>
+                    <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.booklists[0].Description)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.booklists[0].Importance)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[4].SortCol" data-sort-dir="@Model.Cols[4].SortDir">@Html.DisplayNameFor(m => m.booklists[0].Status)</span></th>
+                    <th><span role="button" data-sort-col="@Model.Cols[5].SortCol" data-sort-dir="@Model.Cols[5].SortDir">@Html.DisplayNameFor(m => m.booklists[0].NumBooks)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[6].SortCol" data-sort-dir="@Model.Cols[6].SortDir">@Html.DisplayNameFor(m => m.booklists[0].Moddate)</span></th>
                     <th>&nbsp;</th>
                 </tr>
             </thead>
@@ -51,7 +51,7 @@
 
                 @foreach (var booklist in Model.booklists)
                 {
-                    ListId.Clear().Append($"ListID{booklist.Listid}");
+                    ListId.Clear().Append($"ListID{booklist.ListId}");
 
                     <tr id="@ListId">
                         <partial name="_BooklistRowPartial" model="booklist" />

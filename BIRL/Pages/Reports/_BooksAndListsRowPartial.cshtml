@@ -13,9 +13,9 @@
             @list.CreateDate.ToShortDateString()
         </td>
         <td class="hide-md">
-            @if (list.ModDate.Date > list.CreateDate.Date)
+            @if (list.Moddate.Date > list.CreateDate.Date)
             {
-                @list.ModDate.ToShortDateString()
+                @list.Moddate.ToShortDateString()
             }
         </td>
         <td>@list.Rank</td>

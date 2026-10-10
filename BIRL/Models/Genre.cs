@@ -4,6 +4,7 @@ namespace BIRL.Models;
 
 public partial class Genre
 {
+    [Display(Name = "Id")]
     public int GenreId { get; set; }
 
     [Required]

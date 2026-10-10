@@ -57,8 +57,8 @@
     <table class="table table-sm the-table mb-0">
         <thead>
             <tr>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.Items[0].Year)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.Items[0].Numbooks)</span></th>
             </tr>
         </thead>
     </table>

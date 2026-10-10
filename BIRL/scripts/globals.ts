@@ -169,7 +169,7 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
-function IndicatorClass(colType: string, sortDir: string) {
+function IndicatorClass(colType: string | undefined, sortDir: string | null) {
     let iClass: string;
 
     switch (colType) {
@@ -178,16 +178,16 @@ function IndicatorClass(colType: string, sortDir: string) {
         case SortType.Alpha:
             iClass = sortDir == 'asc' ? 'up-alpha' : 'down-alpha'; break;
         default:
-            iClass = sortDir == 'asc' ? 'up' : 'down'; break;
+            iClass = sortDir == 'asc' || sortDir == null ? 'up' : 'down'; break;
     }
 
-    return iClass;
+    return iClass;  
 }
 
 function sortTable(btn: HTMLElement) {
     //Sort the table by column
     const url = new URL(window.location.href);
-    const btnCol = btn.dataset.colName;
+    const btnCol = btn.dataset.sortCol;
     let sortCol: string | null | undefined = url.searchParams.get('sortCol');
     let sortDir: string | null | undefined = url.searchParams.get('sortDir');
 
@@ -214,7 +214,7 @@ function sortTable(btn: HTMLElement) {
  * Initializes sort functionality on table column headers
  */
 function InitSort() {
-    const sortHeaders = document.querySelectorAll<HTMLElement>('*.sort-button');
+    const sortHeaders = document.querySelectorAll<HTMLElement>('[data-sort-col]');
     sortHeaders.forEach(btn => {
         btn.onclick = () => sortTable(btn);
     })
@@ -223,10 +223,10 @@ function InitSort() {
     const url = new URL(window.location.href);
     const sortCol = url.searchParams.get('sortCol');
 
-    const sortBtn = document.querySelector<HTMLElement>(`[data-col-name="${sortCol}"]`);
+    const sortBtn = document.querySelector<HTMLElement>(`[data-sort-col="${sortCol}"]`);
     if (sortBtn) {
         const sortDir = url.searchParams.get('sortDir');
-        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType as string, sortDir as string));
+        sortBtn.classList.add(IndicatorClass(sortBtn.dataset.colType, sortDir));
     }
 }
 

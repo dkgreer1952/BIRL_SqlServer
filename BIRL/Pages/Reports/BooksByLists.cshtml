@@ -53,13 +53,13 @@
         }
         <thead>
             <tr>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[0].ColName" data-sort-dir="@Model.Cols[0].SortDir">@Model.Cols[0].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[1].ColName" data-sort-dir="@Model.Cols[1].SortDir">@Model.Cols[1].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[2].ColName" data-sort-dir="@Model.Cols[2].SortDir">@Model.Cols[2].ColName</span></th>
-                <th><span class="sort-button hide-sm" role="button" data-col-name="@Model.Cols[3].ColName" data-sort-dir="@Model.Cols[3].SortDir">@Model.Cols[3].ColName</span></th>
-                <th><span class="sort-button" role="button" data-col-name="@Model.Cols[4].ColName" data-sort-dir="@Model.Cols[4].SortDir">@Model.Cols[4].ColName</span></th>
-                <th><span class="sort-button hide-md" role="button" data-col-name="@Model.Cols[5].ColName" data-sort-dir="@Model.Cols[5].SortDir">@Model.Cols[5].ColName</span></th>
-                <th><span class="sort-button mide-md" role="button" data-col-name="@Model.Cols[6].ColName" data-sort-dir="@Model.Cols[6].SortDir">@Model.Cols[6].ColName</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.Items[0].Bookid)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.Items[0].Title)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.Items[0].authors)</span></th>
+                <th><span class="hide-sm" role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.Items[0].Firstpublished)</span></th>
+                <th><span role="button" data-sort-col="@Model.Cols[4].SortCol" data-sort-dir="@Model.Cols[4].SortDir">@Html.DisplayNameFor(m => m.Items[0].Numlists)</span></th>
+                <th><span class="hide-md" role="button" data-sort-col="@Model.Cols[5].SortCol" data-sort-dir="@Model.Cols[5].SortDir">@Html.DisplayNameFor(m => m.Items[0].Acquired)</span></th>
+                <th><span class="hide-md" role="button" data-sort-col="@Model.Cols[6].SortCol" data-sort-dir="@Model.Cols[6].SortDir">@Html.DisplayNameFor(m => m.Items[0].Read)</span></th>
             </tr>
         </thead>
     </table>

@@ -1,15 +1,13 @@
 using BIRL.Pages.Reports;
+using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages.Genres;
 
 public record GenreNumBooks(int genreId, int numBooks);
-public class GenreItem
+public class GenreItem : Genre
 {
-    public int GenreId { get; set; }
-    public string GenreName { get; set; }
+    [Display(Name = "Books")]
     public int NumBooks { get; set; }
-    public DateTime ModDate { get; set; }
-    public string OwnerId { get; set; }
 }
 public class IndexModel : BasePageModel
 {
@@ -63,7 +61,7 @@ public class IndexModel : BasePageModel
                 GenreName = genre.GenreName,
                 OwnerId = grp.OwnerId,
                 NumBooks = grp.numBooks,
-                ModDate = genre.Moddate
+                Moddate = genre.Moddate
             }).OrderBy(g => g.GenreName);
 
 
@@ -82,8 +80,8 @@ public class IndexModel : BasePageModel
                 (Name, desc) => qryGenres.OrderByDescending(l => l.GenreName),
                 (Books, asc) => qryGenres.OrderBy(l => l.NumBooks),
                 (Books, desc) => qryGenres.OrderByDescending(l => l.NumBooks),
-                (ModDate, asc) => qryGenres.OrderBy(l => l.ModDate),
-                (ModDate, desc) => qryGenres.OrderByDescending(l => l.ModDate),
+                (ModDate, asc) => qryGenres.OrderBy(l => l.Moddate),
+                (ModDate, desc) => qryGenres.OrderByDescending(l => l.Moddate),
                 _ => null //sortOrder parameter is invalid
             };
         }

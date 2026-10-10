@@ -5,6 +5,7 @@ namespace BIRL.Models;
 
 public partial class Author
 {
+    [Display(Name = "Id")]
     public int AuthorId { get; set; }
 
     [Required]

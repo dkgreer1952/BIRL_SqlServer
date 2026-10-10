@@ -19,6 +19,7 @@ public enum AuthorFilterType
 
 public class AuthorItem : Author
 {
+    [Display(Name = "Books")]
     public int NumBooks { get; set; }
 }
 static public class SearchIn

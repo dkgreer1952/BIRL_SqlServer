@@ -5,6 +5,7 @@ const
     bcConfigChanged = new BroadcastChannel(configChannel),
 
     tbody = getElementById<HTMLTableElement>('tblBookList')?.tBodies[0]!,
+    searchEl = getElementById<HTMLInputElement>('Search')!,
     numLists = getElementById('numlists')!;
 
 let lastRowCount: number;
@@ -47,6 +48,16 @@ function Initialize() {
 
     lastRowCount = tbody.rows.length;
 
+    const searchBtn = document.querySelector<HTMLButtonElement>('.searchButton')!;
+
+    searchBtn.onclick = () => search();
+
+    searchEl.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            search();
+        }
+    }
+
     InitSort();
 
 }
@@ -59,6 +70,31 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
+
+/**
+ * Constructs the url containing the filter parameters
+ * @param searchIn
+ * @returns - url string
+ */
+function buildUrl(): string {
+    const url = `/Booklists/${searchEl.value}`;
+    const searchParams = new URLSearchParams();
+
+    if (searchEl.value.length > 0) {
+        searchParams.append('Search', searchEl.value);
+    }
+
+    return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
+}
+
+/**
+ * Redraws the page (without browser history) using the filter parameters
+ * @param searchIn
+ */
+function search() {
+    location.replace(buildUrl());
+}
+
 
 /**
  * Monitors the table body for any changes to the number of rows,

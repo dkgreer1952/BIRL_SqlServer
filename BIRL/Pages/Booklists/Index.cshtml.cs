@@ -22,6 +22,9 @@ public class IndexModel : BasePageModel
     const string Books = "Books";
     const string ModDate = "ModDate";
 
+    [BindProperty(SupportsGet = true)]
+    public string Search { get; set; }
+
     public readonly SortColumn[] Cols =
     [
         new SortColumn(Id, desc),
@@ -77,6 +80,11 @@ public class IndexModel : BasePageModel
         {
             qryLists = qryLists.Where(l => l.OwnerId.Equals(DataOwner));
         }
+
+        if (!string.IsNullOrEmpty(Search))
+        {
+            qryLists = qryLists.Where(l => l.ListName.Contains(Search) || l.Description.Contains(Search));
+        };
 
         if (!string.IsNullOrEmpty(sortCol))
         {

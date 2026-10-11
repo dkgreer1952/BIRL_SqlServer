@@ -71,11 +71,11 @@ function Initialize() {
     ActivateTooltips()
     ActivatePopovers();
 
-    //Focus the search box when the tab is clicked
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
             searchEl.focus();
-        }
+        }, 100)
+
     });
 
     btnSql.onclick = () => appendAlert(btnSql.dataset.sqlinfo!, 'info')

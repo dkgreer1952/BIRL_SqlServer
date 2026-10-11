@@ -64,6 +64,14 @@ document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = () => {
 }
 
 function Initialize() {
+
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
+            searchEl.focus();
+        }, 100)
+
+    });
+
     ActivateTooltips();
     ActivatePopovers();
 

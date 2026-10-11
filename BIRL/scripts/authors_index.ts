@@ -46,11 +46,11 @@ async function getRowHTML(AuthorId: number, Owner: string) {
 function Initialize() {
     ActivatePopovers();
 
-    //Focus the search box when the tab is clicked
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
             searchEl.focus();
-        }
+        }, 100)
+
     });
 
     authorFilterEl.onchange = () => {

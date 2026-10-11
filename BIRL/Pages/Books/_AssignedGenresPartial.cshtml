@@ -8,7 +8,7 @@
             <td>
                 @Model[i].GenreName
             </td>
-            <td><button type="button" data-genreid="@Model[i].GenreId" data-genre-name="@Model[i].GenreName" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre"><svg class="icon"><use href="#trash"></use></svg></button></td>
+            <td><button type="button" tabindex="-1" data-genreid="@Model[i].GenreId" data-genre-name="@Model[i].GenreName" class="btn-trash" aria-label="@deleteLabel" title="Unassign this genre"><svg class="icon"><use href="#trash"></use></svg></button></td>
         </tr>
     }
 }

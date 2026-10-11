@@ -53,6 +53,8 @@ const
     filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!
     ;
 
+let lastFocused: HTMLElement | null = null;
+
 //Listeners
 
 bcDataChanged.onmessage = (messageEvent) => {
@@ -80,6 +82,33 @@ function Initialize() {
     LoadUnassignedLists();
     LoadUnassignedGenres();
     btnSearchISBN.disabled = (isbn.value.trim() === '');
+
+    const inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
+    inputEls.forEach(input => input.addEventListener('focus', () => { lastFocused = input }));
+
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
+            if (lastFocused != null) {
+                lastFocused.focus();
+            }
+        }, 100)
+    });
+
+    /**
+     * Handles keyboard events for the lists table
+     * @remarks
+     * If Tab is pressed while a rank input if focused, do nothing.
+     * If Enter is pressed while a rank input is focused, move focus to the list pattern input.
+     */
+    tblLists.tBodies[0].addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+        }
+        else if (e.key === 'Enter') {
+            listPattern.focus();
+        }
+    })
+
 }
 
 if (document.readyState === 'loading') {
@@ -592,8 +621,6 @@ function LoadUnassignedAuthors() {
             //Hide the default option if a pattern was entered, so the first matching author is selected by default
             authorsSelect.options[0].style.display = 'none';
         }
-
-        authorsSelect.focus();
 
     }).catch((error) => {
         console.error(error)

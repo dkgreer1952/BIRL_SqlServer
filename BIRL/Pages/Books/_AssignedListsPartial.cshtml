@@ -14,9 +14,9 @@
             <td>
                 <span data-bs-title="@Model[l].Description" data-bs-toggle="tooltip" data-bs-placement="left">@Model[l].ListName</span>
             </td>
-            <td><input id="@inputId" type="number" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" value="@Model[l].Rank" /></td>
+            <td><input id="@inputId" type="number" tabindex="-1" min="1" data-ranklist="@Model[l].Listid" aria-label="@rank_label" class="form-control form-control-sm rounded nospinner" placeholder="@placeholder" value="@Model[l].Rank" /></td>
             <td>@Model[l]?.CreateDate?.ToShortDateString()</td>
-            <td><button type="button" data-listid="@Model[l].Listid" data-list-name="@Model[l].ListName" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list"><svg class="icon"><use href="#trash"></use></svg></button></td>
+            <td><button type="button" tabindex="-1" data-listid="@Model[l].Listid" data-list-name="@Model[l].ListName" class="btn-trash" aria-label="@deleteLabel" title="Unassign this list"><svg class="icon"><use href="#trash"></use></svg></button></td>
         </tr>
     }
 }

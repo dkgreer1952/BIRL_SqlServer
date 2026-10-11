@@ -14,9 +14,9 @@
                 string deleteLabel = "Unassign " + Model[a].Name;
             }
             <td>
-                <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].NameAndRole</a>
+                <a tabindex="-1" asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target="_blank" title="Edit Author">@Model[a].NameAndRole</a>
             </td>
-            <td><button type="button" data-authorid="@Model[a].Id" data-author-name="@Model[a].Name" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel"><svg class="icon"><use href="#trash"></use></svg></button></td>
+            <td><button type="button" tabindex="-1" data-authorid="@Model[a].Id" data-author-name="@Model[a].Name" class="btn-trash" title="Unassign this author" aria-label="@deleteLabel"><svg class="icon"><use href="#trash"></use></svg></button></td>
         </tr>
     }
 }

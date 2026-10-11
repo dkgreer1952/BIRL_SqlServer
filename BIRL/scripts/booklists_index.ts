@@ -46,6 +46,13 @@ function Initialize() {
         };
     };
 
+    //Focus the search box when the tab is clicked
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            searchEl.focus();
+        }
+    });
+
     lastRowCount = tbody.rows.length;
 
     const searchInBtns = document.querySelectorAll<HTMLButtonElement>('button[data-search-in]');

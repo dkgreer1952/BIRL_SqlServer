@@ -48,9 +48,10 @@ function Initialize() {
 
     lastRowCount = tbody.rows.length;
 
-    const searchBtn = document.querySelector<HTMLButtonElement>('.searchButton')!;
-
-    searchBtn.onclick = () => search();
+    const searchInBtns = document.querySelectorAll<HTMLButtonElement>('button[data-search-in]');
+    searchInBtns.forEach(btn => {
+        btn.onclick = () => search(btn.dataset.searchIn);
+    })
 
     searchEl.onkeydown = (e) => {
         if (e.key === 'Enter') {
@@ -76,12 +77,15 @@ else {
  * @param searchIn
  * @returns - url string
  */
-function buildUrl(): string {
-    const url = `/Booklists/${searchEl.value}`;
+function buildUrl(searchIn?: string): string {
+    const url = '/Booklists';
     const searchParams = new URLSearchParams();
 
     if (searchEl.value.length > 0) {
         searchParams.append('Search', searchEl.value);
+        if (searchIn) {
+            searchParams.append('SearchIn', searchIn);
+        }
     }
 
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
@@ -91,10 +95,9 @@ function buildUrl(): string {
  * Redraws the page (without browser history) using the filter parameters
  * @param searchIn
  */
-function search() {
-    location.replace(buildUrl());
+function search(searchIn?: string) {
+    location.replace(buildUrl(searchIn));
 }
-
 
 /**
  * Monitors the table body for any changes to the number of rows,

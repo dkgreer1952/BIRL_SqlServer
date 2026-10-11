@@ -26,8 +26,13 @@
                     <i class="fa-solid fa-clipboard-list"></i><span class="hide-md ms-1">Add Book List</span>
                 </a>
                 <div class="input-group input-group-sm flex-nowrap justify-content-end mx-2 w-50">
-                    <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" /><input type="hidden" />
-                    <button type="button" class="btn searchButton btn-outline-secondary" aria-label="Search authors" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                    <input type="search" asp-for="Search" autocomplete="off" aria-label="Search string" spellcheck="false" autofocus class="form-control form-control-sm" /><input type="hidden" />
+                    <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search lists" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <button type="button" class="dropdown-item" data-search-in>Search</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Name">@SearchIn.Name</button>
+                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Description">@SearchIn.Description</button>
+                    </div>
                 </div>
                 <span id="numlists" class="badge text-bg-info rounded-pill mt-2 me-2">@Model.NumLists</span>
                 <button type="submit" asp-page-handler="Export" class="ExcelButton float-end hide-lg" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>

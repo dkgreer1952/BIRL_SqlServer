@@ -94,15 +94,15 @@ else {
     Initialize()
 }
 function buildUrl(searchIn?: string): string {
-    const url = `/Reports/BooksAndLists`;
+    const url = '/Reports/BooksAndLists';
     const searchParams = new URLSearchParams();
 
     if (searchEl.value.length > 0) {
         searchParams.append('Search', searchEl.value);
-    }
 
-    if (searchIn && searchIn.length > 0) {
-        searchParams.append('SearchIn', searchIn);
+        if (searchIn && searchIn.length > 0) {
+            searchParams.append('SearchIn', searchIn);
+        }
     }
 
     return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;

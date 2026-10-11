@@ -8,6 +8,13 @@ public class BooklistItem : List
 {
     public int NumBooks { get; set; }
 }
+
+static public class SearchIn
+{
+    public const string Name = "Name";
+    public const string Description = "Description";
+}
+
 public class IndexModel : BasePageModel
 {
     public IndexModel(BIRLContext context, IConfiguration configuration, IAuthorizationService authorizationService, IOptionsValues options, ILogger<IndexModel> logger)
@@ -24,6 +31,9 @@ public class IndexModel : BasePageModel
 
     [BindProperty(SupportsGet = true)]
     public string Search { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string SearchIn { get; set; }
 
     public readonly SortColumn[] Cols =
     [
@@ -83,8 +93,17 @@ public class IndexModel : BasePageModel
 
         if (!string.IsNullOrEmpty(Search))
         {
-            qryLists = qryLists.Where(l => l.ListName.Contains(Search) || l.Description.Contains(Search));
-        };
+            qryLists = SearchIn switch
+            {
+                Booklists.SearchIn.Name => qryLists.Where(l => l.ListName.StartsWith(Search)),
+                Booklists.SearchIn.Description => qryLists.Where(l => l.Description.Contains(Search)),
+                _ => qryLists.Where(l => l.ListName.StartsWith(Search) || l.Description.Contains(Search))
+            };
+        }
+        else
+        {
+            SearchIn = null;
+        }
 
         if (!string.IsNullOrEmpty(sortCol))
         {

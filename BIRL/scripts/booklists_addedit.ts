@@ -14,6 +14,8 @@ const
     btnOk = getElementById<HTMLButtonElement>('btnOk')!
     ;
 
+let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
+
 let action: string;
 
 function Initialize() {
@@ -22,9 +24,16 @@ function Initialize() {
     btnOk.onclick = add_update_qtys;
     rankEl.onblur = inputBlur;
     qtyEl.onblur = inputBlur;
-    document.querySelectorAll<any>('input:not(#rank, #qty), textarea, select').forEach(el => el.onchange = setDirty);
-    document.querySelector<HTMLButtonElement>(`button.btn-save`)!.onclick = notLeaving;
-    document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel;
+    document.querySelectorAll<HTMLElement>('input:not(#rank, #qty), textarea, select').forEach(el => {
+        el.addEventListener('focus', () => { lastFocused = el });
+        el.addEventListener('change', () => setDirty());
+    });
+    document.querySelector<HTMLButtonElement>('button.btn-save')!.onclick = notLeaving;
+    document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel;
+
+    window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus() }, 100) });
+
+    window.addEventListener('beforeunload', BeforeWeGo);
 }
 
 if (document.readyState === 'loading') {
@@ -35,8 +44,6 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
-window.onbeforeunload = BeforeWeGo
 
 function inputBlur(evt: Event) {
     const el = evt.target as HTMLInputElement;

@@ -37,12 +37,9 @@ function Initialize() {
         })
     }
 
-    const inputEls = document.querySelectorAll<HTMLInputElement>('input, textarea')
+    const inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
     inputEls.forEach(input => {
-        input.addEventListener('focus', () => {
-            lastFocused = input;
-        });
-
+        input.addEventListener('focus', () => { lastFocused = input });
         input.addEventListener('change', () => setDirty());
     });
 
@@ -54,14 +51,7 @@ function Initialize() {
     getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => 
         WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
   
-    window.addEventListener('focus', () => {
-        setTimeout(() => {
-            if (lastFocused != null) {
-                lastFocused.focus();
-            }
-        }, 100)
-    });
-
+    window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus(); }, 100) });
     window.addEventListener('beforeunload', BeforeWeGo);
 
 }
@@ -113,8 +103,8 @@ function pasteText(theText: string) {
 
 function ShowNumBooks() {
     const theLink = getElementById<HTMLAnchorElement>('numBooks')!;
-    const ownerEl = getElementById<HTMLInputElement>('Author_Ownerid')!;
-    const authorEl = getElementById<HTMLInputElement>('Author_Authorid')!;
+    const ownerEl = getElementById<HTMLInputElement>('Author_OwnerId')!;
+    const authorEl = getElementById<HTMLInputElement>('Author_AuthorId')!;
     const url = `/api/authors/updatebooks/${authorEl.value}/${ownerEl.value}`
     fetch(url)
         .then((response) => response.ok ? response.json() : rejectPromise(response, url)

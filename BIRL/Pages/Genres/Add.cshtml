@@ -42,5 +42,10 @@
         <script src="~/js/add_edit.min.js" asp-append-version="true"></script>
     </environment>
 
+    <script>
+        const genreName = document.getElementById('genre_GenreName');
+        window.addEventListener('focus', () => { setTimeout(() => { genreName?.focus() }, 100) });
+    </script>
+
     <partial name="_ValidationScriptsPartial" />
 }

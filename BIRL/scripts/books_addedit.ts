@@ -83,16 +83,10 @@ function Initialize() {
     LoadUnassignedGenres();
     btnSearchISBN.disabled = (isbn.value.trim() === '');
 
-    const inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
+    let inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
     inputEls.forEach(input => input.addEventListener('focus', () => { lastFocused = input }));
 
-    window.addEventListener('focus', () => {
-        setTimeout(() => {
-            if (lastFocused != null) {
-                lastFocused.focus();
-            }
-        }, 100)
-    });
+    window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus() }, 100) });
 
     /**
      * Handles keyboard events for the lists table
@@ -109,6 +103,95 @@ function Initialize() {
         }
     })
 
+    tblAuthors.onclick = UnassignAuthorEvt;
+    tblLists.tBodies[0].onclick = UnassignListEvt;
+    tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
+    tblGenres.onclick = UnassignGenreEvt;
+
+    authorsSelect.onchange = AuthorSelectedEvt;
+    listsSelect.onchange = ListSelectedEvt;
+    genresSelect.onchange = GenreSelectedEvt;
+
+    authorPattern.onblur = LoadUnassignedAuthors;
+    listPattern.onblur = filterLists;
+    genrePattern.onblur = filterGenres;
+
+    nameHeader.onclick = () => SortAssignedLists(nameHeader.textContent);
+    dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
+
+    //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
+    inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
+    inputEls.forEach(input => input.onchange = () => setDirty())
+
+    const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout)`)
+    submitBtns.forEach(btn => btn.onclick = notLeaving)
+
+    document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel
+
+    getElementById<HTMLButtonElement>('btnGoogle')!.onclick = () => {
+        let AuthorName = '';
+        try {
+            let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
+            if (authorArray.length > 0) {
+                AuthorName = authorArray[0].name
+            }
+        }
+        catch (e) { }
+
+        BookSearch(bookTitle.value, AuthorName)
+
+        setTimeout(() => {
+            lastFocused?.focus();
+        }, 500);
+    }
+
+    authorPattern.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            authorsSelect.focus()
+        }
+        else if (e.key === 'Tab' && !e.shiftKey) {
+            authorsSelect.focus()
+            e.preventDefault()
+        }
+    }
+
+    listPattern.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            listsSelect.focus()
+        }
+    }
+
+    genrePattern.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            genresSelect.focus()
+        }
+    }
+
+    isbn.oninput = () => {
+        btnSearchISBN.disabled = isbn.value.trim() == ''
+    }
+
+    btnSearchISBN.addEventListener('click', () => {
+        // If no Title has yet been entered,
+        // put a placeholder in the Title field to appease the Title Required client-side validation.
+        // The search should return the proper Title and replace the placeholder.
+
+        if (bookTitle.value.trim() === '') {
+            bookTitle.value = 'Searching for Title'
+        }
+    })
+
+    //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
+    //is initially disabled, as no volume is yet selected.
+    //Enable it when one of the volumes is selected with the radio button on its left.
+    const radios = document.querySelectorAll<HTMLInputElement>("input[type='radio']")
+    radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
+
+    btnSearchAuthors.onclick = LoadUnassignedAuthors;
+
+    //end listeners
+
+    window.addEventListener('beforeunload', BeforeWeGo)
 }
 
 if (document.readyState === 'loading') {
@@ -119,96 +202,6 @@ else {
     // `DOMContentLoaded` has already fired
     Initialize()
 }
-
-window.onbeforeunload = BeforeWeGo;
-
-tblAuthors.onclick = UnassignAuthorEvt;
-tblLists.tBodies[0].onclick = UnassignListEvt;
-tblLists.tBodies[0].onchange = ListRankChanged; //Monitor dynamic rank inputs for changes
-tblGenres.onclick = UnassignGenreEvt;
-
-authorsSelect.onchange = AuthorSelectedEvt;
-listsSelect.onchange = ListSelectedEvt;
-genresSelect.onchange = GenreSelectedEvt;
-
-authorPattern.onblur = LoadUnassignedAuthors;
-listPattern.onblur = filterLists;
-genrePattern.onblur = filterGenres;
-
-nameHeader.onclick = () => SortAssignedLists(nameHeader.textContent);
-dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
-
-//Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-const inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
-inputEls.forEach(input => input.onchange = () => setDirty())
-
-const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout)`)
-submitBtns.forEach(btn => btn.onclick = notLeaving)
-
-document.querySelector<HTMLButtonElement>(`button.btn-cancel`)!.onclick = Cancel
-
-getElementById<HTMLButtonElement>('btnGoogle')!.onclick = () => {
-    let AuthorName = '';
-    try {
-        let authorArray = JSON.parse(assignedAuthorsInput.value.trim()) as Author[]
-        if (authorArray.length > 0) {
-            AuthorName = authorArray[0].name
-        }
-    }
-    catch (e) { }
-
-    BookSearch(bookTitle.value, AuthorName)
-
-    setTimeout(() => {
-        lastFocused?.focus();
-    }, 500);
-}
-
-authorPattern.onkeydown = (e) => {
-    if (e.key === 'Enter') {
-        authorsSelect.focus()
-    }
-    else if (e.key === 'Tab' && !e.shiftKey) {
-        authorsSelect.focus()
-        e.preventDefault()
-    }
-}
-
-listPattern.onkeydown = (e) => {
-    if (e.key === 'Enter') {
-        listsSelect.focus()
-    }
-}
-
-genrePattern.onkeydown = (e) => {
-    if (e.key === 'Enter') {
-        genresSelect.focus()
-    }
-}
-
-isbn.oninput = () => {
-    btnSearchISBN.disabled = isbn.value.trim() == ''
-}
-
-btnSearchISBN.addEventListener('click', () => {
-    // If no Title has yet been entered,
-    // put a placeholder in the Title field to appease the Title Required client-side validation.
-    // The search should return the proper Title and replace the placeholder.
-
-    if (bookTitle.value.trim() === '') {
-        bookTitle.value = 'Searching for Title'
-    }
-})
-
-//When multiple volumes are returned for an ISBN search, the "Assign Volume" button
-//is initially disabled, as no volume is yet selected.
-//Enable it when one of the volumes is selected with the radio button on its left.
-const radios = document.querySelectorAll<HTMLInputElement>("input[type='radio']")
-radios.forEach(radio => radio.onclick = () => { assignVolBtn.disabled = false })
-
-btnSearchAuthors.onclick = LoadUnassignedAuthors;
-
-//end listeners
 
 /**
  * Called at page load, and whenever a list is added or removed

@@ -6,19 +6,74 @@ const
     bcConfigChanged = new BroadcastChannel(configChannel),
     descriptionEl = getElementById<HTMLTextAreaElement>('Author_Description')!;
 
-bcDataChanged.onmessage = (messageEvent) => {
-    const birlMsg = messageEvent.data as BIRLMessage
-    switch (birlMsg.item) {
-        case dataItems.Book: ShowNumBooks(); break;
-    }
-};
+let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
 
-bcConfigChanged.onmessage = (messageEvent) => {
-    const configMsg = messageEvent.data as ConfigMessage;
-    switch (configMsg.item) {
-        case configItems.Banner: setBanner(); break;
+function Initialize() {
+    bcDataChanged.onmessage = (messageEvent) => {
+        const birlMsg = messageEvent.data as BIRLMessage
+        switch (birlMsg.item) {
+            case dataItems.Book: ShowNumBooks(); break;
+        }
     };
-};
+
+    bcConfigChanged.onmessage = (messageEvent) => {
+        const configMsg = messageEvent.data as ConfigMessage;
+        switch (configMsg.item) {
+            case configItems.Banner: setBanner(); break;
+        };
+    };
+
+    descriptionEl.onpaste = (event) => {
+        event.preventDefault();
+        stripRefs(event.clipboardData!.getData('text')).then((noRefs) => {
+            pasteText(noRefs);
+        })
+    }
+
+    descriptionEl.ondrop = (event) => {
+        event.preventDefault();
+        stripRefs(event.dataTransfer!.getData('text')).then((noRefs) => {
+            pasteText(noRefs);
+        })
+    }
+
+    const inputEls = document.querySelectorAll<HTMLInputElement>('input, textarea')
+    inputEls.forEach(input => {
+        input.addEventListener('focus', () => {
+            lastFocused = input;
+        });
+
+        input.addEventListener('change', () => setDirty());
+    });
+
+    const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
+    submitBtns.forEach(btn => btn.onclick = notLeaving)
+
+    document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel;
+
+    getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => 
+        WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
+  
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
+            if (lastFocused != null) {
+                lastFocused.focus();
+            }
+        }, 100)
+    });
+
+    window.addEventListener('beforeunload', BeforeWeGo);
+
+}
+
+if (document.readyState === 'loading') {
+    // Loading hasn't finished yet
+    document.addEventListener("DOMContentLoaded", Initialize)
+}
+else {
+    // `DOMContentLoaded` has already fired
+    Initialize()
+}
 
 async function stripRefs(instr: string) {
     const url = `/api/authors/striprefs`;
@@ -38,6 +93,7 @@ async function stripRefs(instr: string) {
     });
     return outstr;
 }
+
 function pasteText(theText: string) {
     const start = descriptionEl.selectionStart; // Get caret start position
     const end = descriptionEl.selectionEnd; // Get caret end position
@@ -53,34 +109,6 @@ function pasteText(theText: string) {
     descriptionEl.setSelectionRange(newCaretPosition, newCaretPosition);
 
     setDirty();
-}
-
-descriptionEl.onpaste = (event) => {
-    event.preventDefault();
-    stripRefs(event.clipboardData!.getData('text')).then((noRefs) => {
-        pasteText(noRefs);
-    })
-}
-
-descriptionEl.ondrop = (event) => {
-    event.preventDefault();
-    stripRefs(event.dataTransfer!.getData('text')).then((noRefs) => {
-        pasteText(noRefs);
-    })
-}
-
-window.onbeforeunload = BeforeWeGo;
-
-const inputEls = document.querySelectorAll<HTMLInputElement>('input, textarea')
-inputEls.forEach(input => input.onchange = () => setDirty())
-
-const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]`)
-submitBtns.forEach(btn => btn.onclick = notLeaving)
-
-document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel;
-
-getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => {
-    WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
 }
 
 function ShowNumBooks() {

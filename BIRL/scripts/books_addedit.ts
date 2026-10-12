@@ -53,7 +53,7 @@ const
     filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!
     ;
 
-let lastFocused: HTMLElement | null = null;
+let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
 
 //Listeners
 
@@ -158,6 +158,10 @@ getElementById<HTMLButtonElement>('btnGoogle')!.onclick = () => {
     catch (e) { }
 
     BookSearch(bookTitle.value, AuthorName)
+
+    setTimeout(() => {
+        lastFocused?.focus();
+    }, 500);
 }
 
 authorPattern.onkeydown = (e) => {

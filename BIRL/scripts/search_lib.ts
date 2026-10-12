@@ -16,7 +16,7 @@ function encodeTitle(title: string) {
     return encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, " ")).replace(/(%20)+/g, "+");
 }
 
-function GoodReads(title: string, AuthorName: string) {
+async function GoodReads(title: string, AuthorName: string) {
     const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);
@@ -34,7 +34,7 @@ function GoodReads(title: string, AuthorName: string) {
     }
 };
 
-function WikiName(AuthorName: string) {
+async function WikiName(AuthorName: string) {
     const url = 'https:////en.wikipedia.org/wiki/';
 
     //Convert the name to Wiki-speak (first_last)
@@ -56,7 +56,7 @@ function WikiName(AuthorName: string) {
     }
 };
 
-function BookSearch(title: string, AuthorName: string) {
+async function BookSearch(title: string, AuthorName: string) {
     const url = 'https:////www.google.com/search?q='
     const Title = encodeTitle(title);
     const fullName = getFullName(AuthorName);

@@ -12,7 +12,7 @@ function Initialize() {
     bcDataChanged.onmessage = (messageEvent) => {
         const birlMsg = messageEvent.data as BIRLMessage
         switch (birlMsg.item) {
-            case dataItems.Book: UpdateNumBooks(birlMsg.owner); break;
+            case dataItems.Book: UpdateNumBooks(birlMsg.owner!); break;
         }
     };
 
@@ -101,14 +101,11 @@ function pasteText(theText: string) {
     setDirty();
 }
 
-async function UpdateNumBooks(owner: string | undefined) {
+async function UpdateNumBooks(owner: string) {
     const theLink = getElementById<HTMLAnchorElement>('numBooks')!;
     const authorId = getElementById<HTMLInputElement>('Author_AuthorId')!.value;
 
     try {
-        if (!owner) {
-            throw new Error('UpdateNumBooks: Owner is required');
-        }
         const url = `/api/authors/updatebooks/${authorId}/${owner}`
         const numbooks = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
             .then((num) => num as number)

@@ -133,6 +133,10 @@ async function DeleteGenre(id: number) {
     }
 }
 
+/**
+ * Obtains the number of books having each genre for the specified owner, and updates the table rows accordingly
+ * @param owner
+ */
 async function UpdateNumBooks(owner: string) {
     let url = `/api/genres/genresnumbooks/${owner}`;
     let row: HTMLTableRowElement | null = null;

@@ -9,295 +9,275 @@
     </svg>
 </div>
 
-<div>
-    <form method="post" id="formBook" autocomplete="off" style="width:100%; overflow:hidden;">
-        <button hidden disabled type=submit>Disable Enter to submit</button>
-        <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
-        <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
-        <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
-        <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
-        <div class="fixed-headers">
-            <button type="submit" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
-            <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-            @if ((string)ViewData["Mode"] == "Edit")
-            {
-                <div class="record-date">
-                    <table>
+<form method="post" id="formBook" autocomplete="off" style="width:100%; overflow:hidden;">
+    <button hidden disabled type=submit>Disable Enter to submit</button>
+    <input hidden type="checkbox" asp-for="IsDirty" tabindex="-1" aria-hidden="true" checked="@Model.IsDirty" />
+    <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
+    <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
+    <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
+    <input type="hidden" asp-for="BookCoverBase64" value="@Model.BookCoverBase64" />
+    <div class="fixed-headers">
+        <button type="submit" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
+        <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+        @if ((string)ViewData["Mode"] == "Edit")
+        {
+            <div class="record-date">
+                <table>
+                    <tr>
+                        <td>Created:</td>
+                        <td>@Model.Book?.CreateDate.ToLongDateString()</td>
+                    </tr>
+                    <tr>
+                        <td>Modified:</td>
+                        <td>@Model.Book?.ModDate.ToLongDateString()</td>
+                    </tr>
+                </table>
+            </div>
+        }
+        <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
+        <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
+        <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
+        <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
+        <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
+        <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
+    </div>
+    <div class="scroll">
+        <div class="row">
+            <partial name="_BasePagePartial" />
+            <div class="col-lg border-thin">
+                <div class="m-2">
+                    <div class="hide-sm float-end">
+                        <div id="bookcoverPlaceholder">
+                            @if (Model.Book.BookCover != null && Model.Book.BookCover.Length > 0)
+                            {
+                                if (!string.IsNullOrEmpty(Model.Book.PreviewUrl))
+                                {
+                                    <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
+                                        <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.BookCoverBase64" />
+                                    </a>
+                                }
+                                else
+                                {
+                                    <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.BookCoverBase64" />
+                                }
+                            }
+                        </div>
+                        <div class="text-center" role="button" id="editbookcover">Edit</div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-start">
+                        @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+                        {
+                            <label asp-for="Book.OwnerId" class="me-1"></label>
+                            <input tabindex="-1" asp-for="Book.OwnerId" readonly="readonly" class="form-control-plaintext" style="width:150px;" />
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
+                        }
+                        @if ((string)ViewData["Mode"] == "Edit")
+                        {
+                            <label asp-for="Book.BookId" class="me-1"></label>
+                            <input tabindex="-1" style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="form-control-plaintext" />
+                        }
+                    </div>
+                    <div class="d-flex align-items-center justify-content-start">
+                        <div class="form-floating" style="width: 85%;">
+                            <textarea asp-for="Book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
+                            <label asp-for="Book.Title" class="@labelclass"></label>
+                        </div>
+                        <button type="button" tabindex="-1" id="btnGoogle" class="btn btn-sm"
+                                title="Look up using Google">
+                            <img src="/images/Google_Icon.svg" alt="Google search button" style="width:3em; height:3em;">
+                        </button>
+                        <input id="chkBriefSummary" type="checkbox" tabindex="-1" class="form-check-input ms-2" title="Include Brief Summary" />
+                    </div>
+                    <div>
+                        <span asp-validation-for="Book.Title"></span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-start">
+                        <div class="form-floating" style="max-width:120px;">
+                            <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="-1" class="@elementclass" />
+                            <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
+                        </div>
+                        <span asp-validation-for="Book.FirstPublished"></span>
+                        <div class="form-floating" style="max-width:120px;">
+                            <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="-1" class="@elementclass" />
+                            <label asp-for="Book.Published" class="@labelclass"></label>
+                        </div>
+                        <span asp-validation-for="Book.Published"></span>
+
+                        <div class="form-floating" style="max-width:170px;">
+                            <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="-1" class="@elementclass" />
+                            <label asp-for="Book.Edition" class="@labelclass"></label>
+                        </div>
+                        <span asp-validation-for="Book.Edition"></span>
+                    </div>
+                    <div class="p-1">
+                        <div class='form-check form-check-inline ms-2'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkHardcover" tabindex="-1" />
+                            <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
+                            <span asp-validation-for="Book.Hardcover"></span>
+                        </div>
+                        <div class='form-check form-check-inline'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkPaperback" tabindex="-1" />
+                            <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
+                            <span asp-validation-for="Book.Paperback"></span>
+                        </div>
+                        <div class='form-check form-check-inline'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkKindle" tabindex="-1" />
+                            <label class="form-check-label" asp-for="chkKindle">Kindle</label>
+                            <span asp-validation-for="Book.Kindle"></span>
+                        </div>
+                        <div class='form-check form-check-inline'>
+                            <input class="form-check-input" type="checkbox" asp-for="chkNook" tabindex="-1" />
+                            <label class="form-check-label" asp-for="chkNook">Nook</label>
+                            <span asp-validation-for="Book.Nook"></span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-start">
+                        <div class="form-floating">
+                            <input asp-for="AcquiredStr" value="@Model.AcquiredStr" tabindex="-1" style="width:130px;" class="@elementclass" />
+                            <label asp-for="AcquiredStr" class="@labelclass"></label>
+                        </div>
+                        <div>
+                            <span asp-validation-for="AcquiredStr"></span>
+                            <span asp-validation-for="Book.Acquired"></span>
+                        </div>
+                        <div class="form-floating">
+                            <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="-1" style="width:130px;" class="@elementclass" />
+                            <label asp-for="ReadStr" class="@labelclass"></label>
+                        </div>
+                        <div>
+                            <span asp-validation-for="ReadStr"></span>
+                            <span asp-validation-for="Book.Read"></span>
+                        </div>
+                    </div>
+                    @{
+                        string isbnLookup = $"https://isbnsearch.org/isbn/{@Model.Book.Isbn}";
+                    }
+                    <div class="input-group input-group-sm flex-nowrap p-1">
+                        <input asp-for="@Model.Book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="-1" class="form-control" />
+                        <a id="isbnSearch" href="@isbnLookup" target="_blank" class="btn searchButton" tabindex="-1" title="Lookup" rel="noreferrer nofollow noopener external"><i class="fa-solid fa-search"></i></a>
+                    </div>
+                    <div class="px-1">
+                        <span asp-validation-for="Book.Isbn"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg border-thin">
+                <div class="border-thin assignments">
+                    <table cellpadding="5" class="book-info">
                         <tr>
-                            <td>Created:</td>
-                            <td>@Model.Book?.CreateDate.ToLongDateString()</td>
+                            <th>Assigned Authors</th>
+                            <th>Unassigned Authors</th>
                         </tr>
                         <tr>
-                            <td>Modified:</td>
-                            <td>@Model.Book?.ModDate.ToLongDateString()</td>
+                            <td class="assigned">
+                                <table id="tblAuthors"><partial name="_AssignedAuthorsPartial" for="AssignedAuthors" /></table>
+                            </td>
+                            <td class="unassigned">
+                                <div class="input-group input-group-sm flex-nowrap">
+                                    <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="2" class="form-control" />
+                                    <button type="button" id="btnSearchAuthors" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></button>
+                                </div>
+                                <select asp-for="SelectedAuthorId" aria-label="Unassigned authors" tabindex="3" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
+                                    <option value=0>---</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                    <table cellpadding="5" class="book-info">
+                        <tr>
+                            <th>Assigned Book Lists</th>
+                            <th>Unassigned Book Lists</th>
+                        </tr>
+                        <tr>
+                            <td class="assigned">
+                                <div id="listsContainer">
+                                    <table id="tblBookList">
+                                        <thead>
+                                            <tr>
+                                                <th id="listname" role="button">Name</th>
+                                                <th>Rank</th>
+                                                <th id="listdate" role="button">Date</th>
+                                                @* Placeholder to maintain header column alignment with delete buttons *@
+                                                <th>  </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <partial name="_AssignedListsPartial" for="AssignedLists" />
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                            <td class="unassigned">
+                                <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="4" aria-label="Filter Lists" />
+                                <select asp-for="SelectedListId" aria-label="Unassigned lists" tabindex="5" style="max-width:200px; width:100%;" class="form-select form-select-sm">
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                    <table cellpadding="5" class="book-info">
+                        <tr>
+                            <th>Assigned Genres</th>
+                            <th>Unassigned Genres</th>
+                        </tr>
+                        <tr>
+                            <td class="assigned"><table id="tblGenres"><partial name="_AssignedGenresPartial" for="AssignedGenres" /></table></td>
+                            <td class="unassigned">
+                                <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="15" aria-label="Filter Genres" />
+                                <select tabindex="16" asp-for="SelectedGenreId" aria-label="Unassigned genres" style="max-width:200px; width:100%;" class="form-select form-select-sm">
+                                </select>
+                            </td>
                         </tr>
                     </table>
                 </div>
-            }
-            <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
-            <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
-            <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
-            <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
-            <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
-            <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
-            <input hidden type="checkbox" asp-for="chkBookCover" checked="@Model.chkBookCover" tabindex="-1" aria-hidden="true" />
-        </div>
-        <div class="scroll">
-            <div class="row">
-                <partial name="_BasePagePartial" />
-                <div class="col-lg border-thin">
-                    <div class="m-2">
-                        <div id="bookcoverPlaceholder" class="hide-sm float-end" data-show-bookcover="@Model.chkBookCover"></div>
-                        <div class="d-flex align-items-center justify-content-start">
-                            @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-                            {
-                                <label asp-for="Book.OwnerId" class="me-1"></label>
-                                <input tabindex="-1" asp-for="Book.OwnerId" readonly="readonly" class="form-control-plaintext" style="width:150px;" />
-                            }
-                            else
-                            {
-                                <input type="hidden" asp-for="Book.OwnerId" value="@Model.Book?.OwnerId" />
-                            }
-                            @if ((string)ViewData["Mode"] == "Edit")
-                            {
-                                <label asp-for="Book.BookId" class="me-1"></label>
-                                <input tabindex="-1" style="width:65px;" readonly="readonly" asp-for="Book.BookId" value="@Model.Book?.BookId" class="form-control-plaintext" />
-                            }
-                        </div>
-                        <div class="d-flex align-items-center justify-content-start">
-                            <div class="form-floating" style="width: 85%;">
-                                <textarea asp-for="Book.Title" autofocus="autofocus" tabindex="1" class="@elementclass" style="height:75px;"></textarea>
-                                <label asp-for="Book.Title" class="@labelclass"></label>
-                            </div>
-                            <button type="button" tabindex="-1" id="btnGoogle" class="btn btn-sm"
-                                    title="Look up using Google">
-                                <img src="/images/Google_Icon.svg" alt="Google search button" style="width:3em; height:3em;">
-                            </button>
-                            <input id="chkBriefSummary" type="checkbox" tabindex="-1" class="form-check-input ms-2" title="Include Brief Summary" />
-                        </div>
-                        <div>
-                            <span asp-validation-for="Book.Title"></span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-start">
-                            <div class="form-floating" style="max-width:120px;">
-                                <input asp-for="Book.FirstPublished" value="@Model.Book?.FirstPublished" tabindex="-1" class="@elementclass" />
-                                <label asp-for="Book.FirstPublished" class="@labelclass" style="white-space:nowrap;"></label>
-                            </div>
-                            <span asp-validation-for="Book.FirstPublished"></span>
-                            <div class="form-floating" style="max-width:120px;">
-                                <input asp-for="Book.Published" value="@Model.Book?.Published" tabindex="-1" class="@elementclass" />
-                                <label asp-for="Book.Published" class="@labelclass"></label>
-                            </div>
-                            <span asp-validation-for="Book.Published"></span>
-
-                            <div class="form-floating" style="max-width:170px;">
-                                <input asp-for="Book.Edition" value="@Model.Book?.Edition" tabindex="-1" class="@elementclass" />
-                                <label asp-for="Book.Edition" class="@labelclass"></label>
-                            </div>
-                            <span asp-validation-for="Book.Edition"></span>
-                        </div>
-                        <div class="p-1">
-                            <div class='form-check form-check-inline ms-2'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkHardcover" tabindex="-1" />
-                                <label class="form-check-label" asp-for="chkHardcover">Hardcover</label>
-                                <span asp-validation-for="Book.Hardcover"></span>
-                            </div>
-                            <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkPaperback" tabindex="-1" />
-                                <label class="form-check-label" asp-for="chkPaperback">Paperback</label>
-                                <span asp-validation-for="Book.Paperback"></span>
-                            </div>
-                            <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkKindle" tabindex="-1" />
-                                <label class="form-check-label" asp-for="chkKindle">Kindle</label>
-                                <span asp-validation-for="Book.Kindle"></span>
-                            </div>
-                            <div class='form-check form-check-inline'>
-                                <input class="form-check-input" type="checkbox" asp-for="chkNook" tabindex="-1" />
-                                <label class="form-check-label" asp-for="chkNook">Nook</label>
-                                <span asp-validation-for="Book.Nook"></span>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-start">
-                            <div class="form-floating">
-                                <input asp-for="AcquiredStr" value="@Model.AcquiredStr" tabindex="-1" style="width:130px;" class="@elementclass" />
-                                <label asp-for="AcquiredStr" class="@labelclass"></label>
-                            </div>
-                            <div>
-                                <span asp-validation-for="AcquiredStr"></span>
-                                <span asp-validation-for="Book.Acquired"></span>
-                            </div>
-                            <div class="form-floating">
-                                <input asp-for="ReadStr" value="@Model.ReadStr" tabindex="-1" style="width:130px;" class="@elementclass" />
-                                <label asp-for="ReadStr" class="@labelclass"></label>
-                            </div>
-                            <div>
-                                <span asp-validation-for="ReadStr"></span>
-                                <span asp-validation-for="Book.Read"></span>
-                            </div>
-                        </div>
-                        <div class="input-group input-group-sm flex-nowrap p-1">
-                            <input asp-for="@Model.Book.Isbn" type="search" placeholder="ISBN" style="flex:0 18em;" tabindex="-1" class="form-control" />
-                            <button id="btnSearchISBN" type="submit" class="btn searchButton" tabindex="-1" disabled asp-page-handler="SearchISBN" title="Search and Load"><i class="fa-solid fa-search"></i></button>
-                        </div>
-                        <div class="px-1">
-                            <span asp-validation-for="Book.Isbn"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg border-thin">
-                    <div class="border-thin assignments">
-                        <table cellpadding="5" class="book-info">
-                            <tr>
-                                <th>Assigned Authors</th>
-                                <th>Unassigned Authors</th>
-                            </tr>
-                            <tr>
-                                <td class="assigned">
-                                    <table id="tblAuthors"><partial name="_AssignedAuthorsPartial" for="AssignedAuthors" /></table>
-                                </td>
-                                <td class="unassigned">
-                                    <div class="input-group input-group-sm flex-nowrap">
-                                        <input id="AuthorPattern" aria-label="Author search pattern" type="search" style="flex:0 200px;" tabindex="2" class="form-control" />
-                                        <button type="button" id="btnSearchAuthors" aria-label="Search authors" class="btn searchButton" tabindex="-1" title="Search authors"><i class="fa-solid fa-search"></i></button>
-                                    </div>
-                                    <select asp-for="SelectedAuthorId" aria-label="Unassigned authors" tabindex="3" style="max-width:200px;" class="form-select form-select-sm my-1 d-inline">
-                                        <option value=0>---</option>
-                                    </select>
-                                </td>
-                            </tr>
-                        </table>
-                        @if (Model.NewAuthors is not null && Model.NewAuthors.Count > 0)
-                        {
-                            int id = 0;
-                            <table id="tblNewAuthors" cellpadding="5" class="book-info">
-                                <caption>Add Author(s):</caption>
-                                @foreach (var author in Model.NewAuthors)
-                                {
-                                    <tr>
-                                        <td style="width:250px;">
-                                            @author
-                                            <input type="hidden" asp-for="NewAuthors[id]" value="@Model.NewAuthors[id]">
-                                        </td>
-                                        <td><button type="submit" class="btn btn-sm btn-outline-primary" title="Add this author to database & assign" asp-page-handler="NewAuthor" asp-route-author="@author"><i class="fa-solid fa-user-plus"></i></button></td>
-                                    </tr>
-                                    id++;
-                                }
-                            </table>
-                        }
-                        <table cellpadding="5" class="book-info">
-                            <tr>
-                                <th>Assigned Book Lists</th>
-                                <th>Unassigned Book Lists</th>
-                            </tr>
-                            <tr>
-                                <td class="assigned">
-                                    <div id="listsContainer">
-                                        <table id="tblBookList">
-                                            <thead>
-                                                <tr>
-                                                    <th id="listname" role="button">Name</th>
-                                                    <th>Rank</th>
-                                                    <th id="listdate" role="button">Date</th>
-                                                    @* Placeholder to maintain header column alignment with delete buttons *@
-                                                    <th>  </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <partial name="_AssignedListsPartial" for="AssignedLists" />
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </td>
-                                <td class="unassigned">
-                                    <input type="search" id="filterlists" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="4" aria-label="Filter Lists" />
-                                    <select asp-for="SelectedListId" aria-label="Unassigned lists" tabindex="5" style="max-width:200px; width:100%;" class="form-select form-select-sm">
-                                    </select>
-                                </td>
-                            </tr>
-                        </table>
-                        <table cellpadding="5" class="book-info">
-                            <tr>
-                                <th>Assigned Genres</th>
-                                <th>Unassigned Genres</th>
-                            </tr>
-                            <tr>
-                                <td class="assigned"><table id="tblGenres"><partial name="_AssignedGenresPartial" for="AssignedGenres" /></table></td>
-                                <td class="unassigned">
-                                    <input type="search" id="filtergenres" class="form-control form-control-sm rounded mb-1" style="max-width:200px; width:100%;" tabindex="15" aria-label="Filter Genres" />
-                                    <select tabindex="16" asp-for="SelectedGenreId" aria-label="Unassigned genres" style="max-width:200px; width:100%;" class="form-select form-select-sm">
-                                    </select>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
             </div>
         </div>
-        @if (Model.Volumes is not null && Model.Volumes.Length > 0)
-        {
-            <div class="border-thin">
-                <h5>Multiple records found for ISBN: @Model.Book.Isbn</h5>
-                <p>Select one, and click the Assign button below</p>
-                <table id="tblVolumes" class="table table-sm table-striped table-borderless">
-                    @for (int i = 0; i < Model.Volumes.Length; i++)
-                    {
-                        <tr>
-                            <td><input type="radio" asp-for="SelectedVolume" value="@i" class="form-check-input" /></td>
-                            <td style="width:20%;">@Model.Volumes[i].Title</td>
-                            <td>@Model.Volumes[i].Published</td>
-                            <td style="width:10%;">
-                                @if (Model.Volumes[i].Authors is not null)
-                                    for (int j = 0; j < Model.Volumes[i].Authors.Length; j++)
-                                    {
-                                        <div>@Model.Volumes[i].Authors[j]</div>
-                                        <input type="hidden" asp-for="Volumes[i].Authors[j]" value="@Model.Volumes[i].Authors[j]">
-                                    }
-                            </td>
-                            <td>@Model.Volumes[i].Description</td>
-                            <td class="text-end">
-                                <a href="Volumes[i].PreviewLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-                                    <img src="@Model.Volumes[i].Thumbnail" style="border-style:outset;" />
-                                </a>
-                            </td>
-                        </tr>
+    </div>
+    <div class="form-floating border-thin">
+        <textarea asp-for="Book.Description" style="height:15rem;" tabindex="17" class="@elementclass"></textarea>
+        <label asp-for="Book.Description" class="@labelclass"></label>
+    </div>
+    <span asp-validation-for="Book.Description"></span>
+    <div class="form-floating border-thin">
+        <textarea asp-for="Book.Comments" style="height:5rem;" tabindex="18" class="@elementclass"></textarea>
+        <label asp-for="Book.Comments" class="@labelclass"></label>
+    </div>
+    <span asp-validation-for="Book.Comments"></span>
+</form>
 
-                        <input type="hidden" asp-for="Volumes[i].Title" value="@Model.Volumes[i].Title">
-                        <input type="hidden" asp-for="Volumes[i].Published" value="@Model.Volumes[i].Published">
-                        <input type="hidden" asp-for="Volumes[i].PreviewLink" value="@Model.Volumes[i].PreviewLink">
-                        <input type="hidden" asp-for="Volumes[i].Thumbnail" value="@Model.Volumes[i].Thumbnail">
-                        <input type="hidden" asp-for="Volumes[i].Description" value="@Model.Volumes[i].Description">
-
-                        if (Model.Volumes[i].Genres is not null)
-                            for (int j = 0; j < Model.Volumes[i].Genres.Length; j++)
-                            {
-                                <input type="hidden" asp-for="Volumes[i].Genres[j]" value="@Model.Volumes[i].Genres[j]">
-                            }
-                    }
+<div class="modal" id="editbookcovermodal" tabindex="-1" aria-labelledby="Edit Bookcover" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Edit Book Cover</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" tabindex="-1" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="w-100 mx-auto">
+                    <tr>
+                        <td class="text-end">
+                            <label for="imageurl" class="d-inline me-1">Image Url:</label>
+                        </td>
+                        <td>
+                            <input id="imageurl" tabindex="1" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-end">
+                            <label for="booklink" class="d-inline me-1">Book Url:</label>
+                        </td>
+                        <td>
+                            <input id="booklink" tabindex="2" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
+                        </td>
+                    </tr>
                 </table>
-                <button type="submit" id="assignVolume" disabled asp-page-handler="AssignVolume" class="btn btn-primary btn-sm" title="Assign selected volume">Assign</button>
             </div>
-        }
-        <div class="form-floating border-thin">
-            <textarea asp-for="Book.Description" style="height:15rem;" tabindex="17" class="@elementclass"></textarea>
-            <label asp-for="Book.Description" class="@labelclass"></label>
-        </div>
-        <span asp-validation-for="Book.Description"></span>
-        <div class="form-floating border-thin">
-            <textarea asp-for="Book.Comments" style="height:5rem;" tabindex="18" class="@elementclass"></textarea>
-            <label asp-for="Book.Comments" class="@labelclass"></label>
-        </div>
-        <span asp-validation-for="Book.Comments"></span>
-    </form>
-    @if (!string.IsNullOrEmpty(Model.msgInfo))
-    {
-        <div id="InfoToast" class="toast show fade google-toast" data-bs-autohide="false">
-            <div class="toast-header">
-                <img src="~/images/Google_Icon.svg" alt="Google Logo" style="height:32px; margin-right:5px;">
-                <strong class="me-auto">Google Information</strong>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            <div class="modal-footer">
+                <button type="button" id="savebookcover" class="btn btn-primary btn-save" tabindex="4">Save</button>
+                <button type="button" class="btn btn-secondary btn-cancel" data-bs-dismiss="modal" tabindex="5">Cancel</button>
             </div>
-            <div class="toast-body text-pre-line">@Model.msgInfo</div>
         </div>
-    }
+    </div>
 </div>

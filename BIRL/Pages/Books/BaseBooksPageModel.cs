@@ -26,6 +26,13 @@ public class Booklist
     public DateTime? CreateDate { get; set; }
 }
 
+public class BookCoverModel
+{
+    public string imageUrl { get; set; }
+    public string bookLink { get; set; }
+    public string bookCoverBase64 { get; set; }
+}
+
 //Manually synchronize AuthorRecord with AuthorRecord interface in globals.ts
 public record AuthorRecord(int Id, string Name, string AKA, string Role, string Born, string Died, string NameAndRole);
 
@@ -105,8 +112,6 @@ public partial class BaseBooksPageModel : BasePageModel
     public bool chkKindle { get; set; }
     [BindProperty]
     public bool chkNook { get; set; }
-    [BindProperty]
-    public bool chkBookCover { get; set; }
 
     public int SelectedAuthorId { get; set; }
     public int SelectedListId { get; set; }
@@ -142,6 +147,9 @@ public partial class BaseBooksPageModel : BasePageModel
 
     [BindProperty]
     public string jsonAssignedGenres { get; set; }
+
+    [BindProperty]
+    public string BookCoverBase64 { get; set; }
 
     #endregion
 
@@ -235,249 +243,40 @@ public partial class BaseBooksPageModel : BasePageModel
 
     #endregion
 
-    public async Task<IActionResult> OnPostNewAuthorAsync(string author)
+    // Async method to download image bytes from a URL
+    public static async Task<byte[]> GetImageBytesAsync(string imageUrl)
     {
-        _context.Authors.Add(new Author
+        // Validate URL
+        if (string.IsNullOrWhiteSpace(imageUrl))
+            throw new ArgumentException("Image URL cannot be null or empty.");
+
+        if (!Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri uriResult) ||
+            !(uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps))
+            throw new ArgumentException("Invalid URL format. Must be HTTP or HTTPS.");
+
+        try
         {
-            AuthorName = author,
-            OwnerId = Book.OwnerId
-        });
+            using HttpClient client = new();
+            // Optional: Set timeout
+            client.Timeout = TimeSpan.FromSeconds(15);
 
-        _context.SaveChanges();
+            // Download image bytes
+            byte[] imageBytes = await client.GetByteArrayAsync(uriResult);
 
-        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+            if (imageBytes.Length == 0)
+                throw new Exception("Downloaded image is empty.");
 
-        if (!string.IsNullOrEmpty(jsonAssignedAuthors))
-        {
-            AssignedAuthors = JsonSerializer.Deserialize<List<Authors>>(jsonAssignedAuthors, options);
+            return imageBytes;
         }
-        else
+        catch (HttpRequestException ex)
         {
-            AssignedAuthors = [];
+            throw new Exception($"Error retrieving image: {ex.Message}", ex);
         }
-
-        var qryNewAuthor = from a in _context.Authors.AsNoTracking()
-                           where a.AuthorName.Equals(author) && a.OwnerId.Equals(Book.OwnerId)
-                           select a;
-
-        if (await qryNewAuthor.FirstOrDefaultAsync() is Author theAuthor)
+        catch (TaskCanceledException)
         {
-            AssignedAuthors.Add(new(theAuthor));
-
-            jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors);
-
-            NewAuthors.Remove(author);
-
-            SetDirty();
-
-            AssignedAuthors.Sort((a, b) => {
-                var ret = String.Compare(a.Role, b.Role);
-                if (ret == 0) ret = a.Name.CompareTo(b.Name);
-                return ret;
-            });
+            throw new Exception("Image download timed out.");
         }
-
-        RebuildAssignments();
-
-        return Page();
     }
-    public async Task<IActionResult> OnPostSearchISBNAsync([FromServices] IBookService bookService)
-    {
-        if (!string.IsNullOrWhiteSpace(Book.Isbn))
-        {
-            Volumes = bookService.SearchISBN(Book.Isbn, out string ISBNError);
 
-            if (!string.IsNullOrEmpty(ISBNError))
-            {
-                ModelState.AddModelError("book.Isbn", ISBNError);
-            }
-            else if (Volumes is not null)
-            {
-                if (Volumes.Length == 1)
-                {
-                    SelectedVolume = 0;
-                    await OnPostAssignVolumeAsync();
-                }
-            }
-        }
-
-        return Page();
-
-    }
-    public async Task<IActionResult> OnPostAssignVolumeAsync()
-    {
-        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
-
-        RebuildAssignments();
-
-        BookInfo volume = null;
-
-        if (Volumes is not null && SelectedVolume.HasValue && SelectedVolume.Value < Volumes.Length)
-        {
-
-            volume = Volumes[SelectedVolume.Value];
-
-            if (string.IsNullOrEmpty(Book.Title?.Trim()) || Book.Title.Equals("Searching for Title"))
-            {
-                Book.Title = volume.Title;
-            }
-
-            if (string.IsNullOrEmpty(Book.Description))
-            {
-                Book.Description = volume.Description;
-            }
-            else if (Book.Description != volume.Description)
-            {
-                Book.Description = $"{Book.Description}\r\n\r\n{volume.Description}";
-            }
-
-            if (DateTime.TryParse(volume.Published, out DateTime dtPublished))
-            {
-                Book.Published = dtPublished.ToShortDateString();
-            }
-            else
-            {
-                Book.Published = volume.Published;
-            }
-
-            if (!string.IsNullOrEmpty(volume.PreviewLink))
-            {
-                Book.PreviewUrl = volume.PreviewLink;
-                Book.ThumbnailUrl = volume.Thumbnail;
-            }
-
-            if (volume.Authors is not null)
-            {
-                foreach (string author in volume.Authors)
-                {
-                    //Try to locate this author in lstUnassignedAuthors, and assign it
-
-                    string authorLast = string.Empty;
-                    string authorMI = string.Empty;
-                    string authorFirst = string.Empty;
-
-                    //Put the author name in the form "last, first [MI]"
-                    string[] splitted = author.Split(' ', StringSplitOptions.TrimEntries);
-                    if (splitted is not null)
-                    {
-                        authorLast = splitted[^1];
-                        authorFirst = splitted[0];
-
-                        if (splitted.Length > 2) //There's a MI
-                        {
-                            authorMI = splitted[1];
-                        }
-
-                        string authorName = $"{authorLast}, {authorFirst} {authorMI}".Trim();
-
-                        string authorSearch = authorName;
-
-                        //See if this author is already assigned to this book
-
-                        if (!AssignedAuthors.Any(a => a.Name.Equals(authorSearch, StringComparison.OrdinalIgnoreCase) && a.OwnerId.Equals(Book.OwnerId)))
-                        {
-                            //See if we have an author by this name in the database
-
-                            var qryExistingAuthor = from x in _context.Authors.AsNoTracking()
-                                                    where x.OwnerId.Equals(Book.OwnerId)
-                                                    select x;
-
-                            var ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorSearch));
-
-                            if (ExistingAuthor == null)
-                            {
-                                //The search failed.  
-                                //If there's a MI, we may not have it in the database.  Try omitting it, and search again.
-
-                                authorName = $"{authorLast}, {authorFirst}".Trim();
-
-                                ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorName));
-
-                                if (ExistingAuthor == null)
-                                {
-                                    //Still no match.  As a last attempt, consider that the last name may
-                                    //be in two parts.
-
-                                    authorName = $"{authorMI} {authorLast}, {authorFirst}".Trim();
-                                    ExistingAuthor = await qryExistingAuthor.FirstOrDefaultAsync(x => x.AuthorName.Equals(authorName));
-                                }
-                            }
-
-                            if (ExistingAuthor is not null) //Found a matching author in the database.
-                            {
-                                //Verify that the author just found is not already in AssignedAuthors
-                                //before we add them.
-
-                                if (!AssignedAuthors.Any(a => a.Id.Equals(ExistingAuthor.AuthorId) && a.OwnerId.Equals(ExistingAuthor.OwnerId)))
-                                {
-                                    AssignedAuthors.Add(new()
-                                    {
-                                        Id = ExistingAuthor.AuthorId,
-                                        Name = ExistingAuthor.AuthorName,
-                                        OwnerId = ExistingAuthor.OwnerId
-                                    }
-                                    );
-
-                                    jsonAssignedAuthors = JsonSerializer.Serialize(AssignedAuthors, options);
-                                }
-                            }
-                            else
-                            {
-                                NewAuthors.Add(authorName);
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (volume.Genres is not null)
-            {
-                foreach (string genre in volume.Genres)
-                {
-                    //If this genre is not already assigned, see if we have it in the database
-                    if (!AssignedGenres.Any(g => g.GenreName.Equals(genre, StringComparison.OrdinalIgnoreCase)))
-                    {
-                        var qryGenre = from x in _context.Genres
-                                       where x.GenreName.Equals(genre) && x.OwnerId.Equals(Book.OwnerId)
-                                       select x;
-
-                        var ExistingGenre = await qryGenre.FirstOrDefaultAsync();
-
-                        if (ExistingGenre is not null) //Found it.  Assign it
-                        {
-                            AssignedGenres.Add(ExistingGenre);
-                            jsonAssignedGenres = JsonSerializer.Serialize(AssignedGenres, options);
-                        }
-                        //If not found, do nothing
-                    }
-                }
-            }
-
-            //Display a toast message.
-
-            string isEBook = volume.IsEBook?.ToString();
-
-            string Authors = volume.Authors is not null ? string.Join(", ", volume.Authors) : string.Empty;
-            string Genres = volume.Genres is not null ? string.Join(", ", volume.Genres) : string.Empty;
-
-            msgInfo = $"Title: {volume.Title}\r\nAuthor(s): {Authors}\r\nGenre(s): {Genres}\r\nEBook: {isEBook}";
-
-            Volumes = null;
-
-            SetDirty();
-        }
-        else
-        {
-            ModelState.AddModelError("book.Isbn", "No record selected");
-        }
-
-        //These two lines are required to get the html textarea fields to update properly.
-        //Comments is also a textarea, but is never updated by server-side code.
-
-        ModelState["book.Title"].AttemptedValue = Book.Title;
-        ModelState["book.Description"].AttemptedValue = Book.Description;
-
-        return Page();
-    }
     #endregion
 }

@@ -26,7 +26,6 @@ const
     ownerId = getElementById<HTMLInputElement>('Book_OwnerId')!.value,
     bookTitle = getElementById<HTMLInputElement>('Book_Title')!,
     isbn = getElementById<HTMLInputElement>('Book_Isbn')!,
-    btnSearchISBN = getElementById<HTMLButtonElement>('btnSearchISBN')!,
     authorPattern = getElementById<HTMLInputElement>('AuthorPattern')!,
     btnSearchAuthors = getElementById<HTMLButtonElement>('btnSearchAuthors')!,
     listPattern = getElementById<HTMLInputElement>('filterlists')!,
@@ -50,7 +49,17 @@ const
     dateHeader = getElementById<HTMLElement>('listdate')!,
 
     filterListsEl = getElementById<HTMLInputElement>("filterlists")!,
-    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!
+    filterGenresEl = getElementById<HTMLInputElement>("filtergenres")!,
+
+    bookCoverModal = GetModal(getElementById<HTMLElement>("editbookcovermodal")!),
+    bookLink = getElementById<HTMLInputElement>("booklink")!,
+    imageUrl = getElementById<HTMLInputElement>("imageurl")!,
+    btnSaveBookCover = getElementById<HTMLElement>("savebookcover")!,
+
+    ThumbnailUrl = getElementById<HTMLInputElement>("Book_ThumbnailUrl")!,
+    PreviewUrl = getElementById<HTMLInputElement>("Book_PreviewUrl")!,
+    BookCoverBase64 = getElementById<HTMLInputElement>("BookCoverBase64")!,
+    editBookCover = getElementById<HTMLElement>("editbookcover")!
     ;
 
 let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
@@ -70,18 +79,38 @@ bcDataChanged.onmessage = (messageEvent) => {
 bcConfigChanged.onmessage = (messageEvent) => {
     const configMsg = messageEvent.data as ConfigMessage;
     switch (configMsg.item) {
-        case configItems.BookCover: ShowBookcover(configMsg.checked); break;
         case configItems.Banner: setBanner(); break;
     };
 };
 
 function Initialize() {
-    ShowBookcover();
     ActivateTooltips();
     setAssignedListsHeight();
     LoadUnassignedLists();
     LoadUnassignedGenres();
-    btnSearchISBN.disabled = (isbn.value.trim() === '');
+
+    editBookCover.onclick = () => {
+        const link = getElementById<HTMLInputElement>("Book_PreviewUrl")!;
+        bookLink.value = link.value;
+
+        const thumbUrl = getElementById<HTMLInputElement>("Book_ThumbnailUrl")!;
+
+        imageUrl.value = thumbUrl.value;
+
+        bookCoverModal.show();
+
+        imageUrl.focus();
+    }
+
+    btnSaveBookCover.onclick = () => {
+        UpdateBookCover(bookLink.value, imageUrl.value);
+        bookCoverModal.hide();
+    }
+
+    isbn.onblur = () => {
+        const isbnSearch = getElementById<HTMLAnchorElement>("isbnSearch")!;
+        isbnSearch.href = `https://isbnsearch.org/isbn/${isbn.value}`
+    }
 
     let inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
     inputEls.forEach(input => input.addEventListener('focus', () => { lastFocused = input }));
@@ -167,20 +196,6 @@ function Initialize() {
         }
     }
 
-    isbn.oninput = () => {
-        btnSearchISBN.disabled = isbn.value.trim() == ''
-    }
-
-    btnSearchISBN.addEventListener('click', () => {
-        // If no Title has yet been entered,
-        // put a placeholder in the Title field to appease the Title Required client-side validation.
-        // The search should return the proper Title and replace the placeholder.
-
-        if (bookTitle.value.trim() === '') {
-            bookTitle.value = 'Searching for Title'
-        }
-    })
-
     //When multiple volumes are returned for an ISBN search, the "Assign Volume" button
     //is initially disabled, as no volume is yet selected.
     //Enable it when one of the volumes is selected with the radio button on its left.
@@ -201,6 +216,69 @@ if (document.readyState === 'loading') {
 else {
     // `DOMContentLoaded` has already fired
     Initialize()
+}
+
+/**
+ * Calls server code to obtain a Base64 version of the image at imageUrl
+ * @param imageUrl - the url of an image
+ * @returns - string containing the Base64 version of the image
+ */
+async function GetBase64Image(imageUrl: string) {
+    const url = '/api/books/imagebase64';
+    return fetch(url, {
+        method: 'post',
+        headers: {
+            "Content-type": jsontype,
+        },
+        body: JSON.stringify({
+            imageUrl: imageUrl,
+            bookLink: '',
+            bookCoverBase64: ''
+        })
+    }).then(response => response.ok ? response.text() : rejectPromise(response, url))
+        .then((base64) => base64);
+}
+
+/**
+ * Downloads a Base64 version of the image at bookImageUrl
+ * and creates a bookcover, optionally with a link to bookLinkUrl
+ * @param bookLinkUrl - optional url to target if the bookcover is clicked
+ * @param bookImageUrl - the url of an image to copy for the bookcover
+ */
+async function UpdateBookCover(bookLinkUrl: string, bookImageUrl: string) {
+
+    const url = '?handler=BookCoverPartial';
+    const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder')!;
+
+    try {
+        const imageBase64 = bookImageUrl ? await GetBase64Image(bookImageUrl) : '';
+
+        const html = await fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype,
+                "RequestVerificationToken": token
+            },
+            body: JSON.stringify({
+                imageUrl: '',
+                bookLink: bookLinkUrl,
+                bookCoverBase64: imageBase64
+            })
+        }).then(response => response.ok ? response.text() : rejectPromise(response, url))
+
+        bookCover.innerHTML = html;
+
+        //Save values in the form for later saving to the database
+        ThumbnailUrl.value = bookImageUrl;
+        PreviewUrl.value = bookLinkUrl;
+        BookCoverBase64.value = imageBase64;
+
+        setDirty();
+    }
+    catch (error) {
+        console.error(error)
+        alert(error)
+    }
 }
 
 /**
@@ -836,24 +914,6 @@ function ShowAssignedGenres() {
         console.error(error)
         alert(error)
     });
-}
-
-/**
- * Called at page initialization and when the user "Show book covers" option is changed
- * to show or hide the book cover
- * @param show - true | false
- */
-function ShowBookcover(show?: boolean) {
-    const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder')!;
-    const previewUrl = getElementById<HTMLInputElement>('Book_PreviewUrl')!.value;
-    const thumbnailUrl = getElementById<HTMLInputElement>('Book_ThumbnailUrl')!.value;
-    if (show == null) {
-        show = parseBool(bookCover!.dataset.showBookcover!);
-    }
-    bookCover.innerHTML = (show && previewUrl.trim().length > 0) ?
-        `<a href="${previewUrl}" target = "_blank" title = "Preview Book" rel = "noreferrer nofollow noopener external" >
-                <img style="border-style:outset; width:132px; height:200px;" alt = "Bookcover" src = "${thumbnailUrl}" /></a>`
-        : '';
 }
 
 /**

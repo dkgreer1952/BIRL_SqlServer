@@ -13,8 +13,6 @@ public class AddModel : BaseBooksPageModel
 
         Book.OwnerId = ConfigOwner;
 
-        chkBookCover = _options.BookCover;
-
         AssignedAuthors = [];
         AssignedLists = [];
         AssignedGenres = [];
@@ -32,6 +30,11 @@ public class AddModel : BaseBooksPageModel
         Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;  //Next sequential id for owner
 
         RebuildAssignments();
+
+        if (BookCoverBase64 != null)
+        {
+            Book.BookCover = Convert.FromBase64String(BookCoverBase64);
+        }
 
         //All form fields have been validated by the UI and/or 
         //loading code above at this point.

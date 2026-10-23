@@ -1,0 +1,14 @@
+﻿@model BookCoverModel
+@if (Model.bookCoverBase64 != null && Model.bookCoverBase64.Length > 0)
+{
+    if (!string.IsNullOrEmpty(Model.bookLink))
+    {
+        <a href="@Model.bookLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
+            <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
+        </a>
+    }
+    else
+    {
+        <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
+    }
+}

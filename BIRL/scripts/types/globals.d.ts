@@ -109,7 +109,6 @@
         readonly MaxBooks: string;
         readonly QueryPopup: string;
         readonly DescPopup: string;
-        readonly BookCover: string;
         readonly Banner: string;
         readonly ShowColumnCounts: string;
         readonly ShowFilterGroup: string;

@@ -491,6 +491,20 @@ bookGrp.MapPost("/unassignedgenres/{OwnerId}", (string OwnerId, [FromBody] Genre
     return Results.Ok(UnassignedGenres);
 });
 
+//Called from books_addedit.ts to obtain the base64 string representing an image
+bookGrp.MapPost("/imagebase64", async ([FromBody] BookCoverModel image) =>
+{
+    try
+    {
+        var imageBytes = await BaseBooksPageModel.GetImageBytesAsync(image.imageUrl);
+        return Results.Text(Convert.ToBase64String(imageBytes));
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException?.Message}");
+    }
+});
+
 //Called from Authors/Index.cshtml to update the number of books for each author
 authorGrp.MapGet("/authorsnumbooks/{OwnerId}", (string OwnerId, [FromServices] BIRLContext context) =>
 {

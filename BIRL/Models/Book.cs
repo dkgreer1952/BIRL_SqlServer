@@ -54,6 +54,8 @@ public partial class Book
     [Timestamp]
     public byte[] ChangeCheck { get; set; }
 
+    public byte[] BookCover { get; set; }
+
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }
     public virtual ICollection<BooksListsLink> BooksListsLinks { get; set; }

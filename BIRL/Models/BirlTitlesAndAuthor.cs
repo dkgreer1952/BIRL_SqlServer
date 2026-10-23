@@ -38,6 +38,8 @@ public partial class BirlTitlesAndAuthor
 
     public string PreviewUrl { get; set; }
 
+    public byte[] BookCover { get; set; }
+
     public DateTime CreateDate { get; set; }
 
     public DateTime ModDate { get; set; }

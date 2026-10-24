@@ -90,9 +90,6 @@ if (OperatingSystem.IsWindows()) //Runtime OS detection
 
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();
 
-builder.Services.AddSingleton<IBookService>(o =>
-    new BookService(appSettings.Google.ApplicationName, appSettings.Google.APIKey, appSettings.Google.MaxRetries, appSettings.Google.RetryDelayMS));
-
 builder.Services.AddScoped<IOptionsValues, OptionsJson>();
 
 #if DEBUG

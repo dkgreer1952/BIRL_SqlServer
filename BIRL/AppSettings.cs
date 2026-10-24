@@ -18,15 +18,6 @@ public class BIRL_Authentication
     public int RequiredLength { get; set; }
 }
 
-public class BIRL_Google
-{
-    public string ApplicationName { get; set; }
-
-    //https://console.cloud.google.com/apis/credentials?project=birl-220011
-    public string APIKey { get; set; }
-    public int MaxRetries { get; set; }
-    public int RetryDelayMS { get; set; }
-}
 public class AppSettings
 {
     public string Environment { get; set; }
@@ -37,7 +28,6 @@ public class AppSettings
     public string ShortDatePattern { get; set; }
     public string LongDatePattern { get; set; }
     public BIRL_Authentication Authentication { get; set; }
-    public BIRL_Google Google { get; set; }
     public int SessionCacheTimeoutMins { get; set; }
 }
 

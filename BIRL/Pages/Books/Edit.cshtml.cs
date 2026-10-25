@@ -96,7 +96,8 @@ public class EditModel : BaseBooksPageModel
 
         if (Book.BookCover != null)
         {
-            BookCoverBase64 = Convert.ToBase64String(Book.BookCover);
+            BookCover.bookCoverBase64 = Convert.ToBase64String(Book.BookCover);
+            BookCover.bookLink = Book.PreviewUrl;
         }
 
         return Page();
@@ -136,9 +137,9 @@ public class EditModel : BaseBooksPageModel
 
         RebuildAssignments();
 
-        if (BookCoverBase64 != null)
+        if (BookCover?.bookCoverBase64 != null)
         {
-            Book.BookCover = Convert.FromBase64String(BookCoverBase64);
+            Book.BookCover = Convert.FromBase64String(BookCover.bookCoverBase64);
         }
 
         //All form fields have been validated by the UI and/or 

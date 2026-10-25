@@ -15,7 +15,7 @@
     <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
     <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
     <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
-    <input type="hidden" asp-for="BookCoverBase64" value="@Model.BookCoverBase64" />
+    <input type="hidden" asp-for="BookCover.bookCoverBase64" value="@Model.BookCover.bookCoverBase64" />
     <div class="fixed-headers">
         <button type="submit" asp-page-handler="Save" tabindex="22" class="btn btn-primary btn-save btn-sm rounded">Save</button>
         <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
@@ -37,6 +37,7 @@
         <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
         <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
         <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
+        <input type="hidden" asp-for="BookCover.bookCoverBase64" value="@Model.BookCover.bookCoverBase64" />
         <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
         <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
@@ -48,21 +49,9 @@
                 <div class="m-2">
                     <div class="hide-sm float-end">
                         <div id="bookcoverPlaceholder">
-                            @if (Model.Book.BookCover != null && Model.Book.BookCover.Length > 0)
-                            {
-                                if (!string.IsNullOrEmpty(Model.Book.PreviewUrl))
-                                {
-                                    <a href="@Model.Book.PreviewUrl" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-                                        <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.BookCoverBase64" />
-                                    </a>
-                                }
-                                else
-                                {
-                                    <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.BookCoverBase64" />
-                                }
-                            }
+                            <partial name="_BookCoverPartial" model="@Model.BookCover" />
                         </div>
-                        <div class="text-center" role="button" id="editbookcover">Edit</div>
+                        <div class="text-center" role="button" id="editbookcover" title="Edit book cover"><i class="fa-regular fa-pen-to-square fa-2x" style="color: var(--bs-primary)"></i></div>
                     </div>
                     <div class="d-flex align-items-center justify-content-start">
                         @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
@@ -261,7 +250,7 @@
                             <label for="imageurl" class="d-inline me-1">Image Url:</label>
                         </td>
                         <td>
-                            <input id="imageurl" tabindex="1" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
+                            <input type="search" id="imageurl" tabindex="1" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
                         </td>
                     </tr>
                     <tr>
@@ -269,7 +258,7 @@
                             <label for="booklink" class="d-inline me-1">Book Url:</label>
                         </td>
                         <td>
-                            <input id="booklink" tabindex="2" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
+                            <input type="search" id="booklink" tabindex="2" class="form-control form-control-sm rounded d-inline me-1" style="width: 45em;" />
                         </td>
                     </tr>
                 </table>

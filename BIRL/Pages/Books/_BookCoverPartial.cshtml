@@ -4,11 +4,15 @@
     if (!string.IsNullOrEmpty(Model.bookLink))
     {
         <a href="@Model.bookLink" target="_blank" title="Preview Book" rel="noreferrer nofollow noopener external">
-            <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
+            <img class="book-cover" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
         </a>
     }
     else
     {
-        <img style="border-style:outset; width:132px; height:200px;" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
+        <img class="book-cover" alt="Bookcover" src="data:image;base64,@Model.bookCoverBase64" />
     }
+}
+else
+{
+    <div class="book-cover"></div>
 }

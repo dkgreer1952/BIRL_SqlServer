@@ -58,7 +58,7 @@ const
 
     ThumbnailUrl = getElementById<HTMLInputElement>("Book_ThumbnailUrl")!,
     PreviewUrl = getElementById<HTMLInputElement>("Book_PreviewUrl")!,
-    BookCoverBase64 = getElementById<HTMLInputElement>("BookCoverBase64")!,
+    BookCoverBase64 = getElementById<HTMLInputElement>("BookCover_bookCoverBase64")!,
     editBookCover = getElementById<HTMLElement>("editbookcover")!
     ;
 
@@ -88,6 +88,19 @@ function Initialize() {
     setAssignedListsHeight();
     LoadUnassignedLists();
     LoadUnassignedGenres();
+
+    //Allow the escape key to clear these two inputs instead of closing the modal
+    imageUrl.onkeydown = (e) => {
+        if (e.key === 'Escape') {
+            e.stopPropagation();
+        }
+    }
+
+    bookLink.onkeydown = (e) => {
+        if (e.key === 'Escape') {
+            e.stopPropagation();
+        }
+    }
 
     editBookCover.onclick = () => {
         const link = getElementById<HTMLInputElement>("Book_PreviewUrl")!;

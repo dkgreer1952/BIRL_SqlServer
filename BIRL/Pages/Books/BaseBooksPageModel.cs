@@ -241,6 +241,11 @@ public partial class BaseBooksPageModel : BasePageModel
 
     #endregion
 
+    public async Task<PartialViewResult> OnPostBookCoverPartial([FromBody] BookCoverModel model)
+    {
+        return Partial("_BookCoverPartial", model);
+    }
+
     // Async method to download image bytes from a URL
     public static async Task<byte[]> GetImageBytesAsync(string imageUrl)
     {

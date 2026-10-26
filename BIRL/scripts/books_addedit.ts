@@ -103,15 +103,9 @@ function Initialize() {
     }
 
     editBookCover.onclick = () => {
-        const link = getElementById<HTMLInputElement>("Book_PreviewUrl")!;
-        bookLink.value = link.value;
-
-        const thumbUrl = getElementById<HTMLInputElement>("Book_ThumbnailUrl")!;
-
-        imageUrl.value = thumbUrl.value;
-
+        bookLink.value = PreviewUrl.value;
+        imageUrl.value = ThumbnailUrl.value;
         bookCoverModal.show();
-
         imageUrl.focus();
     }
 
@@ -253,6 +247,28 @@ async function GetBase64Image(imageUrl: string) {
 }
 
 /**
+ * Gets the html for the book cover based on the parameters
+ * @param bookLinkUrl - A link to the book details (optional)
+ * @param imageBase64 - The base64 version of the cover image
+ * @returns html
+ */
+async function GetBookCoverHTML(bookLinkUrl: string, imageBase64: string) {
+    const url = '?handler=BookCoverPartial';
+    return fetch(url, {
+        method: 'post',
+        headers: {
+            "Content-type": jsontype,
+            "RequestVerificationToken": token
+        },
+        body: JSON.stringify({
+            imageUrl: '',
+            bookLink: bookLinkUrl,
+            bookCoverBase64: imageBase64
+        })
+    }).then(response => response.ok ? response.text() : rejectPromise(response, url))
+}
+
+/**
  * Downloads a Base64 version of the image at bookImageUrl
  * and creates a bookcover, optionally with a link to bookLinkUrl
  * @param bookLinkUrl - optional url to target if the bookcover is clicked
@@ -260,26 +276,11 @@ async function GetBase64Image(imageUrl: string) {
  */
 async function UpdateBookCover(bookLinkUrl: string, bookImageUrl: string) {
 
-    const url = '?handler=BookCoverPartial';
     const bookCover = getElementById<HTMLDivElement>('bookcoverPlaceholder')!;
 
     try {
         const imageBase64 = bookImageUrl ? await GetBase64Image(bookImageUrl) : '';
-
-        const html = await fetch(url, {
-            method: 'post',
-            headers: {
-                "Content-type": jsontype,
-                "RequestVerificationToken": token
-            },
-            body: JSON.stringify({
-                imageUrl: '',
-                bookLink: bookLinkUrl,
-                bookCoverBase64: imageBase64
-            })
-        }).then(response => response.ok ? response.text() : rejectPromise(response, url))
-
-        bookCover.innerHTML = html;
+        bookCover.innerHTML = await GetBookCoverHTML(bookLinkUrl, imageBase64);
 
         //Save values in the form for later saving to the database
         ThumbnailUrl.value = bookImageUrl;

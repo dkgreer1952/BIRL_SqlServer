@@ -137,7 +137,7 @@ public class EditModel : BaseBooksPageModel
 
         RebuildAssignments();
 
-        if (BookCover?.bookCoverBase64 != null)
+        if (BookCover.bookCoverBase64 != null)
         {
             Book.BookCover = Convert.FromBase64String(BookCover.bookCoverBase64);
         }

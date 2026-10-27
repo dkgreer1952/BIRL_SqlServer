@@ -1,5 +1,5 @@
 ﻿import { broadcastChannel, configChannel, jsontype, BIRLMessage, dataItems, configItems, getElementById, ConfigMessage, rejectPromise } from 'globals';
-import { WikiName } from 'search_lib';
+import { WikiName, GoodReads } from 'search_lib';
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -50,7 +50,10 @@ function Initialize() {
 
     getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => 
         WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
-  
+
+    getElementById<HTMLButtonElement>('btnGoodreads')!.onclick = () =>
+        GoodReads(undefined, getElementById<HTMLInputElement>('Author_AuthorName')!.value)
+
     window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus(); }, 100) });
     window.addEventListener('beforeunload', BeforeWeGo);
 

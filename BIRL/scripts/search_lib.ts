@@ -42,6 +42,7 @@ async function GoodReads(title: string | undefined, AuthorName: string | undefin
         SearchWindow = window.open(url + query);
     }
     else {
+        //This block will never be entered when targeting a Goodreads url as Goodreads returns a closed window
         SearchWindow.location = url + query;
         SearchWindow.focus();
     }

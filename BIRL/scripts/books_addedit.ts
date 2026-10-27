@@ -1,5 +1,5 @@
 ﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
-import { BookSearch } from 'search_lib';
+import { BookSearch, GoodReads } from 'search_lib';
 
 //Manually synchronize with Author class in Books.BaseBooksPageModel.cs
 interface Author {
@@ -32,6 +32,7 @@ const
     genrePattern = getElementById<HTMLInputElement>('filtergenres')!,
     token = document.querySelector<HTMLInputElement>('[name="__RequestVerificationToken"]')!.value,
     assignVolBtn = getElementById<HTMLButtonElement>('assignVolume')!,
+    isbnSearchBtn = getElementById<HTMLButtonElement>('isbnSearch')!,
 
     authorsSelect = getElementById<HTMLSelectElement>('SelectedAuthorId')!,
     listsSelect = getElementById<HTMLSelectElement>('SelectedListId')!,
@@ -89,6 +90,10 @@ function Initialize() {
     LoadUnassignedLists();
     LoadUnassignedGenres();
 
+    isbnSearchBtn.onclick = () => {
+        GoodReads(undefined, undefined, isbn.value.replace(/-/g, ""));
+    }
+
     //Allow the escape key to clear these two inputs instead of closing the modal
     imageUrl.onkeydown = (e) => {
         if (e.key === 'Escape') {
@@ -112,11 +117,6 @@ function Initialize() {
     btnSaveBookCover.onclick = () => {
         UpdateBookCover(bookLink.value, imageUrl.value);
         bookCoverModal.hide();
-    }
-
-    isbn.onblur = () => {
-        const isbnSearch = getElementById<HTMLAnchorElement>("isbnSearch")!;
-        isbnSearch.href = `https://isbnsearch.org/isbn/${isbn.value}`
     }
 
     let inputEls = document.querySelectorAll<HTMLElement>('input, textarea');

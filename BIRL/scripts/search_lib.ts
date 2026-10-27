@@ -16,14 +16,27 @@ function encodeTitle(title: string) {
     return encodeURIComponent(title.replace(/\s+|(\r?\n)+/g, " ")).replace(/(%20)+/g, "+");
 }
 
-async function GoodReads(title: string, AuthorName: string) {
-    const url = 'https:////www.goodreads.com/search?utf8=%E2%9C%93&query=';
-    const Title = encodeTitle(title);
-    const fullName = getFullName(AuthorName);
+async function GoodReads(title: string | undefined, AuthorName: string | undefined, ISBN?: string) {
+    const url = 'https:////www.goodreads.com/search?tab=books';
+    let query = '';
 
-    const query = fullName.length > 0 ?
-        `${Title}%2F${fullName}&tab=books&filter=all&page=1&q=${Title}+${fullName}`
-        : `${Title}&tab=books&filter=title&page=1&q=${Title}`;
+    if (ISBN && ISBN.trim().length > 0) { //Prefer ISBN if available
+        query = `&filter=all&page=1&q=${ISBN}`;
+    }
+    else if (title && AuthorName) {
+        const Title = encodeTitle(title);
+        const fullName = getFullName(AuthorName);
+
+        query = fullName.length > 0 ?
+            `&filter=all&page=1&q=${Title}+${fullName}`
+            : `&filter=title&page=1&q=${Title}`;
+    }
+    else if (title) {
+        query = `&filter=title&page=1&q=${encodeTitle(title)}`
+    }
+    else if (AuthorName) {
+        query = `&filter=author&page=1&q=${getFullName(AuthorName)}`
+    }
 
     if (SearchWindow == null || SearchWindow.closed) {
         SearchWindow = window.open(url + query);

@@ -89,7 +89,7 @@ function Initialize() {
         switch (nodeName) {
             case 'span':
                 authorEl = el.parentElement!.nextElementSibling!.querySelector(`a`)!;
-                GoodReads(el.textContent, authorEl.dataset.authorName!);
+                GoodReads(el.textContent, authorEl?.dataset.authorName);
                 break;
 
             default: //Possible a, svg, or use clicked

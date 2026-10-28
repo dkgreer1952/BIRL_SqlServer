@@ -46,6 +46,11 @@
 
     </style>
 }
+<div class="d-none">
+    <svg id="trash">
+        <use href="/lib/fonts/sprites/solid.svg#trash-can"></use>
+    </svg>
+</div>
 
 <div>
     <partial name="_BasePagePartial" />
@@ -56,14 +61,26 @@
             <tr>
                 <th>AuthorID</th>
                 <th>Name</th>
+                <th></th>
             </tr>
         </thead>
+        @{
+            var dAuthor = new Dictionary<string, string>
+                {
+                    {"AuthorId", ""},
+                    {"OwnerId", Model.DataOwner }
+                };
+        }
         <tbody>
             @foreach (var author in Model.Authors)
             {
+                dAuthor["AuthorId"] = author.AuthorId.ToString();
                 <tr>
-                    <td>@author.AuthorId</td>
+                    <td>
+                        <a asp-page="/Authors/Edit" asp-all-route-data="dAuthor" target=_blank title="Edit">@author.AuthorId</a>
+                    </td>
                     <td>@author.AuthorName</td>
+                    <td><a asp-page="/Authors/Delete" asp-all-route-data="dAuthor" target="_blank" title="Delete author"><svg class="icon btn-trash"><use href="#trash"></use></svg></a></td>
                 </tr>
             }
         </tbody>

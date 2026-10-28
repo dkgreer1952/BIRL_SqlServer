@@ -32,12 +32,12 @@
                 <input asp-for="Author.AuthorId" readonly="readonly" class="form-control-plaintext py-0" style="width:5em;" />
             }
         </div>
-        <div class="d-flex align-items-center justify-content-start">
-            <div class="form-floating w-50">
+        <div class="d-flex align-items-center justify-content-start w-100">
+            <div class="form-floating author-edit">
                 <textarea asp-for="Author.AuthorName" autofocus="autofocus" tabindex="1" style="height: 5.5em;" class="@elementclass"></textarea>
                 <label asp-for="Author.AuthorName"></label>
             </div>
-            <div>
+            <div class="hide-sm">
                 <button type="button" id="btnWiki" class="btn btn-info btn-sm rounded" title="Look up author on Wikipedia">
                     <i class="fa-brands fa-wikipedia-w fa-2x"></i>
                 </button>
@@ -52,7 +52,7 @@
                                 {"AuthorId", Model.Author.AuthorId.ToString()},
                                 {"OwnerId", Model.Author.OwnerId }
                                 };
-                    <div class="d-inline hide-sm">
+                    <div class="d-inline">
                         <span class="ms-4 fs-5">Books:</span>
                         <a class="fs-5 text-decoration-none" id="numBooks" asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank" title="View these books">@Model.NumBooks</a>
                     </div>

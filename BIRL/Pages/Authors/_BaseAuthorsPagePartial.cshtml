@@ -79,15 +79,17 @@
                         <input asp-for="Author.Aka" tabindex="2" class="@elementclass" />
                         <label asp-for="Author.Aka"></label>
                     </div>
-                    <span asp-validation-for="Author.Aka"></span>
                 </td>
                 <td>
                     <div class="form-floating">
                         <input asp-for="Author.Role" tabindex="3" class="@elementclass" />
                         <label asp-for="Author.Role"></label>
                     </div>
-                    <span asp-validation-for="Author.Role"></span>
                 </td>
+            </tr>
+            <tr>
+                <td><span asp-validation-for="Author.Aka"></span></td>
+                <td><span asp-validation-for="Author.Role"></span></td>
             </tr>
             <tr>
                 <td>
@@ -95,15 +97,17 @@
                         <input asp-for="Author.Born" tabindex="4" class="@elementclass" />
                         <label asp-for="Author.Born"></label>
                     </div>
-                    <span asp-validation-for="Author.Born"></span>
                 </td>
                 <td>
                     <div class="form-floating">
                         <input asp-for="Author.Died" tabindex="5" class="@elementclass" />
                         <label asp-for="Author.Died"></label>
                     </div>
-                    <span asp-validation-for="Author.Died"></span>
                 </td>
+            </tr>
+            <tr>
+                <td><span asp-validation-for="Author.Born"></span></td>
+                <td><span asp-validation-for="Author.Died"></span></td>
             </tr>
         </table>
         @{

@@ -418,12 +418,30 @@ public class EditModel : BaseBooksPageModel
             {
                 if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
                 {
-                    errors.Add(new(property.Name, $"Database: {otherUserValue}"));
+                    Type theType = otherUserValue.GetType();
+                    if (theType.Name == "DateTime")
+                    {
+                        DateTime theDate = (DateTime)otherUserValue;
+                        errors.Add(new(property.Name, $"Database: {theDate.ToShortDateString()}"));
+                    }
+                    else
+                    {
+                        errors.Add(new(property.Name, $"Database: {otherUserValue}"));
+                    }
                 }
                 else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
                 {
                     otherUserValue ??= "null";
-                    errors.Add(new(property.Name, $"Database: {otherUserValue}"));
+                    Type theType = otherUserValue.GetType();
+                    if (theType.Name == "DateTime")
+                    {
+                        DateTime theDate = (DateTime)otherUserValue;
+                        errors.Add(new(property.Name, $"Database: {theDate.ToShortDateString()}"));
+                    }
+                    else
+                    {
+                        errors.Add(new(property.Name, $"Database: {otherUserValue}"));
+                    }
                 }
             }
         }

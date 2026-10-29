@@ -179,12 +179,12 @@ public class EditModel : BooklistBasePageModel
             {
                 if (whatIWantedItToBe != null && otherUserValue != null && !whatIWantedItToBe.Equals(otherUserValue))
                 {
-                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                    errors.Add(new(property.Name, $"Database: {otherUserValue}"));
                 }
                 else if (whatIWantedItToBe == null ^ otherUserValue == null) //one is null and the other is not
                 {
                     otherUserValue ??= "null";
-                    errors.Add(new(property.Name, $"updated to: {otherUserValue}"));
+                    errors.Add(new(property.Name, $"Database: {otherUserValue}"));
                 }
             }
         }

@@ -19,13 +19,16 @@
         <input type="hidden" asp-for="booklist.CreateDate" value="@Model.booklist.CreateDate">
         <input type="hidden" asp-for="booklist.Moddate" value="@Model.booklist.Moddate" />
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
+        <div class="my-2">
+            <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
+            <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <span class="record-date">
+                Created: @Model.booklist?.CreateDate.ToLongDateString()<br>Modified: @Model.booklist?.Moddate.ToLongDateString()
+            </span>
+        </div>
+        <hr />
         @if ((string)ViewData["Mode"] == "Edit")
         {
-            <div class="clearfix">
-                <span class="record-date">
-                    Created: @Model.booklist?.CreateDate.ToLongDateString()<br>Modified: @Model.booklist?.Moddate.ToLongDateString()
-                </span>
-            </div>
             <div class="row">
                 @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
@@ -99,6 +102,7 @@
             <textarea asp-for=booklist.Comments" style="height:100px;" tabindex="21" class="@elementclass"></textarea>
             <label asp-for="booklist.Comments" class="@labelclass"></label>
         </div>
+        <span asp-validation-for="booklist.Comments"></span>
         <div class='form-check w-25 mx-auto'>
             <input class="form-check-input" type="checkbox" asp-for="chkYearRanks" tabindex="5" />
             <label class="form-check-label" asp-for="chkYearRanks"></label>
@@ -122,10 +126,6 @@
                 }
             </tbody>
         </table>
-        <div class="mt-2 d-flex justify-content-center">
-            <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
-            <button type="button" tabindex="5" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-        </div>
     </form>
 </div>
 <div class="modal" id="modalQty" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

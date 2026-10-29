@@ -10,12 +10,24 @@
         <input type="hidden" asp-for="@Model.Author.CreateDate" value="@Model.Author.CreateDate">
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
-        @if ((string)ViewData["Mode"] == "Edit")
-        {
-            <span class="record-date hide-sm">
-                Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()
-            </span>
-        }
+        <div class="my-2">
+            <button asp-page-handler="Save" type="submit" tabindex="7"
+                    class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
+                Save
+            </button>
+            <button type="button" tabindex="8" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <button type="submit" asp-page-handler="DeleteReferences" tabindex="8"
+                    class="btn btn-danger btn-sm rounded me-2" title="Remove references">
+                [X]
+            </button>
+            @if ((string)ViewData["Mode"] == "Edit")
+            {
+                <span class="record-date hide-sm">
+                    Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()
+                </span>
+            }
+        </div>
+        <hr />
         <div class="d-flex align-items-center justify-content-start ms-2">
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {
@@ -60,29 +72,40 @@
             </div>
         </div>
         <span asp-validation-for="Author.AuthorName"></span>
-        <div class="d-flex align-items-center justify-content-start">
-            <div class="form-floating">
-                <input asp-for="Author.Aka" tabindex="2" class="@elementclass" />
-                <label asp-for="Author.Aka"></label>
-            </div>
-            <span asp-validation-for="Author.Aka"></span>
-            <div class="form-floating">
-                <input asp-for="Author.Role" tabindex="3" class="@elementclass" />
-                <label asp-for="Author.Role"></label>
-            </div>
-        </div>
-        <div class="d-flex align-items-center justify-content-start">
-            <div class="form-floating">
-                <input asp-for="Author.Born" tabindex="4" class="@elementclass" />
-                <label asp-for="Author.Born"></label>
-            </div>
-            <span asp-validation-for="Author.Born"></span>
-            <div class="form-floating">
-                <input asp-for="Author.Died" tabindex="5" class="@elementclass" />
-                <label asp-for="Author.Died"></label>
-            </div>
-            <span asp-validation-for="Author.Died"></span>
-        </div>
+        <table>
+            <tr>
+                <td>
+                    <div class="form-floating">
+                        <input asp-for="Author.Aka" tabindex="2" class="@elementclass" />
+                        <label asp-for="Author.Aka"></label>
+                    </div>
+                    <span asp-validation-for="Author.Aka"></span>
+                </td>
+                <td>
+                    <div class="form-floating">
+                        <input asp-for="Author.Role" tabindex="3" class="@elementclass" />
+                        <label asp-for="Author.Role"></label>
+                    </div>
+                    <span asp-validation-for="Author.Role"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="form-floating">
+                        <input asp-for="Author.Born" tabindex="4" class="@elementclass" />
+                        <label asp-for="Author.Born"></label>
+                    </div>
+                    <span asp-validation-for="Author.Born"></span>
+                </td>
+                <td>
+                    <div class="form-floating">
+                        <input asp-for="Author.Died" tabindex="5" class="@elementclass" />
+                        <label asp-for="Author.Died"></label>
+                    </div>
+                    <span asp-validation-for="Author.Died"></span>
+                </td>
+            </tr>
+        </table>
         @{
             if (Model.DeleteReferencesClicked)
             {
@@ -113,16 +136,5 @@
             <label asp-for="Author.Description"></label>
         </div>
         <span asp-validation-for="Author.Description"></span>
-        <div class="mt-2">
-            <button asp-page-handler="Save" type="submit" tabindex="7"
-                    class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
-                Save
-            </button>
-            <button type="button" tabindex="8" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
-            <button type="submit" asp-page-handler="DeleteReferences" tabindex="8"
-                    class="btn btn-danger btn-sm rounded me-2" title="Remove references">
-                [X]
-            </button>
-        </div>
     </form>
 </div>

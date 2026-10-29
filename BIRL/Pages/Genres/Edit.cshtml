@@ -7,17 +7,20 @@
 }
 <partial name="_BasePagePartial" />
 <div style="max-width:450px;" class="mx-auto ">
-    <div class="clearfix">
-        <span class="record-date">
-            Created: @Model.genre?.CreateDate.ToLongDateString()<br />Modified: @Model.genre?.Moddate.ToLongDateString()
-        </span>
-    </div>
     <form method="post" autocomplete="off">
         <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden type="checkbox" asp-for="IsDirty" checked="@Model.IsDirty" tabindex="-1" aria-hidden="true" />
         <input type="hidden" asp-for="genre.CreateDate" value="@Model.genre.CreateDate" />
         <input type="hidden" asp-for="genre.Moddate" value="@Model.genre.Moddate" />
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
+        <div class="my-2">
+            <button type="submit" tabindex="5" class="btn btn-primary btn-save btn-sm rounded me-2">Save</button>
+            <button type="button" tabindex="1" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <span class="record-date">
+                Created: @Model.genre?.CreateDate.ToLongDateString()<br />Modified: @Model.genre?.Moddate.ToLongDateString()
+            </span>
+        </div>
+        <hr />
         <div class="row row-cols-auto">
             @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {
@@ -43,10 +46,6 @@
             <input asp-for="genre.GenreName" autofocus="true" class="@elementclass" />
             <label asp-for="genre.GenreName" class="@labelclass"></label>
             <span asp-validation-for="genre.GenreName"></span>
-        </div>
-        <div class="mt-2">
-            <button type="submit" tabindex="5" class="btn btn-primary btn-save btn-sm rounded me-2">Save</button>
-            <button type="button" tabindex="1" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
     </form>
 </div>

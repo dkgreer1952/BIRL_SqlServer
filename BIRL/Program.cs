@@ -102,7 +102,11 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
        );
 #endif
 
-builder.Services.AddRazorPages()
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AllowAnonymousToPage("/DatabaseDown");
+
+})
     .AddViewOptions(options =>
     {
         options.HtmlHelperOptions.ClientValidationEnabled = false;

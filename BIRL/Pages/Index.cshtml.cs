@@ -36,6 +36,11 @@ public class IndexModel : BasePageModel
 
         try
         {
+            if (!_context.Database.CanConnect())
+            {
+                return RedirectToPage("/DatabaseDown");
+            }
+
             if (DataOwner is not null)
             {
                 if (!DataOwner.Equals("All"))

@@ -65,7 +65,7 @@ public class IndexModel : BasePageModel
             }).OrderBy(g => g.GenreName);
 
 
-        if (!DataOwner.Equals("All"))
+        if (DataOwner != null && !DataOwner.Equals("All"))
         {
             qryGenres = qryGenres.Where(g => g.OwnerId.Equals(DataOwner));
         }
@@ -93,25 +93,32 @@ public class IndexModel : BasePageModel
 
         _logger.LogInformation("OnGet Genres:\n{sql}", qryGenres.ToQueryString());
 
-        genres = await qryGenres.AsNoTracking().ToArrayAsync();
+        try
+        {
+            genres = await qryGenres.AsNoTracking().ToArrayAsync();
 
-        NumGenres = genres.Length;
+            NumGenres = genres.Length;
+            return Page();
+        }
+        catch
+        {
+            return RedirectToPage("/DatabaseDown");
+        }
 
-        return Page();
     }
     public PartialViewResult OnGetGenreRowPartial(int id, string owner)
     {
         IQueryable<GenreItem> qryGenres = from g in _context.Genres
                                                  .Where(g => g.GenreId == id && g.OwnerId == owner)
                                                  .Include(g => g.BooksGenreLinks)
-                                         orderby g.GenreName, g.OwnerId
-                                         select new GenreItem
-                                         {
-                                             GenreId = g.GenreId,
-                                             GenreName = g.GenreName,
-                                             OwnerId = g.OwnerId,
-                                             NumBooks = g.BooksGenreLinks.Count
-                                         };
+                                          orderby g.GenreName, g.OwnerId
+                                          select new GenreItem
+                                          {
+                                              GenreId = g.GenreId,
+                                              GenreName = g.GenreName,
+                                              OwnerId = g.OwnerId,
+                                              NumBooks = g.BooksGenreLinks.Count
+                                          };
 
         if (qryGenres.AsNoTracking().FirstOrDefault() is GenreItem genre)
         {

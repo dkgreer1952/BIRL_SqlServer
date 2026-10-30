@@ -11,9 +11,7 @@ using BIRL.Pages.Booklists;
 using BIRL.Pages.Books;
 using BIRL.Pages.Genres;
 using BIRL.Pages.Reports;
-using Google.Apis.Books.v1.Data;
 using IdentitySample.Logger;
-using Microsoft.AspNetCore.Http.HttpResults;
 
 #if COMPRESSION
 using Microsoft.AspNetCore.ResponseCompression;
@@ -23,7 +21,6 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
 using System.Globalization;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -121,14 +118,12 @@ await using (var scope = app.Services.CreateAsyncScope())
     {
         using var context = services.GetRequiredService<BIRLContext>();
 
-        if (!context.Database.CanConnect())
+        if (context.Database.CanConnect())
         {
-            await app.StopAsync(); //Database is down!  Eject! Eject!
+            BIRLRoles.Initialize(services, "BIRLAdminchangeme2!").Wait();
+
+            SeedData.Initialize(services).Wait();
         }
-
-        BIRLRoles.Initialize(services, "BIRLAdminchangeme2!").Wait();
-
-        SeedData.Initialize(services).Wait();
     }
     catch (Exception ex)
     {

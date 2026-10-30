@@ -1225,9 +1225,9 @@ public partial class BooksModel : BasePageModel
             chkQueries = _options.QueryPopup;
 
         }
-        catch (DbException ex)
+        catch (DbException)
         {
-            throw new Exception(ex.Message);
+            return RedirectToPage("/DatabaseDown");
         }
 
         //Fetch the data

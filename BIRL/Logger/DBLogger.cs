@@ -48,23 +48,23 @@ Func<DBLoggerOptions> getCurrentConfig) : ILogger
         var options = new DbContextOptionsBuilder<LogContext>()
                 .UseSqlServer(config.ConnectionString)
                 .Options;
-
-        using var context = new LogContext(options);
-
-        var nextId = context.Logs.Any() ? context.Logs.Max(e => e.LogId) + 1 : 1;
-
-        context.Logs.Add(new()
-        {
-            LogId = nextId,
-            Category = name,
-            LogLevel = logLevel.ToString(),
-            EventId = eventId.Id,
-            Message = state.ToString(),
-            Source = exception?.Source,
-            Stacktrace = exception?.StackTrace
-        });
         try
         {
+
+            using var context = new LogContext(options);
+
+            var nextId = context.Logs.Any() ? context.Logs.Max(e => e.LogId) + 1 : 1;
+
+            context.Logs.Add(new()
+            {
+                LogId = nextId,
+                Category = name,
+                LogLevel = logLevel.ToString(),
+                EventId = eventId.Id,
+                Message = state.ToString(),
+                Source = exception?.Source,
+                Stacktrace = exception?.StackTrace
+            });
             context.SaveChanges();
         }
         catch

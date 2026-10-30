@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.ComponentModel.DataAnnotations;
 
 namespace BIRL.Pages;
+
 public enum SortType
 {
     Generic,
@@ -163,7 +164,11 @@ public class BasePageModel : PageModel
             ConfigOwner = User.Identity.Name.ToUpper();
         }
 
-        _options.Initialize(ConfigOwner);
+        try
+        {
+            _options.Initialize(ConfigOwner);
+        }
+        catch { }
 
     }
     protected void SetDirty()

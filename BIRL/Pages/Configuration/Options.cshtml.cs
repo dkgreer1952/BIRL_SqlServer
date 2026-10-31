@@ -88,7 +88,7 @@ public sealed class OptionsJson(BIRLContext context) : IOptionsValues
     {
         if (string.IsNullOrEmpty(Owner))
         {
-            throw new ArgumentNullException("Owner argument to Initialize may not be null");
+            throw new ArgumentNullException(nameof(Owner));
         }
 
         _owner = Owner;
@@ -233,39 +233,50 @@ public sealed class OptionsJson(BIRLContext context) : IOptionsValues
     {
         get
         {
-            var qryBanner = from o in _context.Options
-                            where o.ConfigCategory.Equals("OPTION")
-                            && o.ConfigKey.Equals("BANNER")
-                            && o.OwnerId == "ALL"
-                            select o.ConfigValue;
+            try
+            {
+                var qryBanner = from o in _context.Options
+                                where o.ConfigCategory.Equals("OPTION")
+                                && o.ConfigKey.Equals("BANNER")
+                                && o.OwnerId == "ALL"
+                                select o.ConfigValue;
 
-            return qryBanner.AsNoTracking().FirstOrDefault();
+                return qryBanner.AsNoTracking().FirstOrDefault();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         set
         {
-            IQueryable<Options> qryBanner = from o in _context.Options
-                                            where o.ConfigCategory.Equals("OPTION")
-                                            && o.ConfigKey.Equals("BANNER")
-                                            && o.OwnerId.Equals("ALL")
-                                            select o;
+            try
+            {
+                IQueryable<Options> qryBanner = from o in _context.Options
+                                                where o.ConfigCategory.Equals("OPTION")
+                                                && o.ConfigKey.Equals("BANNER")
+                                                && o.OwnerId.Equals("ALL")
+                                                select o;
 
-            if (qryBanner.FirstOrDefault() is Options banner)
-            {
-                banner.ConfigValue = value;
-            }
-            else
-            {
-                _context.Options.Add(new()
+                if (qryBanner.FirstOrDefault() is Options banner)
                 {
-                    ConfigCategory = "OPTION",
-                    ConfigKey = "BANNER",
-                    ConfigValue = value,
-                    OwnerId = "ALL"
-                });
-            }
+                    banner.ConfigValue = value;
+                }
+                else
+                {
+                    _context.Options.Add(new()
+                    {
+                        ConfigCategory = "OPTION",
+                        ConfigKey = "BANNER",
+                        ConfigValue = value,
+                        OwnerId = "ALL"
+                    });
+                }
 
-            _context.SaveChanges();
+                _context.SaveChanges();
+            }
+            catch {}
         }
     }
     public bool ShowColumnCounts

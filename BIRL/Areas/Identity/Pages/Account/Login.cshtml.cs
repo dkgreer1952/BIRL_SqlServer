@@ -85,7 +85,8 @@ public class LoginModel(SignInManager<IdentityUser> signInManager,
             }
             catch
             {
-                return StatusCode(500, "Internal Server Error. Database is down!");
+                return RedirectToPage("/DatabaseDown");
+                //return StatusCode(500, "Database is down!");
             }
         }
 

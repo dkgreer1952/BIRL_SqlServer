@@ -19,7 +19,7 @@ public class EditModel : BasePageModel
     {
         _logger.LogInformation("Edit Genre id={id}, owner={owner}", Genreid, OwnerId);
 
-        if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))
+        if (Genreid == 0 || OwnerId.IsEmpty())
         {
             ShowError("No genreid or OwnerId name passed");
             return Page();

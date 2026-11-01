@@ -86,7 +86,7 @@ public sealed class OptionsJson(BIRLContext context) : IOptionsValues
     //Initialize is called from BasePageModel for every Get and Post.
     public void Initialize(string Owner)
     {
-        if (string.IsNullOrEmpty(Owner))
+        if (Owner.IsEmpty())
         {
             throw new ArgumentNullException(nameof(Owner));
         }

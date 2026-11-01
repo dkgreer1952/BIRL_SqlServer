@@ -180,7 +180,7 @@ public static class Export
             col++;
         }
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -391,7 +391,7 @@ public static class Export
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.Genre], 20 * 256);
         excelSheet.SetColumnWidth((int)ColHash[ColumnNames.FirstPublished], 14 * 256);
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -540,7 +540,7 @@ public static class Export
 
         HeaderRow.GetCell((int)ColHash[ColumnNames.BookID]).CellStyle = rightStyle;
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -711,7 +711,7 @@ public static class Export
             r++;
         }
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -767,7 +767,7 @@ public static class Export
                 authorNode.AppendChild(Name);
                 Name.InnerText = author.Authorname;
 
-                if (!string.IsNullOrEmpty(author.AKA))
+                if (!author.AKA.IsEmpty())
                 {
                     XmlNode AKA = returnXml.CreateNode("element", "AKA", "");
                     authorNode.AppendChild(AKA);
@@ -775,42 +775,42 @@ public static class Export
                 }
             }
 
-            if (!string.IsNullOrEmpty(book.Firstpublished))
+            if (!book.Firstpublished.IsEmpty())
             {
                 XmlNode firstpublished = returnXml.CreateNode("element", "FirstPublished", "");
                 firstpublished.InnerText = book.Firstpublished;
                 newBook.AppendChild(firstpublished);
             }
 
-            if (!string.IsNullOrEmpty(book.Published))
+            if (!book.Published.IsEmpty())
             {
                 XmlNode published = returnXml.CreateNode("element", "Published", "");
                 published.InnerText = book.Published;
                 newBook.AppendChild(published);
             }
 
-            if (!string.IsNullOrEmpty(book.Hardcover))
+            if (!book.Hardcover.IsEmpty())
             {
                 XmlNode Hardcover = returnXml.CreateNode("element", "Hardcover", "");
                 Hardcover.InnerText = "true";
                 newBook.AppendChild(Hardcover);
             }
 
-            if (!string.IsNullOrEmpty(book.Paperback))
+            if (!book.Paperback.IsEmpty())
             {
                 XmlNode Paperback = returnXml.CreateNode("element", "Paperback", "");
                 Paperback.InnerText = "true";
                 newBook.AppendChild(Paperback);
             }
 
-            if (!string.IsNullOrEmpty(book.Kindle))
+            if (!book.Kindle.IsEmpty())
             {
                 XmlNode Kindle = returnXml.CreateNode("element", "Kindle", "");
                 Kindle.InnerText = "true";
                 newBook.AppendChild(Kindle);
             }
 
-            if (!string.IsNullOrEmpty(book.Nook))
+            if (!book.Nook.IsEmpty())
             {
                 XmlNode Nook = returnXml.CreateNode("element", "Nook", "");
                 Nook.InnerText = "true";
@@ -831,21 +831,21 @@ public static class Export
                 newBook.AppendChild(Read);
             }
 
-            if (!string.IsNullOrEmpty(book.Isbn))
+            if (!book.Isbn.IsEmpty())
             {
                 XmlNode ISBN = returnXml.CreateNode("element", "ISBN", "");
                 ISBN.InnerText = book.Isbn;
                 newBook.AppendChild(ISBN);
             }
 
-            if (!string.IsNullOrEmpty(book.Description))
+            if (!book.Description.IsEmpty())
             {
                 XmlNode Description = returnXml.CreateNode("element", "Description", "");
                 Description.InnerText = book.Description;
                 newBook.AppendChild(Description);
             }
 
-            if (!string.IsNullOrEmpty(book.Comments))
+            if (!book.Comments.IsEmpty())
             {
                 XmlNode comments = returnXml.CreateNode("element", "Comments", "");
                 comments.InnerText = book.Comments;
@@ -875,14 +875,14 @@ public static class Export
                 newBook.AppendChild(genreNode);
             }
 
-            if (!string.IsNullOrEmpty(book.ThumbnailUrl))
+            if (!book.ThumbnailUrl.IsEmpty())
             {
                 XmlNode thumbnail = returnXml.CreateNode("element", "Thumbnail", "");
                 thumbnail.InnerText = book.ThumbnailUrl;
                 newBook.AppendChild(thumbnail);
             }
 
-            if (!string.IsNullOrEmpty(book.PreviewUrl))
+            if (!book.PreviewUrl.IsEmpty())
             {
                 XmlNode preview = returnXml.CreateNode("element", "Preview", "");
                 preview.InnerText = book.PreviewUrl;
@@ -989,7 +989,7 @@ public static class Export
             r++;
         }
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -1117,7 +1117,7 @@ public static class Export
             r++;
         }
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -1216,7 +1216,7 @@ public static class Export
             r++;
         }
 
-        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (string.IsNullOrEmpty(Header) ? "Books" : Header.Replace("&", "&&"));
+        excelSheet.Header.Center = "&\"Arial Black,Regular\"&12" + (Header.IsEmpty() ? "Books" : Header.Replace("&", "&&"));
         excelSheet.Footer.Center = $"Page {HeaderFooter.Page} of {HeaderFooter.NumPages}";
         excelSheet.Footer.Right = DateTime.Now.ToString("g");
 
@@ -1333,7 +1333,7 @@ public class ExportModel : BasePageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        if (string.IsNullOrEmpty(ExportType))
+        if (ExportType.IsEmpty())
         {
             ShowError("Export type is empty.  Must be BookList or XML.");
             return Page();

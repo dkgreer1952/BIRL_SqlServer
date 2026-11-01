@@ -92,7 +92,7 @@ public class IndexModel : BasePageModel
             qryLists = qryLists.Where(l => l.OwnerId.Equals(DataOwner));
         }
 
-        if (!string.IsNullOrEmpty(Search))
+        if (!Search.IsEmpty())
         {
             qryLists = SearchIn switch
             {
@@ -106,7 +106,7 @@ public class IndexModel : BasePageModel
             SearchIn = null;
         }
 
-        if (!string.IsNullOrEmpty(sortCol))
+        if (!sortCol.IsEmpty())
         {
 
             qryLists = (sortCol, sortDir) switch

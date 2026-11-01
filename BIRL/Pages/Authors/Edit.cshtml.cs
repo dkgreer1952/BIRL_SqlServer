@@ -40,7 +40,7 @@ public class EditModel : BaseAuthorsPageModel
             return Page();
         }
 
-        Author.AuthorName = StringOps.Process(Author.AuthorName);
+        Author.AuthorName = Author.AuthorName.CleanQuotes();
         Author.Moddate = DateTime.Now;
 
         Author.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);

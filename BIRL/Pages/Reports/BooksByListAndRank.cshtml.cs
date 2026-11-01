@@ -168,7 +168,7 @@ namespace BIRL.Pages.Reports
                 _ => qryReport
             };
 
-            if (!string.IsNullOrEmpty(sortCol))
+            if (!sortCol.IsEmpty())
             {
                 qryReport = (sortCol, sortDir) switch
                 {

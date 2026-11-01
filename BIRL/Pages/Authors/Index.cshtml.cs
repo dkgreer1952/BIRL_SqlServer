@@ -191,7 +191,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (string.IsNullOrEmpty(Search))
+            if (Search.IsEmpty())
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Born));
             }
@@ -213,7 +213,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (string.IsNullOrEmpty(Search))
+            if (Search.IsEmpty())
             {
                 result = qryAuthors.Where(a => string.IsNullOrEmpty(a.Died));
             }
@@ -252,7 +252,7 @@ public partial class AuthorsModel : BasePageModel
 
         IQueryable<AuthorItem> qryDescription()
         {
-            return string.IsNullOrEmpty(Search) ?
+            return Search.IsEmpty() ?
                 qryAuthors.Where(a => string.IsNullOrEmpty(a.Description))
                 :
                 qryAuthors.Where(a => a.Description.Contains(Search));
@@ -262,7 +262,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (!string.IsNullOrEmpty(Search))
+            if (!Search.IsEmpty())
             {
                 if (TrySplitStr(Search, out SplitStrType span))
                 {
@@ -295,7 +295,7 @@ public partial class AuthorsModel : BasePageModel
         {
             IQueryable<AuthorItem> result = null;
 
-            if (string.IsNullOrEmpty(Search))
+            if (Search.IsEmpty())
             {
                 result = qryAuthors;
             }
@@ -332,7 +332,7 @@ public partial class AuthorsModel : BasePageModel
             //End filtering
 
             //Sorting
-            if (!string.IsNullOrEmpty(sortCol)) //Column header clicked
+            if (!sortCol.IsEmpty()) //Column header clicked
             {
                 qryAuthors = (sortCol, sortDir) switch
                 {
@@ -383,7 +383,7 @@ public partial class AuthorsModel : BasePageModel
                 bool IsFiltered =
                     authorFilter != AuthorFilterType.All
                     || MaxBooks.HasValue || MinBooks.HasValue ||
-                    !string.IsNullOrEmpty(Search) || !string.IsNullOrEmpty(SearchIn);
+                    !Search.IsEmpty() || !SearchIn.IsEmpty();
 
                 if (!IsFiltered && _options.MaxAuthors.HasValue)
                 {
@@ -425,9 +425,9 @@ public partial class AuthorsModel : BasePageModel
         {
             isVisible = authorFilter switch
             {
-                AuthorFilterType.References => !string.IsNullOrEmpty(author?.Description) && Refs.RegexReferences().IsMatch(author.Description),
-                AuthorFilterType.NoDescription => string.IsNullOrEmpty(author.Description),
-                AuthorFilterType.NoBorn => string.IsNullOrEmpty(author.Born),
+                AuthorFilterType.References => !author.Description.IsEmpty() && Refs.RegexReferences().IsMatch(author.Description),
+                AuthorFilterType.NoDescription => author.Description.IsEmpty(),
+                AuthorFilterType.NoBorn => author.Born.IsEmpty(),
                 _ => true
             };
         }

@@ -1,10 +1,10 @@
 ﻿@model BasePageModel
-@if (!string.IsNullOrEmpty(Model.ErrorMsg))
+@if (!Model.ErrorMsg.IsEmpty())
 {
     <div id="ErrorInfo" class="alert alert-danger alert-dismissible mb-0" role="alert" style="width: 100%;">
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         <p id="ErrorMsg" class="text-pre-line">@Model.ErrorMsg</p>
-        @if (!string.IsNullOrEmpty(@Model.ErrorDetailsMsg))
+        @if (!Model.ErrorDetailsMsg.IsEmpty())
         {
             <a href="#ErrorDetails" class="alert-link" data-bs-toggle="collapse">Details</a>
             <div id="ErrorDetails" class="alert alert-danger collapse" role="alert">

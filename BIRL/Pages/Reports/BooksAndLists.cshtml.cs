@@ -141,9 +141,9 @@ public partial class BooksAndListsModel : BasePageModel
             Search = BookID.ToString();
         }
 
-        if (!string.IsNullOrEmpty(Search))
+        if (!Search.IsEmpty())
         {
-            if (!string.IsNullOrEmpty(SearchIn)) //Specific column search takes priority
+            if (!SearchIn.IsEmpty()) //Specific column search takes priority
             {
                 if (SearchIn == "BookId")
                 {
@@ -385,7 +385,7 @@ public partial class BooksAndListsModel : BasePageModel
         }
 
         //Sorting
-        if (!string.IsNullOrEmpty(sortCol))  //Column header clicked
+        if (!sortCol.IsEmpty())  //Column header clicked
         {
             qryBooks = (sortCol, sortDir) switch
             {

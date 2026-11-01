@@ -16,7 +16,7 @@
     <a asp-page="./Edit" asp-all-route-data="dBook" target=@EditTarget title="Edit">@Model.Bookid</a>
 </td>
 <td>
-    @if (!string.IsNullOrEmpty(Model.Description))
+    @if (!Model.Description.IsEmpty())
     {
         <span class="link-span" data-bs-title="@Model.Description" data-bs-toggle="tooltip" data-bs-placement="right">@Model.Title</span>
     }

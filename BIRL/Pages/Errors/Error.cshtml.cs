@@ -10,7 +10,7 @@ public class ErrorModel : PageModel
 {
     public string RequestId { get; set; }
 
-    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+    public bool ShowRequestId => !RequestId.IsEmpty();
     public string ExceptionMessage { get; set; } = "None";
     public string StackTrace { get; set; }
 

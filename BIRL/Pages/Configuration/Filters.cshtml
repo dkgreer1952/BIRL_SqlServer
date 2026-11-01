@@ -87,11 +87,11 @@
                     dGroup["GroupId"] = Model.Groups[g].GroupId.ToString();
                     string buttonClass = "collapsed";
                     string divClass = "collapse";
-                    if (string.IsNullOrEmpty(Model.Groups[g].GroupName)
+                    if (Model.Groups[g].GroupName.IsEmpty()
                     || (@Model.Groups[g]?.Filters.Count > 0 &&
                     (
-                    string.IsNullOrEmpty(@Model.Groups[g]?.Filters.FirstOrDefault()?.Description)
-                    || string.IsNullOrEmpty(@Model.Groups[g]?.Filters.FirstOrDefault()?.Query))))
+                    (@Model.Groups[g]?.Filters.FirstOrDefault()?.Description).IsEmpty()
+                    || (@Model.Groups[g]?.Filters.FirstOrDefault()?.Query).IsEmpty())))
                     {
                         buttonClass = "";
                         divClass = "show";

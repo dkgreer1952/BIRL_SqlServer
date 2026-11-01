@@ -124,7 +124,7 @@ public class BasePageModel : PageModel
         //to write the banner to the DOM, or remove it.  In this manner, we avoid hitting
         //the database to fetch the banner on every page load.
 
-        if (string.IsNullOrEmpty(Request.Cookies[OptionsConfig.BannerKey]))
+        if (Request.Cookies[OptionsConfig.BannerKey].IsEmpty())
         {
             Response.Cookies.Append(OptionsConfig.BannerKey, _options.Banner ?? "None", new CookieOptions
             {
@@ -142,7 +142,7 @@ public class BasePageModel : PageModel
 
         var cDataOwner = Request.Cookies[_cookieDataOwner];
 
-        if (string.IsNullOrEmpty(cDataOwner))
+        if (cDataOwner.IsEmpty())
         {
             cDataOwner = User.Identity.Name.ToUpper();
             Response.Cookies.Append(_cookieDataOwner, cDataOwner, new CookieOptions

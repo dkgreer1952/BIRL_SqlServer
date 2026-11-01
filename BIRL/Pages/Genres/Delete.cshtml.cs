@@ -9,7 +9,7 @@ public class DeleteModel : BasePageModel
     public Genre genre { get; set; }
     public async Task<IActionResult> OnGetAsync(int Genreid, string OwnerId)
     {
-        if (Genreid == 0 || string.IsNullOrEmpty(OwnerId))
+        if (Genreid == 0 || OwnerId.IsEmpty())
         {
             ShowError("No genreid or OwnerId name passed");
             return Page();

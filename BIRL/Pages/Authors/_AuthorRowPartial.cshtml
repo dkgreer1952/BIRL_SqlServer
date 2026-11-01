@@ -16,7 +16,7 @@
     <div class="clearfix">
         <button type="button" class="btn-wiki float-end" title="Look up author on Wikipedia"><svg class="icon"><use href="#wiki"></use></svg></button>
         <span data-author-name="@Model.AuthorName">@Model.AuthorAndRole</span>
-        @if (!string.IsNullOrEmpty(Model.Aka))
+        @if (!Model.Aka.IsEmpty())
         {
             <div class="hide-md">(aka @Model.Aka)</div>
         }
@@ -25,7 +25,7 @@
 <td class="hide-sm">@Model.Born</td>
 <td class="hide-sm">@Model.Died</td>
 <td class="hide-md">
-    @if (!string.IsNullOrEmpty(Model.Description))
+    @if (!Model.Description.IsEmpty())
     {
         <div>@Model.Description</div>
     }

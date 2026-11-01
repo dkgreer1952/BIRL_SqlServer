@@ -83,10 +83,10 @@ public class EditModel : BaseBooksPageModel
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
-        chkHardcover = !string.IsNullOrEmpty(Book.Hardcover) && Book.Hardcover.Equals("X");
-        chkPaperback = !string.IsNullOrEmpty(Book.Paperback) && Book.Paperback.Equals("X");
-        chkKindle = !string.IsNullOrEmpty(Book.Kindle) && Book.Kindle.Equals("X");
-        chkNook = !string.IsNullOrEmpty(Book.Nook) && Book.Nook.Equals("X");
+        chkHardcover = !Book.Hardcover.IsEmpty() && Book.Hardcover.Equals("X");
+        chkPaperback = !Book.Paperback.IsEmpty() && Book.Paperback.Equals("X");
+        chkKindle = !Book.Kindle.IsEmpty() && Book.Kindle.Equals("X");
+        chkNook = !Book.Nook.IsEmpty() && Book.Nook.Equals("X");
 
         AcquiredStr = Book?.Acquired is null ? string.Empty : ((DateTime)Book.Acquired).ToShortDateString();
         ReadStr = Book?.Read is null ? string.Empty : ((DateTime)Book.Read).ToShortDateString();
@@ -160,7 +160,7 @@ public class EditModel : BaseBooksPageModel
         {
             _context.Attach(Book).State = EntityState.Modified;
 
-            Book.Title = StringOps.Process(Book.Title);
+            Book.Title = Book.Title.CleanQuotes();
 
             Book.Hardcover = chkHardcover ? "X" : null;
             Book.Paperback = chkPaperback ? "X" : null;

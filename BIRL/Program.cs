@@ -834,7 +834,7 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
         return Results.Problem("OwnerId is missing", statusCode: 400);
     }
 
-    if (filterUpdate.Order < 1 || string.IsNullOrEmpty(filterUpdate.Description) || string.IsNullOrEmpty(filterUpdate.Query))
+    if (filterUpdate.Order < 1 || filterUpdate.Description.IsEmpty() || filterUpdate.Query.IsEmpty())
     {
         return Results.Problem("Filter order must be a positive integer, and description and query cannot be empty", statusCode: 400);
     }
@@ -951,7 +951,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
                 group.GroupName = groupUpdate.GroupName;
                 group.ModDate = DateTime.Now;
             }
-            else if (groupUpdate.Order > 1 && !string.IsNullOrEmpty(groupUpdate.GroupName))
+            else if (groupUpdate.Order > 1 && !groupUpdate.GroupName.IsEmpty())
             {
                 group.SortOrder = groupUpdate.Order;
                 group.GroupName = groupUpdate.GroupName;
@@ -964,7 +964,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
 
             context.SaveChanges();
         }
-        else if (groupUpdate.Order > 1 && !string.IsNullOrEmpty(groupUpdate.GroupName))
+        else if (groupUpdate.Order > 1 && !groupUpdate.GroupName.IsEmpty())
         {
             var theGroups = context.FilterGroups.Where(g => g.OwnerId == OwnerId);
             var newGroupId = theGroups.Any() ? theGroups.Max(g => g.GroupId) + 1 : 1;

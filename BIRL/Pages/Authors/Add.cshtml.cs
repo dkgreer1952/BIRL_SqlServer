@@ -20,7 +20,7 @@ public class AddModel : BaseAuthorsPageModel
             return Page();
         }
 
-        Author.AuthorName = StringOps.Process(Author.AuthorName);
+        Author.AuthorName = Author.AuthorName.CleanQuotes();
 
         var theAuthors = _context.Authors.Where(a => a.OwnerId.Equals(Author.OwnerId));
         Author.AuthorId = theAuthors.Any() ? theAuthors.Max(a => a.AuthorId) + 1 : 1;

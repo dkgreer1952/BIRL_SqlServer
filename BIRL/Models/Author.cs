@@ -35,7 +35,7 @@ public partial class Author
     {
         get
         {
-            return string.IsNullOrEmpty(Role) ? AuthorName : $"{AuthorName} ({Role})";
+            return Role.IsEmpty() ? AuthorName : $"{AuthorName} ({Role})";
         }
     }
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }

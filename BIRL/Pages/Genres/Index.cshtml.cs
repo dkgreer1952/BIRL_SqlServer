@@ -70,7 +70,7 @@ public class IndexModel : BasePageModel
             qryGenres = qryGenres.Where(g => g.OwnerId.Equals(DataOwner));
         }
 
-        if (!string.IsNullOrEmpty(sortCol))
+        if (!sortCol.IsEmpty())
         {
             qryGenres = (sortCol, sortDir) switch
             {

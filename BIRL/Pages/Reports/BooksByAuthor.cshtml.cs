@@ -73,7 +73,7 @@ public class BooksByAuthorModel : BasePageModel
             qryReport = qryReport.Where(o => o.OwnerId.Equals(DataOwner));
         }
 
-        if (!string.IsNullOrEmpty(sortCol))
+        if (!sortCol.IsEmpty())
         {
             qryReport = (sortCol, sortDir) switch
             {

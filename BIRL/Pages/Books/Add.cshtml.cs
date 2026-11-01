@@ -50,7 +50,7 @@ public class AddModel : BaseBooksPageModel
             return Page();
         }
 
-        Book.Title = StringOps.Process(Book.Title);
+        Book.Title = Book.Title.CleanQuotes();
 
         if (!string.IsNullOrWhiteSpace(AcquiredStr)) Book.Acquired = DateTime.Parse(AcquiredStr);
         if (!string.IsNullOrWhiteSpace(ReadStr)) Book.Read = DateTime.Parse(ReadStr);

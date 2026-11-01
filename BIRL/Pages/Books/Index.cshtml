@@ -32,7 +32,7 @@
                 <button type="button" class="btn btn-primary btn-sm rounded" data-bs-toggle="offcanvas" data-bs-target="#filterMenu" aria-controls="filterMenu" title="Select filter"><i class="fa-solid fa-filter"></i></button>
             </div>
             <h5 class="filter-description">
-                @if (!string.IsNullOrEmpty(Model.FilterDescription))
+                @if (!Model.FilterDescription.IsEmpty())
                 {
                     @Model.FilterDescription
                 }

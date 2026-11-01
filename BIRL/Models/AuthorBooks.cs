@@ -11,7 +11,7 @@ public partial class AuthorBooks
     {
         get
         {
-            return string.IsNullOrEmpty(Role) ? AuthorName : $"{AuthorName} ({Role})";
+            return Role.IsEmpty() ? AuthorName : $"{AuthorName} ({Role})";
         }
     }
     public string Owner { get; set; }

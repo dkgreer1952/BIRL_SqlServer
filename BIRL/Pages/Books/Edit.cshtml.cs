@@ -161,6 +161,7 @@ public class EditModel : BaseBooksPageModel
             _context.Attach(Book).State = EntityState.Modified;
 
             Book.Title = Book.Title.CleanQuotes();
+            Book.Description = Book.Description?.CleanQuotes();
 
             Book.Hardcover = chkHardcover ? "X" : null;
             Book.Paperback = chkPaperback ? "X" : null;

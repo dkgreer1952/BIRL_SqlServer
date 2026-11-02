@@ -173,7 +173,10 @@ public class EditModel : BaseBooksPageModel
 
             Book.Isbn = Book.Isbn?.Trim();
 
-            Book.ModDate = DateTime.Now;
+            if (UpdateModDate)
+            {
+                Book.ModDate = DateTime.Now;
+            }
 
             /* NOTE:
               * Entity Framework will fill in the Bookid and Ownerid properties for the linked records below.

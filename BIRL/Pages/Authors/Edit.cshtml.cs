@@ -41,7 +41,11 @@ public class EditModel : BaseAuthorsPageModel
         }
 
         Author.AuthorName = Author.AuthorName.CleanQuotes();
-        Author.Moddate = DateTime.Now;
+
+        if (UpdateModDate)
+        {
+            Author.Moddate = DateTime.Now;
+        }
 
         Author.ChangeCheck = JsonSerializer.Deserialize<byte[]>(ChangeCheckStr);
 

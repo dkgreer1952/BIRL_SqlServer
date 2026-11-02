@@ -20,6 +20,17 @@
         <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         @if ((string)ViewData["Mode"] == "Edit")
         {
+            if (User.IsInRole(Constants.AdministratorsRole))
+            {
+                <div class='form-check form-check-inline'>
+                    <input type="checkbox" class=">form-check-input" asp-for="UpdateModDate" tabindex="-1" />
+                    <label class="form-check-label" asp-for="UpdateModDate">Update Moddate</label>
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="UpdateModDate" value="@Model.UpdateModDate" />
+            }
             <div class="record-date">
                 <table>
                     <tr>

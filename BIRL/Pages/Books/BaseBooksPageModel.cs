@@ -112,6 +112,8 @@ public partial class BaseBooksPageModel : BasePageModel
     public bool chkKindle { get; set; }
     [BindProperty]
     public bool chkNook { get; set; }
+    [BindProperty]
+    public bool UpdateModDate { get; set; } = true;
 
     public int SelectedAuthorId { get; set; }
     public int SelectedListId { get; set; }

@@ -54,6 +54,8 @@ public partial class BaseAuthorsPageModel : BasePageModel
     public bool DeleteReferencesClicked { get; set; }
     public bool DescriptionChanged { get; set; }
     public bool QuotesVerified { get; set; }
+    [BindProperty]
+    public bool UpdateModDate { get; set; } = true;
 
     private void DeleteReferences()
     {

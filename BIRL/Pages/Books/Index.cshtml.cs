@@ -90,15 +90,11 @@ public static class BIRLBooksView
 {
     /*
     * .NET extension method for mapping one class to another.
-    * 
-    * A method can become an extension method if 
-    * (a) it’s declared in a static class, 
-    * (b) the method is static, and 
-    * (c) the first parameter has the keyword this in front of it.
+    * Extensions: https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods    
     */
-    public static IQueryable<BookEx> MapBookToBookEx(this IQueryable<BirlTitlesAndAuthor> books, bool getDescriptions)
+    extension(IQueryable<BirlTitlesAndAuthor> books)
     {
-        return books.Select(book => new BookEx
+        public IQueryable<BookEx> MapBookToBookEx(bool getDescriptions) => books.Select(book => new BookEx
         {
             Bookid = book.BookId,
             Title = book.Title,
@@ -159,7 +155,7 @@ public static class BIRLBooksView
 
         try
         {
-            books = await MapBookToBookEx(qryBooks, getDescriptions).ToArrayAsync();
+            books = await qryBooks.MapBookToBookEx(getDescriptions).ToArrayAsync();
 
             /*
             The use of FromSqlRaw to make ad hoc querying possible means we cannot employ conventional Entity Framework techniques to
@@ -1332,7 +1328,7 @@ public partial class BooksModel : BasePageModel
     {
         IQueryable<BirlTitlesAndAuthor> qryBook = _context.BirlTitlesAndAuthors.Where(b => b.OwnerId == owner && b.BookId == id).AsNoTracking();
 
-        if (BIRLBooksView.MapBookToBookEx(qryBook, bDescriptions).FirstOrDefault() is BookEx book)
+        if (qryBook.MapBookToBookEx(bDescriptions).FirstOrDefault() is BookEx book)
         {
             string genreQry =
             $"""

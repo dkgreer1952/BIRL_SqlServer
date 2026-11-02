@@ -41,9 +41,10 @@ public class BookRow
 }
 static class DTO
 {
-    public static IQueryable<BooksAndLists> MapBooksToBooksAndLists(this IQueryable<Book> books)
+    extension(IQueryable<Book> books)
     {
-        return books.Select(book => new BooksAndLists
+        public IQueryable<BooksAndLists> MapBooksToBooksAndLists() =>
+        books.Select(book => new BooksAndLists
         {
             BookId = book.BookId,
             OwnerId = book.OwnerId,
@@ -129,7 +130,7 @@ public partial class BooksAndListsModel : BasePageModel
         maxModAge = _options.MaxModAge;
         OldListAge = _options.OldListAge;
 
-        var qryBooks = DTO.MapBooksToBooksAndLists(_context.Books.AsNoTracking().AsSplitQuery().OrderByDescending(b => b.ModDate));
+        var qryBooks = _context.Books.AsNoTracking().AsSplitQuery().OrderByDescending(b => b.ModDate).MapBooksToBooksAndLists();
 
         if (DataOwner != "All")
         {
@@ -414,7 +415,7 @@ public partial class BooksAndListsModel : BasePageModel
 
     public PartialViewResult OnGetBookRowPartial(int id, string owner, int oldListAge)
     {
-        var qryBook = DTO.MapBooksToBooksAndLists(_context.Books.AsNoTracking().AsSplitQuery().Where(b => b.BookId == id && b.OwnerId == owner));
+        var qryBook = _context.Books.AsNoTracking().AsSplitQuery().Where(b => b.BookId == id && b.OwnerId == owner).MapBooksToBooksAndLists();
 
         if (qryBook.FirstOrDefault() is BooksAndLists book)
         {

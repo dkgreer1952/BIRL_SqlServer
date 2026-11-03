@@ -33,9 +33,7 @@
                 {
                     <input type="hidden" asp-for="NoUpdateModDate" value="@Model.NoUpdateModDate" />
                 }
-                <span class="record-date hide-sm">
-                    Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()
-                </span>
+                <vc:recorddates create-date="@Model.Author.CreateDate" mod-date="@Model.Author.Moddate"></vc:recorddates>
             }
         </div>
         <hr />

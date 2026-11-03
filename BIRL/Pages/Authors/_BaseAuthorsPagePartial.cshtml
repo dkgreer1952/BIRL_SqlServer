@@ -22,16 +22,16 @@
             </button>
             @if ((string)ViewData["Mode"] == "Edit")
             {
-                if (User.IsInRole(Constants.AdministratorsRole))
+                if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
-                    <div class='form-check form-check-inline'>
-                        <input type="checkbox" class=">form-check-input" asp-for="UpdateModDate" tabindex="-1" />
-                        <label class="form-check-label" asp-for="UpdateModDate">Update Moddate</label>
+                    <div class='form-check form-check-inline hide-sm'>
+                        <input type="checkbox" class="form-check-input" asp-for="NoUpdateModDate" tabindex="-1" />
+                        <label class="form-check-label" asp-for="NoUpdateModDate"></label>
                     </div>
                 }
                 else
                 {
-                    <input type="hidden" asp-for="UpdateModDate" value="@Model.UpdateModDate" />
+                    <input type="hidden" asp-for="NoUpdateModDate" value="@Model.NoUpdateModDate" />
                 }
                 <span class="record-date hide-sm">
                     Created: @Model.Author?.CreateDate.ToLongDateString()<br>Modified: @Model.Author?.Moddate.ToLongDateString()

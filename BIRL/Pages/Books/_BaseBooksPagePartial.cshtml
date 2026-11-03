@@ -20,29 +20,18 @@
         <button type="button" tabindex="23" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         @if ((string)ViewData["Mode"] == "Edit")
         {
-            if (User.IsInRole(Constants.AdministratorsRole))
+            if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
             {
-                <div class='form-check form-check-inline'>
-                    <input type="checkbox" class=">form-check-input" asp-for="UpdateModDate" tabindex="-1" />
-                    <label class="form-check-label" asp-for="UpdateModDate">Update Moddate</label>
+                <div class='form-check form-check-inline hide-sm'>
+                    <input type="checkbox" class="form-check-input" asp-for="NoUpdateModDate" tabindex="-1" />
+                    <label class="form-check-label" asp-for="NoUpdateModDate"></label>
                 </div>
             }
             else
             {
-                <input type="hidden" asp-for="UpdateModDate" value="@Model.UpdateModDate" />
+                <input type="hidden" asp-for="NoUpdateModDate" value="@Model.NoUpdateModDate" />
             }
-            <div class="record-date">
-                <table>
-                    <tr>
-                        <td>Created:</td>
-                        <td>@Model.Book?.CreateDate.ToLongDateString()</td>
-                    </tr>
-                    <tr>
-                        <td>Modified:</td>
-                        <td>@Model.Book?.ModDate.ToLongDateString()</td>
-                    </tr>
-                </table>
-            </div>
+            <span class="record-date hide-sm">Created: @Model.Book?.CreateDate.ToLongDateString()<br />Modified: @Model.Book?.ModDate.ToLongDateString()</span>
         }
         <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
         <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />

@@ -173,7 +173,7 @@ public class EditModel : BaseBooksPageModel
 
             Book.Isbn = Book.Isbn?.Trim();
 
-            if (UpdateModDate)
+            if (!NoUpdateModDate)
             {
                 Book.ModDate = DateTime.Now;
             }

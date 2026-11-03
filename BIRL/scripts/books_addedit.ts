@@ -156,7 +156,7 @@ function Initialize() {
     dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
 
     //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-    inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,[data-ranklist]), textarea')
+    inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,#NoUpdateModDate,[data-ranklist]), textarea')
     inputEls.forEach(input => input.onchange = () => setDirty())
 
     const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout)`)

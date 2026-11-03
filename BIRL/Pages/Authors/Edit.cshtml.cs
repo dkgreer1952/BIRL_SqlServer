@@ -42,7 +42,7 @@ public class EditModel : BaseAuthorsPageModel
 
         Author.AuthorName = Author.AuthorName.CleanQuotes();
 
-        if (UpdateModDate)
+        if (!NoUpdateModDate)
         {
             Author.Moddate = DateTime.Now;
         }

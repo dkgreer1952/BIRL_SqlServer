@@ -11,11 +11,7 @@
         <input type="hidden" asp-for="@Model.Author.Moddate" value="@Model.Author.Moddate">
         <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
         <div class="my-2">
-            <button asp-page-handler="Save" type="submit" tabindex="7"
-                    class="btn btn-primary btn-save btn-sm rounded me-2" style="width:90px;">
-                Save
-            </button>
-            <button type="button" tabindex="8" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+            <vc:savecancel savetabindex="7" canceltabindex="8"></vc:savecancel>
             <button type="submit" asp-page-handler="DeleteReferences" tabindex="8"
                     class="btn btn-danger btn-sm rounded me-2" title="Remove references">
                 [X]
@@ -24,7 +20,7 @@
             {
                 if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
                 {
-                    <div class='form-check form-check-inline hide-sm'>
+                    <div class='form-check form-check-inline ms-2 hide-sm'>
                         <input type="checkbox" class="form-check-input" asp-for="NoUpdateModDate" tabindex="-1" />
                         <label class="form-check-label" asp-for="NoUpdateModDate"></label>
                     </div>

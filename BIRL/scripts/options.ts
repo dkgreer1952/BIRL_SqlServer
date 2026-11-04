@@ -3,7 +3,7 @@
 const bcConfigChanged = new BroadcastChannel(configChannel);
 
 document.querySelector<HTMLTableElement>('table.options')!.onchange = () => setDirty()
-document.getElementById('btnConfigSave')!.onclick = notLeaving
+document.querySelector<HTMLButtonElement>('button.btn-save')!.onclick = notLeaving
 document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel
 
 window.onbeforeunload = BeforeWeGo

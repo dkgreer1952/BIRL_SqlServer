@@ -12,26 +12,25 @@
         @if (User.IsInRole(Constants.AdministratorsRole))
         {
             <div class="form-floating mb-1">
-                <input type="date" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" style="width: 150px;" />
+                <input type="date" tabindex="1" asp-for="TheEntry.LogDate" class="@elementclass" placeholder="LogDate" style="width: 150px;" />
                 <label asp-for="TheEntry.LogDate" class="@labelclass"></label>
             </div>
         }
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" autofocus placeholder="EntryText"></textarea>
+            <textarea tabindex="2" style="height:200px;" class="@elementclass" asp-for="TheEntry.Entry" autofocus placeholder="EntryText"></textarea>
             <label asp-for="TheEntry.Entry" class="@labelclass"></label>
         </div>
         <div class="form-floating mb-1">
-            <textarea style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
+            <textarea tabindex="3" style="height:200px;" class="@elementclass" asp-for="TheEntry.Status" placeholder="StatusText"></textarea>
             <label asp-for="TheEntry.Status" class="@labelclass"></label>
         </div>
-        <button type="submit" tabindex="4" class="btn btn-primary btn-sm btn-save rounded me-2">Save</button>
-        <button type="button" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
+        <vc:savecancel savetabindex="4" canceltabindex="5"></vc:savecancel>
     </form>
 
 </div>
 @section Scripts {
     <environment include="Development">
-        <script src="~/js/log_edit.js"></script>
+        <script src="~/js/log_edit.js" asp-append-version="true"></script>
     </environment>
     <environment exclude="Development">
         <script src="~/js/log_edit.min.js" asp-append-version="true"></script>

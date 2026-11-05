@@ -57,6 +57,7 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
 
     [BindProperty(SupportsGet = true)]
     public User user { get; set; }
+    public string ErrorMessage { get; set; }
 
     public void OnGet()
     {
@@ -119,9 +120,10 @@ public class AddUserModel(UserManager<IdentityUser> userManager, BIRLContext con
             {
                 SeedUserData.Initialize(_context, newUser.NormalizedUserName).Wait();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ModelState.Clear();
+                ErrorMessage = $"Could not seed user data: {ex.Message}\nDetails: {ex.InnerException?.Message}";
+                return Page();
             }
 
         }

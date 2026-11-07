@@ -50,6 +50,10 @@ public class RegisterModel(
         public string ConfirmPassword { get; set; }
     }
 
+    public IActionResult OnGet() => RedirectToPagePermanent("/Account/Login");
+    public IActionResult OnPost() => RedirectToPagePermanent("/Account/Login");
+
+    /*
     public async Task OnGetAsync(string returnUrl = null)
     {
         ReturnUrl = returnUrl;
@@ -113,4 +117,5 @@ public class RegisterModel(
         // If we got this far, something failed, redisplay form
         return Page();
     }
+    */
 }

@@ -60,7 +60,8 @@
         </div>
         <span style="white-space:pre-line; color: var(--bs-danger)">@Model.ErrorMessage</span>
         <div>
-            <vc:savecancel savetabindex="5" canceltabindex="6"></vc:savecancel>
+            <button type="submit" asp-page-handler="Save" tabindex="-1" class="btn btn-primary btn-save btn-sm rounded">Save</button>
+            <button type="button" tabindex="-1" class="btn btn-primary btn-sm btn-cancel rounded">Cancel</button>
         </div>
     </form>
 </div>

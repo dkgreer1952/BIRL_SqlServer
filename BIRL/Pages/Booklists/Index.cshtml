@@ -20,7 +20,6 @@
 <div class="booklist-container">
     <div class="fixed-headers">
         <form method="post">
-            <button hidden disabled type=submit>Disable Enter to submit</button>
             <div class="d-flex align-items-center justify-content-between mt-2">
                 <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank">
                     <i class="fa-solid fa-clipboard-list"></i><span class="hide-md ms-1">Add Book List</span>
@@ -35,7 +34,7 @@
                     </div>
                 </div>
                 <span id="numlists" class="badge text-bg-info rounded-pill mt-2 me-2">@Model.NumLists</span>
-                <button type="submit" asp-page-handler="Export" class="ExcelButton float-end hide-lg" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
+                <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" title="Export to Excel" />
             </div>
         </form>
         <table id="tblBookListHeader" class="table table-sm booklist mb-0">

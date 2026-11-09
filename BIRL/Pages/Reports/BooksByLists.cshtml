@@ -33,7 +33,7 @@
                     <input asp-for="MaxLists" min="0" tabindex="2" class="form-control form-control-sm rounded me-1 nospinner" style="width:45px;" placeholder="Max" aria-label="MaxLists" />
                     <div><span asp-validation-for="MaxLists"></span></div>
                     <button type="button" id="btnSearch" class="btn btn-primary btn-sm rounded ms-1" title="Search"><i class="fa-solid fa-magnifying-glass" aria-label="Search"></i></button>
-                    <button type="submit" asp-page-handler="Export" tabindex="4" class="ExcelButton hide-lg" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" aria-label="Export" /></button>
+                    <input type="image" src="~/images/Excel.ico" tabindex="4" asp-page-handler="Export" class="hide-lg ExcelButton" title="Export to Excel" />
                 </div>
             </form>
         </div>

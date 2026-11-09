@@ -22,7 +22,6 @@
         "<strong>String search (Title or Authors):</strong> &lt;some string&gt; (No string range searches)";
     }
     <form method="post" id="formSearch">
-        <button hidden disabled type=submit>Disable Enter to submit</button>
         <input hidden asp-for="jsonQuery" />
         <input hidden asp-for="jsonParams" />
         <div class="d-flex align-items-center justify-content-between mt-2">
@@ -67,7 +66,7 @@
                 </div>
             </div>
             <span class="flex-grow-0 flex-shrink-0" asp-validation-for="Search"></span>
-            <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" id="btnExcelExport" title="Export to Excel"><img height="32" alt="Excel Export" src="~/images/Excel.ico" /></button>
+            <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" title="Export to Excel" />
         </div>
         <input type="hidden" asp-for="Rank" />
     </form>

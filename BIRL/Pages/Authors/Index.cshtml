@@ -33,7 +33,7 @@
     }
     <div class="fixed-headers mt-2">
         <form method="post" id="theForm">
-            <button hidden disabled type=submit>Disable Enter to submit</button>
+            @* <button hidden disabled type=submit>Disable Enter to submit</button> *@
             @{
                 const string intclass = "form-control form-control-sm d-inline rounded nospinner mx-1";
             }
@@ -72,7 +72,7 @@
                         <button type="button" class="dropdown-item" data-search-in="@SearchIn.ModDate">@SearchIn.ModDate</button>
                     </div>
                 </div>
-                <button type="submit" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" ID="btnExcelExport" title="Export to Excel"><img src="~/images/Excel.ico" height="32" alt="Excel Export" /></button>
+                <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" title="Export to Excel" />
             </div>
             <div class="text-center"><span asp-validation-for="MaxBooks"></span></div>
         </form>

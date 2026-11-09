@@ -5,7 +5,9 @@ const
     bcConfigChanged = new BroadcastChannel(configChannel),
 
     numGenres = getElementById('numgenres')!,
-    tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0];
+    tbody = getElementById<HTMLTableElement>('tblGenres')!.tBodies[0],
+    searchEl = getElementById<HTMLInputElement>('Search')!,
+    searchButton = document.querySelector<HTMLButtonElement>('button.searchButton')!;
 
 let lastRowCount: number;
 
@@ -36,6 +38,22 @@ function Initialize() {
             default:
         };
     };
+
+    window.addEventListener('focus', () => {
+        setTimeout(() => {
+            searchEl.focus();
+        }, 100)
+
+    });
+
+    searchButton.onclick = () => search();
+
+    searchEl.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault(); //Suppress submit to prevent to Excel button from being pressed
+            search();
+        }
+    }
 
     bcConfigChanged.onmessage = (messageEvent) => {
         const configMsg = messageEvent.data as ConfigMessage;
@@ -72,6 +90,29 @@ new MutationObserver(() => {
     }
 }).observe(tbody, { childList: true, subtree: false });
 
+/**
+ * Constructs the url containing the filter parameters
+ * @param searchIn
+ * @returns - url string
+ */
+function buildUrl(): string {
+    const url = '/Genres';
+    const searchParams = new URLSearchParams();
+
+    if (searchEl.value.length > 0) {
+        searchParams.append('Search', searchEl.value);
+    }
+
+    return searchParams.size > 0 ? `${url}?${searchParams.toString()}` : url;
+}
+
+/**
+ * Redraws the page (without browser history) using the filter parameters
+ * @param searchIn
+ */
+function search() {
+    location.replace(buildUrl());
+}
 
 /**
  * Calls server to build the html for the table row for this genre

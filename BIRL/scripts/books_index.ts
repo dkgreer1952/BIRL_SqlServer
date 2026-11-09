@@ -137,6 +137,7 @@ function Initialize() {
 
     searchEl.onkeydown = (e) => {
         if (e.key === 'Enter') {
+            e.preventDefault(); //Suppress submit to prevent to Excel button from being pressed
             search();
         }
     }

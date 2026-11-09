@@ -20,21 +20,27 @@
 <div class="genre-container">
     <div class="fixed-headers">
         <form method="post">
-            <button type="submit" asp-page-handler="Export" class="ExcelButton float-end hide-lg" ID="btnExcelExport" title="Export to Excel"><img height="32" src="~/images/Excel.ico" alt="Excel Export" /></button>
+            <div class="d-flex align-items-center justify-content-between my-2">
+                <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme"></i><span class="hide-md ms-1">Add Genre</span></a>
+                <div class="input-group input-group-sm flex-nowrap justify-content-end w-50 mx-2">
+                    <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 90%;" /><input type="hidden" />
+                    <button type="button" class="btn searchButton btn-outline-secondary" aria-label="Search genres"><i class="fa-solid fa-search"></i></button>
+                </div>
+                <span id="numgenres" class="badge text-bg-info rounded-pill float-end mt-2 me-2">@Model.NumGenres</span>
+                <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" class="ExcelButton hide-lg" title="Export to Excel" />
+            </div>
+            <table class="table table-sm genre-table mb-0">
+                <thead>
+                    <tr>
+                        <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.genres[0].GenreId)</span></th>
+                        <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.genres[0].GenreName)</span></th>
+                        <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.genres[0].NumBooks)</span></th>
+                        <th><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.genres[0].Moddate)</span></th>
+                        <th>&nbsp;</th>
+                    </tr>
+                </thead>
+            </table>
         </form>
-        <span id="numgenres" class="badge text-bg-info rounded-pill float-end mt-2 me-2">@Model.NumGenres</span>
-        <a class="btn btn-outline-primary btn-sm rounded" asp-page="./Add" target="_blank"><i class="fa-brands fa-readme"></i><span class="hide-md ms-1">Add Genre</span></a>
-        <table class="table table-sm genre-table mb-0">
-            <thead>
-                <tr>
-                    <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.genres[0].GenreId)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.genres[0].GenreName)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.genres[0].NumBooks)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.genres[0].Moddate)</span></th>
-                    <th>&nbsp;</th>
-                </tr>
-            </thead>
-        </table>
     </div>
     <div class="scroll-area">
         <partial name="_BasePagePartial" />

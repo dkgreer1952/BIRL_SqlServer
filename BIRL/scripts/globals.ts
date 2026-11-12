@@ -167,6 +167,17 @@ function parseBool(val: string): boolean {
     return val?.trim().toLowerCase() === 'true';
 }
 
+/**
+ * Returns the elements in arr1 that are not in arr2
+ * @param arr1
+ * @param arr2
+ * @returns - Promise<T[]>
+ */
+async function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]> {
+    const set2 = new Set(arr2);
+    return arr1.filter(item => !set2.has(item));
+}
+
 function IndicatorClass(colType: string | undefined, sortDir: string | null) {
     let iClass: string;
 
@@ -228,4 +239,4 @@ function InitSort() {
     }
 }
 
-export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort, AuthorRecord }
+export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, ArrayDifference, InitSort, AuthorRecord }

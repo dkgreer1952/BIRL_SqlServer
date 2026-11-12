@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, InitSort } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, ArrayDifference, InitSort } from 'globals'
 import { WikiName } from 'search_lib';
 
 const
@@ -26,7 +26,14 @@ interface AuthorNumBooks {
  * @returns - Promise<boolean>
  */
 async function isAuthorVisible(AuthorId: number, Owner: string) {
-    const url = `?handler=IsVisible&AuthorId=${AuthorId}&OwnerId=${Owner}&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
+    let url = `?handler=IsVisible&AuthorId=${AuthorId}&OwnerId=${Owner}&AuthorFilter=${authorFilterEl.value}`
+    if (minBooksEl.value.length > 0) {
+        url += `&MinBooks=${minBooksEl.value}`;
+    }
+    if (maxBooksEl.value.length > 0) {
+        url += `&MaxBooks=${maxBooksEl.value}`;
+    }
+    url += `&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
     return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
         .then((visible) => visible as boolean)
 }
@@ -87,7 +94,7 @@ function Initialize() {
         switch (birlMsg.item) {
             case dataItems.DataOwner: location.href = '/Authors'; break;
             case dataItems.Book:
-                UpdateNumBooks(birlMsg.owner!);
+                RefreshAuthors(birlMsg.owner!).then(() => UpdateNumBooks(birlMsg.owner!));
                 break;
             case dataItems.Author:
                 if (birlMsg.action == dataActions.Added) {
@@ -125,6 +132,57 @@ if (document.readyState === 'loading') {
 else {
     // `DOMContentLoaded` has already fired
     Initialize()
+}
+
+/**
+ * Gets the author ids of the rows currently displayed in the table
+ * @returns - Promise<number[]>
+ */
+async function GetDisplayedIds() {
+    const ids: number[] = [];
+    for await (const row of tbody.rows) {
+        ids.push(parseInt(row.dataset.authorId || '0'));
+    }
+    return ids;
+}
+
+/**
+ * Refreshes the author rows in the table based on the current filter parameters
+ * @param Owner
+ */
+async function RefreshAuthors(Owner: string) {
+    let url = `?handler=AllVisibleIds&OwnerId=${Owner}&AuthorFilter=${authorFilterEl.value}`
+    if (minBooksEl.value.length > 0) {
+        url += `&MinBooks=${minBooksEl.value}`;
+    }
+    if (maxBooksEl.value.length > 0) {
+        url += `&MaxBooks=${maxBooksEl.value}`;
+    }
+    url += `&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
+
+    try {
+        const visibleIds = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+        const displayedIds = await GetDisplayedIds();
+        const idsToAdd = await ArrayDifference(visibleIds, displayedIds);
+        const idsToRemove = await ArrayDifference(displayedIds, visibleIds);
+
+        for await (const id of idsToAdd) {
+            const newRow = document.createElement('tr') as HTMLTableRowElement;
+            newRow.dataset.authorId = id.toString();
+            const html = await getRowHTML(id, Owner);
+            newRow.innerHTML = html;
+            tbody.prepend(newRow);
+        }
+
+        for await (const id of idsToRemove) {
+            const row = document.querySelector<HTMLTableRowElement>(`tr[data-author-id="${id}"]`);
+            row?.remove();
+        }
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**

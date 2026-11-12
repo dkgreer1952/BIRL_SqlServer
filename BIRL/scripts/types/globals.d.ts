@@ -82,7 +82,7 @@
     const jsontype: string;
 
     //Manually synchronize this with AuthorRecord in BasePageModel.cs
-   interface AuthorRecord {
+    interface AuthorRecord {
         id: number,
         name: string,
         aka: string,
@@ -170,8 +170,16 @@
     function parseBool(val: string): boolean;
 
     /**
+     * Returns the elements in arr1 that are not in arr2
+     * @param arr1
+     * @param arr2
+     * @returns - Promise<T[]>
+     */
+    function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]>;
+
+    /**
      * Initializes sort functionality on table column headers
      */
     function InitSort(): void;
-    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, InitSort, AuthorRecord };
+    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, ArrayDifference, InitSort, AuthorRecord };
 }

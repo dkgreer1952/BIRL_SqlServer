@@ -81,8 +81,8 @@
                 <tr>
                     <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.authors[0].AuthorId)</span></th>
                     <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.authors[0].AuthorName)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.authors[0].Born)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.authors[0].Died)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.authors[0].Born)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.authors[0].Died)</span></th>
                     <th class="hide-md">@Html.DisplayNameFor(m => m.authors[0].Description)</th>
                     <th><span role="button" data-sort-col="@Model.Cols[5].SortCol" data-sort-dir="@Model.Cols[5].SortDir">@Html.DisplayNameFor(m => m.authors[0].NumBooks)</span></th>
                     <th class="hide-md"><span role="button" data-sort-col="@Model.Cols[6].SortCol" data-sort-dir="@Model.Cols[6].SortDir">@Html.DisplayNameFor(m => m.authors[0].Moddate)</span></th>
@@ -110,7 +110,7 @@
     <partial name="_search_lib" />
 
     <environment include="Development">
-        <script type="module" src="~/js/authors_index.js"></script>
+        <script type="module" src="~/js/authors_index.js"asp-append-version="true"></script>
     </environment>
     <environment exclude="Development">
         <script type="module" src="~/js/authors_index.min.js" asp-append-version="true"></script>

@@ -577,6 +577,7 @@ authorGrp.MapGet("/author/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [From
     }
 });
 
+//Called from authors_index.ts to determine whether an author should be displayed (i.e. is not filtered out) on the Authors page
 authorGrp.MapGet("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int}/{*others}", (int AuthorId, string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
 {
     bool isVisible = false;
@@ -612,6 +613,7 @@ authorGrp.MapGet("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int
     return Results.Ok(isVisible);
 });
 
+//Called from authors_index.ts to get the list of authorids that are visible (i.e. not filtered out) on the Authors page
 authorGrp.MapGet("/allvisibleids/{OwnerId}/{AuthorFilter:int}/{*others}", (string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
 {
     int? MinBooks = null;
@@ -647,7 +649,6 @@ authorGrp.MapGet("/allvisibleids/{OwnerId}/{AuthorFilter:int}/{*others}", (strin
     AuthorIds = [.. AuthorList.Select(a => a.AuthorId)];
     return Results.Ok(AuthorIds);
 });
-
 
 //Called from BooksAndLists report when a book list has been updated
 listGrp.MapGet("/list/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>

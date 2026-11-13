@@ -9,6 +9,7 @@ const
     minBooksEl = getElementById<HTMLInputElement>('MinBooks')!,
     maxBooksEl = getElementById<HTMLInputElement>('MaxBooks')!,
     searchEl = getElementById<HTMLInputElement>('Search')!,
+    searchInEl = getElementById<HTMLInputElement>('SearchIn')!,
     authorFilterEl = getElementById<HTMLSelectElement>('authorFilter')!,
     tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
 
@@ -17,25 +18,6 @@ let lastRowCount: number;
 interface AuthorNumBooks {
     authorId: number;
     numBooks: number;
-}
-
-/**
- * Determines whether this author should be visible on this page
- * @param AuthorId - The author id
- * @param Owner - The data owner
- * @returns - Promise<boolean>
- */
-async function isAuthorVisible(AuthorId: number, Owner: string) {
-    let url = `?handler=IsVisible&AuthorId=${AuthorId}&OwnerId=${Owner}&AuthorFilter=${authorFilterEl.value}`
-    if (minBooksEl.value.length > 0) {
-        url += `&MinBooks=${minBooksEl.value}`;
-    }
-    if (maxBooksEl.value.length > 0) {
-        url += `&MaxBooks=${maxBooksEl.value}`;
-    }
-    url += `&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
-    return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
-        .then((visible) => visible as boolean)
 }
 
 /**
@@ -145,20 +127,49 @@ async function GetDisplayedIds() {
     }
     return ids;
 }
-
 /**
- * Refreshes the author rows in the table based on the current filter parameters
- * @param Owner
+ * Determines whether this author should be visible on this page
+ * Determines whether this author should be visible on this page
+ * @param AuthorId - The author id
+ * @param Owner - The data owner
+ * @returns - Promise<boolean>
  */
-async function RefreshAuthors(Owner: string) {
-    let url = `?handler=AllVisibleIds&OwnerId=${Owner}&AuthorFilter=${authorFilterEl.value}`
+async function isAuthorVisible(AuthorId: number, Owner: string) {
+    let url = `/api/authors/isauthorvisible/${AuthorId}/${Owner}/${authorFilterEl.value}/`;
     if (minBooksEl.value.length > 0) {
         url += `&MinBooks=${minBooksEl.value}`;
     }
     if (maxBooksEl.value.length > 0) {
         url += `&MaxBooks=${maxBooksEl.value}`;
     }
-    url += `&Search=${searchEl.value}&SearchIn=${searchEl.dataset.searchin}`;
+    if (searchEl.value.length > 0) {
+        url += `&Search=${searchEl.value}`;
+    }
+    if (searchInEl.value.length > 0) {
+        url += `&SearchIn=${searchInEl.value}`;
+    }
+    return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
+        .then((visible) => visible as boolean)
+}
+
+/**
+ * Refreshes the author rows in the table based on the current filter parameters
+ * @param Owner
+ */
+async function RefreshAuthors(Owner: string) {
+    let url = `/api/authors/allvisibleids/${Owner}/${authorFilterEl.value}/`;
+    if (minBooksEl.value.length > 0) {
+        url += `&MinBooks=${minBooksEl.value}`;
+    }
+    if (maxBooksEl.value.length > 0) {
+        url += `&MaxBooks=${maxBooksEl.value}`;
+    }
+    if (searchEl.value.length > 0) {
+        url += `&Search=${searchEl.value}`;
+    }
+    if (searchInEl.value.length > 0) {
+        url += `&SearchIn=${searchInEl.value}`
+    }
 
     try {
         const visibleIds = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));

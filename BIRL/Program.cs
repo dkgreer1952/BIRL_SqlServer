@@ -19,8 +19,10 @@ using System.IO.Compression;
 #endif
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging.EventLog;
+using System.Collections.Specialized;
 using System.Globalization;
 using System.Text.Json;
+using System.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -574,6 +576,78 @@ authorGrp.MapGet("/author/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [From
         return Results.Problem($"Author with Id {Id} and OwnerId {OwnerId} not found.", statusCode: 404);
     }
 });
+
+authorGrp.MapGet("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int}/{*others}", (int AuthorId, string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
+{
+    bool isVisible = false;
+    int? MinBooks = null;
+    int? MaxBooks = null;
+    string Search = null;
+    string SearchIn = null;
+
+    if (others != null)
+    {
+        Uri uri = new($"https://example.com?param1=1{others}");
+        NameValueCollection queryParams = HttpUtility.ParseQueryString(uri.Query);
+        MinBooks = int.TryParse(queryParams["MinBooks"], out int minBooks) ? minBooks : null;
+        MaxBooks = int.TryParse(queryParams["MaxBooks"], out int maxBooks) ? maxBooks : null;
+        Search = queryParams["Search"];
+        SearchIn = queryParams["SearchIn"];
+    }
+
+    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, MinBooks, MaxBooks, Search, SearchIn);
+
+    AuthorItem author = qry.AsNoTracking().FirstOrDefault(a => a.AuthorId == AuthorId);
+    if (author != null)
+    {
+        isVisible = (AuthorFilterType)AuthorFilter switch
+        {
+            AuthorFilterType.References => !author.Description.IsEmpty() && Refs.RegexReferences().IsMatch(author.Description),
+            AuthorFilterType.NoDescription => author.Description.IsEmpty(),
+            AuthorFilterType.NoBorn => author.Born.IsEmpty(),
+            _ => true
+        };
+    }
+
+    return Results.Ok(isVisible);
+});
+
+authorGrp.MapGet("/allvisibleids/{OwnerId}/{AuthorFilter:int}/{*others}", (string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
+{
+    int? MinBooks = null;
+    int? MaxBooks = null;
+    string Search = null;
+    string SearchIn = null;
+
+
+    if (others != null)
+    {
+        Uri uri = new($"https://example.com?param1=1{others}");
+        NameValueCollection queryParams = HttpUtility.ParseQueryString(uri.Query);
+        MinBooks = int.TryParse(queryParams["MinBooks"], out int minBooks) ? minBooks : null;
+        MaxBooks = int.TryParse(queryParams["MaxBooks"], out int maxBooks) ? maxBooks : null;
+        Search = queryParams["Search"];
+        SearchIn = queryParams["SearchIn"];
+    }
+
+    int[] AuthorIds = [];
+    List<AuthorItem> AuthorList = [];
+
+    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, MinBooks, MaxBooks, Search, SearchIn);
+    AuthorList = [.. qry.AsNoTracking()];
+
+    AuthorList = (AuthorFilterType)AuthorFilter switch
+    {
+        AuthorFilterType.NoDescription => [.. AuthorList.Where(a => a.Description.IsEmpty())],
+        AuthorFilterType.NoBorn => [.. AuthorList.Where(a => a.Born.IsEmpty())],
+        AuthorFilterType.References => [.. AuthorList.Where(a => !a.Description.IsEmpty() && Refs.RegexReferences().IsMatch(a.Description))],
+        _ => AuthorList
+    };
+
+    AuthorIds = [.. AuthorList.Select(a => a.AuthorId)];
+    return Results.Ok(AuthorIds);
+});
+
 
 //Called from BooksAndLists report when a book list has been updated
 listGrp.MapGet("/list/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>

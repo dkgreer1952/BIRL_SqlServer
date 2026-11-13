@@ -57,6 +57,7 @@
                 <div class="input-group input-group-sm flex-nowrap justify-content-end mx-2">
                     @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                     <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 90%;" /><input type="hidden" />
+                    <input type="hidden" asp-for="SearchIn" />
                     <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
                     <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
                        data-bs-title="Search Examples"

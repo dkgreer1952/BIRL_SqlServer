@@ -1,4 +1,4 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, ArrayDifference, InitSort } from 'globals'
+﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, ArrayDifference, InitSort, jsontype } from 'globals'
 import { WikiName } from 'search_lib';
 
 const
@@ -18,6 +18,18 @@ let lastRowCount: number;
 interface AuthorNumBooks {
     authorId: number;
     numBooks: number;
+}
+class AuthorParams {
+    MinBooks?: number | null;
+    MaxBooks?: number | null;
+    Search?: string | null;
+    SearchIn?: string | null;
+    constructor(minBooks?: number | null, maxBooks?: number | null, search?: string | null, searchIn?: string | null) {
+        this.MinBooks = minBooks;
+        this.MaxBooks = maxBooks;
+        this.Search = search;
+        this.SearchIn = searchIn;
+    }
 }
 
 /**
@@ -136,19 +148,22 @@ async function GetDisplayedIds() {
  */
 async function isAuthorVisible(AuthorId: number, Owner: string) {
     let url = `/api/authors/isauthorvisible/${AuthorId}/${Owner}/${authorFilterEl.value}/`;
-    if (minBooksEl.value.length > 0) {
-        url += `&MinBooks=${minBooksEl.value}`;
+
+    const MinBooks = minBooksEl.value.length > 0 ? parseInt(minBooksEl.value) : null;
+    const MaxBooks = maxBooksEl.value.length > 0 ? parseInt(maxBooksEl.value) : null;
+    const Search = searchEl.value.length > 0 ? searchEl.value : null;
+    const SearchIn = searchInEl.value.length > 0 ? searchInEl.value : null;
+
+    const authorParams = new AuthorParams(MinBooks, MaxBooks, Search, SearchIn);
+
+    return await fetch(url, {
+        method: 'put',
+        headers: {
+            "Content-type": jsontype,
+        },
+        body: JSON.stringify(authorParams)
     }
-    if (maxBooksEl.value.length > 0) {
-        url += `&MaxBooks=${maxBooksEl.value}`;
-    }
-    if (searchEl.value.length > 0) {
-        url += `&Search=${searchEl.value}`;
-    }
-    if (searchInEl.value.length > 0) {
-        url += `&SearchIn=${searchInEl.value}`;
-    }
-    return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url))
+    ).then((response) => response.ok ? response.json() : rejectPromise(response, url))
         .then((visible) => visible as boolean)
 }
 
@@ -158,21 +173,22 @@ async function isAuthorVisible(AuthorId: number, Owner: string) {
  */
 async function RefreshAuthors(Owner: string) {
     let url = `/api/authors/allvisibleids/${Owner}/${authorFilterEl.value}/`;
-    if (minBooksEl.value.length > 0) {
-        url += `&MinBooks=${minBooksEl.value}`;
-    }
-    if (maxBooksEl.value.length > 0) {
-        url += `&MaxBooks=${maxBooksEl.value}`;
-    }
-    if (searchEl.value.length > 0) {
-        url += `&Search=${searchEl.value}`;
-    }
-    if (searchInEl.value.length > 0) {
-        url += `&SearchIn=${searchInEl.value}`
-    }
+
+    const MinBooks = minBooksEl.value.length > 0 ? parseInt(minBooksEl.value) : null;
+    const MaxBooks = maxBooksEl.value.length > 0 ? parseInt(maxBooksEl.value) : null;
+    const Search = searchEl.value.length > 0 ? searchEl.value : null;
+    const SearchIn = searchInEl.value.length > 0 ? searchInEl.value : null;
+
+    const authorParams = new AuthorParams(MinBooks, MaxBooks, Search, SearchIn);
 
     try {
-        const visibleIds = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+        const visibleIds = await fetch(url, {
+            method: 'put',
+            headers: {
+                "Content-type": jsontype,
+            },
+            body: JSON.stringify(authorParams)
+        }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
         const displayedIds = await GetDisplayedIds();
         const idsToAdd = await ArrayDifference(visibleIds, displayedIds);
         const idsToRemove = await ArrayDifference(displayedIds, visibleIds);

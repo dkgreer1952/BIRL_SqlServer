@@ -17,6 +17,7 @@ public enum AuthorFilterType
     [Display(Name = "No Born")]
     NoBorn
 }
+public record AuthorParams(int? MinBooks, int? MaxBooks, string Search, string SearchIn);
 
 public class AuthorItem : Author
 {

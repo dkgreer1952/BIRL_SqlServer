@@ -578,25 +578,11 @@ authorGrp.MapGet("/author/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [From
 });
 
 //Called from authors_index.ts to determine whether an author should be displayed (i.e. is not filtered out) on the Authors page
-authorGrp.MapGet("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int}/{*others}", (int AuthorId, string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
+authorGrp.MapPut("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int}", (int AuthorId, string OwnerId, int AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] BIRLContext context) =>
 {
     bool isVisible = false;
-    int? MinBooks = null;
-    int? MaxBooks = null;
-    string Search = null;
-    string SearchIn = null;
 
-    if (others != null)
-    {
-        Uri uri = new($"https://example.com?param1=1{others}");
-        NameValueCollection queryParams = HttpUtility.ParseQueryString(uri.Query);
-        MinBooks = int.TryParse(queryParams["MinBooks"], out int minBooks) ? minBooks : null;
-        MaxBooks = int.TryParse(queryParams["MaxBooks"], out int maxBooks) ? maxBooks : null;
-        Search = queryParams["Search"];
-        SearchIn = queryParams["SearchIn"];
-    }
-
-    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, MinBooks, MaxBooks, Search, SearchIn);
+    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, authorParams.MinBooks, authorParams.MaxBooks, authorParams.Search, authorParams.SearchIn);
 
     AuthorItem author = qry.AsNoTracking().FirstOrDefault(a => a.AuthorId == AuthorId);
     if (author != null)
@@ -614,28 +600,12 @@ authorGrp.MapGet("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int
 });
 
 //Called from authors_index.ts to get the list of authorids that are visible (i.e. not filtered out) on the Authors page
-authorGrp.MapGet("/allvisibleids/{OwnerId}/{AuthorFilter:int}/{*others}", (string OwnerId, int AuthorFilter, string others, [FromServices] BIRLContext context) =>
+authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId, int AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] BIRLContext context) =>
 {
-    int? MinBooks = null;
-    int? MaxBooks = null;
-    string Search = null;
-    string SearchIn = null;
-
-
-    if (others != null)
-    {
-        Uri uri = new($"https://example.com?param1=1{others}");
-        NameValueCollection queryParams = HttpUtility.ParseQueryString(uri.Query);
-        MinBooks = int.TryParse(queryParams["MinBooks"], out int minBooks) ? minBooks : null;
-        MaxBooks = int.TryParse(queryParams["MaxBooks"], out int maxBooks) ? maxBooks : null;
-        Search = queryParams["Search"];
-        SearchIn = queryParams["SearchIn"];
-    }
-
     int[] AuthorIds = [];
     List<AuthorItem> AuthorList = [];
 
-    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, MinBooks, MaxBooks, Search, SearchIn);
+    IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, authorParams.MinBooks, authorParams.MaxBooks, authorParams.Search, authorParams.SearchIn);
     AuthorList = [.. qry.AsNoTracking()];
 
     AuthorList = (AuthorFilterType)AuthorFilter switch

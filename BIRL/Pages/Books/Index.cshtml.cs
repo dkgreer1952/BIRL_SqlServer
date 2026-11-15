@@ -823,7 +823,7 @@ public partial class BooksModel : BasePageModel
                             Books.SearchIn.FirstPublished => $"\n\tcharindex(@search_{i}, firstpublished) > 0 ",
                             Books.SearchIn.Acquired => $"\n\tcharindex(@search_{i}, acquired) > 0 ",
                             Books.SearchIn.Comments => $"\n\tcharindex(@search_{i}, comments) > 0 ",
-                            Books.SearchIn.Description => $"bookid in (select b.bookid from books b\r\nwhere b.ownerid = BIRL_TITLESANDAUTHORS.OwnerId\r\nand (LOWER(CAST(b.Description AS nvarchar(max))) like CONCAT('%', LOWER(@search_{i}), '%')))",
+                            Books.SearchIn.Description => $"bookid in (select b.bookid from books b\r\nwhere b.ownerid = BIRL_TITLESANDAUTHORS.OwnerId\r\nand CHARINDEX(@search_{i}, b.Description) > 0)",
                             _ => throw new ArgumentException("Invalid search column")
                         };
 

@@ -75,28 +75,31 @@ public partial class BIRLContext : DbContext
             entity.HasIndex(e => new { e.AuthorName }, "IX_AuthorNameDesc").IsDescending();
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
+            entity.Property(e => e.Aka).HasMaxLength(255);
             entity.Property(e => e.AuthorName)
                 .IsRequired()
                 .HasMaxLength(255);
             entity.Property(e => e.Born)
                 .HasMaxLength(25)
                 .IsUnicode(false);
+            entity.Property(e => e.ChangeCheck)
+                .IsRequired()
+                .IsRowVersion()
+                .IsConcurrencyToken();
             entity.Property(e => e.CreateDate)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_Authors_CreateDate")
                 .HasColumnType("datetime");
-            entity.Property(e => e.Description).HasColumnType("ntext");
             entity.Property(e => e.Died)
                 .HasMaxLength(25)
                 .IsUnicode(false);
             entity.Property(e => e.Moddate)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("(getdate())", "DF_Authors_Moddate")
                 .HasColumnType("datetime");
-            entity.Property(e => e.Aka)
-            .HasMaxLength(255);
             entity.Property(e => e.Role)
-            .HasMaxLength(20)
-            .IsUnicode(false);
+                .HasMaxLength(20)
+                .IsUnicode(false);
         });
+
 
         modelBuilder.Entity<BirlTitlesAndAuthor>(entity =>
         {
@@ -171,7 +174,6 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.CreateDate)
                 .HasDefaultValueSql("(getdate())", "DF_Books_CreateDate")
                 .HasColumnType("datetime");
-            entity.Property(e => e.Description).HasColumnType("ntext");
             entity.Property(e => e.Edition)
                 .HasMaxLength(20)
                 .IsUnicode(false);

@@ -14,6 +14,7 @@ const
     tbody = getElementById<HTMLTableElement>('tblAuthors')!.tBodies[0];
 
 let lastRowCount: number;
+let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
 
 interface AuthorNumBooks {
     authorId: number;
@@ -47,11 +48,10 @@ async function getRowHTML(AuthorId: number, Owner: string) {
 function Initialize() {
     ActivatePopovers();
 
-    window.addEventListener('focus', () => {
-        setTimeout(() => {
-            searchEl.focus();
-        }, 100)
+    window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus() }, 100) });
 
+    document.querySelectorAll<HTMLElement>('input').forEach(el => {
+        el.addEventListener('focus', () => { lastFocused = el });
     });
 
     authorFilterEl.onchange = () => {

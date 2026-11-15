@@ -237,7 +237,7 @@ public partial class AuthorsModel : BasePageModel
             else
             {
                 string nameSearch = Search.Trim();
-                result = qryAuthors.Where(a => a.AuthorName.ToLower().Contains(nameSearch.ToLower()) || a.Aka.ToLower().Contains(nameSearch.ToLower()) || a.Role.ToLower().Contains(nameSearch.ToLower()));
+                result = qryAuthors.Where(a => a.AuthorName.Contains(nameSearch) || a.Aka.Contains(nameSearch) || a.Role.Contains(nameSearch));
             }
 
             return result;
@@ -248,7 +248,7 @@ public partial class AuthorsModel : BasePageModel
             return Search.IsEmpty() ?
                 qryAuthors.Where(a => string.IsNullOrEmpty(a.Description))
                 :
-                qryAuthors.Where(a => a.Description.ToLower().Contains(Search.ToLower()));
+                qryAuthors.Where(a => a.Description.Contains(Search));
         }
 
         IQueryable<AuthorItem> qryModDate()

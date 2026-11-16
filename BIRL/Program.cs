@@ -23,6 +23,7 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Text.Json;
 using System.Web;
+using static System.Net.WebRequestMethods;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -738,48 +739,6 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
     return Results.Ok(Qtys);
 });
 
-//Called from booksbylistandrank.ts
-listGrp.MapGet("updatelistqtys/{OwnerId}/{ListId:min(1)?}", (string OwnerId, int? ListId, [FromServices] BIRLContext context) =>
-{
-    IQueryable<BooksByListAndRankModelItem> qry = from lists in context.Lists.Select(l => new { l.ListId, l.OwnerId })
-                                                  join listLinks in context.BooksListsLinks
-                                                  on new { lists.OwnerId, lists.ListId } equals new { listLinks.OwnerId, listLinks.ListId } into linksGrp
-                                                  from link in linksGrp.DefaultIfEmpty()
-                                                  select new { lists, link } into listGrp
-                                                  group listGrp by new { listGrp.lists.ListId, listGrp.link.Rank, listGrp.lists.OwnerId } into grp
-                                                  select new
-                                                  {
-                                                      grp.Key.ListId,
-                                                      grp.Key.Rank,
-                                                      NumBooks = grp.Count(g => g.link != null),
-                                                      grp.Key.OwnerId
-                                                  } into grp2
-                                                  join lists in context.Lists.Include(l => l.ListsQtys) on new { grp2.ListId, grp2.OwnerId } equals new { lists.ListId, lists.OwnerId } into grp3
-                                                  from theJoin in grp3
-                                                  where theJoin.OwnerId.Equals(OwnerId)
-                                                  orderby theJoin.ListName, (grp2.Rank == null) descending, grp2.Rank
-                                                  select new BooksByListAndRankModelItem
-                                                  {
-                                                      listName = theJoin.ListName,
-                                                      listId = theJoin.ListId,
-                                                      listDescription = theJoin.Description,
-                                                      rank = grp2.Rank,
-                                                      numBooks = grp2.NumBooks,
-                                                      qty = theJoin.ListsQtys.FirstOrDefault(q => q.Rank == grp2.Rank).Qty,
-                                                      ownerId = grp2.OwnerId
-                                                  };
-
-    if (ListId.HasValue)
-    {
-        qry = qry.Where(l => l.listId == ListId);
-    }
-
-    BooksByListAndRankModelItem[] results = qry.AsNoTracking().ToArray();
-
-    return Results.Ok(results);
-
-});
-
 //Called from Books/Index.cshtml to get name of genre
 genreGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
 {
@@ -864,11 +823,12 @@ apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (strin
     }
     catch (Exception ex)
     {
-        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException.Message}");
+        return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException?.Message}");
     }
 
     return Results.NoContent();
 });
+
 //Called from filters.ts to save a filter
 configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:int}", (string OwnerId, int GroupId, int FilterId, int NewGroup, [FromBody] FilterUpdate filterUpdate, [FromServices] BIRLContext context) =>
 {
@@ -894,14 +854,9 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
             {
                 //Perform a delete and insert to move the filter to a new group
                 context.Filters.Remove(filter);
-
-                var theFilters = context.Filters.Where(f => f.OwnerId == OwnerId && f.GroupId == NewGroup);
-                var newId = theFilters.Any() ? theFilters.Max(f => f.FilterId) + 1 : 1;
-
                 // Create new filter
                 filter = new Filters
                 {
-                    FilterId = newId,
                     OwnerId = OwnerId,
                     GroupId = NewGroup,
                     SortOrder = filterUpdate.Order,
@@ -918,19 +873,15 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
                 filter.SortOrder = filterUpdate.Order;
                 filter.Description = filterUpdate.Description;
                 filter.Query = filterUpdate.Query;
-                filter.ModDate = DateTime.Now;
 
                 context.SaveChanges();
             }
         }
         else
         {
-            var theFilters = context.Filters.Where(f => f.OwnerId == OwnerId && f.GroupId == GroupId);
-            var newId = theFilters.Any() ? theFilters.Max(f => f.FilterId) + 1 : 1;
             // Create new filter
             filter = new Filters
             {
-                FilterId = newId,
                 OwnerId = OwnerId,
                 GroupId = GroupId,
                 SortOrder = filterUpdate.Order,
@@ -994,13 +945,11 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
             if (GroupId == 1)
             {
                 group.GroupName = groupUpdate.GroupName;
-                group.ModDate = DateTime.Now;
             }
             else if (groupUpdate.Order > 1 && !groupUpdate.GroupName.IsEmpty())
             {
                 group.SortOrder = groupUpdate.Order;
                 group.GroupName = groupUpdate.GroupName;
-                group.ModDate = DateTime.Now;
             }
             else
             {
@@ -1011,13 +960,9 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
         }
         else if (groupUpdate.Order > 1 && !groupUpdate.GroupName.IsEmpty())
         {
-            var theGroups = context.FilterGroups.Where(g => g.OwnerId == OwnerId);
-            var newGroupId = theGroups.Any() ? theGroups.Max(g => g.GroupId) + 1 : 1;
             // Create new group
-
             group = new FilterGroups
             {
-                GroupId = newGroupId,
                 OwnerId = OwnerId,
                 SortOrder = groupUpdate.Order,
                 GroupName = groupUpdate.GroupName

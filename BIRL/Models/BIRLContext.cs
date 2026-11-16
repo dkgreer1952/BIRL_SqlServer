@@ -92,6 +92,7 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.Died)
                 .HasMaxLength(25)
                 .IsUnicode(false);
+            entity.Property(e => e.Description).HasColumnType("nvarchar(max)");
             entity.Property(e => e.Moddate)
                 .HasDefaultValueSql("(getdate())", "DF_Authors_Moddate")
                 .HasColumnType("datetime");
@@ -109,7 +110,7 @@ public partial class BIRLContext : DbContext
             entity.Property(e => e.AuthorName).HasMaxLength(4000);
             entity.Property(e => e.Comments).HasMaxLength(1000);
             entity.Property(e => e.CreateDate).HasColumnType("datetime");
-            entity.Property(e => e.Description).HasColumnType("ntext");
+            entity.Property(e => e.Description).HasColumnType("nvarchar(max)");
             entity.Property(e => e.Edition)
                 .HasMaxLength(20)
                 .IsUnicode(false);
@@ -171,6 +172,8 @@ public partial class BIRLContext : DbContext
                 .IsRowVersion()
                 .IsConcurrencyToken();
             entity.Property(e => e.Comments).HasMaxLength(1000);
+            entity.Property(e => e.Description)
+                .HasColumnType("nvarchar(max)");
             entity.Property(e => e.CreateDate)
                 .HasDefaultValueSql("(getdate())", "DF_Books_CreateDate")
                 .HasColumnType("datetime");

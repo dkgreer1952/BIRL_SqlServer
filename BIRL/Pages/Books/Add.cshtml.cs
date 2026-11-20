@@ -26,8 +26,8 @@ public class AddModel : BaseBooksPageModel
     public async Task<IActionResult> OnPostSaveAsync()
     {
         Book.OwnerId = ConfigOwner;
-        var theBooks = _context.Books.Where(o => o.OwnerId.Equals(Book.OwnerId));
-        Book.BookId = theBooks.Any() ? theBooks.Max(b => b.BookId) + 1 : 1;  //Next sequential id for owner
+        var BookIds = _context.Books.AsNoTracking().Where(o => o.OwnerId.Equals(Book.OwnerId)).Select(o => o.BookId).ToList();
+        Book.BookId = BookIds.Count != 0 ? BookIds.Max() + 1 : 1;  //Next sequential id for owner
 
         RebuildAssignments();
 

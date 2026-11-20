@@ -22,8 +22,8 @@ public class AddModel : BaseAuthorsPageModel
 
         Author.AuthorName = Author.AuthorName.CleanQuotes();
 
-        var theAuthors = _context.Authors.Where(a => a.OwnerId.Equals(Author.OwnerId));
-        Author.AuthorId = theAuthors.Any() ? theAuthors.Max(a => a.AuthorId) + 1 : 1;
+        var AuthorIds = _context.Authors.AsNoTracking().Where(a => a.OwnerId.Equals(Author.OwnerId)).Select(a => a.AuthorId).ToList();
+        Author.AuthorId = AuthorIds.Count != 0 ? AuthorIds.Max() + 1 : 1;
 
         try
         {

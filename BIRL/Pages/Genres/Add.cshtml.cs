@@ -23,9 +23,9 @@ public class AddModel : BasePageModel
             return Page();
         }
 
-        var theGenres = _context.Genres.Where(g => g.OwnerId.Equals(genre.OwnerId));
+        var GenreIds = _context.Genres.AsNoTracking().Where(g => g.OwnerId.Equals(genre.OwnerId)).Select(g => g.GenreId).ToList();
 
-        genre.GenreId = theGenres.Any() ? theGenres.Max(g => g.GenreId) + 1 : 1;
+        genre.GenreId = GenreIds.Count != 0 ? GenreIds.Max() + 1 : 1;
 
         try
         {

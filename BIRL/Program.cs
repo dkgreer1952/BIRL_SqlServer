@@ -846,8 +846,11 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
 
     try
     {
+        var FilterIds = context.Filters.AsNoTracking().Where(f => f.OwnerId == OwnerId).Select(f => f.FilterId).ToList();
+        int newId = FilterIds.Count != 0 ? FilterIds.Max() + 1 : 1;
+
         // Implementation for saving filter
-        filter = context.Filters.FirstOrDefault(f => f.OwnerId == OwnerId && f.GroupId == GroupId && f.FilterId == FilterId);
+        filter = context.Filters.Where(f => f.OwnerId == OwnerId).FirstOrDefault(f => f.GroupId == GroupId && f.FilterId == FilterId);
         if (filter != null)
         {
             if (NewGroup > 0)
@@ -858,6 +861,7 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
                 filter = new Filters
                 {
                     OwnerId = OwnerId,
+                    FilterId = newId,
                     GroupId = NewGroup,
                     SortOrder = filterUpdate.Order,
                     Description = filterUpdate.Description,
@@ -884,6 +888,7 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
             filter = new Filters
             {
                 OwnerId = OwnerId,
+                FilterId = newId,
                 GroupId = GroupId,
                 SortOrder = filterUpdate.Order,
                 Description = filterUpdate.Description,
@@ -936,9 +941,12 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
         return Results.Problem("OwnerId is missing", statusCode: 400);
     }
 
+    var GroupIds = context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == OwnerId).Select(g => g.GroupId).ToList();
+    int newGroupId = GroupIds.Count != 0 ? GroupIds.Max() + 1 : 1;
+
     try
     {
-        var group = context.FilterGroups.FirstOrDefault(g => g.OwnerId == OwnerId && g.GroupId == GroupId);
+        var group = context.FilterGroups.Where(g => g.OwnerId == OwnerId).FirstOrDefault(g => g.GroupId == GroupId);
         if (group != null)
         {
             // Update existing group
@@ -967,6 +975,7 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
             group = new FilterGroups
             {
                 OwnerId = OwnerId,
+                GroupId = newGroupId,
                 SortOrder = groupUpdate.Order,
                 GroupName = groupUpdate.GroupName
             };

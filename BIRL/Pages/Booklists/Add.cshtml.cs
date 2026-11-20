@@ -43,9 +43,9 @@ public class AddModel : BooklistBasePageModel
             return Page();
         }
 
-        var theLists = _context.Lists.Where(l => l.OwnerId.Equals(booklist.OwnerId));
+        var ListIds = _context.Lists.AsNoTracking().Where(l => l.OwnerId.Equals(booklist.OwnerId)).Select(l => l.ListId).ToList();
 
-        booklist.ListId = theLists.Any() ? theLists.Max(l => l.ListId) + 1 : 1;
+        booklist.ListId = ListIds.Count != 0 ? ListIds.Max() + 1 : 1;
 
         booklist.YearRanks = chkYearRanks ? "X" : null;
 

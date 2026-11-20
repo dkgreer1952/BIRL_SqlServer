@@ -873,6 +873,7 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
                 filter.SortOrder = filterUpdate.Order;
                 filter.Description = filterUpdate.Description;
                 filter.Query = filterUpdate.Query;
+                filter.ModDate = DateTime.Now;
 
                 context.SaveChanges();
             }
@@ -945,11 +946,13 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
             if (GroupId == 1)
             {
                 group.GroupName = groupUpdate.GroupName;
+                group.ModDate = DateTime.Now;
             }
             else if (groupUpdate.Order > 1 && !groupUpdate.GroupName.IsEmpty())
             {
                 group.SortOrder = groupUpdate.Order;
                 group.GroupName = groupUpdate.GroupName;
+                group.ModDate = DateTime.Now;
             }
             else
             {

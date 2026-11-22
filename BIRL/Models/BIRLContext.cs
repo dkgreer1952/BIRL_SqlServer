@@ -329,6 +329,7 @@ public partial class BIRLContext : DbContext
                 .HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Query)
                 .IsRequired()
+                .HasMaxLength(2048)
                 .IsUnicode(false);
 
             entity.HasOne(d => d.FilterGroups).WithMany(p => p.Filters)

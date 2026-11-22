@@ -853,7 +853,7 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
         filter = context.Filters.Where(f => f.OwnerId == OwnerId).FirstOrDefault(f => f.GroupId == GroupId && f.FilterId == FilterId);
         if (filter != null)
         {
-            if (NewGroup > 0)
+            if (NewGroup != GroupId)
             {
                 //Perform a delete and insert to move the filter to a new group
                 context.Filters.Remove(filter);

@@ -307,6 +307,9 @@ else {
     Initialize()
 }
 
+/**
+ * Expands all accordion groups
+ */
 async function ExpandAll() {
     // Select all accordion collapse elements within the accordion
     const collapses = document.querySelectorAll<HTMLElement>(".accordion-collapse");
@@ -317,6 +320,9 @@ async function ExpandAll() {
     }
 }
 
+/**
+ * Collapses all accordion groups
+ */
 async function CollapseAll() {
     // Select all accordion collapse elements within the accordion
     const collapses = document.querySelectorAll<HTMLElement>(".accordion-collapse");
@@ -327,6 +333,9 @@ async function CollapseAll() {
     }
 }
 
+/**
+ * Populates the groups select element in the modal with options from the server.
+ */
 async function populateGroupsSelect() {
     const url = `/api/config/getgroups/${dataOwner}`;
 
@@ -347,6 +356,17 @@ async function populateGroupsSelect() {
     });
 }
 
+/**
+ * Saves a filter.
+ * 
+ * @param groupId
+ * @param filterId
+ * @param order
+ * @param description
+ * @param query
+ * @param newGroup
+ * @returns
+ */
 async function saveFilter(groupId: number, filterId: number, order: number, description: string, query: string, newGroup: number) {
     //Call server code to save filter.
 
@@ -372,6 +392,13 @@ async function saveFilter(groupId: number, filterId: number, order: number, desc
     });
 }
 
+/**
+ * Deletes a filter.
+ * 
+ * @param groupId
+ * @param filterId
+ * @returns
+ */
 async function deleteFilter(groupId: number, filterId: number) {
     //Call server code to delete filter.
     const url = `/api/config/deletefilter/${dataOwner}/${groupId}/${filterId}`
@@ -382,6 +409,14 @@ async function deleteFilter(groupId: number, filterId: number) {
     });
 }
 
+/**
+ * Saves a filter group.
+ * 
+ * @param groupId
+ * @param name
+ * @param order
+ * @returns
+ */
 async function saveFilterGroup(groupId: number, name: string, order: number) {
     //Call server code to save filter group.
 
@@ -400,6 +435,12 @@ async function saveFilterGroup(groupId: number, name: string, order: number) {
     });
 }
 
+/**
+ * Redraws the filters for a specific group.
+ * 
+ * @param groupId
+ * @returns
+ */
 async function redrawGroupFilters(groupId: number) {
     //Get the parent div for this group
 
@@ -424,15 +465,17 @@ async function redrawGroupFilters(groupId: number) {
     }
 }
 
-/*
-*   If the Books page is currently using a filter, this page may not change the group
-*   to which the filter is assigned, nor may the filter be deleted.  
-*   Additionally, the filter's parent group may not be deleted.
-*   Doing so would "orphan" the Books page filter, however, the filter description and/or query
-*   may be edited while the Books page is using it. The Books page will be reloaded
-*   using the updated query.
-*/
-function setCurrentBookFilter() {
+/**
+ * Sets the current Books filter, if any, from the database
+ * @remarks
+ * If the Books page is currently using a filter, this page may not change the group
+ * to which the filter is assigned, nor may the filter be deleted.  
+ * Additionally, the filter's parent group may not be deleted.
+ * Doing so would "orphan" the Books page filter, however, the filter description and/or query
+ * may be edited while the Books page is using it. The Books page will be reloaded
+ * using the updated query.
+ */
+async function setCurrentBookFilter() {
 
     //Get the current Books filter, if any, from the database
     const url = `/api/getfilter/${dataOwner}`;

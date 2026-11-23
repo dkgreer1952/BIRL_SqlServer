@@ -48,6 +48,11 @@
             border: solid 3px var(--bs-focus-ring-color);
         }
 
+        /* Allow browser to search text inside collapsed elements */
+        [hidden="until-found"].collapse:not(.show) {
+            display: block !important;
+        }
+
     </style>
 }
 <div class="d-none">
@@ -61,15 +66,21 @@
 <div>
     <div class="fixed-headers">
         <partial name="_BasePagePartial" />
-        <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent float-end"><i class="fa-solid fa-question-circle fa-2x"></i></a>
-        <div class="float-start">
-            <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Close</button>
-            <button type="button" id="addgroup" class="btn btn-sm btn-outline-primary rounded my-1" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <button type="button" tabindex="6" class="btn btn-primary btn-sm btn-cancel rounded">Close</button>
+                <button type="button" id="addgroup" class="btn btn-sm btn-outline-primary rounded ms-2 my-1" title="Add Group"><i class="fa-solid fa-layer-group"></i></button>
+                <div class='form-check form-check-inline ms-3'>
+                    <input class="form-check-input" type="checkbox" id="chkExpandAll" />
+                    <label class="form-check-label ms-1" for="chkExpandAll">Expand All</label>
+                </div>
+            </div>
+            @if (User.IsInRole(Constants.AdministratorsRole))
+            {
+                <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
+            }
+            <a asp-page="./Help/FilterHelp" target="FilterHelp" style="cursor:help;" title="Filter help" class="btn-link border-0  bg-transparent"><i class="fa-solid fa-question-circle fa-2x"></i></a>
         </div>
-        @if (User.IsInRole(Constants.AdministratorsRole))
-        {
-            <h4 class="text-center hide-sm">Filters for @Model.ConfigOwner</h4>
-        }
     </div>
     <div style="top:2rem; position:relative; margin:10px;" data-show-filter-group="@Model.chkShowFilterGroup" data-cookie-name="@Model._cookieDataOwner">
         @{

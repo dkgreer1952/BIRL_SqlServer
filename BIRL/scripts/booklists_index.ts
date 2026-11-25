@@ -190,12 +190,12 @@ async function UpdateNumBooks(owner: string) {
 
     try {
         const listRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as ListNumBooks[];
-        for await (const listRec of listRecs) {
+        listRecs.forEach((listRec) => {
             row = getElementById<HTMLTableRowElement>(`ListID${listRec.listId}`);
             if (row != null) {
                 row.querySelector("a.numbooks")!.textContent = listRec.numBooks.toString();
             }
-        }
+        });
     }
     catch (error) {
         console.error(error);

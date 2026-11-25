@@ -130,11 +130,11 @@ else {
 
 /**
  * Gets the author ids of the rows currently displayed in the table
- * @returns - Promise<number[]>
+ * @returns - number[]
  */
-async function GetDisplayedIds() {
+function GetDisplayedIds() {
     const ids: number[] = [];
-    for await (const row of tbody.rows) {
+    for (const row of tbody.rows) {
         ids.push(parseInt(row.dataset.authorId || '0'));
     }
     return ids;
@@ -189,22 +189,22 @@ async function RefreshAuthors(Owner: string) {
             },
             body: JSON.stringify(authorParams)
         }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
-        const displayedIds = await GetDisplayedIds();
+        const displayedIds = GetDisplayedIds();
         const idsToAdd = await ArrayDifference(visibleIds, displayedIds);
         const idsToRemove = await ArrayDifference(displayedIds, visibleIds);
 
-        for await (const id of idsToAdd) {
+        idsToAdd.forEach(async (id) => {
             const newRow = document.createElement('tr') as HTMLTableRowElement;
             newRow.dataset.authorId = id.toString();
             const html = await getRowHTML(id, Owner);
             newRow.innerHTML = html;
             tbody.prepend(newRow);
-        }
+        });
 
-        for await (const id of idsToRemove) {
+        idsToRemove.forEach((id) => {
             const row = document.querySelector<HTMLTableRowElement>(`tr[data-author-id="${id}"]`);
             row?.remove();
-        }
+        });
     }
     catch (error) {
         console.error(error);
@@ -228,7 +228,7 @@ async function UpdateNumBooks(owner: string) {
 
     try {
         const authorRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorNumBooks[];
-        for await (const row of tbody.rows) {
+        for (const row of tbody.rows) {
             authorId = parseInt(row.dataset.authorId || '0');
             numBooks = authorRecs.find((rec) => rec.authorId === authorId)?.numBooks || 0;
             row.querySelector("a.numbooks")!.textContent = numBooks.toString();

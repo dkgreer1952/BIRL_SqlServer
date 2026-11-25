@@ -325,11 +325,11 @@ function search(searchIn?: string) {
  * the specified author, and removing the author from each book's row.
  * @param id - The deleted author id
  */
-async function DeleteAuthor(id: number) {
+function DeleteAuthor(id: number) {
     let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
-    for await (const author of authors) {
+    authors.forEach((author) => {
         author.remove();
-    }
+    });
 }
 
 /**
@@ -343,10 +343,10 @@ async function UpdateAuthor(id: number, owner: string) {
     try {
         const authorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorRecord;
         const authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
-        for await (const author of authors) {
+        authors.forEach((author) => {
             author.dataset.authorName = authorRecord.name;
             author.textContent = authorRecord.nameAndRole;
-        }
+        });
     }
     catch (error) {
         console.error(error)
@@ -359,11 +359,11 @@ async function UpdateAuthor(id: number, owner: string) {
  * the specified genre, and removing the genre from each book's row.
  * @param id - The genre id
  */
-async function DeleteGenre(id: number) {
+function DeleteGenre(id: number) {
     const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
-    for await (const genre of genres) {
+    genres.forEach((genre) => {
         genre.remove();
-    }
+    });
 }
 
 /**
@@ -377,9 +377,9 @@ async function UpdateGenre(id: number, owner: string) {
     try {
         const name = await fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url));
         const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
-        for await (const genre of genres) {
+        genres.forEach((genre) => {
             genre.textContent = name;
-        }
+        });
     }
     catch (error) {
         console.error(error)

@@ -184,12 +184,12 @@ async function UpdateNumBooks(owner: string) {
 
     try {
         const genreRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as GenreNumBooks[];
-        for await (const genreRec of genreRecs) {
+        genreRecs.forEach((genreRec) => {
             row = getElementById<HTMLTableRowElement>(`GenreId${genreRec.genreId}`);
             if (row != null) {
                 row.querySelector("a.numbooks")!.textContent = genreRec.numBooks.toString();
             }
-        }
+        });
     }
     catch (error) {
         console.error(error);

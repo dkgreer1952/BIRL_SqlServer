@@ -36,7 +36,7 @@ interface FilterGroup {
     ownerId: string,
     sortOrder: number,
 }
-async function Initialize() {
+function Initialize() {
     setCurrentBookFilter();
 
     bcDataChanged.onmessage = (messageEvent) => {
@@ -57,15 +57,15 @@ async function Initialize() {
 
     const collapses = document.querySelectorAll<HTMLElement>(".accordion-collapse");
 
-    for await (const collapseEl of collapses) {
+    collapses.forEach((collapseEl) => {
         // 1. Apply hidden="until-found" to initially closed panels
         if (!collapseEl.classList.contains("show")) {
             collapseEl.setAttribute("hidden", "until-found");
         }
 
         // 2. Open the Bootstrap accordion when Ctrl+F finds a match inside
-        collapseEl.addEventListener("beforematch", async () => {
-            await GetCollapse(collapseEl).show();
+        collapseEl.addEventListener("beforematch", () => {
+            GetCollapse(collapseEl).show();
         });
 
         // 3. Remove the attribute when opened manually or via search
@@ -77,7 +77,7 @@ async function Initialize() {
         collapseEl.addEventListener("hidden.bs.collapse", () => {
             collapseEl.setAttribute("hidden", "until-found");
         });
-    };
+    });
 
     bcConfigChanged.onmessage = (messageEvent) => {
         const configMsg = messageEvent.data as ConfigMessage;
@@ -310,27 +310,27 @@ else {
 /**
  * Expands all accordion groups
  */
-async function ExpandAll() {
+function ExpandAll() {
     // Select all accordion collapse elements within the accordion
     const collapses = document.querySelectorAll<HTMLElement>(".accordion-collapse");
 
     // Show all of them
-    for await (const collapse of collapses) {
-        await GetCollapse(collapse).show();
-    }
+    collapses.forEach((collapse) => {
+        GetCollapse(collapse).show();
+    });
 }
 
 /**
  * Collapses all accordion groups
  */
-async function CollapseAll() {
+function CollapseAll() {
     // Select all accordion collapse elements within the accordion
     const collapses = document.querySelectorAll<HTMLElement>(".accordion-collapse");
 
     // Hide all of them
-    for await (const collapse of collapses) {
-        await GetCollapse(collapse).hide();
-    }
+    collapses.forEach((collapse) => {
+        GetCollapse(collapse).hide();
+    });
 }
 
 /**

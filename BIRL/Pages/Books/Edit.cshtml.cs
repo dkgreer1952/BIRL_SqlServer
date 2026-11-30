@@ -98,6 +98,7 @@ public class EditModel : BaseBooksPageModel
         {
             BookCover.bookCoverBase64 = Convert.ToBase64String(Book.BookCover);
             BookCover.bookLink = Book.PreviewUrl;
+            BookCover.Size = Book.BookCover.Length;
         }
 
         return Page();

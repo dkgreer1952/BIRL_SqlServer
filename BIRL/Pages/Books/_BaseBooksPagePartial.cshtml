@@ -46,7 +46,6 @@
                     <div id="bookcoverPlaceholder">
                         <partial name="_BookCoverPartial" model="@Model.BookCover" />
                     </div>
-                    <div class="text-center" role="button" id="editbookcover" title="Edit book cover"><i class="fa-regular fa-pen-to-square fa-2x" style="color: var(--bs-primary)"></i></div>
                 </div>
                 <div class="d-flex align-items-center justify-content-start">
                     @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

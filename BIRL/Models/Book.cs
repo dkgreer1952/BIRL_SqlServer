@@ -55,6 +55,7 @@ public partial class Book
     public byte[] ChangeCheck { get; set; }
 
     public byte[] BookCover { get; set; }
+    public long? BookCoverSize { get; set; }
 
     public virtual ICollection<BooksAuthorsLink> BooksAuthorsLinks { get; set; }
     public virtual ICollection<BooksGenreLink> BooksGenreLinks { get; set; }

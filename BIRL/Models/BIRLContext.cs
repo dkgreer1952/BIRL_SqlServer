@@ -167,6 +167,7 @@ public partial class BIRLContext : DbContext
 
             entity.Property(e => e.OwnerId).HasMaxLength(256);
             entity.Property(e => e.Acquired).HasColumnType("datetime");
+            entity.Property(e => e.BookCoverSize).HasComputedColumnSql("(datalength([BookCover]))", false);
             entity.Property(e => e.ChangeCheck)
                 .IsRequired()
                 .IsRowVersion()

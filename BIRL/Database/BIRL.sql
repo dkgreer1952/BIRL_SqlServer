@@ -66,7 +66,6 @@ CREATE TABLE [dbo].[Books](
 	[ModDate] [datetime] NOT NULL,
 	[ChangeCheck] [timestamp] NOT NULL,
 	[BookCover] [varbinary](max) NULL,
-	[BookCoverSize]  AS (datalength([BookCover])),
  CONSTRAINT [PK_Books] PRIMARY KEY CLUSTERED 
 (
 	[BookId] ASC,

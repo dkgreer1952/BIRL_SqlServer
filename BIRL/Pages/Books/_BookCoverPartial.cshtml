@@ -16,10 +16,7 @@ else
 {
     <div class="book-cover"></div>
 }
-<div class="text-center" role="button" id="editbookcover" title="Edit book cover">
-    <i class="fa-regular fa-pen-to-square fa-2x" style="color: var(--bs-primary)"></i>
-    @if (Model.Size.HasValue)
-    {
-        <div>Size: @Model.Size.Value.ToString("N0")</div>
-    }
-</div>
+@if (Model.Size.HasValue)
+{
+    <div class="text-center ">Size: @Model.Size.Value.ToString("N0")</div>
+}

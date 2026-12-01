@@ -246,6 +246,7 @@ public partial class BaseBooksPageModel : BasePageModel
 
     public async Task<PartialViewResult> OnPostBookCoverPartial([FromBody] BookCoverModel model)
     {
+        model.Size = GetBase64ByteLength(model.bookCoverBase64.AsSpan());
         return Partial("_BookCoverPartial", model);
     }
 
@@ -282,6 +283,26 @@ public partial class BaseBooksPageModel : BasePageModel
         {
             throw new Exception("Image download timed out.");
         }
+    }
+
+    // Method to calculate the byte length of a Base64 string
+    public static int? GetBase64ByteLength(ReadOnlySpan<char> base64)
+    {
+        // Strip data URI prefix if present (e.g., "data:image/png;base64,")
+        int commaIndex = base64.IndexOf(',');
+        if (commaIndex != -1)
+        {
+            base64 = base64[(commaIndex + 1)..];
+        }
+
+        base64 = base64.Trim();
+        if (base64.IsEmpty) return null;
+
+        int padding = 0;
+        if (base64[^1] == '=') padding++;
+        if (base64.Length > 1 && base64[^2] == '=') padding++;
+
+        return (base64.Length * 3 / 4) - padding;
     }
 
     #endregion

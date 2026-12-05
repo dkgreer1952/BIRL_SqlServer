@@ -601,15 +601,27 @@ authorGrp.MapPut("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int
 });
 
 //Called from authors_index.ts to get the list of authorids that are visible (i.e. not filtered out) on the Authors page
-authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId, int AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] BIRLContext context) =>
+authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId, AuthorFilterType AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] IOptionsValues options, [FromServices] BIRLContext context) =>
 {
     int[] AuthorIds = [];
     List<AuthorItem> AuthorList = [];
 
     IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, authorParams.MinBooks, authorParams.MaxBooks, authorParams.Search, authorParams.SearchIn);
+    
+    options.Initialize(OwnerId);
+
+    bool IsFiltered = AuthorFilter != AuthorFilterType.All
+        || authorParams.MaxBooks.HasValue || authorParams.MinBooks.HasValue ||
+        !authorParams.Search.IsEmpty() || !authorParams.SearchIn.IsEmpty();
+
+    if (!IsFiltered && options.MaxAuthors.HasValue)
+    {
+        qry = qry.Take(options.MaxAuthors.Value);
+    }
+
     AuthorList = [.. qry.AsNoTracking()];
 
-    AuthorList = (AuthorFilterType)AuthorFilter switch
+    AuthorList = AuthorFilter switch
     {
         AuthorFilterType.NoDescription => [.. AuthorList.Where(a => a.Description.IsEmpty())],
         AuthorFilterType.NoBorn => [.. AuthorList.Where(a => a.Born.IsEmpty())],

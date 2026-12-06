@@ -359,7 +359,7 @@ public partial class AuthorsModel : BasePageModel
                 */
 
                 var AuthorList = (await qryAuthors.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToListAsync())
-                .FindAll(a => Refs.RegexReferences().Count(a.Description) > 0);
+                .FindAll(a => Refs.RegexReferences().IsMatch(a.Description));
                 authors = [.. AuthorList];
             }
             else

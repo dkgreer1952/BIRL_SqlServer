@@ -619,17 +619,29 @@ authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId,
         qry = qry.Take(options.MaxAuthors.Value);
     }
 
-    AuthorList = [.. qry.AsNoTracking()];
-
-    AuthorList = AuthorFilter switch
+    if (AuthorFilter == AuthorFilterType.References)
     {
-        AuthorFilterType.NoDescription => [.. AuthorList.Where(a => a.Description.IsEmpty())],
-        AuthorFilterType.NoBorn => [.. AuthorList.Where(a => a.Born.IsEmpty())],
-        AuthorFilterType.References => [.. AuthorList.Where(a => !a.Description.IsEmpty() && Refs.RegexReferences().IsMatch(a.Description))],
-        _ => AuthorList
-    };
+        /*
+       * Cannot use regular expressions within a server-side LINQ query,
+       * so fetch all records having a Description first and convert to a List,
+       * then filter the List using a regular expression.
+       */
 
-    AuthorIds = [.. AuthorList.Select(a => a.AuthorId)];
+        AuthorIds = [.. qry.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Description)).ToList()
+                        .FindAll(a => Refs.RegexReferences().IsMatch(a.Description)).Select(a => a.AuthorId)];
+    }
+    else
+    {
+        qry = AuthorFilter switch
+        {
+            AuthorFilterType.NoDescription => qry.Where(a => string.IsNullOrEmpty(a.Description)),
+            AuthorFilterType.NoBorn => qry.Where(a => string.IsNullOrEmpty(a.Born)),
+            _ => qry
+        };
+
+        AuthorIds = [.. qry.AsNoTracking().Select(a => a.AuthorId)];
+    }
+
     return Results.Ok(AuthorIds);
 });
 

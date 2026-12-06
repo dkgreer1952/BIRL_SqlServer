@@ -603,8 +603,7 @@ authorGrp.MapPut("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int
 //Called from authors_index.ts to get the list of authorids that are visible (i.e. not filtered out) on the Authors page
 authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId, AuthorFilterType AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] IOptionsValues options, [FromServices] BIRLContext context) =>
 {
-    int[] AuthorIds = [];
-    List<AuthorItem> AuthorList = [];
+    int[] AuthorIds;
 
     IQueryable<AuthorItem> qry = AuthorsModel.GetQuery(context, OwnerId, authorParams.MinBooks, authorParams.MaxBooks, authorParams.Search, authorParams.SearchIn);
     

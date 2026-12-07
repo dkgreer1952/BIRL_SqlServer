@@ -812,8 +812,13 @@ apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsVa
 });
 
 //Called from books_index.ts to save a newly selected filter
-apiGrp.MapPut("/selectfilter/{GroupId:int}/{FilterId:int}/{OwnerId?}", (int GroupId, int FilterId, string OwnerId, [FromServices] IOptionsValues options) =>
+apiGrp.MapPut("/selectfilter/{GroupId:min(0)}/{FilterId:min(0)}/{OwnerId?}", (int GroupId, int FilterId, string OwnerId, [FromServices] IOptionsValues options) =>
 {
+    if (GroupId == 0 && FilterId != 0)
+    {
+        return Results.Problem("Invalid filter selection: GroupId is 0 but FilterId is not 0", statusCode: 400);
+    }
+
     try
     {
         options.Initialize(OwnerId);
@@ -845,7 +850,7 @@ apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (strin
 });
 
 //Called from filters.ts to save a filter
-configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:int}", (string OwnerId, int GroupId, int FilterId, int NewGroup, [FromBody] FilterUpdate filterUpdate, [FromServices] BIRLContext context) =>
+configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:min(1)}/{FilterId:min(0)}/{NewGroup:int}", (string OwnerId, int GroupId, int FilterId, int NewGroup, [FromBody] FilterUpdate filterUpdate, [FromServices] BIRLContext context) =>
 {
     Filters filter = null;
 
@@ -940,7 +945,7 @@ configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:min(1)}/{FilterId:min(1)}"
 });
 
 //Called from filters.ts to save a group
-configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, int GroupId, [FromBody] FilterGroupUpdate groupUpdate, [FromServices] BIRLContext context) =>
+configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:min(0)}", (string OwnerId, int GroupId, [FromBody] FilterGroupUpdate groupUpdate, [FromServices] BIRLContext context) =>
 {
     var GroupIds = context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == OwnerId).Select(g => g.GroupId).ToList();
     int newGroupId = GroupIds.Count != 0 ? GroupIds.Max() + 1 : 1;

@@ -132,7 +132,22 @@ function rejectPromise(response: Response, url: string) : Promise<never> {
     const contentType = response.headers.get('Content-Type')
     if (contentType && contentType.includes('json')) {
         // return a rejected Promise that includes the JSON
-        return response.json().then((json) => Promise.reject(`${url} failed with status code: ${response.status}\nmessage: ${json.detail}`))
+        return response.json().then((json) => {
+            if (json.detail) {
+                //This is returned by the API when it returns a Problem object
+                return Promise.reject(`${url} failed with status code: ${response.status}\ndetails: ${json.detail}`)
+            }
+            else if (json.errors) {
+                //This is returned by the API when it returns a ValidationProblem object
+                let messages: string[] = [];
+                for (const [key, value] of Object.entries(json.errors)) {
+                    messages.push(value as string);
+                }
+
+                return Promise.reject(`${url} failed with status code: ${response.status}\nmessage(s): ${messages.join('\n ')}`)
+            }
+            else return Promise.reject(`${url} failed with status code: ${response.status}\nmessage: ${JSON.stringify(json)}`)
+        });
     }
     // no JSON, return standard error
     return Promise.reject(`${url} failed with status code: ${response.status}`)

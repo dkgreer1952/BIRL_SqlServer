@@ -210,7 +210,7 @@ bookGrp.MapPost("/updatecolumncounts/{jsonParams}", (string jsonParams, [FromBod
 
     var qryBooks = context.BirlTitlesAndAuthors.FromSqlRaw(sql, sqlParams);
 
-    var books = qryBooks.Select(b => new
+    var books = qryBooks.AsNoTracking().Select(b => new
     {
         b.BookId,
         b.OwnerId,
@@ -295,7 +295,7 @@ bookGrp.MapPost("/refreshassignedauthors", ([FromBody] List<Authors> AssignedAut
 
     for (int i = 0; i < AssignedAuthors?.Count; i++)
     {
-        if (context.Authors.Find(AssignedAuthors[i].Id, AssignedAuthors[i].OwnerId) is Author refAuthor)
+        if (context.Authors.AsNoTracking().FirstOrDefault(a => a.AuthorId == AssignedAuthors[i].Id && a.OwnerId == AssignedAuthors[i].OwnerId) is Author refAuthor)
         {
             AssignedAuthors[i].Name = refAuthor.AuthorName;
             AssignedAuthors[i].Role = refAuthor.Role;
@@ -303,6 +303,7 @@ bookGrp.MapPost("/refreshassignedauthors", ([FromBody] List<Authors> AssignedAut
         else
         {
             AssignedAuthors.RemoveAt(i);
+            i--;
         }
     }
 
@@ -321,7 +322,7 @@ bookGrp.MapPut("/addlist/{id:min(1)}/{DataOwner}", (int id, string DataOwner, [F
 {
     AssignedLists ??= [];
 
-    if (context.Lists.Find(id, DataOwner) is List theList)
+    if (context.Lists.AsNoTracking().FirstOrDefault(l => l.ListId == id && l.OwnerId == DataOwner) is List theList)
     {
         AssignedLists.Add(new(theList, null, null, true));
 
@@ -358,7 +359,7 @@ bookGrp.MapPost("/refreshlists", ([FromBody] List<Booklist> AssignedLists, [From
 
     for (int i = 0; i < AssignedLists.Count; i++)
     {
-        if (context.Lists.Find(AssignedLists[i].Listid, AssignedLists[i].Ownerid) is List refList)
+        if (context.Lists.AsNoTracking().FirstOrDefault(l => l.ListId == AssignedLists[i].Listid && l.OwnerId == AssignedLists[i].Ownerid) is List refList)
         {
             AssignedLists[i].ListName = refList.ListName;
             AssignedLists[i].Description = refList.Description;
@@ -366,8 +367,11 @@ bookGrp.MapPost("/refreshlists", ([FromBody] List<Booklist> AssignedLists, [From
         else
         {
             AssignedLists.RemoveAt(i);
+            i--;
         }
     }
+
+    AssignedLists.Sort((a, b) => a.ListName.CompareTo(b.ListName));
 
     return Results.Ok(AssignedLists);
 });
@@ -402,15 +406,18 @@ bookGrp.MapPost("/refreshgenres", ([FromBody] List<Genre> AssignedGenres, [FromS
 
     for (int i = 0; i < AssignedGenres.Count; i++)
     {
-        if (context.Genres.Find(AssignedGenres[i].GenreId, AssignedGenres[i].OwnerId) is Genre refGenre)
+        if (context.Genres.AsNoTracking().FirstOrDefault(g => g.GenreId == AssignedGenres[i].GenreId && g.OwnerId == AssignedGenres[i].OwnerId) is Genre refGenre)
         {
             AssignedGenres[i].GenreName = refGenre.GenreName;
         }
         else
         {
             AssignedGenres.RemoveAt(i);
+            i--;
         }
     }
+
+    AssignedGenres.Sort((a, b) => a.GenreName.CompareTo(b.GenreName));
 
     return Results.Ok(AssignedGenres);
 });
@@ -426,7 +433,7 @@ bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId,
     var qryUnassignedAuthors = from a in context.Authors.AsNoTracking()
                                where a.OwnerId.Equals(OwnerId)
                                orderby a.AuthorName
-                               select new Authors { Id = a.AuthorId, Name = a.AuthorName, OwnerId = a.OwnerId };
+                               select new Authors { Id = a.AuthorId, Name = a.AuthorName };
 
     if (decodedPattern != "*") // "*" passed from LoadUnassignedAuthors indicates no pattern
     {
@@ -438,7 +445,7 @@ bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId,
         qryUnassignedAuthors = qryUnassignedAuthors.Where(a => !assignedAuthorIds.Contains(a.Id));
     }
 
-    var UnassignedAuthors = qryUnassignedAuthors.ToArray();
+    Authors[] UnassignedAuthors = [.. qryUnassignedAuthors];
 
     return Results.Ok(UnassignedAuthors);
 });
@@ -446,24 +453,19 @@ bookGrp.MapPost("/unassignedauthors/{OwnerId}/{AuthorPattern}", (string OwnerId,
 //Called from books_addedit.ts LoadUnassignedLists function
 bookGrp.MapPost("/unassignedlists/{OwnerId}", (string OwnerId, [FromBody] Booklist[] AssignedLists, [FromServices] BIRLContext context) =>
 {
-    List<int> assignedListIds = AssignedLists != null ? AssignedLists.Select(l => l.Listid).ToList() : [];
+    List<int> assignedListIds = AssignedLists != null ? [.. AssignedLists.Select(l => l.Listid)] : [];
 
-    IQueryable<List> qryUnassignedLists = from l in context.Lists.AsNoTracking()
+    IQueryable<Booklist> qryUnassignedLists = from l in context.Lists.AsNoTracking()
                                           where l.OwnerId.Equals(OwnerId)
                                           orderby l.ListName
-                                          select l;
+                                          select new Booklist { Listid = l.ListId, ListName = l.ListName };
 
     if (assignedListIds.Count > 0)
     {
-        qryUnassignedLists = qryUnassignedLists.Where(l => !assignedListIds.Contains(l.ListId));
+        qryUnassignedLists = qryUnassignedLists.Where(l => !assignedListIds.Contains(l.Listid));
     }
 
-    var UnassignedLists = qryUnassignedLists.Select(l => new Booklist
-    {
-        //This is all we need for the droplist
-        Listid = l.ListId,
-        ListName = l.ListName
-    }).ToArray();
+    Booklist[] UnassignedLists = [.. qryUnassignedLists];
 
     return Results.Ok(UnassignedLists);
 });
@@ -471,7 +473,7 @@ bookGrp.MapPost("/unassignedlists/{OwnerId}", (string OwnerId, [FromBody] Bookli
 //Called from books_addedit.ts LoadUnassignedGenres function
 bookGrp.MapPost("/unassignedgenres/{OwnerId}", (string OwnerId, [FromBody] Genre[] AssignedGenres, [FromServices] BIRLContext context) =>
 {
-    List<int> assignedGenreIds = AssignedGenres != null ? AssignedGenres.Select(g => g.GenreId).ToList() : [];
+    List<int> assignedGenreIds = AssignedGenres != null ? [.. AssignedGenres.Select(g => g.GenreId)] : [];
 
     //Refresh Genres droplist
 
@@ -485,7 +487,7 @@ bookGrp.MapPost("/unassignedgenres/{OwnerId}", (string OwnerId, [FromBody] Genre
         qryUnassignedGenres = qryUnassignedGenres.Where(g => !assignedGenreIds.ToList().Contains(g.GenreId));
     }
 
-    var UnassignedGenres = qryUnassignedGenres.ToArray();
+    Genre[] UnassignedGenres = [.. qryUnassignedGenres];
 
     return Results.Ok(UnassignedGenres);
 });
@@ -507,7 +509,7 @@ bookGrp.MapPost("/imagebase64", async ([FromBody] BookCoverModel image) =>
 //Called from Authors/Index.cshtml to update the number of books for each author
 authorGrp.MapGet("/authorsnumbooks/{OwnerId}", (string OwnerId, [FromServices] BIRLContext context) =>
 {
-    IQueryable<AuthorNumBooks> qryAuthors = context.Authors.Where(a => a.OwnerId == OwnerId)
+    IQueryable<AuthorNumBooks> qryAuthors = context.Authors.AsNoTracking().Where(a => a.OwnerId == OwnerId)
         .LeftJoin(context.BooksAuthorsLinks,
         author => new { author.OwnerId, author.AuthorId },
         authorLink => new { authorLink.OwnerId, authorLink.AuthorId },
@@ -524,7 +526,7 @@ authorGrp.MapGet("/authorsnumbooks/{OwnerId}", (string OwnerId, [FromServices] B
 
     try
     {
-        var result = qryAuthors.ToList();
+        AuthorNumBooks[] result = [.. qryAuthors];
         return Results.Ok(result);
 
     }
@@ -539,7 +541,7 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
 {
     try
     {
-        int NumBooks = context.BooksAuthorsLinks.Where(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId).Count();
+        int NumBooks = context.BooksAuthorsLinks.AsNoTracking().Count(a => a.OwnerId == Ownerid && a.AuthorId == AuthorId);
 
         return Results.Ok(NumBooks);
     }
@@ -642,12 +644,12 @@ authorGrp.MapPut("/allvisibleids/{OwnerId}/{AuthorFilter:int}", (string OwnerId,
     }
 
     return Results.Ok(AuthorIds);
-});
+});  //.AddEndpointFilter(ValidationHelper.ValidateOwnerId);
 
 //Called from BooksAndLists report when a book list has been updated
 listGrp.MapGet("/list/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
 {
-    var list = context.Lists.Find(Id, OwnerId);
+    var list = context.Lists.AsNoTracking().FirstOrDefault(l => l.ListId == Id && l.OwnerId == OwnerId);
 
     return Results.Ok(list);
 });
@@ -655,7 +657,7 @@ listGrp.MapGet("/list/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServ
 //Called from Booklists/Index.cshtml to update the number of books for each list
 listGrp.MapGet("/listsnumbooks/{Ownerid}", (string Ownerid, [FromServices] BIRLContext context) =>
 {
-    IQueryable<ListNumBooks> qryLists = context.Lists.Where(l => l.OwnerId == Ownerid)
+    IQueryable<ListNumBooks> qryLists = context.Lists.AsNoTracking().Where(l => l.OwnerId == Ownerid)
         .LeftJoin(context.BooksListsLinks,
         list => new { list.OwnerId, list.ListId },
         listLink => new { listLink.OwnerId, listLink.ListId },
@@ -672,7 +674,7 @@ listGrp.MapGet("/listsnumbooks/{Ownerid}", (string Ownerid, [FromServices] BIRLC
 
     try
     {
-        var result = qryLists.ToList();
+        ListNumBooks[] result = [.. qryLists];
 
         return Results.Ok(result);
 
@@ -748,7 +750,7 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
 
     try
     {
-        var deleteThis = context.ListsQtys.Where(q => q.OwnerId == OwnerId && q.ListId == ListId && q.Rank == Rank).FirstOrDefault();
+        var deleteThis = context.ListsQtys.FirstOrDefault(q => q.OwnerId == OwnerId && q.ListId == ListId && q.Rank == Rank);
 
         context.ListsQtys.Remove(deleteThis);
 
@@ -765,7 +767,7 @@ listGrp.MapPut("/deleteqty/{ListId:min(1)}/{OwnerId}/{Rank:int}", (int ListId, s
 //Called from Books/Index.cshtml to get name of genre
 genreGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromServices] BIRLContext context) =>
 {
-    var genre = context.Genres.Find(Id, OwnerId);
+    var genre = context.Genres.AsNoTracking().FirstOrDefault(g => g.GenreId == Id && g.OwnerId == OwnerId);
 
     return Results.Text(genre?.GenreName);
 });
@@ -773,7 +775,7 @@ genreGrp.MapGet("/genrename/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [Fr
 //Called from Genres/Index.cshtml to update the number of books for each genre
 genreGrp.MapGet("/genresnumbooks/{Ownerid}", (string Ownerid, [FromServices] BIRLContext context) =>
 {
-    IQueryable<GenreNumBooks> qryGenres = context.Genres.Where(g => g.OwnerId == Ownerid)
+    IQueryable<GenreNumBooks> qryGenres = context.Genres.AsNoTracking().Where(g => g.OwnerId == Ownerid)
         .LeftJoin(context.BooksGenreLinks,
         genre => new { genre.OwnerId, genre.GenreId },
         genreLink => new { genreLink.OwnerId, genreLink.GenreId },
@@ -789,7 +791,7 @@ genreGrp.MapGet("/genresnumbooks/{Ownerid}", (string Ownerid, [FromServices] BIR
         .Select(grp => new GenreNumBooks(grp.GenreId, grp.numBooks));
     try
     {
-        var result = qryGenres.ToList();
+        GenreNumBooks[] result = [.. qryGenres];
         return Results.Ok(result);
     }
     catch (Exception ex)
@@ -812,16 +814,6 @@ apiGrp.MapGet("/getfilter/{OwnerId}", (string OwnerId, [FromServices] IOptionsVa
 //Called from books_index.ts to save a newly selected filter
 apiGrp.MapPut("/selectfilter/{GroupId:int}/{FilterId:int}/{OwnerId?}", (int GroupId, int FilterId, string OwnerId, [FromServices] IOptionsValues options) =>
 {
-    if (OwnerId is null)
-    {
-        return Results.Problem("OwnerId is missing", statusCode: 400);
-    }
-
-    if (GroupId < 0 || FilterId < 0)
-    {
-        return Results.Problem("GroupId and FilterId must be >= 0", statusCode: 400);
-    }
-
     try
     {
         options.Initialize(OwnerId);
@@ -856,11 +848,6 @@ apiGrp.MapPut("/listsreport/{OwnerId}/{oldListAge:int}/{maxModAge:int?}", (strin
 configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:int}", (string OwnerId, int GroupId, int FilterId, int NewGroup, [FromBody] FilterUpdate filterUpdate, [FromServices] BIRLContext context) =>
 {
     Filters filter = null;
-
-    if (OwnerId == "*")
-    {
-        return Results.Problem("OwnerId is missing", statusCode: 400);
-    }
 
     if (filterUpdate.Order < 1 || filterUpdate.Description.IsEmpty() || filterUpdate.Query.IsEmpty())
     {
@@ -930,12 +917,8 @@ configGrp.MapPut("/savefilter/{OwnerId}/{GroupId:int}/{FilterId:int}/{NewGroup:i
 });
 
 //Called from filters.ts to delete a filter
-configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (string OwnerId, int GroupId, int FilterId, [FromServices] BIRLContext context) =>
+configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:min(1)}/{FilterId:min(1)}", (string OwnerId, int GroupId, int FilterId, [FromServices] BIRLContext context) =>
 {
-    if (OwnerId == "*")
-    {
-        return Results.Problem("OwnerId is missing", statusCode: 400);
-    }
     try
     {
         var filter = context.Filters.FirstOrDefault(f => f.OwnerId == OwnerId && f.GroupId == GroupId && f.FilterId == FilterId);
@@ -959,11 +942,6 @@ configGrp.MapDelete("/deletefilter/{OwnerId}/{GroupId:int}/{FilterId:int}", (str
 //Called from filters.ts to save a group
 configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, int GroupId, [FromBody] FilterGroupUpdate groupUpdate, [FromServices] BIRLContext context) =>
 {
-    if (OwnerId == "*")
-    {
-        return Results.Problem("OwnerId is missing", statusCode: 400);
-    }
-
     var GroupIds = context.FilterGroups.AsNoTracking().Where(g => g.OwnerId == OwnerId).Select(g => g.GroupId).ToList();
     int newGroupId = GroupIds.Count != 0 ? GroupIds.Max() + 1 : 1;
 
@@ -1021,10 +999,6 @@ configGrp.MapPut("/savefiltergroup/{OwnerId}/{GroupId:int}", (string OwnerId, in
 //Called from filters.ts to obtain the groups to populate a select element
 configGrp.MapGet("/getgroups/{OwnerId}", (string OwnerId, [FromServices] BIRLContext context) =>
 {
-    if (OwnerId == "*")
-    {
-        return Results.Problem("OwnerId is missing", statusCode: 400);
-    }
     try
     {
         var groups = context.FilterGroups.AsNoTracking().OrderBy(g => g.SortOrder).ThenBy(g => g.GroupName).Where(g => g.OwnerId == OwnerId).ToArray();

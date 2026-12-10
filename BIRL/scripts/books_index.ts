@@ -187,7 +187,6 @@ function Initialize() {
                     //Give any pending AddBook calls time to finish before updating book rows
                     Promise.all(addBookPromises).then(() => {
                         AddUpdateBook(birlMsg.id, birlMsg.owner!);
-                        addBookPromises.length = 0; //All AddBooks processed - Clear the array
                     });
                 }
                 else if (birlMsg.action == dataActions.Deleted) {
@@ -448,8 +447,7 @@ async function AddUpdateBook(id: number, owner: string) {
 
                     theRow!.innerHTML = await getRowHTML(id, owner);
                     tbody.prepend(theRow!);
-                    //window.scrollTo(0, 0); Removed because it was annoying when a user was scrolling through the list and a new book was added at the top, causing the page to jump to the top.
-                    console.log(`AddUpdateBook: Completed row at top for book id: ${id}`)
+                    console.log(`AddUpdateBook: Created row at top for book id: ${id}`)
                 }
                 else {
                     throw new Error(`Failed to create new row for book id: ${id}`)
@@ -458,7 +456,7 @@ async function AddUpdateBook(id: number, owner: string) {
             else {
                 //Row existed. Update it in-place
                 theRow.innerHTML = await getRowHTML(id, owner);
-                console.log(`AddUpdateBook: Completed updating row for book id ${id} in-place`)
+                console.log(`AddUpdateBook: Updated row in-place for book id ${id}`)
             }
 
             const theDescription = theRow!.querySelector('[data-bs-toggle="tooltip"]')
@@ -507,7 +505,7 @@ function DeleteBook(id: number, owner: string) {
  * Calls the server to obtain the counts for certain column headings and updates the UI
  * @param owner - The data owner
  */
-function UpdateColumnCounts(owner: string) {
+async function UpdateColumnCounts(owner: string) {
     const countEls = document.querySelectorAll<HTMLDivElement>('div.header-count');
     if (showcounts) {
         if (paramsEl?.value == null || paramsEl?.value == '') {
@@ -520,15 +518,16 @@ function UpdateColumnCounts(owner: string) {
             return;
         }
         const url = `/api/books/updatecolumncounts/${paramsEl.value}`
-        fetch(url, {
-            method: 'post',
-            headers: {
-                "Content-type": jsontype
-            },
-            body: queryEl.value
-        }).then(response => response.ok ? response.json() : rejectPromise(response, url)
-        ).then((data) => {
-            const counts = data as ColumnCounts;
+
+        try {
+            const counts: ColumnCounts = await fetch(url, {
+                method: 'post',
+                headers: {
+                    "Content-type": jsontype
+                },
+                body: queryEl.value
+            }).then(response => response.ok ? response.json() : rejectPromise(response, url));
+
             document.getElementById("numHardcover")!.textContent = counts.numHardcover.toString()
             document.getElementById("numPaperback")!.textContent = counts.numPaperback.toString()
             document.getElementById("numKindle")!.textContent = counts.numKindle.toString()
@@ -539,11 +538,12 @@ function UpdateColumnCounts(owner: string) {
             countEls.forEach(el => {
                 el.classList.remove('invisible');
             })
-        }).catch((error) => {
+        }
+        catch (error) {
             const errMsg = `function UpdateColumnCounts: Sql: ${queryEl.value} Parameters: ${paramsEl.value} error: ${error}`;
             console.error(errMsg)
             alert(errMsg)
-        });
+        }
     }
     else {
         countEls.forEach(el => {

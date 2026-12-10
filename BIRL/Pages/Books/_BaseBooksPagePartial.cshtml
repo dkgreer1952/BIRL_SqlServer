@@ -15,22 +15,24 @@
     <input type="hidden" asp-for="jsonAssignedAuthors" value="@Model.jsonAssignedAuthors" />
     <input type="hidden" asp-for="jsonAssignedLists" value="@Model.jsonAssignedLists" />
     <input type="hidden" asp-for="jsonAssignedGenres" value="@Model.jsonAssignedGenres" />
-    <vc:savecancel savetabindex="22" canceltabindex="23"></vc:savecancel>
-    @if ((string)ViewData["Mode"] == "Edit")
-    {
-        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+    <div class="fixed-headers">
+        <vc:savecancel savetabindex="22" canceltabindex="23"></vc:savecancel>
+        @if ((string)ViewData["Mode"] == "Edit")
         {
-            <div class='form-check form-check-inline ms-2 hide-sm'>
-                <input type="checkbox" class="form-check-input" asp-for="NoUpdateModDate" tabindex="-1" />
-                <label class="form-check-label" asp-for="NoUpdateModDate"></label>
-            </div>
+            if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+            {
+                <div class='form-check form-check-inline ms-2 hide-sm'>
+                    <input type="checkbox" class="form-check-input" asp-for="NoUpdateModDate" tabindex="-1" />
+                    <label class="form-check-label" asp-for="NoUpdateModDate"></label>
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="NoUpdateModDate" value="@Model.NoUpdateModDate" />
+            }
+            <vc:recorddates create-date="@Model.Book.CreateDate" mod-date="@Model.Book.ModDate"></vc:recorddates>
         }
-        else
-        {
-            <input type="hidden" asp-for="NoUpdateModDate" value="@Model.NoUpdateModDate" />
-        }
-        <vc:recorddates create-date="@Model.Book.CreateDate" mod-date="@Model.Book.ModDate"></vc:recorddates>
-    }
+    </div>
     <input type="hidden" asp-for="msgInfo" value="@Model.msgInfo" />
     <input type="hidden" asp-for="Book.PreviewUrl" value="@Model.Book?.PreviewUrl" />
     <input type="hidden" asp-for="Book.ThumbnailUrl" value="@Model.Book?.ThumbnailUrl" />
@@ -38,7 +40,7 @@
     <input type="hidden" asp-for="Book.ModDate" value="@Model.Book.ModDate" />
     <input type="hidden" asp-for="Book.CreateDate" value="@Model.Book.CreateDate" />
     <input type="hidden" asp-for="@Model.ChangeCheckStr" value="@Model.ChangeCheckStr" />
-    <div class="row w-100">
+    <div class="row w-100 mt-5">
         <partial name="_BasePagePartial" />
         <div class="col-lg border-thin">
             <div class="m-2">

@@ -1,9 +1,11 @@
 
 # BIRL_SqlServer
 
-## Book Inventory and Reading List (BIRL)
+## Book Inventory and Reading List
 
 *SQL Server implementation*
+
+> BIRL was designed for [SQL Server Express](https://www.microsoft.com/en-us/download/details.aspx?id=108836). It should work with other versions of SQL Server or even LocalDB (not tested).
 ___
 ### BIRL is a web-based application for inventorying and tracking books in a personal library.  It can accommodate multiple users, providing data isolation within a single database.  
 
@@ -39,10 +41,10 @@ ___
 
 ## Initial user configuration
 - The first time you run the application, a default user (**BIRLAdmin**) will be created automatically. The initial password for this user is located in Program.cs
-- You can use this user to log in and configure additional users and settings from the landing page "User Administration" link.  The default user is granted the "Admin" role, which allows it to create additional users and assign roles to them.
+- You can use this user to log in and configure additional users and settings from the landing page "User Administration" link.  BIRLAdmin is granted the <u>Administrators</u> role, which allows it to create additional users and assign roles to them.
 - **You should change the default password for the BIRLAdmin user immediately** after logging in for the first time.  You can do this from the "User Administration" page, by clicking on the user name to edit it, and entering and confirming a new password.
-- BIRLAdmin is not intended for use as a regular user.  **You should create a new user for your own use**, and optionally assign it an Administrators or Managers role.  The BIRLAdmin user should only be used for administrative purposes.
-- Normal users should have neither the Administrators nor Managers role, and will only be able to view and manipulate their own data.  They will not have access to the "User Administration" page.
-- Only Adminstrators will have access to the "User Administration" page.
-- Managers will have access to see and edit other users' data via a Data Owner selection drop-down on the landing page, but will not have access to the "User Administration" page.
-		
+- BIRLAdmin is not intended for use as a regular user.  **You should create a new user for your own use**, and optionally assign it an <u>Administrators</u> or <u>Managers</u> role.  The BIRLAdmin user should only be used for administrative purposes.
+	- Normal users should have neither the <u>Administrators</u> nor <u>Managers</u> role, and will only be able to view and manipulate their own data.  They will not have access to the "User Administration" page.
+- Only <u>Administrators</u> will have access to the "User Administration" page.
+- <u>Managers</u> will have access to see and edit other users' data via a Data Owner selection drop-down on the landing page, but will not have access to the "User Administration" page.
+- When a user is added, the database will be seeded with an initial set of book lists and genres for that user.  These lists and genres can be subsequently modified or deleted by the user. They can be assigned to books in the user's library, and can be used to filter the book list on the books page.

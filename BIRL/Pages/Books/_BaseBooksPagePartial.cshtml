@@ -175,7 +175,12 @@
                 <table cellpadding="5" class="book-info">
                     <tr>
                         <th>Assigned Authors</th>
-                        <th>Unassigned Authors</th>
+                        <th class="text-nowrap">
+                            Unassigned Authors
+                            <a id="btnAddAuthor" class="btn btn-outline-primary btn-sm  rounded" asp-page="/Authors/Add" target="_blank" title="Add Author">
+                                <i class="fa-solid fa-user-plus"></i><span class="ms-1"></span>
+                            </a>
+                        </th>
                     </tr>
                     <tr>
                         <td class="assigned">

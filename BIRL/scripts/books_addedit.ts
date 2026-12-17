@@ -70,7 +70,7 @@ let lastFocused: HTMLElement | null = document.querySelector('[autofocus]');
 bcDataChanged.onmessage = (messageEvent) => {
     const birlMsg = messageEvent.data as BIRLMessage
     switch (birlMsg.item) {
-        case dataItems.Author: RefreshAuthors(birlMsg.action!); break;
+        case dataItems.Author: RefreshAssignedAuthors(birlMsg.action!); LoadUnassignedAuthors(); break;
         case dataItems.Booklist: RefreshLists(birlMsg.action!); break;
         case dataItems.Genre: RefreshGenres(birlMsg.action!); break;
         default:
@@ -119,7 +119,7 @@ function Initialize() {
         bookCoverModal.hide();
     }
 
-    let inputEls = document.querySelectorAll<HTMLElement>('input, textarea');
+    let inputEls = document.querySelectorAll<HTMLElement>('input:not(#imageurl,#booklink), textarea');
     inputEls.forEach(input => input.addEventListener('focus', () => { lastFocused = input }));
 
     window.addEventListener('focus', () => { setTimeout(() => { lastFocused?.focus() }, 100) });
@@ -156,7 +156,7 @@ function Initialize() {
     dateHeader.onclick = () => SortAssignedLists(dateHeader.textContent);
 
     //Add change listeners for static data input fields, except non-data pattern fields and dynamic rank inputs
-    inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,#NoUpdateModDate,[data-ranklist]), textarea')
+    inputEls = document.querySelectorAll<HTMLInputElement>('input:not(#AuthorPattern,#filterlists,#filtergenres,#chkBriefSummary,#imageurl,#booklink,#NoUpdateModDate,[data-ranklist]), textarea')
     inputEls.forEach(input => input.onchange = () => setDirty())
 
     const submitBtns = document.querySelectorAll<HTMLButtonElement>(`button[type="submit"]:not(#logout)`)
@@ -384,27 +384,30 @@ function UnassignAuthor(id: number) {
  * Called when an author is updated or deleted to refresh the Assigned Authors
  * @param action - Updated | Deleted
  */
-function RefreshAuthors(action: string) {
+async function RefreshAssignedAuthors(action: string) {
     if (action === dataActions.Updated || action === dataActions.Deleted) {
         const url = '/api/books/refreshassignedauthors'
-        fetch(url, {
-            method: 'post',
-            headers: {
-                "Content-type": jsontype,
-            },
-            body: assignedAuthorsInput.value
-        }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-        ).then((data) => {
-            assignedAuthorsInput.value = data;
+        try {
+            assignedAuthorsInput.value = await fetch(url, {
+                method: 'post',
+                headers: {
+                    "Content-type": jsontype,
+                },
+                body: assignedAuthorsInput.value
+            }).then((response) => response.ok ? response.text() : rejectPromise(response, url));
+
             ShowAssignedAuthors();
-        }).catch((error) => {
+        }
+        catch (error) {
             console.error(error)
             alert(error)
-        });
+
+        }
     }
 }
 
 let focusList = 0;
+
 /**
  * Called when a list is selected from the Unassigned Lists droplist
  * to move it to the Assigned Lists
@@ -529,25 +532,25 @@ function RankChanged(rank: number, listid: number) {
  * to rebuild the Assigned Lists table and Unassigned Lists droplist
  * @param action - Added | Updated | Deleted
  */
-function RefreshLists(action: string) {
+async function RefreshLists(action: string) {
     const url = '/api/books/refreshlists'
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-        },
-        body: assignedListsInput.value
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((data) => {
-        assignedListsInput.value = data;
+    try {
+        assignedListsInput.value = await fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype,
+            },
+            body: assignedListsInput.value
+        }).then(response => response.ok ? response.text() : rejectPromise(response, url));
+
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedLists();
         }
         LoadUnassignedLists();
-    }).catch((error) => {
+    } catch (error) {
         console.error(error)
         alert(error)
-    });
+    }
 }
 
 /**
@@ -636,32 +639,32 @@ function UnassignGenre(id: number) {
  * to rebuild the Assigned Genres table and Unassigned Genres droplist
  * @param action - Added | Updated | Deleted
  */
-function RefreshGenres(action: string) {
+async function RefreshGenres(action: string) {
     const url = '/api/books/refreshgenres'
-    fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype,
-        },
-        body: assignedGenresInput.value
-    }).then((response) => response.ok ? response.text() : rejectPromise(response, url)
-    ).then((data) => {
-        assignedGenresInput.value = data;
+    try {
+        assignedGenresInput.value = await fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype,
+            },
+            body: assignedGenresInput.value
+        }).then((response) => response.ok ? response.text() : rejectPromise(response, url));
+
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedGenres();
         }
         LoadUnassignedGenres();
-    }).catch((error) => {
+    } catch (error) {
         console.error(error)
         alert(error)
-    });
+    }
 }
 
 /**
  * Called to fetch an array of unassigned authors
  * that match the author pattern and rebuild the droplist
  */
-function LoadUnassignedAuthors() {
+async function LoadUnassignedAuthors() {
     const fragment = document.createDocumentFragment();
 
     authorsSelect.innerHTML = ''; //Remove all options
@@ -672,18 +675,19 @@ function LoadUnassignedAuthors() {
     const pattern = encodeURIComponent(authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim());
 
     const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
-    fetch(url, {
-        method: 'post',
-        headers:
-        {
-            "Content-type": jsontype,
-        },
-        body: assignedAuthorsInput.value
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((unassignedAuthors) => {
-        const ua = unassignedAuthors as Author[];
+
+    try {
+        const unassignedAuthors: Author[] = await fetch(url, {
+            method: 'post',
+            headers:
+            {
+                "Content-type": jsontype,
+            },
+            body: assignedAuthorsInput.value
+        }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+
         //Populate options off-DOM to preclude reflow
-        ua.forEach(author => {
+        unassignedAuthors.forEach(author => {
             fragment.appendChild(new Option(author.name, author.id.toString()));
         })
 
@@ -693,11 +697,10 @@ function LoadUnassignedAuthors() {
             //Hide the default option if a pattern was entered, so the first matching author is selected by default
             authorsSelect.options[0].style.display = 'none';
         }
-
-    }).catch((error) => {
+    } catch (error) {
         console.error(error)
         alert(error)
-    });
+    }
 }
 
 function ClearUnassignedAuthors() {

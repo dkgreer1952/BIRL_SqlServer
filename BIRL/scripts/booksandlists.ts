@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort, AuthorRecord } from 'globals'
+﻿import {
+    broadcastChannel, configChannel, dataItems, configItems, getElementById, rejectPromise, dataActions, BIRLMessage, ConfigMessage, InitSort,
+    AuthorRecord, getPathFromApiName, ReplaceStrings
+} from 'globals'
 import { GoodReads } from 'search_lib';
 
 const
@@ -36,11 +39,15 @@ chkBox.onchange = () => {
     }
 }
 
-document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = () => {
+document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = async () => {
     let oldListAge = parseInt(oldListAgeEl.value);
     if (!isNaN(oldListAge) && oldListAge > 0) {
+        const OwnerId = getCookie(booksTbl.dataset.cookieName!)!;
         //Persist the values
-        const url = `/api/listsreport/${getCookie(booksTbl.dataset.cookieName!)}/${oldListAge}/${maxModAgeEl.value}`
+        const path = await getPathFromApiName('SaveListsReportSettings');
+        const params = [['{OwnerId}', OwnerId], ['{oldListAge}', oldListAgeEl.value], ['{maxModAge}', maxModAgeEl.value]];
+        const url = ReplaceStrings(path!, params);
+
         fetch(url, {
             method: 'put'
         }).then((response) => {
@@ -120,8 +127,10 @@ function search(searchIn?: string) {
     location.replace(buildUrl(searchIn));
 }
 
-function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/authors/author/${id}/${owner}`
+async function UpdateAuthor(id: number, owner: string) {
+    const path = await getPathFromApiName('GetAuthor');
+    const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
+    const url = ReplaceStrings(path!, params);
     fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((json) => {
         const authorRecord = json as AuthorRecord;
@@ -141,8 +150,10 @@ function DeleteAuthor(id: number) {
         author.parentElement!.remove();
     })
 }
-function UpdateList(id: number, owner: string) {
-    const url = `/api/lists/list/${id}/${owner}`
+async function UpdateList(id: number, owner: string) {
+    const path = await getPathFromApiName('GetList');
+    const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
+    const url = ReplaceStrings(path!, params);
     fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
     ).then((listJson) => {
         let lists = document.querySelectorAll<HTMLAnchorElement>(`*[data-listid="${id}"]`)

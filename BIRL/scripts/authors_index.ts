@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, ArrayDifference, InitSort, jsontype } from 'globals'
+﻿import {
+    broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise,
+    ArrayDifference, InitSort, jsontype, getPathFromApiName, ReplaceStrings
+} from 'globals'
 import { WikiName } from 'search_lib';
 
 const
@@ -147,7 +150,9 @@ function GetDisplayedIds() {
  * @returns - Promise<boolean>
  */
 async function isAuthorVisible(AuthorId: number, Owner: string) {
-    let url = `/api/authors/isauthorvisible/${AuthorId}/${Owner}/${authorFilterEl.value}/`;
+    const path = await getPathFromApiName('IsAuthorVisible');
+    const params = [['{AuthorId}', AuthorId.toString()], ['{OwnerId}', Owner], ['{AuthorFilter}', authorFilterEl.value]];
+    let url = ReplaceStrings(path!, params);
 
     const MinBooks = minBooksEl.value.length > 0 ? parseInt(minBooksEl.value) : null;
     const MaxBooks = maxBooksEl.value.length > 0 ? parseInt(maxBooksEl.value) : null;
@@ -172,7 +177,9 @@ async function isAuthorVisible(AuthorId: number, Owner: string) {
  * @param Owner
  */
 async function RefreshAuthors(Owner: string) {
-    let url = `/api/authors/allvisibleids/${Owner}/${authorFilterEl.value}/`;
+    const path = await getPathFromApiName('AllVisibleAuthorIds');
+    const params = [['{OwnerId}', Owner], ['{AuthorFilter}', authorFilterEl.value]];
+    let url = ReplaceStrings(path!, params);
 
     const MinBooks = minBooksEl.value.length > 0 ? parseInt(minBooksEl.value) : null;
     const MaxBooks = maxBooksEl.value.length > 0 ? parseInt(maxBooksEl.value) : null;
@@ -223,7 +230,9 @@ async function RefreshAuthors(Owner: string) {
  * thus optimizing find() for the most recently added authors.
 */
 async function UpdateNumBooks(owner: string) {
-    let url = `/api/authors/authorsnumbooks/${owner}`;
+    const path = await getPathFromApiName('AuthorsNumBooks');
+    const params = [['{OwnerId}', owner]];
+    let url = ReplaceStrings(path!, params);
     let authorId = 0;
     let numBooks = 0;
 

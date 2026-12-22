@@ -1,4 +1,4 @@
-﻿import { getElementById, rejectPromise, broadcastChannel, dataActions, BIRLMessage, dataItems, jsontype } from "globals";
+﻿import { getElementById, rejectPromise, broadcastChannel, dataActions, BIRLMessage, dataItems, jsontype, getPathFromApiName, ReplaceStrings } from "globals";
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -67,14 +67,15 @@ function TblClicked(evt: Event) {
         }
     }
 }
-function add_update_qtys() {
+async function add_update_qtys() {
     if (rankEl.checkValidity() && qtyEl.checkValidity()) {
         GetModal(modalQty).hide();
 
-        let url = `/api/lists/updateqtys/${listId}/${ownerId}/${+rankEl.value}`;
+        const path = await getPathFromApiName('UpdateQtys');
+        let url = ReplaceStrings(path!, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rankEl.value], ['{Qty}', '']]);
         const qty = parseInt(qtyEl.value);
         if (!isNaN(qty)) {
-            url += `/${qty}`
+            url += qty.toString();
         }
 
         fetch(url, {
@@ -151,9 +152,9 @@ function editQty(listId: number, rank: number, qty: number) {
     action = dataActions.Updated;
 }
 
-function deleteQty(listId: number, rank: number) {
-
-    let url = `/api/lists/deleteqty/${listId}/${ownerId}/${rank}`;
+async function deleteQty(listId: number, rank: number) {
+    const path = await getPathFromApiName('DeleteQty');
+    let url = ReplaceStrings(path!, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rank.toString()]]);
 
     fetch(url, {
         method: 'put',

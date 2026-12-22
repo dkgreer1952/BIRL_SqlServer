@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, InitSort } from 'globals'
+﻿import {
+    broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise,
+    InitSort, getPathFromApiName, ReplaceStrings
+} from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -185,7 +188,8 @@ async function DeleteBooklist(id: number) {
  * @param owner
  */
 async function UpdateNumBooks(owner: string) {
-    let url = `/api/lists/listsnumbooks/${owner}`;
+    const path = await getPathFromApiName('ListsNumBooks');
+    let url = ReplaceStrings(path!, [['{Ownerid}', owner]]);
     let row: HTMLTableRowElement | null = null;
 
     try {

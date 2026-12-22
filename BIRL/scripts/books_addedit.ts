@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool } from 'globals';
+﻿import {
+    broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise,
+    getPathFromApiName, ReplaceStrings
+} from 'globals';
 import { BookSearch, GoodReads } from 'search_lib';
 
 //Manually synchronize with Author class in Books.BaseBooksPageModel.cs
@@ -231,8 +234,8 @@ else {
  * @returns - string containing the Base64 version of the image
  */
 async function GetBase64Image(imageUrl: string) {
-    const url = '/api/books/imagebase64';
-    return fetch(url, {
+    const url = await getPathFromApiName("ImageBase64");
+    return fetch(url!, {
         method: 'post',
         headers: {
             "Content-type": jsontype,
@@ -242,7 +245,7 @@ async function GetBase64Image(imageUrl: string) {
             bookLink: '',
             bookCoverBase64: ''
         })
-    }).then(response => response.ok ? response.text() : rejectPromise(response, url))
+    }).then(response => response.ok ? response.text() : rejectPromise(response, url!))
         .then((base64) => base64);
 }
 
@@ -324,8 +327,9 @@ function setAssignedListsHeight() {
  * to move it to the Assigned Authors table
  * @param AuthorId - The author id
  */
-function AssignAuthor(AuthorId: number) {
-    const url = `/api/books/addauthor/${AuthorId}/${ownerId}`
+async function AssignAuthor(AuthorId: number) {
+    const path = await getPathFromApiName("AddAuthor");
+    const url = ReplaceStrings(path!, [['{id}', AuthorId.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'put',
         headers: {
@@ -359,8 +363,9 @@ function UnassignAuthorEvt(evt: Event) {
  * to remove an author
  * @param id - The author id
  */
-function UnassignAuthor(id: number) {
-    const url = `/api/books/removeauthor/${id}/${ownerId}`
+async function UnassignAuthor(id: number) {
+    const path = await getPathFromApiName("RemoveAuthor");
+    const url = ReplaceStrings(path!, [['{id}', id.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'delete',
         headers: {
@@ -386,15 +391,15 @@ function UnassignAuthor(id: number) {
  */
 async function RefreshAssignedAuthors(action: string) {
     if (action === dataActions.Updated || action === dataActions.Deleted) {
-        const url = '/api/books/refreshassignedauthors'
+        const url = await getPathFromApiName("RefreshAssignedAuthors");
         try {
-            assignedAuthorsInput.value = await fetch(url, {
+            assignedAuthorsInput.value = await fetch(url!, {
                 method: 'post',
                 headers: {
                     "Content-type": jsontype,
                 },
                 body: assignedAuthorsInput.value
-            }).then((response) => response.ok ? response.text() : rejectPromise(response, url));
+            }).then((response) => response.ok ? response.text() : rejectPromise(response, url!));
 
             ShowAssignedAuthors();
         }
@@ -413,9 +418,10 @@ let focusList = 0;
  * to move it to the Assigned Lists
  * @param ListId
  */
-function AssignList(ListId: number) {
+async function AssignList(ListId: number) {
     focusList = ListId
-    const url = `/api/books/addlist/${ListId}/${ownerId}`
+    const path = await getPathFromApiName("AddList");
+    const url = ReplaceStrings(path!, [['{id}', ListId.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'put',
         headers: {
@@ -471,8 +477,9 @@ function UnassignListEvt(evt: Event) {
  * to remove it from the Assigned Lists table
  * @param id
  */
-function UnassignList(id: number) {
-    const url = `/api/books/removelist/${id}/${ownerId}`
+async function UnassignList(id: number) {
+    const path = await getPathFromApiName("RemoveList");
+    const url = ReplaceStrings(path!, [['{id}', id.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'delete',
         headers: {
@@ -505,11 +512,12 @@ function ListRankChanged(evt: Event) {
  * @param rank
  * @param listid
  */
-function RankChanged(rank: number, listid: number) {
-    let url = `/api/books/rankchanged/${listid}/${ownerId}`
+async function RankChanged(rank: number, listid: number) {
+    const path = await getPathFromApiName("RankChanged");
+    let url = ReplaceStrings(path!, [['{id}', listid.toString()], ['{Ownerid}', ownerId], ['{rank}', '']]);
 
     if (!isNaN(rank)) {
-        url += `/${rank}`
+        url += rank.toString();
     }
 
     fetch(url, {
@@ -533,15 +541,15 @@ function RankChanged(rank: number, listid: number) {
  * @param action - Added | Updated | Deleted
  */
 async function RefreshLists(action: string) {
-    const url = '/api/books/refreshlists'
+    const url = await getPathFromApiName("RefreshAssignedLists");
     try {
-        assignedListsInput.value = await fetch(url, {
+        assignedListsInput.value = await fetch(url!, {
             method: 'post',
             headers: {
                 "Content-type": jsontype,
             },
             body: assignedListsInput.value
-        }).then(response => response.ok ? response.text() : rejectPromise(response, url));
+        }).then(response => response.ok ? response.text() : rejectPromise(response, url!));
 
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedLists();
@@ -558,8 +566,9 @@ async function RefreshLists(action: string) {
  * to move it to the Assigned Genres table
  * @param GenreId
  */
-function AssignGenre(GenreId: number) {
-    const url = `/api/books/addgenre/${GenreId}/${ownerId}`
+async function AssignGenre(GenreId: number) {
+    const path = await getPathFromApiName("AddGenre");
+    const url = ReplaceStrings(path!, [['{id}', GenreId.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'put',
         headers: {
@@ -615,8 +624,9 @@ function UnassignGenreEvt(evt: Event) {
  * to remove it from the Assigned Genres table
  * @param id
  */
-function UnassignGenre(id: number) {
-    const url = `/api/books/removegenre/${id}/${ownerId}`
+async function UnassignGenre(id: number) {
+    const path = await getPathFromApiName("RemoveGenre");
+    const url = ReplaceStrings(path!, [['{id}', id.toString()], ['{DataOwner}', ownerId]]);
     fetch(url, {
         method: 'delete',
         headers: {
@@ -640,15 +650,15 @@ function UnassignGenre(id: number) {
  * @param action - Added | Updated | Deleted
  */
 async function RefreshGenres(action: string) {
-    const url = '/api/books/refreshgenres'
+    const url = await getPathFromApiName("RefreshAssignedGenres");
     try {
-        assignedGenresInput.value = await fetch(url, {
+        assignedGenresInput.value = await fetch(url!, {
             method: 'post',
             headers: {
                 "Content-type": jsontype,
             },
             body: assignedGenresInput.value
-        }).then((response) => response.ok ? response.text() : rejectPromise(response, url));
+        }).then((response) => response.ok ? response.text() : rejectPromise(response, url!));
 
         if (action === dataActions.Updated || action === dataActions.Deleted) {
             ShowAssignedGenres();
@@ -674,8 +684,8 @@ async function LoadUnassignedAuthors() {
 
     const pattern = encodeURIComponent(authorPattern.value.trim() == '' ? '*' : authorPattern.value.trim());
 
-    const url = `/api/books/unassignedauthors/${ownerId}/${pattern}`;
-
+    const path = await getPathFromApiName("UnassignedAuthors");
+    const url = ReplaceStrings(path!, [['{OwnerId}', ownerId], ['{AuthorPattern}', pattern]]);
     try {
         const unassignedAuthors: Author[] = await fetch(url, {
             method: 'post',
@@ -684,7 +694,7 @@ async function LoadUnassignedAuthors() {
                 "Content-type": jsontype,
             },
             body: assignedAuthorsInput.value
-        }).then((response) => response.ok ? response.json() : rejectPromise(response, url));
+        }).then((response) => response.ok ? response.json() : rejectPromise(response, url!));
 
         //Populate options off-DOM to preclude reflow
         unassignedAuthors.forEach(author => {
@@ -728,7 +738,7 @@ function RemoveUnassignedList(id: number) {
  * Called at page initialization and when a list is added, updated, or deleted
  * to rebuild the unassigned lists droplist
  */
-function LoadUnassignedLists() {
+async function LoadUnassignedLists() {
     const fragment = document.createDocumentFragment();
 
     listsSelect.innerHTML = ''; //Remove all options
@@ -736,7 +746,8 @@ function LoadUnassignedLists() {
     //Add the default option at the top
     fragment.appendChild(new Option('---', '0'));
 
-    const url = `/api/books/unassignedlists/${ownerId}`;
+    const path = await getPathFromApiName("UnassignedLists");
+    const url = ReplaceStrings(path!, [['{OwnerId}', ownerId]]);
     fetch(url, {
         method: 'post',
         headers:
@@ -780,15 +791,15 @@ function RemoveUnassignedGenre(id: number) {
  * Called at page initialization and when a genre is added, updated, or deleted
  * to rebuild the unassigned genres droplist
  */
-function LoadUnassignedGenres() {
+async function LoadUnassignedGenres() {
     const fragment = document.createDocumentFragment();
 
     genresSelect.innerHTML = ''; //Remove all options
 
     //Add the default option at the top
     fragment.appendChild(new Option('---', '0'));
-
-    const url = `/api/books/unassignedgenres/${ownerId}`;
+    const path = await getPathFromApiName("UnassignedGenres");
+    const url = ReplaceStrings(path!, [['{OwnerId}', ownerId]]);
     fetch(url, {
         method: 'post',
         headers:

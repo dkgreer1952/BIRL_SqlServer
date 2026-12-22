@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise, getElementById } from 'globals'
+﻿import {
+    broadcastChannel, configChannel, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, parseBool, rejectPromise,
+    getElementById, getPathFromApiName, ReplaceStrings
+} from 'globals'
 
 const
     bcDataChanged = new BroadcastChannel(broadcastChannel),
@@ -99,7 +102,7 @@ function Initialize() {
     //Use event delegation to copy any filter query with a single listener and handler
     //https://www.geeksforgeeks.org/javascript/event-delegation-in-javascript/
 
-    accordion.onclick = (evt) => {
+    accordion.onclick = async (evt) => {
         const btn = (evt.target as HTMLElement).closest('button:not(*.accordion-button),[data-clipboard]') as HTMLButtonElement;
 
         if (btn != null) {
@@ -138,7 +141,8 @@ function Initialize() {
                 addeditFilterModalTitle.textContent = 'Edit Filter';
 
                 //Get the current Books filter, if any, from the database
-                const url = `/api/getfilter/${dataOwner}`;
+                const path = await getPathFromApiName('GetFilter');
+                const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
                 fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
                     .then((filter) => {
                         if (filter) {
@@ -337,7 +341,8 @@ function CollapseAll() {
  * Populates the groups select element in the modal with options from the server.
  */
 async function populateGroupsSelect() {
-    const url = `/api/config/getgroups/${dataOwner}`;
+    const path = await getPathFromApiName('GetGroups');
+    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
 
     groupSelect.innerHTML = ''; //Clear any existing options
 
@@ -369,8 +374,8 @@ async function populateGroupsSelect() {
  */
 async function saveFilter(groupId: number, filterId: number, order: number, description: string, query: string, newGroup: number) {
     //Call server code to save filter.
-
-    const url = `/api/config/savefilter/${dataOwner}/${groupId}/${filterId}/${newGroup}`
+    const path = await getPathFromApiName('SaveFilter');
+    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{NewGroup}', newGroup.toString()]]);
     return await fetch(url, {
         method: 'put',
         headers: {
@@ -401,7 +406,8 @@ async function saveFilter(groupId: number, filterId: number, order: number, desc
  */
 async function deleteFilter(groupId: number, filterId: number) {
     //Call server code to delete filter.
-    const url = `/api/config/deletefilter/${dataOwner}/${groupId}/${filterId}`
+    const path = await getPathFromApiName('DeleteFilter');
+    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()]]);
     return await fetch(url, {
         method: 'delete',
     }).then((response) => {
@@ -419,8 +425,8 @@ async function deleteFilter(groupId: number, filterId: number) {
  */
 async function saveFilterGroup(groupId: number, name: string, order: number) {
     //Call server code to save filter group.
-
-    const url = `/api/config/savefiltergroup/${dataOwner}/${groupId}`
+    const path = await getPathFromApiName('SaveFilterGroup');
+    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()]]);
     return await fetch(url, {
         method: 'put',
         headers: {
@@ -478,7 +484,8 @@ async function redrawGroupFilters(groupId: number) {
 async function setCurrentBookFilter() {
 
     //Get the current Books filter, if any, from the database
-    const url = `/api/getfilter/${dataOwner}`;
+    const path = await getPathFromApiName('GetFilter');
+    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
     fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
         .then((filter) => {
 

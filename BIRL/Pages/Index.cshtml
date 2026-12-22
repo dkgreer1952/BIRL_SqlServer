@@ -63,7 +63,11 @@
         if (User.IsInRole(Constants.AdministratorsRole))
         {
             <div class="text-center">
-                <a asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none">User Administration</a>
+                <environment exclude="Production">
+                    <a class="d-block" href="~/scalar/v1">API Reference</a>
+                    <a class="d-block" href="~/openapi/v1.json">OpenAPI JSON</a>
+                </environment>
+                <a class="d-block" asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none;">User Administration</a>
             </div>
         }
         if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))

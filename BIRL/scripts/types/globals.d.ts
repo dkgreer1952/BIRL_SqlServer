@@ -178,8 +178,26 @@
     function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]>;
 
     /**
+     * Returns the path from the OpenAPI spec that corresponds to the specified apiName, or null if not found
+     * @param apiName
+     * @returns OpenAPI path string or null
+     */
+    function getPathFromApiName(apiName: string): Promise<string | null>;
+
+    /**
+     * Replaces all occurrences of specified substrings in the input string with their corresponding replacements.
+     * @param instr
+     * @param replacements - An array of pairs, where each pair consists of a substring to be replaced and its replacement.
+     * @returns The input string with all specified substrings replaced by their corresponding replacements.
+     */
+    function ReplaceStrings(instr: string, replacements: string[][]): string;
+
+    /**
      * Initializes sort functionality on table column headers
      */
     function InitSort(): void;
-    export { broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise, setCookie, parseBool, ArrayDifference, InitSort, AuthorRecord };
+    export {
+        broadcastChannel, configChannel, jsontype, BIRLMessage, ConfigMessage, dataItems, configItems, dataActions, getElementById, rejectPromise,
+        getPathFromApiName, ReplaceStrings, setCookie, parseBool, ArrayDifference, InitSort, AuthorRecord
+    };
 }

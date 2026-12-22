@@ -1,4 +1,7 @@
-﻿import { broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise, parseBool, InitSort, AuthorRecord } from 'globals';
+﻿import {
+    broadcastChannel, configChannel, jsontype, dataItems, configItems, dataActions, BIRLMessage, ConfigMessage, getElementById, rejectPromise,
+    parseBool, InitSort, AuthorRecord, getPathFromApiName, ReplaceStrings
+} from 'globals';
 import { WikiName, GoodReads } from 'search_lib';
 
 //Manually synchronize with the ColumnCounts class in Books.Index.cshtml.cs
@@ -283,8 +286,8 @@ new MutationObserver(() => {
  * @returns Promise<Response>
  */
 async function selectFilter(groupId: number, filterId: number) {
-
-    const url = `/api/selectfilter/${groupId}/${filterId}` + (dataOwner ? `/${dataOwner}` : '');
+    const path = await getPathFromApiName("SelectFilter");
+    const url = ReplaceStrings(path!, [['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{OwnerId}', dataOwner!]]);
 
     return await fetch(url, {
         method: 'put'
@@ -338,7 +341,8 @@ function DeleteAuthor(id: number) {
  * @param owner - The data owner
  */
 async function UpdateAuthor(id: number, owner: string) {
-    const url = `/api/authors/author/${id}/${owner}`;
+    const path = await getPathFromApiName("GetAuthor");
+    const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
     try {
         const authorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorRecord;
         const authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
@@ -372,7 +376,8 @@ function DeleteGenre(id: number) {
  * @param owner - The data owner
  */
 async function UpdateGenre(id: number, owner: string) {
-    const url = `/api/genres/genrename/${id}/${owner}`
+    const path = await getPathFromApiName("GenreName");
+    const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
     try {
         const name = await fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url));
         const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
@@ -393,7 +398,8 @@ async function UpdateGenre(id: number, owner: string) {
  * @returns Promise<boolean> - true if the book should be on the page, false if not
  */
 async function isBookVisible(id: number) {
-    const url = `/api/books/isbookvisible/${id}/${paramsEl.value}`
+    const path = await getPathFromApiName("IsBookVisible");
+    const url = ReplaceStrings(path!, [['{id}', id.toString()], ['{jsonParams}', paramsEl.value]]);
 
     return await fetch(url, {
         method: 'post',
@@ -517,7 +523,8 @@ async function UpdateColumnCounts(owner: string) {
             alert('UpdateColumnCounts: query is null!');
             return;
         }
-        const url = `/api/books/updatecolumncounts/${paramsEl.value}`
+        const path = await getPathFromApiName("UpdateColumnCounts");
+        const url = ReplaceStrings(path!, [['{jsonParams}', paramsEl.value]]);
 
         try {
             const counts: ColumnCounts = await fetch(url, {

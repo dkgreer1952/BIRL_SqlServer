@@ -44,25 +44,27 @@ document.querySelector<HTMLButtonElement>('*.btn-save')!.onclick = async () => {
     if (!isNaN(oldListAge) && oldListAge > 0) {
         const OwnerId = getCookie(booksTbl.dataset.cookieName!)!;
         //Persist the values
-        const path = await getPathFromApiName('SaveListsReportSettings');
-        const params = [['{OwnerId}', OwnerId], ['{oldListAge}', oldListAgeEl.value], ['{maxModAge}', maxModAgeEl.value]];
-        const url = ReplaceStrings(path!, params);
+        try {
+            const path = await getPathFromApiName('SaveListsReportSettings');
+            const params = [['{OwnerId}', OwnerId], ['{oldListAge}', oldListAgeEl.value], ['{maxModAge}', maxModAgeEl.value]];
+            const url = ReplaceStrings(path, params);
 
-        fetch(url, {
-            method: 'put'
-        }).then((response) => {
-            if (response.ok) {
-                location.reload();
-                document.querySelector<HTMLButtonElement>(`*.btn-close`)!.click();
+            await fetch(url, {
+                method: 'put'
+            }).then((response) => {
+                if (response.ok) {
+                    location.reload();
+                    document.querySelector<HTMLButtonElement>(`*.btn-close`)!.click();
+                }
+                else {
+                    return rejectPromise(response, url);
+                }
             }
-            else {
-                return rejectPromise(response, url);
-            }
-        }
-        ).catch((error) => {
+            );
+        } catch (error) {
             console.error(error)
             alert(error)
-        });
+        }
     }
     else {
         const labelOldListAge = document.querySelector(`[for="OldListAge"]`)!.textContent;
@@ -128,20 +130,20 @@ function search(searchIn?: string) {
 }
 
 async function UpdateAuthor(id: number, owner: string) {
-    const path = await getPathFromApiName('GetAuthor');
-    const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
-    const url = ReplaceStrings(path!, params);
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((json) => {
-        const authorRecord = json as AuthorRecord;
+    try {
+        const path = await getPathFromApiName('GetAuthor');
+        const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
+        const url = ReplaceStrings(path!, params);
+        const authorRecord: AuthorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
         let authors = document.querySelectorAll(`*[data-authorid="${id}"]`)
         authors.forEach(author => {
             author.textContent = authorRecord.nameAndRole
         })
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 function DeleteAuthor(id: number) {
@@ -151,21 +153,22 @@ function DeleteAuthor(id: number) {
     })
 }
 async function UpdateList(id: number, owner: string) {
-    const path = await getPathFromApiName('GetList');
-    const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
-    const url = ReplaceStrings(path!, params);
-    fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((listJson) => {
+    try {
+        const path = await getPathFromApiName('GetList');
+        const params = [['{Id}', id.toString()], ['{OwnerId}', owner]];
+        const url = ReplaceStrings(path!, params);
+        const json = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
         let lists = document.querySelectorAll<HTMLAnchorElement>(`*[data-listid="${id}"]`)
         lists.forEach(list => {
-            list.textContent = listJson.listname;
-            list.dataset.bsTitle = listJson.description;
+            list.textContent = json.listname;
+            list.dataset.bsTitle = json.description;
             GetTooltip(list, true); //Replace any existing tooltip
         })
-    }).catch((error) => {
-        console.error(error)
-        alert(error)
-    });
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 function DeleteList(id: number) {

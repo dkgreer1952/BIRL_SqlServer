@@ -192,7 +192,7 @@ async function UpdateNumBooks(owner: string) {
 
     try {
         const path = await getPathFromApiName('ListsNumBooks');
-        let url = ReplaceStrings(path!, [['{Ownerid}', owner]]);
+        let url = ReplaceStrings(path, [['{Ownerid}', owner]]);
 
         const listRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as ListNumBooks[];
         listRecs.forEach((listRec) => {

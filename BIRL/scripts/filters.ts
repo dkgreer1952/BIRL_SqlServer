@@ -143,7 +143,7 @@ function Initialize() {
                 //Get the current Books filter, if any, from the database
                 try {
                     const path = await getPathFromApiName('GetFilter');
-                    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+                    const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!]]);
                     const filter = await fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url));
                     if (filter) {
                         if (+btn.dataset.group! == filter.groupId && +btn.dataset.editFilter! == filter.filterId) {
@@ -343,7 +343,7 @@ function CollapseAll() {
 async function populateGroupsSelect() {
     try {
         const path = await getPathFromApiName('GetGroups');
-        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+        const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!]]);
 
         groupSelect.innerHTML = ''; //Clear any existing options
 
@@ -378,7 +378,7 @@ async function saveFilter(groupId: number, filterId: number, order: number, desc
     //Call server code to save filter.
     try {
         const path = await getPathFromApiName('SaveFilter');
-        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{NewGroup}', newGroup.toString()]]);
+        const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{NewGroup}', newGroup.toString()]]);
 
         return await fetch(url, {
             method: 'put',
@@ -417,7 +417,7 @@ async function deleteFilter(groupId: number, filterId: number) {
     //Call server code to delete filter.
     try {
         const path = await getPathFromApiName('DeleteFilter');
-        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()]]);
+        const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()]]);
         return await fetch(url, {
             method: 'delete',
         }).then((response) => {
@@ -442,7 +442,7 @@ async function saveFilterGroup(groupId: number, name: string, order: number) {
     //Call server code to save filter group.
     try {
         const path = await getPathFromApiName('SaveFilterGroup');
-        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()]]);
+        const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()]]);
         return await fetch(url, {
             method: 'put',
             headers: {
@@ -507,7 +507,7 @@ async function setCurrentBookFilter() {
     try {
         //Get the current Books filter, if any, from the database
         const path = await getPathFromApiName('GetFilter');
-        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+        const url = ReplaceStrings(path, [['{OwnerId}', dataOwner!]]);
         const filter = await fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url));
 
         //Make everything visible

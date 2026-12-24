@@ -48,7 +48,7 @@ function Initialize() {
 
     document.querySelector<HTMLButtonElement>('button.btn-cancel')!.onclick = Cancel;
 
-    getElementById<HTMLButtonElement>('btnWiki')!.onclick = () => 
+    getElementById<HTMLButtonElement>('btnWiki')!.onclick = () =>
         WikiName(getElementById<HTMLInputElement>('Author_AuthorName')!.value)
 
     getElementById<HTMLButtonElement>('btnGoodreads')!.onclick = () =>
@@ -74,15 +74,13 @@ async function stripRefs(instr: string) {
     try {
         const url = await getPathFromApiName('StripRefs');
 
-        if (url != null) {
-            outstr = await fetch(url, {
-                method: 'post',
-                headers: {
-                    "Content-type": jsontype
-                },
-                body: JSON.stringify(instr)
-            }).then((response) => response.ok ? response.text() : rejectPromise(response, url)).then((noRefs) => noRefs)
-        }
+        outstr = await fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype
+            },
+            body: JSON.stringify(instr)
+        }).then((response) => response.ok ? response.text() : rejectPromise(response, url)).then((noRefs) => noRefs)
     }
     catch (error) {
         console.error(error)

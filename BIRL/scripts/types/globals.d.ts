@@ -182,7 +182,7 @@
      * @param apiName
      * @returns OpenAPI path string or null
      */
-    function getPathFromApiName(apiName: string): Promise<string | null>;
+    function getPathFromApiName(apiName: string): Promise<string>;
 
     /**
      * Replaces all occurrences of specified substrings in the input string with their corresponding replacements.

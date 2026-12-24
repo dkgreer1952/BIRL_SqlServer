@@ -287,7 +287,7 @@ new MutationObserver(() => {
  */
 async function selectFilter(groupId: number, filterId: number) {
     const path = await getPathFromApiName("SelectFilter");
-    const url = ReplaceStrings(path!, [['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{OwnerId}', dataOwner!]]);
+    const url = ReplaceStrings(path, [['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{OwnerId}', dataOwner!]]);
 
     return await fetch(url, {
         method: 'put'
@@ -343,7 +343,7 @@ function DeleteAuthor(id: number) {
 async function UpdateAuthor(id: number, owner: string) {
     try {
         const path = await getPathFromApiName("GetAuthor");
-        const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
+        const url = ReplaceStrings(path, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
 
         const authorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorRecord;
         const authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
@@ -379,7 +379,7 @@ function DeleteGenre(id: number) {
 async function UpdateGenre(id: number, owner: string) {
     try {
         const path = await getPathFromApiName("GenreName");
-        const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
+        const url = ReplaceStrings(path, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
 
         const name = await fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url));
         const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
@@ -400,17 +400,23 @@ async function UpdateGenre(id: number, owner: string) {
  * @returns Promise<boolean> - true if the book should be on the page, false if not
  */
 async function isBookVisible(id: number) {
-    const path = await getPathFromApiName("IsBookVisible");
-    const url = ReplaceStrings(path!, [['{id}', id.toString()], ['{jsonParams}', paramsEl.value]]);
+    try {
+        const path = await getPathFromApiName("IsBookVisible");
+        const url = ReplaceStrings(path, [['{id}', id.toString()], ['{jsonParams}', paramsEl.value]]);
 
-    return await fetch(url, {
-        method: 'post',
-        headers: {
-            "Content-type": jsontype
-        },
-        body: queryEl.value
-    }).then((response) => response.ok ? response.json() : rejectPromise(response, url))
-        .then((visible) => visible as boolean)
+        return await fetch(url, {
+            method: 'post',
+            headers: {
+                "Content-type": jsontype
+            },
+            body: queryEl.value
+        }).then((response) => response.ok ? response.json() : rejectPromise(response, url))
+            .then((visible) => visible as boolean)
+    }
+    catch (error) {
+        console.error(error)
+        alert(error)
+    }
 }
 
 /**
@@ -479,16 +485,8 @@ async function AddUpdateBook(id: number, owner: string) {
         }
     }
     catch (error) {
-        if (error instanceof Error) {
-            const errMsg = `AddUpdateBook: ${error.message}`;
-            console.error(errMsg)
-            alert(errMsg);
-        }
-        else {
-            console.error(error)
-            alert(error);
-        }
-        return Promise.reject(error);
+        console.error(error)
+        alert(error);
     }
 
     return id; //Default result is a resolved promise so that the caller can await it if desired;
@@ -528,7 +526,7 @@ async function UpdateColumnCounts(owner: string) {
 
         try {
             const path = await getPathFromApiName("ColumnCounts");
-            const url = ReplaceStrings(path!, [['{jsonParams}', paramsEl.value]]);
+            const url = ReplaceStrings(path, [['{jsonParams}', paramsEl.value]]);
 
             const counts: ColumnCounts = await fetch(url, {
                 method: 'post',

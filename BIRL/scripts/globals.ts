@@ -200,7 +200,7 @@ async function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]> {
  * @param apiName
  * @returns OpenAPI path string or null
  */
-async function getPathFromApiName(apiName: string): Promise<string | null> {
+async function getPathFromApiName(apiName: string): Promise<string> {
     let result: string | null = null;
     try {
         if (!apiSpec) {

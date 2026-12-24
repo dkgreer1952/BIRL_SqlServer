@@ -72,7 +72,7 @@ async function add_update_qtys() {
         GetModal(modalQty).hide();
 
         const path = await getPathFromApiName('UpdateQtys');
-        let url = ReplaceStrings(path!, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rankEl.value], ['{Qty}', '']]);
+        let url = ReplaceStrings(path, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rankEl.value], ['{Qty}', '']]);
         const qty = parseInt(qtyEl.value);
         if (!isNaN(qty)) {
             url += qty.toString();
@@ -154,7 +154,7 @@ function editQty(listId: number, rank: number, qty: number) {
 
 async function deleteQty(listId: number, rank: number) {
     const path = await getPathFromApiName('DeleteQty');
-    let url = ReplaceStrings(path!, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rank.toString()]]);
+    let url = ReplaceStrings(path, [['{ListId}', listId.toString()], ['{OwnerId}', ownerId], ['{Rank}', rank.toString()]]);
 
     fetch(url, {
         method: 'put',

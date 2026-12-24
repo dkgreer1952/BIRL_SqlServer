@@ -186,7 +186,7 @@ async function UpdateNumBooks(owner: string) {
 
     try {
         const path = await getPathFromApiName('GenresNumBooks');
-        const url = ReplaceStrings(path!, [['{Ownerid}', owner]]);
+        const url = ReplaceStrings(path, [['{Ownerid}', owner]]);
 
         const genreRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as GenreNumBooks[];
         genreRecs.forEach((genreRec) => {

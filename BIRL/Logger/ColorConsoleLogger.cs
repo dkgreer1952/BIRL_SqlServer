@@ -2,9 +2,11 @@
 using Microsoft.Extensions.Logging.Configuration;
 using Microsoft.Extensions.Options;
 using System.Collections.Concurrent;
+using System.Runtime.Versioning;
 
 namespace IdentitySample.Logger;
 
+// https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/custom-provider
 public sealed class ColorConsoleLogger(
     string name,
     Func<ColorConsoleLoggerConfiguration> getCurrentConfig) : ILogger
@@ -46,6 +48,7 @@ public sealed class ColorConsoleLogger(
     }
 }
 
+[UnsupportedOSPlatform("browser")]
 [ProviderAlias("ColorConsole")]
 public sealed class ColorConsoleLoggerProvider : ILoggerProvider
 {

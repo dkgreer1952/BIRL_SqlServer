@@ -141,20 +141,20 @@ function Initialize() {
                 addeditFilterModalTitle.textContent = 'Edit Filter';
 
                 //Get the current Books filter, if any, from the database
-                const path = await getPathFromApiName('GetFilter');
-                const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
-                fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
-                    .then((filter) => {
-                        if (filter) {
-                            if (+btn.dataset.group! == filter.groupId && +btn.dataset.editFilter! == filter.filterId) {
-                                groupRow.classList.add('d-none'); //This is the active filter.  Hide the group row
-                            }
+                try {
+                    const path = await getPathFromApiName('GetFilter');
+                    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+                    const filter = await fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url));
+                    if (filter) {
+                        if (+btn.dataset.group! == filter.groupId && +btn.dataset.editFilter! == filter.filterId) {
+                            groupRow.classList.add('d-none'); //This is the active filter.  Hide the group row
                         }
-                    }).catch((error) => {
-                        console.error(error)
-                        alert(error)
-                    });
-
+                    }
+                }
+                catch (error) {
+                    console.error(error)
+                    alert(error)
+                }
 
                 populateGroupsSelect()
                     .then(() => {
@@ -341,24 +341,26 @@ function CollapseAll() {
  * Populates the groups select element in the modal with options from the server.
  */
 async function populateGroupsSelect() {
-    const path = await getPathFromApiName('GetGroups');
-    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+    try {
+        const path = await getPathFromApiName('GetGroups');
+        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
 
-    groupSelect.innerHTML = ''; //Clear any existing options
+        groupSelect.innerHTML = ''; //Clear any existing options
 
-    const fragment = document.createDocumentFragment();
+        const fragment = document.createDocumentFragment();
 
-    await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)
-    ).then((json) => {
-        const groups = json as FilterGroup[];
+        const groups: FilterGroup[] = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url));
 
         groups.forEach((group) => {
             fragment.appendChild(new Option(group.groupName, group.groupId.toString()));
         })
 
         groupSelect.appendChild(fragment);
-        return Promise.resolve();
-    });
+    }
+    catch (error) {
+        console.error(error)
+        alert(error)
+    }
 }
 
 /**
@@ -374,27 +376,34 @@ async function populateGroupsSelect() {
  */
 async function saveFilter(groupId: number, filterId: number, order: number, description: string, query: string, newGroup: number) {
     //Call server code to save filter.
-    const path = await getPathFromApiName('SaveFilter');
-    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{NewGroup}', newGroup.toString()]]);
-    return await fetch(url, {
-        method: 'put',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            order: order,
-            description: description,
-            query: query
-        })
-    }).then((response) => {
-        if (response.ok) {
-            bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters)); //Notify other pages that the filter list has changed
-            return Promise.resolve();
-        }
-        else {
-            return rejectPromise(response, url);
-        }
-    });
+    try {
+        const path = await getPathFromApiName('SaveFilter');
+        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()], ['{NewGroup}', newGroup.toString()]]);
+
+        return await fetch(url, {
+            method: 'put',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                order: order,
+                description: description,
+                query: query
+            })
+        }).then((response) => {
+            if (response.ok) {
+                bcConfigChanged.postMessage(new ConfigMessage(configItems.Filters)); //Notify other pages that the filter list has changed
+                return Promise.resolve();
+            }
+            else {
+                return rejectPromise(response, url);
+            }
+        });
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -406,13 +415,19 @@ async function saveFilter(groupId: number, filterId: number, order: number, desc
  */
 async function deleteFilter(groupId: number, filterId: number) {
     //Call server code to delete filter.
-    const path = await getPathFromApiName('DeleteFilter');
-    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()]]);
-    return await fetch(url, {
-        method: 'delete',
-    }).then((response) => {
-        return response.ok ? Promise.resolve() : rejectPromise(response, url);
-    });
+    try {
+        const path = await getPathFromApiName('DeleteFilter');
+        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()], ['{FilterId}', filterId.toString()]]);
+        return await fetch(url, {
+            method: 'delete',
+        }).then((response) => {
+            return response.ok ? Promise.resolve() : rejectPromise(response, url);
+        });
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -425,20 +440,26 @@ async function deleteFilter(groupId: number, filterId: number) {
  */
 async function saveFilterGroup(groupId: number, name: string, order: number) {
     //Call server code to save filter group.
-    const path = await getPathFromApiName('SaveFilterGroup');
-    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()]]);
-    return await fetch(url, {
-        method: 'put',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            order: order,
-            groupname: name
-        })
-    }).then((response) => {
-        return response.ok ? Promise.resolve() : rejectPromise(response, url);
-    });
+    try {
+        const path = await getPathFromApiName('SaveFilterGroup');
+        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!], ['{GroupId}', groupId.toString()]]);
+        return await fetch(url, {
+            method: 'put',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                order: order,
+                groupname: name
+            })
+        }).then((response) => {
+            return response.ok ? Promise.resolve() : rejectPromise(response, url);
+        });
+    }
+    catch (error) {
+        console.error(error);
+        alert(error);
+    }
 }
 
 /**
@@ -483,50 +504,51 @@ async function redrawGroupFilters(groupId: number) {
  */
 async function setCurrentBookFilter() {
 
-    //Get the current Books filter, if any, from the database
-    const path = await getPathFromApiName('GetFilter');
-    const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
-    fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url))
-        .then((filter) => {
+    try {
+        //Get the current Books filter, if any, from the database
+        const path = await getPathFromApiName('GetFilter');
+        const url = ReplaceStrings(path!, [['{OwnerId}', dataOwner!]]);
+        const filter = await fetch(url).then((response) => response.ok ? response.status == 204 ? null : response.json() : rejectPromise(response, url));
 
-            //Make everything visible
-            let invisibles = document.querySelectorAll('*.invisible');
-            invisibles.forEach(el => {
-                el.classList.remove('invisible')
-            })
+        //Make everything visible
+        let invisibles = document.querySelectorAll('*.invisible');
+        invisibles.forEach(el => {
+            el.classList.remove('invisible')
+        })
 
-            //Clear the original filter row indicator
-            document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
+        //Clear the original filter row indicator
+        document.querySelector(`tr.currentrow`)?.classList.remove('currentrow');
 
-            if (filter) {
-                //There's a filter
-                const collapseEl = document.getElementById(`collapse${filter.groupId}`)!;
-                if (showGroup) {
-                    const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
-                    if (collapseObj != openGroup) {
-                        openGroup?.hide(); //Collapse any previously opened group
-                        openGroup = collapseObj;
-                    }
-                    collapseObj.show();  //Expand the accordion for this group
+        if (filter) {
+            //There's a filter
+            const collapseEl = document.getElementById(`collapse${filter.groupId}`)!;
+            if (showGroup) {
+                const collapseObj = GetCollapse(collapseEl); //Get the Bootstrap wrapper object for this element
+                if (collapseObj != openGroup) {
+                    openGroup?.hide(); //Collapse any previously opened group
+                    openGroup = collapseObj;
                 }
-
-                //Prevent parent group deletion
-                collapseEl.querySelector('a')?.classList.add('invisible');
-
-                //locate the filter row
-                const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);
-
-                if (filterRow != null) {
-                    //Disappear the filter's select element and delete button
-                    filterRow.querySelectorAll(`select,button.btn-trash`).forEach(el => el.classList.add('invisible'));
-
-                    //Set the indicator on this row
-                    filterRow.classList.add('currentrow');
-                }
+                collapseObj.show();  //Expand the accordion for this group
             }
-        }).catch((error) => {
-            console.error(error)
-            alert(error)
-        });
+
+            //Prevent parent group deletion
+            collapseEl.querySelector('a')?.classList.add('invisible');
+
+            //locate the filter row
+            const filterRow = document.getElementById(`filterRowId_${filter.groupId}_${filter.filterId}`);
+
+            if (filterRow != null) {
+                //Disappear the filter's select element and delete button
+                filterRow.querySelectorAll(`select,button.btn-trash`).forEach(el => el.classList.add('invisible'));
+
+                //Set the indicator on this row
+                filterRow.classList.add('currentrow');
+            }
+        }
+    }
+    catch (error) {
+        console.error(error)
+        alert(error)
+    }
 }
 

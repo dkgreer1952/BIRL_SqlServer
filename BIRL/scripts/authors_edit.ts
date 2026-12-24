@@ -115,7 +115,7 @@ async function UpdateNumBooks(owner: string) {
     const authorId = getElementById<HTMLInputElement>('Author_AuthorId')!.value;
 
     try {
-        const path = await getPathFromApiName('UpdateBooks');
+        const path = await getPathFromApiName('GetNumBooksForAuthor');
 
         if (path) {
             const params = [['{AuthorId}', authorId], ['{Ownerid}', owner]];

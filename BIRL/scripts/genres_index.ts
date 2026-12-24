@@ -182,11 +182,12 @@ async function DeleteGenre(id: number) {
  * @param owner
  */
 async function UpdateNumBooks(owner: string) {
-    const path = await getPathFromApiName('GenresNumBooks');
-    const url = ReplaceStrings(path!, [['{Ownerid}', owner]]);
     let row: HTMLTableRowElement | null = null;
 
     try {
+        const path = await getPathFromApiName('GenresNumBooks');
+        const url = ReplaceStrings(path!, [['{Ownerid}', owner]]);
+
         const genreRecs = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as GenreNumBooks[];
         genreRecs.forEach((genreRec) => {
             row = getElementById<HTMLTableRowElement>(`GenreId${genreRec.genreId}`);

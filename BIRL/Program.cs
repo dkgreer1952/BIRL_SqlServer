@@ -33,18 +33,65 @@ builder.Services.AddDbContext<LogContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Logging.ClearProviders();
-
 builder.Logging.AddDebug();
-
 builder.Logging.AddColorConsoleLogger();
 
-//builder.Logging.AddColorConsoleLogger(configuration =>
-//{
-//    // Replace warning value from appsettings.json of "Cyan"
-//    configuration.LogLevelToColorMap[LogLevel.Warning] = ConsoleColor.DarkYellow;
-//    // Replace warning value from appsettings.json of "Red"
-//    configuration.LogLevelToColorMap[LogLevel.Error] = ConsoleColor.DarkRed;
-//});
+/*
+   Optional color overrides of appsettings.Staging.json for specific log levels.
+    builder.Logging.AddColorConsoleLogger(configuration =>
+    {
+    configuration.LogLevelToColorMap[LogLevel.Warning] = ConsoleColor.DarkYellow;
+    configuration.LogLevelToColorMap[LogLevel.Error] = ConsoleColor.DarkRed;
+    });
+ */
+
+/* 
+  Note: The ColorConsoleLogger is only visible when executing with a launch profile having "commandName": "Project", e.g.:
+
+    "Staging": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "hotReloadEnabled": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Staging"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:44317;http://localhost:5118"
+    }
+
+  This profile will look for appsettings.Staging.json, which contains the section:
+
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information",
+      "Microsoft.Hosting.Lifetime": "Information"
+    },
+    "EventLog": {
+      "LogLevel": {
+        "Default": "None"
+      }
+    },
+    "ColorConsole": {
+      "LogLevel": {
+        "Default": "Information",
+        "Microsoft.AspNetCore": "Error",
+        "Microsoft.EntityFrameworkCore": "Information",
+        "Microsoft.WebTools": "Information",
+        "Microsoft.EntityFrameworkCore.Model.Validation": "Error"
+      },
+      "LogLevelToColorMap": {
+        "Trace": "Cyan",
+        "Debug": "Blue",
+        "Information": "DarkGreen",
+        "Warning": "Yellow",
+        "Error": "Red",
+        "Critical": "Magenta"
+      }
+    }
+  },
+ */
 
 builder.Logging.AddDBLogger(options =>
         options.ConnectionString = connectionString
@@ -196,7 +243,7 @@ var configGrp = apiGrp.MapGroup("/config").WithTags("Config");
 
 //Called from books_index.ts when a book is added or updated to update the column header counts on the Books page
 //if this option is on
-bookGrp.MapPost("/updatecolumncounts/{jsonParams}", (string jsonParams, [FromBody] string sql, [FromServices] BIRLContext context) =>
+bookGrp.MapPost("/columncounts/{jsonParams}", (string jsonParams, [FromBody] string sql, [FromServices] BIRLContext context) =>
 {
     BirlParam[] birlParams = JsonSerializer.Deserialize<BirlParam[]>(jsonParams);
 
@@ -240,8 +287,8 @@ bookGrp.MapPost("/updatecolumncounts/{jsonParams}", (string jsonParams, [FromBod
 
     return Results.Ok(columnCounts);
 })
-.WithName("UpdateColumnCounts")
-.WithSummary("Updates the column header counts on the Books page");
+.WithName("ColumnCounts")
+.WithSummary("Gets the column header counts for display on the Books page");
 
 //Called from books_index.ts when a book is added or updated to determine whether the book should be displayed (i.e. is not filtered out) on the Books page
 bookGrp.MapPost("/isbookvisible/{id:min(1)}/{jsonParams}", (int id, string jsonParams, [FromBody] string sql, [FromServices] BIRLContext context) =>
@@ -596,7 +643,7 @@ authorGrp.MapGet("/authorsnumbooks/{OwnerId}", (string OwnerId, [FromServices] B
 .WithSummary("Gets the number of books for each author");
 
 //Called from Authors/Edit page to update the number of books for the author
-authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, [FromServices] BIRLContext context) =>
+authorGrp.MapGet("/getnumbooksforauthor/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, string Ownerid, [FromServices] BIRLContext context) =>
 {
     try
     {
@@ -609,8 +656,8 @@ authorGrp.MapGet("/updatebooks/{AuthorId:min(1)}/{Ownerid}", (int AuthorId, stri
         return Results.Problem($"Exception:{ex.Message}\nDetails: {ex.InnerException?.Message}");
     }
 })
-.WithName("UpdateBooks")
-.WithSummary("Updates the number of books for the specified author");
+.WithName("GetNumBooksForAuthor")
+.WithSummary("Gets the number of books for an author");
 
 //Called from Authors Add or Edit page when pasting into the Description field
 authorGrp.MapPost("/striprefs", ([FromBody] string instr) =>
@@ -643,7 +690,7 @@ authorGrp.MapGet("/getauthor/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [F
     }
 })
 .WithName("GetAuthor")
-.WithSummary("Gets the author record for the specified author id and owner id");
+.WithSummary("Gets an author record");
 
 //Called from authors_index.ts to determine whether an author should be displayed (i.e. is not filtered out) on the Authors page
 authorGrp.MapPut("/isauthorvisible/{AuthorId:min(1)}/{OwnerId}/{AuthorFilter:int}", (int AuthorId, string OwnerId, int AuthorFilter, [FromBody] AuthorParams authorParams, [FromServices] BIRLContext context) =>
@@ -723,7 +770,7 @@ listGrp.MapGet("/getlist/{Id:min(1)}/{OwnerId}", (int Id, string OwnerId, [FromS
     return Results.Ok(list);
 })
 .WithName("GetList")
-.WithSummary("Gets the list record for the specified list id and owner id");
+.WithSummary("Gets a list record");
 
 //Called from Booklists/Index.cshtml to update the number of books for each list
 listGrp.MapGet("/listsnumbooks/{Ownerid}", (string Ownerid, [FromServices] BIRLContext context) =>

@@ -341,9 +341,10 @@ function DeleteAuthor(id: number) {
  * @param owner - The data owner
  */
 async function UpdateAuthor(id: number, owner: string) {
-    const path = await getPathFromApiName("GetAuthor");
-    const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
     try {
+        const path = await getPathFromApiName("GetAuthor");
+        const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
+
         const authorRecord = await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)) as AuthorRecord;
         const authors = document.querySelectorAll<HTMLElement>(`*[data-authorid="${id}"]`)
         authors.forEach((author) => {
@@ -376,9 +377,10 @@ function DeleteGenre(id: number) {
  * @param owner - The data owner
  */
 async function UpdateGenre(id: number, owner: string) {
-    const path = await getPathFromApiName("GenreName");
-    const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
     try {
+        const path = await getPathFromApiName("GenreName");
+        const url = ReplaceStrings(path!, [['{Id}', id.toString()], ['{OwnerId}', owner]]);
+
         const name = await fetch(url).then((response) => response.ok ? response.text() : rejectPromise(response, url));
         const genres = document.querySelectorAll(`*[data-genreid="${id}"]`)
         genres.forEach((genre) => {
@@ -523,10 +525,11 @@ async function UpdateColumnCounts(owner: string) {
             alert('UpdateColumnCounts: query is null!');
             return;
         }
-        const path = await getPathFromApiName("UpdateColumnCounts");
-        const url = ReplaceStrings(path!, [['{jsonParams}', paramsEl.value]]);
 
         try {
+            const path = await getPathFromApiName("ColumnCounts");
+            const url = ReplaceStrings(path!, [['{jsonParams}', paramsEl.value]]);
+
             const counts: ColumnCounts = await fetch(url, {
                 method: 'post',
                 headers: {
@@ -547,9 +550,8 @@ async function UpdateColumnCounts(owner: string) {
             })
         }
         catch (error) {
-            const errMsg = `function UpdateColumnCounts: Sql: ${queryEl.value} Parameters: ${paramsEl.value} error: ${error}`;
-            console.error(errMsg)
-            alert(errMsg)
+            console.error(error)
+            alert(error)
         }
     }
     else {

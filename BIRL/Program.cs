@@ -215,8 +215,15 @@ else
     app.UseHttpsRedirection();
 }
 
-app.MapOpenApi();
-app.MapScalarApiReference();
+app.MapOpenApi(); //Needed to dynamically map Minimal API names to urls in Javascript clients.
+//Scalar UI is only enabled in non-production environments to avoid exposing sensitive information in production.
+if (!app.Environment.IsProduction())
+{
+    app.MapScalarApiReference(options =>
+    {
+        options.ShowOperationId<ScalarOptions>();
+    });
+}
 
 #if COMPRESSION
 app.UseResponseCompression(); //Do  this first...

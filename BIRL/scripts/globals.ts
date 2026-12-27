@@ -201,32 +201,13 @@ async function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]> {
  * @returns OpenAPI path string or null
  */
 async function getPathFromApiName(apiName: string): Promise<string> {
-    let result: string | null = null;
+    const url = `/api/getapipath/${apiName}`;
     try {
-        if (!apiSpec) {
-            apiSpec = await fetch('/openapi/v1.json').then((response) => response.ok ? response.json() : rejectPromise(response, '/openapi/v1.json')).then((spec) => spec);
-        }
-
-        const paths = apiSpec.paths;
-        outerLoop:
-        for (const path in paths) {
-            for (const method in paths[path]) {
-                if (paths[path][method].operationId === apiName) {
-                    result = path; // return the path
-                    break outerLoop;
-                }
-            }
-        }
-
-        if (!result) {
-            throw new Error(`Could not find a url for "${apiName}"`);
-        }
-}
+        return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)).then((path) => path);
+    }
     catch (error) {
-        console.error(error);
         throw error;
     }
-    return result;
 }
 
 /**

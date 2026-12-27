@@ -135,6 +135,7 @@ if (OperatingSystem.IsWindows()) //Runtime OS detection
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();
 
 builder.Services.AddScoped<IOptionsValues, OptionsJson>();
+builder.Services.AddSingleton<IAPIService, APIService>();
 
 #if DEBUG
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -1139,6 +1140,23 @@ configGrp.MapGet("/getgroups/{OwnerId}", (string OwnerId, [FromServices] BIRLCon
 })
 .WithName("GetGroups")
 .WithSummary("Gets the filter groups for the specified owner");
+
+//Called from globals.ts to obtain the API path for a given API name
+apiGrp.MapGet("/getapipath/{apiName}", async (string apiName, [FromServices] IAPIService apiService) =>
+{
+    try
+    {
+        var apipath = await apiService.GetApiPath(apiName);
+        return Results.Ok(apipath);
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Exception: {ex.Message}");
+    }
+})
+.WithName("GetApiPath")
+.WithSummary("Gets the API path for a given API name");
+
 #endregion
 
 //app.MapStaticAssets();

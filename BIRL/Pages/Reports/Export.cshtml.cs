@@ -80,6 +80,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Books report";
 
         ICreationHelper helper = workbook.GetCreationHelper();
 
@@ -336,6 +338,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Books report";
 
         ICreationHelper helper = workbook.GetCreationHelper();
 
@@ -475,6 +479,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Books and Authors report";
 
         ISheet excelSheet = workbook.CreateSheet("BooksByLists");
 
@@ -651,6 +657,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Books by Author report";
 
         ISheet excelSheet = workbook.CreateSheet("BooksByAuthor");
 
@@ -909,6 +917,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Author report";
 
         ISheet excelSheet = workbook.CreateSheet("Authors");
 
@@ -1032,6 +1042,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Booklist report";
 
         ISheet excelSheet = workbook.CreateSheet("Book Lists");
 
@@ -1160,6 +1172,8 @@ public static class Export
         underlyingProps.Application = "BIRL";
         var coreProps = xmlProps.CoreProperties;
         coreProps.Creator = user;
+        coreProps.Title = Header;
+        coreProps.Subject = "Genre report";
 
         ISheet excelSheet = workbook.CreateSheet("Book Lists");
 

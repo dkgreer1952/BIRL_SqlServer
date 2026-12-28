@@ -1142,11 +1142,11 @@ configGrp.MapGet("/getgroups/{OwnerId}", (string OwnerId, [FromServices] BIRLCon
 .WithSummary("Gets the filter groups for the specified owner");
 
 //Called from globals.ts to obtain the API path for a given API name
-apiGrp.MapGet("/getapipath/{apiName}", async (string apiName, [FromServices] IAPIService apiService) =>
+apiGrp.MapGet("/getapipath/{apiName}", (string apiName, [FromServices] IAPIService apiService) =>
 {
     try
     {
-        var apipath = await apiService.GetApiPath(apiName);
+        var apipath = apiService.GetApiPath(apiName);
         return Results.Ok(apipath);
     }
     catch (Exception ex)

@@ -8,16 +8,16 @@
     <th class="hide-lg"><span role="button" data-sort-col="@Model.Cols[4].SortCol" data-sort-dir="@Model.Cols[4].SortDir">@Html.DisplayNameFor(m => m.books[0].Firstpublished)</span></th>
     <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[5].SortCol" data-sort-dir="@Model.Cols[5].SortDir">@Html.DisplayNameFor(m => m.books[0].Numlists)</span></th>
     <th class="hide-md">
-        <div id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</div><span role="button" data-sort-col="@Model.Cols[6].SortCol" data-sort-dir="@Model.Cols[6].SortDir">@Html.DisplayNameFor(m => m.books[0].Hardcover)</span>
+        <div id="numHardcover" class="header-count">@Model.columnCounts.NumHardcover</div><span role="button" title="Hardcover" data-sort-col="@Model.Cols[6].SortCol" data-sort-dir="@Model.Cols[6].SortDir">@Html.DisplayNameFor(m => m.books[0].Hardcover)</span>
     </th>
     <th class="hide-md">
-        <div id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</div><span role="button" data-sort-col="@Model.Cols[7].SortCol" data-sort-dir="@Model.Cols[7].SortDir">@Html.DisplayNameFor(m => m.books[0].Paperback)</span>
+        <div id="numPaperback" class="header-count">@Model.columnCounts.NumPaperback</div><span role="button" title="Paperback" data-sort-col="@Model.Cols[7].SortCol" data-sort-dir="@Model.Cols[7].SortDir">@Html.DisplayNameFor(m => m.books[0].Paperback)</span>
     </th>
     <th class="hide-md">
-        <div id="numKindle" class="header-count">@Model.columnCounts.NumKindle</div><span role="button" data-sort-col="@Model.Cols[8].SortCol" data-sort-dir="@Model.Cols[8].SortDir">@Html.DisplayNameFor(m => m.books[0].Kindle)</span>
+        <div id="numKindle" class="header-count">@Model.columnCounts.NumKindle</div><span role="button" title="Kindle" data-sort-col="@Model.Cols[8].SortCol" data-sort-dir="@Model.Cols[8].SortDir">@Html.DisplayNameFor(m => m.books[0].Kindle)</span>
     </th>
     <th class="hide-md">
-        <div id="numNook" class="header-count">@Model.columnCounts.NumNook</div><span role="button" data-sort-col="@Model.Cols[9].SortCol" data-sort-dir="@Model.Cols[9].SortDir">@Html.DisplayNameFor(m => m.books[0].Nook)</span>
+        <div id="numNook" class="header-count">@Model.columnCounts.NumNook</div><span role="button" title="Nook" data-sort-col="@Model.Cols[9].SortCol" data-sort-dir="@Model.Cols[9].SortDir">@Html.DisplayNameFor(m => m.books[0].Nook)</span>
     </th>
     <th class="hide-sm">
         <div id="numAcquired" class="header-count">@Model.columnCounts.NumAcquired</div><span role="button" data-sort-col="@Model.Cols[10].SortCol" data-sort-dir="@Model.Cols[10].SortDir">@Html.DisplayNameFor(m => m.books[0].Acquired)</span>

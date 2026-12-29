@@ -59,62 +59,58 @@
     </table>
 </div>
 <div class="mt-3">
-    @{
-        if (User.IsInRole(Constants.AdministratorsRole))
-        {
-            <div class="text-center">
-                <environment exclude="Production">
-                    <a class="d-block" href="~/scalar/v1">API Reference</a>
-                    <a class="d-block" href="~/openapi/v1.json">OpenAPI JSON</a>
-                </environment>
-                <a class="d-block" asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none;">User Administration</a>
-            </div>
-        }
-        if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
-        {
-            <div style="width:300px;" class="mx-auto">
-                <div class="row g-1 m-1">
-                    <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
-                    <div class="col">
-                        <select asp-for="DataOwner" asp-items="Model.DataOwners" data-cookie-name="@Model.CookieName" data-cookie-exp="@Model.CookieExp" class="form-select form-select-sm" style="width:12em;">
-                            @*<option value="All">All</option>*@
-                        </select>
-                    </div>
+    @if (User.IsInRole(Constants.AdministratorsRole))
+    {
+        <div class="text-center">
+            <environment include="Development">
+                <a class="d-block" href="~/scalar/v1">API Reference</a>
+                @*@<a class="d-block" href="~/openapi/v1.json">OpenAPI JSON</a>*@
+            </environment>
+            <a class="d-block" asp-area="Identity" asp-page="/Admin/Index" style="text-decoration:none;">User Administration</a>
+        </div>
+    }
+    @if (User.IsInRole(Constants.AdministratorsRole) || User.IsInRole(Constants.ManagersRole))
+    {
+        <div style="width:300px;" class="mx-auto">
+            <div class="row g-1 m-1">
+                <label asp-for="DataOwner" class="col col-form-label" style="width:170px; text-align:right;"></label>
+                <div class="col">
+                    <select asp-for="DataOwner" asp-items="Model.DataOwners" data-cookie-name="@Model.CookieName" data-cookie-exp="@Model.CookieExp" class="form-select form-select-sm" style="width:12em;">
+                        @*<option value="All">All</option>*@
+                    </select>
                 </div>
             </div>
-            <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
-                <table id="tblLog" class="table table-sm table-striped table-borderless the-table fixed_headers">
-                    <caption>Activity Log</caption>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Date</th>
-                            <th>Entry</th>
-                            <th>Status</th>
-                            <th>Updated</th>
-                            <th><a asp-page="./AddLog" class="text-success fs-3" title="Add Entry">+</a></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @{
-                            if (Model.TheLog is not null)
-                            {
-                                foreach (var item in Model.TheLog)
-                                {
-                                    <tr>
-                                        <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
-                                        <td>@item.LogDate.ToShortDateString()</td>
-                                        <td class="text-pre-line">@item.Entry</td>
-                                        <td class="text-pre-line">@item.Status</td>
-                                        <td>@item.Moddate?.ToShortDateString()</td>
-                                    </tr>
-                                }
-                            }
+        </div>
+        <div style="overflow: hidden; margin-top: 1em;" class="hide-sm">
+            <table id="tblLog" class="table table-sm table-striped table-borderless the-table fixed_headers">
+                <caption>Activity Log</caption>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Entry</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th><a asp-page="./AddLog" class="text-success fs-3" title="Add Entry">+</a></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.TheLog is not null)
+                    {
+                        foreach (var item in Model.TheLog)
+                        {
+                            <tr>
+                                <td><a asp-page="./EditLog" asp-route-Id="@item.Id">@item.Id</a></td>
+                                <td>@item.LogDate.ToShortDateString()</td>
+                                <td class="text-pre-line">@item.Entry</td>
+                                <td class="text-pre-line">@item.Status</td>
+                                <td>@item.Moddate?.ToShortDateString()</td>
+                            </tr>
                         }
-                    </tbody>
-                </table>
-            </div>
-        }
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 </div>
 @{

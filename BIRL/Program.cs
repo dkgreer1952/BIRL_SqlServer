@@ -134,8 +134,8 @@ if (OperatingSystem.IsWindows()) //Runtime OS detection
 
 var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>();
 
-builder.Services.AddScoped<IOptionsValues, OptionsJson>();
-builder.Services.AddSingleton<IAPIService, APIService>();
+builder.Services.AddScoped<IOptionsValues, OptionsJson>(); //Provides read/write access to the configuration options for each user.
+builder.Services.AddSingleton<IAPIService, APIService>(); //Provides mapping of Minimal API names to urls for use in Javascript clients.
 
 #if DEBUG
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -202,11 +202,19 @@ var cultureInfo = new CultureInfo("en-US")
 CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
 CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
 
+app.MapOpenApi(); //Needed to dynamically map Minimal API names to urls in Javascript clients.
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
     app.UseMigrationsEndPoint();
+
+    //Scalar UI is only enabled in development to avoid exposing sensitive information in production.
+    app.MapScalarApiReference(options =>
+    {
+        options.ShowOperationId<ScalarOptions>();
+    });
 }
 else
 {
@@ -214,16 +222,6 @@ else
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
     app.UseHttpsRedirection();
-}
-
-app.MapOpenApi(); //Needed to dynamically map Minimal API names to urls in Javascript clients.
-//Scalar UI is only enabled in non-production environments to avoid exposing sensitive information in production.
-if (!app.Environment.IsProduction())
-{
-    app.MapScalarApiReference(options =>
-    {
-        options.ShowOperationId<ScalarOptions>();
-    });
 }
 
 #if COMPRESSION

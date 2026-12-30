@@ -202,12 +202,7 @@ async function ArrayDifference<T>(arr1: T[], arr2: T[]): Promise<T[]> {
  */
 async function getPathFromApiName(apiName: string): Promise<string> {
     const url = `/api/getapipath/${apiName}`;
-    try {
-        return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)).then((path) => path);
-    }
-    catch (error) {
-        throw error;
-    }
+    return await fetch(url).then((response) => response.ok ? response.json() : rejectPromise(response, url)).then((path) => path);
 }
 
 /**

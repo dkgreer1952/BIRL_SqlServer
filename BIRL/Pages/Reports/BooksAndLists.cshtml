@@ -66,9 +66,9 @@
                 <tr>
                     <th><span role="button" data-sort-col="@Model.Cols[0].SortCol" data-sort-dir="@Model.Cols[0].SortDir">@Html.DisplayNameFor(m => m.books[0].BookId)</span></th>
                     <th><span role="button" data-sort-col="@Model.Cols[1].SortCol" data-sort-dir="@Model.Cols[1].SortDir">@Html.DisplayNameFor(m => m.books[0].Title)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.books[0].Authors)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.books[0].Book_Moddate)</span></th>
-                    <th><span role="button" data-sort-col="@Model.Cols[4].SortCol" data-sort-dir="@Model.Cols[4].SortDir">@Html.DisplayNameFor(m => m.books[0].Book_CreateDate)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[2].SortCol" data-sort-dir="@Model.Cols[2].SortDir">@Html.DisplayNameFor(m => m.books[0].Authors)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[3].SortCol" data-sort-dir="@Model.Cols[3].SortDir">@Html.DisplayNameFor(m => m.books[0].Book_Moddate)</span></th>
+                    <th class="hide-sm"><span role="button" data-sort-col="@Model.Cols[4].SortCol" data-sort-dir="@Model.Cols[4].SortDir">@Html.DisplayNameFor(m => m.books[0].Book_CreateDate)</span></th>
                     <th><table class="list-table"><tr><td>Lists</td><td>Assigned</td><td class="hide-md">Updated</td><td>Rank</td></tr></table></th>
                 </tr>
             </thead>

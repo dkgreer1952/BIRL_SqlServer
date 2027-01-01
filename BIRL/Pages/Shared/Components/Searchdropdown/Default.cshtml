@@ -1,0 +1,14 @@
+﻿@model BIRL.ViewComponents.SearchdropdownViewComponent
+<button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
+    <i class="fa-solid fa-search"></i>
+</button>
+<div class="dropdown">
+    <div class="dropdown-menu dropdown-menu-end">
+        <button type="button" class="dropdown-item" data-search-in>Search</button>
+        @foreach (var item in Model._choices)
+        {
+            <button type="button" class="dropdown-item" data-search-in="@item">@item</button>
+        }
+    </div>
+</div>
+

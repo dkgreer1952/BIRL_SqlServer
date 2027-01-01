@@ -20,6 +20,9 @@
         "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 <|> 115<br />" +
         "<strong>ModDate:</strong> 5/20/2026 (or 5-20-2026) <strong>Range:</strong> 1/1/2026 <|> 5/10/2026<br />" +
         "<strong>String search (Title or Authors):</strong> &lt;some string&gt; (No string range searches)";
+
+        string[] choices = [SearchIn.BookID, SearchIn.Title, SearchIn.Author, SearchIn.Genre, SearchIn.FirstPublished, SearchIn.Acquired, SearchIn.Comments, SearchIn.Description, SearchIn.ModDate];
+
     }
     <form method="post" id="formSearch">
         <input hidden asp-for="jsonQuery" />
@@ -46,24 +49,10 @@
             <div class="hide-sm input-group input-group-sm flex-nowrap" >
                 @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                 <input type="search" asp-for="Search" autocomplete="off" spellcheck="false" autofocus class="form-control form-control-sm" aria-label="Search criteria" /><input type="hidden" />
-                <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Search Books">
-                    <i class="fa-solid fa-search"></i>
-                </button>
+                <vc:searchdropdown choices="@choices"></vc:searchdropdown>
                 <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
                    data-bs-title="Search Examples"
                    data-bs-content="@searchHelp">?</a>
-                <div class="dropdown-menu dropdown-menu-end">
-                    <button type="button" class="dropdown-item" data-search-in>Search</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.BookID">@SearchIn.BookID</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Title">@SearchIn.Title</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Author">@SearchIn.Author</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Genre">@SearchIn.Genre</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.FirstPublished">@SearchIn.FirstPublished</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Acquired">@SearchIn.Acquired</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Comments">@SearchIn.Comments</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.Description">@SearchIn.Description</button>
-                    <button type="button" class="dropdown-item" data-search-in="@SearchIn.ModDate">@SearchIn.ModDate</button>
-                </div>
             </div>
             <span class="flex-grow-0 flex-shrink-0" asp-validation-for="Search"></span>
             <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton px-2" title="Export to Excel" />

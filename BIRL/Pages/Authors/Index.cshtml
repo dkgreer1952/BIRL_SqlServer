@@ -30,13 +30,14 @@
         "<strong>Ids:</strong> 100 115 205 or 100, 115, 205 <strong>Range:</strong> 100 < 115<br />" +
         "<strong>ModDate:</strong> 5/20/2026 (or 5-20-2026) <strong>Range:</strong> 1/1/2026 <|> 5/10/2026<br />" +
         "<strong>String search:</strong> Gold <strong>Range:</Strong> ma < ne<br />";
+ 
+        string[] choices = [SearchIn.AuthorID, SearchIn.AuthorName, SearchIn.Born, @SearchIn.Died, SearchIn.Description, SearchIn.ModDate];
+
+        const string intclass = "form-control form-control-sm d-inline rounded nospinner mx-1";
     }
     <div class="fixed-headers mt-2">
         <form method="post" id="theForm">
             @* <button hidden disabled type=submit>Disable Enter to submit</button> *@
-            @{
-                const string intclass = "form-control form-control-sm d-inline rounded nospinner mx-1";
-            }
             <div class="d-flex align-items-center justify-content-between">
                 <div class="flex-grow-0 flex-shrink-0 me-1">
                     <a id="btnAddAuthor" class="btn btn-outline-primary btn-sm  rounded" asp-page="./Add" target="_blank">
@@ -58,20 +59,11 @@
                     @* https://learn.microsoft.com/en-us/answers/questions/974921/edge-bug-autocomplete-off-still-displays-previousl *@
                     <input type="search" asp-for="Search" autocomplete="off" aria-label="Author search pattern" spellcheck="false" autofocus class="form-control form-control-sm" style="flex: 0 90%;" /><input type="hidden" />
                     <input type="hidden" asp-for="SearchIn" />
-                    <button type="button" class="btn searchButton btn-outline-secondary dropdown-toggle dropdown-toggle-split" aria-label="Search authors" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-search"></i></button>
+                    <vc:searchdropdown choices="@choices"></vc:searchdropdown>
                     <a tabindex="0" class="help" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
                        data-bs-title="Search Examples"
                        data-bs-content="@searchHelp">?</a>
                     <span class="flex-grow-0 flex-shrink-0 px-2" asp-validation-for="Search"></span>
-                    <div class="dropdown-menu dropdown-menu-end">
-                        <button type="button" class="dropdown-item" data-search-in>Search</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.AuthorID">@SearchIn.AuthorID</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.AuthorName">@SearchIn.AuthorName</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Born">@SearchIn.Born</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Died">@SearchIn.Died</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.Description">@SearchIn.Description</button>
-                        <button type="button" class="dropdown-item" data-search-in="@SearchIn.ModDate">@SearchIn.ModDate</button>
-                    </div>
                 </div>
                 <input type="image" src="~/images/Excel.ico" asp-page-handler="Export" asp-route-SearchIn="@Model.SearchIn" class="hide-lg ExcelButton" title="Export to Excel" />
             </div>

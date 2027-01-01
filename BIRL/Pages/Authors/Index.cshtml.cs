@@ -266,12 +266,20 @@ public partial class AuthorsModel : BasePageModel
                            qryAuthors.Where(a => a.Moddate.Date >= dt1 && a.Moddate.Date <= dt2) :
                            qryAuthors.Where(a => a.Moddate.Date >= dt2 && a.Moddate.Date <= dt1);
                     }
+                    else
+                    {
+                        throw new ArgumentException("Invalid date range", nameof(Search));
+                    }
                 }
                 else
                 {
                     if (DateTime.TryParse(Search, out DateTime dt))
                     {
                         result = qryAuthors.Where(a => a.Moddate.Date == dt.Date);
+                    }
+                    else
+                    {
+                        throw new ArgumentException("Invalid date", nameof(Search));
                     }
                 }
             }

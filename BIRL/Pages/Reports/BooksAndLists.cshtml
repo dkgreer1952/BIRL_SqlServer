@@ -29,29 +29,23 @@
         <h3 id="heading" class="text-center text-primary">
             Books and Recent Lists
         </h3>
-        <table class="w-100">
-            <tr>
-                <td class="w-25">
-                    <div class='form-check form-switch form-check-inline checkbox-lg'>
-                        <input type="checkbox" class="form-check-input" id="chkAllLists" />
-                        <label class="form-check-label" for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
-                    </div>
-                </td>
-                <td class="w-50">
-                    <div class="input-group input-group-sm">
-                        <input type="search" asp-for="Search" autofocus spellcheck="false" class="form-control form-control-sm" aria-label="Search criteria" />
-                        <vc:searchdropdown choices=@choices></vc:searchdropdown>
-                        <a tabindex="0" class="help text-start" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
-                           data-bs-title="Search Examples"
-                           data-bs-content="@searchHelp">?</a>
-                    </div>
-                </td>
-                <td class="w-25 text-end">
-                    <span id="numbooks" class="hide-md badge text-bg-info rounded-pill mx-2 ">@Model.NumBooks</span>
-                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalSettings">Settings</button>
-                </td>
-            </tr>
-        </table>
+        <div class="d-flex align-items-center justify-content-between mx-2">
+            <div class='form-check form-switch form-check-inline checkbox-lg'>
+                <input type="checkbox" class="form-check-input" id="chkAllLists" />
+                <label class="form-check-label" for="chkAllLists" data-bs-title="Show all lists regardless of when assigned" data-bs-toggle="tooltip" data-bs-placement="bottom">All Lists</label>
+            </div>
+            <div class="input-group input-group-sm w-50">
+                <input type="search" asp-for="Search" autofocus spellcheck="false" class="form-control form-control-sm" aria-label="Search criteria" />
+                <vc:searchdropdown choices=@choices></vc:searchdropdown>
+                <a tabindex="0" class="help text-start" data-bs-trigger="focus" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="custom-popover"
+                   data-bs-title="Search Examples"
+                   data-bs-content="@searchHelp">?</a>
+            </div>
+            <div>
+                <span id="numbooks" class="hide-md badge text-bg-info rounded-pill mx-2 ">@Model.NumBooks</span>
+                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalSettings">Settings</button>
+            </div>
+        </div>
         <div class="text-center">
             <span asp-validation-for="Search"></span>
         </div>

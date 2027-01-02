@@ -103,7 +103,7 @@
                 }
                 <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank">@item.NumAcquired</a></td>
                 @{
-                    dAuthor["AcquiredOrRead"] = "Read";
+                    dAuthor["AcquiredOrRead"] = "[Read]";
                 }
                 <td><a asp-page="/Books/Index" asp-all-route-data="dAuthor" target="_blank">@item.NumRead</a></td>
             </tr>

@@ -21,7 +21,7 @@
 
     target.Clear().Append($"EditAuthorTab{item.listId.ToString()}");
 
-    dBook["Owner"] = item.ownerId;
+    dBook["OwnerId"] = item.ownerId;
     dBook["Listid"] = item.listId.ToString();
     dBook["Rank"] = item.rank.HasValue ? item.rank.ToString() : "0";
     <tr data-list-id="@item.listId">
